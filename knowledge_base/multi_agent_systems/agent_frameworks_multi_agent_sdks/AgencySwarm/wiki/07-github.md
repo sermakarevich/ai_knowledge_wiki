@@ -40,7 +40,6 @@ Bug reports additionally require:
 
 Ideally provide a minimal python script that can be run to reproduce the bug.
 
-
 ### Expected behavior
 A clear and concise description of what you expected to happen.
 ```

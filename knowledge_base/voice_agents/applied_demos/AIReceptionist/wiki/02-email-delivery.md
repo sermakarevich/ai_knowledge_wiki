@@ -51,7 +51,6 @@ Run on a schedule (cron / Windows Task Scheduler):
 ```bash
 python -m receptionist.retention sweep
 
-
 # or preview
 python -m receptionist.retention sweep --dry-run
 ```

@@ -9,13 +9,9 @@ Tool: pdftotext
                                                   Venus Team, Ant Group
                                                   Tsinghua University
 
-
                                                   Natural interaction in digital and physical environments requires continuous perception
                                                   and timely responses. Spoken dialogue relies on acoustic and linguistic cues, while video
                                                   interaction also requires grounding the conversation in evolving visual context. We present
-
-
-
 
 arXiv:2609.13814v2 [cs.CV] 18 Sep 2026
                                                   Realtime-Venus, a proactive full-duplex interaction system with two separately trained 9B
@@ -56,7 +52,6 @@ arXiv:2609.13814v2 [cs.CV] 18 Sep 2026
                                                                                                                                                       65                                                                                                                                                          64
                                                                                                                                                                                                                                                                                                                   64
 
-
                                                                                                                                                                        chmark                                                                                                                                                         erstanding
                                                                                         40
                                                                                         40                             65
@@ -64,13 +59,10 @@ arXiv:2609.13814v2 [cs.CV] 18 Sep 2026
                                                                                                                                                                                                                                                   68                              74
                                                                                                                                                                                                                                                                                   74
 
-
-
                                                                                                                                                                     Ben                                                                                                                                                            Und
                                                                                                                                             61
                                                                                                                                             61                                                                                                                                                         58
                                                                                                                                                                                                                                                                                                        58
-
 
                                                                                                                                                                 ing                                                                                                                                                            dio
                                                                                                   37
@@ -81,7 +73,6 @@ arXiv:2609.13814v2 [cs.CV] 18 Sep 2026
                                                                                                                                                                                                                                                                                                                              Au
                                                                                                                        59                                                                                                                                                         70
 
-
                                                                                                                                                               am
                                                                                                                                  57
                                                                                                                                  57                                                                                                                                                         52
@@ -89,7 +80,6 @@ arXiv:2609.13814v2 [cs.CV] 18 Sep 2026
                                                                                                              34
                                                                                                              34                                                                                                                                                         52
                                                                                                                                                                                                                                                                         52
-
 
                                                                                                                                                            tre
                                                                                                                                                                                                                                                                                                                           sk
@@ -105,8 +95,6 @@ arXiv:2609.13814v2 [cs.CV] 18 Sep 2026
                                                                                                                                                                                                                                          76             67
                                                                                                                                                                                                                                                         67             58
                                                                                                                                                                                                                                                                        58
-
-
 
                                                                   O ffli n e
                                                                                                                                       21
@@ -143,11 +131,7 @@ arXiv:2609.13814v2 [cs.CV] 18 Sep 2026
                                                                                                                                                                                       RT-Venus-Omni                                                                                                                                                       RT-Venus-Audio
                                                                                                                  WorldSense                                                                                                                                  VoiceBench AlpacaEval
 
-
-
                                                                                                                                             Figure 1 Understanding performance of Realtime-Venus.
-
-
 
                                                                                                                                                                                                      1
 2026/9/11 17:55                                                                                    duplex-benchmark-bars.svg
@@ -174,11 +158,7 @@ arXiv:2609.13814v2 [cs.CV] 18 Sep 2026
                Freeze-Omni                         0.58                      Moshi          0.19              Freeze-Omni        0.62                 Moshi    0.07
                      GPT-4o                        0.91                    GPT-4o           0.02                   GPT-4o        0.93                GPT-4o    0.04
 
-
-
-
                                                               Figure 2 Full-duplex interaction performance of Realtime-Venus.
-
 
          1           Introduction
          Natural interaction requires systems to interpret ongoing observations while deciding when and
@@ -258,7 +238,6 @@ interleaved multimodal data for cross-modal understanding and reasoning, while G
 2024) supports native speech interaction through end-to-end training across text, vision, and audio.
 Open models extend these capabilities: Baichuan-Omni-1.5 (Li et al., 2025) combines multimodal
 
-
                                                    3
 understanding with end-to-end speech generation, and MiniCPM-o 2.6 (OpenBMB, 2025) sup-
 ports continuous audio–visual inputs and streaming speech through online modality processing and
@@ -330,7 +309,6 @@ Figure 3 summarizes the architecture.
                             Speech
                                                                                                                   Dispatch
 
-
                      Audio
                                       Realtime-Venus
                      Video                                                Capture
@@ -338,16 +316,10 @@ Figure 3 summarizes the architecture.
                      Text
              User                                                        Queued     Running   Completed   Delivering   Delivered
 
-
-
                                                                                                             User backends
                                            Text input                       Return                         LLM APIs · Agents
 
-
-
-
                      Figure 3 Realtime-Venus runtime: full-duplex interaction with asynchronous delegation.
-
 
 3.1     Dual-loop architecture
 Interaction loop. The frontend continuously processes incoming media, updates the session state,
@@ -368,12 +340,9 @@ tasks on demand over potentially longer durations. Their shared interface exchan
   1   (Realtime-Venus-Omni)
                                             Video & Audio Input
 
-
                                                                                                                                                                                                                                                                              • ••
       Proactively respond to
       key events in the video.      00:00                  00:05                  00:10                      00:15                      00:20                           00:25                          00:30                   00:35                   00:40
-
-
 
                                                                                   User                             Referee blows the whistle
                                              Realtime-Venus-Omni                                                                                                   Realtime-Venus-Omni
@@ -383,13 +352,9 @@ tasks on demand over potentially longer durations. Their shared interface exchan
                                                                                                                                                                    The game has started.
                                                                                     00:03                                                        00:16
 
-
-
-
       Delegate
   2   (Realtime-Venus-Omni)
                                             Video & Audio Input
-
 
                                                                                                                                                                                                                                             • • •
        Handle complex tasks
@@ -403,9 +368,6 @@ tasks on demand over potentially longer durations. Their shared interface exchan
                                                                                                                                                                                                                            限行时间为 7:00–20:00。
                                                                                              00:03-00:08                           00:08-00:10           Query external service...               00:10-00:15                                                          00:15-00:22
                                                                                                                                                                                      Waiting for result (5s)
-
-
-
 
   3   Audio-interruption                    Audio Input
                                                                                                                                User interruption
@@ -426,11 +388,7 @@ tasks on demand over potentially longer durations. Their shared interface exchan
                                                                                                                                                                                                                 hours before dinner and overnight rest.
                                                                                           00:01-00:05                                 00:05-00:13                                        00:13-00:15                                                                   00:15-00:30
 
-
-
-
                                                            Figure 4 Example interactions with Realtime-Venus.
-
 
 bounded by the request’s causal context and a prepared reply bound to the originating session,
 allowing asynchronous execution alongside live interaction, as illustrated in Figure 4.
@@ -472,14 +430,12 @@ prepared by the harness. Section 5 details task capture, capability execution, a
     Vision encoder      Audio encoder
                                                                           Audio encoder
 
-
                                                    2 Retrieve                          Who hands the plate to the chef?
                                 Query
 
                                                    Relevance                                     Novelty
     Model context
                                 Query              1       4          3            2             1               2
-
 
                                                                                                                      ❌
 
@@ -498,10 +454,7 @@ prepared by the harness. Section 5 details task capture, capability execution, a
                                                                                                           +
     Speech                                Recall
 
-
-
 Figure 5 Architecture of Realtime-Venus-Omni for audio-visual perception, full-duplex interaction, and asynchronous delegation.
-
 
 4     Model Design
 Realtime-Venus-Omni and Realtime-Venus-Audio are the omni-modal and audio-only stream-
@@ -521,7 +474,6 @@ Realtime-Venus-Omni encodes aligned visual and audio streams with SigLIP2 (Tscha
 ViT-based visual branch and processes only streaming audio. The projected features are consumed
 by a Qwen3-8B language backbone, whose generated text and hidden states condition discrete S3
 speech-token prediction. A streaming flow-matching decoder converts these tokens into waveform
-
 
                                                                 7
 chunks using reference audio from the system prompt (Du et al., 2024b).
@@ -570,7 +522,6 @@ on the initial relevance ranking and remain fixed during selection. The highest-
 are selected as historical evidence, aiming to preserve query-relevant information while reducing
 redundant visual content.
 
-
                                                  8
 Context reassembly. For each retrieved frame, the module retrieves its temporally adjacent audio
 segments and merges overlapping temporal intervals. The selected historical frames and their
@@ -587,42 +538,28 @@ conversational clock, as illustrated in Figure 6.
 
                                                                                                                         low-latency playback
 
-
                                                                                                                                    Speech Talker
-
 
                                                                                       LLM Decoder
 
-
                                                              Streaming
                                                              Whisper
-
-
-
 
                                                                Full-duplex interaction timeline
       User: Can you check the latest news right now and tell me whether there have been any major developments in the Israel ?
 
             Video Stream
 
-
-
             Audio Stream
 
-
-
            Assistant Status        LISTEN       LISTEN             LISTEN          SPEAK                                                                       SPEAK
-
 
                                                                                  I’ll check the latest reporting   <delegate> Search current reliable news sources for
          T Assistant Stream
                                                                                  and compare the accounts.         developments today in Israel and Gaza talks. </delegate>
 
-
            Background Stream                                                                                                                   <backend> Talks show limited progress over Hamas
                                                                                                                                                disarmament and Israeli withdrawal…</backend>
-
-
 
                      Figure 6 Unified stream serialization for concurrent perception, speech generation, and delegation.
 
@@ -752,7 +689,6 @@ Audio
                 Speech-only duplex                        100k      full-duplex interaction and interruption handling
                 Delegate                                  90k       audio delegation
 
-
 By modality, the video group constitutes approximately 70% of the corpus and is consumed
 exclusively by Realtime-Venus-Omni, whereas the audio group accounts for approximately 30%
 and is shared by Realtime-Venus-Omni and Realtime-Venus-Audio. Offline understanding
@@ -783,9 +719,6 @@ fail to decode or exceed the length budget are discarded during preprocessing an
 training. Only the Thinker is updated. The acoustic decoder, which synthesizes audible speech from
 Thinker hidden states, remains fixed and is excluded from the training objective.
 
-
-
-
                                                           12
 5      Harness Design
 Realtime-Venus-Harness connects full-duplex interaction to models and tools for asynchronous
@@ -815,16 +748,11 @@ delivery, while foreground perception and interaction continue independently.
                                                                 User-defined
                          Create Work
 
-
-
                                                                                                                          Playback ACK
 
     Work state              Queued                            Running                       Completed      Delivering     Delivered
 
-
-
                   Figure 7 Architecture of Realtime-Venus-Harness for asynchronous task execution and result delivery.
-
 
 5.1      Causal task capture
 The frontend specifies an objective through the private span <delegate> qi </delegate>. The
@@ -933,16 +861,11 @@ retaining the interaction structure and delegation annotations specified by the 
 Temporal alignment and materialization. Audio, video, text, and system actions are mapped to
 a common monotonic session clock. Each event records its source, temporal span, conversational
 
-
                                                 15
 2026/9/12 10:52                                                                                                                                                                                                    intrust-data-pipeline.svg
 
-
-
-
         Full-Duplex and Delegate Data Pipeline
            1    Scenario and interaction planning                                                                                             2      Paralinguistic and acoustic realization                                        3      Temporal alignment and data materialization
-
 
           Scenario seed                                              Interaction plan                                                     Speech and scene                                                                          Aligned session                                                          Quality control
 
@@ -957,9 +880,6 @@ a common monotonic session clock. Each event records its source, temporal span, 
                                                                                                                                                                                                                                           audio           video             text   actions
             setting       participants      goal      lang              speaker        addressee           floor            intent                paralinguistic                background audio          audio + video
 
-
-
-
           Shared session clock                                                                                                                                                        USER               ASSISTANT             BACKGROUND AUDIO                   VIDEO
                                          00:00                                                00:02                                   00:04                                                  00:06                                      00:08                              00:10        Model-specific data
                                                                                                           Backchannel                               Other-directed                                          Interruption                             Correction
@@ -973,12 +893,8 @@ a common monotonic session clock. Each event records its source, temporal span, 
                             VIDEO
                                                                                                                                                                                                                                                                                               RT-Venus-Audio                    RT-Venus-Omni
 
-
                                                                                                                                                                                                                                                                                              SHARED SUPERVISION
            Duplex behavior                                                                           Conversational control                   Delegate behavior                                                                                      Execution management                        Full-duplex control targets      Delegate supervision
-
-
-
 
                       ▶                          ··              ↘                         Ⅱ                            ↺                                                   ⇉                                              ↔                                      ↺
                                                                                                                                                                                                                                                                                              ≈72,200                           ≈1,600 h
@@ -991,11 +907,7 @@ a common monotonic session clock. Each event records its source, temporal span, 
                                                                                                                                                                                                                                                                                              ≈36,100                           ≈36,100
                                                                                                                                                                                                                                                                                              Chinese sessions                  English sessions
 
-
-
-
                                                                                                                                      Figure 8 Full-duplex data pipeline.
-
 
        function, intended addressee, and associated system behavior. The aligned session preserves overlap
        intervals, response boundaries, and the portion of assistant output affected by an interaction event.
@@ -1023,7 +935,6 @@ file:///Users/shikexin/Documents/Codex/2026-09-07/new-chat/outputs/intrust-data-
        and triggers replanning. Tool-dependent requests pair immediate feedback with asynchronous exe-
        cution. Each trajectory connects observable context, interaction control, computation management,
        and execution outcomes on a shared timeline.
-
 
                                                                                                                                                                                         16
 7     Evaluation Protocol
@@ -1069,7 +980,6 @@ calls, penalizing missed and extra calls. Argument accuracy measures the semanti
 function arguments. Pass@1 is the proportion of episodes in which all expected tools are called, no
 extra calls are made, and every call has correct arguments. We report these metrics as percentages.
 Full-duplex delegation. We evaluate delegation decisions using an internally constructed delegate
-
 
                                                    17
 benchmark. It includes omni and audio-only input modes with different levels of difficulty. Its tasks
@@ -1120,9 +1030,6 @@ Realtime-Venus-Omni         9B     70.2         64.7         46.2        29.0   
 Notes. StreamingBench, OVO-Bench, WorldSense, Daily-Omni, OmniVideoBench, and LVOmniBench report accuracy. ProactiveVideoQA reports
 PAUC and OmniPro reports probe-mode accuracy. All scores are shown on a 0–100 scale; offline models are shown for reference.
 
-
-
-
                                                                18
 The offline baselines are InternVL3.5 (Wang et al., 2025b), Qwen3-VL (Bai et al., 2025), Qwen3.5 (Qwen
 Team, 2026), Qwen3-Omni (Xu et al., 2025b), video-SALMONN 2+ (Tang et al., 2025), AV-
@@ -1160,7 +1067,6 @@ in several settings as well.
  Realtime-Venus-Omni                    35.48      42.91     41.18      47.84       46.63     49.53      52.89      57.14
    + memory                             36.36      43.10     47.06      48.71       48.31     50.47      53.29      61.90
 
-
 Effect of memory. Memory augmentation consistently improves Realtime-Venus-Omni across the
 evaluated duration ranges. In particular, accuracy increases by 5.88 percentage points on the 60–90-
 minute subset of LVOmniBench and by 4.76 points on the 40–60-minute subset of LongVideoBench,
@@ -1170,9 +1076,6 @@ CGBench and 5.89 points on the 60–90-minute LVOmniBench subset. The gains are 
 across all evaluated bins for Realtime-Venus-Omni, whereas MiniCPM-o 4.5 shows a decrease
 in the shorter LongVideoBench bin and no change in the longer bin. Thus, the benefit of memory
 augmentation depends on the backbone and evaluation setting.
-
-
-
 
                                                             19
 7.4     Speech results
@@ -1199,7 +1102,6 @@ MiniCPM-o 4.5                      9B             76.9                  60.0    
 Realtime-Venus-Omni                9B             76.9                  62.0                  65.2                  64.6
 Realtime-Venus-Audio               9B             78.0                  63.2                  65.6                  66.0
 
-
 Task-dependent performance. Realtime-Venus-Audio achieves the highest scores among the
 compared models on MMAU and MMAU-Pro. On MMAR, it ranks second behind Qwen3-Omni. On
 MMSU, Qwen3-Omni and Fun-Audio-Chat score higher. These results indicate that the interaction-
@@ -1223,8 +1125,6 @@ MiniCPM-o 4.5                      9B              4.81                  81.0   
 
 Realtime-Venus-Omni                9B              4.75                  83.3                 73.6                  67.5
 Realtime-Venus-Audio               9B              4.81                  83.8                 75.7                  67.8
-
-
 
                                                               20
 Knowledge coverage. Realtime-Venus-Audio ties MiniCPM-o 4.5 for the highest AlpacaEval
@@ -1260,8 +1160,6 @@ Notes. Arrows indicate the preferred direction of each metric.
 ∗ Results are taken directly from the original Full-Duplex-Bench v1.5 paper (Lin et al., 2026b).
 † Results for Joy-Duplex and Gemini 3.1 Live are taken from the JoyAI-Talker paper (Bai et al., 2026).
 
-
-
 Interruption–continuation trade-off. Table 6 distinguishes overlaps requiring a new response
 from those requiring continued speech. Realtime-Venus-Audio achieves the highest continuation
 rates for user backchannels and background speech, and ranks second to Realtime-Venus-Omni
@@ -1279,7 +1177,6 @@ The tool-use baselines comprise the cascaded system, Gemini 2.5 Live (Google, 20
 ini 3.1 Live, Grok (xAI, 2025), Ultravox (Quigley, 2025), GPT-Realtime (OpenAI, 2025), and
 NemotronLabs VoiceChat-11B (NVIDIA, 2026).
 
-
                                                                        21
                            Table 7 Full-Duplex-Bench v3 tool-use results (%). Higher is better for all metrics.
 
@@ -1294,7 +1191,6 @@ NemotronLabs VoiceChat-11B                                     82.5%            
 Realtime-Venus-Omni                                            86.0%                             53.1%                              43.0%
 Realtime-Venus-Audio                                           82.0%                             52.2%                              42.0%
 Notes. Tool selection denotes F1. Pass@1 requires all expected tool calls, no extra calls, and correct arguments for every call.
-
 
 Selection versus task completion. Both frontends remain below GPT-Realtime in argument
 accuracy and complete-episode success. Realtime-Venus-Audio achieves 52.2% argument ac-
@@ -1328,7 +1224,6 @@ delegation. The routine interaction category reports non-delegation specificity,
 reliably it avoids unnecessary delegation. The reasoning category reports routing accuracy within
 the mixed category. These metrics jointly characterize delegation decision accuracy and distinguish
 missed delegation from unnecessary delegation.
-
 
                                                                          22
 Results. Table 8 reports the performance of Realtime-Venus-Omni and Realtime-Venus-Audio
@@ -1371,9 +1266,6 @@ longer interactions, retaining relevant information and tracking evolving user i
 investigate more complex and diverse tasks that require multi-step reasoning, coordinated tool
 use, and asynchronous execution, with particular attention to managing concurrent operations and
 recovering from delayed or failed tool calls.
-
-
-
 
                                                                            23
 References
@@ -1421,9 +1313,6 @@ Omar Khattab and Matei Zaharia. Colbert: Efficient and effective passage search 
  2020.
 Sonal Kumar, Šimon Sedláček, Vaibhavi Lokegaonkar, et al. MMAU-Pro: A challenging and comprehensive benchmark for holistic
   evaluation of audio general intelligence. arXiv preprint arXiv:2508.13992, 2025. URL https://arxiv.org/abs/2508.13992.
-
-
-
 
                                                               24
 Caorui Li, Yu Chen, Yiyan Ji, et al. OmniVideoBench: Towards audio-visual understanding evaluation for omni MLLMs. In
@@ -1474,9 +1363,6 @@ Changli Tang, Yixuan Li, Yudong Yang, et al. video-SALMONN 2: Caption-enhanced a
 Keda Tao, Yuhua Zheng, Jia Xu, et al. LVOmniBench: Pioneering long audio-video understanding evaluation for omnimodal LLMs.
   arXiv preprint arXiv:2603.19217, 2026. URL https://arxiv.org/abs/2603.19217.
 
-
-
-
                                                               25
 Tongyi Fun Team, Qian Chen, Luyao Cheng, et al. Fun-Audio-Chat technical report. arXiv preprint arXiv:2512.20156, 2025. doi:
   10.48550/arXiv.2512.20156. URL https://arxiv.org/abs/2512.20156.
@@ -1525,9 +1411,6 @@ Ruixiang Zhao, Jie Yang, Zijie Xin, et al. OmniPro: A comprehensive benchmark fo
   arXiv preprint arXiv:2605.18577, 2026. URL https://arxiv.org/abs/2605.18577.
 Ziwei Zhou, Rui Wang, Zuxuan Wu, et al. Daily-Omni: Towards audio-visual reasoning with temporal alignment across modalities.
   arXiv preprint arXiv:2505.17862, 2025. URL https://arxiv.org/abs/2505.17862.
-
-
-
 
                                                                26
 Appendix
@@ -1578,8 +1461,6 @@ name in reverse alphabetical order.
    † Corresponding authors: Jian Liu and Yuge Huang ({rex.lj, huangyuge.hyg}@antgroup.com);
 
      Junliang Xing and Yuntao Wang ({jlxing, yuntaowang}@tsinghua.edu.cn).
-
-
 
                                                                        27
   ..
@@ -1633,8 +1514,6 @@ The example shows the full delegate cycle of Section 5 within a continuous video
  {"role": "user", "content": "</unit><unit>\n<image>\n<audio>"}
  {"role": "assistant", "content": "<|speak|>号7在五<|chunk_eos|>"}
 
-
-
                                                28
  {"role": "user", "content": "</unit><unit>\n<image>\n<audio>"}
  {"role": "assistant", "content": "<|speak|>环路以内道路<|chunk_eos|>"}
@@ -1654,8 +1533,4 @@ span dispatches the task to the Harness and the turn closes with <|turn_eos|>, s
 to listening while the backend executes. When the <backend> result re-enters the session, the model
 re-presents it in chunked spoken form within the same conversational timeline.
 
-
-
-
                                                    29
-

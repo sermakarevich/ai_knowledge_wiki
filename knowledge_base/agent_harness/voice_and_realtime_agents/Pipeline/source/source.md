@@ -43,7 +43,6 @@ open Stripe test mode, submit A2P 10DLC, and verify carrier forwarding
 (`docs/forwarding.md`). Those four are business/legal or require live
 credentials this environment doesn't have — no code blocks them.
 
-
 ## package.json
 
 ```
@@ -79,4 +78,3 @@ credentials this environment doesn't have — no code blocks them.
 - README.md (~31 lines)
 - supabase/ (dir, 7 files, ~254 lines)
 - tsconfig.base.json (~14 lines)
-

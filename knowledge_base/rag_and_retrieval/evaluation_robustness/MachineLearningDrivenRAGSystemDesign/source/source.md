@@ -7,7 +7,6 @@ Tool: pdftotext
 
                                                Machine Learning-Driven RAG System Design
 
-
                                         Anastasia Orlova1 , Nina Gubina1 , Aleksei Dmitrenko1 , Arsen Sarkisyan1 , Nikita Vetoshkin1 ,
                                              Anastasiia Gorbunova1 , Ivan Dubrovsky2 , Julia Razlivina1 , Bogdan Neterebskii1 ,
                                                                             Andrei Dmitrenko1,3
@@ -16,15 +15,11 @@ Tool: pdftotext
                                                               2
                                                                 NSS Lab, AI Institute, ITMO University, St. Petersburg, Russia
 
-
-
-
 arXiv:2611.36150v2 [cs.AI] 2 Dec 2026
                                                                               3
                                                                                 D ONE AG, Zurich, Switzerland
 
                                                                               andrei.dmitrenko@d-one.ai
-
 
                                                                                            Abstract
                                                   Retrieval-Augmented Generation (RAG) has become a standard approach for
@@ -50,7 +45,6 @@ arXiv:2611.36150v2 [cs.AI] 2 Dec 2026
                                                   to +0.09 in key retrieval and generation evaluation metrics. Together, these results
                                                   demonstrate that RAG design spaces are structured, transferable, and efficiently
                                                   optimizable via surrogate modeling.
-
 
                                         1    Introduction
                                         Retrieval-Augmented Generation (RAG) has become a standard paradigm for open-domain question
@@ -122,7 +116,6 @@ These works primarily focus on dataset construction and end-to-end performance e
 RAG configuration as fixed or tuned heuristically. As a result, the question of whether effective RAG
 configurations generalize across different domains has not been systematically studied. We address
 
-
                                                    2
 this gap directly, showing that surrogate models trained on one chemical domain can guide effective
 RAG optimization in another.
@@ -142,7 +135,6 @@ to RAG configuration spaces for interpretable analysis of parameter interactions
 optimization. In this work, we treat RAG performance as a learnable function of configuration
 parameters, enabling systematic analysis of interaction effects, efficient optimization without repeated
 pipeline evaluations, and transfer of configuration knowledge across domains.
-
 
 3   Experimental Framework
 
@@ -182,7 +174,6 @@ configuration is evaluated on 50 selected questions within a domain using the fo
 
        • Retrieval metrics: Golden DOI Recall measures whether at least one relevant document is
          retrieved, while Golden DOI MRR reflects how highly the correct document is ranked.
-
 
                                                    3
        • Generation metrics: These metrics assess similarity between the generated and reference
@@ -242,7 +233,6 @@ Given the strong predictive performance of the surrogate models (R2 ≥ 0.84 acr
 metrics; Table 9), we treat their learned representations as reliable proxies for the true RAG configu-
 ration space and apply SHAP-IQ [43] to analyze the contribution of individual RAG parameters and
 
-
                                                    4
  A. Chemistry Benchmark                                    D. Corpus-Level Features                                     F. Surrogate Modeling
                                                                                    #1       #N
@@ -295,15 +285,12 @@ ration space and apply SHAP-IQ [43] to analyze the contribution of individual RA
                                                                CN                                   ...            NZ              vs Best grid          ↑ / ↓
    scientific_fact_recall                                                                                                 config       config
 
-
-
 Figure 1: End-to-end pipeline for modeling and optimizing the RAG design space. Starting from
 a multi-domain chemistry benchmark (A), we define a combinatorial RAG configuration space
 (B) and perform large-scale RAG evaluations (E) to construct configuration–performance datasets.
 Each configuration is assessed using multiple quality metrics (C). We augment experiments with
 corpus-level features (D) and use the resulting datasets to train surrogate models (F), which are further
 used to guide RAG optimization (G).
-
 
 their higher-order interactions. As shown in Figure 2B, the overall density of feature interactions and
 the distribution of importance across parameters vary: e.g., in OA the interaction network is relatively
@@ -330,19 +317,12 @@ corpus characteristics, suggesting that insights from one domain can inform RAG 
 We additionally asses the robustness of these interpretations to changes in the RAG configuration
 space (see Appendix G). Extending the set of generation models to include Qwen3-8B reveals that
 
-
                                                                                         5
 A. Domain Corpus-Level Analysis                                      /    OA         MC       NZ
                                       Statistical                                     Structural                                Linguistic                      Embedding
                                                                                                                                                                                                     PCA
 
-
-
-
  Normalized value
-
-
-
 
 B. RAG Parameters Importance                                   /    Pairwise Interactions:          negative         positive   / Main Effects:      negative     positive
 
@@ -366,8 +346,6 @@ OA                                                                              
                                     zerank-1                                                              zerank-1                                                                      gpt-oss-20b
                                                                                                                                                                              zerank-1
 
-
-
 Figure 2: The analysis of the RAG configuration space across three chemistry domains. (A) Compari-
 son of corpus characteristics across three domains: structural, linguistic, embeddings and statistical
 features are each compressed via PCA into a single aggregate score, enabling compact cross-domain
@@ -375,7 +353,6 @@ comparison. (B) Feature interaction networks reveal both domain-specific structu
 patterns: while OA exhibits a denser interaction graph and MC/NZ are more concentrated around
 a few dominant parameters, key components—particularly language model and retrieval-related
 parameters—consistently emerge as central across all domains.
-
 
 the direction of certain feature contributions remains relatively stable, while their magnitudes and
 interaction patterns are more sensitive to the composition of the configuration space. These findings
@@ -403,7 +380,6 @@ dataset, we incorporate PCA-compressed corpus-level features to provide the mode
 representation of domain characteristics, enabling it to distinguish and adapt to different data distribu-
 tions. As shown in Figure 4, when augmented with a complete source domain dataset, as little as 10%
 
-
                                                                                                                6
 Table 1: Out-of-domain generalization of surrogate models measured by R2 scores across RAG
 performance metrics. All standard deviations are < 0.01. Golden DOI Recall and Scientific Fact
@@ -420,8 +396,6 @@ NZ
          MC         0.76           0.64           0.70          0.77          0.61              0.90
 OA
          NZ         0.43           0.10           0.56          0.76          0.43              0.73
-
-
 
 of the target domain’s data (∼ 65 real RAG experiments) is sufficient to achieve strong predictive
 performance with R2 > 0.8 across all metrics for certain domain pairs (MC+NZ, OA+NZ). This is
@@ -468,14 +442,10 @@ all metrics for all three domains and transfer settings. Interestingly, some con
 minor improvements for the two target metrics, while delivering +0.08 for Cosine Similarity, +0.09
 for ROUGE-L Recall, and +0.06 for Golden DOI MRR (see more examples of such configurations
 
-
                                                    7
                                      Base    In-domain       Augmented   Out-of-domain
 
       OA                                MC                                               NZ
-
-
-
 
 Figure 3: RAG configuration optimization results across three domains (OA, MC, NZ). Each subplot
 shows configurations from the original grid search plotted by mean retrieval metrics (Golden DOI
@@ -486,7 +456,6 @@ domain transfer. Across all domains and settings, the identified configurations 
 near the Pareto front of the original grid search, demonstrating that surrogate-guided optimization
 reliably discovers high-performing configurations across both retrieval and generation metrics.
 
-
 in Appendix H). Such cases highlight the practical utility of the surrogate-guided optimization,
 since the two optimization targets serve as reliable proxies for overall RAG performance. Notably,
 Optuna completes 1 surrogate-guided trial in ∼ 0.03 seconds in contrast to approximately 30 minutes
@@ -496,7 +465,6 @@ surrogate-guided optimization also makes more effective use of a limited real RA
 budget. This is demonstrated by its comparison with the random-search baseline, where it achieves
 a 100% win rate across all three domains, compared to 10–30% for random search under the same
 simulated evaluation budget (see Appendix H.3 for details).
-
 
 5     Discussion
 
@@ -522,7 +490,6 @@ Another insight that can be derived from the feature importance analysis is that
 that are widely considered to be impactful for RAG appear to have a rather modest contribution. In
 SHAP-IQ plots, we observed that for some domains, reranking strategies or hybrid search modes
 consistently exhibit low or no main effects. This suggests that engineering effort directed at these
-
 
                                                          8
 components may yield limited returns and that practitioners would be better served by focusing on
@@ -584,7 +551,6 @@ or dynamic context selection.
 Beyond the contributions of this work, surrogate-based RAG design raises a number of interesting
 questions that warrant further investigation. First, broader validation across a larger and more diverse
 
-
                                                     9
 set of domains — both within chemistry and beyond — is needed to confirm the generality of
 the observed patterns. Second, an important open question concerns the deployment of surrogate
@@ -639,7 +605,6 @@ References
      generation (rag) models for open domain question answering. Transactions of the Association
      for Computational Linguistics, 11:1–17, 2023.
 
-
                                                  10
  [7] Matan Orbach, Ohad Eytan, Benjamin Sznajder, Ariel Gera, Odellia Boni, Yoav Kantor, Gal
      Bloch, Omri Levy, Hadas Abraham, Nitzan Barzilay, et al. An analysis of hyper-parameter
@@ -691,7 +656,6 @@ References
      over scientific papers. In Proceedings of the 2024 Conference on Empirical Methods in Natural
      Language Processing, pages 20908–20923, 2024.
 
-
                                                 11
 [21] Tim Baumgärtner, Ted Briscoe, and Iryna Gurevych. Peerqa: A scientific question answering
      dataset from peer reviews. In Proceedings of the 2025 Conference of the Nations of the Americas
@@ -742,7 +706,6 @@ References
      for adaptive retrieval-augmented generation through question complexity. In Proceedings of the
      31st International Conference on Computational Linguistics, pages 3248–3254, 2025.
 
-
                                                 12
 [36] Soyeong Jeong, Jinheon Baek, Sukmin Cho, Sung Ju Hwang, and Jong C Park. Adaptive-rag:
      Learning to adapt retrieval-augmented large language models through question complexity. In
@@ -792,14 +755,10 @@ References
 [52] OpenRouter. OpenRouter: Api documentation. Online documentation. Accessed November
      2026.
 
-
                                                 13
 [53] Ollama. Ollama: Run large language models locally. Software. Accessed November 2026.
 [54] Jason Priem, Heather Piwowar, and Richard Orr. Openalex: A fully-open index of scholarly
      works, authors, venues, institutions, and concepts. arXiv preprint arXiv:2205.01833, 2022.
-
-
-
 
                                               14
 A     RAG System
@@ -831,8 +790,6 @@ and their roles.
                                                           LLMs; model selected by price or throughput
  LLM Generation (local)      Ollama [53]                  Local open-weight inference server
 
-
-
 A.2   Document Ingestion and Preprocessing
 
 Articles are ingested from PDF files referenced by a CSV manifest containing document metadata
@@ -861,7 +818,6 @@ chunks are indexed in a Meilisearch [41] full-text search engine to enable lexic
 scientific figures are encoded with an OpenCLIP ViT-B/32 vision-language model (512-dimensional
 vectors) [42] and stored in a separate image table, also with an HNSW index. Binary artifacts (original
 PDFs and image files) are persisted in an S3-compatible object store (MinIO [46]). A hash-based
-
 
                                                   15
 change-detection mechanism enables incremental reprocessing, so only modified or newly added
@@ -919,7 +875,6 @@ Two generation backends are supported and are interchangeable via configuration:
          • OpenRouter: Cloud-based API gateway providing access to a broad model catalog with
            configurable selection by price or throughput.
 
-
                                                     16
                   Table 3: Inference configurations of the locally hosted LLMs.
 
@@ -932,7 +887,6 @@ Two generation backends are supported and are interchangeable via configuration:
             Max tokens               Unlimited             Unlimited        Unlimited
             Quantization             Q4_K_M                Q4_K_M           Q4_K_M
             Thinking mode            Disabled               Enabled          Enabled
-
 
 In this study, we report experiments using three locally hosted LLMs served via Ollama: Mistral-
 Small-3.2-24B, GPT-OSS-20B, and Qwen-3-8B. The models were used with their default inference
@@ -978,7 +932,6 @@ The system requires dedicated GPU hardware due to local LLM inference via Ollama
 recommended configuration for reproducing the experiments is summarized below. Only one LLM is
 loaded at a time, so VRAM requirements are determined by the largest model in use. Embedding
 
-
                                                  17
 (JinaEmbV3) and reranking (Jina Reranker M0) are served via external APIs and do not contribute to
 local VRAM usage. Hardware requirements are summarized in Table 5.
@@ -995,9 +948,6 @@ local VRAM usage. Hardware requirements are summarized in Table 5.
                                   ized services
  Storage          100 GB SSD      Raw PDFs, extracted images (MinIO), PostgreSQL data and
                                   HNSW indexes, and Meilisearch index
-
-
-
 
                                                18
 B     SPECTRA
@@ -1055,7 +1005,6 @@ extraction to multi-turn dialogue.
       4. Comparison. Entities extracted from separate sources must be compared quantitatively or
          qualitatively. Tests parallel retrieval and comparative reasoning.
 
-
                                                    19
       5. Aggregation (Set Query). All entities satisfying a condition must be collected from across
          the corpus. Tests retrieval completeness and aggregation.
@@ -1095,9 +1044,6 @@ number.
       5. Aggregation      49.1            17.4                41.9               4.2        167
       6. Multi-turn       42.2            29.5                31.8               6.4        701
       Total               42.0            31.3                32.0              7.9         2007
-
-
-
 
                                                   20
 C     Corpus-Level Features
@@ -1156,7 +1102,6 @@ and supplementary material. This feature captures the internal segmentation of s
 
 References. We compute the average number of bibliography entries detected in the references
 section of each document. This provides a proxy for article type and scientific context density.
-
 
                                                    21
 C.3   Linguistic Features
@@ -1218,7 +1163,6 @@ using an elbow criterion based on the inertia curve.
 Cluster Separation. For the selected clustering, we report the silhouette score when at least two
 clusters are present. This statistic measures how well separated the inferred semantic groups are.
 
-
                                                 22
 D     Evaluation Metrics
 We evaluate the performance of the selected RAG system configurations using a suite of deterministic
@@ -1273,9 +1217,6 @@ Semantic and Lexical Completeness
          of semantic alignment, capturing overall similarity in meaning but being less sensitive to
          fine-grained factual correctness.
 
-
-
-
                                                   23
 E    ML Pipeline
 Data Processing Raw experimental tables containing RAG configuration parameters and evaluation
@@ -1324,9 +1265,6 @@ seeds, and the pipeline reports mean and standard deviation of train and test RM
                                        min_samples_leaf          1, 2
                                        max_features              sqrt, 1.0
 
-
-
-
                                                   24
 F     Surrogate Modeling Results
 In-domain. Following the pipeline described in Appendix E, for each of the three domains, we
@@ -1341,7 +1279,6 @@ Train dataset   Best model    BERTScore     Cosine        Golden      Golden    
 MC              LightGBM         0.89         0.87            0.92      0.97        0.86         0.94
 NZ              XGBoost          0.97         0.95            0.97      0.99        0.96         0.97
 OA              CatBoost         0.84         0.84            0.91      0.96        0.85         0.95
-
 
 Since a random train/test split may place highly similar configurations in both sets, resulting in
 optimistic estimates of generalization due to interpolation between neighboring configurations, we
@@ -1374,8 +1311,6 @@ MC          sparse_k            0.87        0.82             0.87      0.86     
 NZ          sparse_k            0.95        0.92             0.88      0.85         0.90         0.95
            chunk_size           0.93        0.88             0.95      0.97         0.90         0.94
 
-
-
 Augmented cross-domain transfer. To enable the surrogate to generalize across domains, we
 augment the RAG configuration features with PCA-compressed corpus-level descriptors that provide
 the model with a compact representation of domain characteristics. We train a LightGBM model
@@ -1385,18 +1320,12 @@ default hyperparameters is used across all runs to ensure comparability. The res
 pairs are shown in Figure 4, with the minimum fraction of target-domain data required to achieve
 R2 > 0.8 across all metrics highlighted for each pair.
 
-
-
-
                                                         25
 Figure 4: Augmented cross-domain transfer performance across all domain pairs. Each subplot
 shows R2 as a function of the fraction of target-domain data added to a full source-domain training
 set, evaluated separately for each RAG evaluation metric. The dashed vertical and horizontal lines
 intersect at the minimum fraction of target-domain data required to achieve R2 > 0.8 across all
 metrics.
-
-
-
 
                                                 26
 G         Impact of Configuration Space Changes on Surrogate Model
@@ -1419,33 +1348,20 @@ MC                       LightGBM                     0.85                    0.
 NZ                       XGBoost                      0.94                    0.80                      0.97                  0.98                    0.91                       0.95
 OA                       CatBoost                     0.79                    0.75                      0.92                  0.95                    0.80                       0.92
 
-
 Pairwise Interactions:        negative         positive   / Main Effects:     negative      positive
 
 OA                                                               MC                                                               NZ
                            dense-search                                                     dense-search                                                     dense-search
               hybrid-search              sparse-k                              hybrid-search              sparse-k                            hybrid-search                sparse-k
 
-
      sparse-search                              dense-k              sparse-search                                dense-k              sparse-search                              dense-k
-
-
-
 
  jina-reranker-m0                                   chunk-size    jina-reranker-m0                                   chunk-size   jina-reranker-m0                                    chunk-size
 
-
-
-
       no-reranker                              qwen3-8b                no-reranker                                qwen3-8b              no-reranker                              qwen3-8b
-
-
 
                 zerank-1           mistral-small3.2                              zerank-1              mistral-small3.2                          zerank-1            mistral-small3.2
                            gpt-oss-20b                                                      gpt-oss-20b                                                      gpt-oss-20b
-
-
-
 
 Figure 5: SHAP-IQ feature interaction networks for the extended RAG configuration space across
 three chemistry domains (OA, MC, and NZ). The extended space includes Qwen-3-8B as an additional
@@ -1464,9 +1380,6 @@ magnitudes and interactions are more sensitive to the composition of the configu
 surrogate-based analysis can uncover persistent dependencies among RAG parameters, although
 quantitative importance estimates should be interpreted in the context of the specific design space
 considered.
-
-
-
 
                                                                                                27
 H     RAG Parameter Optimization
@@ -1513,8 +1426,6 @@ parameters dense_k and sparse_k are jointly active only in the hybrid retrieval 
                     llm_model              {gpt-oss-20b, mistral-small3.2}
                     Total configurations   61,152
 
-
-
 H.2   Results
 
 The obtained configurations for each datasets pair and optimization setup, as well as the deltas
@@ -1527,7 +1438,6 @@ indicate improvement over the baseline. The reported configurations were selecte
 the surrogate-predicted objective, and therefore small negative deltas after validation are expected
 due to surrogate prediction errors and the presence of several near-optimal configurations with very
 similar performance.
-
 
                                                     28
 Table 13: In-domain optimization results for OA domain, reported as deltas between the performance
@@ -1564,9 +1474,6 @@ OA       top-5      mode      sparse_k: 17                  -0,007   +0,002   +0
                               llm_model: mistral-small3.2
                               chunk_overlap: 150
 
-
-
-
 H.3   Comparison with Random Search
 
 To assess the effectiveness of in-domain surrogate-guided optimization relative to uninformed config-
@@ -1593,7 +1500,6 @@ all three domains under the same real RAG evaluations budget. Random search achi
 of 30%, 30%, and 10% for OA, MC, and NZ, respectively, whereas surrogate-guided optimization
 achieves 100% across all domains. The surrogate-guided approach also yields higher average values
 for both target metrics, demonstrating its advantage over random configuration selection.
-
 
                                                       29
 Table 14: In-domain optimization results for MC domain, reported as deltas between the performance
@@ -1630,8 +1536,6 @@ MC       top-5      mode      sparse_k: 20                  -0,028   0,000    +0
                               llm_model: mistral-small3.2
                               chunk_overlap: 350
 
-
-
 H.4   Human Study of Optimized Configurations
 
 To complement the automatic evaluation metrics, we qualitatively inspected some representative QA
@@ -1640,9 +1544,6 @@ As shown in Table 20, the optimized configurations correctly recovered scientifi
 missed by the baseline RAG system, including numerical values, confidence intervals, and compound
 identities. In some cases, neither configuration produced a fully correct answer, but the optimized
 system yielded responses closer to the reference answer.
-
-
-
 
                                                       30
 Table 15: In-domain optimization results for NZ domain, reported as deltas between the performance
@@ -1678,9 +1579,6 @@ NZ       top-5      mode      sparse_k: 20                  +0,010   -0,001   -0
          NZ                   reranker: zerank-1
                               llm_model: mistral-small3.2
                               chunk_overlap: 200
-
-
-
 
                                                       31
 Table 16: In-domain optimization results for OA, MC, and NZ domains. Here, surrogate model
@@ -1732,9 +1630,6 @@ NZ       top-5      mode      sparse_k: 16                  +0,010   0,000    +0
          NZ                   reranker: zerank-1
                               llm_model: mistral-small3.2
                               chunk_overlap: 200
-
-
-
 
                                                       32
 Table 17: Augmented domain transfer optimization results for OA, MC, and NZ domains. Each
@@ -1793,9 +1688,6 @@ MC+                NZ                    reranker: zerank-1
 10% NZ                                   llm_model: mistral-small3.2
                                          chunk_overlap: 300
 
-
-
-
                                                            33
 Table 18: Out-of-domain transfer optimization results for OA, MC, and NZ domains. Each row
 reports the delta between the performance of an identified configuration and a baseline from the
@@ -1818,9 +1710,6 @@ OA+                 all                  reranker: zerank-1
 100%                                     llm_model: mistral-small3.2
 MC                                       chunk_overlap: 250
 
-
-
-
 Table 19: Comparison of surrogate-guided optimization and random search across three chemistry
 domains under an equal 10 of ten real RAG evaluations per run. Results are reported as mean ±
 standard deviation.
@@ -1834,9 +1723,6 @@ standard deviation.
                    Random Search                   10              0.85 ± 0.04                    0.89 ± 0.12
        NZ
                    Surrogate-guided               100              0.90 ± 0.00                    0.98 ± 0.00
-
-
-
 
 Table 20: Qualitative comparison of baseline and optimized RAG answers on questions from the OA
 domain.
@@ -1852,9 +1738,6 @@ domain.
  µg/mL
  MIC values of vancomycin             Both 2 µg/mL              Vancomycin > 256            Vancomycin 1 µg/mL;
  and linezolid                                                  µg/mL                       linezolid 2 µg/mL
-
-
-
 
                                                            34
 NeurIPS Paper Checklist
@@ -1911,7 +1794,6 @@ domain.
        Question: For each theoretical result, does the paper provide the full set of assumptions and
        a complete (and correct) proof?
 
-
                                                   35
   Answer: [N/A]
   Justification: The paper does not include theoretical results.
@@ -1967,7 +1849,6 @@ domain.
             to have some path to reproducing or verifying the results.
 5. Open access to data and code
 
-
                                            36
    Question: Does the paper provide open access to the data and code, with sufficient instruc-
    tions to faithfully reproduce the main experimental results, as described in supplemental
@@ -2021,7 +1902,6 @@ domain.
       • The method for calculating the error bars should be explained (closed form formula,
         call to a library function, bootstrap, etc.)
 
-
                                             37
         • The assumptions made should be given (e.g., Normally distributed errors).
         • It should be clear whether the error bar is the standard deviation or the standard error
@@ -2074,7 +1954,6 @@ domain.
         • The answer [N/A] means that there is no societal impact of the work performed.
         • If the authors answer [N/A] or [No], they should explain why their work has no societal
           impact or why the paper does not address societal impact.
-
 
                                               38
        • Examples of negative societal impacts include potential malicious or unintended uses
@@ -2132,7 +2011,6 @@ domain.
           has curated licenses for some datasets. Their licensing guide can help determine the
           license of a dataset.
 
-
                                              39
       • For existing datasets that are re-packaged, both the original license and the license of
         the derived asset (if it has changed) should be provided.
@@ -2186,7 +2064,6 @@ domain.
         and locations, and we expect authors to adhere to the NeurIPS Code of Ethics and the
         guidelines for their institution.
 
-
                                             40
        • For initial submissions, do not include any information that would break anonymity (if
           applicable), such as the institution conducting the review.
@@ -2204,8 +2081,4 @@ domain.
        • Please refer to our LLM policy in the NeurIPS handbook for what should or should not
           be described.
 
-
-
-
                                            41
-

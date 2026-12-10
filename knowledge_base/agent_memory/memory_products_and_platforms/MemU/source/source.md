@@ -31,8 +31,6 @@ Commit: 2c050bc9681a4c0aff1af211a000e73d14f33356
 
 memU is a lightweight, agent-driven memory system that gives users a shared LLM wiki across sessions, agents, and devices. It automatically distills your own reusable skills from your agent history. Its core memory logic is only 500 lines — compact enough to inspect, understand, and adapt.
 
-
-
 ## Quick start
 
 memU works with Codex, Claude Code, Cursor, OpenClaw, Hermes, WorkBuddy, Cola, pi, and more. See [Host adapters](#host-adapters-memory-for-desktop-coding-agents).
@@ -43,8 +41,6 @@ Get your API key from [memu.so](https://memu.so), then send this message to your
 
 > Read [https://memu.pro/SKILL.md](https://memu.pro/SKILL.md), follow its instructions to install and configure memU, API Key is memu_•••••••••(get Api Key from memu.so).
 
-
-
 ## Agent support
 
 This matrix lists the currently tested memU integrations by operating system.
@@ -52,8 +48,6 @@ This matrix lists the currently tested memU integrations by operating system.
 - **Memorize** — capture useful session knowledge through a scheduled background task and turn it into reusable memory.
 - **Retrieve** — bring relevant memory into a future task.
 - **⚠️** — supported with an important limitation; see the user note.
-
-
 
 ### macOS
 
@@ -68,8 +62,6 @@ This matrix lists the currently tested memU integrations by operating system.
 | Hermes Agent | — | ✅ | ✅ | |
 | WorkBuddy | — | ✅ | ✅ | |
 
-
-
 ### Windows
 
 | Agent | Mode | Memorize | Retrieve | User note |
@@ -83,8 +75,6 @@ This matrix lists the currently tested memU integrations by operating system.
 | Hermes Agent | — | ✅ | ⚠️ | Use a memU version with Windows `HERMES_HOME` support; older versions may retrieve from the wrong files. |
 | WorkBuddy | — | ✅ | ✅ | With Hy3, retrieval may fail. Retry with another model if this happens. |
 
-
-
 ### Linux
 
 | Agent | Mode | Memorize | Retrieve | User note |
@@ -94,8 +84,6 @@ This matrix lists the currently tested memU integrations by operating system.
 | OpenClaw | 4.23 / 7.1 | ✅ | ✅ | |
 
 Support status reflects the current release and may change as host integrations evolve.
-
-
 
 ## Automatic skill extraction
 
@@ -112,8 +100,6 @@ Once the scheduled bridging task is installed, memU can turn useful agent histor
 
 The judgment and synthesis stay inside the agent. `MemoryService` makes no LLM or chat calls; it stores, embeds, and retrieves the skill Markdown the agent prepared.
 
-
-
 ## Self-hosted
 
 **Private · Single-device · Embedding key required**
@@ -122,8 +108,6 @@ To run memU locally with your own storage and embedding provider, send this mess
 
 > Read [https://raw.githubusercontent.com/NevaMind-AI/MemU/main/SKILL.md](https://raw.githubusercontent.com/NevaMind-AI/MemU/main/SKILL.md) and follow it to install memU.
 
-
-
 ## Uninstall
 
 To uninstall memU, send this message to your agent:
@@ -131,8 +115,6 @@ To uninstall memU, send this message to your agent:
 > Read [https://memu.pro/SKILL.md](https://memu.pro/SKILL.md) and follow its instructions to uninstall memU.
 
 By default, uninstalling removes the host integration and tooling while keeping your memory store and `~/.memu/config.env`, so a later reinstall can resume where you left off. Memory is erased only when you explicitly ask for it.
-
-
 
 ## Host adapters: memory for desktop coding agents
 
@@ -165,16 +147,12 @@ mode, and a live retrieval.
 
 Adding another host means implementing one `TranscriptSource` (where its session logs live, how its records are shaped) plus a `HostSpec`-sized CLI — the pipeline, verbs, and instruction text are shared.
 
-
-
 ## Developer integration
 
 Applications that already own their conversation history can use `memu memorize`
 to prepare self-evolve jobs from 1–10 completed sessions for one external agent and
 commit the resulting memory, skill, and resource changes. See [Developer integration](docs/developer.md) for the
 canonical input contract and the complete prepare → agent → commit workflow.
-
-
 
 ## CLI
 
@@ -184,7 +162,6 @@ Once installed, your agent retrieves relevant memory automatically before answer
 
 ```bash
 memu-codex retrieve "What should I remember about this project?"
-
 
 # or: memu-claude-code / memu-cursor / memu-openclaw / memu-hermes / memu-workbuddy / memu-cola / memu-pi / memu-agent
 ```
@@ -196,8 +173,6 @@ pip install memu-cli         # library + memu + memu-codex CLIs
 npx memu-cli --help          # CLI via npm launcher (engine: PyPI package memu-cli)
 uvx --from memu-cli memu     # CLI via uv, no install
 ```
-
-
 
 ## Configuration
 
@@ -217,8 +192,6 @@ For Local / self-hosted installations, every CLI flag has a matching variable:
 
 Run `<binary> doctor` to display the resolved mode and verify the same retrieval
 path the host uses.
-
-
 
 ### Storage backends
 
@@ -461,4 +434,3 @@ per-file-ignores =
 - src/ (dir, 157 files, ~21008 lines)
 - tests/ (dir, 36 files, ~9877 lines)
 - uv.lock (~1389 lines)
-

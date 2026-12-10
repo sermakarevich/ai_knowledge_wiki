@@ -15,17 +15,12 @@ Topic: rag_and_retrieval
                                                             David R. Cheriton School of Computer Science, University of Waterloo
                                                               {luyug, callan}@cs.cmu.edu, {x93ma, jimmylin}@uwaterloo.ca
 
-
-
                                                                   Abstract                               pre-training (Izacard et al., 2021; Gao and Callan,
                                                                                                          2021; Lu et al., 2021; Gao and Callan, 2022; Liu
                                                  While dense retrieval has been shown effec-             and Shao, 2022) have been proposed to improve the
                                                  tive and efficient across tasks and languages,
                                                                                                          effectiveness of supervised dense retrieval models.
                                                  it remains difficult to create effective fully
-
-
-
 
 arXiv:2212.10496v1 [cs.IR] 20 Dec 2022
                                                  zero-shot dense retrieval systems when no rel-             On the other hand, zero-shot dense retrieval still
@@ -95,12 +90,8 @@ question in detail
 
                                              instruction   query              generated document        real document
 
-
-
-
 Figure 1: An illustration of the HyDE model. Documents snippets are shown. HyDE serves all types of queries
 without changing the underlying GPT-3 and Contriever/mContriever models.
-
 
 to human intent to follow instructions.                                   sets, covering tasks like Web Search, Question
    With these ingredients, we propose to                                  Answering, Fact Verification and languages like
@@ -303,7 +294,6 @@ data.
                 ContrieverFT     94.7       97.7       40.7         65.6    54.1         49.2
 
  Table 2: Low resource tasks from BEIR. Best performing w/o relevance and overall system(s) are marked bold.
-
 
 both precision-oriented and recall metrics. While             4.3   Low Resource Retrieval
 unsupervised Contriever can underperform the
@@ -625,12 +615,10 @@ A.1.1    Web Search
     Question: [QUESTION]
     Passage:
 
-
 A.1.2    SciFact
     Please write a scientific paper passage to support/refute the claim
     Claim: [Claim]
     Passage:
-
 
 A.1.3    Arguana
 
@@ -638,12 +626,10 @@ A.1.3    Arguana
     Passage: [PASSAGE]
     Counter Argument:
 
-
 A.1.4    TREC-COVID
     Please write a scientific paper passage to answer the question
     Question: [QUESTION]
     Passage:
-
 
 A.1.5    FiQA
 
@@ -651,23 +637,19 @@ A.1.5    FiQA
     Question: [QUESTION]
     Passage:
 
-
 A.1.6    DBPedia-Entity
 
     Please write a passage to answer the question.
     Question: [QUESTION]
     Passage:
 
-
 A.1.7    TREC-NEWS
     Please write a news passage about the topic.
     Topic: [TOPIC]
     Passage:
-
 
 A.1.8    Mr.TyDi
 
     Please write a passage in Swahili/Korean/Japanese/Bengali to answer the question in detail.
     Question: [QUESTION]
     Passage:
-

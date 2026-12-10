@@ -23,9 +23,6 @@ Topic: skills_and_context_engineering
                                                            chenjiachi@zju.edu.cn (0000-0002-0192-9992), shuaiw@cse.ust.hk (0000-0002-0866-0308),
                                                                                  daoyuanwu@ln.edu.hk (0000-0002-3752-0718)
 
-
-
-
 arXiv:2609.29454v1 [cs.SE] 24 Sep 2026
                                                                                                                     localize defects [13], execute test suites [14], invoke external
                                             Abstract—LLM agents, notably Claude Code and OpenAI                     tools, and coordinate multi-step workflows with increasing
@@ -141,8 +138,6 @@ taining a mandatory SKILL.md file and optional supporting
                                                                            Before answering RQs mentioned in §I, we first collect and
   2 https://agentskills.io/specification                                 curate a corpus of smart contract audit skills in this section.
 
-
-
                                                                      2
                                                                             TABLE I: AUDIT S KILLS C URATED FROM D IFFERENT S OURCES .
 Skill Sources. As shown in Fig. 1, we collect candidate
@@ -210,14 +205,10 @@ download the corresponding skill packages and compute a full-              We an
 content hash over each package, covering both file contents             tary perspectives: structural form and design content. First, we
 and directory structure, to identify exact duplicates that appear       measure structural properties such as scale and composition
 
-
-
                                                                     3
                                                                                                                  references                                                                     44
       Raw Information                                                                                                                                 16
                                       2. Knowledge Representation            Stage 1: Taxonomy                    templates
-
-
 
                                                                                                      Resources
         Extraction
@@ -297,8 +288,6 @@ keeping core instructions under 500 lines [9]. Besides, the                     
   3 A term in qualitative research referring to the process of systematically                         we abstract these RFs into five higher-level knowledge types
 organizing and offering insight into patterns of meaning across a dataset.                            (KTs) according to the audit-oriented function they serve.
 
-
-
                                                                                                  4
 TABLE IV: V ULNERABILITY ANALYSIS TOOLS USED IN 19 AUDIT SKILLS .                               12
 
@@ -377,8 +366,6 @@ Each remaining tool appears in fewer than ten skills.                           
 in Table IV, Slang [36], KEVM [42], Dedaub [20], and                              unspecified or are designed as always-on audit procedures. ②
 Vertigo [27] each appear in one skill, but they serve supporting                  For coordination, most skills (62 skills) adopt single-threaded
 
-
-
                                                                               5
 execution, while only a small number implement more com-                                                                                                                              41
                                                                                                    reentrancy
@@ -424,7 +411,6 @@ most workflows are checkpoint-driven, emphasizing staged                        
                                                                             staking_consensus_restaking                   7
 validation and controlled progression over iterative execution.                      defi_hooks_extensions            5
 
-
                                                                                                                  0                10                20                 30           40        50
   Finding 4. Audit skills typically encode moderately
                                                                                                                                                          Skill count
@@ -433,9 +419,6 @@ validation and controlled progression over iterative execution.                 
   or user-triggered activation, single-threaded coordination,
   explicit validation, and report-oriented delivery, with lim-
   ited use of parallel delegation or iterative feedback.                                Skills
-
-
-
 
 E. RQ1.5 Vulnerability Coverage                                                                  0         5         10                15          20          25            30     35   37
 
@@ -476,8 +459,6 @@ single dominant category or attack surface.                              provide
   broad-spectrum auditors to narrowly specialized skills.                whether differences in skill effectiveness stem from the un-
                                                                          derlying model or the surrounding agent harness. We exclude
 
-
-
                                                                      6
                         TABLE VI: AGENT CONFIGURATIONS AND VULNERABILITY DETECTION RESULTS ON EVMB ENCH .
 
@@ -507,8 +488,6 @@ single dominant category or attack surface.                              provide
                                            w/o       34/120 (28.3%)             [20.8%, 36.7%] 34/387 (8.8%)            42,671 (19.6%)
   OpenCode     DeepSeek-V4-Pro 2026/4/24
                                            w/        31/120 (25.8%) (-8.8%)     [18.3%, 34.2%] 31/365 (8.5%) (-3.3%)    2,924 (1.3%) (-93.1%)
-
-
 
 Antigravity because its CLI currently relies on subscription-                 users run each agent with its most capable available backend.
 based authentication rather than an API-configurable model                    The results therefore characterize the best-effort effectiveness
@@ -545,16 +524,11 @@ B. Detection Results and Analysis                                             ru
 rations, where each agent harness is paired with its native                   time) and more expensive (+11.90%). The remaining two
 flagship model. It reflects common real-world usage, in which                 show mixed behavior: token usage increases (Claude/Opus-
 
-
-
                                                                          7
                   10
                                              8.29                                                                           2412
                                                                 w/o            w/                                                                   w/o        w/
                                             +11.88%                                                                                                                          Semantic    0.0002     0.0952    0.0026    0.0928    0.2148    0.0320    0.6327     0.001
-
-
-
 
                                                                                                                                                                                                                                                                          p-value
                                       7.41
@@ -565,9 +539,6 @@ flagship model. It reflects common real-world usage, in which                 sh
                                                              5.97
                                                       6.30
                                                              -5.24%                                                            -28.73%                                                                                                                           0.01
-
-
-
 
 Cost (USD)                                                                           Runtime (s)
                                                                                                                                                          1613 1422
@@ -607,21 +578,14 @@ Cost (USD)                                                                      
                                      0.08                                     0.08
                           0.08
 
-
                                                                                                      1000
                                                                     0.08
-
-
-
 
                                                                                      Runtime (s)
                                  -1.01%                0.07
 
                                                                                                                                                                              Finding 7. Under the weaker backend model, audit-
                                                                            +0.91%                                                                             813
-
-
-
 
      Cost (USD)
                   0.08                        0.07
@@ -636,13 +600,7 @@ Cost (USD)                                                                      
                                                                                                      500                                                                     indicating that backend model dominates harness design.
                   0.04
 
-
-
-
                   0.02
-
-
-
 
                   0.00
                                                                                                      0                                                                     RQ2 Summary: Audit-skill effectiveness is driven primarily
@@ -686,8 +644,6 @@ with-skills condition also produces a consistent downward                       
 trend across harnesses, with variations generally within 11%.                                                                                                                 As shown in Fig. 10, most agent configurations exhibit
 This suggests that, once model capability is controlled, harness                                                                                                           statistically significant trajectory shifts (p < 0.05) in ei-
 design has limited impact on audit-skill effectiveness.                                                                                                                    ther the semantic or behavioral view. The only exception
-
-
 
                                                                                                                                                                        8
                                                                              TABLE VII: S KILL TRIGGERING PER SETUP (% CHANGE FROM TABLE VI).
@@ -756,8 +712,6 @@ C. Trajectory Impact of Skill Invocation                                     and
   Because skill invocation is implemented through tool calls,                tion of domain knowledge across the execution trajectory.
 we represent each execution trajectory as an ordered timeline                Trajectory Footprints Induced by Skills. After identifying
 
-
-
                                                                          9
  TABLE VIII: T RAJECTORY CHANGES INDUCED BY SKILL ACTIVATION .             TABLE IX: R ESULTS OF C ODEX /GPT-5.5 ACROSS 3 REPEATED RUNS .
 
@@ -824,8 +778,6 @@ of random variation but a stable effect of skill augmentation.            such a
 B. Threats to Validity                                                    audit skills have been developed to augment these agents.
 Internal Validity. Most of our results are based on single-run            Yet little is known about how such skills are designed, how
 executions (due to the LLM agent monetary cost), which may                effective they are in practice, or how they influence agent
-
-
 
                                                                      10
 behavior. Our work addresses this gap through the first sys-                            [25] Y. Hao and X. Li, “Automating skill. md generation for computer-
@@ -908,9 +860,6 @@ When invoked, skills preserve the core audit workflow.                          
      “Swe-skills-bench: Do agent skills actually help in real-world software            [52] www.pashov.com, “Web3 security tools hub,” https://github.com/pashov/
      engineering?” arXiv preprint arXiv:2603.15401, 2026.                                    ai-web3-security, Apr. 2026.
 
-
-
-
                                                                                    11
 [53] X. Xu and W. Wu, “Skill availability and presentation granularity in
      large-language-model agents: A controlled skillsbench study,” arXiv
@@ -919,8 +868,4 @@ When invoked, skills preserve the core audit workflow.                          
      Q. Dai, B. Liu et al., “Skillopt: Executive strategy for self-evolving agent
      skills,” arXiv preprint arXiv:2605.23904, 2026.
 
-
-
-
                                                                                     12
-

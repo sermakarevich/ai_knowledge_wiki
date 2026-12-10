@@ -13,14 +13,10 @@ Topic: skills_and_context_engineering
                                                                                  1
                                                                                      University of Technology Sydney | 2 CSIRO Data61
 
-
                                          Abstract—Agentic systems increasingly rely on reusable proce-          or policies enabling an agent to achieve a class of goals
                                          dural capabilities, a.k.a., agentic skills, to execute long-horizon    under recurring conditions. Skills differ from tools (atomic
                                          workflows reliably. These capabilities are callable modules that       primitives with fixed interfaces), plans (one-time reason-
                                          package procedural knowledge with explicit applicability con-          ing scaffolds), and episodic memories (stored observations)
-
-
-
 
 arXiv:2602.20867v1 [cs.CR] 24 Feb 2026
                                          ditions, execution policies, termination criteria, and reusable        in that they are simultaneously executable, reusable, and
@@ -143,8 +139,6 @@ compose (callers do not know when to resume); removing              that and kno
    Agentic skill      Procedural module
                                                  with termination            correctness, safety         DAG, recursive                 provenance
 
-
-
 Prompt templates. Prompt templates are static text frag-                       points on average, while self-generated skills degrade per-
 ments injected into the context window [27]. They lack                         formance by 1.3 pp, encoding incorrect or overly specific
 applicability conditions, termination logic, and callable in-                  heuristics. Notably, a smaller model equipped with curated
@@ -199,7 +193,6 @@ curated skills raise agent pass rates by 16.2 percentage                       e
 Figure 2. The agentic skill lifecycle. Solid arrows indicate the primary forward path; dashed arrows indicate feedback loops for refinement and retirement.
 Each stage corresponds to a body of research surveyed in this paper.
 
-
 3.2. Corpus and Analysis                                                        model treats them as evolving system components shaped
                                                                                 by interaction, feedback, and deployment constraints. The
     The initial search yielded approximately 180 candidate                      lifecycle comprises seven stages, depicted in Fig.2:
@@ -244,7 +237,6 @@ retirement. Rather than viewing skills as static artifacts, this                
 TABLE 2. L IFECYCLE MAPPING : REPRESENTATIVE SYSTEMS AND THEIR PRIMARY CONTRIBUTIONS TO SKILL LIFECYCLE STAGES . “✓” = PRIMARY
                                                 FOCUS ; “ ∼ ” = PARTIAL COVERAGE .
 
-
                                                                                    n
                                                           over                                                 cuti       luat
                                                                      ice   Dist                      riev                     i on
@@ -272,8 +264,6 @@ retirement. Rather than viewing skills as static artifacts, this                
      MetaGPT [6]             Multi       Role assign       ∼        ∼          ✓             ✓       ✓         ✓          ∼              Code
  Generative Agents [46]      Social      Self-observe      ∼        ∼          ∼             ✓       ✓         ✓          ∼               NL
       Eureka [47]           Robotics    Reward search      ✓        ✓          ✓             ∼       ✗         ✓          ✓              Code
-
-
 
 solution trajectory becomes a candidate skill. DEPS [37]           from GPT-4 into smaller models through supervised fine-
 discovers skills through plan decomposition: a high-level          tuning, producing agents with internalized skills. Fire-
@@ -388,8 +378,6 @@ data summaries (name, description, trigger conditions) that      enabling tradit
      Plugin / marketplace       OpenAI GPT Store, MCP                                 Ecosystem growth;          Supply-chain trust;      Malicious packages
  7                                                                Any (packaged)
      distribution               servers, ClawHub, npm/pip                             community contribution     version compat           (cf. ClawHavoc)
-
-
 
 skills also composed of function calls, imports, and control                         indexed by natural-language descriptions. CRADLE [40]
 flow. The limitation is brittleness: code skills break when                          extends this paradigm with explicit memory management,
@@ -588,8 +576,6 @@ encoding high-level intent (“fill in the departure field”) are   reliability
    Reflexion performs transient in-context refinement without persistent library updates; we classify it under Pattern-3 only.
  ‡
    Generative Agents’ behavioral patterns are closer to episodic memory than to skills as formally defined; included as an illustrative boundary case.
-
-
 
 human labor to create, test, and maintain, but the resulting                             sessions. DECKARD [48] combines language-guided world
 skills are grounded in domain expertise and can be audited                               models with embodied exploration, imagining and evaluat-
@@ -841,8 +827,6 @@ across the registry [60], while a separate Snyk audit found                     
  —       C -poisoning (cross-cutting)                                                                                                         Medium
                                          activation (affects P1, P4)                        predicates; input validation
 
-
-
 tacks propagated, and the ClawHub registry’s initial absence                   discovery. However, VirusTotal does not assess the se-
 of provenance signing, dependency auditing, or automated                       mantics of skill metadata.
 scanning enabled the 36.8% malicious-skill rate. Pattern-                    • C (applicability condition): Overbroad applicability pred-
@@ -950,8 +934,6 @@ stream workflows.                                                  rity +23.2 pp
     GAIA [74]           Multi          ✓                                         ✓                   General assistant capability
   AgentBench [75]       Multi          ✓             ∼            ∼              ✓                   Cross-environment performance
  AndroidWorld [76]     Mobile          ✓             ∼                                               Mobile interaction skills
-
-
 
 and mathematics +6.0 pp. This domain variance is consistent           addresses both: discovery and storage ensure availability,
 with the hypothesis that skills help most where the base              while practice, evaluation, and update ensure quality.
@@ -1317,4 +1299,3 @@ empirical platform studies. As skill marketplaces mature,               Transact
      for open-ended tasks in real computer environments,” in Advances
      in Neural Information Processing Systems (NeurIPS), 2024, datasets
      and Benchmarks track. arXiv:2404.07972.
-

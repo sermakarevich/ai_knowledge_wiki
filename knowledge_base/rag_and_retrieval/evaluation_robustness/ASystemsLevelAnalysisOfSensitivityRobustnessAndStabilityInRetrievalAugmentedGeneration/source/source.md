@@ -12,12 +12,8 @@ Topic: rag_and_retrieval
                                                                                        Independent Researcher
                                                                                 bharathreddymuthyam@gmail.com
 
-
                                          Abstract                                                                     This paper studies RAG as an empirical system under con-
                                                                                                                    trolled perturbations. We do not aim to introduce a new RAG
-
-
-
 
 arXiv:2606.28337v1 [cs.IR] 29 May 2026
                                          Retrieval-Augmented Generation (RAG) systems are often                    architecture or optimize for a leaderboard result. Instead, we
@@ -65,7 +61,6 @@ arXiv:2606.28337v1 [cs.IR] 29 May 2026
                                          and filtering can remove answer-bearing text before retrieval        configurations under a moderate noise condition.
                                          begins. These stages create a multi-step reliability problem • We decompose final answer errors into retrieval, packing,
                                          rather than a single model-accuracy problem.                         and generation failure modes.
-
 
                                                                                                                1
 2     Related Work                                               measurable effect, potentially influenced by the similarity be-
@@ -128,11 +123,9 @@ retrieval (Sun et al., 2025, 2026).                                  repeated ru
 Reranking is implemented using an embedding-based similar-           property of a RAG configuration and evaluates variance across
 ity signal. Under the tested conditions, reranking had limited       repeated seeded runs.
 
-
                                                                  2
 Figure 1: Pipeline architecture for the controlled RAG evaluation framework. The study separates preprocessing, retrieval, packing,
 generation, and failure analysis so final answer errors can be traced to pipeline stages.
-
 
 3 Methodology and Evaluation Frame- track preprocessing-induced failures separately from down-
                                     stream retrieval, packing, and generation failures. Under the
@@ -171,7 +164,6 @@ checks whether each answer-bearing example still has recover-            3.5   R
 able evidence. This validation is a deliberate evaluation-stage          The retrieval query concatenates the title and question:
 check: answer-bearing text can be fragmented across chunks
 or removed by filtering before retrieval begins. We therefore                                q = title + question.                   (2)
-
 
                                                                      3
   The title provides topic grounding for context-dependent                          Anchor    Chunk    top k      Rerank
@@ -236,7 +228,6 @@ retrieval failure rate =                                       , injection and s
                                          N
                                                            (4) reproducibility; Appendix D provides the pseudocode.
 
-
                                                                   4
         Group            Chunk      top k      Rerank   Noise
         A 80 k2 off           80       2        off      20
@@ -247,7 +238,6 @@ retrieval failure rate =                                       , injection and s
 Table 2: Stability configurations. Each group is repeated with three
 seeds.
 
-
                    Chunk size      Preserved    Lost
                        80            477        23
                        100           486        14
@@ -257,14 +247,12 @@ seeds.
 
     Table 3: Preprocessing-induced answer survival by chunk size.
 
-
 4.3     Stability Experiments
 The stability study contains 12 repeated-seed runs across four
 groups (Table 2). Each group is repeated with seeds 1, 2,
 and 3. Noise is fixed at 20% because it provides a moderate
 stress condition: strong enough to induce variability, but not
 so destructive that the pipeline collapses.
-
 
 5      Results
 5.1     Preprocessing Answer Survival                                           Figure 3: Baseline Hit@k increases with retrieval depth.
@@ -297,7 +285,6 @@ dence is usable for generation.                                            weake
 tonic pattern. Mean F1 peaked at top k=3 and then decreased                report retrieval and generation metrics separately and should
 at higher retrieval depths (Table 4; Figure 4). Table 5 highlights         avoid treating deeper retrieval as automatically better.
 
-
                                                                        5
       top k     Hit@k     Gold     EM       F1      Tokens
          2       0.726    0.699   0.455    0.510    242.3
@@ -307,19 +294,11 @@ at higher retrieval depths (Table 4; Figure 4). Table 5 highlights         avoid
 
        Table 4: Baseline means grouped by retrieval depth.
 
-
-
-
                                                                          Figure 5: Relationship between input token count and F1, supporting
                                                                          the context-overload interpretation.
 
-
-
-
 Figure 4: Baseline F1 shows non-monotonic behavior as retrieval
 depth increases.
-
-
 
 5.3 Configuration Tradeoffs Rather Than a Uni-
     versal Optimum
@@ -361,7 +340,6 @@ ance coverage and generation quality. Larger chunks reduce               tion. T
 preprocessing answer loss but can contribute to heavier con-             deployment, especially for applications where retrieval quality
 texts. These tradeoffs are the point of the sensitivity analysis.        may vary.
 
-
                                                                      6
                    Observation                             Chunk     top k        Rerank    Hit@k     Gold      EM        F1
                    Strong EM/F1 region                       120        3           off      0.790    0.766    0.496     0.556
@@ -373,7 +351,6 @@ texts. These tradeoffs are the point of the sensitivity analysis.        may var
 Table 5: Representative sensitivity configurations. The table emphasizes tradeoffs rather than presenting the full 32-run grid: retrieval-oriented
 metrics can be strongest in broader regimes, while generation quality can peak elsewhere.
 
-
        Noise     Hit@k     Gold      EM        F1      Ret. fail                    Group            EM       EM std      F1      F1 std
         10%      0.711     0.672    0.421     0.548      0.289                      A 80 k2 off      0.357    0.0058     0.456    0.0091
         20%      0.639     0.604    0.373     0.485      0.361                      B 80 k2 on       0.357    0.0058     0.456    0.0091
@@ -382,13 +359,7 @@ metrics can be strongest in broader regimes, while generation quality can peak e
       Table 6: Mean robustness metrics by retrieval noise level.
                                                                                   Table 7: Stability summary across three seeds per group.
 
-
-
-
        Figure 7: Retrieval failure increases as noise increases.              Figure 8: F1 standard deviation across repeated seeded runs.
-
-
-
 
 5.5     Stability Across Repeated Seeded Runs                               5.6    Multi-Stage Failure Analysis
 
@@ -410,7 +381,6 @@ poorly, and a higher-performing configuration can show greater an EM-zero result
 variability. This reinforces the paper’s tradeoff framing: config- retrieval. The first suggests retrieval or indexing issues; the
 urations differ across coverage, generation quality, robustness, second suggests context use, prompting, or model limitations.
 latency, and stability.                                            This distinction is central to diagnosing RAG behavior.
-
 
                                                                         7
 6     Discussion                                                         that improve retrieval coverage may reduce generation quality
@@ -475,7 +445,6 @@ configurations, increasing top k from 2 to 5 raised mean in-             model, 
 put tokens from 242.3 to 470.2 and mean latency from 1549.9              base. Results may differ with larger instruction-tuned models,
 ms to 2534.1 ms. These costs matter because the same settings            domain-specific retrievers, or stronger generators. Reranking is
 
-
                                                                      8
 embedding-based and uses a signal closely related to retrieval;     10.1609/aaai.v38i16.29728. URL https://ojs.aaai.
 a cross-encoder reranker or hybrid retriever may produce differ-    org/index.php/AAAI/article/view/29728.
@@ -539,7 +508,6 @@ Jiawei Chen, Hongyu Lin, Xianpei Han, and Le Sun. Bench- Pranav Rajpurkar, Jing 
    eration. In Proceedings of the AAAI Conference on Artificial hension of text. In Proceedings of the 2016 Conference on
    Intelligence, volume 38, pages 17754–17762, 2024. doi:       Empirical Methods in Natural Language Processing, pages
 
-
                                                               9
     2383–2392, Austin, Texas, 2016. Association for Compu- text reports the key mean and variance patterns directly.
     tational Linguistics. doi: 10.18653/v1/D16-1264. URL
@@ -589,8 +557,6 @@ Wenhui Wang, Furu Wei, Li Dong, Hangbo Bao, Nan Yang,
  In Advances in Neural Information Processing Systems, vol-
  ume 33, 2020.
 
-
-
 A      Compact Run Summary
 Table 8 reports representative configurations from the sensi-
 tivity and robustness experiments. The selected rows cover
@@ -599,11 +565,9 @@ a retrieval-generation mismatch case, and the 20% noise an-
 chors. The complete 44-run sensitivity and robustness table is
 provided in the supplementary material.
 
-
 B      Stability Group Summary
 Table 9 provides the group-level stability summary used in
 Section 5.4. The table is kept in the appendix because the main
-
 
                                                                   10
  Role                                       Run      Chunk        k     Rerank      Noise        Hit@k          Gold       EM      F1
@@ -618,9 +582,6 @@ Section 5.4. The table is kept in the appendix because the main
 
 Table 8: Representative sensitivity and robustness runs used to connect the appendix to the main-paper tradeoff analysis.
 
-
-
-
             Group            Chunk     k    Rerank    Noise           Seeds      EM           EM std       F1          F1 std
             A 80 k2 off        80      2      off       20             3         0.357        0.0058      0.456    0.0091
             B 80 k2 on         80      2      on        20             3         0.357        0.0058      0.456    0.0091
@@ -629,8 +590,4 @@ Table 8: Representative sensitivity and robustness runs used to connect the appe
 
                Table 9: Stability group summary from stability master group summary.csv.
 
-
-
-
                                                              11
-

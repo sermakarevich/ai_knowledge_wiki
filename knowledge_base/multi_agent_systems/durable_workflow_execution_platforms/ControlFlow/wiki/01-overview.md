@@ -79,12 +79,10 @@ pip install controlflow
 import controlflow as cf
 from pydantic import BaseModel
 
-
 class ResearchProposal(BaseModel):
     title: str
     abstract: str
     key_points: list[str]
-
 
 @cf.flow
 def research_proposal_flow():
@@ -103,7 +101,6 @@ def research_proposal_flow():
     )
 
     return proposal
-
 
 result = research_proposal_flow()
 

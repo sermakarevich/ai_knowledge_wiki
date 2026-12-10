@@ -12,17 +12,11 @@ Topic: multi_agent_systems
                                          Zahra Moslemi1 , Keerthi Koneru2 , Yen-Ting Lee3 , Sheethal Kumar2 , Ramesh Radhakrishnan2
                                          1 University of California, Irvine, 2 Center for Advanced AI, Accenture, 3 University of California, San Diego
 
-
-
-
                                          Enterprise back-office workflows require agentic systems that are auditable, policy-aligned, and op-
                                          erationally predictable, capabilities that generic multi-agent setups often fail to deliver. We present
                                          POLARIS (Policy-Aware LLM Agentic Reasoning for Integrated Systems), a governed orchestration
                                          framework that treats automation as typed plan synthesis and validated execution over LLM agents. A
                                          planner proposes structurally diverse, type-checked directed acyclic graphs (DAGs); a rubric-guided
-
-
-
 
 arXiv:2601.11816v1 [cs.AI] 16 Jan 2026
                                          reasoning module selects a single compliant plan; and execution is guarded by validator-gated checks, a
@@ -34,7 +28,6 @@ arXiv:2601.11816v1 [cs.AI] 16 Jan 2026
                                          POLARIS provides a methodological and benchmark reference for policy-aligned Agentic AI.
                                          Keywords: Agentic AI; Enterprise Automation; Back-Office Tasks; Benchmarks; Governance; Typed
                                          Planning; Evaluation
-
 
                                          1. Introduction
                                          Enterprise back-office automation (e.g., accounts payable, contract checks) imposes requirements
@@ -60,12 +53,9 @@ arXiv:2601.11816v1 [cs.AI] 16 Jan 2026
                                          Applying these ideas in regulated settings is challenging: inputs are heterogeneous and legally
                                          constrained, and errors carry financial risk. Common stacks (a) pass untyped input/output (I/O) in
 
-
                                          Corresponding author(s): Keerthi Koneru (keerthi.koneru@accenture.com). All work was done during the authors’ tenure at Accenture.
                                          © 2026 Accenture. All rights reserved
                 POLARIS: Typed Planning and Governed Execution for Agentic AI in Back-Office Automation
-
-
 
 free-form messages, (b) treat plan generation as best-of- 𝑁 prompting without structural diversity
 guarantees, (c) lack compiled policy checks that gate side effects, and (d) don’t use past experience to
@@ -97,7 +87,6 @@ mechanisms. Section 5 presents empirical evaluations and benchmark comparisons, 
 concludes with implications for governed, auditable agentic automation and future benchmark
 development.
 
-
 2. Related Work
 LLM-based back-office automation spans general orchestration frameworks and domain-specific
 systems. ProAgent reframes Robotic Process Automation as Agentic Process Automation by having an
@@ -114,12 +103,8 @@ schema induction, and iterative extraction to handle layout drift in invoices an
 retrieval, and reflection that stabilize multi-step behaviors (Park et al., 2023).
 Benchmarks and evaluation. Recent evaluation efforts emphasize process-aware benchmarking
 
-
-
                                                                                                           2
                 POLARIS: Typed Planning and Governed Execution for Agentic AI in Back-Office Automation
-
-
 
 beyond final task success. AgentBench and AgentBoard introduce structured multi-environment
 evaluations with fine-grained analytical metrics for LLM agents (Liu et al., 2023; Ma et al., 2024),
@@ -139,13 +124,11 @@ shows how exemplar-guided exploration and continual learning improve long-horizo
 POLARIS unifies these strengths by enforcing typed planning, policy compliance, and bounded repair
 loops, establishing a governance layer critical for enterprise-grade auditability and reliability.
 
-
 3. Preliminaries
 We target document-centric enterprise workflows (e.g., invoice processing) where heterogeneous
 inputs—PDFs, emails, prompts, or API events—must yield decision-grade artifacts such as validated
 records, approvals, or audit reports. Let X denote raw inputs and 𝜏 ∈ T be the normalized task record
 summarizing the metadata and required fields.
-
 
 Typed agents and I/O contracts. POLARIS maintains a library A = { 𝐴1 , . . . , 𝐴𝑛 } of GPT-backed
 components, each specifying a capability description, typed I/O schemas, pre/postconditions, and
@@ -155,13 +138,11 @@ policy or risk tags (eligibility, side effects, segregation-of-duties). Agents a
 AnomalyDetection, RiskControl, APIAccess, Scheduler); and Reconciliation (Approval,
 ReportGenerator).
 
-
 Plans as typed DAGs. A plan 𝑝 is a directed acyclic graph 𝐺 𝑝 = (𝑉𝑝 , 𝐸 𝑝 ) of agent invocations whose
 edges are type-checked against declared I/O contracts. Feasibility requires: (i) input compatibility,
 (ii) compliance ordering (e.g., parse→validate→risk/approval), and (iii) adherence to concurrency
 limits. Execution follows completion-based semantics—nodes become eligible when all parents fin-
 ish—allowing safe fan-out and aggregation of partial evidence.
-
 
 Compliance and anomaly primitives. Policy checks detect unknown vendors, threshold breaches,
 and currency mismatches (Section 4.7). Anomalies use a robust vendor-wise score:
@@ -172,12 +153,8 @@ and currency mismatches (Section 4.7). Anomalies use a robust vendor-wise score:
 flagged if 𝑧MAD > 𝑘mad (default 3.5), with cohort/global fallback and date-sanity validation (Sec-
 tion 4.8). Additional details, agent role definitions, Table 6 appear in Appendix A.
 
-
                                                                                                           3
                 POLARIS: Typed Planning and Governed Execution for Agentic AI in Back-Office Automation
-
-
-
 
 Figure 1 | Overview of POLARIS orchestration with governed plan selection. Raw inputs (prompt-
 s/triggers/PDFs) are normalized by the InputNormalizerAgent. The CoAPlannerAgent pro-
@@ -189,7 +166,6 @@ RiskControl, APIAccess). Reconciliation Agents (Approval, ReportGenerator) produ
 decision-grade outputs (Structured Report, Approval/Decision Action, Inference/Alert Result). Dashed
 lines indicate data/control flow across stages. DSPy few-shot learning supplies planning priors.
 
-
 4. Method
 
 4.1. POLARIS Overview
@@ -198,7 +174,6 @@ POLARIS operationalizes the above as a plan–select–act loop over typed agent
 izes normalization, plan synthesis, reasoning-driven selection, guarded execution, and continuous
 feedback—each stage auditable and policy-aligned.
 
-
 4.2. (1) Normalization
 
 This stage converts heterogeneous input formats from the enterprise into a canonical JSON record, enabling
@@ -206,12 +181,8 @@ type verification and policy tagging for reproducible downstream execution.
 InputNormalizerAgent maps raw inputs 𝑥 ∈ X (files, free text, events) to a canonical task record
 𝜏 = 𝑓norm ( 𝑥 ) consumed by downstream agents. It handles diverse inputs (schedules, prompts, PDFs,
 
-
-
                                                                                                           4
                 POLARIS: Typed Planning and Governed Execution for Agentic AI in Back-Office Automation
-
-
 
 emails, API events), categorizes, and normalizes them for consistent downstream processing.
 Concretely, the agent is an Autogen ConversableAgent prompted with a strict JSON schema
@@ -232,7 +203,6 @@ of failure to recover a valid JSON, the agent returns a structured error payload
 response, enabling safe fallback or escalation without side effects. This normalization removes input
 heterogeneity before planning, ensuring reproducible type checks and policy attachment.
 
-
 4.3. (2) Candidate Plan Synthesis (CoAPlanner)
 
 Goal. Given a normalized task record 𝜏, the planner must propose a set of 𝐾 typed, feasible, and
@@ -244,14 +214,12 @@ where each 𝑝𝑘 is a directed acyclic graph (DAG) of agent invocations whose
 input/output (I/O) types and policy tags (Section 3). Plan synthesis is modeled as diversification
 under type constraints guided by model priors.
 
-
 Core reasoning steps. Internally, the CoAPlanner performs three sequential reasoning steps before
 generating candidate DAGs:
 
    • Interpret Task Intent: Derive the required outcome from the parsed task_type of 𝜏;
    • Select Required Agents: identify task-specific agents relevant to execution;
    • Sequence Agent Calls: order agents by dependencies and conditional triggers.
-
 
 Typed, constraint-guided generation. We view the planner as a conditional generator 𝐺𝜃 ( 𝑝 | 𝜏, E)
 on typed DAGs, where E is a small exemplar bank. Each draw 𝑝 ∼ 𝐺𝜃 must satisfy feasibility (type-
@@ -260,16 +228,12 @@ superfluous stages). Feasibility is enforced at generation by emitting node sign
 edge composition against I/O contracts; minimality is encouraged through a brevity prior in the
 planner’s scoring.
 
-
 Diversity as a first-class constraint. Rather than sample duplicates and prune, we **enforce
 diversity during generation.** Let ∼ denote an equivalence relation identifying DAGs with the same
 ordered “core chain” and dependency structure. The planner returns Π ( 𝜏) such that 𝑝𝑖 ≁ 𝑝 𝑗 for all 𝑖 ≠ 𝑗.
 
-
                                                                                                           5
                  POLARIS: Typed Planning and Governed Execution for Agentic AI in Back-Office Automation
-
-
 
 Practically, candidates must differ in agent set, edge structure, or stage ordering while maintaining
 type soundness. Formally, the planner solves:
@@ -278,9 +242,7 @@ type soundness. Formally, the planner solves:
                            Π (𝜏)
                                    𝑝∈ Π (𝜏)
 
-
 where 𝑠𝜃 is the planner’s internal plausibility score and F ( 𝜏) the feasible set.
-
 
 Domain priors via few-shot planning. To bias generation toward policy-consistent plans, we
 instantiate E (few-shot memory) using DSPy (Declarative Self-improving Python), which compiles
@@ -295,12 +257,10 @@ The Reasoner later evaluates these DSPy-guided candidates, ensuring that only ty
 DAGs advance. Thus DSPy supplies CoAPlanner with a structured prior narrowing the search space
 to high-quality, diverse, interpretable 𝐾 -plan proposals.
 
-
 Policy-aware invariants. Certain invariants are hard-coded: invoices with vendors must retrieve
 policy context before irreversible actions; “month-end” workflows must stage scheduling before report
 emission; and approval sinks must trail validation and risk control. These invariants restrict F ( 𝜏) to
 type- and policy-sound plans.
-
 
 4.4. (3) Reasoning-Based Selection (ReasoningAgent)
 
@@ -320,53 +280,34 @@ The four rubric terms are: (i) compliance: verifies admissible agents and contra
 while penalizing unsafe permutations; (iii) parsimony: prefers minimal non-redundant step sets;
 and (iv) prior: planner-assigned self-consistency score. Weights ( 𝑤1 , 𝑤2 , 𝑤3 ) are fixed in this work.
 
-
 Selector as a constrained reasoner. We instantiate the selector as a lightweight reasoning LLM that
 (a) evaluates rubric terms against the typed plan specification and (b) emits a structured decision: a
 plan index and a short justification. Using the normalized record, the candidates 𝐾 , and the rubric, it
 returns a JSON object containing chosen_index and reason.
 Plans that fail any hard constraint (policy or type) are discarded before scoring.
 
-
                                                                                                             6
                 POLARIS: Typed Planning and Governed Execution for Agentic AI in Back-Office Automation
 
-
-
-
                                                     Document
                                                      Parser
-
-
-
 
                             Policy                     Risk                      Anomaly
                             Check                     Check                       Check
                                                         Parallel
 
-
-
-
                                                     Approval
 
-
-
-
                                                       Report
-
-
-
 
 Figure 2 | Dependency-aware parallel scheduler. The scheduler converts the planner’s ordered list
 of agents into a DAG that enables safe parallelism. DocumentParser runs first; middle-stage checks
 run concurrently; sinks wait for all upstream checks.
 
-
 Reasoning-tuned LLMs improve constraint awareness, calibrated comparison, and structured output
 control. They maintain policy/order invariants, apply rubric ties rationally, and emit strict JSON
 enabling fail-fast rejection and auditable decisions. Importantly, the selector evaluates only among
 pre-validated candidates without altering types or adding actions.
-
 
 4.5. (4) Guarded Execution with a Dependency-Aware Scheduler
 
@@ -374,12 +315,10 @@ Given the selected plan 𝑝ˆ, the execution proceeds as a dependency graph wit
 semantics. The scheduler converts CoAPlanner’s ordered stages into a typed DAG and runs ready
 nodes in parallel while honoring dependencies (Figure 2).
 
-
 Execution model. We maintain a readiness set 𝑅 of nodes whose predecessors have been successfully
 completed. At each step, the scheduler dispatches all nodes in 𝑅 subject to resource limits; completions
 update downstream dependencies and refresh 𝑅.
 The resulting parallel execution pattern is shown in Figure 2.
-
 
 Dependency rules (enforced invariants).
 
@@ -387,12 +326,8 @@ Dependency rules (enforced invariants).
    • Middle parallelization: after parsing, independent checks (PolicyRetrieval, RiskControl,
      AnomalyDetector, RecordMatcher) run concurrently.
 
-
-
                                                                                                           7
                 POLARIS: Typed Planning and Governed Execution for Agentic AI in Back-Office Automation
-
-
 
 Algorithm 1 Validator-Gated Repair Loop (bounded)
 Require: normalized record 𝜏, parser 𝑃 , validator 𝑉 , threshold 𝜏𝑐 , budget 𝐿max
@@ -410,16 +345,13 @@ Require: normalized record 𝜏, parser 𝑃 , validator 𝑉 , threshold 𝜏�
 10: else
 11:     return Fallback(ˆ𝑧)                                                                 ⊲ safe path
 
-
    • Aggregate sinks last: Approval and ReportGenerator execute only after all upstream
      checks succeed.
-
 
 Dynamic prerequisites. Edges may be injected at runtime based on intermediate signals. For
 instance, if AnomalyDetector emits a high score, the scheduler adds a prerequisite edge to an
 ExtraVerification node; conversely, low risk may bypass optional reconciliation. These dynamic
 guards preserve safety while minimizing latency.
-
 
 4.6. (5) Validator-Gated Repair Loop
 
@@ -428,7 +360,6 @@ fields, mis-read dates/currencies, or drift under noisy scans. Executing brittle
 policy errors. We therefore insert a bounded, validator-gated repair loop to improve extractions before
 irreversible actions.
 
-
 Trigger. Let 𝑧ˆ be the parser output (fields with confidences), and 𝑉 (ˆ𝑧) denote validator checks
 (schema completeness, cross-field arithmetic, date logic, external consistency). The loop is entered if:
 (i) required field missing; or (ii) field confidence < 𝜏𝑐 ; or (iii) rule violation 𝑉 (ˆ𝑧) = fail.
@@ -436,23 +367,16 @@ Instead of re-parsing wholesale, we issue localized repair actions guided by val
 hints (zones for totals/dates/vendors), OCR/layout cues, schema prompts, and string normalization.
 Repairs are additive; only implicated fields are re-requested.
 
-
 Termination and guarantees. The loop runs for at most 𝐿max iterations (typically 2 ∼ 3) and
 terminates when 𝑉 (ˆ𝑧) = pass or the budget is exhausted. If it exits by budget, control escalates for
 human review or a safe lower-coverage path (no approvals, full audit trace).
-
 
 Scheduler integration. The repair loop lies in the critical path before mid-pipeline checks. After com-
 pletion, repaired fields seed the execution store, skipping redundant DocumentParser/DataValidator
 stages, and preserving parallelism downstream.
 
-
-
-
                                                                                                           8
                   POLARIS: Typed Planning and Governed Execution for Agentic AI in Back-Office Automation
-
-
 
           Table 1 | Extraction by scenario (required fields: invoice #, date, vendor, total).
 
@@ -463,14 +387,12 @@ stages, and preserving parallelism downstream.
           Compliant–Month-End Batch (CM)             40     34     0     2    4      1.0000     0.9444      0.9714
           TOTAL                                     160    121     7     4   28      0.9453     0.9680      0.9565
 
-
 4.7. (6) Policy Guardrails and Risk Control
 
 PolicyRetrieval queries a lightweight policy store keyed by vendor, sector and currency, returning (i)
 existence flag, (ii) matched vendor identity, and (iii) the vendor’s policy record (threshold, currency,
 terms). RiskControl compiles these clauses into executable checks and gates unsafe actions: hard
 violations halt; soft ones escalate with machine-readable justifications.
-
 
 Violation definition. Let 𝐸 ( 𝑣) denote the existence of the vendor 𝑣, 𝑎 ( 𝑖) the total invoice for the
 invoice 𝑖, 𝜏 ( 𝑣) the threshold for the vendor 𝑣, 𝑐 ( 𝑖) the inferred currency , and 𝑐∗ ( 𝑣) the policy currency
@@ -479,7 +401,6 @@ A violation occurs if any holds:
    1. Unknown vendor: ¬ 𝐸 ( 𝑣).
    2. Threshold breach (unapproved): 𝐸 ( 𝑣) ∧ 𝑎 ( 𝑖) > 𝜏 ( 𝑣) and no attached approval artifact.
    3. Currency mismatch: 𝐸 ( 𝑣) ∧ 𝑐 ( 𝑖) ≠ 𝑐∗ ( 𝑣).
-
 
 Evaluation. We summarize policy decisions by (TPV, FPV, FNV, TNV):
 
@@ -490,14 +411,12 @@ Evaluation. We summarize policy decisions by (TPV, FPV, FNV, TNV):
 
 We report precision/recall/F1 scores for policy compliance.
 
-
 Extending the policy layer. Beyond core checks, the layer supports: (i) duplicate detection (same
 (vendor, invoice_number) within a lookback window 𝑇 ); (ii) black/whitelists; (iii) graded risk scoring,
         Í
 𝑠 ( 𝑖) = 𝑘 𝑤𝑘 1{rule𝑘 ( 𝑖)} for tiered routing (auto-approve / review / block); and (iv) enforcement of
 provenance that requires PO, receiving, and approval artifacts. Missing provenance automatically
 registers as a violation.
-
 
 4.8. (7) Anomaly Detection and Handling
 
@@ -507,20 +426,13 @@ When vendor data are sparse (MAD𝑣 =0 or few points), we substitute cohort (se
 global statistics to avoid false spikes. Additionally, we apply date sanity rules: any issue/due/payment
 date strictly after “today” is anomalous.
 
-
-
-
                                                                                                                      9
                 POLARIS: Typed Planning and Governed Execution for Agentic AI in Back-Office Automation
-
-
-
 
 Figure 3 | Extraction performance by scenario for POLARIS. Grouped bars show Precision, Recall, and
 F1 across VU (Unknown Vendor), VL (Layout Drift/Noise), CC (Clean), and CM (Month-End). The plot
 highlights high recall under noise (VL) with a precision dip, and strong balance on clean/compliant
 settings.
-
 
 Routing playbook. A downstream playbook executes enrich → classify severity → route → act
 → close: (i) enrich with policy context and prior incidents; (ii) classify the severity; (iii) route to
@@ -528,7 +440,6 @@ APIAccess holds, ticketing, or human review; (iv) act (notify vendor, request ar
 re-checks); (v) close with a structured disposition. Outcomes refresh vendor/cohort baselines and
 dashboards, preventing drift. This design keeps anomaly detection statistically minimal (see Section 3)
 but operationally governed and auditable.
-
 
 4.9. (8) Outputs, Auditability, and Feedback
 
@@ -538,37 +449,28 @@ tionales tied to policy clauses and anomaly evidence; (iii) alerts and escalatio
 complete execution trace (selected DAG, per-node I/O, repair actions, and timing). These artifacts
 enable replay, independent verification, and seamless system ingestion.
 
-
 Auditability by construction. POLARIS logs traces and summaries—what plan ran, why it was
 chosen, what failed, and what was repaired. These logs update (i) planning priors (few-shot exemplars)
 and (ii) anomaly/policy baselines. Improvement is governed: exemplars, not opaque prompts, are
 updated, preserving predictability and reviewability.
-
 
 5. Evaluation and Benchmark Results
 We evaluate POLARIS as a benchmarking framework for governed Agentic AI in enterprise workflows,
 using (i) a controlled synthetic suite that stresses policy governance, anomaly handling, and scheduler
 behavior (in Table 2), and (ii) the SROIE benchmark for document-centric extraction.
 
-
-
-
                                                                                                           10
                                  POLARIS: Typed Planning and Governed Execution for Agentic AI in Back-Office Automation
-
-
 
                      POLARIS: Inputs/Outputs, DSPy Plan Trace, and Parse-Validate Loop (Synthetic Negative Scenario )
 
                    Input                           Planning (DSPy CoAPlanner Trace)                       Parse ↔ Validate Loop                                            Reconcillation and Outputs
-
 
                                                Plan 0 [DocumentParser → DataValidator →
                                                        PolicyRetrieval → Approval]                 DocumentParserAgent (OCR + layout)                                 PolicyRetrievalAgent STATUS: Error
                                                  Rationale: Parse, validate, check policy,                                                                            Message: Missing/invalid output from
                                                                 approve.
                                                                                                                                                                              DocumentParserAgent
-
 
                                              Plan 1 [DocumentParser → AnomalyDetection →          DataValidatorAgent (schema + required
                                                        PolicyRetrieval → Approval]                               fields)
@@ -600,9 +502,6 @@ behavior (in Table 2), and (ii) the SROIE benchmark for document-centric extract
           department: Accounts }             Execution: DocumentParser → DataValidator →
                      }                                PolicyRetrieval → Approval
 
-
-
-
 Figure 4 | POLARIS: Inputs/Outputs, DSPy plan trace, and validator-gated repair loop (syn-
 thetic negative scenario VL). Left: a low-quality invoice is normalized by the InputNormalizer
 into a canonical JSON record. Middle–left: the CoAPlanner proposes multiple typed plans; the
@@ -613,13 +512,11 @@ validation passes or the attempt budget is exhausted. Right: reconciliation show
 error due to missing/invalid parsed fields; the ApprovalAgent returns approved: false with
 a structured rationale and final output object.
 
-
 Models. Unless otherwise stated, CoAPlanner is instantiated with GPT-4o (diversity-oriented plan
 synthesis under type constraints), while ReasoningAgent is a GPT-5 reasoning model configured
 for strict JSON output and fail-fast selection. This mirrors our design: open-ended planning with
 a high-throughput multimodal model, followed by compact, constraint-aware comparison with a
 reasoning-tuned model.
-
 
 5.1. Datasets and Simulation Design
 
@@ -627,7 +524,6 @@ Setup. All runs use the plan–select–act loop with 𝐾 =5 diversified plans,
 soningAgent selector, and the validator-gated repair loop with budget 𝐿max =3. Month-end jobs en-
 force Scheduler→ReportGenerator. Anomaly detection uses vendor-wise MAD baselines with
 𝑘mad =3.5 plus a strict future-date rule.
-
 
 5.2. Synthetic Results (40 Invoices)
 
@@ -640,13 +536,8 @@ under noise. Clean conditions perform as expected: CC yields high balance (preci
 0.936) and CM achieves perfect precision with slightly reduced recall (precision 1.000, recall 0.944).
 An end-to-end trace of a noisy run appears in Figure 4.
 
-
-
-
                                                                                                                                                                                                                   11
                 POLARIS: Typed Planning and Governed Execution for Agentic AI in Back-Office Automation
-
-
 
 Table 2 | Synthetic suite and labeling rules. Each scenario contains 10 invoices (40 total). Policy
 violation ground truth is vendor not found in policy DB. Anomaly ground truth uses a robust z-score
@@ -673,14 +564,11 @@ with MAD: | 𝑥 − median( 𝑋 )|/(1.4826 · MAD( 𝑋 )) > 𝑘mad ; we use 
                CM                 0        0        0        8              —            —            —
                TOTAL              9        2        2       15       0.8182       0.8182        0.8182
 
-
-
 Policy governance. Unknown-vendor violations (VU) are surfaced with high precision (Table 3);
 the residual recall loss in VL is attributable to upstream noise.
 For positive scenarios (CC, CM), no policy violations are present by design; thus, there are no
 positive cases to score and precision/recall/F1 are undefined. When violations exist (VU, VL),
 precision/recall/F1 are computed normally.
-
 
 Anomaly detection. Vendor-wise MAD baselines yield perfect precision and high recall overall
 (Table 4).
@@ -689,7 +577,6 @@ FN due to sparse vendor baselines; our MAD detector return to cohort/global stat
 precision with a small recall drop. VU shows no amount outliers by construction (policy, not statistical,
 violations), hence 0 for anomaly metrics while date checks remain active.
 
-
 5.3. SROIE (4-Field Extraction)
 
 We apply the same parser–validator pattern (contrast upscaling → OCR → LLM with validation
@@ -697,12 +584,8 @@ feedback). POLARIS attains strong overall extraction quality (Table 5).
 Across synthetic stress tests and SROIE, POLARIS translates typed planning, constrained selection, and
 bounded repair into decision-grade outputs with explicit lineage. Compared to point OCR+rules base-
 
-
-
                                                                                                              12
                 POLARIS: Typed Planning and Governed Execution for Agentic AI in Back-Office Automation
-
-
 
 Table 4 | Anomaly (MAD, 𝑘mad =3.5) and date checks. Metrics are undefined (—) where no positive
 cases exist.
@@ -724,7 +607,6 @@ cases exist.
 lines, we see higher recall under noise and precise policy/alarm signals, while preserving auditability
 and policy compliance by construction.
 
-
 5.4. Benchmark Implications
 
 The controlled synthetic suite introduced in this work provides an initial benchmark for evaluating
@@ -737,7 +619,6 @@ Future benchmarks may expand these dimensions with standardized governance metri
 agent reproducibility protocols, forming a baseline schema for comparing enterprise-grade Agentic AI
 systems.
 
-
 6. Conclusion
 Classical back-office automation relies on brittle point tools (OCR + rules) that lack end-to-end
 provenance; generic agent stacks provide flexibility but often blur interfaces and policy boundaries.
@@ -749,12 +630,8 @@ policy-aligned, valuable enterprise automation. Beyond its immediate performance
 introduces evaluation constructs—typed DAG lineage, governed selection logs, and validator repair
 traces—that can inform future benchmark design for reliable enterprise Agentic AI.
 
-
-
                                                                                                                13
                 POLARIS: Typed Planning and Governed Execution for Agentic AI in Back-Office Automation
-
-
 
 By formalizing each agentic stage as a verifiable, auditable process, POLARIS bridges the gap between
 research prototypes and enterprise deployment realities. It shows how policy alignment, type
@@ -766,13 +643,8 @@ Agentic AI for the enterprise. While evaluations center on finance workflows, th
 to other governed domains (supply chain, HR, compliance). Broader cross-domain validation and
 integration with standard AgentBench tasks remain areas of future work.
 
-
-
-
                                                                                                           14
                POLARIS: Typed Planning and Governed Execution for Agentic AI in Back-Office Automation
-
-
 
 References
 Ayesha Amjad et al. An agentic system with reinforcement-learned subsystem improvements for
@@ -830,11 +702,8 @@ Xidao Wu, Shuyu Gao, Tianyi Li, et al. Autogen: Enabling next-gen llm applicatio
 Linyi Yang, Yifan Zhang, Yongchao Rao, et al. Finrobot: Generative business process ai agents for
   enterprise resource planning in finance. arXiv preprint arXiv:2506.01423, 2025.
 
-
                                                                                                          15
                POLARIS: Typed Planning and Governed Execution for Agentic AI in Back-Office Automation
-
-
 
 Yujia Ye, Zihan Chen, Guoqing Li, Zhou Yu, and William Yang Wang. Proagent: From robotic process
   automation to agentic process automation. arXiv preprint arXiv:2311.10751, 2023.
@@ -844,13 +713,8 @@ B. Zheng et al. Llm-as-judge: Multi-aspect evaluation for agentic systems. ICLR,
 Xuezhou Zhou, Jinglong Yang, Han Zhang, et al. Webarena: A realistic web environment for building
   autonomous agents. In NeurIPS Datasets and Benchmarks Track, 2023.
 
-
-
-
                                                                                                          16
                 POLARIS: Typed Planning and Governed Execution for Agentic AI in Back-Office Automation
-
-
 
 A. Expanded Preliminaries
 
@@ -870,14 +734,11 @@ Table 6 | Data Processor and Reconciliation agents and specific roles each play 
              Scheduler                    Dependency-aware executor compiling ordered stages
                                           into a DAG for safe parallelism.
 
-
-
 Task setting. We target document–centric workflows (e.g. invoice processing) where
 heterogeneous inputs such as PDFs, scans, email threads, prompts, or API events are transformed
 into decision-grade outputs: validated records, approvals/rejections, anomaly alerts, and audit-ready
 reports. Let X denote raw inputs and 𝜏 ∈ T a normalized task record capturing document type,
 metadata, and required fields.
-
 
 Typed agents and I/O contracts. Each GPT-backed component (Autogen
 ConversableAgent) 𝐴 declares: (i) a capability description; (ii) typed I/O contracts with optional
@@ -885,13 +746,11 @@ confidences; (iii) preconditions/postconditions; and (iv) policy and risk tags i
 side effects, and segregation constraints. Agents are categorized into the following roles: Normalizer,
 Planning/Selection, Data Extraction, Data Processing, and Reconciliation (Table 6).
 
-
 Plans as typed DAGs. A plan 𝑝 is a typed DAG 𝐺 𝑝 = (𝑉𝑝 , 𝐸 𝑝 ) whose nodes are agent invocations
 ( 𝐴, 𝜄, 𝜎) with explicit input/output types. Feasibility requires type-compatible edges,
 compliance-order sequencing, and concurrency limits. The scheduler executes with completion-based
 semantics: a node is eligible once all its predecessors finish, enabling safe partial fan-out and
 aggregation of intermediate results.
-
 
 Compliance and anomaly primitives. Compliance checks cover: (i) unknown vendor; (ii)
 threshold breach without approval; (iii) currency mismatch. Anomaly detection employs a
@@ -904,7 +763,4 @@ rules for impossible timestamps. The routing logic for anomalies appears in Sect
 occurs if
                          ¬ 𝐸 ( 𝑣) ∨ ( 𝐸 ( 𝑣) ∧ 𝑎 ( 𝑖) > 𝜏 ( 𝑣)) ∨ ( 𝐸 ( 𝑣) ∧ 𝑐 ( 𝑖) ≠ 𝑐∗ ( 𝑣)) .
 
-
-
                                                                                                           17
-

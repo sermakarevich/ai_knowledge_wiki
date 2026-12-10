@@ -8,7 +8,6 @@ Topic: graph_rag
 
                                                                                                                                               February 4, 2026
 
-
                                         WildGraphBench: Benchmarking GraphRAG with Wild-Source
                                                               Corpora
                                                                 Pengyu Wang1∗ , Benfeng Xu1,2,† , Licheng Zhang1,§ , Shaohan Wang1 ,
@@ -18,9 +17,6 @@ Topic: graph_rag
                                                                             2
                                                                               Metastone Technology, Beijing, China
                                                          {wangpengyu, benfeng, zlczlc}@mail.ustc.edu.cn, zdmao@ustc.edu.cn
-
-
-
 
 arXiv:2602.02053v2 [cs.CL] 3 Feb 2026
                                                   Graph-based Retrieval-Augmented Generation (GraphRAG) organizes external knowledge as a hierar-
@@ -37,8 +33,6 @@ arXiv:2602.02053v2 [cs.CL] 3 Feb 2026
                                             a moderate number of sources, but this aggregation paradigm may overemphasize high-level statements at
                                             the expense of fine-grained details, leading to weaker performance on summarization tasks. Project page:
                                             https://github.com/BstWPY/WildGraphBench.
-
-
 
                                         1   Introduction
                                         Retrieval-augmented generation (RAG) grounds LLM outputs by retrieving evidence from an external corpus(Lewis
@@ -61,7 +55,6 @@ arXiv:2602.02053v2 [cs.CL] 3 Feb 2026
                                         benchmarks make the task closer to lookup-and-stitch: once a few pre-trimmed passages are retrieved, a system can
                                         answer by simple concatenation or light paraphrasing rather than true multi-document aggregation. Traditional datasets
 
-
                                         ∗
                                           Work done during the internship at Metastone.
                                         †
@@ -71,13 +64,7 @@ arXiv:2602.02053v2 [cs.CL] 3 Feb 2026
                                         Preprint. Work in progress.
          Pdf                                  News                                                              Books
 
-
-
-
         Magazines                                                                                               Researchs
-
-
-
 
                                 News (78%)                                               Magazines (11%)                                     Pdf (2%)
                                                                             The Atlantic (21%)                   Times (19%)
@@ -102,12 +89,9 @@ arXiv:2602.02053v2 [cs.CL] 3 Feb 2026
                                      (10%)                                  (20%)       Brookings Institution        others (25%)               (100%)
                                                         others (1%)                            (12%)
 
-
-
 Figure 1: Why we use Wikipedia references as wild evidence. Wikipedia articles are concise summaries with citation-
 linked statements. The linked reference pages are often long, noisy, and heterogeneous (e.g., news sites, blogs, PDFs,
 and public reports). This mismatch makes evidence retrieval and verification harder.
-
 
 such as HotpotQA (Yang et al., 2018), 2WikiMultiHopQA (Ho et al., 2020), and MultiHop-RAG (Tang and Yang, 2024)
 typically follow this assumption. Even some recent benchmarks extend to longer domain documents, e.g., UltraDomain
@@ -134,8 +118,6 @@ which together stress the spectrum from precise retrieval to broad factual cover
 
        • Experiments on multiple methods show that GraphRAG improves multi-fact aggregation but struggles with
          broad summary tasks.
-
-
 
                                                                        2
          Wikipedia of Donald Trump                                                                        Questions
@@ -164,11 +146,9 @@ which together stress the spectrum from precise retrieval to broad factual cover
     model Melania Knauss.[641]                                ......           ......
                                                                                             model and actress Marla Maples. ......
 
-
 Figure 2: Example instances in WildGraphBench: (1) single-fact questions grounded by a single gold statement and
 one reference, (2) multi-fact questions requiring evidence aggregation across multiple statements/references, and (3)
 section-level summary questions evaluated at the statement level.
-
 
 2   Related Work
 Retrieval-Augmented Generation. Retrieval-augmented generation (RAG) answers a query by retrieving related
@@ -205,7 +185,6 @@ First, we collect reference pages and extract citation-linked statements from Wi
 Wikipedia gold corpus. Based on the extracted corpus, we then build three types of questions: single-fact, multi-fact,
 and section-level summary. Finally, we introduce a statement-grounded evaluation method.
 
-
                                                                  3
       Phase 1                     Phase 2    Ref count = 1                            Phase 3
                                                                                         Single-fact
@@ -236,7 +215,6 @@ and section-level summary. Finally, we introduce a statement-grounded evaluation
 Figure 3: Three-phase workflow of WildGraphBench after data collection. Phase 1:citation-aware statement extraction,
 producing the Wikipedia gold corpus. Phase 2: design single-fact, multi-fact, and section-level summary questions.
 Phase 3: evaluate with statement-grounded accuracy and statement-level precision/recall/F1.
-
 
 3.1     Data Collection
 
@@ -276,7 +254,6 @@ cite Wikipedia pages, rather than a content domain.
     2
       https://jina.ai
 
-
                                                                  4
 Table 1: Statistics of Question Types in WildGraphBench. The dataset consists of 1,197 questions distributed across
 three distinct categories.
@@ -285,7 +262,6 @@ three distinct categories.
                                                Multi-Fact                 191
                                                 Summary                   339
                                                    Total                 1,197
-
 
 Single-fact questions. If a triple has ref _count = 1, we use it to generate a single-fact question. Given the article
 title, the section path, the original source sentence, and the cleaned statement, we prompt an LLM to write a question
@@ -335,9 +311,7 @@ recall and precision as:
 The F1 score is the harmonic mean of precision and recall. This metric directly measures factual coverage (recall) and
 hallucination rate (precision), while remaining robust to minor paraphrasing.
 
-
 4     Experiments
-
 
                                                                5
 4.1   Experimental Settings
@@ -355,7 +329,6 @@ LightRAG (hybrid) (Guo et al., 2025), LinearRAG (Zhuang et al., 2025), and Hippo
 
 4.2   Main Results
 
-
 Table 2: Main results on WildGraphBench. While graph-based methods show clear advantages on multi-fact questions
 requiring aggregation, flat baselines like NaiveRAG remain competitive on single-fact retrieval and achieve higher
 recall on summary tasks due to broader context coverage.
@@ -370,7 +343,6 @@ Microsoft GraphRAG(local)         38.23             39.43               34.03   
 Microsoft GraphRAG(global)        54.54             56.52               47.64           12.66       15.13        13.78
      LightRAG(hybrid)             56.76             61.32               40.84           12.44        17.7        14.61
         LinearRAG                 44.87             47.53                35.6            5.81       29.2          9.69
-
 
 Table 2 reports the overall performance on WildGraphBench and the people subset. We observe a consistent pattern
 across both parts.
@@ -399,7 +371,6 @@ and higher-capacity aggregation, rather than relying on graph structure alone.
 Overall, these results indicate that GraphRAG is not always advantageous on easy questions—it can be more
 expensive than NaiveRAG or BM25 without clear gains for single-fact lookup. While GraphRAG shows promising
 
-
                                                             6
            Table 3: Results on the people subset of WildGraphBench, compared with human performance.
                                                                  Question Answering                                                       Summary
@@ -415,12 +386,9 @@ Microsoft GraphRAG(global)                         56.81                62.34   
         LinearRAG                                  45.26                51.95                        21.88                  1.52            22.51            1.69
       Human performance                            85.66                89.61                        71.88                38.59             12.62            15.3
 
-
-
 improvements on multi-fact aggregation, summary questions remain challenging under noisy long-context evidence,
 and method design must carefully balance coverage (recall) versus filtering (precision) under a fixed retrieval/compute
 budget.
-
 
 4.3    Graph Analysis
 
@@ -438,7 +406,6 @@ In contrast, the other datasets are structurally less favorable for graph connec
                                                                                              3
                                  0.20                         0.18
 
-
                  Percentage(%)
                                                     0.16                                          2.14
                                                                           0.14                                        1.9
@@ -452,8 +419,6 @@ In contrast, the other datasets are structurally less favorable for graph connec
 Figure 4: Graph Quality. We build graphs with LightRAG. Left: the fraction of isolated nodes (lower means better
 connectivity). Right: the average degree (higher means denser links).
 
-
-
 Table 4: Graph structural statistics across datasets constructed using the LightRAG pipeline. WildGraphBench exhibits
 a significantly higher max degree and denser connectivity, reflecting the complex, hub-centric nature of wild reference
 pages.
@@ -462,7 +427,6 @@ pages.
    HotpotQA                                       1.4M                           28282                            20762                                 50
 GraphRAG-Bench                                    1.1M                           11150                            10638                                155
       Ours                                        2.4M                           23940                            37246                                967
-
 
                                                                                  7
 UltraDomain is constructed from curated long-context domain corpora (e.g., textbooks and domain documents),
@@ -529,7 +493,6 @@ articles themselves, we construct three progressively challenging task types to 
 summarization in uncurated environments. Our experiments reveal that while graph-based retrieval offers limited
 gains over strong flat baselines for simple, single-fact queries, it demonstrates significant advantages on multi-fact
 
-
                                                              8
 questions requiring cross-document evidence aggregation. Conversely, performance on summarization tasks remains
 low across all methods in this wild setting, highlighting the critical need for more robust evidence acquisition and
@@ -557,9 +520,6 @@ establishing absolute truth.
 
 Acknowledgments
 We thank the anonymous reviewers and our colleagues for their helpful feedback and discussions.
-
-
-
 
                                                            9
 References
@@ -607,12 +567,8 @@ Qinggang Zhang, Shengyuan Chen, Yuanchen Bei, Zheng Yuan, Huachi Zhou, Zijin Hon
 Luyao Zhuang, Shengyuan Chen, Yilin Xiao, Huachi Zhou, Yujing Zhang, Hao Chen, Qinggang Zhang, and Xiao Huang.
   2025. Linearrag: Linear graph retrieval augmented generation on large-scale corpora. Preprint, arXiv:2510.10114.
 
-
-
-
                                                        10
 A   Dataset Statistics by Domain
-
 
                       Table 5: Per-domain question counts in WildGraphBench.
     Domain              Single-Fact             Multi-Fact               Summary     Total
@@ -630,14 +586,8 @@ Human activities            83                       13                        4
   Technology                56                       33                        24    113
      Total                 667                      191                        339   1,197
 
-
-
-
                                                11
 B   Results on every domain
-
-
-
 
                                              Table 6: Culture
                                           Question Answering                               Summary
@@ -652,9 +602,6 @@ Microsoft GraphRAG (global)    52.04           52.33                51.35       
      LightRAG (hybrid)         46.34           52.33                32.43         14.25     21.36       6.93
         LinearRAG              29.27           32.56                21.62          4.69     25.33       4.91
 
-
-
-
                                            Table 7: Geography
                                           Question Answering                               Summary
          Method
@@ -668,9 +615,6 @@ Microsoft GraphRAG (global)     52.31          56.10                 45.83      
      LightRAG (hybrid)          58.47          60.98                 54.17         15.31     22.07       9.61
         LinearRAG               60.00          65.85                 50.00         5.71      38.66       5.87
 
-
-
-
                                               Table 8: Health
                                           Question Answering                               Summary
          Method
@@ -683,8 +627,6 @@ Microsoft GraphRAG (local)     31.58           34.21                21.05       
 Microsoft GraphRAG (global)    54.74           60.53                31.58         20.60     12.41       10.15
      LightRAG (hybrid)         52.63           59.21                26.32         17.73     14.23        9.90
         LinearRAG              40.00           43.42                26.32         11.88     27.70       10.95
-
-
 
                                                        12
                                                Table 9: History
@@ -700,9 +642,6 @@ Microsoft GraphRAG (global)     65.38            64.00                100.00    
      LightRAG (hybrid)          69.23            68.00                100.00         0.00      12.49       0.00
         LinearRAG               46.15            44.00                100.00         0.00      29.25       0.00
 
-
-
-
                                           Table 10: Human Activities
                                             Question Answering                               Summary
          Method
@@ -716,9 +655,6 @@ Microsoft GraphRAG (global)     59.38            61.45                 46.15    
      LightRAG (hybrid)          64.58            68.67                 38.46          9.64     21.61       7.42
         LinearRAG               51.04            50.60                 53.85         4.26      19.97       3.71
 
-
-
-
                                             Table 11: Mathematics
                                             Question Answering                               Summary
          Method
@@ -731,8 +667,6 @@ Microsoft GraphRAG (local)     45.46            47.62                  0.00     
 Microsoft GraphRAG (global)    54.54            57.14                  0.00         39.39     15.48       19.20
      LightRAG (hybrid)         59.09            61.90                  0.00         40.91     20.31       22.32
         LinearRAG              59.09            61.90                  0.00         31.82     33.63       22.11
-
-
 
                                                          13
                                              Table 12: Nature
@@ -748,9 +682,6 @@ Microsoft GraphRAG (global)     5.56            5.56                 0.00       
      LightRAG (hybrid)         27.78           27.78                 0.00          8.33      11.56      2.22
         LinearRAG              22.22           22.22                 0.00         0.00       44.01      0.00
 
-
-
-
                                              Table 13: People
                                           Question Answering                               Summary
          Method
@@ -764,9 +695,6 @@ Microsoft GraphRAG (global)    55.05           62.34                37.50       
      LightRAG (hybrid)         58.71           67.53                37.50          5.56      15.69      4.73
         LinearRAG              43.12           51.95                21.88          1.52      22.51      1.69
 
-
-
-
                                           Table 14: Philosophy
                                           Question Answering                               Summary
          Method
@@ -779,8 +707,6 @@ Microsoft GraphRAG (local)     46.16           43.48                66.67       
 Microsoft GraphRAG (global)    65.38           63.04                83.33          7.13      8.35       2.28
      LightRAG (hybrid)         71.16           69.57                83.33          8.52      8.73       4.80
         LinearRAG              50.00           50.00                50.00          1.85      17.79      2.56
-
-
 
                                                        14
                                             Table 15: Religion
@@ -796,9 +722,6 @@ Microsoft GraphRAG (global)     50.00          47.22                 100.00     
      LightRAG (hybrid)          60.52          58.33                 100.00         9.48      19.95       5.47
         LinearRAG               46.05          44.44                 75.00          0.48      29.37       0.69
 
-
-
-
                                              Table 16: Society
                                           Question Answering                                Summary
          Method
@@ -811,9 +734,6 @@ Microsoft GraphRAG (local)     50.57           56.06                 33.33      
 Microsoft GraphRAG (global)    65.52           71.21                 47.62         14.78     12.39        8.02
      LightRAG (hybrid)         66.67           75.76                 38.10         13.70     14.49        9.91
         LinearRAG              50.57           56.06                 33.33          8.77     28.99       10.14
-
-
-
 
                                           Table 17: Technology
                                           Question Answering                                Summary
@@ -828,14 +748,8 @@ Microsoft GraphRAG (global)    47.19           44.64                 51.52      
      LightRAG (hybrid)         43.82           46.43                 39.39          9.55     21.26       8.68
         LinearRAG              47.19           48.21                 45.45          2.22     36.39       3.00
 
-
-
-
                                                        15
 C   Prompts for Data Construction
-
-
-
 
       Question Generation: Single-fact
 
@@ -857,11 +771,7 @@ Microsoft GraphRAG (global)    47.19           44.64                 51.52      
         – Avoid generic patterns like “What is X?”, “Who is Y?”, “When did X happen?”.
       Return JSON ONLY: {"question": "..."}
 
-
                                  Figure 6: Prompt for Single-fact question generation
-
-
-
 
       Question Generation: Multi-fact
       You are constructing a question for a MULTI-FACT (requires several citations together) citation-based QA
@@ -883,9 +793,7 @@ Microsoft GraphRAG (global)    47.19           44.64                 51.52      
         – Avoid generic patterns like “What is X?”, “Who is Y?”, “When did X happen?”.
       Return JSON ONLY: {"question": "..."}
 
-
                                  Figure 7: Prompt for Multi-fact question generation.
-
 
                                                              16
 Question Generation: Summary
@@ -911,9 +819,7 @@ STRICT constraints:
 • 20–200 characters.
 Return JSON ONLY: {"question": "..."}
 
-
                            Figure 8: Prompt for Summary question generation.
-
 
 Summary Question Filtering
 
@@ -935,9 +841,7 @@ Rules:
 Return         JSON          ONLY:         {"items":["idx":1,"keep":true/false,"reason":"brief"],
 "summary":"brief"}
 
-
                              Figure 9: Prompt for summary question filtering.
-
 
 Single-fact Question Filtering
 
@@ -951,9 +855,7 @@ Rules:
 Return JSON ONLY (do NOT explain your reasoning process, be concise):
 {"supported": true/false, "reason": "brief"}
 
-
                            Figure 10: Prompt for Single-fact question filtering.
-
 
                                                        17
 Multi-fact Question Filtering
@@ -978,11 +880,6 @@ Rules:
 “Key factual claims” means the main facts expressed by the STATEMENT, not minor stylistic details.
 Return JSON ONLY: {"all_needed": true/false, "reason": "brief"}
 
-
                            Figure 11: Prompt for Multi-fact question filtering.
 
-
-
-
                                                        18
-

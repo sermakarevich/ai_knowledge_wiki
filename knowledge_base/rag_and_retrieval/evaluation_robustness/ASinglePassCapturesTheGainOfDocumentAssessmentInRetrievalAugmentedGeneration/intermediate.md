@@ -175,6 +175,3 @@ already favour NF on RAMDocs, shuffling lowers NF by about 1.4 points averaged o
 wording can matter more than repetition on some open-domain data. Finally, filtering misleading passages reduces
 exposure to bad evidence but does not by itself make a generated answer reliable, so factuality checks, citation
 grounding, and calibration remain separate work even after selection improves.
-
-
-

@@ -18,13 +18,12 @@ Part of [[../agent_harness|agent_harness]] — Harnesses in the wild: vendor pla
 - [[TowardsEndToEndAutomationOfAIResearch/summary]] — End-to-end AI research pipeline from ideation to manuscript; produced a paper that passed ICLR workshop review.
 - [[NvidiaHkustAutoResearchHarness/summary]] — Pointer only: HKUST + NVIDIA on harness design for auto-research agents — the harness, not the model, decides whether research agents work. Placeholder until the full paper is distilled.
 
-<!-- no overview entry yet -->
-- [[ApacheBurr/summary]]
-- [[HermesAgentCompanyBrain/summary]]
-- [[HermesAgentDocs/summary]]
-- [[KernelForge/summary]]
-- [[AutoRecSys/summary]]
-- [[ClaudeSquad/summary]]
-- [[RuahOrch/summary]]
-- [[FleetLandscapeSynthesis/summary]]
-- [[PreAct/summary]]
+- [[ApacheBurr/summary]] — Builds agents as action-based state machines with declared state reads/writes, immutable replayable state, built-in tracing UI, checkpoint resume, and human-in-the-loop pauses.
+- [[HermesAgentCompanyBrain/summary]] — Connects the Hermes agent to shared team drives via a scoped service account and headless CLI so agent and team share one versioned project workspace.
+- [[HermesAgentDocs/summary]] — Documents a terminal-native personal agent with dual-file memory, self-authored skills, 60+ toolsets, gateway integrations, cron delegation, and checkpoint rollback.
+- [[KernelForge/summary]] — Generates CUDA kernels from live PyTorch operator cards with an LLM-driven MCTS loop and guarded fallback, reaching 2.83x per-operator speedups but rarely beating vendor kernels.
+- [[AutoRecSys/summary]] — Runs industry-scale recommender research with per-idea state machines, distributed async execution, and shared playbooks, cutting operational fixes from 4.0 to 0.5 per iteration.
+- [[ClaudeSquad/summary]] — Manages parallel coding agents from a terminal TUI with one git worktree plus tmux session per instance, supporting create, pause, resume, push, and kill for up to 10 workers.
+- [[RuahOrch/summary]] — Enforces explicit file-claim contracts per task with pre-start conflict rejection, per-task worktrees, post-run diff validation, and dependency-ordered merges.
+- [[FleetLandscapeSynthesis/summary]] — Synthesizes 14 orchestrator frameworks against a fleet supervisor and lays out a roadmap for turning the fleet runtime into a commercial agent platform.
+- [[PreAct/summary]] — Compiles successful computer-use traces into verified state-machine programs with per-step UI predicates and fallback, yielding 8.5–13x wall-clock speedup at near-zero replay cost.

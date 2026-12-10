@@ -173,7 +173,6 @@ Thanks to all our amazing contributors!
 
 MIT — see [LICENSE](./LICENSE).
 
-
 ## Top-level layout
 
 - .editorconfig (~18 lines)
@@ -200,4 +199,3 @@ MIT — see [LICENSE](./LICENSE).
 - scripts/ (dir, 2 files, ~386 lines)
 - SECURITY.md (~40 lines)
 - tests/ (dir, 15 files, ~1857 lines)
-

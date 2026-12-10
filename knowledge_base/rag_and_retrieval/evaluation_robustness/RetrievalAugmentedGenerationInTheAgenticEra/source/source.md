@@ -15,9 +15,6 @@ Tool: pdftotext
                                                                        China United Network Communications Group Co., Ltd.
                                                                             tangchenming@stu.pku.edu.cn     wuyf@pku.edu.cn
 
-
-
-
 arXiv:2611.30181v1 [cs.CL] 23 Nov 2026
                                                       Abstract. Retrieval-augmented generation (RAG) couples frozen language models
                                                       with external, updatable knowledge, so that generation is grounded in retrieved
@@ -54,8 +51,6 @@ arXiv:2611.30181v1 [cs.CL] 23 Nov 2026
                                                 †
                                                     Corresponding author.
 
-
-
                                                                                                    1
                                  Offline
      Offline     Corpus                          Index
@@ -68,16 +63,11 @@ arXiv:2611.30181v1 [cs.CL] 23 Nov 2026
      Online      Query                         Retrieval                      Generation         Answer
                                 retrieval                        retrieval
 
-
-
-
                                                     iterate / re-retrieve
-
 
 Figure 1 The RAG lifecycle. The offline row builds the index from the corpus; the online row reuses that index
 for every query, passing it through pre-retrieval, retrieval, and post-retrieval to generation. Orchestration
 decides whether the online stages run once, branch, iterate, recurse, or are driven by an agent.
-
 
     One question cuts across all five: who decides the control flow. In a pipeline the designer fixes it
 in advance, loops included; in an agent the model chooses at run time whether to retrieve, what to
@@ -96,7 +86,6 @@ the same points in the same sequence. Table 1 shows how this review differs from
 the five lifecycle components in turn; Section 8 turns to agentic RAG; Section 9 covers evaluation,
 Section 10 applications, and Section 11 the questions that remain open for future exploration.
 
-
 2 Related Work
     RAG has attracted a large and rapidly growing review literature spanning multiple topics. In
 this section, we categorize and introduce the most representative and impactful RAG reviews.
@@ -110,7 +99,6 @@ introduce three paradigms with respect to the development of RAG approaches: nai
 advanced RAG, and modular RAG. Sharma [124] organize RAG architectures based on their focuses:
 retriever-centric, generator-centric, hybrid, and robustness-oriented. Cheng et al. [125] bring a
 linearized review of both basic RAG techniques and advanced RAG approaches. Wu et al. [126]
-
 
                                                       2
                                     Chunking (§3.1)          Late Chunking [5], LumberChunker [6], Meta-Chunking [7], MoC [8]
@@ -140,7 +128,6 @@ linearized review of both basic RAG techniques and advanced RAG approaches. Wu e
                                       Sparse (§5.1)          BM25 [45]
 
                                       Dense (§5.2)           DPR [46], ColBERT [47], AAR [48], Multi-head RAG [49]
-
 
               Retrieval (§5)          Hybrid (§5.3)          sparse–dense fusion [50, 51], RRF [52]
 
@@ -178,13 +165,8 @@ linearized review of both basic RAG techniques and advanced RAG approaches. Wu e
                                                              CoRAG [116], LogicRAG [117], MMOA-RAG [118], TeaRAG [119],
                                                              IGPO [120]
 
-
-
 Figure 2 The five-component taxonomy of the RAG lifecycle. Section numbers (§) point to the section or
 subsection that discusses each stage and category.
-
-
-
 
                                                          3
 Review                  Scope            Organizing axis               Traditional RAG Agentic RAG
@@ -207,7 +189,6 @@ Ours                    General          RAG lifecycle                         �
 
 Table 1 Representative RAG reviews and how this review is positioned. ✓ = covered; △ = partially covered;
 ✗ = not addressed.
-
 
 review RAG from a pipeline perspective with an emphasis on retrieval fusion (query-based, logits-
 based, latent, and parametric). Huang and Huang [127] adopt a four-stage pipeline (pre-retrieval,
@@ -237,23 +218,18 @@ focusing on target, dataset, and metric. Ni et al. [133] review trustworthy RAG 
 dimensions of trustworthiness. Mei et al. [134] review multimodal RAG, while Zhao et al. [135]
 review RAG for AI-generated content across modalities. We primarily review the general aspects of
 
-
                                                        4
                                                                 Document
                                                                augmentation
 
-
                           Documents           Chunking                               Index
-
 
                                                                 Topology &
                                                                  structures
 
-
 Figure 3 Offline indexing. Documents are chunked and an index is built (solid); the two middle steps
 are optional and corpus-specific (dashed). Augmentation enriches what is indexed, while trees, graphs and
 hypergraphs change how it is organized.
-
 
 RAG: methods, evaluation, and application.
 
@@ -266,7 +242,6 @@ published since those reviews is included. The account is compact but systematic
 whole lifecycle and placing classic pipeline design under agent-era constraints; Table 1 compares the
 closest reviews along these lines. What we review is textual RAG. Multimodal retrieval (tables,
 databases, images, audio, video) and production system design fall outside it.
-
 
 3 Offline Indexing
     Indexing is an offline stage that processes the corpus before any queries: how documents are split,
@@ -288,9 +263,6 @@ forward pass per document.
    1
      We define RAG lifecycle as the pipeline containing indexing, pre-retrieval, retrieval, and post-retrieval (which
 includes generation) stages, and an orchestration component controlling over these stages.
-
-
-
 
                                                          5
 Adaptive chunking. Rather than fixing a length, several methods decide boundaries adaptively.
@@ -338,9 +310,6 @@ SubgraphRAG [21] argues that simple subgraph retrieval with an LM is competitive
 passages and sentences with co-occurring entities, and TIGRAG [26] performs retrieval based on
 simple token co-occurrence graphs that are cheap to construct.
 
-
-
-
                                                  6
 Hypergraphs. Ordinary edges are binary, but many facts are n-ary. HyperGraphRAG [27]
 represents such facts as hyperedges (e.g., a clinical definition that binds three entities at once),
@@ -371,7 +340,6 @@ then rewritten as the domain changes. The question worth asking is therefore how
 guessing can be moved to retrieval time. On the evidence of this section, very little: every method
 here decides at index time, and the corpus is fixed before the first query arrives.
 
-
 4 Pre-retrieval Processing
     After receiving the query, there can be a few pre-retrieval processes to decide what the retriever
 is asked to do. It has two families: routing, which picks a retrieval strategy per query, and query
@@ -388,11 +356,8 @@ mode: models are poor judges of their own knowledge boundary. Rowen [32] targets
 with consistency, a more robust signal: generate an initial answer, perturb the query (paraphrase,
 other languages, other models), and measure agreement; high agreement suggests the model knows,
 
-
-
                                                   7
                             Pre-retrieval: both optional, in any order
-
 
                                                  Routing                                 Retriever
                                 retrieve at all, how much, which model
@@ -403,12 +368,9 @@ other languages, other models), and measure agreement; high agreement suggests t
                                                                           no retrieval
                                      expand, rewrite, decompose                          Generator
 
-
-
 Figure 4 Pre-retrieval. Two families of preparation, both optional and applicable in either order (dashed).
 Routing picks a retrieval strategy per query and may answer without retrieving; query augmentation reshapes
 the query before it is retrieved.
-
 
 low agreement suggests retrieval is needed. Unified Active Retrieval [35] deploys a few classifiers to
 decide whether to retrieve from multiple perspectives.
@@ -444,25 +406,17 @@ Decomposition. Complex queries may need subquery decomposition to be properly an
 DSP [37] prompts models to decompose queries with in-context demonstrations. RQ-RAG [43]
 learns to refine queries through decomposition for multi-hop questions.
 
-
                                                        8
                                                      Query
 
-
-
-
                                Sparse        Dense           Hybrid   Structured
-
-
 
                                                     Top-k
                                                   candidates
 
-
 Figure 5 Retrieval. Any one of these may feed the pipeline: sparse and dense score the query against the
 index directly, hybrid fuses the two, and structured retrieval walks an explicit structure. Structured retrieval
 is dashed because it requires an explicit structure built during indexing.
-
 
 4.3 Discussion
     Routing and augmentation both work the query side of the match, and both decide before any
@@ -475,7 +429,6 @@ bets that spending less costs nothing, augmentation bets that spending more pays
 risk is also closer to its gain than it looks, since the text it adds is generated and the retriever will
 match it whether or not the corpus supports it. What is missing is a check that does not cost a
 second run, since knowing whether a decision was wrong means running the path it did not take.
-
 
 5 Retrieval
     The retrieval stage goes to the corpus: it searches the units built in Section 3 and returns the
@@ -496,7 +449,6 @@ proper names, and code snippets.
 query and passage separately, train with in-batch negatives so that positives score higher than hard
 negatives, and retrieve by inner product. It is fast because the corpus is embedded once, but the lack
 of query–document interaction limits its precision. ColBERT [47] restores interaction cheaply with
-
 
                                                        9
 late interaction: it keeps a vector per token and scores a pair by the sum over query tokens of the
@@ -539,12 +491,9 @@ be subsets at all: a summary of a region, a path of extracted propositions, a pr
 and then answers. A tradeoff exists: retrieval requiring LM calls adds inference latency and cost,
 while LM-free approaches may not be that adaptive.
 
-
 6 Post-retrieval Processing
    Retrieval returns candidates, not answers. Candidates can be noisy, redundant, and often
 too long for the model to use well: the more context is injected, the more the model suffers the
-
-
 
                                                   10
                                                                 Fusion (choose one)
@@ -558,12 +507,9 @@ too long for the model to use well: the more context is injected, the more the m
                                                                        weights
                                  Reranking       Refinement
 
-
-
 Figure 6 Post-retrieval. Candidates may go straight on (solid), or be reranked and refined first (dashed).
 Fusion is the interface at which the evidence enters the model, and a system picks exactly one: the prompt
 (the default), the encoder, the decoder’s logits, or the weights.
-
 
 lost-in-the-middle effect [3]. Post-retrieval processing reranks, refines, and finally fuses2 the retrieved
 evidence into the generation process (Figure 6).
@@ -599,8 +545,6 @@ generation. PRCA [67] treats the generator as a black-box and trains a reward-dr
       We include fusion — the choice of where the retrieved evidence enters the model, which characterizes how
 generation is performed — in post-retrieval processing, because once the evidence has entered, generation itself is a
 trivial language modeling process that does not merit a section of its own.
-
-
 
                                                          11
 adapter to extract helpful context. Token Elimination [68] removes tokens that the reader does
@@ -650,18 +594,13 @@ level of output distributions, which requires access to logits.
 Parametric level. The deepest option writes the evidence into the weights: P-RAG [91] trains
 document-specific parameter deltas and merges the retrieved document’s delta into the model at
 
-
                                                  12
     Linear               Branching                  Iterative               Recursive              Agentic
   one fixed pass     parallel paths, merged   retrieve–generate rounds   parts solved in turn   the model decides
 
-
-
-
 Figure 7 The orchestration spectrum. Orange marks the model itself and dashed arrows mark run-time,
 adaptive control; in the recursive column the dashed box marks one part being decomposed again by the
 same procedure.
-
 
 inference, turning retrieval into a weight-space operation. This offers deep knowledge use and avoids
 context-length limits, but it requires white-box access and enormous storage.
@@ -674,7 +613,6 @@ the architecture or the weights before any query arrives. That decides how each 
 first two can be added to a system that already exists; the third decides what that system can
 be. Post-retrieval processing adds extra cost at inference time, which pays only when the final
 performance is improved.
-
 
 7 Orchestration and Workflow
     The previous stages describe what each step does; orchestration describes how they are sequenced.
@@ -737,44 +675,30 @@ a component that can be wrong in a way a fixed sequence cannot: it can stop a ro
 needed. Such a rule answers only whether to continue. Agentic RAG hands the same control to the
 model, which then decides what the next step is as well; Section 8 follows that change through.
 
-
 8 Agentic RAG
    In Agentic RAG, the LM itself decides the control flow of retrieval at inference time (Figure 8).
 Based on its current reasoning state and retrieved evidence, the model can decide whether to retrieve,
 how to formulate a query, which information source to use, and when to stop. What matters is
 
-
-
                                                  14
                                                                User Query
-
-
 
                                                                 Reasoning
                                                                   State
 
-
-
                                                                Agent/Policy
-
 
                        Evidence
                        Feedback             Retrieve/Search
 
-
                                             Tool/Source                       Answer
-
 
                                                    Result
 
-
                                             Observation
-
-
 
 Figure 8 A typical agentic retrieval loop. The agent selects actions from its current reasoning state, interacts
 with external tools or information sources, and updates its state from the resulting observations.
-
 
 who makes these decisions, not whether the system involves multiple retrieval rounds, multiple
 components, or external tools. Recent work extends this control in several directions.
@@ -801,9 +725,6 @@ Graph-R1 [106] and LogicRAG [117] let retrieval follow graph structures or depen
 subqueries. Iteration or decomposition alone does not make retrieval agentic, since both can be
 implemented by a fixed pipeline. The real difference is whether the search path can be adjusted
 during inference by the model based on the information obtained so far.
-
-
-
 
                                                           15
 8.3 Multi-Agent retrieval
@@ -844,7 +765,6 @@ when the retrieval path cannot be specified in advance, while a fixed workflow m
 more reliable for simpler queries. Agentic systems therefore need to be evaluated on retrieval cost,
 latency, stopping behavior, and evidence quality, not just final-answer quality. The hard part is
 giving the model enough flexibility to search well without paying for searches that do not help.
-
 
 9 Evaluation
     Evaluation requires four choices: the task, the basis for judging results, the evaluation procedure,
@@ -909,7 +829,6 @@ RAGEval [148]          generated finance, law and LLM generation with           
                        medicine scenarios           human quality checks         performance
                                                                                                  Continued on next page
 
-
                                                            17
 Table 2 continued
 Resource                 Data                        Annotations and             Procedure            Metrics
@@ -950,8 +869,6 @@ FlashRAG [155]           data and system             labels                     
                          components                                             component             configuration
                                                                                 combinations
 
-
-
 9.2 Evaluating agentic retrieval
     Agentic RAG still primarily uses benchmarks inherited from non-agentic systems. Open-domain
 and multi-hop QA remain central [138–141, 147]. Evaluation mainly uses end-to-end metrics; some
@@ -970,7 +887,6 @@ have not yet been widely applied and appear mainly in evaluation research.
     A RAG score admits two explanations: the model already possessed the relevant knowledge, or
 its answer depended on the supplied evidence. Public test material may overlap with training data,
 
-
                                                            18
 and the RETRO analysis [86] shows how filtering out overlapping material changes the interpretation
 of scores. Comparing closed-book answering, answering with retrieved context, and answering
@@ -987,7 +903,6 @@ corpus, passage boundaries, or scoring procedure [143, 145, 162]. Agentic evalua
 the search paths and resource budgets available [137, 165, 166]. Comparing gains from external
 knowledge thus requires recording which evidence was available to the system, whether its answer
 depended on that evidence, and the cost of retrieving it [137, 168, 169].
-
 
 10 Applications
    RAG has been widely applied in a wide range of tasks and domains. We hereby discuss
@@ -1035,7 +950,6 @@ files elsewhere in the repository. RepoCoder [185] uses an initial completion to
 the next retrieval pass. Repository structure can also help find related code when token overlap
 is weak. AIRCoder [186] preserves code structure during chunking. Its retriever weights textual,
 dependency, and structural signals for each query.
-
 
 11 Open Challenges and Opportunities
     RAG research has produced a family of methods for every stage of the lifecycle, and agentic
@@ -1104,7 +1018,6 @@ corpora are small. A benchmark with a private or growing corpus, evidence that d
 retrieval step, and leakage controlled by construction is missing, and building one is a contribution
 in its own right.
 
-
 12 Conclusion
     The lifecycle this review follows has five components: offline indexing, pre-retrieval, retrieval,
 post-retrieval, and orchestration, each with a family of methods of its own, and agentic systems
@@ -1114,9 +1027,6 @@ and applications are discussed for better grounding. Four questions remain open:
 allowed to spend and who decides that, what an agent controls, which step earned the credit, and
 what the benchmarks measure. From tradition to present and beyond, this work provides a review
 of RAG from a perspective of the agentic era.
-
-
-
 
                                                    21
 Declaration on the Use of AI
@@ -1129,7 +1039,6 @@ papers, and formed the core viewpoints and organizing arguments of this review. 
 output was reviewed, verified, and edited by the authors, who take full responsibility for the content.
 No AI tool is listed as an author of this work. The use of AI does not impact the scientific rigor or
 originality of this work.
-
 
 References
   [1] Yun Luo, Zhen Yang, Fandong Meng, Yafu Li, Jie Zhou, and Yue Zhang. An empirical study
@@ -1221,7 +1130,6 @@ References
 
 [20] Hong Ting Tsang, Jiaxin Bai, Haoyu Huang, Qiao Xiao, Tianshi Zheng, Baixuan Xu,
      Shujie Liu, and Yangqiu Song. AutoGraph-r1: End-to-end reinforcement learning for
-
 
                                                23
     knowledge graph construction. In Proceedings of the 64th Annual Meeting of the As-
@@ -1319,8 +1227,6 @@ References
      and Amit Sharma. Gar-meets-rag paradigm for zero-shot information retrieval, 2023. URL
      https://arxiv.org/abs/2310.20158.
 
-
-
                                                25
 [43] Chi-Min Chan, Chunpu Xu, Ruibin Yuan, Hongyin Luo, Wei Xue, Yike Guo, and Jie Fu.
      RQ-RAG: Learning to refine queries for retrieval augmented generation. In First Conference
@@ -1416,9 +1322,6 @@ References
      In The Fourteenth International Conference on Learning Representations, 2026. URL https:
      //openreview.net/forum?id=OBMcxeSK5U.
 
-
-
-
                                               27
 [64] Runchu Tian, Xueqiang Xu, Bowen Jin, SeongKu Kang, and Jiawei Han. Corank: Llm-based
      compact reranking with document features for scientific retrieval. In Proceedings of the
@@ -1471,7 +1374,6 @@ References
      augmented generation. In Proceedings of the 63rd Annual Meeting of the Association for
      Computational Linguistics (Volume 1: Long Papers), 2025. URL https://aclanthology.
      org/2025.acl-long.176/.
-
 
                                                28
 [75] Jash Rajesh Parekh, Pengcheng Jiang, and Jiawei Han. Structure-augmented reasoning
@@ -1526,7 +1428,6 @@ References
      Mohan. Refrag: Rethinking rag based decoding, 2025. URL https://arxiv.org/abs/2509.
      01092.
 
-
                                               29
 [86] Sebastian Borgeaud, Arthur Mensch, Jordan Hoffmann, Trevor Cai, Eliza Rutherford, Katie
      Millican, George Bm Van Den Driessche, Jean-Baptiste Lespiau, Bogdan Damoc, Aidan
@@ -1577,9 +1478,6 @@ References
      retrieval with chain-of-thought reasoning for knowledge-intensive multi-step questions. In
      Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics
      (Volume 1: Long Papers), 2023. URL https://aclanthology.org/2023.acl-long.557/.
-
-
-
 
                                               30
  [96] Zhihong Shao, Yeyun Gong, Yelong Shen, Minlie Huang, Nan Duan, and Weizhu Chen.
@@ -1633,7 +1531,6 @@ References
 
 [106] Haoran Luo, Haihong E, Guanting Chen, Qika Lin, Yikai Guo, Fangzhi Xu, Zemin Kuang,
       Meina Song, Xiaobao Wu, Yifan Zhu, and Luu Anh Tuan. Graph-r1: Towards agentic graphrag
-
 
                                                   31
      framework via end-to-end reinforcement learning, 2026. URL https://arxiv.org/abs/2507.
@@ -1741,8 +1638,6 @@ References
       and Siliang Tang. Graph retrieval-augmented generation: A survey. ACM Transactions on
       Information Systems, 2025. URL http://dx.doi.org/10.1145/3777378.
 
-
-
                                                33
 [129] Qinggang Zhang, Shengyuan Chen, Yuanchen Bei, Zheng Yuan, Huachi Zhou, Zijin Hong,
       Hao Chen, Yilin Xiao, Chuang Zhou, Junnan Dong, Yi Chang, and Xiao Huang. A survey
@@ -1793,8 +1688,6 @@ References
       Linguistics (Volume 1: Long Papers), pages 22349–22370, San Diego, California, United
       States, July 2026. Association for Computational Linguistics. ISBN 979-8-89176-390-6. doi:
       10.18653/v1/2026.acl-long.1023. URL https://aclanthology.org/2026.acl-long.1023/.
-
-
 
                                                 34
 [138] Tom Kwiatkowski, Jennimaria Palomaki, Olivia Redfield, Michael Collins, Ankur Parikh, Chris
@@ -1900,7 +1793,6 @@ References
 [153] Jon Saad-Falcon, Omar Khattab, Christopher Potts, and Matei Zaharia. ARES: An Au-
       tomated Evaluation Framework for Retrieval-Augmented Generation Systems. In Kevin
       Duh, Helena Gomez, and Steven Bethard, editors, Proceedings of the 2024 Conference of
-
 
                                                 36
      the North American Chapter of the Association for Computational Linguistics: Human Lan-
@@ -2059,8 +1951,6 @@ References
       Jena D. Hwang, Varsha Kishore, Minyang Tian, Pan Ji, Shengyan Liu, Hao Tong, Bohao Wu,
       Yanyu Xiong, Luke Zettlemoyer, Graham Neubig, Daniel S. Weld, Doug Downey, Wen-tau
 
-
-
                                                 39
      Yih, Pang Wei Koh, and Hannaneh Hajishirzi. Synthesizing scientific literature with retrieval-
      augmented language models. Nature, 650:857–863, 2026. doi: 10.1038/s41586-025-10072-4.
@@ -2113,13 +2003,8 @@ References
 [187] Zhuowan Li, Cheng Li, Mingyang Zhang, Qiaozhu Mei, and Michael Bendersky. Retrieval
       augmented generation or long-context LLMs? a comprehensive study and hybrid approach.
 
-
                                                 40
 In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing:
 Industry Track, 2024. URL https://aclanthology.org/2024.emnlp-industry.66/.
 
-
-
-
                                          41
-

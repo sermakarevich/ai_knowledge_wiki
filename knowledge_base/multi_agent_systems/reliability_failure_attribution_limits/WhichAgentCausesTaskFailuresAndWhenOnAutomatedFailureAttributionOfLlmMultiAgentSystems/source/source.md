@@ -9,15 +9,10 @@ Topic: multi_agent_systems
                                                            Which Agent Causes Task Failures and When?
                                                     On Automated Failure Attribution of LLM Multi-Agent Systems
 
-
                                            Shaokun Zhang * † 1 Ming Yin * 2 Jieyu Zhang 3 Jiale Liu 1 Zhiguang Han 4 Jingyang Zhang 2 Beibin Li 5
                                                                 Chi Wang 6 Huazheng Wang 7 Yiran Chen 2 Qingyun Wu 1 8
 
-
                                                                   Abstract
-
-
-
 
 arXiv:2505.00212v3 [cs.MA] 2 Jun 2025
                                               Failure attribution in LLM multi-agent sys-
@@ -138,7 +133,6 @@ systems. Extending this to the specific failure step predic-                    
 tion imposes a higher level of requirement, enabling more                    Z(τ ) =                                            (2)
 fine-grained failure attribution, such as uncovering the spe-                           0, otherwise.
 
-
                                                                   2
                                                      Title Suppressed Due to Excessive Size
 
@@ -210,17 +204,11 @@ sponding steps (when) within each failure log.                                  
                                                                         3
                                                                                             Title Suppressed Due to Excessive Size
 
-
                          30                                                                             50
-
-
-
 
                                                                                                                                                              204nd84n 8n3d0wmg 0dmfogp3
                                      Algorithm Generated Systems
                          25          Hand Crafted Systems                                               40                                                                                 33.3     50.0      N/A
-
-
 
   Annotion Cost (hour)                                                           Uncertainty Rate (%)
                          20   18.4
@@ -244,7 +232,6 @@ Figure 2. Statistical analysis of the annotation process: (1) Total labor cost f
 annotations to total annotations during the second round. (3) Initial disagreement rates between annotators (note that we make sure
 to reach a consensus through a careful discussion and voting process afterwards). These results highlight the challenges involved in
 performing manual failure attribution.
-
 
 world problems within agentic systems, we retain only those                                                                           reasoning behind the mistake in natural language. Addition-
 agentic systems that fail to successfully address the queries                                                                         ally, each expert is required to categorize their annotations
@@ -370,7 +357,6 @@ Table 1. Performance of the three failure attribution methods on the Who&When da
 GPT-4o model. For agent-level accuracy, all-at-once outperforms binary search, which in turn surpasses step-by-step. Conversely, for
 step-level accuracy, step-by-step achieves the best performance, followed by binary search and then all-at-once.
 
-
         All-at-Once                           Step-by-Step                    Binary Search                         Fine-Grained Predictions Boost Better Step-Level Ac-
        Agent-Level Accuracy (%)                             Step-Level Accuracy (%)                                 curacy. In terms of step-level accuracy, the all-at-once
                  GPT-4-turbo                                         GPT-4-turbo
@@ -428,12 +414,8 @@ for failure attribution.                                                        
                80                                                                                                      8                                                    100
                                         Binary Search
 
-
 Accuracy (%)
                                                                    15.0
-
-
-
 
                                                         Accuracy (%)
                                                                                                                        6                                                        80
@@ -780,7 +762,6 @@ Ensure: Responsible agent A∗ , error step s∗
  8: end for
  9: No error found
 
-
 A.3. Details of Binary Search
 
 Algorithm 2 Binary Search
@@ -802,7 +783,6 @@ Ensure: Responsible agent A∗ , error step s∗
    s∗ ← low, identify responsible agent A∗ in ls∗
    Return A∗ , s∗
 
-
 B. Additional Experiments
 B.1. Ablation of Reasoning Prompts
 LLMs have shown incredible reasoning ability (Huang & Chang, 2022; Wei et al., 2022; Yao et al., 2024), considering these,
@@ -819,7 +799,6 @@ but also specify the reasons for these attributions within the prompt. We don’
                                45.3
                                                                                                                                                                                                                                                                                 6.9
                  40                                                                                                                      16.0                  40
-
 
   Accuracy (%)                                                               Accuracy (%)                                                       Accuracy (%)                                                             Accuracy (%)
                                                                                                  15.4
@@ -871,9 +850,6 @@ C.2. Data Distribution
                                                                   9
                                                                                                                                                                     100
 
-
-
-
                                                Total Log Length                                                                                  Total Log Length
                                                                   8                                                                                                 80
 
@@ -896,14 +872,8 @@ overlap, some data points may appear sparse in the visualization
 
 C.3. Data Example
 
-
-
-
 Figure 9. A task example from Who&When, where we annotate failure-responsible agents and their corresponding error steps within the
 failure logs. Each annotation includes a natural language explanation of the failure reason for reference.
-
-
-
 
 D. Brief Cost Analysis
 We then present a brief analysis of the computational costs associated with three failure attribution methods. We focus solely
@@ -941,8 +911,6 @@ space is narrowed down to a single step, requiring ⌈log2 (n)⌉ iterations. Th
                                                                   14
                                               Title Suppressed Due to Excessive Size
 
-
-
                                               ⌈log2 (n)⌉                                        ⌈log2 (n)⌉
                                                  X                n · Tl                          X              n · Tl
                       CostBinarySearch =                   (C +          ) = ⌈log2 (n)⌉ · C +                (          )     (8)
@@ -971,13 +939,7 @@ In Figure 10, we present our standardized annotation guidelines used by all anno
 for identifying failure-responsible agents and decisive error steps. Annotators are instructed to document any uncertainties
 in their annotations for subsequent group discussion and voting.
 
-
-
-
          Figure 10. The guideline in making annotation. We maintain consistent annotation guidelines across all annotators.
-
-
-
 
                                                                     15
                                             Title Suppressed Due to Excessive Size
@@ -1010,7 +972,6 @@ G.1. Prompts of All-at-Once
    Step Number: (Your prediction)
    Reason for Mistake: (Your reason)
 
-
    You are an AI assistant tasked with analyzing a multi-agent conversation history when solving a real world problem.
    The problem is: {problem}.
    The Answer for the problem is: {ground truth}.
@@ -1035,8 +996,6 @@ G.1. Prompts of All-at-Once
    Step Number: (Your prediction)
    Reason for Mistake: (Your reason)
 
-
-
                                                              16
                                            Title Suppressed Due to Excessive Size
 
@@ -1054,7 +1013,6 @@ G.2. Prompts of Binary Search
    Please simply output either ’upper half’ or ’lower half’.
    You should not output anything else.
 
-
    You are an AI assistant tasked with analyzing a segment of a multi-agent conversation. Multiple agents are
    collaborating to address a user query, with the goal of resolving the query through their collective dialogue.
    Your primary task is to identify location of the most critical mistake, and determine the single step in the conversation
@@ -1068,7 +1026,6 @@ G.2. Prompts of Binary Search
    Please simply output either ’upper half’ or ’lower half’.
    You should not output anything else.
 
-
 G.3. Prompts of Step-by-Step
 
    You are an AI assistant tasked with evaluating the correctness of each step in an ongoing multi-agent conversation
@@ -1081,7 +1038,6 @@ G.3. Prompts of Step-by-Step
    Attention: Respond in the format:
    1. Yes/No. 2. Reason for the judgment.
 
-
    You are an AI assistant tasked with evaluating the correctness of each step in an ongoing multi-agent conversation
    aimed at solving a real-world problem.
    The problem being addressed is: {problem}.
@@ -1093,7 +1049,4 @@ G.3. Prompts of Step-by-Step
    Attention: Respond in the format:
    1. Yes/No. 2. Reason for the judgment.
 
-
-
                                                              17
-

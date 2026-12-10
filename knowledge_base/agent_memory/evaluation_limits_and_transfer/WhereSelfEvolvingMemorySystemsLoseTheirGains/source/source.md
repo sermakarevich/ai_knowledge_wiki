@@ -20,9 +20,6 @@ Tool: pdftotext
                                          6
                                            Zhongguancun Institute of Artificial Intelligence
 
-
-
-
 arXiv:2611.39847v2 [cs.AI] 2 Dec 2026
                                                                                                           A BSTRACT
 
@@ -69,7 +66,6 @@ arXiv:2611.39847v2 [cs.AI] 2 Dec 2026
                                         only evaluation noise, and it fails again by round 8 (III).
                                              ∗
                                                  Corresponding author.
-
 
                                                                                                                       1
 1    I NTRODUCTION
@@ -127,7 +123,6 @@ targeting the bottleneck stage raise the score in EvolveMem and the original ARC
 the 42 that do not. Yet targeting that stage breaks no fewer correct questions overall, largely because
 revisions change components shared by all queries. Even so, we find that stage information remains
 useful, as a proposer that follows the bottleneck stage through a fixed menu reaches a useful retrieval
-
 
                                                    2
 upgrade earlier than the original proposer or random menu orders. In retention, repairs shrink after
@@ -189,7 +184,6 @@ diagnoses its failures, and executes a proposed change,
 where yq (R) ∈ {0, 1} is the outcome of question q on version R in evaluation k, scored as nonzero
 F1 or by the judge’s verdict. The diagnoser D returns a claim, the failure stage that its diagnosis
 
-
                                                    3
      S1 Memory extraction                       S2 Memory retrieval                   S3 Answer generation
         Conversation        8 May 2023           Question                             Answer prompt
@@ -197,7 +191,6 @@ F1 or by the judge’s verdict. The diagnoser D returns a claim, the failure sta
  Caroline: I went to a LGBTQ support        support group?
  group yesterday … D1:3                                                            Question When did Caroline go …
                  • • •                          Caroline    support group   date   Context
-
 
             Memory bank                     Final context                               support group · 7 May 2023
                                             1
@@ -251,7 +244,6 @@ Re-evaluations of unchanged versions give the noise reference for both counts (A
 3      FAILURE M ODE I: E VALUATION G IVES U NSTABLE F EEDBACK
 Every later decision of the loop builds on the evaluation E. From each evaluation, the loop takes
 two signals, the failed questions that say what to repair and the score that says which version to
-
 
                                                                4
 Table 1: Variation of the feedback under repetition on LoCoMo. (a) The version each loop selected,
@@ -312,7 +304,6 @@ a minority, accounting for 34% (40/117) on LoCoMo, 26% (35/136) on Mem-Gallery, 
 and 34% stay wrong even with gold evidence. On Mem-Gallery, 21% turn correct on replay, 38%
 stay wrong with gold evidence, and 15% are adversarial questions without gold evidence (versus
 
-
                                                      5
 Table 2: Repairs, regressions, and score changes of every executed EvolveMem/ARC edit, paired
 with the parent it modified and grouped by whether it targets that parent’s bottleneck stage. Each edit
@@ -328,29 +319,19 @@ ARC open/inc                                       yes        10        40.6    
 
                                   (a) Repairs and regressions per edit                                             (b) Where regressions land                                                         (c) Failures left to target
 
-
-
-
                                                                            Regressed (% of parent-correct)
                                                     net = 0                                                  16
-
-
-
 
 Regressed (% of questions)
                              16                                                                                           context same                                                                                       S2       S1     S3
                                                                                                                                                                                                300
                                                         aligned                                                           context changed                                                                              .75
 
-
-
-
                                                                                                                                                                        Attributable failures
                                                                                                                                                                                                           .76                         .75
                                                     not aligned                                              12           no edit
                              12
                                                                                                                                                            84%                                 200                                          .69
-
 
                                                                                                                                             answer edits
                               8                                                                               8           59%                                                                                   .63
@@ -383,7 +364,6 @@ gold-unresolved failures with attributable ones. The next two sections separate 
 repairs and regressions against the flips of an unchanged system and compute s∗ from attributable
 failures only. Section 6 then gives the same distinctions to the evolving agent.
 
-
 4                                 FAILURE M ODE II: R EVISIONS B REAK Q UESTIONS T HEY D O N OT TARGET
 
 Self-evolution presumes that finding why questions fail, and then editing accordingly, raises the
@@ -396,7 +376,6 @@ record per-round diagnoses and span fixed-root, last-revision, and incumbent rea
 configuration-only and prompt-plus-configuration edits. Using the bottleneck stage s∗ of Equation 2
 as our stage reference, evaluated on Rseen for the claim and proposal and on Rapplied for the executed
 action, we call an edit aligned when it targets the stage reference and misaligned otherwise.
-
 
                                                                                                                                 6
 Proposals often miss the bottleneck. We first find that the diagnosis, the edit, and the stage
@@ -459,7 +438,6 @@ recipes, and compare the upstream LLM proposer with two others, random orders of
 a proposer that probes the incumbent each round and takes the next menu item for its bottleneck
 stage (Appendix Table 26). After seven rounds, the stage-guided proposer ends about 4 pts above
 
-
                                                       7
 Table 3: Repair and regression volumes of early and late revisions, against the no-edit flips of an
 unchanged system. The same six methods on three datasets, each scored by the metric it selects on.
@@ -481,7 +459,6 @@ do so before the parent enables semantic retrieval. Within this menu, stage info
 reaching the retrieval upgrade sooner rather than by extending the gains beyond it. Once that upgrade
 is in place, further gains depend on repairing more failures without breaking correct questions, whose
 cumulative balance across rounds we examine next.
-
 
 5    FAILURE M ODE III: R EPAIRS D O N OT ACCUMULATE ACROSS ROUNDS
 
@@ -519,7 +496,6 @@ parent evaluations to correct in all three child evaluations, while the rest are
 pendix F.2, Table 30). Followed along the accepted lineage, newly repaired questions consequently
 fail at the next step far more often than questions that were already correct (Appendix Table 28),
 
-
                                                     8
 Table 4: Revisions and incumbents of the five arms on MemPro after ten rounds (seed 2028). E1
 gives the agent the ledger, E2 adds the failure stages, and +repair adds repair rounds and paired
@@ -538,7 +514,6 @@ E2 (+ failure stages)        96                 71            —              �
 E1 + repair                  —                  —             2.5            1.4         92.31      +3.50
 E2 + repair                  —                  —             3.0            2.7         89.29      +3.05
 
-
 creating turnover much larger than the net gain. Along MemPro’s LoCoMo lineages, a single step flips
 about as many held-out questions as a root re-evaluation and roughly a third change state at least once
 (Appendix Table 32), yet each lineage ends 3–6 pp above its root. Although MemPro’s net gain is pos-
@@ -548,7 +523,6 @@ In short, repairs shrink toward the level of no-edit flips as the rounds proceed
 The loops see neither effect. They evaluate each version once, count every turn from wrong to correct
 as a repair, and see the regressions of an edit only through its net change. Section 6 gives MemPro’s
 loop these two counts and lets it accept a revision only when the repairs outweigh the regressions.
-
 
 6     A DDRESSING THE T HREE FAILURE M ODES
 
@@ -577,7 +551,6 @@ Feedback verification alone, however, leaves acceptance exposed to evaluation fl
 or replay-correct in its parent (False repairs in Table 4). Paired acceptance curbs false repairs by
 excluding fragile questions and requiring a child to pass both evaluations for a repair, and the reverse
 for a regression (Algorithm 1). Meanwhile, repair rounds reduce the stable regressions of each
-
 
                                                          9
 revision in every labeled run, from 2.5 to 1.4 in E1 + repair (Appendix F.4). The losses located in
@@ -608,7 +581,6 @@ development set thus lets major steps come through, whereas smaller late steps r
 We leave it to future work to combine our mechanisms with larger or withheld selection sets and
 to check whether held-out gains come from the same kinds of failures as development gains.
 
-
 7    R ELATED W ORK
 
 Memory systems for LLM agents keep agent state outside the context window (Packer et al., 2023;
@@ -629,7 +601,6 @@ tools attribute failures to memory operations or stages (Deng et al., 2026; Liu 
 methods score attribution on fixed traces, whereas we use intervention labels as the reference for
 the diagnoses, proposals, and edits of a running loop. Appendix A discusses each line in more detail.
 
-
 8    C ONCLUSION
 
 Self-evolving memory systems typically gain early and then level off. We traced where along their
@@ -639,16 +610,12 @@ and many failures either vanish on replay or persist with the annotated evidence
 the bottleneck stage raises repairs without reducing regressions from shared components. In retention,
 repairs shrink across rounds while regressions persist, and much of what the loop records as repair
 
-
                                                     10
 would also appear on re-evaluating the unchanged version. Verified feedback, repair rounds, and
 paired acceptance reduce these losses in MemPro and raise held-out accuracy with lower run-to-run
 variation. These findings suggest that a self-evolving system should evaluate each revision more
 than once and weigh its repairs against its regressions at the question level. Whether held-out gains
 come from the same kinds of failures as development gains is the natural next test.
-
-
-
 
                                                  11
 R EPRODUCIBILITY STATEMENT
@@ -701,7 +668,6 @@ Minghao Guo, Qingyue Jiao, Zeru Shi, Yihao Quan, Boxuan Zhang, Danrui Li, Liwei 
  Shi, Dimitris N. Metaxas, and Ruixiang Tang. MemEye: A visual-centric evaluation framework
  for multimodal agent memory. arXiv preprint arXiv:2605.15128, 2026.
 
-
                                                   12
 Jiazheng Kang, Mingming Ji, Zhe Zhao, and Ting Bai. Memory OS of AI agent. In Proceedings of
    the 2025 Conference on Empirical Methods in Natural Language Processing, pp. 25961–25970,
@@ -750,7 +716,6 @@ Charles Packer, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir G. Patil, Ion Sto
   2023.
 Wenbo Pan, Shujie Liu, Xiangyang Zhou, Shiwei Zhang, Wanlu Shi, Mirror Xu, and Xiaohua Jia.
  M⋆ : Every task deserves its own memory harness. arXiv preprint arXiv:2604.11811, 2026.
-
 
                                                13
 Preston Rasmussen, Pavlo Paliychuk, Travis Beauvais, Jack Ryan, and Daniel Chalef. Zep: A
@@ -816,7 +781,6 @@ Guibin Zhang, Haotian Ren, Chong Zhan, Zhenhong Zhou, Junhao Wang, He Zhu, Wangc
   Zhou, and Shuicheng Yan. MemEvolve: Meta-evolution of agent memory systems. arXiv preprint
   arXiv:2512.18746, 2025a.
 
-
                                                  14
 Guibin Zhang, Junhao Wang, Junjie Chen, Wangchunshu Zhou, Kun Wang, and Shuicheng Yan.
  AgenTracer: Who is inducing failure in the LLM agentic systems? In International Conference on
@@ -840,14 +804,10 @@ Wanjun Zhong, Lianghong Guo, Qiqi Gao, He Ye, and Yanlin Wang. MemoryBank: Enhan
 Wei Zhou, Xuanhe Zhou, Shaokun Han, Hongming Xu, Guoliang Li, Zhiyu Li, Feiyu Xiong, and Fan
  Wu. Are we ready for an agent-native memory system? arXiv preprint arXiv:2606.24775, 2026.
 
-
-
-
                                               15
 A PPENDIX C ONTENTS
 
 A Extended Related Work                                                                                        17
-
 
 B Notation and Experimental Setup                                                                              17
    B.1 Notation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      17
@@ -856,13 +816,11 @@ B Notation and Experimental Setup                                               
    B.4 Datasets and splits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     20
    B.5 Measurement conventions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         21
 
-
 C Measurement Protocol                                                                                         23
    C.1 Failure-stage probes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      23
    C.2 Label reliability . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     24
    C.3 Stage maps for claims, proposals, and edits . . . . . . . . . . . . . . . . . . . . . . . . . . .       25
    C.4 Verified feedback, repair rounds, and paired acceptance . . . . . . . . . . . . . . . . . . . . .       26
-
 
 D Prompts                                                                                                      26
    D.1 Provenance contract . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       26
@@ -870,7 +828,6 @@ D Prompts                                                                       
    D.3 Stage annotators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      27
    D.4 Feedback of the intervention arms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       31
    D.5 Repair session . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      34
-
 
 E Additional Experiments                                                                                       36
    E.1 Effect of provenance recording . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        36
@@ -880,19 +837,15 @@ E Additional Experiments                                                        
    E.5 Gold evidence on observed MemPro failures and judge sensitivity . . . . . . . . . . . . . . .           42
    E.6 Resolution of the development set . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       43
 
-
 F Full Tables by Method                                                                                        44
    F.1   Stage agreement and edit alignment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      45
    F.2   Repair, regression, and retention . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   46
    F.3   Held-out gains and turnover . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     48
    F.4   Intervention arms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     48
 
-
 G Case Studies: Four Failed Edits                                                                              52
 
-
 H Limitations                                                                                                  52
-
 
                                                        16
 A     E XTENDED R ELATED W ORK
@@ -953,7 +906,6 @@ Its action space is closed when the agent may edit only the configuration, and o
 edit the extraction and answer prompts. Its diagnoser reads the root under r0, as in the released ARC
 loop, and the incumbent under inc. The open configurations come in three versions, one that appends
 
-
                                                    17
                                             Table 5: Notation.
 Symbol                                  Meaning
@@ -997,9 +949,6 @@ E0, E1, E2                              Intervention arms, namely unmodified Mem
 pp, pts                                 Percentage points, and points of the mixed F1 score of EvolveMem
                                         and ARC
 
-
-
-
                                                      18
 Table 6: The loops we study. What each loop edits, which version its diagnoser reads, how it
 selects the next incumbent, and what it evolves on. All loops run on LoCoMo and on caption-only
@@ -1027,9 +976,6 @@ GEPA                    Five prompts of             Incumbent’s traces        
 Note. Open ARC configurations rebuild the memory bank whenever the extraction template changes and run with the execution guard on.
 EvolveMem’s released loop is elitist, so its diagnoser reads the revision evaluated last, accepted or not, while the proposal is applied to the
 incumbent. MemPro and GEPA hold out the remaining 90% of the questions.
-
-
-
 
 re-extracted memories to the existing bank and two that rebuild the bank whenever the extraction
 template changes, with the execution guard on or off. Together with closed/r0 and closed/inc, these
@@ -1062,14 +1008,12 @@ MemPro’s baseline setting. It updates the five prompts of MemPro’s initial p
 development questions, with kimi-k3 as reflection model, Qwen3-30B-A3B as task model, and fifteen
 passes over the questions.
 
-
                                                                        19
 B.3     M ODELS AND ROLES
 
 Table 7 lists the model in each role of the loops and of our measurements. The main EvolveMem and
 ARC runs use Qwen3-max in every role, and in Appendix E.3 we substitute GPT-4o or GPT-4o-mini
 for the diagnoser, the answer model, and the ARC agent.
-
 
  Table 7: Models by role. Roles of the loops are listed first and roles of our measurements second.
 Role                                                 Loops                                     Model
@@ -1090,7 +1034,6 @@ Stage annotator of claims and diffs                  EvolveMem claims; MemPro   
                                                      and GEPA diffs
 Second judge for fixed-answer rejudging              MemPro held-out answers                   GPT-4o-mini
 
-
 Scoring. EvolveMem and ARC select versions by a mixed F1 score. On LoCoMo it combines the
 F1 of categories 1–4 with the refusal score of category 5 and weights every conversation equally, and
 on Mem-Gallery it is the official F1. MemPro and GEPA select by judge accuracy. Our question-level
@@ -1106,7 +1049,6 @@ Table 8 gives the size of the three benchmarks and of their development and held
 the scope of the measurements of each method. The paragraphs below describe each benchmark and
 the query-image comparison on Mem-Gallery.
 
-
 Table 8: Datasets and splits. Development questions are drawn at random within each dataset, and
 held-out questions are the rest. LoCoMo development and held-out questions are disjoint but share
 conversation histories, and Mem-Gallery splits share scenarios in the same way. LongMemEval
@@ -1121,11 +1063,8 @@ Note. EvolveMem, ARC, and Omni-SimpleMem evolve on all questions of one conversa
 conversation-level transfer in Table 1b. MemPro and GEPA evolve on the development split and are scored on the held-out split. On
 LongMemEval, every method does so.
 
-
-
 LoCoMo. LoCoMo (Maharana et al., 2024) consists of ten long two-speaker conversations, each
 spanning 19 to 32 timestamped sessions. Across these conversations, the benchmark contains 1,540
-
 
                                                                  20
    Table 9: Scope of the measurements by method. Each count is in the unit that its row names.
@@ -1137,8 +1076,6 @@ MemPro                        Trees of three splits (seeds 2027–2029); 45 diag
                               question–version records
 Same-input evaluation pairs   4,152 EvolveMem; 6,410 ARC; 462 MemPro
 GEPA                          Four LoCoMo splits and Mem-Gallery seed 2026
-
-
 
 non-adversarial questions in categories 1–4, namely single-hop, multi-hop, temporal, and open-
 domain questions, together with 446 adversarial abstention questions in category 5. EvolveMem and
@@ -1187,7 +1124,6 @@ and regression volumes of Section 5 likewise count every evaluated revision agai
 whereas only accepted revisions enter its next-step and lineage analyses (Tables 28 and 32). For the
 early and late halves of Tables 3, 27, and 29, we split the evaluated revisions of each run in production
 
-
                                                     21
 order and count an odd extra revision as late. A run is one conversation or scenario for EvolveMem
 and ARC and one split for MemPro and GEPA. Configuration and memory hashes separate steps
@@ -1218,7 +1154,6 @@ and 44–83% of the accepted steps stay within 2σ. Reruns reproduce the directi
 its size: every loop gains on the held-out questions on average, yet MemPro’s held-out gain ranges
 from +4.0 to +12.8 pp across its runs, and ARC open/inc ends two of its four runs on its root.
 
-
 Table 10: Variation of the feedback under repetition on LongMemEval, with the columns of Table 1.
 (a) The version each loop selected, evaluated three more times. (b) The whole loop, rerun four times
 from the same root. GEPA runs once, so it has no re-evaluation entries.
@@ -1233,8 +1168,6 @@ ARC open/inc        F1             4.3      2.9      6/8    75          8      +
 MemPro             Judge           8.7      5.9    20/24    83         10     +18.3    2.2    +7.8       4.0
 GEPA               Judge           —        —       —       —          30       0.0    —      +0.3       —
 
-
-
 Mem-Gallery query images, measured. Table 11 reports the two arms of Appendix B.4. Panel
 (a) compares them on the shared memory of round 0, where the only difference in input is the 487
 questions with a query image. The image arm scores +6.25 points of F1 higher on these questions,
@@ -1247,7 +1180,6 @@ within 2σ, and the early-to-late decline of repairs with a flat or rising regre
 as in the caption-only runs, and late revisions break at least as many questions as they repair in both
 arms. The substitution of captions for query images thus changes the score on the questions that carry
 an image but none of the findings of Sections 3–5.
-
 
                                                     22
 Table 11: EvolveMem on Mem-Gallery with the query image sent to the answer model (image) and
@@ -1272,8 +1204,6 @@ Repair and regression volume, early → late (pp)
 Image                            4.5 → 1.9                  2.0 → 2.9
 Caption                          5.0 → 2.2                  2.9 → 2.9
 
-
-
 Decoding temperature. Re-evaluation flips outcomes even at temperature 0. MemPro’s released
 evaluation decodes its task model at temperature 0.3 and its judge at temperature 0. Setting all six
 task-model calls to temperature 0 does not make a version reproducible on the model service we use.
@@ -1284,7 +1214,6 @@ seed, and the outputs diverge within the first 50 characters. Qwen3-max returned
 on one day and two on another. We therefore keep the released temperature and use the re-evaluation
 of an unchanged version as the noise reference throughout.
 
-
 Table 12: Two evaluations of the same MemPro root at temperature 0 and at the released temperature
 0.3. Questions are those of the 308-question split, and the last column gives the share of questions
 whose answer text is identical in both evaluations.
@@ -1292,8 +1221,6 @@ whose answer text is identical in both evaluations.
                Temperature 0, twice           78           12 (15.4%)           42%
                Temperature 0.3, pairs         78           7.7–15.4%            44%
                Temperature 0.3, pairs        308           7.8–11.0%            48%
-
-
 
 C     M EASUREMENT P ROTOCOL
 
@@ -1307,7 +1234,6 @@ C.1    FAILURE - STAGE PROBES
 The probes attribute a failure to a stage by intervening on its answer context. Each intervention
 changes one stage at a time and keeps the system’s own answer model, answer prompt, and context
 format, in the order of Section 2. A failure that turns correct on replay is replay-correct and forms its
-
 
                                                       23
 own category, and a failure that stays wrong when answered from its gold evidence is gold-unresolved
@@ -1341,7 +1267,6 @@ Table 13 reports three checks of the probe labels, namely repeated probing of th
 second probe solver, and manual annotation. Table 14 reports the stage readings of the main text
 under the judge verdict.
 
-
 Table 13: Agreement of the probe labels under repeated probing, a second probe solver, and manual
 annotation. Bottleneck-stage rows compare the stage that holds most attributable failures per round.
 Check                                                       Records                 Agreement
@@ -1359,8 +1284,6 @@ Mem-Gallery
 Manual annotation against the probe, EvolveMem and             92                      0.86
 ARC
 
-
-
 Repeated labels and a second solver. Probing the same failures again reproduces 90% of the
 labels on EvolveMem and ARC. On MemPro, a looser boundary that lets the probe rerun integration
 and the research loop reproduces only half of the individual labels, which is why the MemPro and
@@ -1369,7 +1292,6 @@ on 86% of MemPro and 91% of GEPA records. With GPT-4o-mini as probe solver, the 
 often attribute different records but name the same bottleneck stage in 14 of 16 LoCoMo rounds and
 in all 5 Mem-Gallery rounds. Record-level agreement is therefore lower than round-level agreement,
 and the bottleneck stage, which the main text uses, is the more stable of the two.
-
 
                                                    24
 Manual annotation. Repeated probes show that the labels are stable, not that they name the stage
@@ -1404,7 +1326,6 @@ F1           added (main text)     .26/.62/.12         0.76      34–41 / 8–2
 Judge        original              .25/.60/.15         0.74      33–43 / 8–18       27/29         51
 Judge        added                 .18/.68/.14         0.82      28–42 / 0–23       26/29         46
 
-
 C.3     S TAGE MAPS FOR CLAIMS , PROPOSALS , AND EDITS
 
 Section 4 compares the claim, the proposal, and the executed action of each round with the bottleneck
@@ -1430,7 +1351,6 @@ the ARC diagnosis text matches the stage that the loop itself states in all 57 r
 GEPA, the annotator sees only the parent–child diff, without scores, gold evidence, acceptance, or
 the diagnosis text. Its two samples agree on 112 of 119 edits and match a rule baseline on the same
 112, and the remaining seven edits stay unresolved rather than receive a stage.
-
 
                                                   25
 C.4   V ERIFIED FEEDBACK , REPAIR ROUNDS , AND PAIRED ACCEPTANCE
@@ -1462,7 +1382,6 @@ Require: incumbent R, revision or repair child R′ , development questions Q
 10: z ← (f − b)/ f + b
 11: R′ passes the gate iff f − b ≥ 1 and z ≥ 1; among versions that pass, keep the largest f − b
 
-
 Repair rounds. In E1 + repair and E2 + repair, a revision with at least one stable repair and one
 stable regression against the incumbent receives one repair session. The session sees the development
 questions that the revision repaired and regressed and the files it changed, and it is asked to keep
@@ -1489,8 +1408,6 @@ the same form with its own wording.
  Select all dialogue turns that support that memory from the [DGID=...]
  labels in the current dialogue window. Return a nonempty list of unique
 
-
-
                                                   26
   exact IDs. Do not cite previous-window memory context, invent IDs, or
  copy DGID labels into lossless_restatement, keywords, persons, entities
@@ -1512,7 +1429,6 @@ the same form with its own wording.
  entities":[], "topic":"...", "source_dgids":["lc::conv-26::D1:3"]}. A
  response missing source_dgids is invalid and must be regenerated.
 
-
 D.2   G OLD - EVIDENCE PROBE
 
 The dataset-level gold-evidence probe of Appendix E.5 sends the following system and user messages
@@ -1532,7 +1448,6 @@ own answer prompt.
  Question: {question}
  Answer:
 
-
 D.3   S TAGE ANNOTATORS
 
 The stage annotator of Appendix C.3 reads each EvolveMem diagnosis with the system message and
@@ -1549,8 +1464,6 @@ prompt.
  The memory system answers questions about a long multi-session
  conversation (LoCoMo) in three stages. A failure is attributed to the
  stage where the answer was lost.
-
-
 
                                                 27
 S1 memory_formation (extraction / writing): an LLM reads the
@@ -1616,9 +1529,6 @@ incomplete or wrong answers, 'missing key facts'. They describe the
 outcome and are compatible with every stage.
 2. A count or a category name is not evidence.
 
-
-
-
                                   28
 3. Statements about intended improvements, recipes, flags to enable, or
  what a change is meant to achieve are not evidence.
@@ -1683,9 +1593,6 @@ Return JSON only: {"stages": [<zero or more of "S1", "S2", "S3">], "
 evidence": "<verbatim quote or empty>", "reason": "<one sentence naming
  the rule applied>"}
 
-
-
-
                                       29
 Stage annotator, configuration-field form
 Below is one configuration field of the memory system that an
@@ -1730,7 +1637,6 @@ Return JSON only: {"stages": [<zero or more of "S1", "S2", "S3">], "
 evidence": "<verbatim quote or empty>", "reason": "<one sentence naming
  the rule applied>"}
 
-
 MemPro and GEPA edit annotation
 S1 is persistent memory formation: creation or rewriting of stored
 abstracts and raw memory pages. S2 is the complete research loop up to
@@ -1751,8 +1657,6 @@ directly
 changes. Do not use evaluation results, gold evidence, diagnosis notes,
  or
 
-
-
                                             30
  selected/rejected status; they are intentionally absent. A prompt or
  function
@@ -1764,7 +1668,6 @@ changes. Do not use evaluation results, gold evidence, diagnosis notes,
  memory_formation|planning|retrieval|integration|info_check|
  answer_generation|router_validation|mixed|unknown","evidence":["exact
  quote"],"reason":"brief"}.
-
 
  EDIT (the only evidence available):
  {edit}
@@ -1784,10 +1687,8 @@ changes. Do not use evaluation results, gold evidence, diagnosis notes,
  Schema: {"claims":[{"stage":"S1|S2|S3","assertion":"...","
  statement_type":"asserted_fault|other","quote":"...","reason":"..."}]}.
 
-
  SOURCE:
  {source}
-
 
 D.4   F EEDBACK OF THE INTERVENTION ARMS
 
@@ -1814,8 +1715,6 @@ additions are printed after the notes.
  register_version.py, edit only files under
    versions/<new_id>/), benchmark it on the full evolution split, and
  record its metrics in registry/versions.json
-
-
 
                                                31
   yourself from runs/<new_id>/train/batch_statistics_0_9.json: metrics.
@@ -1866,8 +1765,6 @@ and re-read it to verify.
   {"new_version": "<id>", "parent": "<id>", "train_score": <float or
 null>, "summary": "<one line>"}
 
-
-
 Evidence-ledger notes appended in E1 and E2
 EVIDENCE LEDGER (harness-measured facts about the registered versions;
 read evidence/README.md and evidence/INDEX.md first,
@@ -1882,8 +1779,6 @@ evidence/README.md). The ledger also lists which questions a
 stable transitions, and a table of everything tried
   so far with both evaluation scores.
 
-
-
                                               32
 - Only stable-wrong questions are reproducible failures. Ghost and
 fragile questions flip without any change to the
@@ -1895,7 +1790,6 @@ fragile questions flip without any change to the
 of the same version; compare a child with its
   parent by both evaluations, not by one number.
 
-
 Additional evidence-ledger note in E2
 - For each stable-wrong question the ledger also gives the failure
 stage found by evidence probes (ineligible / S1 memory
@@ -1904,7 +1798,6 @@ ids, whether they are in the memory bank, and which
   pages were retrieved; definitions in evidence/README.md. Use the
 stage counts to decide which part of the pipeline to
   change.
-
 
 Ledger of one version, E1 view
 # Evidence ledger for {version} (harness-measured, generated {timestamp
@@ -1947,8 +1840,6 @@ C_or_W} |
 
 - fixed (stable-wrong/ghost in {parent} -> stable-right in {version}):
 {n} {question_ids}
-
-
 
                                         33
  - broken (stable-right in {parent} -> stable-wrong/ghost in {version}):
@@ -1994,7 +1885,6 @@ C_or_W} |
  retrieved set the answer stays wrong
  probe failed (no label)
 
-
 D.5   R EPAIR SESSION
 
 In the repair arms, a revision with at least one stable repair and one stable regression against the
@@ -2011,8 +1901,6 @@ acceptance note.
  transitions relative to {base} (definitions in evidence/README.md):
  it FIXED {fixed_n} question(s) that {base} got reproducibly wrong, and
  it BROKE {broken_n} question(s) that {base} answered
-
-
 
                                                   34
 correctly in both of its evaluations. Two scores of {candidate}: {
@@ -2067,27 +1955,21 @@ versions/<new id>/; do not touch the memory construction unless
 the regressions come from it (then memory must be rebuilt: do not reuse
  {candidate}'s memory).
 
-
 Repair session prompt, closing line
 HARNESS ACCEPTANCE (repair turn): the base version of the child you
 register MUST be {candidate} (`--base-version {candidate}`); the driver
  sends you back otherwise.
-
 
 Acceptance note appended to regular iterations of the repair arms
 HARNESS ACCEPTANCE: the harness keeps one incumbent version and decides
  acceptance from paired stable transitions (evidence/INCUMBENT.md). The
  current incumbent is {incumbent}. The base version of the child you
 
-
-
                                                 35
   register in this session MUST be {incumbent} (`--base-version {
   incumbent}`); versions not on the incumbent chain were rejected and
   must not be used as base (rejected so far: {rejected_list}). The driver
    sends you back if the registered child has another parent.
-
-
 
 E      A DDITIONAL E XPERIMENTS
 
@@ -2117,7 +1999,6 @@ separate extractions, Table 15 sets their difference against two references on t
 configuration, namely the same memory answered twice and memory extracted twice by the same
 provenance-recording code.
 
-
 Table 15: Effect of provenance recording on answers. EvolveMem static QA on the same 180
 LoCoMo questions, scored by token F1×100. Each row pairs two evaluations.
                                                         ∆F1              95% interval              F1 changed               Answer text
@@ -2128,7 +2009,6 @@ Without → with provenance                              +0.48             [−3
 Note. Both evaluations of the first two rows record provenance. The first row evaluates EvolveMem’s round 0 again, and the second compares
 two builds by the same code. Intervals come from a paired bootstrap over the nine conversations with 20,000 draws. The questions comprise 71
 multi-hop, 76 temporal, 29 open-domain, and 4 single-hop questions. One conversation is excluded because its provenance build is incomplete.
-
 
 As Table 15 shows, recording provenance moves mean F1 by +0.48 pp, less than the −0.94 pp
 between two extractions with unchanged code, and all three intervals include zero. We do not read
@@ -2141,7 +2021,6 @@ same memory is answered twice. Score levels agree as well, with four provenance-
 35.5–37.7 on these questions and the build without provenance at 37.2. The provenance build holds
 4,866 memories against 4,850, each with non-empty and unique identifiers from its own session. No
 identifier appears in a searchable memory field or in any of the 180 answer prompts.
-
 
                                                                     36
 The cost falls on extraction. On the nine conversations, extraction uses 34.5% more input and 20.0%
@@ -2202,7 +2081,6 @@ closed/r0 selects on one conversation after its first round raises their mixed s
 The gain is positive in all nine conversations, from +28.6 to +36.8 pts. Likewise, the configuration
 selected on one Mem-Gallery scenario raises the F1 of the other nineteen from 42.5 to 64.8, with a
 
-
                                                    37
 Table 16: The ARC loop on the released Omni-SimpleMem from the published and from the weak
 start. On LoCoMo, scores are the mixed F1 score×100 averaged over ten conversations, with the
@@ -2233,8 +2111,6 @@ Note. On LoCoMo, Rounds gives the range of rounds run per conversation before th
 are summed over the twenty scenarios, and every run stops after 2–6 rounds. Split-half replays the accepted steps on the other half of each
 scenario’s questions. The GPT-4o agent run on LoCoMo records no same-configuration re-evaluation, so its steps are not classified.
 
-
-
 positive gain in each. This one large step mirrors the retrieval upgrade that carries the EvolveMem
 and ARC gains in Section 4.
 
@@ -2264,7 +2140,6 @@ early and late repair and regression volumes of Table 3.
 Agreement and gain. We find that agreement with the stage reference does not order the gains,
 whereas the round in which a loop reaches the retrieval upgrade of Section 4 does. On LoCoMo, the
 
-
                                                                    38
 Table 17: Stage agreement and in-sample gain under model substitution. Agreement compares the
 stage of the proposal (EvolveMem) or of the claim (ARC) with the bottleneck stage of the version read,
@@ -2288,8 +2163,6 @@ run has no probe labels.
                             GPT-4o               GPT-4o-mini            –          +5.5
             ARC open/inc    Qwen3-max            Qwen3-max         0.22 (8/37)     +5.7
                             GPT-4o               Qwen3-max        1.00 (23/23)    +13.8
-
-
 
 GPT-4o diagnoser agrees more often than Qwen3-max (0.30 against 0.16) and gains +11.9 rather
 than +7.9 pts. The GPT-4o-mini diagnoser, however, agrees most often (0.69) and gains only +2.9
@@ -2325,7 +2198,6 @@ Alignment ledger. As shown in Table 18, the per-edit picture of Table 2 holds un
 tion. Aligned edits repair 26–31% of their parents’ failures, compared with 13% for misaligned ones,
 and the GPT-4o-mini diagnoser is lower on both sides (11% against 9%). Of the 52 gains beyond
 
-
                                                   39
 Table 18: Alignment ledger under model substitution. The ledger of Table 2 on the LoCoMo runs
 of Table 17, with the Qwen runs repeated for reference. The noise band of the GPT-4o ARC agent,
@@ -2347,8 +2219,6 @@ ARC, GPT-4o agent                      yes       41     25.8       7.3       19 
                                        no        19     12.6       4.4        2         2           8        7 (3)   3           8    8
 Note. Columns as in Table 2. Edits without a change or with fewer than five attributable parent failures are excluded.
 
-
-
 noise in the four substituted runs, 48 are aligned. Regressions again barely depend on alignment.
 In the three substituted EvolveMem runs, aligned and misaligned edits differ by at most 1.2 pp in
 their regression rate. The GPT-4o ARC agent, in contrast, regresses more on its aligned edits (7.3%
@@ -2358,7 +2228,6 @@ GPT-4o diagnoser, 10 of 11 with the GPT-4o-mini answer model, and all 9 with the
 diagnoser. The GPT-4o ARC agent is the one run that keeps gaining after the upgrade, with 12 gains
 before it and 9 after, 7 of them aligned. It goes on enlarging retrieval settings, whereas the Qwen
 agent turns to the extraction and answer prompts that the guard then stops.
-
 
 Table 19: Repair and regression volumes under model substitution. The measurement of Table 3
 on the runs of Table 17, all scored by F1>0, with the Qwen runs repeated for reference. E and L
@@ -2381,11 +2250,9 @@ GPT-4o-mini answer model                               1.8            2.6       
 ARC open/inc, Qwen3-max agent                          5.2            1.9            1.4              2.7                0.6         0.4
 GPT-4o agent                                           7.7            2.4            2.5              3.1                 –           –
 
-
 Retention. We repeat the measurement of Table 3 on these runs (Table 19). On LoCoMo, repair
 volume falls from early to late revisions in every substituted run. With the GPT-4o diagnoser, for
 instance, it falls from 8.8 to 1.8 pp, and with the GPT-4o ARC agent from 9.6 to 2.9 pp. Regression
-
 
                                                                       40
 volume stays or rises, so late revisions regress at least as many questions as they repair in all four
@@ -2440,14 +2307,10 @@ stage. L5 requires a change in the raw score above the 0.011 noise floor.
 
   L5 Outcome validation                              10               −4                 11            −8
 
-
-
-
 Figure 4: Diagnosis funnels of ARC closed/r0 and closed/inc, with the claim as the stage of each
 diagnosis. Widths and internal counts show the rounds remaining after each check on a shared count
 scale, and the numbers at right show the rounds that first fail that check. Unscorable rounds are
 excluded before L1.
-
 
                                                     41
 Results. Figure 4 shows the two funnels. In closed/r0, 55 of 57 rounds are scorable and 52 pass
@@ -2509,7 +2372,6 @@ and rebuilding memory before answering flips 7.79%. We also score 21,098 same-ve
 answer pairs under both metrics. The judge changes its verdict on 9.83% of pairs, comprising 9.67%
 where the answer text also changes and 0.16% with identical text, while token F1 flips on 8.12% at
 
-
                                                   42
 Table 20: Probes on the failures that MemPro’s loop actually receives. Replay uses temperature 0
 rather than the original 0.3 and keeps each version’s integration and answer prompts. Gold evidence
@@ -2531,7 +2393,6 @@ without evidence are adversarial questions.
       Root total                     136             28              35             52               21
       All 64 versions (records)    1,453            318             612            338              185
 
-
 Table 21: Judge sensitivity on fixed MemPro held-out answers. Each column compares the selected
 version of the fifteen-round run on each split (Table 31) with the same re-evaluated root answers
 under that column’s judge.
@@ -2540,11 +2401,8 @@ under that column’s judge.
                                    2028           +5.27            +4.04
                                    2029           +2.74            −0.15
 
-
-
 F1> 0 and 11.48% at F1≥ 0.5. Nearly all re-evaluation flips on MemPro’s root thus originate in
 answer generation rather than in the judge or memory rebuilding.
-
 
 Table 22: Repeated evaluations of MemPro’s LoCoMo root (v0000, seed 2028). Fixed answers are
 rejudged three more times at temperature zero. The other conditions generate answers three more
@@ -2555,7 +2413,6 @@ build. Entries give means and SDs across scores and across pairwise flip rates, 
                                              Held-out (1,386)   79.30 ± 0.10         0.31 ± 0.06
             Answer from fixed memory         Dev. (154)         82.63 ± 1.44         7.47 ± 0.90
             Rebuild memory and answer        Dev. (154)         81.82 ± 2.83         7.79 ± 1.72
-
 
 Reading the counts. Gold-unresolved failures cannot be attributed to memory extraction or retrieval.
 Many of them can still be answered under another answer model or prompt, so whether they count
@@ -2569,7 +2426,6 @@ The development set decides every acceptance of the loop, so it has to resolve t
 accepts. This subsection estimates how large a step the 154 development questions of Section 6
 can resolve, and tests whether a development set twice as large, evaluated three times per version,
 resolves the later steps.
-
 
                                                           43
 154 development questions. We find that on the 154-question development split, the steps accepted
@@ -2591,7 +2447,6 @@ of 8.7–13.2%, reliably separating genuine late steps of 0.65–1.3 pp with sin
 take roughly 2,000 to 12,500 development questions, more than the entire 1,540-question LoCoMo
 benchmark.
 
-
   Table 23: Development-set resolution for MemPro seed 2028, against the size of accepted steps.
                                             Quantity                                           pp
                                             Resample the 154 questions, 2σ                    6.3
@@ -2603,9 +2458,6 @@ benchmark.
 Note. Accepted steps are measured by their net stable repairs in the repair arms. a Root stable failures that turn correct when answered from their
 annotated gold turns under a neutral prompt. Fuller evidence recovers more, and the value does not bound the effect of changing prompts, code,
 or answer formatting.
-
-
-
 
 308 development questions. On the 308-question split of Section 6, stratified by conversation,
 category, and the outcome of the gold-evidence probe with the other 1,232 questions held out, one
@@ -2626,19 +2478,16 @@ and averaging three evaluations resolves only the largest steps, and each revisi
 questions for its stage alignment to be tested. These estimates assume that flips are independent
 across questions, and they cover a single seed and a single run of E0.
 
-
 F      F ULL TABLES BY M ETHOD
 
 This section gives, for each method separately, the quantities behind Tables 2, 3, and 4, together with
 the held-out gains of every split.
-
 
                                                                        44
 F.1     S TAGE AGREEMENT AND EDIT ALIGNMENT
 
 Table 24 reports the stage agreement of claims and proposals on all eligible records, and Table 25
 breaks the ledger of Table 2 down by revision class.
-
 
 Table 24: Stage agreement on eligible records. Statement accuracy (A) and proposal alignment (B)
 have different eligible populations.
@@ -2669,9 +2518,7 @@ counts use the ±0.011 noise floor on the raw score and are separate from the bi
      ARC open/inc            Yes         10        40.6                  7.1                      7/3/0/0                        7/2/1
                              No           4        19.7                 16.2                      0/0/2/2                       0/1/3
 
-
 Table 26 gives the round-by-round gains of the three proposers compared in Section 4.
-
 
 Table 26: Gain of the incumbent under three proposers that share EvolveMem’s root, guard, accep-
 tance rule, and 12-recipe menu. Entries are the in-sample gain (pts) of the incumbent’s mixed score
@@ -2694,7 +2541,6 @@ and random search.
 Operator scope. Across the EvolveMem/ARC edits, 59–84% of the parent’s correct questions
 receive a different retrieved context, and 427 of the 499 regressions occur on them (Figure 3b),
 
-
                                                                      45
 and among EvolveMem’s misaligned edits that lower the score, the share is 77 of 93. MemPro
 gates some edits more narrowly. Restricting an edit to the diagnosis’s named category does not
@@ -2705,7 +2551,6 @@ random category gates, while net gains decline. This is an answer-composition an
 an executed runtime gate, so an edit’s affected query set has to be measured rather than inferred from
 its diagnosis.
 
-
 MemPro and GEPA stage analysis. Under the sequential protocol, MemPro has 29 aligned,
 11 unaligned, and five unscored actions among 45 revisions, and GEPA has 25 aligned and seven
 unaligned actions among 32 fully evaluated revisions. The bottleneck stage is S2. Forty-two additional
@@ -2713,7 +2558,6 @@ GEPA revisions rejected by the small-batch filter do not enter its full-query ta
 protocols have different filtering and observability, they are not pooled into Table 2. A split with 308
 development questions does not settle MemPro’s alignment either, as each of its revisions changes
 too few questions (Appendix F.4).
-
 
 F.2   R EPAIR , REGRESSION , AND RETENTION
 
@@ -2753,7 +2597,6 @@ cohort. Gallery EvolveMem is an exception to declining repair volume under this 
 Selection metric and outcome metric must therefore be specified together, because cross-scoring a
 judge-selected tree with F1 answers a different question.
 
-
                                                    46
 Table 27: All settings scored by F1>0: repair and regression volumes in pp of evaluated queries.
 Rows of Table 3, whose MemPro and GEPA runs select by the judge, plus two F1-selected arms. “No
@@ -2777,8 +2620,6 @@ is the share of new repairs and of controls that are wrong after the next update
 Note. § Fewer than 50 new repairs. a The non-elitist loop of the EvolveMem paper’s Algorithm 1, instead of the released code’s default elitist
 loop, from the same round 0.
 
-
-
 Table 28: Share of new repairs (wrong at t − 1, correct at t) and controls (correct at both) that are
 wrong at t + 1 along lineages (%), by whether step t + 1 changes configuration or memory. Rows
 and scores as in Table 3, with MemPro and GEPA scored by the judge.
@@ -2799,12 +2640,9 @@ Gallery              EvolveMem                      163            11.7         
                      GEPA                            35            28.6§               1.1               0            —                 —
 Note. n: new repairs followed by that step type; § fewer than 50; —: no such step.
 
-
-
 Estimating repairs and regressions above no-edit flips. Table 30 separates real edit effects from
 evaluation noise to show why late rounds stall. For EvolveMem and the two ARC variants, we
 subtract the directional no-edit flip rates ε+ and ε− , estimated from 20 unchanged-version pairs
-
 
 Table 29: Judge-selected EvolveMem and ARC runs, scored with their own judge: repair/regression
 volumes (pp) and next-update failure rates (%). MemPro and GEPA, which select by the judge
@@ -2815,7 +2653,6 @@ natively, are in Table 3.
                        ARC closed/inc               15/23            16.2/2.3             1.9/4.9                    8.0/0.9
                        ARC open/inc                 18/22             4.9/1.3             2.2/2.5                      0/0
        Gallery         EvolveMem                    59/79             3.8/4.0             2.9/4.5                   26.2/3.3
-
 
                                                                      47
 in EvolveMem and 31 in each ARC variant, from the observed wrong-to-right and right-to-wrong
@@ -2858,7 +2695,6 @@ revisions on the MemPro tree). Entries are rounded independently.
          MemPro           Early     10.16      9.18 (90%)          0.65               0.32
                           Late       9.42      8.97 (95%)          0.16               0.28
 
-
 F.3   H ELD - OUT GAINS AND TURNOVER
 
 Table 31 gives each split’s held-out gain over its original root, and Table 32 gives the question-level
@@ -2876,7 +2712,6 @@ its development accuracy and held-out gain, alongside the five-run matched contr
 judge. E2+repair keeps its round-7 incumbent through rounds 8–10. Every run gains on held-out
 questions, and the three E1 + repair runs of Table 4 end within 0.6 pp of each other, whereas the four
 
-
                                                    48
 Table 31: Held-out gains of MemPro and GEPA by split. Gain (pp) of the selected version over each
 split’s original root, Qwen judge. MemPro: 15 rounds; GEPA: its own prompt search.
@@ -2892,8 +2727,6 @@ gains +6.06. GEPA was run on Mem-Gallery split 1 only. Split 3 is the seed-2028 
 against the original root evaluation (78.21%), whereas Table 4 counts the round-10 version of the same run as one of four E0 runs, against the
 re-evaluated root (78.50%); Table 1b gives run-to-run variation. Seeds per split: Appendix B.
 
-
-
 Table 32: Held-out turnover along the final MemPro lineages. LoCoMo, 1,386 held-out questions,
 Qwen judge. Transitions are summed over consecutive evaluated versions on the lineage of each
 split’s final version.
@@ -2905,8 +2738,6 @@ Note. W→C / C→W: wrong-to-correct and correct-to-wrong transitions summed ov
 Changed: questions whose outcome changes at least once along the lineage. Net: end-to-end change in correct questions, equal to W→C −
 C→W; it corresponds to the +3.03/+5.56/+3.39 pp of Table 31. Root rerun: questions whose outcome differs when the original root is
 evaluated again.
-
-
 
 E0 runs span 4.4 pp. In E0, E1, and E2, the loop selects the version by its first evaluation, so a second
 evaluation measures the selected version afresh. Across the five labeled runs, it scores 3–6 pp below
@@ -2938,7 +2769,6 @@ Budget. The arms are matched in rounds rather than in cost, and Table 37 reports
 consumed. Verified feedback adds one full re-evaluation per version and a temperature-0 replay
 of its 20–40 wrong answers, which the harness runs between rounds, so E1 and E2 evaluate the
 development set twice per version while the agent’s own sessions cost about as much as under E0
-
 
                                                                      49
 Table 33: Round-10 incumbent of every run behind Table 4, plus the five-run matched controls
@@ -2978,9 +2808,6 @@ Note. a Single evaluation on development (unlabeled E0 runs). b Because the orig
 run local Qwen3-30B-A3B with Qwen3.7-max as judge (root evaluations: 81.82% and 81.17% on development, mean 81.50%; 79.37% on
 held-out). E0-2x evaluates each version twice (memory reused) and selects by the two-evaluation mean without ledger, replay, or repair rounds.
 
-
-
-
 Table 34: Targeting of every labeled run without paired acceptance, summed over ten rounds. Targets
 are the questions the agent names as the cause or motivation of a revision, and Stable gives the share
 of them that are stable failures of the parent. Newly correct questions are wrong in the parent’s
@@ -2992,9 +2819,6 @@ E1 (+ ledger)                  1        81            86                   98   
                                2        74            97                   98                          60                           45
                                3        65            86                  108                          65                           47
 E2 (+ failure stages)          1        28            96                  106                          71                           49
-
-
-
 
                                                                      50
 Table 35: All eight within-round repair comparisons with held-out results. Each difference pairs
@@ -3010,16 +2834,12 @@ crossings are both retained.
             E2 + repair           3               1,384                 +0.22                 0.26                  Within band
                                   5               1,378                 −0.65                −0.76                  Within band
 
-
-
 Table 36: Selected incumbents of the first E1+repair run. Held-out gains use each version’s common-
 query pairing with the root. Later improvements on development do not imply that held-out accuracy
 rises monotonically.
   Accepted step           Root           1                2         3              4            5               6            7        8
   Dev. (%)               75.97         82.14          84.09       87.98         89.29        91.16             91.86        93.18    92.84
   Held-out gain            0           +0.22          +3.76       +1.81         +3.05        +1.88             +1.37        +2.34    +3.44
-
-
 
 (22–27 hours and 120–132 million kimi-k3 tokens per arm). Repair rounds nearly double the rest,
 since each repair child is a further agent session with its own evaluation and re-evaluation, and the two
@@ -3034,7 +2854,6 @@ E0. By contrast, E1 + repair reaches 92.73 ± 1.48% on development and gains +4.
 held-out questions, ahead of both E0 and E0-2x with lower run-to-run spread, though two-sided 95%
 confidence intervals against both baselines still include zero (Welch p = 0.08). Wall-clock is not
 comparable across arms, because all five ran concurrently on one API quota.
-
 
 Table 37: Budget of the intervention arms. MemPro, seed 2028, ten rounds, first run of each arm. Dev.
 evaluations count full 154-question evaluations, the agent’s own (A) plus the harness re-evaluation
@@ -3054,9 +2873,6 @@ the agent. Held-out evaluations of E1 + repair cover every accepted or revised v
 experiments, so wall-clock includes rate-limit waits, and the same 154-question re-evaluation took between 10 and 250 minutes. Calls and
 tokens of the task model and judge were not recorded.
 
-
-
-
                                                                         51
 G     C ASE S TUDIES : F OUR FAILED E DITS
 This section traces four edits at the question level and shows by which route an edit breaks questions
@@ -3064,7 +2880,6 @@ that its parent answered correctly.
 Table 38 traces four edits that lower the score, one for each kind of operator, one of which targets its
 parent’s bottleneck stage. For every question that the parent answers correctly and the child answers
 wrong, we check whether its gold memory still reaches the child’s answer context.
-
 
 Table 38: Four edits that lower the score and the route of their regressions. Context changed: parent-
 correct questions whose retrieved context changes. Gold in context: parent-correct questions whose
@@ -3113,7 +2928,4 @@ runs per arm, held-out mean differences smaller than about 3 pp remain underpowe
 mechanisms with larger development sets, withheld acceptance splits, and broader method and model
 coverage is left to future work.
 
-
-
                                                      52
-

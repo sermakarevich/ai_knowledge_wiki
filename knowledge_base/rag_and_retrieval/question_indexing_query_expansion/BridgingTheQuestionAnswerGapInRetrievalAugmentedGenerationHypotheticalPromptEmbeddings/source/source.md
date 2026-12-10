@@ -9,17 +9,9 @@ Topic: rag_and_retrieval
 
                              Vake et al.: Bridging the Question-Answer Gap in Retrieval-Augmented Generation: Hypothetical Prompt Embeddings
 
-
-
                                          1
 
-
-
-
 arXiv:2607.29402v1 [cs.IR] 31 Jul 2026
-
-
-
 
                                1 This project received funding from the European Union’s Horizon 2020
                              grant #101135012.
@@ -27,9 +19,6 @@ arXiv:2607.29402v1 [cs.IR] 31 Jul 2026
                              VOLUME 4, 2016                                                                                                    1
 Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.
 Digital Object Identifier 10.1109/ACCESS.2017.DOI
-
-
-
 
 Bridging the Question-Answer Gap in
 Retrieval-Augmented Generation:
@@ -42,9 +31,6 @@ DOMEN VAKE1,2 , JERNEJ VIČIČ1,3 , and ALEKSANDAR TOŠIĆ.1,2 ,
 3
     Research Centre of the Slovenian Academy of Sciences and Arts, The Fran Ramovš Institute
 Corresponding author: Domen Vake (e-mail: domen.vake@famnit.upr.si).
-
-
-
 
       ABSTRACT Retrieval-Augmented Generation (RAG) systems synergize retrieval mechanisms with gener-
       ative language models to enhance the accuracy and relevance of responses. However, bridging the style gap
@@ -63,7 +49,6 @@ Corresponding author: Domen Vake (e-mail: domen.vake@famnit.upr.si).
 
       INDEX TERMS Dense Retrieval, Embeddings, Hypothetical Prompt Embeddings, Large Language
       Models, Retrieval-Augmented Generation
-
 
 I. INTRODUCTION                                                                                      encoders or boosted similarity scoring [3]. Advanced frame-
       etrieval-augmented generation (RAG) systems have                                               works such as GraphRAG exploit graph structures to capture
@@ -88,8 +73,6 @@ ranking methods that refine initial retrieval results via cross-                
 
 2                                                                                                                                                      VOLUME 4, 2016
 Vake et al.: Bridging the Question-Answer Gap in Retrieval-Augmented Generation: Hypothetical Prompt Embeddings
-
-
 
 dings (HyPE), a new approach that tackles query–document                            One direction of research attempts to alleviate this mis-
 style mismatch without adding overhead to every user re-                        match by expanding documents with likely queries. For in-
@@ -159,9 +142,6 @@ additional inference-time latency.                                              
 VOLUME 4, 2016                                                                                                                                3
                                                    Vake et al.: Bridging the Question-Answer Gap in Retrieval-Augmented Generation: Hypothetical Prompt Embeddings
 
-
-
-
                                                                  How does Retrieval-Augmented Generation (RAG)
                                                                     enhance generative artiﬁcial intelligence
                                                                             [0.33, -0.69, 0.89, ..., 0.22, 0.66]
@@ -169,7 +149,6 @@ VOLUME 4, 2016                                                                  
                                                                           [0.33, -0.69, 0.89, ..., 0.22, 0.66]
                                                                         [0.33, -0.69, 0.89, ..., 0.22, 0.66]                                             ...
                                                                                                                                                                          ...
-
 
                                                                                                                                              ...                 ...
                                                                 How does Retrieval-Augmented Generation (RAG)                                                                  ...
@@ -200,9 +179,6 @@ VOLUME 4, 2016                                                                  
                                                                            [0.38, -0.71, 0.91, ..., 0.24, 0.62]                       ...
                                                                         [0.38, -0.71, 0.91, ..., 0.24, 0.62]
 
-
-
-
                                                                  How does Retrieval-Augmented Generation (RAG)
                                                                  ensure that a model provides factual information
                                                                         only [0.39,
@@ -212,12 +188,8 @@ VOLUME 4, 2016                                                                  
                                                                            [0.39, -0.76, 0.88, ..., 0.20, 0.59]
                                                                          [0.39, -0.76, 0.88, ..., 0.20, 0.59]
 
-
-
-
 FIGURE 1: Illustration of the Hypothetical Prompt Embeddings (HyPE) framework, showcasing the process of precomputing
 hypothetical questions during indexing to optimize retrieval efficiency in Retrieval-Augmented Generation (RAG) systems.
-
 
 time. This shifts the burden of LLM generation to the offline                                        Algorithm 1 HyPE Indexing Phase (offline)
 phase.                                                                                               Require: Corpus D = {d1 , . . . , dM }; chunker C; generator
@@ -258,8 +230,6 @@ how queries may be phrased and matched.                                         
 imate nearest-neighbor (ANN) search in the vector space.                                             is available (e.g. biomedical literature or legal texts) con-
 4                                                                                                                                                                                          VOLUME 4, 2016
 Vake et al.: Bridging the Question-Answer Gap in Retrieval-Augmented Generation: Hypothetical Prompt Embeddings
-
-
 
 ditioning the LLM on that knowledge could produce more                          ison and isolates the effect of moving hypothetical content
 accurate or stylistically appropriate questions, which in turn                  creation from the query stage (HyDE) to the indexing stage
@@ -341,21 +311,15 @@ generation. Including HyDE therefore yields a good compar-                      
 VOLUME 4, 2016                                                                                                                                         5
                                                Vake et al.: Bridging the Question-Answer Gap in Retrieval-Augmented Generation: Hypothetical Prompt Embeddings
 
-
-
-
 FIGURE 2: The image depicts the workflows of three retrieval-augmented generation (RAG) pipelines tested in the experi-
 ments: Naive RAG, HyDE, and HyPE. Blue components show parts of the pipeline that are the same across all setups and the
 green components show additional steps in the pipelines.
-
-
 
              Analyze the input text and generate essential questions that, when answered, capture
              the main points and core meaning of the text. The questions should be exhaustive and
               understandable without context. When possible, named entities should be referenced
               by their full name. Only answer with questions where each question should be written
                                in its own line (separated by newline) with no preﬁx.
-
 
                                               FIGURE 3: Prompt used to generate hypothetical prompts
 
@@ -369,8 +333,6 @@ tokens.
                          RAG-dataset-12000        General knowledge QA            9600           18321                378
                          MultiHopRAG               Multi-hop reasoning            2556            3101                443
                          Single-Topic RAG         Narrow domain articles           80             1324                467
-
-
 
 pipelines for consistency in our experiments, but we note                          testing, published benchmark scores place it in the top tier of
 that different pipelines might benefit from tailored chunking                      7-13 B open-source LLMs for instruction following and QA,
@@ -404,15 +366,10 @@ without relying on a commercial API. During the time of
 6                                                                                                                                              VOLUME 4, 2016
            Vake et al.: Bridging the Question-Answer Gap in Retrieval-Augmented Generation: Hypothetical Prompt Embeddings
 
-
-
            below Naive RAG on MS MARCO at k = 1, it catches up or                                                  method
                                                                                                                       Naive
                                                                                                                       HyDE
            exceeds Naive RAG at deeper retrieval. For RAGBench and                                            80
-
-
-
 
                                                                                          Retriever Claim Recall
                                                                                                                       HyPE
@@ -422,9 +379,6 @@ without relying on a commercial API. During the time of
            chunks accurately.
                                                                                                               40
                                method
-
-
-
 
 Retriever Context Precision
                                   Naive
@@ -482,8 +436,6 @@ Retriever Context Precision
            VOLUME 4, 2016                                                                                                                                                  7
                                       Vake et al.: Bridging the Question-Answer Gap in Retrieval-Augmented Generation: Hypothetical Prompt Embeddings
 
-
-
                              Dataset@k                 Naive                      HyDE                           HyPE
                                                  Precision Recall           Precision Recall               Precision Recall
                            RAG-12000@1           55.8        34.7           55.1      33.3                 82.6       63.6
@@ -531,7 +483,6 @@ Method
                                                                                   42.6%
          Naive                                                                   42.3%
 
-
 Method
                                                                                 41.7%
          HyDE                                                                   41.6%
@@ -544,7 +495,6 @@ Method
 FIGURE 6: Comparison of Retriever Claim Recall and Context Precision across three retrieval methods using two distance
 metrics: Euclidean and Cosine. Performance measured at k = 5.
 
-
    The MS MARCO benchmark stands out as an outlier in                           matching, leaving less room for augmentation techniques
 our results, exhibiting comparable retrieval efficacy across                    to provide significant added value. Secondly, the high lexi-
 the Naive RAG, HyDE, and HyPE pipelines. This con-                              cal overlap inherent between its web search-derived queries
@@ -556,8 +506,6 @@ itates strong baseline performance via direct query-passage                     
 
 8                                                                                                                                     VOLUME 4, 2016
  Vake et al.: Bridging the Question-Answer Gap in Retrieval-Augmented Generation: Hypothetical Prompt Embeddings
-
-
 
  TABLE 4: Aggregate performance across the six evaluation datasets (mean ± sd). For metrics marked ↑, higher is better; for
  those marked ↓, lower is better. Best value in each row is marked in bold.
@@ -574,22 +522,16 @@ itates strong baseline performance via direct query-passage                     
                                           Overall precision ↑                 35.2 ± 8.4      33.8 ± 7.5    42.6 ± 7.6
                                           Overall recall ↑                    37.9 ± 14.1    38.5 ± 13.9    50.4 ± 6.8
 
-
-
                      Method
            80           Naive
                         HyDE
                         HyPE
            60
 
-
-
 Metric Value
            40
 
-
            20
-
 
                0
                               ion                    va nt                      an  t              n
@@ -612,7 +554,6 @@ Metric Value
  highlighting the performance differences among the methods in terms of their effectiveness and reliability in generating accurate
  and contextually relevant responses.
 
-
  saturation effect, where further architectural refinements                         Nine metrics achieve an adjusted p < 0.10 in both compar-
  struggle to yield significant marginal improvements. Con-                          isons, and five of those also satisfy the stricter p < 0.065
  sequently, while HyPE offers substantial gains on datasets                         step that corresponds to the minimum attainable exact level.
@@ -629,14 +570,9 @@ Metric Value
  VOLUME 4, 2016                                                                                                                                  9
                                                 Vake et al.: Bridging the Question-Answer Gap in Retrieval-Augmented Generation: Hypothetical Prompt Embeddings
 
-
-
                     Single-Topic RAG dataset                            RAG-dataset-12000                                        MS MARCO
            40%                                                                                                 40%
                                                            50%
-
-
-
 
 F1 Score (%)
            30%                                                                                                 30%
@@ -647,14 +583,11 @@ F1 Score (%)
                                                            10%
                0%                                           0%                                                  0%
 
-
            35%
                              RAGBench                                              WikiQA                                       MultiHopRAG
                                                            50%
            30%                                                                                                 25%
                                                            40%
-
-
 
 F1 Score (%)
            25%                                                                                                 20%
@@ -673,7 +606,6 @@ F1 Score (%)
                                                               Naive                 HyDE              HyPE
   FIGURE 8: Bar chart comparison of F1 scores across six different datasets for three retrieval methods. Each subplot represents
   a dataset and shows the F1 scores for varying numbers of retrieved chunks (k = 1, 3, 5, 10).
-
 
   TABLE 5: Wilcoxon signed-rank tests (HyPE vs. each base-                              VI. CONCLUSION
   line). Holm-adjusted p-values below 0.065 and Cliff’s |δ| ≥                           The paper presents Hypothetical Prompt Embeddings
@@ -710,8 +642,6 @@ F1 Score (%)
   subsystem.                                                                            ing the chunking tradeoff in the context of expanding LLM
   10                                                                                                                                             VOLUME 4, 2016
 Vake et al.: Bridging the Question-Answer Gap in Retrieval-Augmented Generation: Hypothetical Prompt Embeddings
-
-
 
 context windows. As language models evolve to accommo-                            [15] R. Gupta et al., “A comprehensive survey of retrieval-augmented gener-
 date larger input lengths, it becomes increasingly feasible to                         ation: Evolution, current landscape and future directions,” arXiv preprint
@@ -796,8 +726,6 @@ REFERENCES
 VOLUME 4, 2016                                                                                                                                                11
                                               Vake et al.: Bridging the Question-Answer Gap in Retrieval-Augmented Generation: Hypothetical Prompt Embeddings
 
-
-
                           ALEKSANDAR TOŠIĆ received his B.S. (2011),
                           M.S. (2016), and Ph.D. (2022) degrees in Com-
                           puter Science from the University of Primorska,
@@ -812,8 +740,4 @@ distributed ledger technologies. Dr. Tošić is a recipient of the Solemn Chart
 of the University of Primorska (2023) and the University Recognition for
 Academic and Research Achievements (2021).
 
-
-
-
 12                                                                                                                                            VOLUME 4, 2016
-

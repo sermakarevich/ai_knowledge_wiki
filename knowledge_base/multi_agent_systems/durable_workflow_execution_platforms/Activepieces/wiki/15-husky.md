@@ -17,7 +17,6 @@ Validates the commit-message file passed by git (`${1}`) with commitlint:
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
-
 npx --no -- commitlint --edit ${1}
 ```
 

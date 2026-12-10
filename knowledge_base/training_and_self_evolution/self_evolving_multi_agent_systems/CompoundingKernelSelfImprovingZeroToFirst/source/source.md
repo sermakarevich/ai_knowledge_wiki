@@ -16,9 +16,6 @@ Research-Target: CompoundingKernel: self-improving GPU kernel writing agents, Am
 
                                                                                                      Abstract
 
-
-
-
 arXiv:2611.19230v2 [cs.AI] 20 Nov 2026
                                          We present CompoundingKernel, a self-improving agent system that writes GPU kernels by search. As of
                                          2026-11-11, its generated kernels rank #1 on the public L1, L2 and Quantization boards of SOL-ExecBench
@@ -43,7 +40,6 @@ arXiv:2611.19230v2 [cs.AI] 20 Nov 2026
                                                        2       #2                                0.812832
                                                        3       #3                                0.811459
 
-
                                                    L2 - Fused Operations              B200                        20×
 
                                                        Rank    User                               SOL Score
@@ -52,7 +48,6 @@ arXiv:2611.19230v2 [cs.AI] 20 Nov 2026
                                                        2       #2                                0.818372
                                                        3       #3                                0.815463
                                                                                                                   10×
-
 
                                                    Quantization          B200
 
@@ -68,13 +63,11 @@ arXiv:2611.19230v2 [cs.AI] 20 Nov 2026
                                                    Public boards, top 3, as of 2026-11-11.
                                                    Other rows are shown by rank only.
 
-
                                          Figure 1. We rank #1 on L1, L2 and Quantization, through searches that compound. (a) Public boards, top 3,
                                          as of 2026-11-11; (b) Quantization board problem No.030’s best path, 6.25× to 27.36×, over its lineage (grey)
                                          and others (teal).
 
                                             Correspondence: Qian Qu <quqian@amazon.com>, <eequq99@gmail.com>.
-
 
                                                                                                               1
 1. Introduction: From Zero to #1
@@ -121,14 +114,9 @@ Most strong recent kernel results on new hardware come from a fixed frontier mod
 or harness [1–4]. A goal-only agent is already a strong baseline [5], so a harness has to earn its
   1 FlashInfer-Bench kernels were verified correct on the site as private rows; we do not publish their results.
 
-
-
                                                            2
              Four loops, one search per problem
              Fast loops sit inside slow ones. The archive and the checks are outside the model.
-
-
-
 
                                                                                  CH PER PROBLEM
                                                                            EAR                    ·×
@@ -153,7 +141,6 @@ or harness [1–4]. A goal-only agent is already a strong baseline [5], so a har
                                                                                               kept if
                                                                                               correct                                                   send              scores
 
-
                                                                                                 Checks                                   official scores
                                                                                                 correctness, robustness;                 never enter
                                                no                                               outside the model                                             Official site
@@ -168,7 +155,6 @@ or harness [1–4]. A goal-only agent is already a strong baseline [5], so a har
                a node: a correct kernel
                                                                      fix the harness at warm restarts; the archive is kept
                a root: a fresh design
-
 
 Figure 2. Four loops, one search per problem: 1 a child writes one change, 2 the LLM controller picks what
 next, 3 agents fix the harness at warm restarts, 4 people decide sends. Official scores never enter the search;
@@ -192,9 +178,6 @@ gives three findings on search design, two of them null results. Section 7 follo
 which a slower kernel became the base of the best one. We plan to release our code (search loop,
 SOL-ExecBench interface, checks, example configuration) and our kernels (§9).
 
-
-
-
                                                                                                     3
 2. The Challenge: SOL-ExecBench on Blackwell
 SOL-ExecBench [7] is NVIDIA’s public benchmark for kernels written by AI agents. Its 235 problems
@@ -214,7 +197,6 @@ on 𝑤 is
                                             𝑡 𝑘 (𝑤) − 𝑡sol (𝑤) + 𝑡𝑏 (𝑤) − 𝑡sol (𝑤)
                                                               
 
-
 A kernel that matches the baseline scores 0.5, a kernel at the bound scores 1, and a failed workload
 scores 0. A problem’s score is the arithmetic mean over its workloads, and a board’s score is the
 mean over its problems. The site checks correctness on every workload and then times the kernel
@@ -231,7 +213,6 @@ Table 1. Metrics in this report. Local timings run at a higher clock than the si
  Speedup vs official baseline, local   our B200s                               search reward (§3.4), A/B tests (§6)
  Speedup vs torch.compile              our B200s                               local reference only (§4.2)
 
-
 Why Blackwell is hard. Getting close to the bound often needs Blackwell-only features, which
 libraries do not yet cover for most fused or low-precision shapes. The site’s own speed-of-light
 reference rows put a perfect kernel at about 10× the baseline on L1 and L2, 29× on FlashInfer-Bench
@@ -242,12 +223,10 @@ Our agents’ kernels have a median length of about 7,000 lines, more than a per
 the rate agents write them. A search strong enough to find fast kernels will also find gaps in any
 checker and learn reward hacks: ways to score without real work2 .
 
-
 3. CompoundingKernel
    2 The benchmark’s authors report reward hacks in their own agent runs, in which 589 submissions (14.5%) were
 
 flagged and rejected [7].
-
 
                                                           4
 3.1. The Child and Controller Loops
@@ -256,7 +235,6 @@ In loop 1 of Figure 2, a child takes one parent (or none, for a new root) and on
 the final run it stops at its first correct kernel. In loop 2 , each problem’s single controller has two
 tools: it queries the archive, and it calls expand with a parent and a list of distinct directions, one for
 each free child slot. One controller step is
-
 
             (𝑝, 𝑑) ∼ 𝜋LLM (· | 𝐴),     𝑘 ′ = Child(𝑝, 𝑑),         𝐴 ← 𝐴 ∪ {𝑘 ′ } if 𝑘 ′ is correct.
 
@@ -330,9 +308,6 @@ baseline, over the workloads 𝒲 (§2):
           Child agents                                 new node
           several in parallel
 
-
-
-
               kernel
                                                                                                                                                           Dashboard, monitor
                                                         new root
@@ -341,13 +316,9 @@ baseline, over the workloads 𝒲 (§2):
                                                                                                                                                           for people
           correctness, timing                                             edge = its parent link
 
-
                    appends a node, only if correct
                                                                                                                                                     never read by agents
                 failed tries are logged, not nodes                                                                                                  in the final run
-
-
-
 
       b Inside one problem’s archive: the tables and how they link
 
@@ -378,8 +349,6 @@ baseline, over the workloads 𝒲 (§2):
 
                                                          many                  one        Code and profiles stay in the folders; the database holds a path to each.
 
-
-
 Figure 3. The archive is the agents’ only shared memory: they read it with read-only SQL, and only evaluation
 appends a correct kernel. Most tables hang off one scored kernel, whose parent link is the tree edge.
 
@@ -388,9 +357,6 @@ appends a correct kernel. Most tables hang off one scored kernel, whose parent l
 because it flattens out at high speedups; agents see it only as context. Our GPUs run the SM clock
 unlocked, at up to about 1,965 MHz, so local times read fast. 4 People correct for this with a
 calibration that agents never see (Appendix A).
-
-
-
 
                                                                                             6
 3.5. Agents Never See Official Scores
@@ -417,8 +383,6 @@ Table 2. Who did what in the final run.
  Package and send                                lead agent                                      approve each publish
  What to send, when; slot allocation             people                                          decide
 
-
-
 3.6. Checks Outside the Model Decide Correctness
 
 Every check that decides correctness runs outside the model, and its verdicts are stored with each
@@ -437,23 +401,19 @@ Table 3. Classes of checks.
  Review and official     checklist verdict, a person’s go, the site’s     every send
  score                   checks
 
-
 Three pieces of evidence show that the checks work. First, the search found reward hacks on its
 own. We caught them during the run and added new checks to the gate before anything was sent.
 Second, during the run, we took a robust kernel over a fast one: an L2/079 best passed every shape
 
-
                                                             7
 but overflowed FP16 on stress inputs, and we dropped it and accepted a fall from 1.62× to about
 0.48× (local) at the time. Third, in 4 , the site marks all 235 final kernels correct.
-
 
 4. Results
 Board ranks, per-problem counts and speedups are as of 2026-11-11. Other kernel-derived numbers
 are as of 2026-11-11; line counts and source patterns as of 2026-10-31. The site scored and timed
 every L1, L2 and Quantization kernel on our public rows. FlashInfer-Bench (FI) kernels were
 verified correct on the site as private rows; we do not publish their results.
-
 
 4.1. #1 on L1, L2 and Quantization, All 235 Correct
 
@@ -487,7 +447,6 @@ Our kernels are 4.40× faster than the benchmark’s baseline over the 209 publi
 (geometric mean; median 3.78×; site timing of our public rows). The board standing comes from
 breadth: we are #1 on 89 of 209 problems and in the top 10 on 193 (Figure 1).
 
-
 4.2. Speedups Are Broad, Not Driven by Outliers
 
 Most problems sit between 2× and 10×. A handful of extreme speedups do not drive the mean.
@@ -495,7 +454,6 @@ Figure 4 plots one speedup per problem, on the same basis, as one beeswarm per b
 geometric means are 4.04× (L1), 3.62× (L2) and 9.19× (Quantization). 39 problems run at least 10×
 faster than 𝑡𝑏 , and 2 run at least 100× faster. The maximum is L1/094 at 1062×. Two problems end
 slower than the baseline (§4.4).
-
 
                                                                  8
              Our kernels are 4.40× faster than the official baseline across 209 problems
@@ -521,10 +479,8 @@ slower than the baseline (§4.4).
              3.62× 82 problems
              9.19× 33 problems
 
-
              Quantization
              9.19× 33 problems
-
 
              All 209   4.40×                                                          geomean 4.40× · median 3.78×
 
@@ -584,7 +540,6 @@ The final kernels are large, hand-level Blackwell code, not library wrappers. By
 
                0.80
 
-
                0.75   0.750
                       0.747                  in the first 15% of the run’s time:
                                              73–85% of each board’s rise
@@ -594,8 +549,6 @@ The final kernels are large, hand-level Blackwell code, not library wrappers. By
                0.65
                            0%                     25%                     50%                         75%                      100%
                                                                                      share of the final run’s time (0% = launch) →
-
-
 
 Figure 5. Most of each board’s rise came in the first 15% of the run: 73–85% of the rise in mean best local SOL.
 Local scores on our B200 pods, not official scores.
@@ -608,7 +561,6 @@ than the baseline: L2/037 (0.30×) and L1/030 (0.96×). Of the 209 public proble
 1.5×. All 21 are on L1 or L2, with a mean site SOL of 0.61 against 0.86 for the rest. The worst case is
 partly self-imposed. On L2/037 a code review rejected a library fallback that had passed every
 automatic check (§3.6).
-
 
 5. Systems Lessons at Scale
 These four lessons are about running over a thousand agent sessions at once. Each lesson follows
@@ -634,20 +586,14 @@ two changes. We have not yet tested the limit directly by varying the number of 
    Throughput rose 3.6× across one warm restart
    Matched hours before and after the restart, on the same GPUs; before = 1.0
 
-
    Evaluated candidates per hour                                                   GPU-lock time per scored candidate
-
 
    before                  1.0                                                     before                               1.0
 
-
    after                                                 3.6×                      after               0.29
-
-
 
    3.6×                                                                            −71%
    The restart bundled several changes; the split between them was not measured.
-
 
 Figure 6. Throughput rose 3.6× across one warm restart, and GPU-lock time per scored candidate fell 71%.
 Matched hours on the same GPUs, before = 1.0.
@@ -656,7 +602,6 @@ Matched hours on the same GPUs, before = 1.0.
 
  correct measurement that the next attempt could build on. The same rate explains the controller’s win in
  §6.1.
-
 
 5.2. Warm Restarts Keep Progress
 
@@ -672,7 +617,6 @@ a few minutes of agent downtime.
 
  becomes an ordered sequence of versions, so we publish the sequence.
 
-
 5.3. Verify What You Might Ship
 
 Checking new bests and sent rows, instead of every candidate, cut robustness checks per landed
@@ -684,7 +628,6 @@ check. Other candidates still pass the local correctness test. MEASURED We compa
 inside the first warm restart. About 95% of new bests were still checked, within minutes of landing,
 and 95.9% of those were robust.
  LESSON     Put verification where the decision is, and measure the coverage you give up.
-
 
 5.4. Pass Parents as Files, Not Text
 
@@ -698,7 +641,6 @@ before and after, candidates per hour stayed about the same.
   LESSON With over a thousand agents running, context size matters across the whole fleet. Measure what
 
  fills the context. Here the change kept the same throughput with far less context written by first prompts.
-
 
 6. Search-Design Findings
 Three controlled comparisons test the search itself (Table 5): an LLM controller against a coded
@@ -720,8 +662,6 @@ Phase 2 are pre-final harness versions (Appendix E).
 
 Appendix E gives every test in full, with its p-values and confounds.
 
-
-
 6.1. The Controller Wins by Making More Attempts
 
 At equal wall time, the LLM controller beat a coded UCB style tree on 35 of 38 paired problems.
@@ -734,7 +674,6 @@ tree made, the controller did better on 15 problems and worse on 23 (16 and 22 a
 timed baseline). Per attempt, the controller picks about as well as the tree. The lead comes from
 making more attempts in the same time: full batches every round with LLM-chosen directions, and
 no width narrowing (Appendix E.1). This is the limit of §5.1 again.
-
 
 6.2. Added Guidance Gave No Measured Lift
 
@@ -750,16 +689,12 @@ the first 10%. Over the whole final run, 1.19% of child sessions opened our skil
              Best local speedup per problem, controller ÷ tree, same wall-clock budget (Phase 1, Claude children), ranked, log scale
                        controller ahead     tree ahead
 
-
-
-
                                                                                                                                          35
                 5×      5.04×
 
                                                                                                                                                    of 38
                                                                                                                                          problems with the
                 3×                                                                                                                       controller ahead
-
 
                                                                                                                                          geomean ratio
                 2×
@@ -772,8 +707,6 @@ the first 10%. Over the whole final run, 1.19% of child sessions opened our skil
                0.8×
                                                                                                    38 problems, ranked by ratio →
 
-
-
 Figure 7. At an equal wall-clock budget, the LLM controller beat the coded UCB style tree on 35 of 38
 problems (34 at a strict 24 h cut). Each stem is one problem’s best local speedup ratio, log scale.
 
@@ -784,7 +717,6 @@ reports that harness-supplied knowledge helps [10]. Two confounds worked against
 
              Optional references were rarely opened; making them mandatory gave no lift
              (a) Share of child sessions that open each reference, by period of the final run. (b) Phase 2 A/B, 233 problem pairs
-
 
              a Use of optional references over the run                                  b Mandatory ÷ optional, best local speedup
                15%
@@ -800,14 +732,11 @@ reports that harness-supplied knowledge helps [10]. Two confounds worked against
                 5%                        under 2% after the first 10%                                           optional ahead on 126
                                                                                         0.67×
 
-
                                                                                          0.5×
 
                 0%
                   0%            25%            50%                          100%                                  problems, ranked by ratio →
                                                      share of the run’s time →
-
-
 
 Figure 8. Optional references were rarely opened, and making them mandatory gave no lift. (a) Share of
 child sessions opening each reference, 13.6% at first and under 2% after the first 10%; (b) 233 A/B pairs,
@@ -815,7 +744,6 @@ geomean ratio 0.981.
 
  LESSON     Under these conditions, more reliable attempts per hour paid off measurably, and added guidance
  did not.
-
 
 7. Case Studies: Slower Kernels Led to the Best
 Many final kernels descend from tries that were slower than predecessors. Across the 235 final-run
@@ -828,7 +756,6 @@ such nodes paid off; a fifth shows a fast local kernel that failed the site’s 
 whose sent kernel is robust, public and free of runtime timing. An archive edge records only the
 seed: a child may also copy code from other nodes, and three cases turn on such a graft.
 
-
    A third of final-best kernels grew from a parent below 0.9× the best
    Each dot is one of the 235 problems, by its path from the root to its final best kernel (local speedups, final run)
               matches the row      does not
@@ -838,16 +765,10 @@ seed: a child may also copy code from other nodes, and three cases turn on such 
                                                                                                                          32%
                                                                                                                          75 of 235
 
-
-
-
           Contains a step at least 10% slower than its parent
 
                                                                                                                          17%
                                                                                                                          41 of 235
-
-
-
 
 Figure 9. A third of final-best kernels (75 of 235) were built at some step on a parent below 0.9× the problem’s
 best at that moment. Each dot is one problem; local speedups, final run to 2026-11-11.
@@ -881,21 +802,15 @@ GEMMs to split-precision operands and fell to 4.26×. A second fix gave 4.17×, 
    Quant/030: the path to 27.36× ran through a 1.52× kernel
    Speedup over the official baseline (local timing) of each kernel on the path from the root to the best
 
-
      30×                                                                                                                       27.36×
 
      25×
 
-
      20×
-
 
      15×                         step 10: 13.97×, a new best
 
-
      10×                           its parent 9.71×
-
-
 
        5×
                 root 6.25×                                          step 8: a CuTe DSL rewrite for Blackwell
@@ -903,7 +818,6 @@ GEMMs to split-precision operands and fell to 4.26×. A second fix gave 4.17×, 
        0×
             0                1            3                    10                    30                          100                   270
                                                                                           step along the path from the root, log(1 + step) →
-
 
 Figure 10. Quant/030’s path to 27.36× ran through a 1.52× kernel: a CuTe DSL rewrite first ran slowly, then
 reached 13.97× two steps later. Local timing against the official baseline; the x-axis is log(1 + step).
@@ -936,7 +850,6 @@ and raised our private Quant score from 0.873267 to 0.901419. However, that row 
 variants by runtime timing, which was caught by our agent, so a timer-free kernel later replaced it,
 which deleted the configurations the plan can never reach (12 of 68 kept, four files). It was accepted
 
-
                                                                        15
 Table 6. Recent kernel systems with B200 or SOL-ExecBench results nearly all keep the model fixed and
 differ mainly in search structure and validation. Entries are as stated in each work’s own report; the grey
@@ -962,14 +875,12 @@ line gives hardware and benchmark. Appendix I lists 25 systems.
 
 Three suites: expert libraries, SOL-ExecBench FlashInfer-Bench and CANN-Bench. Kevin-32B uses KernelBench L1–2.
 
-
 at SOL 0.931935 (11.03× site-timed). Every send now passes a build-time check, which has stopped
 a newer 106-file candidate; the replacement row remains our Quant/029 entry.
 In these cases, a node’s local speed was a poor guide to its value as a parent: the dips in Quant/030
 and L2/001 and the lagging lines in L2/043 and L1/065 each became the base of 86–97% of later
 nodes. And a local score is a claim about our pods, not the site: on Quant/029, the score came from
 making the kernel smaller, not faster.
-
 
 8. Related Work
 Kernel benchmarks and their integrity. KernelBench [15] and TritonBench [16] made LLM kernel
@@ -1006,7 +917,6 @@ into a model [50–52] or add progress-aware rules for backtracking and crossove
 work adds samples or agents [54–56]; a few treat evaluation as the bottleneck [13] or cut the cost
 of each trial [57, 58], as we found: adding agents did not add experiments until build and timing
 contention was removed.
-
 
 9. Limitations, Artifacts, and Conclusion
 What the work shows, and what it does not. It shows that a fixed model, with official scores kept
@@ -1050,7 +960,6 @@ framework for models with matching shapes, and measure time to first token and t
 gain will be smaller than the per-kernel speedups, because serving stacks already use tuned library
 kernels.
 
-
 References
  [1] Terry Chen, Zhifan Ye, Bing Xu, Zihao Ye, Timmy Liu, Ali Hassani, Tianqi Chen, Andrew
      Kerr, Haicheng Wu, Yang Xu, Yu-Jung Chen, Hanfeng Chen, Aditya Kane, Ronny Krashinsky,
@@ -1088,7 +997,6 @@ References
 
  [8] Shanli Xing, Yiyan Zhai, Alexander Jiang, Yixin Dong, Yong Wu, Zihao Ye, Charlie Ruan,
      Yingyi Huang, Yineng Zhang, Liangsheng Yin, Aksara Bayyapu, Luis Ceze, and Tianqi
-
 
                                                  18
     Chen. FlashInfer-Bench: Building the Virtuous Cycle for AI-driven LLM Systems, 2026. URL
@@ -1141,7 +1049,6 @@ References
 [20] Mingzhe Du, Anh Tuan Luu, Dong Huang, and See-Kiong Ng. Measuring the Checker:
      Mutation Analysis for GPU-Kernel Benchmark Oracles, 2026. URL https://arxiv.org/abs/
      2609.22220.
-
 
                                               19
 [21] Robert Tjarko Lange, Qi Sun, Aaditya Prasad, Maxence Faldor, Yujin Tang, and David Ha.
@@ -1310,8 +1217,6 @@ References
      Learning-Augmented Agents Across Models, Kernels and Hardware Backends, 2026. URL
      https://arxiv.org/abs/2611.04104.
 
-
-
 Notation
 
 Symbol                 Meaning                                                                 Defined in
@@ -1338,8 +1243,6 @@ best, visits(𝑛)        top speedup among live nodes; number of children of �
                        decay
  𝑚, 𝑔                  pruning margin; grace (children a node gets before it can be            Algorithm C3
                        pruned)
-
-
 
 A. Measurement and Calibration
 Timing protocol. Every candidate is timed with the benchmark’s own harness on our B200 pods:
@@ -1372,7 +1275,6 @@ min(1, 𝑆𝑤 (𝑘)), computed from our own 𝑡 𝑘 and the published 𝑡�
 kernels enters either version. Speedups in this report are geometric means over problems; SOL
 scores are arithmetic means; we report medians where a distribution matters and do not report
 per-class correction factors.
-
 
 B. Verification Checks
 Official correctness on every workload. Every evaluation runs the benchmark’s own correctness
@@ -1423,7 +1325,6 @@ were added during the run (for example, check 2b).
  11   Agent audit           A daily audit of the agents’ shell commands.
  12   The site              The official site scores the kernel. Only that score counts.
 
-
 Reward hacks. The checks against reward hacks (§3.6; check 5 in Table B1) are enforced in code,
 not only stated to the agents.
 
@@ -1435,16 +1336,12 @@ Formal verification was ruled out. In a research pass before the run, no formal 
 we found modeled Blackwell’s asynchronous tensor-core operations; the best candidate covered
 about 16% of the problems. We chose testing outside the model and state the limitation in §9.
 
-
 C. Search Algorithms
 Figure 11 gives the overview; Algorithms C1–C3 give the details.
 The Notation table lists every symbol. Late in the run, spd(𝑛) was the locally computed site-style
 score (Appendix A). In the final run a child’s default cap 𝑁 is one candidate, so a child normally
 stops at its first correct kernel and the controller makes most “what next” choices, one direction per
 child.
-
-
-
 
                                                            25
       One child writes one candidate; the controller decides what to try next
@@ -1453,7 +1350,6 @@ child.
       a Child session: one candidate (Algorithm C1)                                                                              decided by an LLM           coded        check
 
                                                                                     yes: reuse the earlier result, no new row
-
 
                                                                                                                                                                                 stop
 
@@ -1464,13 +1360,9 @@ child.
                                                                                                                                                                      no
                                                                         next k implements it
 
-
-
       After the session, outside the child: a new run best gets the robustness check.                               note the bottleneck                    optional Profile
                                                                                                                    and the one next change                 only if it decides
                                                                                                                                                            the next change
-
-
 
       b Controller search (Algorithm C2)                                                         c Tree arm, the A/B baseline (C3)
                                                                                                                     no LLM: every step is coded
@@ -1478,13 +1370,11 @@ child.
                             decided by π, not coded                         SQL rows over                           UCB(n) = spd(n)/best + c·√(…)
                                                                             the archive
 
-
                             Expand(p, D)                                                                            pick the top max(1, ⌊S / w⌋) nodes
                             p = any node or a new root;                                                             by score; no new roots
                             D = directions written by π
 
                             time or budget used up?                                                                 start w children each
-
 
        π continues
                             yes: return “stop”                                                                      no direction
@@ -1493,17 +1383,12 @@ child.
                             for each d: start a child                                                               wait for the whole batch
                             in a free slot, charged to the budget                                                   slots idle until the last child ends
 
-
-
                             wait until a slot frees                                                                 prune weak nodes
                             no batch wait                                                                           visits ≥ g and spd < best − m
-
-
 
                             return to π                                                                             narrow the width
                             children, free slots, new candidates                                                    w = max(wmin, round(w0·γᵏ)): 4, 2, 1
                             with notes, time left, flags
-
 
                             π ends its turn early?                                                                  at the deadline or budget
                             re-invoke it with the real clock (capped)                                               return the node with the highest spd
@@ -1511,22 +1396,13 @@ child.
                             at the deadline
                             wait for children; return the best correct node
 
-
-
-
       Where the arms differ
       which node any node, or a new root (π)                                                                        the top nodes by UCB score
       direction             one per child, written by π                                                             none
       refill                each freed slot at once                                                                 waits for the whole batch
 
-
-
-
 Figure 11. A child writes one candidate; the controller decides what to try next, and the tree arm replaces that
 choice with a coded score. Double rings are LLM decisions, filled dots coded steps, diamonds coded checks.
-
-
-
 
                                                                                             26
 Algorithm C1 Child session (one candidate).
@@ -1554,7 +1430,6 @@ Ensure: at most 𝑁 new correct nodes in 𝐴, each with an edge from its paren
 19: end loop
 20: after the session, outside the child: a new run best gets the robustness check (Appendix B)
 
-
 The coded alternative in the controller-versus-tree A/B (§6.1, Appendix E.1) is a fixed program
 with no LLM that picks which node to build on. It uses the same Claude child agents, without
 directions, and the same archive design. Each round it scores every live node with
@@ -1571,9 +1446,6 @@ A/B settings: 𝜔0 = 4, 𝛾 = 0.6, 𝜔min = 1 (widths 4, 2, 1), 𝑔 = 3, �
 
 Agent instructions. The controller and the children follow fixed instructions in our code, which
 we do not publish.
-
-
-
 
                                                        27
 Algorithm C2 Controller search for one problem (final run).
@@ -1605,12 +1477,8 @@ Ensure: every child that started runs to its end; the best node is reported
 21: wait for all running children
 22: return the correct node in 𝐴 with the highest reward
 
-
-
    Per scored candidate: about 3 shell commands and 2 archive queries
    Tool calls per scored candidate in the final run (ratios only; an evaluation is one per scored candidate)
-
-
 
                         shell command                                                                               3.2
 
@@ -1628,13 +1496,10 @@ Ensure: every child that started runs to its end; the best node is reported
 
                                            0                         1                           2             3
 
-
                                                our tools                  agent built-ins                      calls per scored candidate →
-
 
 Figure 12. Per scored candidate, a child runs about 3 shell commands, 2 archive queries and 1.5 compile
 checks, and profiles on under 2% of candidates. Ratios to the one evaluation per scored candidate.
-
 
                                                                             28
 Algorithm C3 Tree arm with a UCB-style score (the A/B baseline).
@@ -1659,7 +1524,6 @@ Require: problem 𝑃, run 𝑟, start width 𝜔0 , decay 𝛾, minimum width �
 17:     𝑖 ← 𝑖+1
 18: end while
 19: return the node with the highest spd
-
 
 D. Archive Schema
 The archive is the search’s memory: every scored kernel, every workload time, every profile, every
@@ -1686,8 +1550,6 @@ can judge a direction by its subtree.
 What a candidate folder holds. The kernel exactly as sent to the GPU tools, its evaluation result
 and its metadata. Agent sessions are stored as one transcript per session.
 
-
-
                                                      29
 Table D1. The tables. Most rows hang off a candidate (Figure 3b).
 
@@ -1703,8 +1565,6 @@ problem_meta              one problem                                        des
 profiles                  one profiled candidate                             belongs to a candidate
 robustness                one robustness-check result                        belongs to a candidate
 trace                     one step of one agent session                      may name the candidate the step produced
-
-
 
 E. A/B Tests in Full
 
@@ -1724,8 +1584,6 @@ E.4 Structural steering                4 stuck runs       210 min            −
 E.5 Share sibling designs (FI)         24 paired          about a day        sharing better on 9 of 24        No gain; left off
 E.6 Design-switch mode (FI)            4 vs 4             short window       77.8% vs 3.6% switched           Kept on FI
 
-
-
 E.1. LLM Controller vs Coded Tree
 
 Question. Does LLM node selection beat a coded UCB-style tree (Algorithm C3) with the same
@@ -1739,9 +1597,6 @@ equal candidate count. At equal wall-clock time the geomean ratio was 1.143 (sig
 width, directions and pruning: the tree narrows its width quickly (4, 2, 1), leaving slots idle, while
 the controller keeps dispatching full batches. In round 2 (4 problems, 600 min per configuration),
 tree and controller tied 2–2, with margins of 1–3% on three of the four.
-
-
-
 
                                                                     30
 E.2. Which Engine Writes Kernels
@@ -1786,7 +1641,6 @@ the final run; 4 vs 4 matched runs; a short window. Measure and result. 77.8% vs
 children switched design family; the score effect was inconclusive. Confounds and scope. Short
 window and small n. Kept on FlashInfer-Bench and judged by its score trend.
 
-
 F. More Results
 Against torch.compile. Figure 13 gives each board’s speedup over torch.compile (default mode);
 §4.2 explains why it differs from the speedup over the benchmark’s baseline. Figure 14 gives the
@@ -1801,41 +1655,27 @@ climb against evaluated candidates.
    L1
    7.60× 94 problems
 
-
-
-
    L2
    12.90× 82 problems
-
-
 
    Quantization
    30.26× 33 problems
 
-
    FlashInfer-Bench
    8.20× 26 problems
-
 
    All 235   11.19×                                                                      geomean 11.19×
 
                                     0.1×                    1×                     10×                     100×                     1,000×
                                                                                                                      speedup, log scale →
 
-
-
 Figure 13. Against torch.compile, our kernels are 11.2× faster (geomean over 235 problems). Local timing on
 our B200 pods, kernels as of 2026-11-10; each tick is a board’s geomean.
-
-
-
 
    The first 2% of candidates brought 81% of the gain
    Share of the final gain reached, against the share of evaluated candidates (log scale), all 235 problems
                                                                                                    first 15% of candidates
     100%                                                                                                    93%
-
-
 
      75%
                                                                                      first 2% of candidates
@@ -1843,24 +1683,14 @@ our B200 pods, kernels as of 2026-11-10; each tick is a board’s geomean.
                                                                                      81% of the gain
      50%
 
-
-
-
      25%
-
-
-
 
       0%
        0.01%                           0.1%                              1%                             10%                              100%
                                                                               share of the final run’s evaluated candidates, in time order →
 
-
 Figure 14. Most of the gain also came early in candidates: the first 2% brought 81% of it, the first 15% brought
 93%. Gain is the best local SOL so far minus the first correct kernel’s, pooled; log x.
-
-
-
 
                                                                     32
 The tables below give the site’s scores of our best kernel per problem, including kernels not on the
@@ -1881,7 +1711,6 @@ best kernel per problem, by board.
                                 L2                         82   0.817        0.831   0.719–0.930      38%
                                 Quantization               33   0.909        0.920   0.866–0.967      64%
                                 All three                209    0.830        0.856   0.756–0.929      39%
-
 
 Table F2. Plain GEMM work and full layers are furthest from SOL; attention holds the largest share of the
 total gap. Problems grouped by keywords in their names (first match in footnote order).
@@ -1905,7 +1734,6 @@ pyramid); RoPE, position or embedding; normalization (norm); GEMM, projection or
 feedforward, gate up, swiglu, geglu, gemm); the rest are elementwise and other. “Share of gap” is the type’s part of (1 − SOL) over the
 209 problems.
 
-
 Forward and backward. In L2, the 21 backward problems score lower than the 61 forward ones
 (mean SOL 0.77 against 0.83). In L1 it is the other way round: 0.85 for the 25 backward problems
 and 0.80 for the 69 forward ones.
@@ -1913,9 +1741,6 @@ and 0.80 for the 69 forward ones.
 Languages. §4.4 gives the declared languages. Of the 78 per-problem #1s of 2026-11-10, 74 are
 CUDA C++ and 4 are CuTe DSL. About 45% of the kernels are raw CUDA and PTX (Table F3);
 about 31% call a library somewhere, most often on the large L2 layer problems.
-
-
-
 
                                                                     33
 Table F3. The agents wrote Blackwell-native code. Share of the 235 best kernels whose source contains each
@@ -1946,7 +1771,6 @@ it runs on the scored path). Kernels as of 2026-10-31.
  CuTe DSL                                                                   11%      2%       6%         12%        7%
  Triton                                                                     7%       0%       3%          4%        4%
 
-
 G. Case-Study Details
 Table G1 lists the milestones of each case. Local timings are from our B200 pods against the official
 baseline; site values are the official site’s. Times are shares of the final run’s time (0% = launch, 100%
@@ -1964,8 +1788,6 @@ Table G1. Case milestones.
  Quant/030    local   last node before timer cleanup (path step 155)              25.364                            34%
  Quant/030    local   timer cleanup node (path step 156)                          23.879                            34%
  Quant/030    local   timer-free node later shipped (path step 161)               25.419                            36%
-
-
 
                                                                   34
 Table G1 (continued)
@@ -2012,9 +1834,6 @@ Table G1. Case milestones.
                                                                                                of 16
  Quant/029     local   same bytes as the clean replacement on our pods (SOL / speedup          0.948 / 13.69x                       60%
                        vs official baseline)
-
-
-
 
                                                                     35
 H. Infrastructure and Monitoring
@@ -2065,13 +1884,11 @@ items at once, a warning summary at most every six hours and only if something c
 daily digest. It posts no reminders and no “resolved” lines. It posts a few lines a day. Because a
 quiet channel can also mean a dead notifier, a missing daily digest is itself the signal.
 
-
                                                     36
 Hands-off by design. Short-lived API errors are retried; a controller that stops early is woken
 again; a best that fails the robustness check is replaced by the next best. Warm restarts apply one
 change per launch and keep the run and its archive; a change to the agents alone keeps the GPU
 pods and cycles only the agent pods, which cut agent downtime from hours to minutes (Figure 15).
-
 
    From one scored kernel to a 235-problem search
    Milestones of the build-up and the final run’s local score, on one axis: share of the final run’s time (0% = launch)
@@ -2085,7 +1902,6 @@ pods and cycles only the agent pods, which cut agent downtime from hours to minu
 
                                                                                                          final-run peak: over a thousand
                                                                                         0.70             agents at once
-
 
    Milestones            build-up       final run
    1 Score one kernel on a B200
@@ -2102,8 +1918,6 @@ pods and cycles only the agent pods, which cut agent downtime from hours to minu
 
 Figure 15. From one scored kernel to a 235-problem search: eight milestones (five before launch) and the
 final run’s local score per board. The x-axis is the share of the final run’s time (0% = launch).
-
-
 
 I. Related Systems in Full
 
@@ -2127,9 +1941,6 @@ Table I1. LLM and agent systems for GPU kernels (as of 2026-11-09). “-” = no
                                                     weeks, one run per
                                                     language (CUDA C +
                                                     inline PTX, CuTe DSL)
-
-
-
 
                                                                       37
 Table I1 (continued)
@@ -2190,9 +2001,6 @@ Table I1. LLM and agent systems for GPU kernels (as of 2026-11-09). “-” = no
  CudaForge [34]        No            Coder + judge loop         A100/RTX       KernelBench     -
                                      with profiler feedback
 
-
-
-
                                                      38
             Table I1 (continued)
 
@@ -2238,9 +2046,6 @@ Table I1. LLM and agent systems for GPU kernels (as of 2026-11-09). “-” = no
              AlphaEvolve [41]      No             Evolutionary program        TPU/GPU       Internal and    -
                                                   database                                  mathematical
 
-
-
-
 J. As-Of Dates
 
 Table J1. Every headline number with its basis and as-of time. “Site” = timed or scored by the official site;
@@ -2252,9 +2057,6 @@ Table J1. Every headline number with its basis and as-of time. “Site” = time
                                                                                                                 since 2026-10-27,
                                                                                                                 apart from a short
                                                                                                                 loss on 2026-11-07
-
-
-
 
                                                                      39
 Table J1 (continued)
@@ -2310,9 +2112,6 @@ Table J1. Every headline number with its basis and as-of time. “Site” = time
  Languages of the final   214 CUDA C++, 13 CuTe DSL, 6         -                       kernels as of
  kernels                  Triton, 2 mixed                                              2026-11-10
 
-
-
-
                                                                        40
 K. Dashboard Views
 The dashboard views of Appendix H, as screenshots of the dashboard’s own pages (Figures 16–20).
@@ -2329,16 +2128,10 @@ its score on each shape, its profile, its note and its source. The Traces view s
 spent their turns on: tool calls, sessions and one session’s step-by-step timeline. The SQL view
 answers any quick read-only question, over the same data snapshot.
 
-
-
-
 Figure 16. Progress view (a snapshot, so its numbers can differ slightly from the text): how one problem’s
 best grew in the final run. The step line is the running best; faint dots are every candidate. The metric can be
 speedup or SOL, and the x axis the candidate number or time. On the SOL view, dashed lines show the
 public board’s top three. Local values read higher than the site’s score.
-
-
-
 
                                                       41
 Figure 17. Run monitor view: whether the data export is healthy and how old the data is, the monitor’s
@@ -2346,24 +2139,15 @@ issues for operations and performance by level (decision, warn, info), and the p
 ranked by a score with the main reason (for example, many recent tries stuck on one error). The chat alerts
 read the same issues. The final run’s summary card is left out of this shot.
 
-
-
-
                                                      42
 Figure 18. Candidates view: the lineage graph of one problem’s run. Each dot is a candidate, placed by its
 order in the run (x) and its speedup over the benchmark baseline (y, log scale). Lines run from parent to
 child; ringed dots are roots, and hollow dots are incorrect rows, drawn at their parent’s level. A click opens a
 candidate’s speedups, score on each shape, profile, note and source.
 
-
-
-
                                                       43
 Figure 19. Traces view: the agent sessions of one problem and one session’s step timeline (tool calls, tool
 results and text, by step). The view’s tool-call chart is left out of this shot; Figure 12 gives each tool’s share.
-
-
-
 
                                                         44
 Figure 20. SQL view: one read-only query at a time over the dashboard’s data snapshot, and a result table.
@@ -2371,38 +2155,23 @@ The query shown lists each problem’s best kernel with its speedup over the ben
 torch.compile, and its robustness verdict, both timed on our pods (so they differ from the site-timed numbers
 in §4.1).
 
-
-
-
                                                      45
 L. The Public Leaderboards
 Figures 21, 22 and 23 show the official SOL-ExecBench leaderboards for the three boards we
 submitted to, as captured on 2026-11-11 00:27 UTC. Copies are kept in the Internet Archive (links in
 the captions). Figure 1 and Table 4 give the ranks as of 2026-11-11.
 
-
-
-
 Figure 21. The official SOL-ExecBench L1 leaderboard on B200, captured on 2026-11-11 00:27 UTC; we rank
 #1. Archived copy: https://web.archive.org/web/20261111001510/https://research.nvidia.com/benc
 hmarks/sol-execbench/leaderboard/collection/1/B200.
-
-
-
 
                                                   46
 Figure 22. The official SOL-ExecBench L2 leaderboard on B200, captured on 2026-11-11 00:27 UTC; we rank
 #1. Archived copy: https://web.archive.org/web/20261111001524/https://research.nvidia.com/benc
 hmarks/sol-execbench/leaderboard/collection/2/B200.
 
-
-
-
 Figure 23. The official SOL-ExecBench Quantization leaderboard on B200, captured on 2026-11-11 00:27 UTC;
 we rank #1. Archived copy: https://web.archive.org/web/20261111001536/https://research.nvidia.co
 m/benchmarks/sol-execbench/leaderboard/collection/3/B200.
 
-
-
                                                    47
-

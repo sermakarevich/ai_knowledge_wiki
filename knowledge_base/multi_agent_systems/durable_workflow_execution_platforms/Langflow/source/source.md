@@ -30,8 +30,6 @@ Commit: 504c02fc47e76087b82b0e7cbe4186e9cdd916d4
 
 [Langflow](https://langflow.org) is a powerful platform for building and deploying AI-powered agents and workflows. It provides developers with both a visual authoring experience and built-in API and MCP servers that turn every workflow into a tool that can be integrated into applications built on any framework or stack. Langflow comes with batteries included and supports all major LLMs, vector databases and a growing library of AI tools.
 
-
-
 ## ✨ Highlight features
 
 - **Visual builder interface** to quickly get started and iterate.
@@ -43,16 +41,12 @@ Commit: 504c02fc47e76087b82b0e7cbe4186e9cdd916d4
 - **Observability** with LangSmith, LangFuse and other integrations.
 - **Enterprise-ready** security and scalability.
 
-
-
 ## 🖥️  Langflow Desktop
 
 Langflow Desktop is the easiest way to get started with Langflow. All dependencies are included, so you don't need to manage Python environments or install packages manually.
 Available for Windows and macOS.
 
 [📥 Download Langflow Desktop](https://www.langflow.org/desktop)
-
-
 
 ### Install locally (recommended)
 
@@ -79,16 +73,12 @@ Langflow starts at http://127.0.0.1:7860.
 
 That's it! You're ready to build with Langflow! 🎉
 
-
-
 ### Run from source
 If you've cloned this repository and want to contribute, run this command from the repository root:
 ```shell
 make run_cli
 ```
 For more information, see [DEVELOPMENT.md](./DEVELOPMENT.md).
-
-
 
 ### Docker
 Start a Langflow container with default settings:
@@ -98,19 +88,13 @@ docker run -p 7860:7860 langflowai/langflow:latest
 Langflow is available at http://localhost:7860/.
 For configuration options, see the [Docker deployment guide](https://docs.langflow.org/deployment-docker).
 
-
-
 ## 🛡️ Security
 
 For security information, see our [Security Policy](./SECURITY.md).
 
-
-
 ## 🚀 Deployment
 
 Langflow is completely open source and you can deploy it to all major deployment clouds. To learn how to deploy Langflow, see our [Langflow deployment guides](https://docs.langflow.org/deployment-overview).
-
-
 
 ## 👋 Contribute
 
@@ -170,7 +154,6 @@ dependencies = [
     "lfx-google>=0.2.5,<1.0.0",
     # langflow-extensions:bundle-deps-end
 ]
-
 
 [dependency-groups]
 dev = [
@@ -334,7 +317,6 @@ sandbox = [
     "langflow-base[sandbox]~=1.12.0",
 ]
 
-
 couchbase = [
     "couchbase>=4.2.1"
 ]
@@ -446,4 +428,3 @@ override-dependencies = [
 - src/ (dir, 5001 files, ~1046573 lines)
 - uv.lock (~20958 lines)
 - wss-generated.config (~19 lines)
-

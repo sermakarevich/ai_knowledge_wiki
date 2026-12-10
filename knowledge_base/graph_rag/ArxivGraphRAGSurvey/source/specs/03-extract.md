@@ -45,7 +45,6 @@ Vision-model description of this image:
 
 **Takeaway:** Graph‑based indexing is organized as a staged pipeline — raw heterogeneous sources (Wikipedia, text, tables) are transformed into knowledge graphs, persisted in a graph database, and made retrievable through four complementary indexing schemes (graph, text, vector, and their hybrid). The diagram's purpose is to map the paper's §5.1/§5.2 structure rather than to report measured results.
 
-
 **If `~/ai/knowledge/research/ArxivGraphRAGSurvey/wiki/03-graph-based-indexing.md` already exists (this is a retry), overwrite it completely.**
 
 ## Tests

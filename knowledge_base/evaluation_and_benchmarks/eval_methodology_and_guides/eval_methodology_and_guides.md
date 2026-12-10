@@ -17,5 +17,4 @@ Part of [[../evaluation_and_benchmarks|evaluation_and_benchmarks]] — How to me
 - [[PromptfooMultiAgentEvals/summary]] — How to grade whole multi-agent runs, not just the final answer: record real runs, turn them into reviewed test cases, score trajectories with a free tool.
 - [[AgenticAIEvaluationsSE/summary]] — SE agentic AI papers lack reproducibility; sharing TAR trajectories enables cheap post-hoc behavioral comparison.
 
-<!-- no overview entry yet -->
-- [[DemystifyingEvalsForAIAgents/summary]]
+- [[DemystifyingEvalsForAIAgents/summary]] — Lays out an eval taxonomy and step-by-step roadmap, recommending dozens of real-failure tasks, deterministic graders, and pass-rate tracking.

@@ -22,8 +22,6 @@ The OpenAI Agents SDK is a lightweight yet powerful framework for building multi
 > [!NOTE]
 > Looking for the JavaScript/TypeScript version? Check out [Agents SDK JS/TS](https://github.com/openai/openai-agents-js).
 
-
-
 ### Core concepts:
 
 1. [**Agents**](https://openai.github.io/openai-agents-python/agents): LLMs configured with instructions, tools, guardrails, and handoffs
@@ -39,13 +37,9 @@ The OpenAI Agents SDK is a lightweight yet powerful framework for building multi
 
 Explore the [examples](https://github.com/openai/openai-agents-python/tree/main/examples) directory to see the SDK in action, and read our [documentation](https://openai.github.io/openai-agents-python/) for more details.
 
-
-
 ## Get started
 
 To get started, set up your Python environment (Python 3.10 or newer required), and then install OpenAI Agents SDK package.
-
-
 
 ### venv
 
@@ -56,8 +50,6 @@ pip install openai-agents
 ```
 
 For voice support, install with the optional `voice` group: `pip install 'openai-agents[voice]'`. For Redis session support, install with the optional `redis` group: `pip install 'openai-agents[redis]'`.
-
-
 
 ### uv
 
@@ -70,13 +62,9 @@ uv add openai-agents
 
 For voice support, install with the optional `voice` group: `uv add 'openai-agents[voice]'`. For Redis session support, install with the optional `redis` group: `uv add 'openai-agents[redis]'`.
 
-
-
 ## Run your first agents
 
 The SDK supports four primary ways to run agents. Set the `OPENAI_API_KEY` environment variable before running any of these examples.
-
-
 
 ### Run a text agent
 
@@ -90,14 +78,10 @@ agent = Agent(name="Assistant", instructions="You are a helpful assistant")
 result = Runner.run_sync(agent, "Write a haiku about recursion in programming.")
 print(result.final_output)
 
-
-
 # Infinite loop's dance.
 ```
 
 (_For Jupyter notebook users, see [hello_world_jupyter.ipynb](https://github.com/openai/openai-agents-python/blob/main/examples/basic/hello_world_jupyter.ipynb)_)
-
-
 
 ### Run a sandbox agent
 
@@ -128,8 +112,6 @@ result = Runner.run_sync(
 print(result.final_output)
 ```
 
-
-
 ### Run a realtime agent
 
 Use a [`RealtimeAgent`](https://openai.github.io/openai-agents-python/realtime/quickstart/) for low-latency, server-side voice and multimodal experiences over WebSocket.
@@ -137,7 +119,6 @@ Use a [`RealtimeAgent`](https://openai.github.io/openai-agents-python/realtime/q
 ```python
 import asyncio
 from agents.realtime import RealtimeAgent, RealtimeRunner
-
 
 async def main() -> None:
     agent = RealtimeAgent(
@@ -157,12 +138,9 @@ async def main() -> None:
             elif event.type == "agent_end":
                 break
 
-
 if __name__ == "__main__":
     asyncio.run(main())
 ```
-
-
 
 ### Run a voice agent
 
@@ -176,7 +154,6 @@ import numpy as np
 from agents import Agent
 from agents.voice import AudioInput, SingleAgentVoiceWorkflow, VoicePipeline
 
-
 async def main() -> None:
     agent = Agent(name="Assistant", instructions="You are a helpful voice assistant.")
     pipeline = VoicePipeline(workflow=SingleAgentVoiceWorkflow(agent))
@@ -187,7 +164,6 @@ async def main() -> None:
         if event.type == "voice_stream_event_audio":
             # Forward or play event.data.
             pass
-
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -353,7 +329,6 @@ exclude = [
 [tool.hatch.build.targets.wheel]
 packages = ["src/agents"]
 
-
 [tool.ruff]
 line-length = 100
 target-version = "py310"
@@ -511,4 +486,3 @@ index-strategy = "first-index"
 - src/ (dir, 328 files, ~137165 lines)
 - tests/ (dir, 465 files, ~350503 lines)
 - uv.lock (~5000 lines)
-

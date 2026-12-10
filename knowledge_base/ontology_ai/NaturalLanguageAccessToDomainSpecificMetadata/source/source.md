@@ -17,9 +17,6 @@ Topic: ontology_ai
                                          Researchers need to answer ad-hoc questions about the contents        expertise to effectively access the information they need without
                                          of domain-specific archives but often lack the expertise to write     assistance.
 
-
-
-
 arXiv:2607.18029v2 [cs.DB] 10 Sep 2026
                                          structured queries on the metadata. We show that when domain             Large language models (LLMs) can generate structured queries
                                          vocabulary and semantics are captured in a well-designed Web          from natural language (NL), but their accuracy depends on how
@@ -71,7 +68,6 @@ arXiv:2607.18029v2 [cs.DB] 10 Sep 2026
                                          metadata ad-hoc can require writing structured queries in SQL
                                          or SPARQL, which in turn requires both knowledge of the query
                                                                                                                  Blake G. Fitch and Cato Elia Kurtz
-
 
 SQL by 14, revealing the importance of semantic annotations for           DBpedia, where opaque identifiers provide few semantic hints to
 LLM-driven query generation.                                              the LLM. Our approach differs in assuming the ontology is under
@@ -133,7 +129,6 @@ query for every competency question.                                      schema
 they cannot change, typically public KGs like Wikidata [25] or            accuracy exceeds auto-generated SQL (100% vs 57%), suggesting
 Natural Language Access to Domain-Specific Metadata:
 A Reusable Framework for LLM Query Generation
-
 
 that schema and ontology richness, not the query language itself,           (5) Natural language annotations: rdfs:comment, rdfs:label,
 determines which backend an LLM can query more reliably.                        and skos:altLabel provide context, readable names, and
@@ -197,7 +192,6 @@ measurably improve LLM accuracy:                                   fields to ont
         which classes they connect                                 The ontology guides what to extract and how to name it.
                                                                                                                 Blake G. Fitch and Cato Elia Kurtz
 
-
                                                                         and the rider captures the conventions that naming alone cannot
                                                                         express.
 
@@ -256,7 +250,6 @@ is a progressively refined system where the ontology captures                 �
 the domain vocabulary, the test cases capture the query patterns,               domain-specific riders
 Natural Language Access to Domain-Specific Metadata:
 A Reusable Framework for LLM Query Generation
-
 
                                                                             • compact-typed: Compact with datatype annotations
                                                                                retained
@@ -323,9 +316,6 @@ automatically from the full OWL Turtle:                                5000 base
       • compact: One-line-per-property listing class memberships       the system prompt, requiring models that can handle substantial
                                                                                                                   Blake G. Fitch and Cato Elia Kurtz
 
-
-
-
       Domain       Domain Specific Code and Artifacts              Domain Agnostic Framework                    End-users
       Experts
                                              Prompt                                        NLKGQ
@@ -355,9 +345,7 @@ automatically from the full OWL Turtle:                                5000 base
   Reusable Framework
   SQL Comparison Inf.
 
-
         Figure 3: Framework architecture showing production components (solid) and research infrastructure (dashed).
-
 
 context alongside the generation task. Even the smallest context            SQL evaluation. The same test cases are evaluated across 8
 window (32K for the Q8 model) provides ample headroom, and               models × 2 schema variants (with and without column comments)
@@ -391,7 +379,6 @@ variant, and temperature setting: 8 models × 8 ontology represen-              
 tations × 3 prompts × 4 temperatures, yielding over 16,000 runs.         WHERE {
 Natural Language Access to Domain-Specific Metadata:
 A Reusable Framework for LLM Query Generation
-
 
     ?exp mro:isExperimentOfStudy ?study .                              Table 2: Competency questions by category. L=lookup, J=join,
     ?study mro:hasStudyId "101" .                                      F=filter, A=aggregation, S=sort, O=ontology.
@@ -459,7 +446,6 @@ representations that replace readable entity names with generic        reach 100
 identifiers collapse to 5–19%, confirming naming as a dominant         atures reach at least 90% when paired with the right model and
                                                                                                                                      Blake G. Fitch and Cato Elia Kurtz
 
-
 Table 3: Best SPARQL configuration per model (21 competency questions). The ID column provides short identifiers used in
 subsequent tables: Q30/Q36=Qwen generation, xxB=parameters, D=dense, M=MoE, F=FP8, Q=Q8, C=Coder. HW from Table 1.
 
@@ -473,7 +459,6 @@ subsequent tables: Q30/Q36=Qwen generation, xxB=parameters, D=dense, M=MoE, F=FP
                  Q30.14B.D       Qwen3-14B                      38     default                0.0      procedural         1.8s    16.8K       A
                  Q30.08B.D       Qwen3-8B                       24     default                0.6      procedural         0.9s    16.8K       A
 
-
               Table 4: Best SPARQL configuration per ontology representation (21 questions). Model IDs from Table 3.
 
                                    Ontology             Acc%         Temp   Prompt         Avg Time      Tokens     Model ID
@@ -485,7 +470,6 @@ subsequent tables: Q30/Q36=Qwen generation, xxB=parameters, D=dense, M=MoE, F=FP
                                    raw-graph               48         0.4   guardrails          3.5s        4.1K    Q36.27B.D
                                    abstract-dict           19         0.6   baseline           20.8s        5.7K    Q36.35B.M
                                    abstract-graph           5         0.0   guardrails         31.8s        3.8K    Q36.35B.F
-
 
 the default ontology. The baseline prompt (the simplest of the                       5.4     Auto-SQL Results
 three) achieves 100%, suggesting that with a well-designed ontology,                 Table 7 shows auto-SQL accuracy with and without ontology-
@@ -502,7 +486,6 @@ questions). All use default ontology.                                           
                                                                                                     Q30.14B.D           9/21 (43%)          7/21 (33%)
         procedural         100   Q36.27B.D       0.0   8.5s                                         Q30.08B.D           8/21 (38%)          6/21 (29%)
         procedural         100   Q36.27B.Q       0.0   14.6s                                        Q30.30B.C           8/21 (38%)          7/21 (33%)
-
 
                                                                                         The best model achieves 57% on auto-SQL compared to 100% on
 Table 6: Best SPARQL configurations per temperature (21                              SPARQL. Ontology-derived column comments add 3 cases for the
@@ -521,7 +504,6 @@ questions). All use default ontology.                                           
                                                                                      reaches 95%.
 Natural Language Access to Domain-Specific Metadata:
 A Reusable Framework for LLM Query Generation
-
 
 Table 8: Per-query comparison using each backend’s best                            The complex pipelines in prior work [28, 33–35] exist for a
 configuration. SPARQL: Q36.27B.D, default ontology, 𝑡=0.0,                      reason: they cope with ontologies not designed for LLM consump-
@@ -618,7 +600,6 @@ without privacy constraints, cloud-based frontier LLMs with larger              
 context windows would be faster and more capable.                               natural keys, and documented join paths, would likely narrow the
                                                                                                                    Blake G. Fitch and Cato Elia Kurtz
 
-
 gap, and we have not measured by how much. What the compar-                from the ontology, not designed by a database expert; the SPARQL
 ison isolates is the effect of representation with data, naming, anno-     advantage we report is specific to that setting.
 tations, questions, and models held constant: the OWL ontology
@@ -680,7 +661,6 @@ against cloud-hosted models (GPT-4, Claude) due to institutional           LATEX
 data privacy constraints. The SQL baselines are auto-generated             particularly the web server where we have little expertise available.
 Natural Language Access to Domain-Specific Metadata:
 A Reusable Framework for LLM Query Generation
-
 
 The system described in this paper uses locally deployed LLMs                               [21] Juan F. Sequeda, Dean Allemang, and Bryon Jacob. 2023. A Benchmark to
 (Qwen3 family) for SPARQL and SQL query generation, which is                                     Understand the Role of Knowledge Graphs on Large Language Model’s Accu-
@@ -760,4 +740,3 @@ References                                                                      
      and Jens Lehmann. 2022. SGPT: A Generative Approach for SPARQL Query
      Generation From Natural Language Questions. IEEE Access 10 (2022), 70712–
      70723. doi:10.1109/ACCESS.2022.3188714
-

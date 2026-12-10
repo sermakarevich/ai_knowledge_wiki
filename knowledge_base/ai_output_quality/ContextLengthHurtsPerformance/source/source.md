@@ -18,13 +18,9 @@ Topic: ai_output_quality
                                                              The Hebrew University of Jerusalem, 6 University of Chicago
                                                                       Correspondence: {yufengd4, mtian8, haopeng}@illinois.edu
 
-
                                                                     Abstract                        example, models like Llama-3 (Meta, 2024) and
                                              Large language models (LLMs) often fail to             Claude 3 (Anthropic, 2024) can process 100K+ to-
                                                                                                     kens, and Gemini can reportedly handle several
-
-
-
 
 arXiv:2510.05381v1 [cs.CL] 6 Oct 2025
                                              scale their performance on long-context tasks
@@ -82,7 +78,6 @@ arXiv:2510.05381v1 [cs.CL] 6 Oct 2025
 still able to retrieve the relevant evidence. In this example, inserting 25000 white spaces (with minimal distraction)
 does not prevent the model from extracting all conditions and question correctly, but nevertheless causes it to reach
 the wrong answer.
-
 
 designs in recent efforts to improve long-context            question—identical to those in the short-context
 LLMs (Yu et al., 2023; Peng et al., 2023; Li et al.,         setting except for the longer distance between the
@@ -236,7 +231,6 @@ problem into evidence and question, and extending the length with distraction to
 of distractions in this work, ordered by decreasing strength: Essay tokens (Section 3), Whitespace (Section 4.1), and
 masking out all distraction tokens (Section 4.2).
 
-
 on the actual problem-solving tasks. Others, which          models are able to accurately extract the problem
 involve in their settings retrieval, aggregation and        description except for no more than 8.2% of the
 relatively simple reasoning over multiple evidence          problems. Note again that the retrieval score is
@@ -289,7 +283,6 @@ In fact, for inputs shorter than 15K tokens, both           capabilities in reas
 of input tokens for each problem, which is crafted by inserting PaulGrahamEssay tokens between evidence and
 question (as illustrated in Fig. 2). See Appendix for detailed numbers.
 
-
 with longer inputs and contribute to their failures,         4.1   Performance Degradation with Minimum
 even when retrieval is perfect. Our findings never                 Distraction
 seek to diminish the importance of the retrieval;            To reduce the distraction from irrelevant tokens, we
@@ -341,7 +334,6 @@ performance, even when there is little (§4.1) to no          observed in most m
 corresponding numbers of whitespace tokens inserted for minimum distraction. (a, Left) Whitespaces are inserted
 between evidence and question. (b, Right) Whitespaces are inserted before evidence, and question adjacent to
 evidence.
-
 
 of Gemini on GSM8K, where performance at 30K              text size. Now, we take one step further and seek
 actually improves by 8.6%, and HumanEval, where           no distraction, by masking all distraction tokens
@@ -760,9 +752,6 @@ search purposes and does not redistribute them.
 
                                   Figure 10: Prompt for MMLU Problems.
 
-
-
-
  # Problem Description
  {evidence}
  # Others
@@ -776,9 +765,6 @@ search purposes and does not redistribute them.
  ## Problem Description
 
                            Figure 11: Prompt for MMLU Problems, Retrieval Task.
-
-
-
 
  Read the question based on the given documents. Choose the documents most relevant to the question and
  copy them fully WORD BY WORD.
@@ -874,9 +860,6 @@ performances under different input lengths, where each problem is extended with 
 PaulGrahamEssay tokens between evidence and question(illustrated as Fig. 2), and those under 0-token. Scores
 in percentage.
 
-
-
-
                       Model     Task                0      3750     7500     15000     30000
                                 VarSum          96.0     -5.0        -8.0     -12.0     -48.0
                                 GSM8K           87.5     -0.4        -4.7      -3.2      -7.0
@@ -920,7 +903,6 @@ at context length > 0 are deltas from the 0-context baseline.
 
                                                     Table 9: Masking
 
-
 The datasets do not contain sensitive or offensive
 content.
 
@@ -953,4 +935,3 @@ HumanEval (Chen                                           English;
   et al., 2024)    Multitasking                                           2.0
 
                         Table 10: Artifacts used in this work
-

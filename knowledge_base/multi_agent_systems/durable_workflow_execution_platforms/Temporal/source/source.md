@@ -15,8 +15,6 @@ Commit: f6279f9c03f2c7ebb15560483e02958d6eb9d6c8
 
 <div class="title-block" style="text-align: center;" align="center">
 
-
-
 # Temporal—durable execution platform
 
 <p><img title="temporal logo" src="https://avatars.githubusercontent.com/u/56493103?s=320" width="320" height="320"></p>
@@ -35,8 +33,6 @@ Commit: f6279f9c03f2c7ebb15560483e02958d6eb9d6c8
 
 </div>
 
-
-
 ## Introduction
 
 Temporal is a durable execution platform that enables developers to build scalable applications without sacrificing productivity or reliability.
@@ -46,8 +42,6 @@ Temporal is a mature technology that originated as a fork of Uber's Cadence.
 It is developed by [Temporal Technologies](https://temporal.io/), a startup by the creators of Cadence.
 
 [![image](https://github.com/temporalio/temporal/assets/251288/693d18b5-01de-4a3b-b47b-96347b84f610)](https://youtu.be/wIpz4ioK0gI 'Getting to know Temporal')
-
-
 
 ### Download and Start Temporal Server Locally
 
@@ -60,14 +54,10 @@ temporal server start-dev
 
 Refer to [Temporal CLI](https://docs.temporal.io/cli/#installation) documentation for more installation options.
 
-
-
 ### Run the Samples
 
 Clone or download samples for [Go](https://github.com/temporalio/samples-go) or [Java](https://github.com/temporalio/samples-java) and run them with the local Temporal server.
 We have a number of [HelloWorld type scenarios](https://github.com/temporalio/samples-java#helloworld) available, as well as more advanced ones. Note that the sets of samples are currently different between Go and Java.
-
-
 
 ### Use CLI
 
@@ -78,13 +68,9 @@ temporal operator namespace list
 temporal workflow list
 ```
 
-
-
 ### Use Temporal Web UI
 
 Try [Temporal Web UI](https://docs.temporal.io/web-ui) by opening [http://localhost:8233](http://localhost:8233) for viewing your sample workflows executing on Temporal.
-
-
 
 ## Repository
 
@@ -305,4 +291,3 @@ require (
 - temporaltest/ (dir, 7 files, ~1130 lines)
 - tests/ (dir, 205 files, ~156961 lines)
 - tools/ (dir, 157 files, ~29580 lines)
-

@@ -29,7 +29,6 @@ from sentence_transformers import SentenceTransformer
 
 embed_model = SentenceTransformer("all-mpnet-base-v2")
 
-
 def build_hierarchy(
     base_clusters: dict,
     n_top: int = 10,
@@ -168,7 +167,6 @@ Guidelines:
         return [re.sub(r"^\d+\.\s*", "", line).strip() for line in lines if line.strip()]
     return []
 
-
 def deduplicate_categories(categories: list[str], desired: int) -> list[str]:
     """Deduplicate proposed categories across neighborhoods."""
     cat_list = "\n".join(f"<cluster> {c} </cluster>" for c in categories)
@@ -209,7 +207,6 @@ Steps:
         lines = match.group(1).strip().split("\n")
         return [re.sub(r"^\d+\.\s*", "", line).strip() for line in lines if line.strip()]
     return categories[:desired]
-
 
 def assign_to_parent(child: dict, parent_names: list[str]) -> str:
     """Assign a child cluster to its best-fit parent category."""
@@ -258,7 +255,6 @@ You MUST assign to the best higher-level cluster, even if multiple could work.
         matches = get_close_matches(assigned, parent_names, n=1, cutoff=0.3)
         return matches[0] if matches else parent_names[0]
     return parent_names[0]
-
 
 def rename_parent(parent_name: str, children: list[dict]) -> dict:
     """Rename a parent cluster based on its actual assigned children."""

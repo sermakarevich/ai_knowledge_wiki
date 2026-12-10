@@ -36,10 +36,6 @@ Agentic Development
 
 Agentic Ai
 
-
-
-
-
 # One Orchestrating Repo: Spec-Driven Development Across a Live Multi-Repo Product
 
 Provectus
@@ -68,10 +64,6 @@ That was enough at the service-repo level. And because it was, the appetite grew
 
 We did not outgrow the per-repo setup because it failed. We outgrew it because it worked. The next step was structural: one shared layer above the repositories, where product context, architecture, specs, and Claude Code configuration live together. One place where a person and an AI finally see the same picture.
 
-
-
-
-
 ## How We Got to a Shared Layer
 
 The context an engineer needs to ship a cross-cutting feature was real and complete, just scattered: product intent in tickets, architectural decisions in old Slack threads, service contracts inside the repo that owned them, setup steps spread across READMEs. Engineers had absorbed it over years. The AI assistant never got that option, so every new conversation started by re-explaining the architecture.
@@ -79,10 +71,6 @@ The context an engineer needs to ship a cross-cutting feature was real and compl
 A real monorepo was the obvious first idea. We walked away inside an hour: each service had its own CI pipeline, deployment lifecycle, and release cadence, and collapsing them meant rewriting all of that while still shipping. Git submodules came next, but the daily tax (recursive cloning, pinned commit drift, disappearing branches) outweighed the pain we were solving.
 
 What stuck was a layer above the services, the orchestrating repository. One shared place where humans and the assistant see the same picture, while every service keeps its own pipeline and release cadence.
-
-
-
-
 
 ## The Orchestrating Repository: One Place to Stand
 
@@ -140,10 +128,6 @@ The canonical list of service repositories lives in setup.sh as a small array of
 
 The payoff: the whole product is visible in one IDE window. Backend, frontend, mobile, and shared context sit side by side. Humans and the assistant see the full picture without extra setup. Each service inside services/ still keeps its own Git history, CI pipeline, and deployment lifecycle. The folder structure is incidental; the point is shared product-level context with operationally independent services.
 
-
-
-
-
 ## Configuring the Assistant as a First-Class Layer
 
 The orchestrating repository also gave us a stable home for the assistant’s own configuration. A modern AI coding assistant reads config files straight from the repository. We use Claude Code (the file names below are its conventions; Cursor, Copilot, and others have equivalents). Until then, per-repo setups drifted and got rewritten on every onboarding. Six categories now live once, at the repo root:
@@ -164,10 +148,6 @@ Together they give the assistant working knowledge of the codebase the moment a 
 
 This configuration is itself a team artifact. Each specialist encoded their conventions and review checklists into the right agent profile, skills, and slash commands once: frontend lead for React, backend lead for NestJS, DevOps for Terraform and CI, mobile lead for the app. Every other engineer inherits all of it. When a backend-leaning engineer touches the frontend, the assistant already runs under the frontend lead’s conventions.
 
-
-
-
-
 ## Lifting AWOS from Per-repo to Per-product
 
 AWOS is the open-source spec-driven framework we built at Provectus: a small set of slash commands that walk the assistant through Spec, Tech, Tasks, Implement, Verify, with every step landing in a plain markdown file the next step reads. We had been running it per service. The placement was wrong.
@@ -182,10 +162,6 @@ Scattered context vs. a shared context layer: one orchestrating repository plus 
 
 AWOS splits into two sets of commands.
 
-
-
-
-
 ## Foundational context (run once)
 
 Product: Who we are building for and what problem we are solving.
@@ -195,10 +171,6 @@ Roadmap: The order in which we build.
 Architecture: The stack and data shape.
 
 Spec-driven development is not greenfield-only. We ran these commands against a live, mid-life product and captured an architectural baseline that had lived in two senior engineers’ heads. Reviewing and correcting the generated docs took an afternoon. The assistant gained a real starting point overnight.
-
-
-
-
 
 ## The per-feature pipeline (run for every meaningful change)
 
@@ -219,10 +191,6 @@ Verify: A final structured pass against the spec’s acceptance criteria to conf
 Each step produces a markdown file the next step consumes. Nothing lives only in a chat thread.
 
 Parallel work fans out cleanly: each AWOS run produces self-contained artifacts, so one engineer can drive several pipelines at once, and others can do the same. The one rule: avoid stacking multiple in-flight features on the same modules.
-
-
-
-
 
 ## The Next Wall: Shipping Changes Across Four Repos
 

@@ -13,5 +13,4 @@ Part of [[../agent_harness|agent_harness]] — The context bottleneck and tool-u
 - [[BitterLessonOfToolCalling/summary]] — Programmatic tool calling (one Python script vs. per-call JSON) matches or beats native tool calling in 11/14 models on BFCL v4; advantage widens with chain length, fan-out, and context flooding, and tracks model generation, not vendor.
 - [[TheHarnessProblem/summary]] — Harness-only edit-tool change lifts 15 LLMs ~15 points; Hashline content-hash line tags avoid verbatim reproduction and reject stale edits.
 
-<!-- no overview entry yet -->
-- [[Toolformer/summary]]
+- [[Toolformer/summary]] — Teaches a 6.7B model to invoke five tools via self-supervised loss-filtered API insertion, beating same-size baselines and often far larger models on factual and math tasks.

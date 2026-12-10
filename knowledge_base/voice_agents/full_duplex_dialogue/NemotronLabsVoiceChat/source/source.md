@@ -6,21 +6,15 @@ Tool: pdftotext
 
                                                                                                                                                   2026-9-21
 
-
-
                                          NemotronLabs VoiceChat: An Open Full-duplex
                                          Speech-to-Speech Model with Tool Calling
                                          Capabilities
                                          NVIDIA
 
-
                                          Abstract.
                                          We introduce NemotronLabs VoiceChat, an open full-duplex speech-to-speech model with native tool-calling
                                          capabilities. NemotronLabs VoiceChat combines a streaming speech encoder and decoder-only language model
                                          with parallel specialized output streams for agent text and structured function calls, an auxiliary RNN-T
-
-
-
 
 arXiv:2609.21967v1 [cs.CL] 18 Sep 2026
                                          branch for incremental user transcription, and a streaming TTS decoder. This design enables the model to
@@ -34,7 +28,6 @@ arXiv:2609.21967v1 [cs.CL] 18 Sep 2026
                                          demonstrate that full-duplex interaction, speech recognition and generation, general language capabilities,
                                          and external tool use can be integrated in a single open speech-to-speech model without sacrificing real-time
                                          conversational behavior.
-
 
                                          1. Introduction
                                          Speech agents are arguably a particularly effective and natural interface for interacting with intelligent systems.
@@ -63,24 +56,15 @@ arXiv:2609.21967v1 [cs.CL] 18 Sep 2026
                                          remains comparatively underexplored for open full-duplex speech agents. DuplexSLA1 addresses this problem
                                            1 At the time of writing the model has still not been made publicly available.
 
-
-
-
                                           © 2026 NVIDIA. All rights reserved.
            NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
 
-
-
-
                                                                                      Agent Audio Stream
-
-
 
                                                                                                                Streaming Codec Decoder
                                                                                                               Agent speech                  Agent speech
 
                                                                                                       ...        <turn-1>       <silence>      <turn-2>
-
 
                                                                                                                        Speech Decoder
                       RNN-T decoder                                                                         Agent text tokens               Agent text tokens        Tool call
@@ -100,24 +84,14 @@ arXiv:2609.21967v1 [cs.CL] 18 Sep 2026
                                                                                              Agent text          <turn-1>       <silence>      <turn-2>
                                                                                              User speech        <silence>       <turn-2>      <silence>
 
-
-
-
                                       Pred network                                          Streaming Speech Encoder
 
-
      User Transcription   <silence>      <turn-2>       <silence>                            User Stream
-
-
 
                                                                                                                             Barge-in (user)
                                                                                                                             Turn taking (agent)
 
-
-
-
 Figure 1 | NemotronLabs VoiceChat Architecture Overview.
-
 
 by introducing a rate-limited textual action channel alongside user and assistant speech, through which the
 model autoregressively produces planning tokens and structured actions on the same temporal timeline as the
@@ -134,20 +108,14 @@ streams, preserving the low-latency behavior required for full-duplex interactio
    Our model achieves an unprecedented trade-off between general "intelligence", conversational naturalness,
 user-speech transcription accuracy and tool calling capabilities, while being completely open.2
 
-
 2. Model Architecture
 Our model, depicted in Figure 1, extends a streaming full-duplex speech-to-speech architecture with integrated
 user transcription and tool-calling capabilities. A streaming speech encoder continuously processes the user
 audio, while a decoder-only language model tracks the evolving conversation and generates both the agent
   2 Checkpoint available on Huggingface.
 
-
-
-
                                                                                                                                                                                  2
          NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
-
-
 
 response and structured function calls. The generated response is converted into speech by a streaming speech
 and codec decoder, and an auxiliary RNN-T decoder predicts the user transcription from the shared input
@@ -195,7 +163,6 @@ and a separate function head predicts the next function-channel token. The chann
 tool action is required; this negative supervision is important for preventing spurious calls. When a tool is
 needed, the channel follows the state-machine protocol in Figure 2.
 
-
 Function-channel data organization. The data loader reads function supervision as alternating assistant-
 call and tool-response segments and normalizes string-encoded arguments into JSON objects. Each call
 and its corresponding response are then inserted at their annotated frame positions, expanding the shared
@@ -203,16 +170,11 @@ timeline. As illustrated in Figure 2, <SOTC> (Start of Tool Call) begins the com
 and <EOTC> (End of Tool Call) closes it; the tool-response span follows and is terminated by <EOTR> (End of
 Tool Response). A <TOOLCALL> payload is a JSON list whose elements contain a tool name and arguments,
 
-
                                                                                                               3
           NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
 
-
-
-
 Figure 2 | Tool-calling channel. For space efficiency, we omit the tool and agent-text channels on the input
 side of the figure.
-
 
 so the same format supports one or multiple parallel calls. Internally, <SOTC>, <EOTC>, and <EOTR> denote
 the reserved vocabulary tokens <SPECIAL_20>, <SPECIAL_21>, and <SPECIAL_22>, respectively; the textual
@@ -257,11 +219,8 @@ subword is decomposed into characters and processed by a shallow Transformer enc
 level representations are average-pooled to obtain the final subword embedding. A continuation embedding
 additionally indicates whether the current subword belongs to an ongoing lexical unit, improving pronunciation
 
-
                                                                                                                 4
           NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
-
-
 
 consistency for words fragmented across multiple incoming LLM tokens.
     For speaker conditioning, the decoder uses a 3-second reference audio prompt. During training, the
@@ -275,7 +234,6 @@ mixed-precision inference.
 For deterministic behavior in deployment, inference can additionally inject a fixed silence acoustic-token frame
 when an interruption token is received. This frame is obtained by encoding a prolonged segment of pure
 silence and selecting the most frequently occurring 31-token RVQ pattern [20].
-
 
 3. Training Datasets and Recipes
 NemotronLabs VoiceChat is trained in two stages: continued pretraining (CPT) and supervised fine-tuning
@@ -292,7 +250,6 @@ synchronized two-stream audio. During training, the loss is computed only over t
 each turn using the standard next-token prediction objective, while user-side speech and previous agent text
 serve as interleaved context.
 
-
 SFT. Supervised fine-tuning resumes from the continued-pretraining checkpoint and induces the conversa-
 tional behavior: instruction following, turn-taking, barge-in recovery, backchannel tolerance, and tool calling.
 Where CPT trains on a two-component mixture of speech-text pretraining and single-turn QA data, SFT
@@ -302,7 +259,6 @@ optimized; the audio loss weight is zero and speech is synthesized downstream by
 (Section 2.3).
   More details about training data construction and blending, as well as data augmentation are given in
 Appendix A.
-
 
 Component-wise training. The full-duplex STT backbone and streaming TTS model are trained in-
 dependently. We first optimize the full-duplex backbone through CPT and SFT to predict the agent-text
@@ -316,13 +272,8 @@ head, function head, and TTS model, and optimize only the RNN-T prediction and j
 the standard transducer loss for user transcription. At inference time, the independently trained full-duplex
 backbone, RNN-T branch, and TTS model operate together as the system shown in Figure 1.
 
-
-
-
                                                                                                               5
          NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
-
-
 
 3.2. Training details
 
@@ -346,12 +297,10 @@ context without contributing loss. Upweighting the sparse boundary and content t
 and the complete tool protocol, while the padding losses discourage emissions on inactive output channels.
 The RNN-T and TTS objectives are optimized separately and are not included in ℒSTT .
 
-
 Optimization. Both CPT and SFT are performed on 64 GPUs (8 nodes with 8 GPUs each) using full data
 parallelism and bf16 precision. We use AdamW with 𝛽1 = 0.9, 𝛽2 = 0.98, zero weight decay, and a learning
 rate of 5 × 10−5 . The learning rate follows an inverse-square-root schedule with 2,500 warmup steps and a
 minimum value of 5 × 10−6 . The gradient-clipping threshold is 2.0 during CPT and 5.0 during SFT.
-
 
 4. Inference-time Enhancements
 Filler messages during tool calling. We have chosen a practical solution to ensure the voice agent does
@@ -363,17 +312,14 @@ such that their duration “masks” the delay that would be experienced by the 
 being generated. For fast executing tools with short responses, they can be completely skipped. For tools
 with long execution time and long responses they should be long enough. A trade-off is needed in-between.
 
-
 Improved turn-taking. When the model fails to natively handle turn-taking/barge-in scenarios, we
 introduce a simple endpointing mechanism as a fallback, using the RNN-T transcript output. A set of
 heuristics based on user speech/silence activity is combined with the current response generation state, to
 forcefully inject BOS/EOS tokens into the model. This helps to steer the model to start a new turn or stop in
 case of user barge-in.
 
-
 Optimized Inference. We designed an optimized inference runtime for low-latency, real-time conversation,
 whose details can be found in Appendix B.
-
 
 5. Experiments & Results
 We evaluate NemotronLabs VoiceChat across complementary dimensions. Full-Duplex-Bench v1 [26] and
@@ -382,10 +328,8 @@ Full-Duplex-Bench v3 [29] evaluates tool calling under naturalistic speech condi
 are discussed below, while additional evaluations of speech recognition and generation quality, as well as
 optimized inference, are reported in Appendix C.
 
-
                                                                                                               6
           NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
-
 
 Table 1 | Full-Duplex-Bench 1.0 turn-management results. Behavioral rates are reported in percent, latency
 in seconds, and GPT-4o response-quality scores on a 0–5 scale. TOR denotes Takeover Rate.
@@ -405,7 +349,6 @@ GPT-Realtime        1.0             12.0      100.0             1.470        97.
 Moshi, Freeze-Omni, Gemini Live, and GPT-Realtime scores are from the public FDB results. Gemini Live 2.0 denotes the
 gemini-2.0-flash-live-001 endpoint. PersonaPlex denotes the publicly released checkpoint evaluated by its authors [10].
 MoshiRAG† scores are reported by its authors [15]; this separate evaluation was not part of the controlled FDB run.
-
 
 Turn-taking. Full-Duplex-Bench (FDB) evaluates whether a spoken dialogue system behaves appropriately
 in real-time interaction. FDB 1.0 [26] uses pre-recorded user audio to evaluate pause handling, model
@@ -438,14 +381,11 @@ user-interruption TOR and response quality. On the FDB 1.5 user-backchannel cond
 matches Gemini Live 2.0 across all four behavior categories. Compared with GPT-4o Realtime, it achieves a
 higher Resume rate (93% versus 70%) and a lower Unknown rate (4% versus 25%).
 
-
 Intelligence. Following the evaluation of real-time turn management and overlap handling, we assess
 V-Model’s single-turn response intelligence with VoiceBench [28]. VoiceBench tests whether voice assistants
 
-
                                                                                                                      7
             NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
-
 
 Table 2 | FDB 1.5 behavioral response distribution for the user-backchannel condition. Values are percentages.
 A listener backchannel does not claim the floor, so Resume is the desired behavior.
@@ -484,8 +424,6 @@ reported by its authors [30]. MiniCPM-o 4.5† values are reported by the indepe
 to judge the three open-ended subsets; its judge-based scores and aggregate are therefore not directly matched to the official-leaderboard
 evaluation.
 
-
-
 can understand spoken instructions and produce helpful, accurate, and safe responses. It combines human-
 recorded and synthetic speech across nine subsets spanning elementary science reasoning (OpenBookQA),
 multidisciplinary knowledge (MMSU), general reasoning (BBH), factual question answering (SD-QA), open-
@@ -503,11 +441,8 @@ subsets, and IFEval. These results highlight the strength of V-Model’s 9B back
 mixture on knowledge-intensive tasks.
     In the broader comparison with full-duplex systems using different architectures, the cascaded DuplexCas-
 
-
-
                                                                                                                                         8
           NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
-
 
 Table 4 | FDB 3.0 tool-calling results (%). Baseline results are from [29].
 
@@ -516,11 +451,9 @@ Table 4 | FDB 3.0 tool-calling results (%). Baseline results are from [29].
                        Gemini Live 2.5                  78.6              59.3           49.0
                        Gemini Live 3.1                  81.7              58.8           54.0
 
-
 cade system obtains an average of 65.4, while the independent Raon-Speech evaluation reports an average of
 76.1 for the omni-modal MiniCPM-o 4.5. The latter uses a different judge for the open-ended subsets, as
 noted in Table 3, but provides a useful system-level reference point across full-duplex design choices.
-
 
 Tool calling. We evaluate spoken tool use with FDB 3.0, which uses real human speech containing
 disfluencies and scenarios that require chained API calls [29]. To the best of our knowledge, our model is
@@ -531,7 +464,6 @@ its argument accuracy (42.2%) and Pass@1 (33.0%) are below both Gemini Live base
 arguments for every call, this gap indicates that tool routing is substantially stronger than argument extraction
 and end-to-end execution. These results suggest that future improvements should target argument grounding
 and multi-step tool-call composition.
-
 
 6. Conclusion
 We introduced NemotronLabs VoiceChat, an open, unified full-duplex speech-to-speech model with native tool
@@ -544,7 +476,6 @@ evaluations demonstrate that these capabilities can be combined without sacrific
 a full-duplex voice agent as supported by our results on VoiceBench, FDB 1.0, 1.5 and 3.0, and across the
 OpenASR evaluation sets, while VoiceChat-TTS maintains strong intelligibility and predicted speech quality
 over persistent multi-turn generation.
-
 
 7. Limitations
 NemotronLabs VoiceChat nevertheless has several important limitations. The model is trained with audio
@@ -564,15 +495,11 @@ grounding and multi-step tool composition, enabling interruption-aware tool exec
 reasoning, instruction following, and alignment without compromising real-time conversational behavior. We
 hope that releasing the model, training methodology, and associated resources will facilitate further research
 
-
                                                                                                                 9
          NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
 
-
-
 toward open speech agents that combine the fluid interaction of human conversation with reliable access to
 external computation and information.
-
 
 Contributors
 We thank the following people for their invaluable contributions to NVIDIA NemotronLabs VoiceChat.
@@ -585,13 +512,8 @@ Pasad, Yifan Peng, Elena Rastorgueva, Jayda Ritchie, Jason Roche, Nikhil Srihari
 Suhara, Viet Anh Trinh, Jinhan Wang, Piotr Zelasko, Hui Wang, Puhui Meng, Chaosen Zhang, Yunsheng
 Liu, Shawn Wang, Wenjing Li, Zhonglei He.
 
-
-
-
                                                                                                              10
           NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
-
-
 
 References
  [1] Dong Zhang, Shimin Li, Xin Zhang, Jun Zhan, Pengyu Wang, Yaqian Zhou, and Xipeng Qiu. SpeechGPT:
@@ -657,12 +579,8 @@ References
      MoshiRAG: Asynchronous knowledge retrieval for full-duplex speech language models. In Proceedings of the 43rd
      International Conference on Machine Learning, 2026.
 
-
-
                                                                                                                       11
           NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
-
-
 
 [16] Ke Hu, Ehsan Hosseini-Asl, Chen Chen, Edresson Casanova, Subhankar Ghosh, Piotr Żelasko, Zhehuai Chen, Jason
      Li, Jagadeesh Balam, and Boris Ginsburg. Salm-duplex: Efficient and direct duplex modeling for speech-to-speech
@@ -732,11 +650,8 @@ References
      Challenge. In IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), pages 1–5.
      IEEE, 2023.
 
-
                                                                                                                  12
           NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
-
-
 
 [33] Joachim Thiemann, Nobutaka Ito, and Emmanuel Vincent. The Diverse Environments Multi-channel Acoustic
      Noise Database (DEMAND): A database of multichannel environmental noise recordings. Proceedings of Meetings
@@ -759,13 +674,8 @@ References
      Majumdar, Adel Moumen, and Sanchit Gandhi. Open asr leaderboard: Towards reproducible and transparent
      multilingual and long-form speech recognition evaluation. arXiv preprint arXiv:2510.06961, 2025.
 
-
-
-
                                                                                                                 13
          NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
-
-
 
 A. Training Data Details
 A.1. Data construction.
@@ -776,7 +686,6 @@ conditioned on two distinct speaker prompts to maintain a consistent voice for e
 turns are synthesized independently, placed on a shared timeline in dialogue order, and concatenated within
 their respective channels. This produces synchronized two-stream audio with separate user and agent speech,
 which is paired with the agent-side text targets for CPT.
-
 
 SFT Data Construction. Like the CPT stage, the SFT stage also draws its corpora from the text-only
 Nemotron backbone rather than from natively recorded conversational speech, rendering text turns into speech
@@ -820,10 +729,8 @@ transformations:
   Acoustic robustness is trained in the same pass. We increase the probability of additive DNS5 [32] and
 DEMAND [33] noise from 𝑝 = 0.1 during CPT to 𝑝 = 0.5 during SFT, using an SNR range of −30 to 60 dB.
 
-
                                                                                                              14
          NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
-
 
 Table 5 | Data mixture across training stages. Entries are raw sampler weights for weighted randomized
 round-robin fusion; a dash denotes a bucket unused in that stage. Scale is the approximate size of the
@@ -850,10 +757,8 @@ collection in each stage. SFT weights are normalized by the sampler.
                      Spoken safety alignment            ≈1.1k h / 48k conv.        –    0.04
                      Total                                                       1.00   1.175
 
-
 SFT additionally applies room impulse responses (𝑝 = 0.8), microphone impulse responses (𝑝 = 0.6), and
 codec augmentation (𝑝 = 0.1); these three augmentations are disabled during CPT.
-
 
 B. Optimized Inference
 The inference runtime is designed for low-latency, real-time conversation. The perception block consisting of
@@ -879,11 +784,8 @@ termed "fast-inject". Subsequent response generation then resumes. Incoming audi
 perception and RNN-T transcription path, but it is not used to condition response generation during tool
 execution. Consequently, barge-in is unavailable during this phase.
 
-
-
                                                                                                              15
           NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
-
 
 Table 6 | TTS quality and multi-turn stability on LibriTTS. Baselines are evaluated on unseen speakers.
 VoiceChat-TTS is shown at turns 1 and 4 for unseen and seen speakers. Lower WER and higher SECS/SQuIM-
@@ -899,14 +801,12 @@ MOS are better.
             VoiceChat-TTS                 Seen        1    2.40 ± 0.10   0.785 ± 0.001    4.365 ± 0.001
             VoiceChat-TTS                 Seen        4    1.80 ± 0.10   0.778 ± 0.001    4.359 ± 0.001
 
-
     Because these stages execute in heterogeneous runtimes, a Triton Inference Server [35] in Python-backend
 coordinates scheduling and tensor exchange among them. A FastAPI-based [36] service exposes a bidirectional
 WebSocket interface to the client. Clients send 80-ms mono PCM chunks; the server optionally resamples
 them to the 16-kHz model input rate and resamples the 22.05-kHz model output for client playback. Audio is
 received and emitted in chunks whose durations are integer multiples of 80 ms. The input chunk duration is
 configurable, allowing the inference cadence to be tuned to the latency budget of a given real-time deployment.
-
 
 C. Further Evaluation
 C.1. Safety
@@ -940,11 +840,8 @@ associated with zero-shot speaker conditioning rather than a general degradation
 but these results do not evaluate the interaction-specific functionality required by NemotronLabs VoiceChat.
 VoiceChat-TTS remains active over the conversation timeline, generates silence under upstream PAD control,
 
-
                                                                                                                16
           NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
-
-
 
 and responds to explicit interruption signals without resetting its cached state [20]. End-to-end turn-taking
 and interruption behavior are evaluated separately in Table 1.
@@ -992,13 +889,8 @@ eligible FP32 matrix multiplications. Lower-precision and quantized variants wer
 concurrent streams, the per-stream p95 inference latency is 118 ms per 160-ms audio chunk. This corresponds
 to 1.36× real-time processing throughput.
 
-
-
-
                                                                                                                 17
                NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
-
-
 
 D. Tool Specification
 D.1. Tool-Calling Filler Message Specification
@@ -1026,7 +918,6 @@ Example of tool definition with filler message:
         },
         "ack_message": "Sure, let me calculate that for you"
     }
-
 
         Quick Example
 
@@ -1068,12 +959,8 @@ Listing 1 | Jinja template for rendering the tool-enabled system prompt.
     {%- if system_message != ’’ -%}
         {{- ’\n\n’ -}}
 
-
-
                                                                                                                    18
            NemotronLabs VoiceChat: An Open Full-duplex Speech-to-Speech Model with Tool Calling Capabilities
-
-
 
     {%- endif -%}
     {{- ’You can use the following tools to assist the user if required:’ -}}
@@ -1101,8 +988,4 @@ Listing 1 | Jinja template for rendering the tool-enabled system prompt.
      just respond to the user.’ -}}
 {%- endif -%}
 
-
-
-
                                                                                                                             19
-

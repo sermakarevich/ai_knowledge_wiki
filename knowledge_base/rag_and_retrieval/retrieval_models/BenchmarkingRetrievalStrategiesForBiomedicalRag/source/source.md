@@ -9,16 +9,11 @@ Topic: rag_and_retrieval
 
                                                                            Benchmarking Retrieval Strategies for Biomedical RAG
 
-
-
     Benchmarking Retrieval Strategies for Biomedical Retrieval-Augmented
                 Generation: A Controlled Empirical Study1
                        Devi Prasad Bal                                             Subhashree Puhan
                  The University of Texas at Austin                            The University of Texas at Austin
                      devibal@utexas.edu                                       subhashree.puhan@utexas.edu
-
-
-
 
                                                          Abstract
            Retrieval-Augmented Generation (RAG) offers a well-established path to grounding large language
@@ -46,8 +41,6 @@ Topic: rag_and_retrieval
            dense retrieval, hybrid search, cross-encoder reranking, multi-query expansion, maximal marginal
            relevance, BioASQ, RAG evaluation, DeepEval
 
-
-
 1 Introduction
          Large language models have achieved remarkable performance across a wide range of natural language
 tasks, yet two fundamental weaknesses remain stubbornly persistent: their knowledge is frozen at training time, and
@@ -55,9 +48,6 @@ they are prone to generating plausible-sounding but factually incorrect statemen
 called hallucination [1, 2, 3]. In low-stakes settings these limitations are inconvenient; in biomedical and clinical
 contexts they are potentially dangerous. When a system is asked about drug interactions, diagnostic criteria, or
 treatment protocols, accuracy is not a design aspiration—it is a patient-safety requirement.
-
-
-
 
 1
     Code: https://github.com/deviprasadbal/RAGHealthcareRetrievalStrategies
@@ -163,8 +153,6 @@ which strategy is active.
 
 3.2 Dataset
 
-
-
                                                           3
                                                                     Benchmarking Retrieval Strategies for Biomedical RAG
 
@@ -215,8 +203,6 @@ Hybrid BM25 + Dense. LangChain's EnsembleRetriever combines BM25 [9] (weight 0.4
 (weight 0.6) through Reciprocal Rank Fusion. BM25 operates on a full-corpus inverted index built from the same
 40,181 passages. The rationale is that biomedical queries frequently contain exact clinical terms—drug names, gene
 identifiers, anatomical abbreviations—where lexical matching complements semantic search [10].
-
-
 
                                                         4
                                                                       Benchmarking Retrieval Strategies for Biomedical RAG
@@ -341,7 +327,6 @@ a heatmap, and Figure 2 shows the composite score ranking. Every RAG strategy sc
 no-context ablation on answer relevancy (0.658–0.701 vs. 0.287), confirming that retrieval provides a measurable
 benefit in this domain. We discuss each metric and notable strategy-level patterns in turn.
 
-
                 Strategy               Ctx. Prec.        Ctx. Recall         Faithful.        Ans. Relev.       Composite
 
        Dense Vector Search (k-        0.809 [0.766,     0.887 [0.856,      0.897 [0.875,     0.695 [0.661,
@@ -367,9 +352,6 @@ Table 2. Mean metric scores with 95% confidence intervals (n = 250). Ctx. Prec. 
  strategies only). †No-context faithfulness is high by construction: DeepEval scores faithfulness against retrieved context; with no
                                  context provided, there is no material for the model to contradict.
 
-
-
-
                                                                  7
                                                                            Benchmarking Retrieval Strategies for Biomedical RAG
 
@@ -378,9 +360,6 @@ six strategies); colour encodes the delta relative to the Dense baseline (red = 
     ranks #1 in contextual precision (0.852) and answer relevancy (0.701). Dense (Baseline) ranks #1 in contextual recall
     (0.887). No-Context ranks #1 in faithfulness by construction (0.978, an artefact of the metric definition) but last on all
                                                   retrieval-dependent metrics.
-
-
-
 
    Figure 2. Evaluation metric contributions to composite score (unweighted mean of four metrics, each contributing 1/4
 weight). Cross-Encoder Re-ranking leads at 0.827, followed by Dense Vector Search (k-NN) at 0.822 (the dotted vertical line
@@ -412,15 +391,11 @@ complementary evidence for the same question.
        The recall ordering reveals the precision-recall tradeoff inherent in retrieval design. Cross-Encoder
 Reranking improves precision by 4.3 points over Dense but costs 3.5 recall points, while MMR improves precision
 
-
                                                               8
                                                                             Benchmarking Retrieval Strategies for Biomedical RAG
 
 by 1.5 points over Dense at a cost of 11.2 recall points—a poor trade at the default lambda of 0.5. Figure 3 shows
 the per-metric delta from the Dense baseline, making these tradeoffs visually explicit.
-
-
-
 
    Figure 3. Per-metric improvement over the Dense Vector Search baseline (n = 250 QA pairs). (A) Contextual precision
      (baseline: 0.809): Cross-Encoder gains +0.043; Multi-Query suffers the largest loss (−0.138). (B) Contextual recall
@@ -458,9 +433,6 @@ that shifts the generated answer away from the specific question. The radar char
 
 visually apparent. Whether this diversity is a feature or a bug depends on the use case—for exploratory biomedical
 queries it may be desirable, while for precision-critical clinical questions it is a liability.
-
-
-
 
 Figure 4. Multi-metric performance profile (radar chart) comparing all six strategies across the four evaluation dimensions.
 Cross-Encoder Re-ranking occupies the largest total area, driven by its contextual precision advantage (0.852). Multi-Query
@@ -535,7 +507,6 @@ points in precision (0.852 vs. 0.809) at a cost of 3.5 percentage points in reca
 production settings this trade-off favors Cross-Encoder unless retrieval throughput is a hard constraint. MMR
 provides a measurably different retrieval profile—prioritizing result diversity over redundancy—but at the cost of
 
-
                                                            11
                                                                       Benchmarking Retrieval Strategies for Biomedical RAG
 
@@ -589,7 +560,6 @@ latency under controlled conditions to enable a full performance-cost Pareto ana
 Chunking strategy. All strategies operate on the same fixed chunking configuration (512-token chunks with 50-
 token overlap). Finer or coarser granularity may alter absolute metric values and could interact differently with each
 retrieval strategy—particularly Hybrid search, where BM25 term-frequency statistics are sensitive to chunk length.
-
 
                                                          12
                                                                           Benchmarking Retrieval Strategies for Biomedical RAG
@@ -691,7 +661,6 @@ References
 [27] I. Beltagy, K. Lo, and A. Cohan, "SciBERT: A Pretrained Language Model for Scientific Text," in Proc. Conference on
        Empirical Methods in Natural Language Processing (EMNLP-IJCNLP), pp. 3615–3620, 2019.
 
-
                                                              14
                                                                          Benchmarking Retrieval Strategies for Biomedical RAG
 
@@ -700,8 +669,4 @@ References
 [29] OpenAI. “GPT-4o mini: advancing cost-efficient intelligence.” OpenAI Blog, Jul. 2024. [Online]. Available:
       https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/ [Accessed: Apr. 2026].
 
-
-
-
                                                             15
-

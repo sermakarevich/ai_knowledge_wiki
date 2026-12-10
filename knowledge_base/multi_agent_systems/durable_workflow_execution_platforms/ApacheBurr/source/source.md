@@ -33,8 +33,6 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-
-
 # <img src="https://github.com/user-attachments/assets/2ab9b499-7ca2-4ae9-af72-ccc775f30b4e" width=25 height=25/> Apache Burr (incubating)
 
 <div>
@@ -57,8 +55,6 @@ pluggable persisters (e.g. for memory) to save & load application state.
 
 Link to [documentation](https://burr.apache.org/). Quick (<3min) video intro [here](https://www.loom.com/share/a10f163428b942fea55db1a84b1140d8?sid=1512863b-f533-4a42-a2f3-95b13deb07c9).
 Longer [video intro & walkthrough](https://www.youtube.com/watch?v=rEZ4oDN0GdU). Blog post [here](https://blog.dagworks.io/p/burr-develop-stateful-ai-applications). Join discord for help/questions [here](https://discord.gg/6Zy2DwP4f3).
-
-
 
 ## Quick start
 
@@ -97,8 +93,6 @@ You'll see the counter example running in the terminal, along with the trace bei
 See if you can find it.
 
 For more details see the [getting started guide](https://burr.apache.org/getting_started/simple-example/).
-
-
 
 ## How does Apache Burr work?
 
@@ -145,8 +139,6 @@ Apache Burr includes:
 
 ![Burr at work](https://github.com/apache/burr/blob/main/chatbot.gif)
 
-
-
 ## What can you do with Apache Burr?
 
 Apache Burr can be used to power a variety of applications, including:
@@ -168,14 +160,10 @@ Apache Burr will _not_ tell you how to build your models, how to query APIs, or 
 in a way that scales with your needs and makes following the logic of your system easy. Burr comes out of the box with a host of integrations
 including tooling to build a UI in streamlit and watch your state machine execute.
 
-
-
 ## Start building
 
 See the documentation for [getting started](https://burr.apache.org/getting_started/simple-example), and follow the example.
 Then read through some of the concepts and write your own application!
-
-
 
 ## Comparison against common frameworks
 
@@ -190,15 +178,11 @@ While Apache Burr is attempting something (somewhat) unique, there are a variety
 | Open-source user-interface for monitoring/tracing |  ✅  |    ❌     |    ❌    |    ❌     |     ❌     |    ✅    |
 | Works with non-LLM use-cases                      |  ✅  |    ❌     |    ❌    |    ❌     |     ❌     |    ✅    |
 
-
-
 ## Why the name Burr?
 
 Apache Burr is named after [Aaron Burr](https://en.wikipedia.org/wiki/Aaron_Burr), founding father, third VP of the United States, and murderer/arch-nemesis of [Alexander Hamilton](https://en.wikipedia.org/wiki/Alexander_Hamilton).
 What's the connection with (Apache) Hamilton? We imagine a world in which Burr and Hamilton lived in harmony and saw through their differences to better the union. Originally Apache Burr was built as a _harness_ to handle state between executions of Apache Hamilton DAGs (because DAGs don't have cycles),
 but realized that it has a wide array of applications and decided to release it more broadly.
-
-
 
 # Testimonials
 
@@ -207,24 +191,20 @@ but realized that it has a wide array of applications and decided to release it 
 **Ashish Ghosh**
 *CTO, Peanut Robotics*
 
-
 > "Of course, you can use it [LangChain], but whether it's really production-ready and improves the time from 'code-to-prod' [...], we've been doing LLM apps for two years, and the answer is no [...] All these 'all-in-one' libs suffer from this [...]. Honestly, take a look at Burr. Thank me later."
 
 **Reddit user cyan2k**
 *LocalLlama, Subreddit*
-
 
 > "Using Burr is a no-brainer if you want to build a modular AI application. It is so easy to build with, and I especially love their UI which makes debugging a piece of cake. And the always-ready-to-help team is the cherry on top."
 
 **Ishita**
 *Founder, Watto.ai*
 
-
 > "I just came across Burr and I'm like WOW, this seems like you guys predicted this exact need when building this. No weird esoteric concepts just because it's AI."
 
 **Matthew Rideout**
 *Staff Software Engineer, Paxton AI*
-
 
 > "Burr's state management part is really helpful for creating state snapshots and building debugging, replaying, and even evaluation cases around that."
 
@@ -243,8 +223,6 @@ but realized that it has a wide array of applications and decided to release it 
 
 **Aditya K.**
 *DS Architect, TaskHuman*
-
-
 
 ## Roadmap
 
@@ -526,7 +504,6 @@ dev = [
 [tool.flit.module]
 name = "burr"
 
-
 [tool.flit.sdist]
 include = [
   "LICENSE",
@@ -674,4 +651,3 @@ known_local_folder=tests
 - telemetry/ (dir, 116 files, ~39524 lines)
 - tests/ (dir, 46 files, ~15737 lines)
 - website/ (dir, 38 files, ~14872 lines)
-

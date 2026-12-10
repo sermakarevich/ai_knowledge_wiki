@@ -13,5 +13,4 @@ Part of [[../multi_agent_systems|multi_agent_systems]] — Where multi-agent bre
 - [[TheSpecificationGapCoordinationFailureUnderPartialKnowledgeInCodeAgents/summary]] — Persistent 30-35pp "coordination tax" vs. single-agent when specs are partial.
 - [[WhichAgentCausesTaskFailuresAndWhenOnAutomatedFailureAttributionOfLlmMultiAgentSystems/summary]] — Benchmark attributes multi-agent failures to the responsible agent and error step across 127 systems; best judges reach only 53.5% agent and 14.2% step accuracy.
 
-<!-- no overview entry yet -->
-- [[CoFailureCeiling/summary]]
+- [[CoFailureCeiling/summary]] — Proves selection policies cap at 1 minus all-wrong rate, shows pairwise correlation cannot identify it, and finds calibrated models underprice tail risk ~2.5x across frontier models.

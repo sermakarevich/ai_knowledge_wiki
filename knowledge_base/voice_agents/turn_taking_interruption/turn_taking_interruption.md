@@ -10,7 +10,6 @@ Part of [[../voice_agents|voice_agents]] — The art of interruption: endpointin
 - [[GenParkVoiceTurnTakingEndpointingDetectorSkill/summary]] — Technical Analysis: alphaparkinc/genpark-voice-turn-taking-endpointing-detector-skill
 - [[ReducingVoiceAgentLatencyWithForcedEndOfUtterance/summary]] — Reducing Voice Agent Latency with Forced End-of-Utterance: Talking to most voice agents today feels like using a walkie-talkie with a long, awkward pause, because after you finish speaking the system keeps listening just to make sure you…
 
-<!-- no overview entry yet -->
-- [[JalTurn/summary]]
-- [[WavekatTurn/summary]]
-- [[X2Turn/summary]]
+- [[JalTurn/summary]] — Fuses frozen speech encoders with cross-attention for 12ms turn-taking, matching large-model accuracy while beating LLM detectors by a clear margin.
+- [[WavekatTurn/summary]] — Wraps multiple open turn-detection models as a Rust library with unified audio/text backends and controller gating of LLM handoff.
+- [[X2Turn/summary]] — Adds a frame-synchronous turn-state head alongside the ASR head on shared representations to jointly discriminate interruptions, backchannels, and completions.

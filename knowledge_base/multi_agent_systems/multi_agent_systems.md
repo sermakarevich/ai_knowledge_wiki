@@ -13,7 +13,6 @@ Research on **multi-agent coordination, workflow orchestration, and collective i
 - [[surveys_production_landscape/surveys_production_landscape]] — Maps of the territory: workflow surveys, framework comparisons, production orchestration, and ops case studies. (6 papers)
 - [[swarm_decentralized_collective_intelligence/swarm_decentralized_collective_intelligence]] — No boss, no roles: decentralized swarms, emergent coordination, and collective intelligence to 1024 agents. (9 papers)
 
-
 ## Research
 
 - [[AgenticFactoriesSurvey/index|agentic_factories_survey_202610]] — Survey of fully autonomous multi-step agentic workflows with dynamic task graphs: production applications, open-source orchestration frameworks, and practitioner automation patterns.

@@ -10,8 +10,7 @@ Part of [[../evaluation_and_benchmarks|evaluation_and_benchmarks]] — Can it do
 - [[DrBencher/summary]] — Synthetic benchmark requiring multi-hop entity ID + numerical computation; Opus 4.6 gets 86% ID but only 20% final answer.
 - [[ITestedMetaMuseSparkAgainst4FrontierModels/summary]] — 3-task frontier comparison; Muse Spark wins overall but fails 3D rendering; quality metrics inversely correlate with function.
 
-<!-- no overview entry yet -->
-- [[SWEExplore/summary]]
-- [[TastefulAgent/summary]]
-- [[ClawWork/summary]]
-- [[CanLLMAgentsInferWorldModels/summary]]
+- [[SWEExplore/summary]] — Benchmarks hundreds of tasks for repo exploration alone, finding strong file-level hits but weak line recall, with context efficiency strongly predicting fix success.
+- [[TastefulAgent/summary]] — Formalizes taste as hindsight-labeled fork choice with a 502-question benchmark, showing best models reach only ~60% and distillation lifts end-to-end success substantially.
+- [[ClawWork/summary]] — Turns hundreds of economic tasks into an accountable coworker benchmark where agents pay token costs from a balance and earn only above a judge threshold.
+- [[CanLLMAgentsInferWorldModels/summary]] — Tests automaton inference via membership/equivalence queries, finding no model exceeds 25% on larger automata versus 100% for classical algorithms.

@@ -7,21 +7,13 @@ Tool: pdftotext
 
                                          AVTR-1: O PEN S TACK FOR R EAL -T IME I NTERACTIVE AVATARS
 
-
-
                                                              Artem Kravtsov* , Dmitrii Ziganshin* , Vsevolod Poletaev* ,
                                                          Gleb Balitskiy, Anastasia Tikhonova, Egor Burkov, Vadim Lebedev
                                                                                        Avaturn Live
                                                                         *
 
-
-
-
 arXiv:2609.22913v1 [cs.CV] 19 Sep 2026
                                                                             Core contributors: co-wrote the paper
-
-
-
 
                                                                                       A BSTRACT
                                          Talking-head and dyadic models now achieve real-time inference, yet fast motion generation alone
@@ -48,8 +40,6 @@ arXiv:2609.22913v1 [cs.CV] 19 Sep 2026
                                             https://github.com/avaturn-live/avtr-1
                                             https://huggingface.co/avaturn-live/avtr-1
                                                          AVTR-1                                        T ECHNICAL R EPORT
-
-
 
 Contents
 
@@ -89,13 +79,8 @@ C Additional Evaluation                                                         
 
 D R-DGG Temporal-Offset Analysis                                                                                         28
 
-
-
-
                                                              2
                                                          AVTR-1                                         T ECHNICAL R EPORT
-
-
 
 1     Introduction
 Speech-driven talking-head generation has advanced rapidly, producing increasingly natural and identity-faithful video
@@ -151,16 +136,10 @@ entangles the two, this compact representation reduces training and sampling cos
 Motion parameters. LivePortrait implements this decomposition with motion and appearance extractors. The motion
 extractor predicts canonical keypoints (xc ∈ R21×3 ), head pose (R ∈ SO(3)), expression deformations (δ ∈ R21×3 ),
 
-
-
                                                              3
                                                         AVTR-1                                       T ECHNICAL R EPORT
 
-
-
-
                                    Figure 1: Overview of the AVTR-1 motion model.
-
 
 scale (s ∈ R>0 ), and translation (t ∈ R3 ). The transformed keypoints are computed as follows:
                                                  xd = s(xc R + δ) + t.                                                 (1)
@@ -195,12 +174,8 @@ Audio encoder. We use the 24-layer pre-trained HuBERT Large encoder, with roughl
 encoder produces 1024-dimensional features at 50 Hz. We average adjacent pairs to match the motion model’s 25 fps
 rate. We extract features for two audio channels separately.
 
-
-
                                                             4
                                                           AVTR-1                                          T ECHNICAL R EPORT
-
-
 
                             Table 1: Configuration of the released AVTR-1 motion model.
                        Property                                         Value
@@ -218,7 +193,6 @@ rate. We extract features for two audio channels separately.
                        Audio context per stream (past / present / future)      75 / 5 / 5 feature steps
                        Audio feature dimension per stream                      1024
                        Reference condition                                     129
-
 
 Transformer. The motion model is a pre-norm Transformer decoder with 18 layers, 8 heads, and width 512. Each
 layer applies three residual sub-blocks: self-attention, a conditioning block, and a feed-forward block. We restrict
@@ -262,11 +236,8 @@ speaker is confidently active.
 Regional output heads. The Transformer decoder produces five 512-dimensional tokens. We apply four linear
 projections to each token to create separate latent spaces for head rotation, brow, eyes, and mouth. Each projection
 
-
                                                                5
                                                         AVTR-1                                       T ECHNICAL R EPORT
-
-
 
 operates on the full 512-dimensional representation, while its output dimension is proportional to the number of motion
 coordinates in that region. This intermediate split allows classifier-free guidance (CFG) to be applied independently to
@@ -326,15 +297,10 @@ these differences per coordinate, average their absolute values, and smooth the 
 is marked as an outlier when its score exceeds 0.15, and the mask extends five frames in either direction. We retain only
 25-frame windows that do not overlap this mask. A segment is discarded if either participant track has no windows left.
 
-
                                                             6
                                                          AVTR-1                                      T ECHNICAL R EPORT
 
-
-
-
                                             Figure 2: Data filtering cascade.
-
 
 3.2   Training Procedure
 
@@ -387,11 +353,8 @@ history before computing these terms, so the regularization extends across chunk
 We supervise the audio gate described in Section 2.2 on high-confidence single-speaker frames identified by a frozen
 voice-activity detector. A binary cross-entropy loss LVAD on the channel-averaged gate logit uses a target of 1 when
 
-
                                                             7
                                                        AVTR-1                                       T ECHNICAL R EPORT
-
-
 
 self audio is active and 0 when other audio is active. This auxiliary loss helps suppress cross-speaker leakage caused by
 imperfect speaker separation. The total training objective is
@@ -449,16 +412,10 @@ approximately 2 s of past audio and drops sharply with shorter past context. At 
 to avoid severe degradation. This future lookahead exceeds the latency target, while processing two seconds of past
 audio increases encoder work for each chunk.
 
-
-
                                                            8
                                                          AVTR-1                                    T ECHNICAL R EPORT
 
-
-
-
                                       Figure 3: Overview of AVTR-1 inference.
-
 
 Self-distillation. Adapting a pretrained bidirectional speech encoder for chunk-based inference can require architec-
 tural changes and continued self-supervised pretraining [24]. We instead retain HuBERT’s architecture and fine-tune
@@ -473,7 +430,6 @@ mean-squared error over the N = 13 frames of the window:
                                                        1 X chunk         2
                                          Ldistill =           h  − hfull   .                                        (8)
                                                       N d i=1 i     i    2
-
 
 Under this window, self-distillation reduces the relative L1 error from approximately 50% to 12%.
 
@@ -501,17 +457,12 @@ Audio context. The audio encoder and motion model use different context lengths.
 525 ms window, while the motion model conditions on a longer window that includes a 75-frame audio history. For
 each motion chunk, the two audio channels are batched into one audio encoder call. We keep its 5 present and 5 future
 
-
                                                               9
                                                         AVTR-1                                        T ECHNICAL R EPORT
-
-
-
 
 Figure 4: Qualitative effect of noise truncation. Representative frames generated without truncation (top) and with
 threshold τ = 1.2 (bottom). Truncation reduces extreme facial deformations and head rotations while preserving natural
 motion.
-
 
 features and discard the 3 past outputs, because those are already cached from earlier calls. The runtime prepends 75
 cached audio features as the past, so the motion model’s audio window spans 75 past, 5 present, and 5 future frames
@@ -553,11 +504,8 @@ rotation matrix. We combine the predicted rotation and 39 expression coordinates
 from the training target (Section 2.1), producing a set of driving keypoints for each frame. The LivePortrait stitching
 network refines these keypoints based on the source keypoints. The renderer then uses the refined keypoints to warp the
 
-
                                                             10
                                                         AVTR-1                                       T ECHNICAL R EPORT
-
-
 
 cached appearance and decode the face crop. It pastes the crop back into the full frame. MODNet [26] predicts an alpha
 matte for blending the rendered avatar with the selected background.
@@ -594,7 +542,6 @@ five-frame (200 ms) chunk.
                         NVIDIA RTX 3060 Ti         —             207 ms               0.97×
                         NVIDIA RTX 4060            —             232 ms               0.86×
 
-
 4.3   Streamer
 
 The motion model and, by extension, the renderer accept discrete fixed-size chunks of speech audio and produce a
@@ -607,14 +554,8 @@ their work against a shared timeline. It generates frames continuously rather th
 model can exhibit the reactive listening it was trained for instead of freezing when the avatar is not speaking. Figure 5
 shows the serving architecture.
 
-
-
-
                                                            11
                                                         AVTR-1                                       T ECHNICAL R EPORT
-
-
-
 
                              Streamer
                                                                                 Stream clock
@@ -637,12 +578,10 @@ shows the serving architecture.
                                                 video
                                                frames
 
-
 Figure 5: The streamer’s worklet and event-bus architecture. A transport, a conversation engine, and a rendering
 worklet communicate only through a central event bus. The conversation engine worklet adapts a voice agent, the
 rendering worklet holds one speech scheduler per speech stream, avatar and user, and drives the renderer, returning
 fused audio-video frames. Worklets read the stream clock directly.
-
 
 Architecture. The main functionality of the streamer is implemented by three independent components running in
 parallel, which we call worklets: a transport, a conversation engine, and a rendering worklet. Together we call them a
@@ -677,12 +616,8 @@ The transport segments the user speech stream by the availability of user microp
 without any voice activity detection. A gap between segments therefore marks an interval in which no user audio was
 available at all, whatever the cause, and not one in which the user wasn’t speaking.
 
-
-
                                                            12
                                                         AVTR-1                                        T ECHNICAL R EPORT
-
-
 
 The transport starts the stream clock when it sends the first generated frame, which anchors the media timeline on
 first delivery rather than on session setup. Connection negotiation, model initialization, and the first inference request
@@ -741,11 +676,8 @@ The scheduler also assigns media timestamps to segment start and end markers and
 events. The streamer delivers each event at its assigned media time rather than at the wall-clock moment the conversation
 engine raised it.
 
-
                                                             13
                                                          AVTR-1                                       T ECHNICAL R EPORT
-
-
 
 Rendering worklet. The rendering worklet generates frames continuously for the lifetime of the session. On each
 iteration, it obtains present and future windows for both speech streams from the speech schedulers described above,
@@ -801,12 +733,8 @@ must satisfy it to be usable interactively.
 Observable speech segment markers. The voice agent must expose the start and end of each contiguous speech
 segment as discrete events. These are markers on the speech itself, not on conversational turns: a full-duplex model
 
-
                                                             14
                                                                         AVTR-1                                                           T ECHNICAL R EPORT
-
-
-
 
              segment start                                                    segment end
 
@@ -833,9 +761,6 @@ segment as discrete events. These are markers on the speech itself, not on conve
                                              iteration                      iteration                      iteration
                                                 k+1                            k+2                            k+3
 
-
-
-
                               TTFF
 
                               𝑇lead
@@ -846,9 +771,7 @@ segment as discrete events. These are markers on the speech itself, not on conve
                              𝑇wait       𝑇lead                   𝑇present               𝑇pad
   first fragment arrives                                                                        first frame carrying speech plays
 
-
                      0                              200                          400                            600                            800    t (ms)
-
 
 Figure 6: Streamer’s scheduling and latency formation example. Three rendering-worklet iterations are shown. Each
 forms a present and a future window, issues one inference request, and returns five frames. For legibility the diagram
@@ -862,7 +785,6 @@ admitted on iteration k+3. The first frame is ready before its chunk starts play
 each before the moment it is due to play. The four terms composing the RLC, 435 ms in this example, are marked along
 the bottom axis.
 
-
 such as Moshi [28] has no turns, yet its speech still starts and stops, and only these speech boundaries matter to the
 streamer. An agent that synthesizes audio continuously and emits no start marker fits our representation only as a single
 session-long segment, so R1 never advances a reply into a partially filled window and the RLC bound derived below
@@ -870,11 +792,8 @@ does not apply.
 Non-blocking iterations. Under real-time arrival the scheduler never blocks, because at window-formation time the
 input queue holds enough of the active segment to fill the window. Transient network jitter can still leave the queue
 
-
                                                                               15
                                                            AVTR-1                                             T ECHNICAL R EPORT
-
-
 
 short. The scheduler then blocks until enough fragments arrive rather than substituting silence, for the same reason
 R1 does not right-pad within a segment. A blocking iteration delays its inference request, so the frames miss their
@@ -930,13 +849,8 @@ or a single value where constant. The predicted columns are the bounds derived a
          Tlead       99.1 [98, 100]      98.9 [98, 100]     98.9 [97, 100]     99.2 [99, 100]    100          100
          Total      390.4 [315, 491]    362.7 [310, 409]   454.2 [426, 497]   393.3 [345, 473]   [305, 705)   [305, 505)
 
-
-
-
                                                                  16
                                                           AVTR-1                                        T ECHNICAL R EPORT
-
-
 
 Table 4: Reference end-to-end response latency budget for an avatar deployment, in milliseconds. The per-stage client
 and voice-agent numbers are taken from the published voice-to-voice budget of [29] and grouped into parts, and the
@@ -966,7 +880,6 @@ streamer and the voice agent share a physical cloud region.
                                      Speaker output                                    15
                                    End to end                                       1757
 
-
 Every measurement falls inside the predicted range, and in every record the terms sum to the total to within the 1 ms
 logging resolution, so the composition is additive rather than approximate under non-blocking conditions. Tpresent
 holds at its configured 200 ms for both agents. Tlead sits one to two milliseconds below its configured 100 ms, which is
@@ -993,12 +906,8 @@ transport latencies depend on conditions such as the user and server locations. 
 beyond our scope, so we report reference values for the other terms from publicly available sources, for illustration only,
 and place the streamer’s measured contribution inside them.
 
-
-
                                                              17
                                                          AVTR-1                                        T ECHNICAL R EPORT
-
-
 
 Table 4 places the streamer’s contribution inside that budget. The voice agent dominates at 1090 ms, the streamer is
 second at 454 ms, and everything else together accounts for 213 ms. The same source names 1500 ms voice-to-voice
@@ -1057,11 +966,8 @@ speech and the listener’s motion, producing a positive score without the speec
 Evaluation features. We represent each participant’s motion with a 126-dimensional concatenation of EMOCA and
 LivePortrait features. The listener representation at the current frame is the regression target, and its past values enter
 
-
                                                              18
                                                         AVTR-1                                       T ECHNICAL R EPORT
-
-
 
 the listener’s own history. We reduce the speaker representation by PCA to 32 dimensions before applying the reference
 projections. Speech features for both participants come from layer 9 of HuBERT Base [23] and are reduced by PCA to
@@ -1123,13 +1029,8 @@ score is
                                                                K
                                                                    k=1
 
-
-
-
                                                            19
                                                           AVTR-1                                                T ECHNICAL R EPORT
-
-
 
 Interpretation. A positive Ga|m means that speaker speech is more predictive at its original timing than when
 temporally shifted. R-DGG measures this predictive dependence, not listening quality. Generated motion can differ
@@ -1186,13 +1087,8 @@ described in the protocol.
                           AVTR-1 (Ours) 0.083 0.140 25.98 6.417 4.970 3.254 1.313 0.930
                           Ground truth    0.000 0.000 0.000 0.000 5.231 4.001 1.463 1.789
 
-
-
-
                                                              20
                                                          AVTR-1                                              T ECHNICAL R EPORT
-
-
 
 Table 6: Comparison using conventional motion-based listening metrics on the VAD-selected listener-silent frames of
 the SI-184 subset. This extends Table 5b with the talking-head generators. For metrics without an arrow, values closer
@@ -1208,7 +1104,6 @@ mark the best and second-best methods, respectively.
                    SoulX Lite            No        0.077 0.149 25.67 6.501 4.935 3.309 1.335 1.013
                    SoulX Pro             No        0.071 0.129 24.26 5.418 5.060 3.354 1.386 1.001
                    Ground truth                    0.000 0.000 0.000 0.000 5.231 4.001 1.463 1.789
-
 
 Limitations of motion-based metrics. Table 6 illustrates why conventional motion-based metrics do not establish
 dependence on paired audio. Talking-head generators occupy both highlighted ranks for every rPCC and PFD component
@@ -1231,7 +1126,6 @@ reports p = Pr(G
                           Ground truth                    0.72       0.32 0.72        1.12 < 0.001
                           GT × other                      -0.11     -0.56 -0.11       0.45 0.659
 
-
 R-DGG results. Table 7 shows that R-DGG passes its validation check: the ground-truth interval remains above zero,
 while the interval for GT × other includes zero. All three dyadic systems have intervals above zero, while the intervals
 for every talking-head generator include zero. The intervals of the three dyadic systems overlap, so these results do not
@@ -1250,11 +1144,8 @@ begins only after iteration wait, left padding, present-window promotion, and re
 effect after the already scheduled present window finishes playing. Measurements with two commercial voice agents
 fall within the bounds derived from these scheduling rules.
 
-
                                                               21
                                                        AVTR-1                                       T ECHNICAL R EPORT
-
-
 
 Conventional motion-based metrics do not consistently separate systems with access to paired speech from those
 without it. R-DGG complements these metrics by measuring whether speaker speech provides additional information for
@@ -1306,12 +1197,8 @@ References
      Breakthrough/PySceneDetect, 2024.
 [16] Glenn Jocher and Jing Qiu. Ultralytics yolo. https://github.com/ultralytics/ultralytics, 2023.
 
-
-
                                                           22
                                                      AVTR-1                                     T ECHNICAL R EPORT
-
-
 
 [17] Zexu Pan, Gordon Wichern, Yoshiki Masuyama, François G. Germain, Sameer Khurana, Chiori Hori, and Jonathan
      Le Roux. Scenario-aware audio-visual TF-GridNet for target speech extraction. In IEEE Automatic Speech
@@ -1367,11 +1254,8 @@ References
      to listen: Modeling non-deterministic dyadic facial motion. In IEEE/CVF Conference on Computer Vision and
      Pattern Recognition (CVPR), pages 20395–20405, 2022.
 
-
                                                          23
                                                        AVTR-1                                      T ECHNICAL R EPORT
-
-
 
 [38] Radek Daňěček, Michael J. Black, and Timo Bolkart. EMOCA: Emotion driven monocular face capture and
      animation. In IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2022.
@@ -1380,36 +1264,23 @@ References
 
 A    Qualitative Comparison
 
-
-
-
 Figure 7: Qualitative comparison of reactive listening on the Seamless Interaction test set. The first two rows show the
 recorded speaker and listener, followed by frames generated for the listener by each evaluated system. Columns are
 anchored to the speaker times shown above the first row; inset labels report the selected timestamp for each video.
 
-
-
-
                                                           24
                                                        AVTR-1                                   T ECHNICAL R EPORT
-
-
-
 
 Figure 8: Additional qualitative comparison of reactive listening on the Seamless Interaction test set. The first two
 rows show the recorded speaker and listener, followed by frames generated for the listener by each evaluated system.
 Columns are anchored to the speaker times shown above the first row; inset labels report the selected timestamp for
 each video.
 
-
 B    Evaluation Dataset Processing
 The dataset is identified by the following Seamless Interaction configuration:
 
-
                                                           25
                                                          AVTR-1                                            T ECHNICAL R EPORT
-
-
 
                                      Configuration field           Value
                                      vendor                        V00
@@ -1456,20 +1327,14 @@ are reported in units of 10−2 . Dark and light gray mark the best and second-b
                    SoulX Pro            No         0.094 0.170 0.633 3.332 4.997 3.271 3.700 1.013
                    Ground truth                    0.000 0.000 0.000 0.000 5.171 3.745 4.000 1.900
 
-
 C.2   Full-Frame Evaluation
 
 The full protocol uses all successfully tracked frames, whereas the VAD-masked protocol retains only frames on which
 the listener is classified as silent. Tables 9 and 10 report the corresponding full-frame results using EMOCA and
 LivePortrait features.
 
-
-
-
                                                               26
                                                          AVTR-1                                         T ECHNICAL R EPORT
-
-
 
 Table 9: Conventional motion-based metrics computed from EMOCA features on all frames of the SI-184 subset. For
 metrics without an arrow, values closer to ground truth are better. The pose components of PFD and variance are
@@ -1484,7 +1349,6 @@ reported in units of 10−2 . Gray marks the best value among dyadic systems.
                   DyStream             Yes        0.101 0.147 33.32 7.106 4.731 3.840 1.300 1.673
                   AVTR-1 (Ours)        Yes        0.063 0.136 19.85 5.924 5.096 3.478 1.432 0.900
                   Ground truth                    0.000 0.000     0.00 0.000 5.251 4.116 1.552 1.700
-
 
 Table 10: Conventional motion-based metrics computed from LivePortrait features on all frames of the SI-184 subset.
 For metrics without an arrow, values closer to ground truth are better. Expression PFD and variance are reported in
@@ -1501,30 +1365,17 @@ value among dyadic systems.
                   AVTR-1 (Ours)        Yes        0.110 0.165 0.567 3.824 5.043 3.191 3.200 0.922
                   Ground truth                    0.000 0.000 0.000 0.000 5.219 3.862 4.000 2.027
 
-
-
-
                                                              27
                                                        AVTR-1                                       T ECHNICAL R EPORT
 
-
-
 D    R-DGG Temporal-Offset Analysis
-
-
-
 
 Figure 9: Sensitivity of R-DGG to a joint temporal offset of the speaker’s motion and speech. The value at zero offset is
 reported in Table 7.
-
 
 Figure 9 shows that the gain changes with temporal alignment for ground truth and the three dyadic models, while
 the talking-head generators and GT × other remain approximately flat. This pattern is consistent with the distinction
 observed in Table 7. Because the individual offsets have no bootstrap intervals, we do not interpret the maxima as
 response latencies or use them to rank the models.
 
-
-
-
                                                            28
-

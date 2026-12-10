@@ -20,11 +20,9 @@ Commit: 755e7536ab501e86fe59407fc5b5907426435324
   <img src="https://assets.conductor-oss.org/logo.png" alt="Logo">
 </picture>
 
-
 <h1 align="center" style="border-bottom: none">
     Conductor - Durable Execution for Workflows and Agents
 </h1>
-
 
 [![GitHub stars](https://img.shields.io/github/stars/conductor-oss/conductor?style=social)](https://github.com/conductor-oss/conductor/stargazers)
 [![Github release](https://img.shields.io/github/v/release/conductor-oss/conductor.svg)](https://github.com/conductor-oss/conductor/releases)
@@ -39,8 +37,6 @@ Conductor is an open-source durable execution platform for microservices, AI age
 [![conductor_oss_getting_started](https://github.com/user-attachments/assets/6153aa58-8ad1-4ec5-93d1-38ba1b83e3f4)](https://youtu.be/4azDdDlx27M)
 
 ---
-
-
 
 # Get Running in 60 Seconds
 
@@ -64,7 +60,6 @@ Open [http://localhost:8080](http://localhost:8080) — your server is running w
 
 ```shell
 
-
 # Create a workflow that calls an API and parses the response — no workers needed
 curl -s https://raw.githubusercontent.com/conductor-oss/conductor/main/docs/quickstart/workflow.json -o workflow.json
 conductor workflow create workflow.json
@@ -82,17 +77,13 @@ See the [Quickstart guide](https://docs.conductor-oss.org/quickstart/) for the f
 
 ```shell
 
-
 # UI at http://localhost:5000  |  API at http://localhost:8080
 docker run -p 5000:5000 -p 8080:8080 conductoross/conductor:next
 ```
 
 All CLI commands have equivalent cURL/API calls. See the [Quickstart](https://docs.conductor-oss.org/quickstart/) for details.
 
-
 ---
-
-
 
 # Why Conductor is the workflow engine of choice for developers
 
@@ -107,8 +98,6 @@ All CLI commands have equivalent cURL/API calls. See the [Quickstart](https://do
 | **Operate at your scale** | Scale servers and workers independently, then use task domains, rate limits, concurrency limits, and metrics for control. |
 | **Polyglot workers** | Workers in Java, Python, Go, JavaScript, C#, Ruby, or Rust. Workers poll, execute, and report — run them anywhere. |
 | **Self-hosted, no lock-in** | Apache 2.0. 5 persistence backends, 6 message brokers. Runs anywhere Docker or a JVM runs. |
-
-
 
 # Ship Durable Adaptive Graphs, Not Framework Code
 
@@ -192,24 +181,17 @@ See [Build Your First AI Agent](https://docs.conductor-oss.org/devguide/ai/first
 
 ---
 
-
-
 ## Conductor Skills for AI Coding Assistants
 
 **[Conductor Skills](https://github.com/conductor-oss/conductor-skills)** let AI coding assistants (Claude Code, Gemini CLI, and others) create, manage, and deploy Conductor workflows directly from your terminal.
 
-
-
 ### Claude
 ```shell
-
 
 # Install Skills for Claude Code
 /plugin marketplace add conductor-oss/conductor-skills
 /plugin install conductor@conductor-skills
 ```
-
-
 
 ### Install for all detected agents
 
@@ -223,19 +205,14 @@ curl -sSL https://conductor-oss.github.io/conductor-skills/install.sh | bash -s 
 **Windows (PowerShell) / (cmd)**
 ```powershell
 
-
 # powershell
 irm https://conductor-oss.github.io/conductor-skills/install.ps1 -OutFile install.ps1; .\install.ps1 -All
-
-
 
 # cmd
 powershell -c "irm https://conductor-oss.github.io/conductor-skills/install.ps1 -OutFile install.ps1; .\install.ps1 -All"
 ```
 
 ---
-
-
 
 # SDKs
 
@@ -250,8 +227,6 @@ powershell -c "irm https://conductor-oss.github.io/conductor-skills/install.ps1 
 | 🦀 Rust | [conductor-oss/rust-sdk](https://github.com/conductor-oss/rust-sdk) | *(incubating)* |
 
 ---
-
-
 
 # Documentation & Community
 
@@ -277,8 +252,6 @@ powershell -c "irm https://conductor-oss.github.io/conductor-skills/install.ps1 
 
 ---
 
-
-
 # Build From Source
 
 <details>
@@ -290,8 +263,6 @@ powershell -c "irm https://conductor-oss.github.io/conductor-skills/install.ps1 
 git clone https://github.com/conductor-oss/conductor
 cd conductor
 ./gradlew build
-
-
 
 # Start local server
 cd server
@@ -613,4 +584,3 @@ allprojects {
 - ui-next/ (dir, 1617 files, ~255294 lines)
 - USERS.md (~18 lines)
 - workflow-event-listener/ (dir, 26 files, ~3295 lines)
-

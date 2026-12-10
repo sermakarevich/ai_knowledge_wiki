@@ -11,7 +11,6 @@ Part of [[../multi_agent_systems|multi_agent_systems]] — How agents coordinate
 - [[SolaceAgentMesh/summary]] — Event-mesh-hosted runtime binding Google ADK agents to Solace messaging via YAML config and A2A delegation; Python version deprecated, read-only.
 - [[UsableAgentDiscovery/summary]] — Compares Kademlia DHT vs. gossip overlays for decentralized agent discovery under dual churn; introduces U_Δ useful-availability metric; Kademlia wins except under heavy agent cooling.
 
-<!-- no overview entry yet -->
-- [[AgoraGitAsSharedMemoryForCollectiveAutoResearch/summary]]
-- [[DecentralizedMultiAgentSharedContext/summary]]
-- [[LLMAgentCommProtocolTaxonomy/summary]]
+- [[AgoraGitAsSharedMemoryForCollectiveAutoResearch/summary]] — Frames multi-agent research as an append-only Git DAG with evidence-weighted quality and attention strategies; thousands of contributions close most of the gap to a trained baseline.
+- [[DecentralizedMultiAgentSharedContext/summary]] — Replaces central orchestration with shared verified context plus async task queue and admission verification; gains double-digit points on SWE-bench Verified at ~50% cost.
+- [[LLMAgentCommProtocolTaxonomy/summary]] — Classifies nine protocols across counterparty, payload, state, discovery, and schema flexibility, finding session-state convergence and predicting a federated stack over a single standard.

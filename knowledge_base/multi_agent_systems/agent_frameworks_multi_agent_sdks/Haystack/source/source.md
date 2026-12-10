@@ -28,8 +28,6 @@ Commit: 8d3063053e93c7df120631255a3121189874e716
 
 Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Build scalable RAG systems, multimodal applications, semantic search, question answering, and autonomous agents, all in a transparent architecture that lets you experiment, customize deeply, and deploy with confidence.
 
-
-
 ## Installation
 
 The simplest way to get Haystack is via pip:
@@ -46,8 +44,6 @@ pip install --pre haystack-ai
 Haystack supports multiple installation methods, including Docker images. For a comprehensive guide, please refer
 to the [documentation](https://docs.haystack.deepset.ai/docs/installation).
 
-
-
 ## Documentation
 
 If you're new to the project, check out ["What is Haystack?"](https://haystack.deepset.ai/overview/intro) then go
@@ -57,8 +53,6 @@ use cases, or just to get some inspiration, you can browse our Haystack recipes 
 [Cookbook](https://haystack.deepset.ai/cookbook).
 
 At any given point, hit the [documentation](https://docs.haystack.deepset.ai/docs/intro) to learn more about Haystack, what it can do for you, and the technology behind.
-
-
 
 ## Features
 
@@ -84,8 +78,6 @@ Build and share custom components through a consistent interface that makes it e
 >
 > Would you like to deploy and serve Haystack pipelines as **REST APIs** or **MCP servers**? [Hayhooks](https://github.com/deepset-ai/hayhooks) provides a simple way for you to wrap pipelines and agents with custom logic and expose them through HTTP endpoints or MCP. It also supports OpenAI-compatible chat completion endpoints and works with chat UIs like [open-webui](https://openwebui.com/).
 
-
-
 ## Haystack Enterprise: Support & Platform
 
 Get expert support from the Haystack team, build faster with enterprise-grade templates, and scale securely with deployment guides for cloud and on-prem environments with **Haystack Enterprise Starter**. Read more about it in the [announcement post](https://haystack.deepset.ai/blog/announcing-haystack-enterprise).
@@ -96,15 +88,11 @@ Need a managed production setup for Haystack? The **Haystack Enterprise Platform
 
 👉 Learn more about [Haystack Enterprise Platform](https://www.deepset.ai/products-and-services/haystack-enterprise-platform?utm_campaign=developer-relations&utm_source=haystack&utm_medium=readme) or [try it free](https://www.deepset.ai/haystack-enterprise-platform-trial?utm_campaign=developer-relations&utm_source=haystack&utm_medium=readme)
 
-
-
 ## Telemetry
 
 Haystack collects **anonymous** usage statistics of pipeline components. We receive an event every time these components are initialized. This way, we know which components are most relevant to our community.
 
 Read more about telemetry in Haystack or how you can opt out in [Haystack docs](https://docs.haystack.deepset.ai/docs/telemetry).
-
-
 
 ## 🖖 Community
 
@@ -215,7 +203,6 @@ dependencies = [
   "pillow",                                           # ImageContent
   "pypdfium2",                                        # PDFToImageContent
 
-
   # Converters
   "pypdf",                            # PyPDFToDocument
   "pdfminer.six",                     # PDFMinerToDocument
@@ -319,7 +306,6 @@ warn_unused_ignores = true
 warn_redundant_casts = true
 warn_return_any = false
 
-
 [[tool.mypy.overrides]]
 # TODO: Fix testing typings
 module = ["haystack.testing.*"]
@@ -328,7 +314,6 @@ disallow_incomplete_defs = false
 [tool.ruff]
 exclude = ["*.md", "e2e/**", "proposals"]
 line-length = 120
-
 
 [tool.ruff.format]
 skip-magic-trailing-comma = true
@@ -387,4 +372,3 @@ select = [
 - SECURITY.md (~67 lines)
 - test/ (dir, 314 files, ~91180 lines)
 - VERSION.txt (~1 lines)
-

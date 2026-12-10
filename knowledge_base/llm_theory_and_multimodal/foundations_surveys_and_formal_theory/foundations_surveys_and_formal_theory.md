@@ -10,5 +10,4 @@ Part of [[../llm_theory_and_multimodal|llm_theory_and_multimodal]] — Surveys, 
 -StepsTowardArtificialIntelligence/summary]] — Minsky 1961 foundational survey: Search, Pattern-Recognition, Learning, Planning, Induction; credit assignment.
 -AllElementaryFunctionsFromASingleOperator/summary]] — A single binary operator `eml(x,y)=exp(x)-ln(y)` generates all 36 standard math functions — continuous NAND universality.
 
-<!-- no overview entry yet -->
-- [[TransformersAreInherentlySuccinct/summary]]
+- [[TransformersAreInherentlySuccinct/summary]] — Proves fixed-precision transformers exponentially more succinct than temporal logic and RNNs and doubly-exponentially more succinct than automata, making verification EXPSPACE-complete.

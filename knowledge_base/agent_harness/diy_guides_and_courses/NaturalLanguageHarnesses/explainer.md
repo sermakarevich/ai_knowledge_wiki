@@ -68,4 +68,3 @@ There are three styles of control: hard-coded harnesses (rules in program logic)
 | Multi-candidate search | Trying several candidate solutions in parallel instead of one straight attempt. |
 | Context compression | Shrinking the accumulated notes and history into a shorter summary to save space. |
 | Handoff recall | How much of the important information survives when work passes from parent to child. |
-

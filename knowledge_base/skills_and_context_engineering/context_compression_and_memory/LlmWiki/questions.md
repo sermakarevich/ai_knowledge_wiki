@@ -78,4 +78,3 @@ review_count: 0
 ### Q18. Evaluation: You must set up a personal LLM wiki for a team of 10. Based on the gist and comments, which safeguards would you adopt first, and which would you postpone?
 > [!tip]- Answer
 > Start with the basics: raw sources, wiki, schema, ingest/query/lint in a git repo, plus a schema rule to consult the wiki before re-diagnosing, and a deterministic quote or provenance check (Cortex-style) for trust. Postpone sqz-style compression, since its measured saving is about 25% and may be smaller with prompt caching, and postpone write-time predicate groups until contradictions become a real problem. Note that oefi's request for benchmarks of the 'why this works' claims went unanswered. See [[wiki/02-why-this-works|Why]] and [[wiki/05-comments-implementations-b|Lessons]].
-

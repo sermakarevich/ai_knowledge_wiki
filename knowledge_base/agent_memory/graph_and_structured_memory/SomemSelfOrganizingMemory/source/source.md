@@ -15,14 +15,10 @@ Research-Target: SoMem: can LLM agents organize their own memory, CityU HK Tence
                                                          shirowang6-c@cityu.edu.hk, jinyali2-c@my.cityu.edu.hk
                                                               kevinxwu@tencent.com, xianzhao@cityu.edu.hk
 
-
                                                                     Abstract                          2024; Packer et al., 2023). This allows an agent to
                                                                                                       personalize its responses, continue earlier activities,
                                                 In most LLM agents, weights are fixed after
                                                                                                       and use background knowledge acquired through
-
-
-
 
 arXiv:2611.11929v1 [cs.AI] 9 Nov 2026
                                                 deployment, so new information must be re-
@@ -75,7 +71,6 @@ arXiv:2611.11929v1 [cs.AI] 9 Nov 2026
                                                                                                   1
          1         Write                         LLM proposes, runtime accepts          2    Persistent memory state                                  after session t     3   Read                               agent-controlled access
 
-
                    New session xt                          archived verbatim →                            𝓜t = (𝒮t, 𝒯t, 𝒞t, 𝒢t, ℒt, ℛt)                                    Question q
                    “Let’s hold the Mar 18 meeting at the Community                                                                                                         “When and where is the meeting, and why did it move?”
                    Center instead — the library is under repair.”                               Source 𝒮t           immutable evidence, archived by program
@@ -90,13 +85,11 @@ arXiv:2611.11929v1 [cs.AI] 9 Nov 2026
 
                    Staged edit                            isolated until accepted            topics/community/reading-group.md                                             y = Agent(q; 𝓜t, ℱ)
 
-
  reject → repair
                    topics/community/reading-group.md                                         The reading group meets on Mar 18 at the Community                            retrieval and answering share one trajectory
                    − Mar 18 at Riverside Library [ρ1]         ρ                              Center; the venue moved because the library is
                    + Mar 18 at Community Center [ 1,
                                                  ρ1,ρ2]      ρ ρ                             under repair. [ρ1, ρ2]                            ^m1                                  tool call       ↻ repeat retrieved evidence
-
 
                    Runtime validation                checks whether to accept                                                                                              Memory tools ℱ                   within visibility and budget
                                                                                                  Core𝒞t𝒞t
@@ -126,16 +119,12 @@ arXiv:2611.11929v1 [cs.AI] 9 Nov 2026
                    ↻ Periodic and final reorganization reuse the same
                    propose → validate → install path.
 
-
                            LLM decides (Writer, Reader)                    runtime enforces invariants                    accepted persistent memory                    immutable evidence               rebuilt access views
-
-
 
 Figure 1: Overview of S O M EM, illustrated with a meeting-venue update. The agent revises Topic documents from
 Source records, and the runtime derives access views from the revised documents. At query time, the agent searches
 and reads the organized memory and its Source evidence to answer the question. The tools shown are the combined
 search and read-only shell interface; the main experiments use the equivalent split interface (Appendix A).
-
 
 et al., 2023; Shi et al., 2025). Building on such                                                                                        Our contributions are as follows:
 model-controlled operations, we study how ed-
@@ -167,7 +156,6 @@ organized content is insufficient. The same agent                               
 can write and read memory, and other models can                                                                                  from Topic. The agent retrieves evidence using
 reuse the resulting workspace through the same                                                                                   search and document access tools. Implementation
 interface.                                                                                                                       details are provided in the Appendix A.
-
 
                                                                                                                            2
 2.1   Self-Organizing Memory Documents                      (a) Editable Topic document
@@ -349,7 +337,6 @@ method retains its own memory organization and                  by topic and lin
 retrieval pipeline; no Reader uses reasoning effort.            evidence supports this process: relevant statements
 Full Context uses the same Reader and answers                   can be located together and checked against the
 
-
                                                             5
 Table 3: BEAM-100K results (%) on 400 questions. Capability columns report mean nugget scores; the final
 columns report overall nugget score and pass rate.
@@ -363,8 +350,6 @@ Nemori         63.96   48.59   24.38   46.25   24.06    41.41     73.75   85.00 
 LightMem       62.29   52.88   31.87   42.50   30.31    29.72     61.25   77.50   18.37   28.75     43.54    47.00
 E-mem          59.58   45.36   30.00   31.25   51.56    41.96     54.37   76.25   25.77   17.50     43.36    49.00
 S O M EM       73.70   51.53   53.75   48.75   36.56    46.84     73.75   85.62   45.94   23.75     54.02    61.50
-
-
 
 history in which they occurred. This provides a             ground, and that the Reader receives at the start of
 coherent basis for relating distant events and re-          every query, much like a system prompt. LoCoMo
@@ -422,7 +407,6 @@ S O M EM                77.56        58.65            99.11              73.33  
 S O M EM†               91.03        83.46           100.00              76.67      100.00         90.23         90.20
 Writer and Reader: † DeepSeek V4 Flash. This row is excluded from the ranking; all other rows use GPT-6 Luna.
 
-
 Table 5: LoCoMo component ablations on all 1,540                   3.5    Scaling
 questions (LJ accuracy, %). Bold marks the Full refer-
 ence, not the best score.                                          We vary the Reader’s requested reasoning effort
@@ -466,7 +450,6 @@ different task profiles, allowing the answering                    with more tar
 model to change while the stored memory is reused.                 ducing repeated lookups and the repeated input of
                                                                    accumulated context across calls. Thus, stronger
 
-
                                                                7
 Table 6: LoCoMo accuracy (%) for Writer–Reader combinations on all 1,540 questions. Each Writer’s frozen
 memory is reused by all Readers. Bold marks the best Reader for each Writer and task, including ties.
@@ -485,7 +468,6 @@ DeepSeek V4                                    Gemini 3 Flash                   
 Flash                                          DeepSeek V4 Flash                                       95.96                              93.26                      65.62               91.90                    92.73
                                                Qwen 3.8 Flash                                          92.39                              89.01                      70.83               90.97                    90.13
 
-
                            (a) LoCoMo · 100 questions                                                                                         (b) BEAM-100K · 200 questions
                       96
                                                                                                                                                                Max                                                N
@@ -498,9 +480,6 @@ Flash                                          DeepSeek V4 Flash                
                                                             H       Max         M            XH
                       94                                                                                                                 65        L       L
 
-
-
-
     LJ accuracy (%)                                                                                                     Mean score (%)
                                                                 L                   H                                                                                           XH
                       93
@@ -508,27 +487,20 @@ Flash                                          DeepSeek V4 Flash                
                                                              L       M                                                                                                   M           N
                       92                                                                                                                                       L
 
-
                                                                           L M                         XH                                 55
                       91
-
 
                       90                                                                                                                 50
                            0        20            40            60            80                       100                                    0       25       50      75      100     125       150    175   200
                                          Total Reader tokens / question (thousands)                                                                            Total Reader tokens / question (thousands)
 
-
                                                                            Qwen3.8 Flash               GLM-5.3 Flash                     GPT-6 Luna            GPT-6.1 Sol
 
                                                                              N: None         L: Low    M: Medium   H: High                XH: xHigh    Max: Max
 
-
-
-
 Figure 3: Reader scaling on fixed LoCoMo (100 questions) and BEAM-100K (200) subsets. The x-axis is mean
 cumulative Reader input and output tokens per question, including cached and repeated input. LoCoMo reports LJ
 accuracy; BEAM reports mean nugget score (×100). Colors denote models and point labels denote requested effort.
-
 
 reasoning may not only improve answer quality but                                                                      ciative links to notes. MemMachine (Wang et al.,
 also reduce token consumption through more effi-                                                                       2026b) instead stores raw conversational episodes
@@ -559,7 +531,6 @@ tion. Nemori (Ma et al., 2026) decides what to re-
 tain by how poorly an experience is predicted, and
                                                                                                                        2026) uses an LLM-curated context tree with ex-
 A-Mem (Xu et al., 2025) adds attributes and asso-
-
 
                                                                                                                    8
 plicit relations and provenance. S O M EM focuses           resulting memory can be reused by different Read-
@@ -614,7 +585,6 @@ strate the effectiveness of this approach, and Lo-            Hannaneh Hajishirz
 CoMo component analyses clarify the roles of orig-            retrieve, generate, and critique through self-reflection.
                                                               In International Conference on Learning Representa-
 inal evidence and organized Topic documents. The              tions.
-
 
                                                         9
 Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet           Andy Nguyen, Danh Doan, Hoang Pham, Bao Ha,
@@ -682,7 +652,6 @@ Adyasha Maharana, Dong-Ho Lee, Sergey Tulyakov,                 with chain-of-th
   Annual Meeting of the Association for Computational           10014–10037.
   Linguistics (ACL).
 
-
                                                          10
 Kaixiang Wang, Yidan Lin, et al. 2026a. E-mem: Multi-
   agent based episodic context reconstruction for LLM
@@ -723,9 +692,6 @@ Wanjun Zhong, Lianghong Guo, Qiqi Gao, He Ye, and
   language models with long-term memory. In Pro-
   ceedings of the AAAI Conference on Artificial Intelli-
   gence.
-
-
-
 
                                                            11
 A   Implementation Details                                   plement the search, listing, and reading operations
@@ -792,12 +758,8 @@ grep), and reading (cat, sed). These interfaces im-          eraged within each 
     pair.                                  text.                                        March 18, Community Center,
     March 18 remains unchanged.                                                         because of library repairs.
 
-
-
-
 Figure 4: An example of a memory update and evidence inspection. A venue change is recorded as a revision of the
 existing Topic paragraph that cites both the original plan and the relocation notice in Source.
-
 
 Table 7: Controlled settings for the LoCoMo compo-                Table 8: Mean final-answer input and Reader calls for
 nent ablations. The frozen memory, questions, retrieval           the LoCoMo component ablations on all 1,540 ques-
@@ -879,10 +841,8 @@ to the final answer-producing request and the total               original conve
   include both CORRECT and WRONG in your response, or it will break the evaluation script.
   Just return the label CORRECT or WRONG in a json format with the key as “label”.
 
-
 Figure 5: Prompt used for LLM-as-a-Judge evaluation on LoCoMo. The placeholders are filled with the question,
 the gold answer, and the generated answer of each evaluated item.
-
 
 Table 9: Paired accuracy changes relative to Full on all               Table 10: Comparison of memory access methods on
 1,540 LoCoMo questions. Positive differences favor the                 LoCoMo with a shared GPT-5.6 Luna Reader. We report
@@ -916,8 +876,6 @@ porting the use of original records alongside Topic                             
 documents.                                                                            GPT-4o-mini      69.29     63.24
                                                                                       GPT-6 Sol        84.14     73.86
 
-
-
                                                                   14
 Table 11: Question-level paired comparison on the LoCoMo analysis subset between S O M EM and each access
 method (top) or masking condition (bottom). We report the number of questions in each outcome and the comparator-
@@ -943,8 +901,6 @@ Nemori         67.50     57.50    37.50        47.50   15.00       45.00    80.0
 LightMem       65.00     57.50    47.50        45.00   27.50       25.00    72.50      85.00       15.00    30.00       47.00
 E-mem          60.00     50.00    42.50        32.50   67.50       52.50    62.50      90.00       15.00    17.50       49.00
 S O M EM       80.00     57.50    77.50        52.50   40.00       47.50    80.00      95.00       60.00    25.00       61.50
-
-
 
 Longer histories on BEAM-1M. On BEAM-                             D.2    Construction and Query Resources
 1M, whose histories are roughly ten times longer                  The following resource measurements supplement
@@ -976,7 +932,6 @@ prompt.
    Within each sweep, memory and questions are
 reused. Effort labels denote the requested reasoning
 settings.
-
 
                                                              15
 Table 14: LoCoMo scaling details corresponding to Figure 3. Score is LJ accuracy (×100). Input, output, and total
@@ -1020,13 +975,11 @@ GLM-5.3 Flash                          Low                 63.93               2
 GLM-5.3 Flash                          High                68.82               25.975                         0.791                 26.766
 GLM-5.3 Flash                          Max                 70.43               46.652                         1.999                 48.651
 
-
                         (a) Effectiveness and cost                                  (b) Input / output cost
                                                      SoMem                                                        Input          Output
                    90                                                       A-Mem           $35.19
 
                               Mem0
-
 
  LJ accuracy (%)
                    80                                                       Mem0        $6.75
@@ -1037,13 +990,11 @@ GLM-5.3 Flash                          Max                 70.43               4
                                                 A-Mem
                    60                                                       SoMem                                                $229.73
 
-
                          5     10              50 100            300                0           50     100      150     200      250
                              Total reference cost ($, log scale)                                     Total reference cost ($)
 
 Figure 6: Accuracy and cost of memory methods on the full LoCoMo benchmark with GPT-6 Luna. (a) LJ accuracy
 versus total cost on a logarithmic axis. (b) Cost contributions of input and output tokens, priced at $1/$6 per million.
-
 
                                                                        16
 Table 16: Query cost of two Readers on the full Lo-
@@ -1055,8 +1006,4 @@ Reader              Acc. (%)    Calls/Q   Latency (s)
 GPT-5.6 Luna           92.34       5.21        21.59
 DeepSeek V4 Flash      93.18       7.40        18.79
 
-
-
-
                                                         17
-

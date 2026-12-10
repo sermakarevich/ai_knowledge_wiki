@@ -97,7 +97,6 @@ Organizations interested in supporting SGLang-Omni, TTS, or omni model serving c
 
 SGLang-Omni builds on the SGLang ecosystem and on open model work from the TTS, speech, and omni-model communities. We thank the model teams, systems contributors, and partner organizations helping make open multimodal serving faster, more reliable, and easier to extend.
 
-
 ## pyproject.toml
 
 ```
@@ -324,4 +323,3 @@ version = {attr = "sglang_omni.__version__"}
 - sglang_omni/ (dir, 641 files, ~175634 lines)
 - sglang_omni_router/ (dir, 72 files, ~38646 lines)
 - tests/ (dir, 533 files, ~185370 lines)
-

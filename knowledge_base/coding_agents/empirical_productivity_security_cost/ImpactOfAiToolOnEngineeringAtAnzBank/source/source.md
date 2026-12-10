@@ -18,8 +18,6 @@ Topic: coding_agents
          The Australia and New Zealand Banking Group Limited, Melbourne, Australia
                                         louis.liu@anz.com
 
-
-
 ABSTRACT
 The increasing popularity of AI, particularly Large Language Models (LLMs), has significantly impacted
 various domains, including Software Engineering. This study explores the integration of AI tools in
@@ -234,7 +232,6 @@ end of each week of the experiment, and would track:
 • The number of languages used and their acceptances rates for suggestions.
 • Percentage acceptance rate
 
-
 4.2. Surveys
 
 Online surveys were conducted to obtain data on productivity and sentiment.
@@ -244,7 +241,6 @@ Online surveys were conducted to obtain data on productivity and sentiment.
    experiment.
 • The 'Week 3 Survey' and 'Week 4 Survey' was to be completed each time a participant
    completed a challenge question (up to 12 times in total).
-
 
 4.3. Static Code Analysis
 Static code analysis was performed using SonarQube to capture metrics related to code quality
@@ -262,7 +258,6 @@ There are over 100 participants involved in the experiment and their roles are m
 1. Software Engineers
 2. Cloud Engineers
 3. Data Engineers
-
 
 4.6. Statistical Inference
 
@@ -310,7 +305,6 @@ Difficulty_Level                    Very Easy            11                11
 
                                     Hard                 4                 6
 
-
 Below are the observations from Table 1:
 
 •   Both Control Group and Copilot Group have almost equal proportion data points.
@@ -338,9 +332,6 @@ Figure 1 shows that the median value for time to solve the problem for Copilot G
 Control Group. Also, the range of valid Copilot data is much smaller than Control Group.
 According to this diagram, there are 9 outliers. However, in the analysis these data points were
 not excluded from the dataset.
-
-
-
 
                 Figure 2. QQ-Plot for total time to solve a problem (Total_Time-Spent)
 
@@ -452,7 +443,6 @@ the participants.
                       (Control Group)/per              pilot Group)/per
                       problem (in minutes)             problem (in minutes)
 
-
   Beginner            20.07                            9.58                               52.27%
 
   Intermediate        28.60                            16.70                              41.6%
@@ -470,7 +460,6 @@ level participants have also been considered as "Advanced" in the table below.
   ((Mean Total_Time_Spent(Control Group) - Mean Total_Time_Spent(Copilot Group)) / Mean
   Total_Time_Spent(Control Group) )*100= ((30.98-17.86)/30.98)*100 = 42.34%
 
-
 This study shows that Copilot improves the productivity of ANZ engineers by 42.36% on an
 average. As can be seen in Figure 3, Copilot users took less time overall on each challenge
 problem than participants in the 'Control group'.
@@ -481,13 +470,7 @@ programmers, Figure 3. For all code challenge levels from 'Very Easy' to 'Hard',
 group spent less time on average than Control group completing the task, Figure 4. As expected,
 Copilot use gave the largest improvement when completing 'Hard' tasks.
 
-
-
-
                 Figure 3. Average Time Spent to Solve Problems vs Python Proficiency
-
-
-
 
              Figure 4. Average Time Spent to Solve Problems vs Problem Difficulty Levels
 
@@ -560,8 +543,6 @@ Impact on ability to create unit tests for code                 Positive effect
 
 Impact on ability to create documentation of the code           Positive effect
 
-
-
 5. DISCUSSIONS
 5.1. Limitations
 
@@ -613,7 +594,6 @@ their performance, but it seems likely that the positive bias would outweigh thi
 is therefore possible that the positive overall sentiment results may be a consequence of the
 participant population's positive predisposition toward the tool.
 
-
 5.2. Summary and Future Work
 
 This paper presents evidence on the impacts that GitHub Copilot may have on productivity, code
@@ -650,7 +630,6 @@ significant adoption within the organization, with over 1,000 users using it int
 Concurrently, a detailed investigation into the productivity improvements attributable to GitHub
 Copilot is underway. This ongoing study aims to quantify the tool's impact on operational
 efficiency and overall performance at ANZ Bank.
-
 
 REFERENCES
 
@@ -736,4 +715,3 @@ has a technology delivery track record spanning more than twenty years. A
 practical and considered leader, Tim spends a great deal of time thinking about
 how to harness emerging technology industry shifts for greater enterprise value
 in large organisations.
-

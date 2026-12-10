@@ -14,16 +14,11 @@ Topic: skills_and_context_engineering
                                                           Stanford University      University of California, Berkeley      Samaya AI
                                                                                  nfliu@cs.stanford.edu
 
-
-
                                                                     Abstract                                       20 Total Retrieved Documents (~4K tokens)
                                                                                                                   75
                                                   While recent language models have the abil-
                                                   ity to take long contexts as input, relatively
                                                   little is known about how well they use                         70
-
-
-
 
 arXiv:2307.03172v3 [cs.CL] 20 Nov 2023
                                                                                                        Accuracy
@@ -205,9 +200,6 @@ exactly one of the documents contains the answer       distractor documents and 
          Desired Answer
          Wilhelm Conrad Röntgen
 
-
-
-
 Figure 2: Example of the multi-document question answering task, with an input context and the desired model
 answer. The document containing the answer is bolded within the input context here for clarity.
 
@@ -273,12 +265,10 @@ Accuracy                                                    Accuracy            
                   Position of Document with the Answer                        Position of Document with the Answer                         Position of Document with the Answer
                   claude-1.3           claude-1.3-100k          gpt-3.5-turbo-0613             gpt-3.5-turbo-16k-0613                   mpt-30b-instruct       longchat-13b-16k
 
-
  Figure 5: The effect of changing the position of relevant information (document containing the answer) on multi-
  document question answering performance. Lower positions are closer to the start of the input context. Performance
  is highest when relevant information occurs at the very start or end of the context, and rapidly degrades when models
  must reason over information in the middle of their input context.
-
 
 (16K).5 GPT-3.5-Turbo has a maximum context                                                             Model                                    Closed-Book        Oracle
 length of 4K tokens, and GPT-3.5-Turbo (16K) is a                                                       LongChat-13B (16K)                                 35.0%    83.4%
@@ -336,12 +326,9 @@ of 100K tokens. 6                                                               
         Desired Output
         703a7ce5-f17f-4e6d-b895-5836ba5ec71c
 
-
-
 Figure 6: Example of the key-value retrieval task, with an input context and the desired model output. Given a key,
 the goal is to return the associated value. All keys and values are 128-bit UUIDs. The relevant key-value pair for
 answering the query is bolded here within the input context for clarity.
-
 
 indicate that extended-context models are not nec-         much natural language semantics as possible (using
 essarily better than their non-extended counterparts       random UUIDs instead), since language features
@@ -393,13 +380,11 @@ Accuracy                                                    Accuracy            
                          Position of Key to Retrieve                                  Position of Key to Retrieve                                Position of Key to Retrieve
                   claude-1.3          claude-1.3-100k           gpt-3.5-turbo-0613               gpt-3.5-turbo-16k-0613                mpt-30b-instruct         longchat-13b-16k
 
-
  Figure 7: The effect of changing the input context length and the position of relevant information on key-value
  retrieval performance. Lower positions are closer to the start of the input context. Although some models show
  perfect accuracy on this synthetic task (e.g., Claude-1.3 and Claude-1.3 (100K)), we see again that performance is
  often highest when relevant information is occurs at the very start or end of the context, and rapidly degrades when
  models must retrieve from the middle of the input context.
-
 
 placed at the start of the input context, LongChat-                                                relative positional embeddings, they can (in prin-
 13B (16K) tends to generate code to retrieve the                                                   ciple) extrapolate beyond these maximum context
@@ -449,14 +434,12 @@ Accuracy                                                      Accuracy          
                        Position of Document with the Answer                      Position of Document with the Answer                            Position of Document with the Answer
                                                      mpt-30b-instruct                  longchat-13b-16k          flan-t5-xxl                   flan-ul2
 
-
  Figure 8: When encoder-decoder models (Flan-UL2 and Flan-T5-XXL) evaluated on sequences that are shorter
  than their encoder’s training-time maximum sequence length (2048 and 512 tokens, respectively), they are relatively
  robust to changes in the position of relevant information within their input context (left subplot). In contrast, when
  these models are evaluated on sequences longer than those seen during training (center and right subplots), we
  observe a U-shaped performance curve—performance is higher when relevant information occurs at the beginning
  or end of the input context, as opposed to the middle of the input context.
-
 
                               20 Total Retrieved Documents                                         formance on the 75, 140, and 300 key-value pair
                         (~4K tokens, query-aware contextualization)
@@ -846,7 +829,6 @@ ure 12).                                                 shuffle the k − 1 dis
             75                                                                75
  Accuracy   70                                                                70
 
-
                                                                    Accuracy
             65                                                                65
 
@@ -961,7 +943,6 @@ these two model families is the same in our experimental settings.
 Table 2: Token count statistics for each of the evaluated models on the closed-book and oracle multi-document
 question answering settings.
 
-
                                      10 docs                      20 docs                      30 docs
                               avg ± stdev        max       avg ± stdev        max        avg ± stdev       max
     LongChat-13B (16K)      1749.9 ± 112.4      2511     3464.6 ± 202.3       4955     5181.9 ± 294.7      7729
@@ -971,7 +952,6 @@ question answering settings.
 
 Table 3: Token count statistics for each of the evaluated models on each of the document question answering
 settings.
-
 
                                  75 KV pairs                 140 KV pairs                  300 KV pairs
                              avg ± stdev       max       avg ± stdev         max        avg ± stdev        max
@@ -1000,7 +980,6 @@ G.1    10 Total Retrieved Documents
 
  Table 5: Model performance when evaluated on the multi-document QA task with 10 total retrieved documents.
 
-
 G.2    20 Total Retrieved Documents
 
               Model                     Index 0    Index 4     Index 9    Index 14   Index 19
@@ -1013,7 +992,6 @@ G.2    20 Total Retrieved Documents
 
  Table 6: Model performance when evaluated on the multi-document QA task with 20 total retrieved documents.
 
-
 G.3    30 Total Retrieved Documents
 
     Model                   Index 0   Index 4     Index 9     Index 14    Index 19   Index 24   Index 29
@@ -1024,4 +1002,3 @@ G.3    30 Total Retrieved Documents
     LongChat-13B (16K)       66.9%      54.8%     52.5%         52.9%       52.2%      51.3%      55.1%
 
  Table 7: Model performance when evaluated on the multi-document QA task with 30 total retrieved documents.
-

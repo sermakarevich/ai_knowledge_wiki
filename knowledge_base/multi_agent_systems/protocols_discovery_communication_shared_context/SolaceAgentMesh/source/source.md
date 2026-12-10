@@ -53,7 +53,6 @@ Commit: f71e744842a66331a7dbb33e5fba8319dc892d12
   <a href="https://solacelabs.github.io/solace-agent-mesh/">Docs</a>
 </p>
 
-
 ---
 
 **Solace Agent Mesh** is a framework that supports building AI applications where multiple specialized AI agents work together to solve complex problems. It uses the event messaging of [Solace Platform](https://solace.com) for true scalability and reliability.
@@ -74,13 +73,9 @@ SAM is built on top of the Solace AI Connector (SAC) which allows Solace Platfor
 <img src="docs/static/img/Solace_AI_Framework_With_Broker.png" width="640" alt="SAM Architecture Diagram" />
 </p>
 
-
 The result? A fully asynchronous, event-driven and decoupled AI agent architecture ready for production deployment. It is robust, reliable and easy to maintain. 
 
-
 ---
-
-
 
 ## 🔑 Key Features 
 - **[Multi-Agent Event-Driven Architecture](https://solacelabs.github.io/solace-agent-mesh/docs/documentation/getting-started/architecture)** – Agents communicate via the Solace Event Mesh for true scalability
@@ -94,13 +89,9 @@ The result? A fully asynchronous, event-driven and decoupled AI agent architectu
 
 ---
 
-
-
 ## 🚀 Quick Start (5 minutes)
 
 Set up Solace Agent Mesh in just a few steps.
-
-
 
 ### ⚙️ System Requirements
 
@@ -111,12 +102,8 @@ To run Solace Agent Mesh locally, you'll need:
 - **OS**: MacOS, Linux, or Windows (with [WSL](https://learn.microsoft.com/en-us/windows/wsl/))
 - **LLM API key** (any major provider or custom endpoint)
 
-
-
 ### 🎸 Vibe Coding
 To quickly setup and customize your Agent Mesh, check out the [Vibe Coding Quickstart Guide](docs/docs/documentation/vibe_coding.md). This guide walks you through the essential steps to get Solace Agent Mesh up and running with minimal effort.
-
-
 
 ### 💻 Setup Steps
 
@@ -155,8 +142,6 @@ sam run
 #### 6. Verify SAM is running
 Open the Web UI at [http://localhost:8000](http://localhost:8000) for the chat interface and ask a question
 
-
-
 ### 🔧 Customize SAM
 
 #### New agents can be added via a GUI interface
@@ -170,8 +155,6 @@ sam plugin add <your-component-name> --plugin <plugin-name>
 ```
 
 ---
-
-
 
 ## 🏗️ Architecture Overview
 
@@ -188,8 +171,6 @@ The system allows you to:
 - Perform data analysis using built-in SQL, JQ, and visualization tools
 - Use dynamic embeds for context-dependent information resolution
 
-
-
 ### Key Components
 
 - **SAC** handles broker connections, configuration loading, and component lifecycle
@@ -199,8 +180,6 @@ The system allows you to:
 - **File Management** provides built-in tools for artifact creation, listing, loading, and metadata handling
 
 ---
-
-
 
 ## ➡️ Next Steps
 
@@ -216,8 +195,6 @@ Want to go further? Here are some hands-on tutorials to help you get started:
 
 ---
 
-
-
 ## 👥 Contributors
 
 Solace Agent Mesh is built with the help of our amazing community. Thanks to everyone who has contributed ideas, code and time to make this project better!
@@ -228,13 +205,9 @@ View the full list of contributors here: [GitHub Contributors](https://github.co
 
 ---
 
-
-
 ## 🧪 Running Tests
 
 This project uses `pytest` for testing. You can run tests using either `hatch` or `pytest` directly.
-
-
 
 ### Using Hatch
 
@@ -242,24 +215,18 @@ The recommended way to run tests is through the `hatch` environment, which ensur
 
 ```bash
 
-
 # Run all tests
 hatch test
-
-
 
 # Run tests with tags
 hatch test -m "<tag>"
 ```
-
-
 
 ### Using Pytest Directly
 
 If you prefer to use `pytest` directly, you must first install the project with its test dependencies.
 
 ```bash
-
 
 # Install the project in editable mode with the 'test' extras
 pip install -e .[test]
@@ -428,7 +395,6 @@ run-cov = "coverage run -m pytest --cov=cli --cov=src {args}"
 cov-combine = "coverage combine"
 cov-report = "coverage report"
 
-
 [project.urls]
 Homepage = "https://github.com/SolaceLabs/solace-agent-mesh"
 Repository = "https://github.com/SolaceLabs/solace-agent-mesh"
@@ -518,4 +484,3 @@ markers = [
 - THIRD_PARTY_LICENSES/ (dir, 1 files, ~49 lines)
 - uv.lock (~5849 lines)
 - wss-unified-agent.config (~48 lines)
-

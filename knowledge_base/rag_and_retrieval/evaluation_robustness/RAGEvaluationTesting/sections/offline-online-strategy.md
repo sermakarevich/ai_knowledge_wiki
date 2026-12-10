@@ -156,4 +156,3 @@ Rubric: 2 = correlation + investigation triggers.
 - Bucket everything. Averages hide risk.
 - Pin versions for reproducibility.
 - Convert incidents into tests (auto-curation).
-

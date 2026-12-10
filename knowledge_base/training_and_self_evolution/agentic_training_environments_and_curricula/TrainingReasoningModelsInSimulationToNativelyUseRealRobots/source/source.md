@@ -7,18 +7,13 @@ Tool: pdftotext
 
                                                         Training Reasoning Models in Simulation to Natively Use Real Robots
 
-
                                                    Jiaming Tang * 1 5 † Zhuoyang Zhang * 1 Junxian Guo * 1 ‡ Fangzhou Zhao 2 5 Yilong Zhao 2 Zekai Li 3
                                                                    Xingyang Li 1 Yuyang Zhao 4 Song Bian 4 Zhijian Liu 3 5 Song Han 1 4
                                                                               https://github.com/mit-han-lab/pear
 
-
                                             Input                                                                                                                           Output
                                             Task instruction                   “Draw a simple line drawing of the attached picture …”
                                                                                                                                                                             Action end-effector pose
-
-
-
 
 arXiv:2611.18562v1 [cs.RO] 13 Nov 2026
                                                                                                                                                                               {"left_arm": {"x": 0.0, "y": 0.0, "z": 10.0,
@@ -27,12 +22,8 @@ arXiv:2611.18562v1 [cs.RO] 13 Nov 2026
                                             Observation                              camera frames           arm state                                                                                                                               controller
                                                                                                                                                                                   ..., "left_gripper": {"width": 0.0}, ...}
 
-
-
-
                                             Robot-use RL in simulation                                                                                                                                                                     Real-world deployment
                                                                                                                                                        in            out
-
 
                                                    Isaac Gym
                                                                                                               and more                    Robot-Use Agent
@@ -48,9 +39,6 @@ arXiv:2611.18562v1 [cs.RO] 13 Nov 2026
                                                             1.6%
                                                     0
                                                         0              50            100        150           200         step
-
-
-
 
                                             LIBERO                                           Instruction following                        Robustness                                       Transfer                                           General capabilities
                                             Frontier VLMs, by effort                         Same scene, different task                   Both trained on LIBERO only                      Tested where it was never trained                  Before and after RL
@@ -69,8 +57,6 @@ arXiv:2611.18562v1 [cs.RO] 13 Nov 2026
                                             Base    Sol Astra Ours Sol Astra                          π0.5          Ours                    LIBERO      LIBERO-Plus LIBERO-Pro            Unseen tasks        New robot     Real world                        0      50    100
                                                     med. med. xhigh max max                                                               trained on       unseen     unseen              LIBERO-Long RoboDojo pickup real robot
                                                                                                                                                                                                                                                           Base      Ours
-
-
 
                                          Figure 1. Overview of robot-use reinforcement learning (RURL). Like a computer-use agent, the robot-use agent (RUA) observes the
                                          scene, reasons in a chain of thought, and generates the next end-effector pose (top). It is trained with reinforcement learning entirely
@@ -173,14 +159,12 @@ have strong spatial reasoning abilities. We hypothesize that         Our main fi
 
                                Observe                        Reason                                    Act                        Execute
 
-
     Computer-use                                    “The Save button is at the                                             Operating
                                                                                                click(812, 431)
     agent                                           top right.”                                                            system
     for comparison
                      A screenshot                  Reasoning, in text                    A click or a keystroke         Moves the cursor and clicks
                                                                                   Next round
-
 
                                                                                             {"left_arm": {
                                                     “The gripper is right above
@@ -195,7 +179,6 @@ have strong spatial reasoning abilities. We hypothesize that         Our main fi
     Context
     the episode,       Instruction              Round 1           {}    ···                 Round t − 1           {}             Round t              {}
     round by round
-
 
 Figure 2. One round of robot use. A computer-use agent (top) observes a screenshot, reasons about the task and outputs a click or a
 keystroke, which the operating system executes. Our model (bottom) operates a robot in a similar way: it observes the camera views and
@@ -247,13 +230,10 @@ simulation and on the real robot.
               100                                                                                                              76.2     80.6
                                                                                                                       74.4
 
-
-
 Success (%)
                                                                                  74.4                48.1     49.3
                                                          64.0      69.5
                50
-
 
                                                                                              1.6
                 0
@@ -327,7 +307,6 @@ the instruction remain in the context, so each decision can
                                                                                 generates each response token by token given the context
 take the entire episode into account. The model acquires all
 
-
                                                                            4
                                               Training Reasoning Models in Simulation to Natively Use Real Robots
 
@@ -337,8 +316,6 @@ take the entire episode into account. The model acquires all
                           96.9                                  100
               100                                                      96.9                                            96.9
                                        85.7
-
-
 
 Success (%)
                                                                                              74.4             −17.0                         74.4             −16.9
@@ -425,8 +402,6 @@ CPU memory and limit the number of concurrent episodes
                                            53.2
               50                                               39.9
 
-
-
 Success (%)
                                   39.0                                                                                  37.3   36.8
                                                                       +29.2                                     +31.9                  28.0
@@ -496,7 +471,6 @@ a VLA supervised fine-tuned on demonstrations of every                          
 LIBERO task. We do not evaluate π0.5 ourselves and use                                   robust when LIBERO’s scenes and tasks are perturbed, fol-
 results reported for its released checkpoint. Its LIBERO                                 lows instructions it was never trained on (Section 4.2), and
 
-
                                                                                      6
                                    Training Reasoning Models in Simulation to Natively Use Real Robots
 
@@ -506,8 +480,6 @@ results reported for its released checkpoint. Its LIBERO                        
               100
                                                                                                                                     78.8
                                                                         73.0                           71.2
-
-
 
 Success (%)
                                                                                                 39.9          +31.3
@@ -581,8 +553,6 @@ the motion it was shown is still correct and fails when the             Team, 20
                                                                                                                                           75
                                                                                                                                                                    12/20
 
-
-
                                                                                                                             Success (%)
 Base                                                                                                                                      50
                                                                                                                                                             6/20
@@ -599,8 +569,6 @@ Ours                                                                            
        Round 1                               Round 3                              Round 25                                                75            1
                                                                                                                                                                    6/10
 
-
-
                                                                                                                             Success (%)
 Base                                                                                                                                      50
 
@@ -612,14 +580,10 @@ Ours                                                                            
                                                                                                                                                Base       Ours      Ours
                                                                                                                                                       (LIBERO only)
 
-
 (c) Reasoning tasks
 Copy a painting.                                                                      Chemistry experiment.
 Draw a simple line drawing of the attached picture on the whiteboard.                                                                          1 alkaline.
                                                                                       Choose a suitable reagent to test whether this solution is
-
-
-
 
 Figure 7. Real-robot evaluation on a dual-arm YAM. Our training does not include this robot and uses no real-robot data. (a) General
 pickup: three trials in which the final model picks up the object and the base model does not; the bar chart gives each model’s successful
@@ -649,7 +613,6 @@ whereas the base model succeeds in none. The LIBERO-
 only model succeeds in 7 of the 30 trials, although it has
 seen neither these tasks nor this robot (Figure 7a and b).
 
-
                                                                                   8
                                 Training Reasoning Models in Simulation to Natively Use Real Robots
 
@@ -657,14 +620,10 @@ seen neither these tasks nor this robot (Figure 7a and b).
                                                                                                   4                                        100
         AIME 98.3→98.5                                       +0.2                                                                                                          800              747
 
-
-
-
                                                                            Tokens per round (k)                       LIBERO success (%)
                                                                                                               3.23k
                                                                                                                                                         74.4
         GPQA 89.6→89.7                                       +0.1
-
 
                                                                                                                                                                 Tokens/s
      IFBench 73.0→72.7                                       −0.3
@@ -1095,7 +1054,6 @@ Training                 H100: FSDP (Zhao et al., 2023) over 8 GPUs with 8-way s
 Simulators               LIBERO: rendered on CPU on the rollout nodes. RoboDojo: Isaac (Mittal et al., 2025) containers on separate
                          GPU nodes
 
-
 Infrastructure. Our training infrastructure, PEAR (a Post-training Engine for Agentic Robotics), is built on veRL (Sheng
 et al., 2025) and LMCache (Liu et al., 2025b). We train our models on H100, H200 and GB300 GPUs and optimize PEAR
 for each of them. On H100 GPUs, we serve rollouts with tensor parallelism 4 and train the policy with FSDP (Zhao et al.,
@@ -1116,7 +1074,6 @@ engine runs 64 rollouts concurrently when sequences are capped at 160k tokens an
 GB300 nodes, we serve without LMCache because their host memory is too small to serve as an offload tier. An H100 node
 with 8 GPUs and a GB300 node with 4 GPUs each generate about 2,000 to 3,000 tokens/s during rollout. Because of some
 bugs, we did not enable multi-token prediction (MTP) for rollouts, but we will support it later.
-
 
                                                                 15
                                                   Training Reasoning Models in Simulation to Natively Use Real Robots
@@ -1148,16 +1105,11 @@ repository (Physical Intelligence, 2025). Bold: best VLM in each column, among t
                                     Ours (LIBERO only)                          xhigh           85.8        97.0    61.4       53.2     74.4
                                     Ours (LIBERO only)                          low             30.4        35.9    18.9       2.5      21.9
 
-
-
                           (a) LIBERO by suite                        (b) LIBERO-Pro by perturbation                              (c) LIBERO-Plus by perturbation
                Sol, max       Astra, max      Ours (LIBERO only)                π0.5        Ours (LIBERO only)
               100                                                  100                                                                                 LIBERO 74.4
                                                                                                                      Background                            70.8
                                                                                                                            Lighting                        69.8
-
-
-
 
 Success (%)
                                                                                                                        Language                            68.4
@@ -1173,9 +1125,6 @@ Figure 10. LIBERO by suite, and LIBERO-Pro and LIBERO-Plus by perturbation. (a) 
 against the frontier VLMs at max effort (Table 2). (b) Success rate (%) on LIBERO-Pro by perturbation type: an unseen task in a training
 scene, swapped object positions, a reworded instruction and restyled1objects (Table 3). (c) The LIBERO-only model on LIBERO-Plus by
 perturbation dimension (10,030 episodes); the dashed line marks its success rate on LIBERO.
-
-
-
 
                                                                                              16
                                Training Reasoning Models in Simulation to Natively Use Real Robots
@@ -1195,8 +1144,6 @@ Object: the objects restyled. Mean: over the four types.
                        π0.5 , supervised fine-tuned on LIBERO      0.75       20.8        95.8       96.0      53.3
                        Ours (LIBERO only), xhigh effort            57.4       57.5        73.3       60.2      62.1
 
-
-
 Table 4. The LIBERO-only model by suite, on LIBERO and on the two perturbed sets (success rate, %); perturbations reduce
 every suite’s success rate by 7–15 points. LIBERO-Pro’s numbers include its unperturbed tasks (64.5 on average; 62.1 over the four
 perturbations alone). LIBERO-Pro results by perturbation type are in Table 3, and LIBERO-Plus results by perturbation dimension in
@@ -1207,8 +1154,6 @@ Figure 10c.
                                           Object       97.0           82.7               86.4
                                           Goal         61.4           46.8               48.7
                                           Long         53.2           44.5               43.8
-
-
 
 D. RoboLab-120 by task difficulty
 Table 5 breaks down the RoboLab-120 (Yang et al., 2026b) results of Section 4.3 by task difficulty and adds RoboLab’s
@@ -1234,9 +1179,6 @@ policies: the RoboLab leaderboard (NVIDIA, 2026c, data of 29 October 2026). Bold
                     Ours (LIBERO only)                              22.1       28.6       19.5         3.5        35.0
                     Ours                                            37.3       44.6       35.8         13.2       51.3
 
-
-
-
                                                                     17
                                Training Reasoning Models in Simulation to Natively Use Real Robots
 
@@ -1261,9 +1203,6 @@ higher success rates.
 
                                                           6                                   5.50
 
-
-
-
                                             Success (%)
                                                           4
 
@@ -1279,7 +1218,6 @@ Figure 11. Average success rate on the full RoboDojo benchmark. All four models 
 success rate of its five capability dimensions. The base model and the final model are evaluated with 10 episodes per task setting. GPT-5.5
 and DeepSeek-Flash are entries of the leaderboard (RoboDojo Team,    1 2026) from the RoboDojo team’s evaluation of language models as
 policies (Zhang et al., 2026b), with 50 and 10 episodes per task.
-
 
 F. General benchmarks
 Table 6 lists the numbers behind Figure 8, together with the category of each benchmark and its number of questions and
@@ -1301,9 +1239,6 @@ model. For reference, the LIBERO-only model averages 81.31.
             MMMU (val)                multimodal                             900             80.7    81.0   +0.3     [−1.3, +2.0]
             MMMU-Pro standard         multimodal                      1730, 10 options       77.3    77.6   +0.3     [−1.1, +1.7]
             MMMU-Pro vision           multimodal                            1730             75.4    75.4   +0.1     [−1.4, +1.5]
-
-
-
 
                                                                            18
                                Training Reasoning Models in Simulation to Natively Use Real Robots
@@ -1367,7 +1302,6 @@ pose. Rounds: the number of rounds, at most 25. Context: tokens used by the last
                           2    F: rounds           25     67.3k   F: not lifted           10     27.3k   S                     10    23.6k
   Successes                    0/30                               7/30                                   18/30
 
-
                                                                      19
                           Training Reasoning Models in Simulation to Natively Use Real Robots
 
@@ -1425,9 +1359,6 @@ LIBERO’s ENVIRONMENT section describes its two cameras.
  the top of its image and +y toward its right.
  − the episode ends by itself as soon as the task is done: while observations keep coming, the task
  is not done yet.
-
-
-
 
                                                           20
                          Training Reasoning Models in Simulation to Natively Use Real Robots
@@ -1495,6 +1426,4 @@ RoboLab’s ENVIRONMENT section describes the frame of the arm, the gripper and 
  − The episode ends by itself as soon as the task is done.
  − The task has a time limit, and every action spends some of it.
 
-
                                                          21
-

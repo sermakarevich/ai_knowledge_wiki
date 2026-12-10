@@ -20,7 +20,6 @@ Commit: c06a1d69f88b198592e17df3911561c420c3b3ee
 如: 躺在床上和Jarvis说: 帮我看下我今天有什么工作要做的, 并选取其中最紧急的事情去完成下. 
 答: 好的, 你今天有个PPT要做, 我来帮你搜索资料完成...
 
-
 ---
 
 > **A local-first, always-on voice assistant with a dual-brain architecture
@@ -298,4 +297,3 @@ for Qwen3-14B / Gemma-3-12B / Mistral-Small and accept the quality hit.
 - services/ (dir, 4 files, ~932 lines)
 - systemd/ (dir, 5 files, ~157 lines)
 - tui/ (dir, 2 files, ~497 lines)
-

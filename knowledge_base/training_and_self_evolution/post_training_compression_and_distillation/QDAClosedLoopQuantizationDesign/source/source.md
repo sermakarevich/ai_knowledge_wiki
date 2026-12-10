@@ -7,16 +7,12 @@ Research-Target: QDA: closed-loop LLM quantization design with agents, MIT NVIDI
 
                                                    QDA: C LOSED -L OOP LLM Q UANTIZATION D ESIGN WITH A GENTS
 
-
                                                                         Xingyang Li∗      Tianlang Zhao∗       Song Han        Ligeng Zhu
                                                                                                  MIT       NVIDIA
 
                                                                                                A BSTRACT
                                               Post-training quantization is the standard way to serve large language models at low cost. However, the best
                                               quantization recipe differs across models and precisions. As a result, experts must redesign it for every new
-
-
-
 
 arXiv:2611.23388v1 [cs.LG] 17 Nov 2026
                                               model, which is time-consuming and often sub-optimal. Fortunately, an LLM agent can take over this design by
@@ -136,9 +132,6 @@ On the MoE model, QDA also outperforms greedy search              both operands 
                                                                   which Blackwell tensor cores multiply directly (Alvarez
                                     QDA: Closed-Loop LLM Quantization Design with Agents
 
-
-
-
 Figure 2. The best recipe differs across models and precisions, and a full evaluation costs hundreds of times more than a KL score.
 (a) Accuracy change from BF16 of three public recipes and QDA at W4A16 on four models. A star marks the most accurate public recipe.
 On Q3.5-9B at W3A16, AWQ and GPTQ swap order. (b) Accuracy change at W4A8 of FP8-aware GPTQ, which fits GPTQ’s codes to
@@ -252,9 +245,6 @@ needs no per-method changes, and it builds this GPTQ in            and from them
 
                                     1
 
-
-
-
                                                                                  KL / public GPTQ
                                         propose a recipe                                            1.0
              feedback                                                                                                        check finds looping     distill on
@@ -338,7 +328,6 @@ tributes                                                                        
 
                                                                      jobs               submit
     Scheduler §5.3     one queue for all jobs      8 GPUs                                    Final evaluation on the test benchmarks
-
 
 Figure 4. System architecture of QDA. QDA has three components: the composable library (§ 5.1), the isolated evaluator (§ 5.2) and the
 harness (§ 5.3), which runs the agent in a sandbox and schedules its GPU jobs. From the sandbox, the agent can reach the rest of the
@@ -469,7 +458,6 @@ is a hybrid MoE with 256 experts (Qwen3.6-35B-A3B),
 and one is the dense DeepSeek-R1-Distill-Llama-8B. We
                                        QDA: Closed-Loop LLM Quantization Design with Agents
 
-
 Table 2. Main results. QDA improves the average accuracy over the strongest public recipe by 0.9, 1.4 and 2.2 points at W4A16, W4A8
 and W3A16, and by up to 6.1 points (DeepSeek-R1-Distill-Llama-8B at W3A16). Accuracy (%) of four reasoning models on math,
 GPQA-Diamond (GPQA), LiveCodeBench (LCB) and IFBench (IFB; IFEval for R1-Llama), and their average (Avg). Each QDA row is
@@ -498,7 +486,6 @@ R1-Llama). At W3A16, all Qwen searches but one on Qwen3.6-35B-A3B start from the
  W3A16
           GSQ                67.5 70.5 59.3 63.7 65.2 80.5 82.4 76.4 64.5 75.9 81.9 78.6 83.6 66.7 77.7 14.7 33.0 22.9 38.7       27.3
           QDA                70.7 73.5 63.5 59.3 66.8 81.8 82.2 77.0 62.0 75.7 85.9 79.1 84.7 66.8 79.1 25.1 42.5 32.4 60.2       40.0
-
 
                                                                         A strong agent alone is not enough.            We give the
 Table 3. GLM-5.3-Flash at NVFP4. QDA recovers 98.3% of the
@@ -538,14 +525,10 @@ FP8 scale search and scale distillation to the rotation, and it         ble 7). 
 is 5.2 points more accurate than QuaRot+GPTQ.
                                     QDA: Closed-Loop LLM Quantization Design with Agents
 
-
-
-
 Figure 5. What the searches found. No published practice helps every model, and the step that lowers the KL most differs from search to
 search. (a) Change in KL at W4A16 when one published practice is added to a recipe, measured between two checkpoints of the same
 search whose recipes differ only in that practice. Lower is better. Each practice lowers the KL on one model but not on another. (b) The
 step with the largest KL drop in each of the 12 final recipes. Bold notes mark problems that the agent diagnosed itself.
-
 
 Table 5. Ablation and a fixed recipe. (a) Replacing the agent with a predefined search algorithm (greedy search, ASHA) or replacing the
 library and scheduler with public tools and a plain GPU queue (w/o infra.), on Qwen3.6-35B-A3B with the same 64 GPU-hours, KL score
@@ -562,7 +545,6 @@ W4A8         79.8        76.5       76.3          77.0        77.5           R1-
 W3A16        79.8        75.0       75.5          75.5        75.7
                                                                              Qwen3.5      W4A8          67.1           70.1       72.3
                                                                              Qwen3.5      W3A16         65.2           61.8       66.8
-
 
 strongest public recipe’s over the 12 pairs, and 1.7 points            It launches 50% more jobs and loses twice the GPU-hours
 fewer hit the length limit.                                            to failed or cancelled ones (6.6% against 3.1%).
@@ -1116,9 +1098,6 @@ nine checkpoints of Qwen3.8-27B and DeepSeek-R1-Distill-       final evaluation.
 Llama-8B that we scored both with the exact KL over the        and the MoE block of Qwen3.6-35B-A3B, so we provide a
                                     QDA: Closed-Loop LLM Quantization Design with Agents
 
-
-
-
 Figure 6. Final recipes of the 12 searches. Each row is one final checkpoint, read left to right. “Self-generated” calibration mixes
 reasoning traces that the BF16 model wrote with public text, scale KD distills the BF16 model into the quantized one by tuning the scales
 (and, where marked, the norms), and ×n marks n rounds of it.
@@ -1158,9 +1137,6 @@ LLM. A recipe takes up to two transforms, one solver and up            goal sent
 to two refinements from the library’s method table (Table 9),
 or one or two refinements of a public checkpoint. It also
                                                         QDA: Closed-Loop LLM Quantization Design with Agents
-
-
-
 
                                                                                                 Table 10. The task statement for Qwen3.6-35B-A3B at W4A16,
                                                                                                 abridged. Every variant of Table 5 receives the same text, except
@@ -1254,4 +1230,3 @@ Refinement            End-to-end scale tuning by distillation from the          
                       BF16 model (codes and zero points frozen)                                 Scope           Do not look for or rebuild evaluation items, and
                                                                                                                 do not edit the evaluation, grading, serving or eval-
                                                                                                                 uator code.
-

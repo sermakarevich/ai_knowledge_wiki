@@ -11,16 +11,10 @@ Tool: pdftotext
                                                                                              Renmin University of China
                                                                                zhongmeiduo210@ruc.edu.cn, zhangshaolei98@ruc.edu.cn
 
-
-
-
                                                                       Abstract                                           Heterogeneous Data Sources
                                                                                                                           CS
                                                                                                                                                                                           Heterogeneous Data Sources
                                                                                                                                                                                             CS
-
-
-
 
 arXiv:2609.15779v1 [cs.AI] 14 Sep 2026
                                                                                                                           V                                                                 V
@@ -55,9 +49,6 @@ arXiv:2609.15779v1 [cs.AI] 14 Sep 2026
                                                                                                                                                                                                                                  Evaluate
                                                                                                                                                                                                                             (Parent vs. Candidate)
                                                                                                                                                                                                                                                                   (Improve)
-
-
-
 
                                            layers into prompts. However, neither scales well to large het-                     Blind Data Exploration with High                                            Grounded Data Understanding
                                                                                                                                Semantic Uncertainty                 Data Agent                             with Self-Evolving Semantics
@@ -199,8 +190,6 @@ over spreadsheets and web tables (Chen et al. 2020; Pa-             ontology sta
                                                                                                                   …         …          …                                                                                                                                                                                                                                                     Convert
       Data Interaction                         Ontology interaction                                                                                                               …
 
-
-
                                                                                                                                                                                                                                                Schema                                                                         Schema
                                       Ontology layer                                                                                                                                                                                           Layer
                                                                                                                                                                                                                                                                              Content Layer
@@ -249,12 +238,8 @@ over spreadsheets and web tables (Chen et al. 2020; Pa-             ontology sta
                                                                                                                                Profit = Revenue - cost                Revenue excludes           Tim e grain = M onth                 ...        Data Agent                                  (parent vs. candidate)
    Tables         CSV         Docs      Databases      Charts           Logs                        (Business Rules)                                                  cancelled orders
 
-
-
-
 Figure 2: Overview of EvoOntology. It comprises a typed content graph, its object schema, and a runtime tool interface. The
 builder constructs an evidence-grounded initial state, while the evolution agent refines it from historical interaction trajectories.
-
 
    Content Layer. The Content Layer St is a typed se-                                                                                                                                    mantics relevant to the agent, while executable probes verify
 mantic graph with four node families and two edge families.                                                                                                                              their grounding in the underlying data.
@@ -450,17 +435,12 @@ Rafiei 2023; Wang et al. 2025; Talaei et al. 2024).                             
                                                                                                                                           82.9                                                                                                                                                                                                  73.2
                                                                                                                                                                                                                                                                                                                                       71.8
 
-
-
-
                                                                                                                                                                                                                                                                         Overall EX (%)
                                                                                                                                                              81.3                                                                                                                                                       70.7
    DIN-SQL                GPT-4                  50.7           58.8
 
                                                                             Traj-Wise (%)
                                                                                                        80             78.2                               78.2                                    56                                                        55.755.8                       70              68.9      68.2
-
-
 
                                                                                                                                                                                    Insight (%)
                                                                                                                                                                                                                                                                                                                                   67.4       67.5
@@ -495,12 +475,8 @@ Rafiei 2023; Wang et al. 2025; Talaei et al. 2024).                             
                                                                                                   95
                           Qwen3.5-Flash          46.5           47.9                                                                                                                            56                                                                                        78
 
-
-
-
                                                                             Trajectory-Wise (%)
                                                                                                   90                                                                                                                                                                                      76
-
 
                                                                                                                                                                                                                                                                          Overall EX (%)
                                                                                                                                                                                                 55                                                                                        74
@@ -580,15 +556,11 @@ averaged across four backbones.                                   content layer 
      Baseline                           69.5           –                                                                                                              GPT-5.5    90.9   82.4    71.8   78.9
                                                                          GPT-5.5 1.00     0.61     0.58    0.56     0.9                                                                                        90
 
-
-
-
                                                                                                                                         Store fitted on backbone
        Content-only evolution           78.2         +8.7
 
                                                                                                                                                                                                                 Performance (%)
                                                                                                                     0.8                                            GPT-5.6-sol   80.6   93.5    70.2   77.5    85
-
 
                                                                                                                       Jaccard overlap
        Tool-only evolution              82.7         +13.2            GPT-5.6-sol 0.61    1.00     0.60    0.62
@@ -755,10 +727,8 @@ on learning representations.
                                                                                             90
                     120
 
-
 Number of objects
                                                                                                                                          Output tokens / turn (K)               0.4                  0.4           0.4
-
 
                                                                                               Performance (%)
                     100                                                                     85                                           Turns / task                          14.6                 11.2           8.4
@@ -776,11 +746,8 @@ Number of objects
                                                                                                                                                                                         60   57%
    Figure 6: Growth of the Content Layer across accepted evo-                                                                       12               11
 
-
-
                                                                                                                 # accepted rounds
                                                                                                                                                                                         50
-
 
                                                                                                                                                                       % of total gain
    lution rounds on DDR-Bench under GPT-5.6-sol. The curves                                                                         10
@@ -840,9 +807,6 @@ Number of objects
              • Find relevant terms                      • Retrieve complete semantics                                        • Find relevant terms                                    • Retrieve complete semantics
              • Query → Ranked Terms                     • Term IDs → Mappings, Relations, Constraints, and Evidence          • Query → Ranked Terms                                   • Term IDs → Mappings, Relations, Constraints, and Evidence
 
-
-
-
       Schema Layer                                   Content Layer                                                    Schema Layer                                                  Content Layer
                                                                                                                                                                       association                         association
                                                      association                                                                                                                                                          Legality
@@ -854,9 +818,6 @@ Number of objects
          Mapping                      Cards.u                         legalities.format                      ...         Mapping                      Cards.u                       legalities.format                     legalities.status        ...
                                       uid                             legalities.status                                                               uid                           legalities.status
 
-
-
-
          Evidence                     cards schema                   legalities schema                       ...         Evidence                     cards schema                    legalities schema                        legalities.status   ...
                                                                                                                                                                                                                                  distribution
 
@@ -864,18 +825,11 @@ Number of objects
                                                                                                                                                        To identify banned cards, use: legalities.status='Banned’ with                              ...
         Constraint                                     No legality rule                                                 Constraint                     legalities.format=<target format>
 
-
-
-
         Semantic Relation             Has mapping            Constraints by                   Evidence supports        Semantic Relation                Has mapping                       Constraints by                         Evidence supports
-
-
-
 
 Figure 8: Evolution of the ontology for a card-legality task. The Initial state contains general Card and Legality semantics but
 no explicit interpretation of legality status. The accepted patch adds a Legality Status Code Term, its Mapping and Evidence,
 and a Constraint that relates the status value to the requested format. Red dashed boxes mark the added or refined objects.
-
 
 legalities.format, and legalities.status.
 Schema observations for the two tables are retained as Ev-
@@ -913,4 +867,3 @@ a specific semantic gap by adding a small connected set of
 objects. The ontology retains its existing structure and inter-
 face while providing the agent with the missing interpretation
 required for the task.
-

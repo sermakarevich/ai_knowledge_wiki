@@ -6,19 +6,12 @@ Tool: pdftotext
 
                                          Technical Report
 
-
                                          Letting Models Manage Their Own Context:
                                          Where We Stand
                                                                    Alessio Devoto    Avinash Vem       Tara Safavi
                                                   Sanjay Kariyappa Yu-Hsuan Tseng Paul Furgale Ricardo Silveira Cabral
 
-
-
-
                                          Agent harnesses today manage context on the model’s behalf: when the window fills, the harness triggers
-
-
-
 
 arXiv:2611.34147v1 [cs.AI] 25 Nov 2026
                                          a compaction that summarizes the history. We study the alternative, model-driven context management,
@@ -34,7 +27,6 @@ arXiv:2611.34147v1 [cs.AI] 25 Nov 2026
                                          by up to 15% per request with no measurable change in accuracy. Together, these results point
                                          to a new co-design frontier: models trained to manage their own context, served by inference engines that
                                          support KV cache editing.
-
 
                                          1. Introduction
                                          When we released NOOA (Furgale et al., 2026), NVIDIA’s open source agent harness, we built
@@ -55,12 +47,8 @@ arXiv:2611.34147v1 [cs.AI] 25 Nov 2026
                                          harness triggers compaction when the context window fills. In model-driven context management,
                                          the model decides when and what to compact. Four takeaways stand out:
 
-
-
-
                                           © 2026 NVIDIA. All rights reserved.                                             NVIDIA Technical Report
                               Letting Models Manage Their Own Context: Where We Stand
-
 
 Harness-driven
 The harness decides when to compact
@@ -70,33 +58,22 @@ Before                                                                          
                                                                                                                              → harness asks a model
                                                                                                                              to summarize
 
-
 After         Task           Summary of e1–e2                e3       e4       e5       e6    e7     e8    e9       e10      e11     e12
 
-
                      Initial instructions and the 10 most recent events are kept verbatim.
-
 
 Model-driven
 The model decides when and what to compact
 
 Before        Task     e1        e2       e3       e4       e5       e6       e7       e8     e9    e10   e11      e12       usage indicator: 85%
 
-
-
                                                   model picks e3–e9 and writes a summary
 
-
-
 After         Task     e1        e2            Summary of e3–e9                e10      e11   e12         archive (by tag)
-
-
-
 
 Figure 1 | In harness-driven context management (top), the harness triggers compaction when context
 usage reaches a threshold. In model-driven context management (bottom), the model edits its own context
 along the way.
-
 
    • Model-driven context management can push the accuracy-efficiency frontier.
      Models that use NOOA’s context API effectively reach higher accuracy, often with fewer
@@ -114,7 +91,6 @@ along the way.
      context management will require models trained to manage their own context and
      inference engines built to serve it efficiently at scale (Section 10).
 
-
 2. From Harness-Driven to Model-Driven Context Management
 As an agent works on a task, its history of tool calls, outputs, and model turns keeps growing,
 making it harder for the model to find and use relevant information (context rot (Chroma
@@ -124,11 +100,8 @@ summarizes the history (Figure 1, top), a process commonly referred to as compac
 call this harness-driven context management. The harness’ heuristic policy decides when
 compaction happens and which parts of the history it covers, while the model only generates
 
-
                                                                                                                                                       2
                        Letting Models Manage Their Own Context: Where We Stand
-
-
 
 the summary. While simple, this approach can be lossy and lead to loss of key task-relevant
 information in the model’s context.
@@ -148,9 +121,6 @@ retrieving an archived event by its original tag.
   original = self.events["9"]
 Listing 2 | Collapsing events and retrieving an archived event by its original tag through NOOA’s
 context API.
-
-
-
 
 3. Experimental Setup
 To test model-driven context management across different kinds of work, we use two benchmarks.
@@ -176,32 +146,21 @@ removes the oldest events and retries; after three failures, the run counts as a
 We evaluate four models: We evaluate four models: GPT-6.1 Sol (OpenAI, 2026), Kimi K3 (Kimi
 Team, 2026), DeepSeek V4 Pro (DeepSeek AI, 2026), and Claude Opus 5.5 (Anthropic, 2026).
 
-
-
-
                                                                                                 3
                                           Letting Models Manage Their Own Context: Where We Stand
-
 
                                                             harness-driven                    model-driven
  GPT-6.1 Sol                                                                 Kimi K3
 
-
                                                                                               60
                   60
-
-
-
 
  Task score (%)                                                              Task score (%)
                                                                                               40
                   40
 
-
                                                                                               20
                   20
-
-
 
                   0                                                                            0
                        8K   16K     32K    64K    128K      256K   512K                            8K   16K     32K    64K    128K      256K   512K
@@ -210,33 +169,23 @@ Team, 2026), DeepSeek V4 Pro (DeepSeek AI, 2026), and Claude Opus 5.5 (Anthropic
 
  DeepSeek V4 Pro                                                             Claude Opus 5.5
 
-
                   60
                                                                                               60
-
-
-
 
  Task score (%)                                                              Task score (%)
                   40
                                                                                               40
 
-
-
                   20                                                                          20
-
-
 
                   0                                                                            0
                        8K   16K     32K    64K    128K      256K   512K                            8K   16K     32K    64K    128K      256K   512K
 
                                   Context budget (tokens)                                                     Context budget (tokens)
 
-
 Figure 3 | Score vs. context budget, OfficeQA Pro v2, harness-driven vs. model-driven, by model.
 Score is passed tasks over all 90 trials, including errors. Points are equal-weight replicate means; bars
 span replicate min–max.
-
 
 4. The Promise of Model-Driven Context Management
 In our experiments, we found that models that understand and use NOOA’s context API
@@ -259,28 +208,18 @@ model used the API.
                                                                                                                                                       4
                                                     Letting Models Manage Their Own Context: Where We Stand
 
-
-
-
                                                                      harness-driven                                 model-driven
       GPT-6.1 Sol                                                                           Kimi K3
                               100                                                                                   100
 
-
-
-
 Mean leaderboard percentile                                                           Mean leaderboard percentile
                               80                                                                                    80
 
-
                               60                                                                                    60
-
 
                               40                                                                                    40
 
-
                               20                                                                                    20
-
 
                                0                                                                                     0
                                     8K   16K      32K      64K      128K   512K                                           8K   16K     32K       64K     128K    256K   512K
@@ -290,53 +229,35 @@ Mean leaderboard percentile                                                     
       DeepSeek V4 Pro                                                                       Claude Opus 5.5
                               100                                                                                   100
 
-
-
-
 Mean leaderboard percentile                                                           Mean leaderboard percentile
                               80                                                                                    80
 
-
                               60                                                                                    60
-
 
                               40                                                                                    40
 
-
                               20                                                                                    20
-
 
                                0                                                                                     0
                                     8K   16K      32K      64K      128K   512K                                           8K    16K        32K         64K      128K    256K
 
                                           Context budget (input tokens)                                                            Context budget (input tokens)
 
-
 Figure 4 | Score vs. context budget, MLE-bench Lite, harness-driven vs. model-driven, by model.
 Mean over 22 tasks. Scores are leaderboard percentile (missing scores count as zero). Each point averages
 the verified runs at that budget.
 
-
-
-
                                                                                                                                                                                5
                                                  Letting Models Manage Their Own Context: Where We Stand
 
-
-
                                                  100
-
-
-
 
                    Tasks with a compaction (%)
                                                  80
 
-
                                                  60        53%
                                                                          45%         42%
                                                  40
-
 
                                                  20
 
@@ -344,12 +265,8 @@ the verified runs at that budget.
                                                   0
                                                        DeepSeek V4 Pro   Kimi K3   GPT-6.1 Sol   Claude Opus 5.5
 
-
-
-
 Figure 5 | Models differ in how often they use the context API. Share of tasks with at least one
 compaction call, model-driven runs, all budgets.
-
 
 5. Some Models Get It More Than Others
 All models receive the same context API and instructions, yet they use them very differently.
@@ -383,27 +300,17 @@ or whether any such training transfers to NOOA’s interface.
 Our results motivate investigating how training can make context management more
 reliable and effective.
 
-
                                                                                                                    6
                                                                    Letting Models Manage Their Own Context: Where We Stand
-
-
-
 
                                        Compression factor per compaction                                                                        Compactions later reopened
                                      how many times smaller the request gets, log scale                                                  % of compaction calls, content retrieved again
                                        16x                                                                                                25
 
-
-
-
  Compression factor (×, log scale)                                                                      Compaction calls reopened (%)
                                         8x                                                                                                20    18.6%
 
-
                                         4x                                                                                                15                                           14.1%
-
-
 
                                         2x                                                                                                10
                                                                                                                                                                 6.9%
@@ -415,9 +322,6 @@ reliable and effective.
                                                GPT-6.1      Kimi        DeepSeek     Claude                                                     GPT-6.1          Kimi     DeepSeek     Claude
                                                  Sol         K3          V4 Pro     Opus 5.5                                                      Sol             K3       V4 Pro     Opus 5.5
 
-
-
-
 Figure 6 | Left: compression factor per compaction call, the input tokens of the request in which
 the model decided to compact divided by the input tokens of the next request, which also carries the
 executed cell’s output. A factor of 2× means the context was halved; below 1× means it grew. Boxes
@@ -425,9 +329,6 @@ span the middle half of calls with the median inside, whiskers span the 5th to 9
 axis is logarithmic. All confirmed compaction calls are pooled across context budgets. Right: share of
 compaction calls whose archived events were later retrieved again ( self.events[...] or .get ). This is
 a lower bound.
-
-
-
 
                                      Return an answer          Compact straight away           Read docs, then compact                                          Inspect history, then compact
                                                                                                 Other
@@ -439,44 +340,26 @@ a lower bound.
                                                                          27%
                                                                                                                                                           19%
 
-
-
-
                                                                         10%                                  46%
                                                                                                                                                         17%
                                                                                          49%
                                          69%                                                                                                                                         88%
 
-
-
 Figure 7 | What models do under context pressure. Share of first-warning episodes by how they
 resolved, 64K context budget. When the context approaches its limit, we send the model a warning and
 observe how it responds.
 
-
-
-
                                                                                                                                                                                                  7
                                                               Letting Models Manage Their Own Context: Where We Stand
 
-
                                                                 model-driven (85% instruction)                                               no timing instruction
         GPT-6.1 Sol                                                                                       Kimi K3
-
-
-
 
 Context in use at the decision (%)                                                                Context in use at the decision (%)
                                      100                                                                                               100
                                                                                 85% instruction                                                                                    85% instruction
 
-
-
-
                                      50                                                                                                50
-
-
-
 
                                       0                                                                                                 0
                                            8K   16K     32K    64K    128K      256K     512K                                                8K    16K     32K    64K    128K      256K     512K
@@ -485,32 +368,21 @@ Context in use at the decision (%)                                              
 
         DeepSeek V4 Pro                                                                                   Claude Opus 5.5
 
-
-
-
 Context in use at the decision (%)                                                                Context in use at the decision (%)
                                      100                                                                                               100
                                                                                 85% instruction                                                                                    85% instruction
 
-
-
-
                                      50                                                                                                50
-
-
-
 
                                       0                                                                                                 0
                                            8K   16K     32K    64K    128K      256K     512K                                                8K    16K     32K    64K    128K      256K     512K
 
                                                       Context budget (tokens)                                                                            Context budget (tokens)
 
-
 Figure 8 | Context in use at the first compaction: median % of the context budget, with and
 without the timing instruction. Each point is the median over tasks of the first compaction decision in
 that task. It measures when a model starts compacting. A budget with no point means the model never
 compacted at that budget.
-
 
 6. Context Anxiety
 Even models that use the API can compact more aggressively than they need to, keeping their
@@ -528,10 +400,8 @@ at 128K.
 Kimi K3 shows the effect in token usage too (Figure 9). At a 32K budget, both strategies have
 the same maximum context size, yet the model-driven agent processes 41% fewer cumulative
 
-
                                                                                                                                                                                                      8
                                        Letting Models Manage Their Own Context: Where We Stand
-
 
                                                           harness-driven               model-driven
                                                                                                              256K
@@ -545,15 +415,10 @@ the same maximum context size, yet the model-driven agent processes 41% fewer cu
                                                     32K
                                                                    32K
 
-
-
-
                 Task score (%)
                                  40
 
-
                                  30
-
 
                                  20        16K
                                                   16K
@@ -566,11 +431,8 @@ the same maximum context size, yet the model-driven agent processes 41% fewer cu
 
                                                                   Cumulative input tokens per run
 
-
-
 Figure 9 | Kimi K3: score vs. cumulative input tokens on OfficeQA Pro v2, each point labelled
 with its context budget. Cumulative input counts all input tokens, cached or not, at every turn.
-
 
 input tokens (36M vs. 62M) and scores slightly higher (43% vs. 41%). The same budget
 does not mean the same use of it.
@@ -580,7 +442,6 @@ GPT and Opus show no comparable change in accuracy.
 Why do some models compact early? Many models are trained to keep their context short. Kimi
 K3, for example, is trained with RL penalties for overly long rollouts (Kimi Team, 2026), which
 may teach it to economize on tokens even when space remains.
-
 
 7. From Fewer Tokens to Cheaper Inference
 Context management pays off most when a model reaches equal or better accuracy with fewer
@@ -601,12 +462,8 @@ it, which is an approximation aimed at preserving useful model state while reduc
 compute work. We paired NOOA’s context API with a suffix KV reuse prototype implemented
 in the SGLang serving engine (Zheng et al., 2024), using Qwen3.6-27B (Qwen Team, 2026). On
 
-
                                                                                                                            9
                                                   Letting Models Manage Their Own Context: Where We Stand
-
-
-
 
                                                                      harness-driven                    model-driven
 GPT-6.1 Sol                                                                           Kimi K3
@@ -617,14 +474,10 @@ GPT-6.1 Sol                                                                     
                                                                                                                                                64K
                   60                              32K
 
-
-
-
  Task score (%)                                                                       Task score (%)
                                                                                                                          32K         32K
                                                                                                        40
                   40
-
 
                                            32K                                                                    16K
                                                                                                        20
@@ -639,20 +492,15 @@ GPT-6.1 Sol                                                                     
 
 DeepSeek V4 Pro                                                                       Claude Opus 5.5
 
-
                   60                                                                                                                                         32K   64K
                                                               64K                                      60                                               64K
                                                         64K
-
-
-
 
  Task score (%)                                                                       Task score (%)
                                                                                                                                       32K        16K
                   40
                                                                                                        40
                                      32K    32K
-
 
                                                                                                                               16K
                   20                                                                                   20
@@ -666,39 +514,26 @@ DeepSeek V4 Pro                                                                 
 
                                   Cumulative input tokens per run                                                         Cumulative input tokens per run
 
-
 Figure 10 | Score vs. token usage, OfficeQA Pro v2, harness-driven vs. model-driven, by model.
 Cumulative input tokens; points at 8K–64K are labelled with their context budget. Cumulative input
 counts all input tokens, cached or not, at every turn. Points are ordered by tokens, so labels may not
 ascend. Runs below 95% trace coverage are excluded.
 
-
-
-
                                                                                                                                                                                 10
                                                                Letting Models Manage Their Own Context: Where We Stand
-
-
-
 
                                                                                         harness-driven                                   model-driven
       GPT-6.1 Sol                                                                                                Kimi K3
                               100                    32K         64K128K 128K                  512K                                      100
                                                                       64K
 
-
-
-
 Mean leaderboard percentile                                                                                Mean leaderboard percentile
                                                                                    512K
                               80                           32K                                                                           80
 
-
                               60            16K                                                                                          60
 
-
                               40                   16K                                                                                   40
-
 
                               20                                                                                                         20
                                 8K
@@ -712,9 +547,6 @@ Mean leaderboard percentile                                                     
                               100                                                                                                        100                                               256K 128K
                                                                                                                                                                               32K
                                                                               128K128K (80%)   512K
-
-
-
 
 Mean leaderboard percentile                                                                                Mean leaderboard percentile
                                                                                                                                                                        32K                   64K 256K
@@ -735,36 +567,24 @@ Mean leaderboard percentile                                                     
 
                                            Total tokens per run, input + output                                                                     Total tokens per run, input + output
 
-
 Figure 11 | Score vs. token usage, MLE-bench Lite, harness-driven vs. model-driven, by model.
 Total input + output tokens, points labelled with their context budget. Token usage is the total recorded
 input and output tokens per run, including repeated prompts. Lines join increasing budgets and may
 turn back in token usage. Kimi K3 points combine several context budgets using equal-weight averages.
 
-
-
-
                                      Before edit                        A · cached                               B · cached                                     C · cached
-
-
 
                                      After compacting B               A · still cached               Summary                              C · recomputed
 
-
                                                                         prefix reused              fresh computation: summary + everything after the edit
-
 
                                                                   reused from KV cache                    needs fresh computation
 
 Figure 12 | Compacting B shortens the prompt, but the summary and everything after it must be
 computed again.
 
-
-
-
                                                                                                                                                                                                         11
                               Letting Models Manage Their Own Context: Where We Stand
-
 
               Model-driven (NOOA’s context API)                 Harness-driven (summarize, keep last 10 events)
         Reduction in prefill tokens per request                                            Task reward delta
@@ -794,14 +614,11 @@ computed again.
                                                                                     Task reward delta vs no KV reuse
                           Reduction in preﬁll tok/request (%)
 
-
-
 Figure 13 | Suffix KV reuse versus standard prefix caching, Qwen3.6-27B at 32K context, under
 model-driven (NOOA’s context API) and harness-driven (summarize, keep the last 10 events) context
 management. Left: reduction in prefilled input tokens per request. Right: change in reward, measured in
 each benchmark’s own metric (DeepSWE: fail-to-pass rate; MLE-bench Lite: mean leaderboard percentile;
 OfficeQA Pro: task score).
-
 
 MLE-bench Lite, OfficeQA Pro and the agentic coding benchmark DeepSWE (Datacurve, 2026),
 it cut prefill compute by 4–15% per request compared with standard prefix caching,
@@ -814,7 +631,6 @@ space for agentic systems. When models actively shape their own context, the har
 the inference engine no longer just carry out their own roles. They become partners in deciding
 what to keep and how to serve it efficiently. We are actively exploring this co-design of model,
 harness and inference engine to push the accuracy-efficiency frontier for agentic workloads.
-
 
 8. Limitations
 Our results should be read with the following caveats.
@@ -832,10 +648,7 @@ Our results should be read with the following caveats.
                                                                                                                                  12
                         Letting Models Manage Their Own Context: Where We Stand
 
-
-
    and we measured prefill compute, not end-to-end latency or cost.
-
 
 9. Related Work
 Models that manage their own context. A growing line of work gives models explicit control
@@ -861,7 +674,6 @@ Cache Engineering for Agents (Fu et al., 2026) co-designs cache operations and a
 to avoid re-prefilling retained context. We pair a prototype supporting suffix cache reuse with a
 model-driven context API and measure its effect on prefill compute and accuracy (Section 7).
 
-
 10. Discussion and Conclusion
 We compared harness-driven and model-driven context management across four models and
 two benchmarks. Giving models control over their own context can improve accuracy and often
@@ -880,13 +692,8 @@ inference engines that make context edits cheap. This points to two directions:
 • Connect the harness to the inference engine. Design serving so that context edits
   preserve reusable computation and release KV cache entries that are no longer needed.
 
-
-
-
                                                                                                    13
                        Letting Models Manage Their Own Context: Where We Stand
-
-
 
 References
 Mainplane. GitHub repository. URL https://github.com/mainplane-ai/mainplane. Accessed
@@ -942,11 +749,8 @@ Kimi Team. Kimi K3: Open frontier intelligence. arXiv preprint arXiv:2607.24653,
   https://arxiv.org/abs/2607.24653. See “Reasoning Effort RL”: trajectories exceeding a
   per-problem token budget receive a reward of −1.
 
-
                                                                                              14
                        Letting Models Manage Their Own Context: Where We Stand
-
-
 
 Vasilis Kontonis, Yuchen Zeng, Shivam Garg, Lingjiao Chen, Hao Tang, Ziyan Wang, Ahmed
   Awadallah, Eric Horvitz, John Langford, and Dimitris Papailiopoulos. MEMENTO: Teaching
@@ -1001,8 +805,4 @@ Lianmin Zheng, Liangsheng Yin, Zhiqiang Xie, Chuyue Sun, Jeff Huang, Cody Hao Yu
   SGLang: Efficient execution of structured language model programs. In Advances in Neural
   Information Processing Systems, volume 37, 2024. URL https://arxiv.org/abs/2312.07104.
 
-
-
-
                                                                                                15
-

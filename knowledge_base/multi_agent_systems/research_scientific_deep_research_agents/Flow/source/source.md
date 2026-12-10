@@ -33,25 +33,17 @@ prompt: go to ycombinator.com. summarize first 3 companies in the W25 batch and 
 
 https://github.com/user-attachments/assets/2b46ee20-81b6-4188-92fb-4d97fe0b3d6a
 
-
-
 ## Documentation
 
 Check out full documentation [here](https://docs.lmnr.ai/index-agent/getting-started)
-
-
 
 ### Install dependencies
 ```bash
 pip install lmnr-index 'lmnr[all]'
 
-
-
 # Install playwright
 playwright install chromium
 ```
-
-
 
 ### Setup model API keys
 
@@ -61,12 +53,9 @@ GEMINI_API_KEY=
 ANTHROPIC_API_KEY=
 OPENAI_API_KEY=
 
-
 # Optional, to trace the agent's actions and record browser session
 LMNR_PROJECT_API_KEY=
 ```
-
-
 
 ### Run Index with code
 ```python
@@ -76,12 +65,8 @@ from pydantic import BaseModel
 from lmnr import Laminar
 import os
 
-
-
 # to trace the agent's actions and record browser session
 Laminar.initialize()
-
-
 
 # Define Pydantic schema for structured output
 class NewsSummary(BaseModel):
@@ -106,8 +91,6 @@ async def main():
 if __name__ == "__main__":
     asyncio.run(main())
 ```
-
-
 
 ### Run Index with CLI
 
@@ -150,43 +133,31 @@ Step 4: Scrolling back up to view pricing tiers
 Step 5: Provided concise summary of the three pricing tiers
 ```
 
-
-
 ### Running CLI with a personal Chrome instance
 
 You can use Index with personal Chrome browser instance instead of launching a new browser. Main advantage is that all your existing logged-in sessions will be available.
 
 ```bash
 
-
 # Basic usage with default Chrome path
 index run --local-chrome
 ```
 
-
-
 ## Use Index via API
 
 The easiest way to use Index in production is with [serverless API](https://docs.lmnr.ai/index-agent/api/getting-started). Index API manages remote browser sessions, agent infrastructure and [browser observability](https://docs.lmnr.ai/index-agent/api/tracing). To get started, create a project API key in [Laminar](https://lmnr.ai).
-
-
 
 ### Install Laminar
 ```bash
 pip install lmnr
 ```
 
-
-
 ### Use Index via API
 ```python
 from lmnr import Laminar, LaminarClient
 
-
 # Initialize tracing
 Laminar.initialize(project_api_key="your_api_key")
-
-
 
 # Initialize the client
 client = LaminarClient(project_api_key="your_api_key")
@@ -200,9 +171,6 @@ for chunk in client.agent.run(
     print(chunk)
     
 ```
-
-
-
 
 ## Browser agent observability
 
@@ -293,4 +261,3 @@ addopts = "-v -ra -q"
 - static/ (dir, 3 files, ~0 lines)
 - tests/ (dir, 1 files, ~279 lines)
 - uv.lock (~1665 lines)
-

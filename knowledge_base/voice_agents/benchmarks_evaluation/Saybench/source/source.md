@@ -120,7 +120,6 @@ The other modes work the same way: `saybench stream|llm|s2s|tts -providers/-targ
 
 MIT — see [LICENSE](LICENSE).
 
-
 ## go.mod
 
 ```
@@ -149,4 +148,3 @@ require github.com/coder/websocket v1.8.15
 - README.md (~107 lines)
 - ROADMAP.md (~71 lines)
 - SECURITY.md (~20 lines)
-

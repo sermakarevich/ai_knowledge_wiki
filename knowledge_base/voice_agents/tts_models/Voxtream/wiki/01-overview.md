@@ -103,7 +103,6 @@ from voxtream.utils.generator import (
 )
 from voxtream.generator import SpeechGenerator, SpeechGeneratorConfig
 
-
 set_seed()
 with open('configs/generator.json') as f:
     config = SpeechGeneratorConfig(**json.load(f))
@@ -113,8 +112,6 @@ with open('configs/speaking_rate.json') as f:
 
 speech_generator = SpeechGenerator(config, spk_rate_config)
 
-
-
 # Output streaming, no speaking rate control
 speech_stream = speech_generator.generate_stream(
     prompt_audio_path=Path('assets/audio/english_male.wav'),
@@ -123,8 +120,6 @@ speech_stream = speech_generator.generate_stream(
 
 audio_frames = [audio_frame for audio_frame, _ in speech_stream]
 sf.write('output_stream.wav', np.concatenate(audio_frames), config.mimi_sr)
-
-
 
 # Full streaming & fixed speaking rate control (2 syllables per second)
 speech_stream = speech_generator.generate_stream(

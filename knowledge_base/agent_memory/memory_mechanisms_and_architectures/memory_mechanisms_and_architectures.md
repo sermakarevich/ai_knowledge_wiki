@@ -13,8 +13,7 @@ Part of [[../agent_memory|agent_memory]] — How memory works: timing, collabora
 - [[ZeroMem/summary]] — Eliminates all LLM calls from memory operations via non-generative entity-context graph + four-level temporal hierarchy over raw traces; beats GAM by ~5 F1 with zero memory-operation tokens.
 - [[MemoryIntelligenceAgent/summary]] — Manager-Planner-Executor architecture with bidirectional memory (parametric + non-parametric); +5.5-7.5 points on 11 benchmarks.
 
-<!-- no overview entry yet -->
-- [[AutoMem/summary]]
-- [[JustInTimeMemory/summary]]
-- [[NapMem/summary]]
-- [[NeuralProceduralMemory/summary]]
+- [[AutoMem/summary]] — Treats file-system memory operations as a trainable skill with scaffold optimization plus a memory-specialist adapter, lifting progression 2–4x on BALROG games.
+- [[JustInTimeMemory/summary]] — Stores raw trajectories and curates task-conditioned briefings at read time with a trained curator, gaining 16.2, 16.3, and 3.9 points on ALFWorld, WebShop, and tau-bench.
+- [[NapMem/summary]] — Navigates a four-level memory pyramid with five explicit memory tools under a trained 9B policy, beating Mem0, Zep, and MemoryOS variants on persona benchmarks.
+- [[NeuralProceduralMemory/summary]] — Encodes procedural memory as training-free activation steering vectors distilled from contrastive trajectory pairs, matching textual baselines and combining best with them.

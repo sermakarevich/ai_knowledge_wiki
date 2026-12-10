@@ -149,7 +149,6 @@ We welcome community contributions! Please refer to
 
 NeMo Speech is licensed under the [Apache License 2.0](https://github.com/NVIDIA-NeMo/Speech/blob/main/LICENSE).
 
-
 ## pyproject.toml
 
 ```
@@ -500,7 +499,6 @@ spec = importlib.util.spec_from_file_location('package_info', 'nemo/package_info
 package_info = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(package_info)
 
-
 __contact_emails__ = package_info.__contact_emails__
 __contact_names__ = package_info.__contact_names__
 __description__ = package_info.__description__
@@ -512,16 +510,13 @@ __package_name__ = package_info.__package_name__
 __repository_url__ = package_info.__repository_url__
 __version__ = package_info.__version__
 
-
 with open("README.md", "r", encoding='utf-8') as fh:
     long_description = fh.read()
     long_description_content_type = "text/markdown"
 
-
 ###############################################################################
 #                            Code style checkers                              #
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% #
-
 
 class StyleCommand(distutils_cmd.Command):
     __ISORT_BASE = 'isort'
@@ -587,7 +582,6 @@ class StyleCommand(distutils_cmd.Command):
 
     def finalize_options(self):
         pass
-
 
 ###############################################################################
 
@@ -699,4 +693,3 @@ setuptools.setup(
 - tools/ (dir, 83 files, ~21009 lines)
 - tutorials/ (dir, 87 files, ~53899 lines)
 - uv.lock (~17299 lines)
-

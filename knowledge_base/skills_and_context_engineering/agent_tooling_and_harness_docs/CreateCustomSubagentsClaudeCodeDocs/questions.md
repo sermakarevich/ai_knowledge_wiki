@@ -66,4 +66,3 @@ review_count: 0
 ### Q15. Evaluation: A teammate wants a subagent for a quick back-and-forth refactoring where each step depends on the last. Would you recommend it?
 > [!tip]- Answer
 > No. Iterative, shared-context or latency-sensitive work fits the main conversation better; subagents suit verbose output, enforced tool restrictions and self-contained tasks returning a summary. If side context is needed, a fork or `/btw` is lighter than a fresh subagent. Also see the limits on nesting and concurrency. See [[wiki/07-skills-vs-subagents-and-patterns|Skills vs Subagents and Limits]].
-

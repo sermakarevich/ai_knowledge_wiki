@@ -12,5 +12,4 @@ Part of [[../llm_theory_and_multimodal|llm_theory_and_multimodal]] — The engin
 -HowTransformersLearnToPlanViaMultiTokenPrediction/summary]] — Multi-token prediction enables goal-first reverse reasoning; 87% on 3-SAT vs. 10% for NTP.
 -SparserFasterLighterLLMs/summary]] — Unstructured >99% sparsity in FFN layers via mild L1 + ReLU, converted to real speedups with custom TwELL sparse GPU kernels; 20.5% inference and 21.9% training speedup at 2B params, no accuracy loss.
 
-<!-- no overview entry yet -->
-- [[LanguageModelsNeedSleep/summary]]
+- [[LanguageModelsNeedSleep/summary]] — Adds offline recurrent sleep passes that consolidate evicted context into fast weights, improving deep multi-hop and math reasoning while keeping single-pass wake latency.

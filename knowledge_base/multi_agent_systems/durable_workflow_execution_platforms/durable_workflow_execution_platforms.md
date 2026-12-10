@@ -30,6 +30,5 @@ Part of [[../multi_agent_systems|multi_agent_systems]] — The durable substrate
 - [[Temporal/summary]] — Durable execution server running event-sourced workflows with automatic retries, sharded history, and partitioned task dispatch.
 - [[TriggerDev/summary]] — Open-source TypeScript platform for durable long-running tasks with retries, queues, observability, and elastic scaling for AI workflows.
 
-<!-- no overview entry yet -->
-- [[Orkes/summary]]
-- [[OrkesConductor/summary]]
+- [[Orkes/summary]] — Presents a commercial Conductor-based operating system embedding agents into durable auditable workflows; claims 1B+ executions/day and 99.99% availability.
+- [[OrkesConductor/summary]] — Details a durable engine persisting state after every task with poll-based workers, versioned graphs, switch/fork/human operators, saga compensation, and per-task retries and timeouts.

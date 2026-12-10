@@ -20,9 +20,6 @@ Topic: skills_and_context_engineering
 
                                         Abstract                                                                     These packages can capture domain workflows, project-specific
 
-
-
-
 arXiv:2610.08875v2 [cs.AI] 8 Oct 2026
                                         Agent Skills package procedural guidance and resources for reuse,            rules, or review checklists, giving agents concrete guidance for car-
                                         but a relevant Skill does not necessarily improve task performance.          rying out tasks [2]. Developers can version, share, and adapt the in-
@@ -72,7 +69,6 @@ arXiv:2610.08875v2 [cs.AI] 8 Oct 2026
                                         ∗ Corresponding author.                                                      in what agents actually do. Agents may skip instructions, adapt
                                                                                                                  1
                                                                                                                                           Cheng et al.
-
 
 procedures, or supply missing operations, so execution traces and fi-         support improves selection among relevant candidates (Finding 2b).
 nal artifacts are needed to identify the guidance used and execution          Reranking the same candidates raises first-choice pass rates by 4.35–
@@ -134,7 +130,6 @@ choice in 23.19% of task–configuration groups. Assessing operation
                                                                           2
 An Empirical Study of Agent Skills’ Downstream Utility
 
-
 action exemplified by ReAct [23]. An agent harness manages con-                  formats for deployment across frameworks [39]. Such represen-
 text, tool calls, and execution control. SWE-agent and OpenHands                 tations provide a basis for extracting comparable operations and
 investigate agent interface design and general-purpose software                  constraints from natural-language content. We adopt this opera-
@@ -195,8 +190,6 @@ representation to separate Skill semantics from platform-specific               
                                                                              3
                                                                                                                                                                                                            Cheng et al.
 
-
-
      1 Corpus Construction                                                    2 Controlled Execution                                                3 Utility Evidence
 
                  SkillsBench
@@ -211,7 +204,6 @@ representation to separate Skill semantics from platform-specific               
 
     Tasks     Env     Verifiers       124,425 Records -> 37,596 Skills              3 Runs per condition · Fresh environment                                               Comparative Analysis
                                                                                                                                                         Evidence                                     Usage Patterns
-
 
     RQ1: Utility across Configurations                           RQ2: Utility Differences among Skills                                                   RQ3: Effects of Multi-Skill Organization
     87 Tasks · 9 Configurations                                   23 Single-skill tasks · 3 Configurations                                                41 Tasks · ≥ 3 Skills · 3 Configurations
@@ -232,7 +224,6 @@ representation to separate Skill semantics from platform-specific               
                                   Qwen + OpenCode                                            Pattern            Author Review      Practices Findings            Review &
                                                                          Evidence                                                                                                          Coordination Findings
                                                                                            Development                                                        Execution Analysis
-
 
                                                     Figure 1: Overview of the empirical study on Agent Skill utility.
 
@@ -272,7 +263,6 @@ configurations for subsequent analyses; RQ2 compares alternative                
 Skills for the same task to derive content design insights; and RQ3                                               of supplied Skills. These tasks include 232 benchmark-supplied
                                                                                                             4
 An Empirical Study of Agent Skills’ Downstream Utility
-
 
 Skills, which we refer to as Benchmark Skills. We select task subsets           configuration includes Benchmark-Skill and No-Skill conditions;
 according to each RQ’s comparison objective. RQ1 uses all 87 tasks              for a given task, the Benchmark-Skill condition provides the same
@@ -340,7 +330,6 @@ nesses and evaluate all nine configurations on the 87 tasks. Each               
                                                                             5
                                                                                                                                               Cheng et al.
 
-
 are aggregated across tasks by relevance rank M1–M5 to examine                  We rerank the five marketplace candidates by descending score
 how relevance rankings relate to observed utility. We also compare              as MR1–MR5 and reuse execution results to aggregate pass rates
 candidate pass rates within each task and configuration, providing              by rank. Within each configuration, reranking gain is the mean
@@ -405,7 +394,6 @@ Conflicting judgments for candidate Skill 𝑠. The score is                    
 
                                                                             6
 An Empirical Study of Agent Skills’ Downstream Utility
-
 
 3.6     RQ3: Effects of Multi-Skill Organization on                         Table 3: Pass rates and gains over No-Skill across model–
         Utility                                                             harness configurations. Bold values indicate the highest
@@ -487,8 +475,6 @@ age points larger than Qwen’s. Under OpenCode, GPT and Qwen
                                                                         7
                                                                                                                                             Cheng et al.
 
-
-
         GPT + Codex                                                                                                                         +100
     GPT + OpenClaw
     GPT + OpenCode
@@ -547,7 +533,6 @@ first choice.                                                               set,
                                                                             identifying Skills with higher downstream utility.
                                                                         8
 An Empirical Study of Agent Skills’ Downstream Utility
-
 
    Atomic operation matching distinguishes the specific support               Table 6: Five-stage Skill authoring framework with 17 prac-
 candidates provide and the prerequisites for using it. The score in           tices.
@@ -638,8 +623,6 @@ ing multiple steps, it should explain how intermediate data or states
                                                                           9
                                                                                                                                           Cheng et al.
 
-
-
   Finding 2c: Skill authoring for utility links executable                      Table 7: Pass rates (%) under alternative organizations of the
   procedures to recovery and checks on the final deliver-                       same Skill set.
   able. The identified practices emphasize rechecking results after
@@ -701,11 +684,7 @@ both cross-Skill result transfer and correction before delivery.                
                                                                            10
 An Empirical Study of Agent Skills’ Downstream Utility
 
-
-
-
                                                  Figure 3: Pass rates by the number of supplied Skills.
-
 
 tasks and configurations used for validation would further help                 6    Threats to Validity
 users judge whether reported gains apply to their setting and decide            Construct Validity. We use the original task verifiers to compare
@@ -749,7 +728,6 @@ its additional execution and maintenance cost.                                  
                                                                                 other configurations requires further study.
                                                                            11
                                                                                                                                                                          Cheng et al.
-
 
 Conclusion Validity. We repeat each condition three times, aver-                                [9] Tingxu Han, Yi Zhang, Wei Song, Chunrong Fang, Zhenyu Chen, and Youcheng
 age outcomes within each task, and then average equally across                                      Sun. 2026. Do Agent Skills Actually Help in Real-World Software Engineering.
@@ -832,7 +810,6 @@ References                                                                      
                                                                                           12
 An Empirical Study of Agent Skills’ Downstream Utility
 
-
 [34] Zora Zhiruo Wang, Jiayuan Mao, Daniel Fried, and Graham Neubig. 2025. Agent                     //openreview.net/forum?id=uQ2FUoFjnF
      Workflow Memory. In Forty-second International Conference on Machine Learning.             [58] Zhaoyang Liu, Zeqiang Lai, Zhangwei Gao, Erfei Cui, Ziheng Li, Xizhou Zhu,
      https://openreview.net/forum?id=NTAhi2JEEE                                                      Lewei Lu, Qifeng Chen, Yu Qiao, Jifeng Dai, et al. 2024. Controlllm: Augment
@@ -912,4 +889,3 @@ References                                                                      
      Kurt Keutzer, and Amir Gholami. 2024. An LLM Compiler for Parallel Function
      Calling. In Forty-first International Conference on Machine Learning. https:
                                                                                            13
-

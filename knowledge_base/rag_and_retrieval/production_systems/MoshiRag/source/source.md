@@ -50,7 +50,6 @@ width="650px"></p>
 <img src="./streams.png" alt="Text and audio token streams of the inputs and outputs of MoshiRAG. Front-end Moshi receives at all time its previous step token predictions and the user speech tokens. When the retrieval result is ready, its representation is summed with the embeddings from other token streams and ingested over a number of time steps."
 width="650px"></p>
 
-
 ## Models
 
 We release the MoshiRAG model fine-tuned on a female synthetic voice (Moshika). Here is the list of associated HuggingFace repos of the model in different formats.
@@ -197,7 +196,6 @@ python -m moshi.moshi.run_inference \
   --max-consecutive-silence-frames 40
 ```
 
-
 ## Rust implementation
 
 In order to run the Rust inference server, set up environment variables `LLM_BASE_URL`, `LLM_API_KEY`, and `LLM_MODEL_NAME`, and use the following command from within the `rust` dire
@@ -226,4 +224,3 @@ In order to run the Rust inference server, set up environment variables `LLM_BAS
 - scripts/ (dir, 23 files, ~3035 lines)
 - streams.png (~0 lines)
 - swarm-config.yaml (~148 lines)
-

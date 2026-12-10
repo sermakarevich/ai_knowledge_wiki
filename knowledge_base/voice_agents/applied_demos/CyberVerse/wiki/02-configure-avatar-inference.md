@@ -30,7 +30,6 @@ Credentials in `config/env`:
 BAIDU_XILING_APP_ID="your-app-id"
 BAIDU_XILING_APP_KEY="your-app-key"
 
-
 # Optional when the figure needs a fixed camera.
 BAIDU_XILING_CAMERA_ID="0"
 ```
@@ -46,7 +45,6 @@ Build wheel:
 git clone https://github.com/NVIDIA/cutlass.git
 git clone https://github.com/ModelTC/LightX2V.git
 cd LightX2V/lightx2v_kernel
-
 
 # Replace /path/to/cutlass with the absolute path to your cutlass clone.
 MAX_JOBS=$(nproc) && CMAKE_BUILD_PARALLEL_LEVEL=$(nproc) \

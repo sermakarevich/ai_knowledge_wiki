@@ -20,7 +20,6 @@ Topic: rag_and_retrieval
                                                             5
                                                               Facebook AI Research 6 CIFAR Azrieli Global Scholar
 
-
                                                                Abstract                                          Input: Document
                                                                                                                                                                  Output: Predicted Query
                                                                                                              Researchers are finding
@@ -31,9 +30,6 @@ Topic: rag_and_retrieval
                                                                                                                                                                    lower blood sugar?
                                                                                                              daily...
                                              tiveness of a search engine is to expand docu-
-
-
-
 
 arXiv:1904.08375v2 [cs.IR] 25 Sep 2019
                                              ments with terms that are related or represen-
@@ -86,8 +82,6 @@ arXiv:1904.08375v2 [cs.IR] 25 Sep 2019
                                             Despite the potential of neural models to match          complish this with relatively simple models using
                                          documents at the semantic level for improved                existing open-source toolkits, which allows easy
                                          ranking, most scalable search engines use exact             replication of our results. Document expansion
-
-
 
                                                                                                  1
 also presents another major advantage, since the           ity of applying inference over every document in
@@ -146,9 +140,6 @@ and Mitra and Craswell (2019a). However, due
                                                                1
 to the size of most corpora and the impractical-                   http://www.statmt.org/moses/
 
-
-
-
                                                        2
                                                            TREC-CAR              MS MARCO         Retrieval Time
                                                              MAP                  MRR@10            ms/query
@@ -206,9 +197,6 @@ actly as in the BM25 method above.
 tree/master/Ranking                                            scriptions, and so it is not possible to compare our approach
   3
     http://anserini.io/                                        with theirs.
-
-
-
 
                                                            3
  Input Document:    July is the hottest month in Washington DC with an average temperature of 27C (80F) and the coldest
@@ -278,8 +266,6 @@ opment set increased from 85.3 (BM25) to 89.3                   eral approach al
 indeed able to identify these correct answers from              retrieval to indexing.
 the improved candidate pool and bring them to the                  Our implementation is based on integrating
 
-
-
                                                             4
 three open-source toolkits: OpenNMT (Klein                    Miles Efron, Peter Organisciak, and Katrina Fenlon.
 et al., 2017), Anserini, and TensorFlow BERT. The               2012. Improving Retrieval of Short Texts Through
@@ -346,8 +332,6 @@ Laura Dietz, Manisha Verma, Filip Radlinski, and Nick            Information Ret
   Overview. In Proceedings of the Twenty-Sixth Text              cessing, Gerard Salton (Ed.). Prentice-Hall, Engle-
   REtrieval Conference (TREC 2017).                              wood Cliffs, New Jersey, 313–323.
 
-
-
                                                           5
 Rico Sennrich, Barry Haddow, and Alexandra Birch.
   2015. Neural Machine Translation of Rare Words
@@ -392,9 +376,6 @@ Peilin Yang, Hui Fang, and Jimmy Lin. 2018. Anserini:
   Journal of Data and Information Quality 10, 4
   (2018), Article 16.
 
-
-
-
                                                           6
            22                                                             matches) while too many queries introduce noise
                                                                           and reduce the contributions of the original text to
@@ -413,7 +394,6 @@ set of MS MARCO when using different decoding
 methods to produce queries. On the x-axis, we vary
 the number of predicted queries that are appended to
 the original documents.
-
 
 Appendix A              Architecture and Training
                         Details
@@ -451,7 +431,4 @@ observed a peak in the retrieval effectiveness when
 conjecture that this peak occurs because too few
 queries yield insufficient diversity (fewer semantic
 
-
-
                                                                       7
-

@@ -9,12 +9,7 @@ Tool: pdftotext
                                             reproduce the tables and figures in this paper solely for use in journalistic or
                                                                            scholarly works.
 
-
-
                                                                      Attention Is All You Need
-
-
-
 
 arXiv:1706.03762v7 [cs.CL] 2 Aug 2023
                                              Ashish Vaswani∗                Noam Shazeer∗               Niki Parmar∗             Jakob Uszkoreit∗
@@ -27,8 +22,6 @@ arXiv:1706.03762v7 [cs.CL] 2 Aug 2023
 
                                                                                    Illia Polosukhin∗ ‡
                                                                              illia.polosukhin@gmail.com
-
-
 
                                                                                           Abstract
 
@@ -63,7 +56,6 @@ arXiv:1706.03762v7 [cs.CL] 2 Aug 2023
                                             ‡
                                               Work performed while at Google Research.
 
-
                                         31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.
 1   Introduction
 
@@ -89,7 +81,6 @@ relying entirely on an attention mechanism to draw global dependencies between i
 The Transformer allows for significantly more parallelization and can reach a new state of the art in
 translation quality after being trained for as little as twelve hours on eight P100 GPUs.
 
-
 2   Background
 
 The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU
@@ -113,7 +104,6 @@ entirely on self-attention to compute representations of its input and output wi
 aligned RNNs or convolution. In the following sections, we will describe the Transformer, motivate
 self-attention and discuss its advantages over models such as [17, 18] and [9].
 
-
 3   Model Architecture
 
 Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].
@@ -122,10 +112,8 @@ of continuous representations z = (z1 , ..., zn ). Given z, the decoder then gen
 sequence (y1 , ..., ym ) of symbols one element at a time. At each step the model is auto-regressive
 [10], consuming the previously generated symbols as additional input when generating the next.
 
-
                                                    2
                           Figure 1: The Transformer - model architecture.
-
 
 The Transformer follows this overall architecture using stacked self-attention and point-wise, fully
 connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1,
@@ -154,16 +142,11 @@ predictions for position i can depend only on the known outputs at positions les
 An attention function can be described as mapping a query and a set of key-value pairs to an output,
 where the query, keys, values, and output are all vectors. The output is computed as a weighted sum
 
-
                                                   3
            Scaled Dot-Product Attention                                  Multi-Head Attention
 
-
-
-
 Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several
 attention layers running in parallel.
-
 
 of the values, where the weight assigned to each value is computed by a compatibility function of the
 query with the corresponding key.
@@ -194,8 +177,6 @@ dk , the dot products grow large in magnitude, pushing the softmax function into
 extremely small gradients 4 . To counteract this effect, we scale the dot products by √1d .
                                                                                                   k
 
-
-
 3.2.2   Multi-Head Attention
 Instead of performing a single attention function with dmodel -dimensional keys, values and queries,
 we found it beneficial to linearly project the queries, keys and values h times with different, learned
@@ -207,18 +188,14 @@ variables with mean 0 and variance 1. Then their dot product, q · k = di=1
                                                                         P k
                                                                               qi ki , has mean 0 and variance dk .
 
-
                                                         4
 output values. These are concatenated and once again projected, resulting in the final values, as
 depicted in Figure 2.
 Multi-head attention allows the model to jointly attend to information from different representation
 subspaces at different positions. With a single attention head, averaging inhibits this.
 
-
                       MultiHead(Q, K, V ) = Concat(head1 , ..., headh )W O
                                 where headi = Attention(QWiQ , KWiK , V WiV )
-
-
 
 Where the projections are parameter matrices WiQ ∈ Rdmodel ×dk , WiK ∈ Rdmodel ×dk , WiV ∈ Rdmodel ×dv
 and W O ∈ Rhdv ×dmodel .
@@ -265,7 +242,6 @@ mation and softmax function to convert the decoder output to predicted next-toke
 our model, we share the same weight matrix between the two embedding layers and the pre-softmax√
 linear transformation, similar to [30]. In the embedding layers, we multiply those weights by dmodel .
 
-
                                                      5
 Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations
 for different layer types. n is the sequence length, d is the representation dimension, k is the kernel
@@ -278,8 +254,6 @@ size of convolutions and r the size of the neighborhood in restricted self-atten
       Convolutional                      O(k · n · d2 )         O(1)              O(logk (n))
       Self-Attention (restricted)        O(r · n · d)           O(1)               O(n/r)
 
-
-
 3.5    Positional Encoding
 
 Since our model contains no recurrence and no convolution, in order for the model to make use of the
@@ -289,7 +263,6 @@ bottoms of the encoder and decoder stacks. The positional encodings have the sam
 as the embeddings, so that the two can be summed. There are many choices of positional encodings,
 learned and fixed [9].
 In this work, we use sine and cosine functions of different frequencies:
-
 
                                     P E(pos,2i) = sin(pos/100002i/dmodel )
                                 P E(pos,2i+1) = cos(pos/100002i/dmodel )
@@ -323,7 +296,6 @@ As noted in Table 1, a self-attention layer connects all positions with a consta
 executed operations, whereas a recurrent layer requires O(n) sequential operations. In terms of
 computational complexity, self-attention layers are faster than recurrent layers when the sequence
 
-
                                                      6
 length n is smaller than the representation dimensionality d, which is most often the case with
 sentence representations used by state-of-the-art models in machine translations, such as word-piece
@@ -343,7 +315,6 @@ As side benefit, self-attention could yield more interpretable models. We inspec
 from our models and present and discuss examples in the appendix. Not only do individual attention
 heads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic
 and semantic structure of the sentences.
-
 
 5     Training
 
@@ -372,7 +343,6 @@ bottom line of table 3), step time was 1.0 seconds. The big models were trained 
 We used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ϵ = 10−9 . We varied the learning
 rate over the course of training, according to the formula:
 
-
               lrate = d−0.5
                        model · min(step_num
                                            −0.5
@@ -385,7 +355,6 @@ warmup_steps = 4000.
 5.4   Regularization
 
 We employ three types of regularization during training:
-
 
                                                    7
 Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the
@@ -406,8 +375,6 @@ English-to-German and English-to-French newstest2014 tests at a fraction of the 
              Transformer (base model)                  27.3        38.1               3.3 · 1018
              Transformer (big)                          28.4       41.8               2.3 · 1019
 
-
-
 Residual Dropout We apply dropout [33] to the output of each sub-layer, before it is added to the
 sub-layer input and normalized. In addition, we apply dropout to the sums of the embeddings and the
 positional encodings in both the encoder and decoder stacks. For the base model, we use a rate of
@@ -415,7 +382,6 @@ Pdrop = 0.1.
 
 Label Smoothing During training, we employed label smoothing of value ϵls = 0.1 [36]. This
 hurts perplexity, as the model learns to be more unsure, but improves accuracy and BLEU score.
-
 
 6         Results
 
@@ -447,7 +413,6 @@ To evaluate the importance of different components of the Transformer, we varied
 in different ways, measuring the change in performance on English-to-German translation on the
       5
           We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.
-
 
                                                          8
 Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base
@@ -482,8 +447,6 @@ per-word perplexities.
   (E)             positional embedding instead of sinusoids                    4.92    25.7
   big     6     1024 4096 16                        0.3               300K     4.33    26.4       213
 
-
-
 development set, newstest2013. We used beam search as described in the previous section, but no
 checkpoint averaging. We present these results in Table 3.
 In Table 3 rows (A), we vary the number of attention heads and the attention key and value dimensions,
@@ -511,7 +474,6 @@ We performed only a small number of experiments to select the dropout, both atte
 (section 5.4), learning rates and beam size on the Section 22 development set, all other parameters
 remained unchanged from the English-to-German base translation model. During inference, we
 
-
                                                     9
 Table 4: The Transformer generalizes well to English constituency parsing (Results are on Section 23
 of WSJ)
@@ -528,7 +490,6 @@ of WSJ)
                  Transformer (4 layers)              semi-supervised             92.7
                 Luong et al. (2015) [23]                multi-task               93.0
                  Dyer et al. (2016) [8]                 generative               93.3
-
 
 increased the maximum output length to input length + 300. We used a beam size of 21 and α = 0.3
 for both WSJ only and the semi-supervised setting.
@@ -565,7 +526,6 @@ References
      machine translation architectures. CoRR, abs/1703.03906, 2017.
  [4] Jianpeng Cheng, Li Dong, and Mirella Lapata. Long short-term memory-networks for machine
      reading. arXiv preprint arXiv:1601.06733, 2016.
-
 
                                                  10
  [5] Kyunghyun Cho, Bart van Merrienboer, Caglar Gulcehre, Fethi Bougares, Holger Schwenk,
@@ -612,7 +572,6 @@ References
      sequence to sequence learning. arXiv preprint arXiv:1511.06114, 2015.
 [24] Minh-Thang Luong, Hieu Pham, and Christopher D Manning. Effective approaches to attention-
      based neural machine translation. arXiv preprint arXiv:1508.04025, 2015.
-
 
                                                 11
 [25] Mitchell P Marcus, Mary Ann Marcinkiewicz, and Beatrice Santorini. Building a large annotated
@@ -673,12 +632,9 @@ References
      shift-reduce constituent parsing. In Proceedings of the 51st Annual Meeting of the ACL (Volume
      1: Long Papers), pages 434–443. ACL, August 2013.
 
-
                                                 12
 Input-Input       Layer5
 Attention Visualizations
-
-
 
                                          American
                                                                                               registration
@@ -697,9 +653,6 @@ Attention Visualizations
         in                                                                                                                                        <pad>
   It
   is    this             majority   of                 new                   2009    the                                 difficult    .           <pad>
-
-
-
 
    It                                                                                                                                 .
                             that                                                                                                          <EOS>
@@ -721,15 +674,10 @@ Attention Visualizations
                          majority                                                                                         difficult
                                          governments
 
-
-
 Figure 3: An example of the attention mechanism following long-distance dependencies in the
 encoder self-attention in layer 5 of 6. Many of the attention heads attend to a distant dependency of
 the verb ‘making’, completing the phrase ‘making...more difficult’. Attentions here shown only for
 the word ‘making’. Different colors represent different heads. Best viewed in color.
-
-
-
 
                                                                               13
                                                                                                                     The      The                     The            The
@@ -740,7 +688,6 @@ the word ‘making’. Different colors represent different heads. Best viewed i
                                                                                                                  perfect     perfect          perfect               perfect
                                                                                                                        ,     ,                      ,               ,
      Figure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top:
-
 
                                                                                                                      but     but                  but               but
                                                                                                                       its    its                          its       its
@@ -756,7 +703,6 @@ the word ‘making’. Different colors represent different heads. Best viewed i
                                                                                                                        is    is                       is            is
                                                                                                                     what     what                  what             what
      Full attentions for head 5. Bottom: Isolated attentions from just the word ‘its’ for attention heads 5
-
 
                                                                                                                      we      we                        we           we
                                                                                                                      are     are                       are          are
@@ -778,7 +724,6 @@ the word ‘making’. Different colors represent different heads. Best viewed i
                                                                                                                     ,     ,                      ,              ,
      Figure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the
 
-
                                                                                                                   but     but                  but              but
                                                                                                                    its    its                          its      its
                                                                                                            application    application   application             application
@@ -793,7 +738,6 @@ the word ‘making’. Different colors represent different heads. Best viewed i
                                                                                                                  what     what                  what            what
      sentence. We give two such examples above, from two different heads from the encoder self-attention
 
-
                                                                                                                   we      we                        we          we
                                                                                                                   are     are                       are         are
                                                                                                               missing     missing          missing              missing
@@ -805,4 +749,3 @@ the word ‘making’. Different colors represent different heads. Best viewed i
                                                                                                               <EOS>       <EOS>            <EOS>                <EOS>
                                                                                                                <pad>      <pad>             <pad>               <pad>
      at layer 5 of 6. The heads clearly learned to perform different tasks.
-

@@ -17,9 +17,6 @@ Topic: graph_rag
                                         tensions (GraphRAG) are effective paradigms for improving large                                 ACM Reference Format:
                                         language model (LLM) reasoning by grounding generation in ex-                                   Dongzhe Fan, Zheyi Xue, Siyuan Liu, and Qiaoyu Tan. 2018. Do We Still
 
-
-
-
 arXiv:2604.09666v1 [cs.IR] 1 Apr 2026
                                         ternal knowledge. However, most existing RAG and GraphRAG                                       Need GraphRAG? Benchmarking RAG and GraphRAG for Agentic Search
                                         systems operate under static or one-shot retrieval, where a fixed                               Systems. In Proceedings of Make sure to enter the correct conference title from
@@ -88,7 +85,6 @@ arXiv:2604.09666v1 [cs.IR] 1 Apr 2026
                                         https://doi.org/XXXXXXX.XXXXXXX                                                                 to the LLM in a single pass. This assumption limits the ability of
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY                                                                             Trovato et al.
 
-
 retrieval to adapt to intermediate reasoning states during inference.        five representative GraphRAG methods. This allows us to study
 In parallel, agentic search systems [14, 21, 22, 25, 27, 36] have re-        how different forms of retrieval structure interact with agen-
 cently emerged as a powerful alternative, shifting retrieval from            tic control across inference paradigms, rather than evaluating
@@ -147,7 +143,6 @@ contributions are as follows:                                              a rel
    both training-free agentic search methods and reinforcement-            them into the reasoning process. GraphSearch [22] enables iter-
    learning–optimized agentic systems on top of vanilla RAG and            ative multi-step retrieval by jointly querying textual chunks and
 Do We Still Need GraphRAG? Benchmarking RAG and GraphRAG for Agentic Search Systems                       Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
-
 
 GraphRAG for complex multi-hop reasoning. Besides the training-                 We first formalize a general agentic search abstraction and its in-
 free approaches, recent work also explores train-based methods.                 teraction with retrieval backends in Section 4.1. We then describe
@@ -212,7 +207,6 @@ across agentic inference paradigms under standardized settings.                 
 An overview of the RAGSearch framework is shown in Figure 2.                     trol to guide multi-round retrieval and reasoning during inference.
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY                                                                                                                            Trovato et al.
 
-
                                       Tree-based                       KG-based                        HyperGraph                                 Tri-Graph
                                                    GraphRAG
            GraphRAG Types                              Edge et al.                HippoRAG2
@@ -220,9 +214,6 @@ An overview of the RAGSearch framework is shown in Figure 2.                    
                                                                                                                       HyperGraphRAG                                LinearRAG
                                                        RAPTOR                                                            Luo et al.                                 Wang et al.
                                                        Sarthi et al.
-
-
-
 
              GraphRAG                  2024.04                         2025.02                          2025.03                                   2025.10
 
@@ -261,11 +252,9 @@ An overview of the RAGSearch framework is shown in Figure 2.                    
                                                                 Training-free Paradigm
                       General Search                                                                      Agentic Search
 
-
 Figure 2: Overview of the RAGSearch benchmark. RAGSearch models agentic search as an LLM agent interacting with inter-
 changeable retrieval backends (dense RAG or GraphRAG) through a unified interface, and benchmarks both training-free
 agentic search and RL-based agentic search under standardized protocols.
-
 
 Concretely, contemporary training-free agentic search systems of-                                        of the original question:
 ten fall into two representative paradigms: (i) reasoning-driven
@@ -311,7 +300,6 @@ Query → Docomposition → Search → Verification → Answer                  
 the agent may decompose the original question into a sequence of                                         cannot adapt their retrieval strategies to specific task distributions
 sub-queries, each representing a smaller and tractable component                                         or reasoning patterns. This limitation motivates learning the agent’s
 Do We Still Need GraphRAG? Benchmarking RAG and GraphRAG for Agentic Search Systems                 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
-
 
 control policy from domain-specific data, enabling retrieval and                 backends and interaction protocol remain unchanged; only the
 reasoning behaviors to be adapted to the target task.                            agent’s policy is optimized using domain-specific supervision. This
@@ -391,7 +379,6 @@ be viewed as learning an adaptive control policy within the same                
 agentic framework introduced in Sections 4.1 and 4.2. The retrieval             GraphRAG remains necessary under agentic inference, we adopt
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY                                                                                                  Trovato et al.
 
-
 Table 1: Overall Contain Exact Match (EM) for single-shot inference, training-free agentic systems, and RL-based agentic
 systems. ♠ denotes the best result among the five GraphRAG variants. ↑ and ↓ indicate, for the same method, the performance
 difference between graph-based and dense-retrieval-based RAG;† denotes the in-domain dataset, and ★ denotes the cross-domain
@@ -411,7 +398,6 @@ dataset.
                              Search-R1-7B                       48.72            33.10            63.96            35.76           33.56           14.42
         RL-based
                              Graph-R1-7B♠                   46.71 (↓ 2.01)   36.23 (↑ 3.13)   66.21 (↑ 2.25)   53.42 (↑ 17.66) 66.25 (↑ 32.69) 40.82 (↑ 26.40)
-
 
 four representative agentic search systems: two training-free ap-                HotpotQA, 2Wiki, and Musique. This stark contrast indicates that
 proaches, Search-o1 [21] and GraphSearch [34], and two RL-based                  explicit graph-structured representations are particularly beneficial
@@ -464,7 +450,6 @@ contrast, GraphRAG substantially outperforms dense retrieval on                 
 multi-hop QA, delivering an average improvement of +27.23 across                 troduces implicit structural cues through iterative retrieval and
 Do We Still Need GraphRAG? Benchmarking RAG and GraphRAG for Agentic Search Systems                  Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
 
-
 Table 2: Overall Contain EM results of training-free agentic systems across different retriever backends.     and     indicate
 the best and second-best results within each method, respectively.      means dense-RAG,        means tree-based GraphRAG,
 means entity graph based GraphRAG, means hypergraph based GraphRAG and means tri-graph based GraphRAG. Avg.
@@ -487,7 +472,6 @@ Rank is computed within each method (lower is better).
                       LinearRAG             52.12         44.77         68.52           4.00       41.65         70.26          49.35           4.33
                       RAPTOR                53.80         42.38         68.56           4.33       40.14         71.24          55.26           3.33
                       GraphRAG              52.78         43.60         69.64           3.67       42.25         72.41          46.73           3.67
-
 
 reasoning, partially mitigating the absence of explicit graph struc-             5.4     RL-based Search Agent (RQ3)
 ture in dense RAG. However, consistent with Observations 1–3,                    We evaluate how policy learning via reinforcement learning inter-
@@ -529,7 +513,6 @@ tinues to be a strong and practical choice for general QA within
 training-free agentic workflows.
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY                                                                                           Trovato et al.
 
-
                                                   Table 3: Sensitivity Analysis on agentic systems
 
                                                                HotpotQA                                 PopQA
@@ -540,13 +523,9 @@ training-free agentic workflows.
                           Search-R1                      1.82     81.67    34.82±0.95         1.36        77.15          33.15±0.54
                     Graph-R1-HippoRAG2                   1.71     83.50    53.71±0.18         1.38        78.61          36.13±0.32
 
-
-
-
       (a) Graph-R1-HypergraphRAG-3B                          (b) Graph-R1-LinearRAG-3B                        (c) Graph-R1-HippoRAG2-3B
 
                                                   Figure 4: The impact of different RL algorithms
-
 
 5.5     Sensitivity Analysis                                                       Table 4: 3B vs 7B on RL-based agentic systems.
 5.5.1 Robust analysis. To answer RQ4, we investigate the robust-
@@ -589,7 +568,6 @@ from 7B to 32B slightly decreases the average gap from 7.80 to              ing 
 implicit structural cues through reasoning, partially compensating          agentic AI systems, and we hope RAGSearch will facilitate further
 for the absence of explicit graph structure.                                research on this emerging design space.
 Do We Still Need GraphRAG? Benchmarking RAG and GraphRAG for Agentic Search Systems                                   Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
-
 
 References                                                                                       Linguistics (Volume 1: Long Papers). 879–893.
  [1] Boyu Chen, Zirui Guo, Zidan Yang, Yuluo Chen, Junze Chen, Zhenghao Liu,                [20] Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin,
@@ -670,12 +648,10 @@ References                                                                      
      Proceedings of the 63rd Annual Meeting of the Association for Computational
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY                                                                                       Trovato et al.
 
-
 [40] Luyao Zhuang, Shengyuan Chen, Yilin Xiao, Huachi Zhou, Yujing Zhang, Hao              multi-hop RAG accuracy and generation quality over tradi-
      Chen, Qinggang Zhang, and Xiao Huang. 2025. LinearRAG: Linear Graph Re-               tional GraphRAG retrieval. Our implementation is based on
      trieval Augmented Generation on Large-scale Corpora. arXiv:2510.10114 [cs.CL]
      https://arxiv.org/abs/2510.10114                                                      https://github.com/DataArcTech/GraphSearch
-
 
 A     Datasets Statistics                                                               Trained Search Agent: These approaches use an RL policy to
 We conduct evaluations on six widely used RAG benchmarks from                        optimize the agent’s search and reasoning behavior, typically adopt-
@@ -734,7 +710,6 @@ ence time. Specifically, we evaluate;
        and structural graphs (relational), consistently improving                          corpora that tackles global, corpus-level questions by (1)
 Do We Still Need GraphRAG? Benchmarking RAG and GraphRAG for Agentic Search Systems                  Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
 
-
                                                               Table 6: Dataset Statistics
 
                                      Dataset          Task           Knowledge Source       #Train   #Dev         #Test
@@ -744,7 +719,6 @@ ence time. Specifically, we evaluate;
                                     HotpotQA      Multi-hop QA            Wiki              90,447   7,405           -
                                      Musique      Multi-hop QA            Wiki              19,938   2,417           -
                                       2Wiki       Multi-hop QA            Wiki              15,000   12,576          -
-
 
        building an entity knowledge graph and precomputing com-                     Prompting Details. For all the instructions above, we input
        munity summaries, then (2) answering queries via summary-                 them as user prompts, not system prompts. For non-reasoning
@@ -800,7 +774,6 @@ G.1.3     Instruction for Open-Domain QA Tasks.
 G.1.4     Additional Notes.
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY                                                                                                                                      Trovato et al.
 
-
                                                                Table 7: Overall F-1 of different systems
 
                                                                                                          General QA                            Multi-Hop QA
@@ -835,8 +808,6 @@ RT is the average retrieval time and CT is the average context length.
             Question                                         "Are the Laleli Mosque and Esma Sultan Mansion located in the same neighborhood?"
          Golden Answer                                                                                    "No"
          qwen2.5-7B-Ins                     Search-o1-Dense                                            Search-R1                                          Graph-R1-HippoRAG2
-
-
 
                                                                                     <think>To answer the question “Are the Laleli
                                                                                      Mosque and Esma Sultan Mansion located in
@@ -879,8 +850,6 @@ RT is the average retrieval time and CT is the average context length.
                                                                                                  <answer> No </answer>
 Do We Still Need GraphRAG? Benchmarking RAG and GraphRAG for Agentic Search Systems           Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
 
-
-
   Instruction for Search-o1
   You are a reasoning assistant with the ability to perform web searches to help you answer the user’s question accurately.
   You have special tools:
@@ -902,12 +871,8 @@ RT is the average retrieval time and CT is the average context length.
   - When done searching, continue your reasoning.
   Question:{question}
 
-
-
                                                         Figure 5: Instruction for Search-o1
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY                                                                             Trovato et al.
-
-
 
   Instruction for Reason-in-Documents
   Task Instruction:
@@ -938,10 +903,7 @@ RT is the average retrieval time and CT is the average context length.
    Now you should analyze each web page and find helpful information based on the current search query “{search_query}” and previous
    reasoning steps.
 
-
-
                                                   Figure 6: Instruction for Reason-in-Documents
-
 
   Instruction for Open-Domain QA Tasks
   Please answer the following question.
@@ -949,11 +911,8 @@ RT is the average retrieval time and CT is the average context length.
   Question:
   {question}
 
-
                                                  Figure 7: Instruction for Open-Domain QA Tasks
 Do We Still Need GraphRAG? Benchmarking RAG and GraphRAG for Agentic Search Systems     Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
-
-
 
   Query Decomposition
   —Role—
@@ -1002,11 +961,8 @@ RT is the average retrieval time and CT is the average context length.
   {query}
   —Output—
 
-
                                                  Figure 8: GraphSearch Query Decomposition
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY                                                                Trovato et al.
-
-
 
   Query Decomposition (Knowledge Graph)
   —Role—
@@ -1060,11 +1016,8 @@ RT is the average retrieval time and CT is the average context length.
   {query}
   —Output—
 
-
                                                 Figure 9: GraphSearch Query Decomposition (KG)
 Do We Still Need GraphRAG? Benchmarking RAG and GraphRAG for Agentic Search Systems       Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
-
-
 
   Evidence Verification
   —Role—
@@ -1090,7 +1043,6 @@ RT is the average retrieval time and CT is the average context length.
   {model_response}
   —Output—
 
-
                                                  Figure 10: GraphSearch Evidence Verification
 
   Deep Answer Generation
@@ -1111,11 +1063,8 @@ RT is the average retrieval time and CT is the average context length.
   {context_data}
   —Output—
 
-
                                               Figure 11: GraphSearch Deep Answer Generation
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY                                                                Trovato et al.
-
-
 
   Query Expansion
   —Role—
@@ -1145,9 +1094,7 @@ RT is the average retrieval time and CT is the average context length.
   {evidence_verification}
   —Output—
 
-
                                                       Figure 12: GraphSearch Query Expansion
-
 
   Search-R1 Instruction
   Answer the given question.
@@ -1159,11 +1106,8 @@ RT is the average retrieval time and CT is the average context length.
   without detailed illustrations. For example, <answer> Beijing </answer>.
   Question: {question}
 
-
                                                           Figure 13: Search-R1 Instruction
 Do We Still Need GraphRAG? Benchmarking RAG and GraphRAG for Agentic Search Systems        Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
-
-
 
   Graph-R1 Instruction
   Answer the given question.
@@ -1188,6 +1132,4 @@ RT is the average retrieval time and CT is the average context length.
   </answer>
   Question: {question}
 
-
                                                          Figure 14: Graph-R1 Instruction
-

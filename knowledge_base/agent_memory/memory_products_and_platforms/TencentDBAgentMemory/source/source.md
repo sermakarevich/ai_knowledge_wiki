@@ -37,8 +37,6 @@ Commit: bd88cc83870bf9e7dbd2ec36aa13608d2295c7f4
    <video src="https://github.com/user-attachments/assets/efb1a808-1f86-4cfe-802c-f7453f7ca938" width="100%" controls autoplay loop muted playsinline></video>
 </td>
 
-
-
 # Installation
 
 Start all three services in one go (`memory-core` + `memory-hub` + `proxy`):
@@ -57,15 +55,11 @@ Complete installation documentation (standalone Memory Hub deployment, Proxy + C
 The MongoDB storage backend is **experimental** (off by default); see
 [INSTALL.md · MongoDB storage backend](./INSTALL.md#optional-mongodb-storage-backend-experimental-off-by-default).
 
-
-
 ### Migrating data from an older version
 
 If you're already on an older release (v1.x / v0.x) and want to bring your existing data over to v2.0.0+, we provide a migration tool:
 
 See [**Data Migration Tool (v2 → v3)**](./MemoryCore/scripts/migrate-v2-to-v3/README.md) for full usage and flags. New installations can skip this.
-
-
 
 ## All Agents Share the Same Memory Server
 
@@ -90,8 +84,6 @@ See [**INSTALL.md**](./INSTALL.md) for the exact configuration steps of each cli
 
 Don't see your favorite Agent? You can try adapting it yourself with the [Generic integration guide](./INSTALL.md#using-proxy-with-other-platforms-generic) — and we'd love a PR adding native support for it. See [**CONTRIBUTING.md**](./CONTRIBUTING.md) to get started.
 
-
-
 # What is TencentDB Agent Memory?
 
 We started from a practical question: **How do you reduce repetitive work when using Agents?**
@@ -104,8 +96,6 @@ Memory here means more than just "remembering conversations." **Any information 
 Existing information → Reusable memory assets → Fewer turns → Less rework → More stable results and higher efficiency
 ```
 
-
-
 ### Let experience accumulate, flow, and pass on to the next Agent
 
 **Memory Hub** for Agent teams closes the loop across the entire experience lifecycle: work produces assets, assets circulate through the team, and new members can load the team's save file on day one.
@@ -113,8 +103,6 @@ Existing information → Reusable memory assets → Fewer turns → Less rework 
 1. **Automatic asset extraction**: Extract Chat Memory and Skills from conversations and tasks; convert documents and code into Wiki and CodeGraph; then manage, review, and route them consistently.
 2. **Portable & multi-Agent compatible**: Memory assets are decoupled from Agent frameworks — they can move across frameworks and be shared and maintained by multiple Agents and team members.
 3. **Cold-start friendly**: Import existing documents, codebases, and Agent conversation sessions. New Agent teams can start from existing experience instead of learning from scratch.
-
-
 
 ### 🧠 A brain that remembers people and context
 
@@ -126,8 +114,6 @@ Existing information → Reusable memory assets → Fewer turns → Less rework 
 
 > "Don't refactor the old auth module — mobile is still using it." — Context this costly shouldn't depend on humans repeating it every time.
 
-
-
 ### ⚡ A Skill library that accumulates expertise
 
 - After completing complex work, Agents can extract and manage reusable Skills from conversations and tool calls, and import them into the context of a designated Agent when needed.
@@ -137,8 +123,6 @@ Existing information → Reusable memory assets → Fewer turns → Less rework 
 <img width="" src="assets/images/skill.png" alt="image.png" />
 
 > Troubleshooting, code review, release checklists — learn it once, and the whole team can use it.
-
-
 
 ### 📖 A knowledge map that reads both docs and code
 
@@ -153,8 +137,6 @@ Existing information → Reusable memory assets → Fewer turns → Less rework 
 
 > Wiki keeps Agents from reading every file list before getting to work. CodeGraph doesn't just tell them "the code is here" — it tells them "changing this might affect those."
 
-
-
 ### 🛡️ A team memory panel controlled by humans
 
 - Create teams and Agents in Memory Hub; review, share, and equip memory assets.
@@ -163,9 +145,6 @@ Existing information → Reusable memory assets → Fewer turns → Less rework 
 - Two role layers: **global System Admin** manages users and teams (creating teams, adding members) and can also use Wiki, CodeGraph, Skill, and other asset management features; **Team-level roles** include Admin (team manager) and Member (regular member), responsible for asset collaboration and access control within a team. Asset ownership is tracked via Owner — the Owner automatically has management permissions for their assets.
 
 <img width="" src="assets/images/asset.png" alt="image.png" />
-
-
-
 
 ## Cold Start: Load the Save File, Then Get to Work
 
@@ -181,8 +160,6 @@ Specifically, these existing assets can be imported directly and processed autom
 
 > Stop retraining every Agent. Give it the save file.
 
-
-
 ## One Play Style: Build a Growing Agent Team for a One-Person Company
 
 Open Memory Hub and create a team:
@@ -197,8 +174,6 @@ Tiny but Serious Inc.
 ```
 
 You're not opening four disconnected chat windows — you're assembling a squad with different roles that can inherit the team's accumulated experience.
-
-
 
 ### Recruit first, then equip
 
@@ -222,8 +197,6 @@ You're not opening four disconnected chat windows — you're assembling a squad 
 Different roles, different loadouts. Less noise — give each Agent the memory assets it actually needs to get work done.
 
 **The company can be tiny. Experience can compound forever.**
-
-
 
 ## Memory Assets, Not a Chat Log Warehouse
 
@@ -264,4 +237,3 @@ RAG answers "what can be found?" Team Memory also answers "who can use it, which
 - ROADMAP.md (~119 lines)
 - ROADMAP_CN.md (~108 lines)
 - sdk/ (dir, 44 files, ~10824 lines)
-

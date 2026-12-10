@@ -71,4 +71,3 @@ review_count: 0
 ### Q16. EVALUATION: Your security team wants full audit visibility, while privacy wants minimal content leaving machines. Which settings would you recommend?
 > [!tip]- Answer
 > Enable telemetry through managed settings, so developers cannot redirect it, and keep the content flags off by default. Turn on `OTEL_LOG_TOOL_DETAILS` only if audits need tool and MCP detail, since it is a separate opt-in. Avoid `OTEL_LOG_RAW_API_BODIES`, which implies consent to full conversations. Add identity via `OTEL_RESOURCE_ATTRIBUTES` for API key or cloud auth, and let the SIEM do alerting. See [[wiki/12-tool-decision-events-and-usage-notes|Privacy]].
-

@@ -14,9 +14,6 @@ Tool: pdftotext
                                          Despite recent advances, efficient and robust turn-taking detec-        trust. As a result, accurately determining whether a user has
                                          tion remains a significant challenge in industrial-grade Voice          genuinely finished their speaking turn—while still maintaining
 
-
-
-
 arXiv:2603.26515v1 [cs.CL] 27 Mar 2026
                                          AI agent deployments. Many existing systems rely solely on              rapid system responsiveness—has become a critical challenge for
                                          acoustic or semantic cues, leading to suboptimal accuracy and           building effective and user-friendly voice AI agents.
@@ -121,7 +118,6 @@ square-root, and exponential—independently assign Hold/Shift            founda
 labels (Hold if stc ≥ st1−c ), and a label is kept only when all        backbone [20, 21], which is particularly effective at extracting
                               Fig. 1: Overall training architecture of the proposed JAL-Turn framework.
 
-
 high-level semantic and linguistic elements. The secondary en-                              Q = LayerNorm(h′l )                      (5)
 coder is a pretrained contrastive predictive coding (CPC) model                           K/V = LayerNorm(h′a )                      (6)
 [22], which emphasizes low-level acoustic regularities via self-
@@ -174,7 +170,6 @@ fixed threshold τ = 0.5.                                                GPT-5.1
      The model is trained end-to-end with the standard binary           APIs, whereas Qwen3-0.6B is fine-tuned on the training data and
 cross-entropy objective over mini-batches, where y ∈ {0, 1}             served with vLLM10 [24] for efficient inference. All LLM-based
 denotes the ground-truth turn label (1 for shift and 0 for hold).       experiments use the same prompt, provided in Appendix ??.
-
 
                           4. EXPERIMENTS
                                                                         4.2.1. Comparison with SLM-based Systems
@@ -234,7 +229,6 @@ used to produce ASR transcripts and the resulting text is then          7 https:
                                 STurn-v2               78.67       62        -        -           27
                                 Easy-Turn              96.33     97.67      91       98          263
                                 JAL-Turn               96.67     93.67      80       92           12
-
 
 Table 2: Performance comparison of audio-only turn-taking de-        detection quality of substantially heavier LLM-based pipelines,
 tection methods on multilingual STurn-v3.                            but also offers an order-of-magnitude lower response latency
@@ -344,7 +338,6 @@ particularly in short-context scenarios.                              cisions. A
 Fig. 3: Temporal-level attribution heatmap of three language (normalized to 0–100%). The upper and lower rows correspond to
 SenseVoice and CPC encoders, respectively. Red dashed lines indicate the boundary between Hold and Shift samples.
 
-
 automatic extraction of reliable turn-taking labels from large-                         6. REFERENCES
 scale real-world corpora. Experiments on multilingual public
 benchmarks and an in-house Japanese customer-service dataset       [1] G. Skantze, “Turn-taking in conversational systems and
@@ -424,4 +417,3 @@ mance.                                                             [2] Y. Pan, Y
 [21] Y. Yang, Y. Pan, J. Yin, et al., “Hybridformer: Improving
      squeezeformer with hybrid attention and nsr mechanism,”
      in ICASSP 2023-2023 IEEE International Conference on
-

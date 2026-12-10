@@ -14,12 +14,7 @@ Topic: coding_agents
                                                                                   † Chalmers University of Technology, Gothenburg, Sweden
                                                                                          ‡ University of Gothenburg, Gothenburg, Sweden
 
-
-
                                             Abstract—Code reviews are a critical yet time-consuming              diagnostic and one exploratory. The first question (RQ1)
-
-
-
 
 arXiv:2505.16339v1 [cs.SE] 22 May 2025
                                          aspect of modern software development, increasingly challenged          focuses on understanding current code review practices within
@@ -438,7 +433,6 @@ findings are not listed.                                                        
     Usage Contexts and                            Describes how interaction with the assistant varied based on review context, including preferences
     Interaction Patterns                          for different modes, alternative usage strategies, and team-specific practices.
 
-
 tionally, interviewees highlighted the potential for AI to detect          stated:
 hidden bugs or vulnerabilities, such as race conditions, de-
 pendency issues, or other subtle defects that human reviewers                 “As I see it, they were quite accurate [...] It was quite
@@ -666,4 +660,3 @@ LLMs can augment the process. By evaluating two interaction             enough?:
 modes (AI-led reviews and on-demand assistance), we found               Methods, vol. 18, no. 1, pp. 59–82, 2006.
 that developers generally value AI-generated summaries and
 contextual clarifications, particularly in large or unfamiliar
-

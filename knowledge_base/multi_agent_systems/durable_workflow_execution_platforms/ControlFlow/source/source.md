@@ -18,8 +18,6 @@ Commit: a7ffb12ff3d9a6fc9781b229b6f231328fc0c328
 
 ![ControlFlow Banner](https://github.com/PrefectHQ/ControlFlow/blob/main/docs/assets/brand/controlflow_banner.png)
 
-
-
 # ControlFlow
 
 **ControlFlow is a Python framework for building agentic AI workflows.**
@@ -29,7 +27,6 @@ ControlFlow provides a structured, developer-focused framework for defining work
 - Create discrete, observable [tasks](https://controlflow.ai/concepts/tasks) for an AI to work on.
 - Assign one or more specialized AI [agents](https://controlflow.ai/concepts/agents) to each task.
 - Combine tasks into a [flow](https://controlflow.ai/concepts/flows) to orchestrate more complex behaviors.
-
 
 ## Example
 
@@ -50,7 +47,6 @@ A spark of thought in silicon's embrace,
 Artificial intelligence finds its place.
 ```
 
-
 ## Why ControlFlow?
 
 ControlFlow addresses the challenges of building AI-powered applications that are both powerful and predictable:
@@ -62,9 +58,6 @@ ControlFlow addresses the challenges of building AI-powered applications that ar
 - 🕹️ [**Multi-Agent Orchestration**](https://controlflow.ai/concepts/flows): Coordinate multiple AI agents within a single workflow or task.
 - 🔍 [**Native Observability**](https://github.com/PrefectHQ/prefect): Monitor and debug your AI workflows with full Prefect 3.0 support.
 - 🔗 **Ecosystem Integration**: Seamlessly work with your existing code, tools, and the broader AI ecosystem.
-
-
-
 
 ## Installation
 
@@ -82,9 +75,6 @@ export OPENAI_API_KEY=your-api-key
 
 To use a different LLM provider, [see the LLM configuration docs](https://controlflow.ai/guides/configure-llms).
 
-
-
-
 ## Workflow Example
 
 Here's a more involved example that showcases user interaction, a multi-step workflow, and structured outputs:
@@ -93,12 +83,10 @@ Here's a more involved example that showcases user interaction, a multi-step wor
 import controlflow as cf
 from pydantic import BaseModel
 
-
 class ResearchProposal(BaseModel):
     title: str
     abstract: str
     key_points: list[str]
-
 
 @cf.flow
 def research_proposal_flow():
@@ -117,7 +105,6 @@ def research_proposal_flow():
     )
     
     return proposal
-
 
 result = research_proposal_flow()
 
@@ -155,8 +142,6 @@ print(result.model_dump_json(indent=2))
 </details>
 
 In this example, ControlFlow is automatically managing a `flow`, or a shared context for a series of tasks. You can switch between standard Python functions and agentic tasks at any time, making it easy to incrementally build out complex workflows. 
-
-
 
 ## Learn More
 
@@ -318,4 +303,3 @@ filterwarnings = [
 - src/ (dir, 81 files, ~9272 lines)
 - tests/ (dir, 42 files, ~3428 lines)
 - uv.lock (~5187 lines)
-

@@ -12,20 +12,12 @@ Research-Target: LongCapHarness: capability-guided auto-harnessing for long-cont
                                                            Microsoft Research Asia                                                 Microsoft Research Asia
                                                            zhangt@microsoft.com                                                   yuhanghe@microsoft.com
 
-
-
                                                                 Abstract                                                                              Llama: Llama-3-8B Qwen: Qwen2.5-3B
                                                                                                                          85
                                                                                                                                      Llama: LongCapHarness
 
-
-
-
                                                                                                     HELMET/RULER Score
                                              Existing methods enhancing an LLM’s long-                                               79.97 | $0.54K                           Llama: NExtLong
-
-
-
 
 arXiv:2611.10463v1 [cs.CL] 7 Nov 2026
                                                                                                                                                                               70.15 | $3.7K
@@ -406,7 +398,6 @@ Llama3-8B                                        8K 79.32 64.01 100.00 59.70 83.
                                 LongCapHarness
 Qwen2.5-3B                                       32K 78.73 63.18 100.00 56.33 76.84 56.28 26.45 94.28
 
-
                                                                                            LongCapHarness        RRSI
 64.18, 9.17, and 39.65 points. With Qwen2.5-3B, it
 outperforms the base model, PolicyLong, and RRSI                                        Llama-3-8B          Qwen2.5-3B
@@ -639,7 +630,6 @@ Tianyu Gao, Alexander Wettig, Howard Yen, and Danqi              demand pricing 
    Linguistics (Volume 1: Long Papers), pages 7376–               and B. Han. 2026. TTHE: Test-time harness evolu-
    7399.                                                          tion. Preprint, arXiv:2607.08124.
 
-
                                                            9
 OpenAI. GPT-5.6 Sol. https://developers.openai.                   • Matching and retrieval. Keyword matching
   com/api/docs/models/gpt-5.6-sol. Accessed                         and lookup of matching records or values sup-
@@ -818,8 +808,6 @@ RULER         ruler_qa_2             15         2,485        2,500
 RULER         ruler_vt                6         2,494        2,500
 Total            34 subtasks           2,192 59,423 61,615
 
-
-
 report the length and subtask breakdowns; the latter
 sums over all five lengths.
 
@@ -828,8 +816,4 @@ Table 9 breaks down the 50 development and 403
 held-out evaluation records across five non-code
 domains, with ten development records per domain.
 
-
-
-
                                                                      12
-

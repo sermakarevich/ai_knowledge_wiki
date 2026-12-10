@@ -13,9 +13,6 @@ Tool: pdftotext
                                                                                                                                      Abstract
                                                      Realtime spoken interaction demands deep reasoning, prompt responses, and ﬂuid
 
-
-
-
 arXiv:2609.14005v2 [cs.SD] 19 Sep 2026
                                                      turn-taking. We present StepAudio 3 Realtime, an audio-language foundation
                                                      model organized around a continuous listen-converse-think-act loop. Deep Percep-
@@ -41,8 +38,6 @@ arXiv:2609.14005v2 [cs.SD] 19 Sep 2026
                                                         Gemini 3.1 Pro                                  67.0     Gemini 3.1 Pro                              83.6      Gemini 3.1 Pro                                                         81.7
                                                                                0                  100                                    65             95                                     65                                       90
 
-
-
                                                  Interactive Intelligence                                                                                                                                             Score (%) · Higher is better ↑
 
                                                    StepAudioChat                                    Dialogue   AA Full-Duplex Bench                    Full Duplex   τ-Voice                                                                 Agentic
@@ -53,9 +48,7 @@ arXiv:2609.14005v2 [cs.SD] 19 Sep 2026
                                                         Kimi K3 (Reasoning)                             77.1     Grok Voice Think Fast 2.0 high              95.1      GPT-Realtime-2.1 High                                                  45.7
                                                                                               0   100                                             90   100                                              0                              100
 
-
                                                  * Realtime mode test.
-
 
                                                  General Text                                                                                                                                                         Score (%) · Higher is better ↑
 
@@ -65,11 +58,7 @@ arXiv:2609.14005v2 [cs.SD] 19 Sep 2026
                                                         Gemini 3 Flash                                  85.9     Gemini 3 Flash                              90.3      Gemini 3 Flash                                                         68.1
                                                                                60                  90                                    0             100                                     0                                       100
 
-
-
-
                                                     StepAudio 3 ASR Max                                                                                                                                     ASR · Error rate (%) · Lower is better ↓
-
 
                                                    LibriSpeech clean                                           WenetSpeech meeting                                   AISHELL-1
                                                         StepAudio 3 ASR Max                             1.18     StepAudio 3 ASR Max                         4.35      StepAudio 3 ASR Max                                                    0.49
@@ -78,15 +67,10 @@ arXiv:2609.14005v2 [cs.SD] 19 Sep 2026
                                                         HY3.0 ASR Preview                               1.38     HY3.0 ASR Preview                           4.12      HY3.0 ASR Preview                                                      1.22
                                                                                0                    4                                    0               6                                     0                                         6
 
-
-
-
                                          Figure 1: Benchmark results for StepAudio 3 ASR Max and StepAudio 3 Realtime (blue), compared with baselines (gray). Lower
                                          is better for ASR error rates, and higher is better elsewhere. Dialogue averages eight dimensions, full duplex reports Overall, and
                                          τ -Voice averages three domains. See Tables 1 and 10.
                                                                                   StepFun-Audio Team
-
-
 
 1 Introduction
 
@@ -114,7 +98,6 @@ understanding benchmarks and achieves the highest reported Overall score on the 
 sis Full-Duplex Bench. The results also identify remaining gaps in multi-turn constraint following
 and retail tool-use tasks. Section 8 presents the protocols and domain-level analysis.
 
-
 2 Realtime Conversational Loop
 
 StepAudio 3 Realtime coordinates listening, speaking, reasoning, and action through an evolving
@@ -131,45 +114,27 @@ This context informs whether to continue listening or speaking, whether to reaso
 whether a request is ready for external action. Newly observed speech and returned tool results can
 change these decisions as the conversation proceeds.
 
-
-
-
                                                  2
                                                                                                                     StepFun-Audio Team
 
-
-
-
         Realtime Conversational Loop
-
-
 
                                     DEEP PERCEPTION
                                     ASR · AUDIO UNDERSTANDING                              SEAMLESS DUPLEX
                                                                                            LISTEN · SPEAK · YIELD
            USER STREAM
 
-
-
-
  LEXICAL · EMOTION · ACOUSTIC CONTEXT                                                                               STREAMING SPEECH
                                                                       STEP-AUDIO 3
                                                                        Realtime
           MODEL STREAM                                              CONVERSATIONAL STATE
 
-
-
-
     SPEECH · OVERLAP · TURN STATE
-
 
                                                                                                THINK WHILE SPEAKING
                                                                                                ADAPTIVE THINKING
                                      STREAMING ACTION                                          MEDUSA MTP
                                      INTENT · TOOL CALL· FEEDBACK
-
-
-
 
 Figure 2: Conversational loop of StepAudio 3 Realtime. User and model speech inform perception and ﬂoor management. Rea-
 soning supports spoken responses and tool use, while returned tool results update the context for subsequent interaction.
@@ -186,7 +151,6 @@ required arguments before execution, then incorporates returned evidence into th
 The user can continue speaking while a task is in progress. This coordination lets external work
 proceed alongside dialogue, as described in Section 7.
 
-
 3 Model Architecture and Foundation Training
 
 3.1 System Architecture
@@ -202,11 +166,8 @@ on acoustic information and textual context. The generator produces streaming mo
                                                                             3
                                                                                                          StepFun-Audio Team
 
-
-
 returns to the model audio stream for subsequent interaction. Section 5 describes conversational-
 ﬂoor management.
-
 
                                                              Text
 
@@ -214,16 +175,9 @@ returns to the model audio stream for subsequent interaction. Section 5 describe
 
          Full-duplex           Audio encoder               Adapter
 
-
-
                                                        User audio stream
 
-
-
                                                       Model audio stream
-
-
-
 
 Figure 3: System architecture of StepAudio 3 Realtime. The LLM decoder receives audio representations through the audio
 encoder and adapter, together with a separate text input. User and model audio form the two full-duplex streams, with generator
@@ -254,13 +208,8 @@ Pretraining mixture. The pretraining mixture increases the proportion of pure te
 the general capabilities of the base language model and support subsequent reasoning and agent
 training.
 
-
-
-
                                                               4
                                                                                  StepFun-Audio Team
-
-
 
 3.3 Midtraining for Realtime Interaction
 
@@ -272,7 +221,6 @@ agent-interaction data. The former broadens coverage of speech, music, environme
 audio-grounded reasoning, while the latter trains the model to carry user intent through planning,
 tool use, and spoken follow-up. Sections 4.2 and 7 describe the corresponding data construction
 and training procedures.
-
 
 4 Deep Perception: Speech Recognition and Audio Understanding
 
@@ -308,10 +256,8 @@ these cases. An LLM expands a knowledge taxonomy to identify categories rich in 
 uncommon characters, abbreviations, and product identiﬁers. We enumerate candidate terms, re-
 move duplicates, and place the terms in natural carrier sentences. These sentences are converted
 
-
                                                 5
                                                                                                             StepFun-Audio Team
-
 
 Table 1: ASR evaluation on standard public benchmarks and ContextASR-Bench (lower is better). English subsets report WER and
 Mandarin subsets report CER. Bold marks the best result in each row, and underlining marks the second-best result. ContextASR-
@@ -364,10 +310,8 @@ Each recording is ﬁrst described and mapped to the capabilities supported by i
    1
        For related model- and data-centric methods, including synthetic speech augmentation for code-switching ASR, see [20].
 
-
                                                                  6
                                                                                                                                             StepFun-Audio Team
-
 
 Table 2: Audio-understanding results on eight benchmarks and their unweighted macro average. Scores use a 0–100 scale (higher
 is better). Bold marks the best result in each row, and underlining marks the second-best result.
@@ -390,24 +334,13 @@ and quality checks. Figure 4 summarizes the construction process.
                    Sampling controls                                              Self-defined sub-capability space
                    what audio is allowed in                                               what may be asked about it
 
-
-
-
                1                              2                             3                              4                          5
-
-
 
                        Sampling                    Description               Capability tagging           Query construction              Labelling
                 duration and language             a caption of what              which aspects              one or more questions     the answers, grounded
                     quotas, dedup                  the clip contains            the clip supports            tailored to each clip         in the audio
 
-
-
-
                               Training example         the clip, the constructed questions, and their grounded answers
-
-
-
 
 Figure 4: Construction pipeline for audio-understanding training examples. Sampling controls select suitable recordings. De-
 scription and capability tagging identify what each clip contains and which aspects it supports. Query construction, multi-model
@@ -431,11 +364,8 @@ margins on MMSU (90.6 versus 83.6) and MMAR (86.5 versus 81.7), gains of 7.0 and
    2
        Related work examines modality-grounded evaluation and staged post-training in omni-modal models [25].
 
-
                                                                                     7
                                                                                                                                               StepFun-Audio Team
-
-
 
 It also leads on Step-Caption and MTalk-Bench, and is close to Gemini 3.1 Pro on MMAU and
 WildSpeech. In contrast, it trails Gemini 3.1 Pro by 17.7 points on AudioMultiChallenge, while
@@ -450,7 +380,6 @@ and MMAR from 74.70 to 84.50. WildSpeech rises from 74.20 to 77.11, while the ma
 across the ambient, paralinguistic, and semantic subsets of MTalk-Bench increases from 88.83 to
 90.84. Despite using roughly one twentieth as many examples, the quality-controlled data yield
 consistent gains, highlighting the importance of data quality over raw SFT volume.
-
 
 5 Seamless Duplex: Conversational Floor Management
 
@@ -473,7 +402,6 @@ state tokens.
                                                                         Streaming                                                              state token
                                                                         audio encoder
 
-
     User audio stream
 
     Model audio stream
@@ -485,18 +413,11 @@ state tokens.
                                    listening:                                listening:                          listening:                                  speaking
       S     a   a     a     a   E no_voice S         a    a     a   a     E user_voice S      a   a   a   a   E user_voice S      a   a       a     a   E transition
 
-
-
 Figure 5: Full-duplex interaction and temporal organization. (A) User speech, model-side speech, and dialogue history jointly
 inform conversational-ﬂoor management. (B) Audio and interaction states are represented along a shared timeline.
 
-
-
-
                                                                                       8
                                                                                     StepFun-Audio Team
-
-
 
 5.1 Streaming Interaction States
 
@@ -549,7 +470,6 @@ and backchannel handling.
                                                  9
                                                                                                                     StepFun-Audio Team
 
-
 Table 3: Full-duplex interaction results on the Artiﬁcial Analysis subset of Full Duplex Bench v1 and v1.5. Scores use a 0–100
 scale (higher is better). Bold marks the best result in each row, and underlining marks the second-best result.
  Capability                   StepAudio 3 Realtime   GPT-realtime-2 (High)   Qwen Audio 3.0 Realtime Plus   Grok Voice Think Fast 2.0 High
@@ -559,7 +479,6 @@ scale (higher is better). Bold marks the best result in each row, and underlinin
  Backchannel Handling                98.0                    86.7                       100.0                            95.0
  Overall                              98.9                   95.3                        98.4                            95.1
 
-
 As shown in Table 3, StepAudio 3 Realtime surpasses the strongest baseline, Qwen Audio 3.0
 Realtime Plus, which scores 98.4 overall. Across individual categories, StepAudio 3 Realtime
 achieves 100.0 on turn taking and 99.0 on user interruption handling, alongside scores of 98.9 on
@@ -568,7 +487,6 @@ The category-level results highlight two complementary aspects of full-duplex in
 ing within-turn pauses while responding at turn completion, and accommodating user interruptions
 while continuing through backchannels. Strong performance across both pairs indicates balanced
 conversational control over when to listen, speak, and yield.
-
 
 6 Conversational Intelligence and Realtime Reasoning
 
@@ -599,13 +517,8 @@ capability deﬁnitions, while unmapped examples identify coverage gaps.
     3
         For complementary evaluation of emotional intelligence in multi-turn spoken dialogue, see Multi-Bench [27].
 
-
-
-
                                                                      10
                                                                                     StepFun-Audio Team
-
-
 
 Within each capability family, we also vary factors such as the source of a constraint, its form of
 expression, and its interaction with other conditions. This exposes combinations including nested
@@ -651,19 +564,12 @@ and target capabilities such as contextual recall, logical reasoning, and instru
 rotation schedule coordinates these choices within topics, extending coverage beyond their global
 marginal distributions.
 
-
-
-
                                                  11
                                                                                                                                              StepFun-Audio Team
-
-
-
 
                                           Persona corpus                                              Capability injection
                                            user personas and                                              optional requirements
                                            interaction styles                                               for the final turn
-
 
               1                       2                                3                              4                              5
                                                                                                                    ?
@@ -672,13 +578,7 @@ marginal distributions.
                   topic-classified        topic, scene, persona,           two models; N−1               the user asks; no                this one answer
                    source points              and turn plan                 turns of context          answer is produced here            is the only target
 
-
-
-
                           Training example       the first N−1 turns as context, the final query, and the labelled response with its reasoning
-
-
-
 
 Figure 6: Construction of multi-turn dialogue training examples through discussion-point selection, case planning, self-play, ﬁnal-
 turn query construction, and labeling.
@@ -713,12 +613,8 @@ Doubao 2.0 Lite leads instruction following and persona and role consistency. Th
 differences show that strong aggregate reasoning does not imply uniformly stronger instruction fol-
 lowing or role consistency.
 
-
-
-
                                                                              12
                                                                                                              StepFun-Audio Team
-
 
 Table 4: Dialogue and reasoning evaluation of StepAudio 3 Realtime in reasoning mode and baseline models. The reasoning-mode
 results isolate the model capability before realtime interaction; the complete realtime system is evaluated separately in Section 8.
@@ -769,15 +665,10 @@ paired judgment provides the primary evidence, with consistency across repeated 
 the coherence between a reasoning trace and the answer it produces, together with a task-type prior,
 informing how conservatively to retain reasoning supervision.
 
-
                                                                 13
                                                                                                                       StepFun-Audio Team
 
-
-
     A Adaptive Thinking routing
-
-
 
                                           Adaptive Thinking                      NO · DIRECT ROUTE             Immediate response
                                           Does this turn need                                                    empty think block
@@ -789,7 +680,6 @@ informing how conservatively to retain reasoning supervision.
                       TIME STEP i                    Current
                                                       Think
 
-
     Formulation                              LLM Decoder
        Brain
                            user context          thought stream              Same                  MTP
@@ -797,18 +687,13 @@ informing how conservatively to retain reasoning supervision.
                                           Previous   Current   Previous    Current              Acceleration
                                            Think      Think    Response   Response
 
-
      Articulation                            LLM Decoder
         Brain
-
 
                              Audio Adapter
         Input Token
         Think Token
         Response Token       Audio Encoder
-
-
-
 
                               Input Audio                                            Streaming Output Audio
 
@@ -835,10 +720,8 @@ Reasoning from 71.89 to 66.80.
 The category rates expose a limitation of the selection policy. Reasoning has a think rate of 59.5%
 despite beneﬁting most from full thinking. Faithfulness has a higher rate of 79.2%, but gains only
 
-
                                                                       14
                                                                                                                StepFun-Audio Team
-
 
 Table 5: Adaptive Thinking ablation on the StepAudioChat dialogue benchmark. Scores are reported in the native percentage-based
 scale. Higher scores are better. Think rates are percentages. Category values average benchmark members equally. The ﬁrst two
@@ -897,7 +780,6 @@ tion Following declines.
                                                                15
                                                                                                              StepFun-Audio Team
 
-
 Table 7: Marginal acceptance rate at each draft position on StepAudioChat under the acceptance-evaluation settings. All conﬁgu-
 rations use a repetition penalty of 1.05. Bold and underlining mark the best and second-best result, respectively, within each head
 column.
@@ -953,7 +835,6 @@ model merging as a low-cost mechanism for combining complementary capabilities, 
                                                                16
                                                                                                                 StepFun-Audio Team
 
-
 Table 8: Capability comparison for four teachers trained with different data compositions and their 3:1:1:1 weighted merge. Results
 cover audio understanding, general text, and dialogue. Domain macro averages give equal weight to the listed rows. Higher is better.
 Bold marks the best result in each row, and underlining marks the second-best result.
@@ -987,7 +868,6 @@ ing that it provides a balanced trade-off rather than uniform improvement over e
 teacher. These measurements evaluate the underlying reasoning model and are separate from the
 system-level evaluations that additionally use the realtime reasoning mechanisms described above.
 
-
 7 Full-Duplex Voice Agent
 
 StepAudio 3 Realtime extends its full-duplex interaction capabilities to tool-grounded task execu-
@@ -1010,7 +890,6 @@ Spoken responses can be extended or explicitly corrected in subsequent segments,
                                                                 17
                                                                                                              StepFun-Audio Team
 
-
 Table 9: Agentic task-completion results on τ -Voice. Scores are task-success rates on a 0–100 scale, with higher values indicating
 better performance. The macro average assigns equal weight to the airline, retail, and telecom domains. Bold marks the best result
 in each row, and underlining marks the second-best result.
@@ -1019,7 +898,6 @@ in each row, and underlining marks the second-best result.
  Retail                    37.7                        49.7                            49.0                         45.6
  Telecom                   70.2                        63.7                            53.5                         29.4
  Macro Average             56.0                        56.5                            54.6                         45.7
-
 
 execution requires sufﬁciently speciﬁed intent and arguments. Before committing to an external
 action, the model is therefore trained to gather missing information through clariﬁcation with the
@@ -1059,11 +937,8 @@ users revise their requests, backchannels, and diverse forms of background noise
 tions require agents to track evolving requests and coordinate spoken interaction with tool use.
 The benchmark covers customer-service tasks in the airline, retail, and telecom domains, with
 
-
                                                                 18
                                                                                     StepFun-Audio Team
-
-
 
 task success determined by whether the ﬁnal database state matches the target state. We report
 task-success rates for each domain and their equally weighted macro average.
@@ -1075,7 +950,6 @@ score of 62.0%. Retail performance leaves room for further improvement, with a s
 compared with 49.7% for Grok. Overall, StepAudio 3 Realtime achieves competitive performance
 on end-to-end task completion, with the highest telecom score among the evaluated models and an
 airline score close to the best reported result.
-
 
 8 Evaluation
 
@@ -1115,8 +989,6 @@ same test audio and scoring procedure. For audio understanding, we use Doubao 2.
 
                                                  19
                                                                                  StepFun-Audio Team
-
-
 
 Gemini 3 Flash [49], and Gemini 3.1 Pro [50]. Dialogue baselines include Doubao 2.0 Lite,
 DeepSeek-V4-Flash [51], and Kimi K3 [52]. General text uses Doubao 2.0 Lite and Gemini 3
@@ -1168,7 +1040,6 @@ cues, ambient sound, and multi-turn audio context. In reasoning mode, StepAudio 
                                                20
                                                                                                                                            StepFun-Audio Team
 
-
 Table 10: Capability evaluation of StepAudio 3 Realtime and domain-speciﬁc baselines. Scores use a 0–100 scale (higher is
 better), with protocols and aggregation speciﬁed in Section 8.3. For Dialogue and Reasoning evaluation, StepAudio 3 Realtime
 uses realtime mode while others use reasoning mode. Bold and underlining mark the best and second-best results in each row.
@@ -1200,7 +1071,6 @@ AA Full-Duplex Bench                             98.9                           
 Agentic (Success ↑)                      StepAudio 3 Realtime           Grok Voice Think Fast 2.0 High   Qwen Audio 3.0 Realtime Plus       GPT-Realtime-2.1 High
 τ -Voice                                         56.0                                56.5                            54.6                             45.7
 
-
 Kimi K3, with particularly competitive results in reasoning, memory, knowledge, conversational
 pragmatics, and persona consistency. In realtime interaction, StepAudio 3 Realtime reaches a 70.41
 macro average on StepAudioChat, comparable to Doubao 2.0 Lite at 70.5 and DeepSeek-V4-Flash
@@ -1215,7 +1085,6 @@ demonstrate solid performance in tool use and text-based capabilities. The model
 τ -Voice, close to the best reported 56.5, and leads HMMT with 86.8, although GPQA Diamond
 and MultiChallenge remain below Gemini 3 Flash.
 
-
 9 Conclusion
 
 StepAudio 3 Realtime brings perception, conversational timing, reasoning, and tool use into a
@@ -1227,12 +1096,8 @@ reasoning, with uneven effects on answer quality. Multi-turn constraint handling
 completion remain areas for improvement. These ﬁndings motivate more effective allocation of
 reasoning effort and more reliable task execution over extended conversations.
 
-
-
                                                                                   21
                                                                                StepFun-Audio Team
-
-
 
 Contributors
 
@@ -1262,7 +1127,6 @@ Zekai Liu,                Zengwei Yao,                Zhaoxin Yuan,          Zhe
 Zhiquan Zhang,            Zhiyue Wu,                  Zichao Li,             Zichao Zhou,
 Ziqi Ren,                 Zixuan Wang,
 
-
 References
 
  [1] Alec Radford, Jong Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey, and Ilya
@@ -1277,13 +1141,8 @@ References
      and Long-Context LLM-Based Speech Recognition. arXiv preprint arXiv:2607.29279, 2026.
      URL https://arxiv.org/abs/2607.29279.
 
-
-
-
                                                  22
                                                                                 StepFun-Audio Team
-
-
 
  [4] Zalán Borsos, Raphaël Marinier, Damien Vincent, Eugene Kharitonov, Olivier Pietquin, Matt
      Shariﬁ, Dominik Roblek, Olivier Teboul, David Grangier, Marco Tagliasacchi, et al. Audiolm:
@@ -1330,8 +1189,6 @@ References
                                               23
                                                                                 StepFun-Audio Team
 
-
-
      preprint arXiv:2604.25719, 2026.
 [16] Bin Lin, Bo Zhao, Boyong Wu, Chao Yan, Chen Wu, Cheng Yi, Chengyuan Yao, Daijiao Liu,
      Fei Tian, Feng Tian, et al. Stepaudio 2.5 technical report. arXiv preprint arXiv:2605.23463,
@@ -1373,11 +1230,8 @@ References
 [27] Yayue Deng, Guoqiang Hu, Haiyang Sun, Xiangyu Zhang, Haoyang Zhang, Fei Tian, Xuerui
      Yang, Gang Yu, and Eng Siong Chng. Multi-bench: A multi-turn interactive benchmark
 
-
                                                24
                                                                                  StepFun-Audio Team
-
-
 
      for assessing emotional intelligence ability of spoken dialogue models.      arXiv preprint
      arXiv:2511.00850, 2025.
@@ -1420,11 +1274,8 @@ References
      reasoning in speech, audio, music, and their mix. Advances in Neural Information Processing
      Systems, 38, 2026.
 
-
                                                25
                                                                                StepFun-Audio Team
-
-
 
 [40] Linhao Zhang, Jian Zhang, Bokai Lei, Chuhan Wu, Aiwei Liu, Wei Jia, and Xiao Zhou.
      Wildspeech-bench: Benchmarking end-to-end speechllms in the wild. arXiv preprint
@@ -1466,19 +1317,12 @@ References
 [54] Alibaba Cloud. Speech-to-Speech Models, n.d. URL https://docs.qwencloud.com/
      developer-guides/speech/s2s-models.
 
-
                                               26
                                                                     StepFun-Audio Team
-
-
 
 [55] SpaceXAI. Introducing Grok Voice Think Fast 2.0, 2026. URL https://x.ai/news/
      grok-voice-think-fast-2.
 [56] OpenAI. GPT-Realtime-2.1, n.d.. URL https://developers.openai.com/api/docs/
      models/gpt-realtime-2.1.
 
-
-
-
                                         27
-

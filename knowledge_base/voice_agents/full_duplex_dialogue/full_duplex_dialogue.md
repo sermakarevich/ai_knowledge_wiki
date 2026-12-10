@@ -24,9 +24,8 @@ Part of [[../voice_agents|voice_agents]] — Talking and listening at once: full
 - [[StepAudio3RealtimeTechnicalReport/summary]] — StepAudio 3 Realtime Technical Report: StepAudio 3 Realtime is like a skilled dinner-party host who can listen, talk, think, and fetch things from the kitchen all at the same time without dropping the conversation. Like…
 - [[VoiceLight/summary]] — Voice-Light: A Full-Duplex Cascaded Voice Agent with Causal Turn-Taking and Speculative Generation: Voice-Light is like a polite but quick-thinking receptionist who keeps listening even while talking, so she can quiet down the moment you start speaking yet only truly yields the floor…
 
-<!-- no overview entry yet -->
-- [[Aether/summary]]
-- [[Stimm/summary]]
-- [[Swar/summary]]
-- [[TurnGuide/summary]]
-- [[XTalk/summary]]
+- [[Aether/summary]] — Demonstrates full-duplex voice on a small consumer GPU by co-scheduling codec plus language model, with VAD barge-in far faster than the ASR path and strong echo cancellation.
+- [[Stimm/summary]] — Pairs a fast voice-agent loop with async supervisor steering, using pre-synthesis buffering to speak early while deeper reasoning continues in parallel.
+- [[Swar/summary]] — Implements an offline CPU full-duplex assistant with progressive transcription, millisecond barge-in cuts, background synthesis, and voiceprint guard filtering self-echo.
+- [[TurnGuide/summary]] — Adds text-planned turn-level interleaving to streaming speech generation, keeping simultaneous output coherent with a released inference demo.
+- [[XTalk/summary]] — Offers a modular full-duplex cascaded speech-LLM-voice framework with parallel paralinguistic encoding and WebSocket serving from browser to edge.

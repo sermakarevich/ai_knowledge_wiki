@@ -212,7 +212,6 @@ pytest
 BSD 2-Clause. Portions adapted from [Pipecat](https://github.com/pipecat-ai/pipecat)
 (Copyright 2024-2026, Daily), under the same license.
 
-
 ## pyproject.toml
 
 ```
@@ -286,4 +285,3 @@ testpaths = ["tests"]
 - README.md (~200 lines)
 - src/ (dir, 2 files, ~396 lines)
 - tests/ (dir, 1 files, ~144 lines)
-

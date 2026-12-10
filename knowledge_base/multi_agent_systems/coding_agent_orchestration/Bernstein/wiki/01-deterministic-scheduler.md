@@ -274,7 +274,6 @@ def _payload_hash(event_type: str, payload: dict[str, Any]) -> str:
     canonical = json.dumps(projected, sort_keys=True, separators=(",", ":"), default=str).encode("utf-8")
     return hashlib.sha256(canonical).hexdigest()
 
-
 def compute_event_hash(*, prev_hash: str, event_type: str, payload_hash: str, index: int) -> str:
     """Return ``event_hash = H(prev_hash, event_type, payload_hash, index)``.
 

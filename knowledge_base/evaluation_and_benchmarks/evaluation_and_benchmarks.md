@@ -21,7 +21,6 @@ Benchmarks, evaluation methodologies, verifiers, and empirical head-to-head comp
 
 - [[../skills_and_context_engineering/skill_effectiveness_benchmarks/SkillsBenchBenchmarkingHowWellAgentSkillsWorkAcrossDiverseTasks/summary]] — First agent skills benchmark across 86 tasks; curated skills +16pp, self-generated give no benefit.
 
-
 ## Tutorials
 
 - [[tutorials/evals/index|evals]] — How to measure whether an LLM app actually works: product evals (error analysis, code-graded checks, LLM-as-judge + human alignment, statistics with error bars, RAG metrics, hallucination detectors, agent evals) and model benchmarks (GSM8K, IFEval, prompt sensitivity), all run locally on one helpdesk app and public human-labeled sets, with every result in one table.

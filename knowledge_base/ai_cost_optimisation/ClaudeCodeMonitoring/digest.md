@@ -58,7 +58,6 @@
 
 **In one sentence:** Setting `OTEL_RESOURCE_ATTRIBUTES` stamps team, department and cost-center labels on every Claude Code metric and event (with strict formatting rules), and the chunk also covers example exporter configurations, telemetry from cloud sessions and Claude Tag, and the standard attributes shared by all metrics and events.
 
-
 - `export OTEL_RESOURCE_ATTRIBUTES="department=engineering,team.id=platform,cost_center=eng-123"` adds custom attributes to all metrics and events, so you can filter by team or department, track costs per cost center, build team dashboards and set team-specific alerts.
 - Claude Code attaches these values to every metric datapoint and event record, and also sends them in the OTLP resource block. Backends that expose datapoint attributes as labels let you group and filter by your custom keys directly.
 - Custom keys never override standard attributes such as `user.id` or `session.id` (the built-in value wins on collision), except for the `vcs.*repository` attributes.
@@ -71,7 +70,6 @@
 ## 6. [[wiki/06-workflow-attributes-and-events|Workflow Attributes, Repository Attributes, Metrics and Event Correlation]]
 
 **In one sentence:** Claude Code's OpenTelemetry output can name workflows, tag data with repository identity (`vcs.*`), export eight metrics (session, lines of code, PRs, commits, cost, tokens, edit decisions, active time) with defined attributes, and correlate events through `prompt.id`, `request_id` and related IDs.
-
 
 - `workflow.name` is the workflow script's `meta.name`, emitted with `workflow.run_id`; built-in names appear verbatim only if the unmodified built-in script runs, while user-authored or edited names become `custom` unless `OTEL_LOG_TOOL_DETAILS=1` is set (requires v2.1.202+).
 - Setting `OTEL_METRICS_INCLUDE_REPOSITORY=true` (v2.1.269+) tags metrics and events with `vcs.repository.url.full`, `vcs.owner.name`, `vcs.repository.name` and `vcs.provider.name`, derived once per session from the origin remote; values are lowercased and credentials, query strings and fragments never appear.

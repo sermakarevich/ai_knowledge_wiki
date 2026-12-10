@@ -30,8 +30,6 @@ Commit: 28a52ce5bb1b0ac0d55fa5f527226b405a174e7b
 
 ---
 
-
-
 ## 🎥 See Hephaestus in Action
 
 <div align="center">
@@ -43,8 +41,6 @@ https://github.com/user-attachments/assets/7b021611-2c09-494b-9da1-2ce05176dc51
 </div>
 
 ---
-
-
 
 ## NEW: Hephaestus Dev
 
@@ -66,8 +62,6 @@ python run_hephaestus_dev.py --path /path/to/project
 
 ---
 
-
-
 ## The Problem I Kept Running Into
 
 I was trying to build a system where AI agents could handle complex software projects. You know the kind: "Build me an authentication system with OAuth, JWT, rate limiting, and comprehensive tests."
@@ -77,8 +71,6 @@ Traditional agentic frameworks can branch and loop, but they have a limitation: 
 But what about discoveries you didn't anticipate? When a testing agent finds an optimization opportunity, a security issue, or a better architectural pattern?
 
 Here's what I tried instead: **Define logical phase types that are needed to solve problems - like "Plan → Implement → Test" - and let agents create tasks in ANY phase based on what they discover.**
-
-
 
 ## What Actually Happened: A Branching Tree That Builds Itself
 
@@ -100,8 +92,6 @@ The workflow just branched itself. Not because you predicted "if optimization fo
 This creates a **branching tree of tasks** that grows based on actual discoveries, not anticipated scenarios.
 
 Let me show you what this looks like in practice:
-
-
 
 ### Example: Building from a PRD
 
@@ -142,8 +132,6 @@ Another agent implements it. Another agent validates it.
 Meanwhile, a different Phase 3 agent is testing the authentication component. Tests fail. So it spawns a **Phase 2 bug fix task**: "Fix auth token expiry validation — current implementation allows expired tokens."
 
 The fix agent implements the solution and spawns **Phase 3 retest**: "Validate auth fixes."
-
-
 
 ### What Just Happened?
 
@@ -188,8 +176,6 @@ graph TB
 <p><em>Dependency graph showing which tickets block others - the workflow structure Hephaestus discovered</em></p>
 </div>
 
-
-
 ## Why This Changes Everything
 
 **Traditional workflows:** Predict every scenario upfront → rigid plan → breaks when reality diverges
@@ -197,8 +183,6 @@ graph TB
 **Hephaestus approach:** Define work types → agents discover → workflow adapts in real-time
 
 The workflow adapts in real-time based on what agents actually discover, not what we predicted upfront.
-
-
 
 ## The Semi-Structured Sweet Spot
 
@@ -234,8 +218,6 @@ And **flexibility where you need it**:
 - Discoveries drive workflow expansion in real-time
 - New work types emerge as agents explore
 
-
-
 ### Prerequisites
 
 - **Python 3.10+**
@@ -245,8 +227,6 @@ And **flexibility where you need it**:
 - **Node.js & npm** - For the frontend UI
 - **Claude Code**, **OpenCode**, **Droid**, or **Codex** - CLI AI tool that agents run inside
 - **API Keys**: OpenAI, OpenRouter, Anthropic (also supports: Azure OpenAI, Google AI Studio - see [LLM Configuration](https://ido-levi.github.io/Hephaestus/docs/getting-started/quick-start#llm-configuration))
-
-
 
 ### Validate Your Setup (macOS)
 
@@ -265,8 +245,6 @@ This script checks:
 - ✅ Python and frontend dependencies
 
 The script provides a color-coded report showing what's set up and what needs attention.
-
-
 
 ### Get Started in 10 Minutes
 
@@ -296,8 +274,6 @@ The guide walks you through:
 - Best practices and advanced features
 
 ---
-
-
 
 ## 🤝 Getting Help
 
@@ -413,4 +389,3 @@ asyncio_mode = "auto"
 - src/ (dir, 95 files, ~34014 lines)
 - tests/ (dir, 73 files, ~23514 lines)
 - website/ (dir, 62 files, ~32704 lines)
-

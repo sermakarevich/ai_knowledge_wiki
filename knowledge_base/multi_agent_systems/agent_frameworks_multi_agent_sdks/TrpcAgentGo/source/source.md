@@ -67,8 +67,6 @@ observable, easy to deploy, and ready to integrate with A2A, AG-UI, and MCP.
 - **Production Observability**: OpenTelemetry tracing, metrics, and Langfuse
   examples
 
-
-
 ## Use Cases
 
 **Perfect for building:**
@@ -79,15 +77,11 @@ observable, easy to deploy, and ready to integrate with A2A, AG-UI, and MCP.
 - **Business Process Automation** - Multi-step workflows with human-in-the-loop capabilities
 - **Research & Knowledge Management** - RAG-powered agents for document analysis and Q&A
 
-
-
 ## Key Features
 
 <table>
 <tr>
 <td width="50%" valign="top">
-
-
 
 ### Multi-Agent Orchestration
 
@@ -105,8 +99,6 @@ parallel := parallelagent.New("concurrent",
 
 </td>
 <td width="50%" valign="top">
-
-
 
 ### Advanced Memory System
 
@@ -129,8 +121,6 @@ runner := runner.NewRunner("app", agent,
 <tr>
 <td valign="top">
 
-
-
 ### Rich Tool Integration
 
 ```go
@@ -146,8 +136,6 @@ mcpTool := mcptool.New(serverConn)
 
 </td>
 <td valign="top">
-
-
 
 ### Production Observability
 
@@ -170,8 +158,6 @@ events, _ := runner.Run(ctx, "user-1", "session-1",
 </tr>
 <tr>
 <td valign="top">
-
-
 
 ### Agent Skills
 
@@ -204,8 +190,6 @@ enabled.
 </td>
 <td valign="top">
 
-
-
 ### Agent Self-Evolution
 
 ```go
@@ -227,8 +211,6 @@ gates, and published back as managed Agent Skills for future turns.
 <tr>
 <td colspan="2" valign="top">
 
-
-
 ### Evaluation & Benchmarks
 
 ```go
@@ -242,13 +224,9 @@ _ = result.OverallStatus
 </tr>
 </table>
 
-
-
 ## Documentation
 
 Ready to dive into tRPC-Agent-Go? Our [documentation](https://trpc-group.github.io/trpc-agent-go/) covers everything from basic concepts to advanced techniques, helping you build powerful AI applications with confidence. Whether you're new to AI agents or an experienced developer, you'll find detailed guides, practical examples, and best practices to accelerate your development journey.
-
-
 
 ### Blog
 
@@ -262,8 +240,6 @@ These blog posts cover the framework overview, core capabilities, and engineerin
 - [A Complete Guide to AI Agent Automated Evaluation Paradigms and Engineering Practice](docs/mkdocs/en/blog/evaluation.md)
 - [A Complete Guide to Automated Prompt Iteration and Engineering Practice for AI Agents](docs/mkdocs/en/blog/promptiter.md)
 
-
-
 ## Quick Start
 
 ![AG-UI report agent demo](docs/mkdocs/assets/gif/agui/report.gif)
@@ -271,15 +247,11 @@ These blog posts cover the framework overview, core capabilities, and engineerin
 The demo above shows a tRPC-Agent-Go service streaming agent events to an
 AG-UI client while the agent plans, calls tools, and updates the interface.
 
-
-
 ### Prerequisites
 
 - Go 1.21 or later
 - LLM provider API key (OpenAI, DeepSeek, etc.)
 - 5 minutes to build your first intelligent agent
-
-
 
 ### Run the Example
 
@@ -287,18 +259,13 @@ AG-UI client while the agent plans, calls tools, and updates the interface.
 
 ```bash
 
-
 # 1. Clone and setup
 git clone https://github.com/trpc-group/trpc-agent-go.git
 cd trpc-agent-go
 
-
-
 # 2. Configure your LLM
 export OPENAI_API_KEY="your-api-key-here"
 export OPENAI_BASE_URL="your-base-url-here"  # Optional
-
-
 
 # 3. Run your first agent!
 cd examples/runner
@@ -313,8 +280,6 @@ go run . -model="gpt-4o-mini" -streaming=true
 - **Multi-turn conversations** with memory
 
 Try asking: "What's the current time? Then calculate 15 \* 23 + 100"
-
-
 
 ### Basic Usage
 
@@ -485,4 +450,3 @@ require (
 - telemetry/ (dir, 40 files, ~8731 lines)
 - test/ (dir, 8 files, ~3374 lines)
 - tool/ (dir, 244 files, ~102404 lines)
-

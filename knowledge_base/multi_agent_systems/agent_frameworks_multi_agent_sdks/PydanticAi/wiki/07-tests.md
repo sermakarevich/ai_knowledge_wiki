@@ -27,7 +27,6 @@ Standard VCR test skeleton (`tests/AGENTS.md:31`):
 ```python
 pytestmark = pytest.mark.vcr
 
-
 @pytest.mark.parametrize('model', ['openai', 'anthropic', 'google'], indirect=True)
 @pytest.mark.parametrize('stream', [False, True])
 async def test_feature(model: Model, stream: bool):

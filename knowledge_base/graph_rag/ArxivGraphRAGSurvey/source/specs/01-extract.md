@@ -45,7 +45,6 @@ Vision-model description of this image:
 
 **Takeaway.** Direct LLM answers are shallow; RAG improves grounding but, because natural‑language text encodes entity relationships loosely and at variable length, it under‑emphasizes the relational ("influence") structure that is the core of the question. GraphRAG, by retrieving explicit entity–relation triples from a graph, preserves that relational structure and yields a more accurate, specific response — the only configuration endorsed with a checkmark.
 
-
 **If `~/ai/knowledge/research/ArxivGraphRAGSurvey/wiki/01-introduction-and-related-work.md` already exists (this is a retry), overwrite it completely.**
 
 ## Tests

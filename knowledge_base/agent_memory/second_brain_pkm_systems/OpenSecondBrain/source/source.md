@@ -21,8 +21,6 @@ Commit: f6212cd247d0b2a9077e9bb3c703f2b3d284a454
 
 Open Second Brain plugs into [Hermes Agent](https://github.com/NousResearch/hermes-agent) and turns your Obsidian vault into a memory layer the agent reads and writes through deterministic CLI / MCP tools. Preferences, signals, evidence, and audit trails are real `.md` files under `Brain/` in the vault you already open in Obsidian every day. You can grep them, version them with git, search them in Obsidian, edit them by hand. No daemon, no vector black box, no hidden state outside the vault.
 
-
-
 ## What is new
 
 Open Second Brain 1.57.0 runs natively on Windows 10 and 11. It keeps its files under `%LOCALAPPDATA%\open-second-brain`, ships `.cmd` launchers beside the bash ones, and `o2b install-cli` and the MCP host configs work there - see [`install/windows.md`](install/windows.md). Getting there fixed habits that POSIX forgives and Windows does not: SQLite handles that outlive `close()`, renames onto files another process holds open, tar walks in `readdir` order, and paths split on `/`. Several of those were never Windows bugs, just nondeterminism every platform had. The suite passes with 0 failures on Linux and on native Windows, and a `windows-latest` CI job keeps it that way.
@@ -221,4 +219,3 @@ packages = ["plugins.hermes"]
 - tests/ (dir, 1312 files, ~247239 lines)
 - tsconfig.json (~30 lines)
 - uv.lock (~8 lines)
-

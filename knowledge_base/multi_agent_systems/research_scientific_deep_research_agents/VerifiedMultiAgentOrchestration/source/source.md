@@ -8,9 +8,6 @@ Topic: multi_agent_systems
 
                                          Published as a conference paper at ICLR 2026 Workshop on MALGAI
 
-
-
-
                                          V ERIFIED M ULTI -AGENT O RCHESTRATION : A P LAN -
                                          E XECUTE -V ERIFY-R EPLAN F RAMEWORK FOR C OM -
                                          PLEX Q UERY R ESOLUTION
@@ -19,9 +16,6 @@ Topic: multi_agent_systems
                                           Fangwei Han2 Yajing Huang2 Hengzhi Qiu2                    Bing Zhu2 Peiyang He1∗
                                           1                                              2
                                               AWS Generative AI Innovation Center            HSBC
-
-
-
 
 arXiv:2603.11445v2 [cs.AI] 15 Mar 2026
                                                                                        A BSTRACT
@@ -40,7 +34,6 @@ arXiv:2603.11445v2 [cs.AI] 15 Mar 2026
                                                       source quality from 2.6 to 4.1 (1–5 scale) compared to a single-agent baseline,
                                                       demonstrating that orchestration-level verification is an effective mechanism for
                                                       multi-agent quality assurance.
-
 
                                          1        I NTRODUCTION
                                          Large language models (LLMs) have enabled a new generation of multi-agent systems where
@@ -69,12 +62,8 @@ arXiv:2603.11445v2 [cs.AI] 15 Mar 2026
                                               ∗
                                                   Corresponding author: peiyan@amazon.com
 
-
                                                                                                1
 Published as a conference paper at ICLR 2026 Workshop on MALGAI
-
-
-
 
       2. Verification-Driven Replanning: An LLM-based verifier evaluates result completeness at
          the orchestration level, triggering adaptive replanning when gaps are identified—providing
@@ -85,7 +74,6 @@ arXiv:2603.11445v2 [cs.AI] 15 Mar 2026
 On 25 expert-curated market research queries, VMAO improves answer completeness from 3.1 to
 4.2 and source quality from 2.6 to 4.1 (1–5 scale) compared to single-agent and static multi-agent
 baselines.
-
 
 2     R ELATED W ORK
 
@@ -121,7 +109,6 @@ execute them in parallel with dependency-aware scheduling, verify collective com
 based evaluation, and adaptively replan to address gaps. We evaluate VMAO on market research
 tasks, maintaining verifiable output quality through explicit coordination mechanisms.
 
-
 3     F RAMEWORK A RCHITECTURE
 
 3.1   OVERVIEW
@@ -133,12 +120,8 @@ permit. The verify phase evaluates completeness and identifies gaps. If deficien
 replans by generating new sub-questions or marking incomplete ones for retry. This loop continues
 until stop conditions are met, triggering synthesis of a final answer with proper source attribution.
 
-
                                                   2
 Published as a conference paper at ICLR 2026 Workshop on MALGAI
-
-
-
 
                              (a) Plan-Execute-Verify-Replan Architecture
                                                              Iterative Refinement Loop
@@ -149,7 +132,6 @@ until stop conditions are met, triggering synthesis of a final answer with prope
                                                                                 stop conditions met
                                                                     SYNTHESIZE
                                                                          Merge & Cite
-
 
                                  (b) Agent Taxonomy by Functional Tier
                 Tier 1: DATA                         Tier 2: ANALYSIS                        Tier 3: OUTPUT
@@ -173,7 +155,6 @@ analysis to output generation.
       context from deps               Whether to include dependency results in prompt
       verification criteria           Criteria for determining answer completeness
 
-
 Agents are organized into three functional tiers (Figure 1b): Tier 1 (Data Gathering) agents retrieve
 information from diverse sources, Tier 2 (Analysis) agents reason over this data, and Tier 3 (Output)
 agents produce final deliverables. This hierarchy reflects the natural information flow in research
@@ -193,12 +174,8 @@ illustrates how independent sub-questions execute concurrently in Wave 1, while 
 execute in subsequent waves. Each execution is wrapped with a configurable timeout (default: 600s)
 and a tool call limiter to prevent infinite loops.
 
-
                                                              3
 Published as a conference paper at ICLR 2026 Workshop on MALGAI
-
-
-
 
 Algorithm 1 DAG-Based Parallel Execution
 Require: Execution plan P = (Q, G), max concurrent k
@@ -217,7 +194,6 @@ Ensure: Results R = {r1 , ..., rn }
 12: end while
 13: return R
 
-
                                                      (a) DAG Execution Example                                                                                 (b) Verification and Replanning
                                   Query: "Why did service quality decline and what is the profit impact?"                                             Iteration 1                                         Iteration 2
                                                                                                                                                    Execution Results                                    Execution Results
@@ -235,7 +211,6 @@ Ensure: Results R = {r1 , ..., rn }
 Time                                   Competitor                                                   Analysis
                                       benchmarking                                                  correlation                          Overall: 40.0% | Complete: 2/5                         Overall: 85.7% | Complete: 6/7
 
-
        Wave 3                                                                                                                                          REPLAN                                           SYNTHESIZE
                                                                          sq_005                                                                     retry: [002, 004, 005]
                                                                          Analysis                                                                                                                          >80% complete
@@ -245,13 +220,9 @@ Time                                   Competitor                               
 
                                                                                                                                                                                           Complete       Incomplete        Inherited            New
 
-
-
-
 Figure 2: (a) DAG execution: independent sub-questions execute in Wave 1; dependent questions in
 subsequent waves. (b) Verification-driven iteration: Iteration 1 identifies incomplete results, triggering
 replanning; Iteration 2 achieves sufficient completeness for synthesis.
-
 
 3.3             V ERIFICATION , R EPLANNING , AND S YNTHESIS
 
@@ -274,12 +245,8 @@ We address this through hierarchical synthesis: group results by agent type, syn
 group to produce condensed summaries, then integrate group summaries into a coherent final answer
 with proper source attribution.
 
-
                                                                                                                                      4
 Published as a conference paper at ICLR 2026 Workshop on MALGAI
-
-
-
 
                         Table 2: Stop conditions for orchestration termination
 
@@ -307,7 +274,6 @@ with proper source attribution.
     3: Output
                    Visualization   6        Chart generation, statistical summaries
 
-
 4     I MPLEMENTATION
 
 We implement VMAO using LangGraph for workflow orchestration and the Strands Agent framework
@@ -327,7 +293,6 @@ the primary model (Sonnet 4.5) is unavailable, the system falls back to Haiku 4.
 degradation. Real-time observability is provided through Server-Sent Events that stream execution
 progress to the frontend.
 
-
 5     E XPERIMENTS
 
 5.1    DATASET: M ARKET R ESEARCH Q UERIES
@@ -338,12 +303,8 @@ across heterogeneous sources, answering questions requires diverse expertise (fi
 competitive), and synthesis demands cross-referencing while resolving contradictions. We curated 25
 queries from domain experts spanning four categories:
 
-
                                                   5
 Published as a conference paper at ICLR 2026 Workshop on MALGAI
-
-
-
 
        • Performance Analysis (8 queries): Operational metrics, trends, and causal factors. Example:
          “What factors explain the year-over-year change in customer satisfaction?”
@@ -402,12 +363,8 @@ have well-defined data sources that even single agents can locate.
 In our experiments, most queries (>75%) terminate via resource-based conditions (diminishing re-
 turns, max iterations, or token budget), reflecting conservative thresholds that prioritize thoroughness
 
-
                                                    6
 Published as a conference paper at ICLR 2026 Workshop on MALGAI
-
-
-
 
       (a) Token Usage by Phase                                                                   (b) Completeness by Query Category
                                                                                      5       Single-Agent
@@ -415,9 +372,6 @@ turns, max iterations, or token budget), reflecting conservative thresholds that
                                                                                              VMAO (Ours)                    4.2                4.3                4.3
                                                                                                       4.1
                     8%   10%         Replanning                                      4
-
-
-
 
                                                           Completeness Score (1-5)
                                                                                                  3.7                                     3.6
@@ -429,7 +383,6 @@ turns, max iterations, or token budget), reflecting conservative thresholds that
                                                                                      2
              61%
  Execution                                                                           1
-
 
                                                                                          Performance            Competitive         Financial          Strategic
                                                                                            Analysis             Intelligence      Investigation       Assessment
@@ -447,8 +400,6 @@ Quality are co-scored by LLM and human evaluators (1–5 scale, higher is better
         Static Pipeline                   3.5                                        3.2                          350K                          420
         VMAO (Ours)                       4.2                                        4.1                          850K                          900
 
-
-
 over speed. These parameters are configurable for deployments requiring faster responses or lower
 costs.
 Evaluation Limitations. We acknowledge three caveats: (1) 25 queries is a modest evaluation set
@@ -457,7 +408,6 @@ as the execution model (Sonnet 4.5), potentially introducing shared biases despi
 (3) the Static Pipeline baseline tests verification and replanning jointly without a component-level
 ablation. We view the current evaluation as a meaningful signal of the framework’s potential, while
 acknowledging that larger-scale evaluation with independent judges would strengthen the conclusions.
-
 
 6    D ISCUSSION
 
@@ -476,12 +426,8 @@ observe that the majority of replanning actions are retries of incomplete sub-qu
 introduction of entirely new ones, indicating that agent execution variance (tool failures, insufficient
 search results) is a larger contributor to gaps than poor initial decomposition.
 
-
                                                                               7
 Published as a conference paper at ICLR 2026 Workshop on MALGAI
-
-
-
 
 Limitations. Our framework has several limitations beyond the evaluation caveats noted in Sec-
 tion 5.3. LLM-based verification may miss subtle factual errors or hallucinations, as it evaluates
@@ -498,7 +444,6 @@ based stop conditions trained on execution traces, component-level ablation stud
 contribution of each framework element, evaluation with diverse model families, and human-in-the-
 loop verification for high-stakes queries.
 
-
 7   C ONCLUSION
 
 We presented VMAO, a framework that coordinates specialized LLM agents through a Plan-Execute-
@@ -510,7 +455,6 @@ results satisfy the original query—is an effective coordination mechanism for 
 Key open questions remain around component-level contributions, generalization across model
 families and domains, and scalable evaluation methodology. We will release the implementation
 upon publication.
-
 
 R EFERENCES
 Yilun Du, Shuang Li, Antonio Torralba, Joshua B Tenenbaum, and Igor Mordatch. Improving
@@ -542,12 +486,8 @@ Timo Schick, Jane Dwivedi-Yu, Roberto Dessı̀, Roberta Raileanu, Maria Lomeli, 
   themselves to use tools. Advances in Neural Information Processing Systems, 36:68539–68551,
   2023.
 
-
                                                   8
 Published as a conference paper at ICLR 2026 Workshop on MALGAI
-
-
-
 
 Yongliang Shen, Kaitao Song, Xu Tan, Dongsheng Li, Weiming Lu, and Yueting Zhuang. Hugginggpt:
   Solving ai tasks with chatgpt and its friends in hugging face. Advances in Neural Information
@@ -590,7 +530,6 @@ Denny Zhou, Nathanael Schärli, Le Hou, Jason Wei, Nathan Scales, Xuezhi Wang, 
   in large language models. In The Eleventh International Conference on Learning Representations,
   2023.
 
-
 A    P ROMPT T EMPLATES
 
 We provide simplified versions of the core prompts. Each follows a structured format with input
@@ -608,12 +547,8 @@ Sub-question Fields: id, question, agent type, dependencies, priority, context f
 tion criteria
 Output: JSON with sub questions array and explanation
 
-
                                                  9
 Published as a conference paper at ICLR 2026 Workshop on MALGAI
-
-
-
 
 Verification Prompt
 Verify if the sub-question has been adequately answered with proper metadata.
@@ -627,7 +562,6 @@ Evaluation Criteria:
 Output: JSON with verification status (complete/partial/incomplete), completeness score (0–1),
 missing aspects, confidence, recommendation (accept/retry/escalate)
 
-
 Replanning Prompt
 Determine next actions based on verification results.
 Input: Original query, execution plan, completed/incomplete results, iteration count
@@ -640,7 +574,6 @@ Decision Logic:
   – iterations ≥ max: Return empty lists (done)
 Output: JSON with retry sub questions, new sub questions, explanation
 
-
 Synthesis Prompt
 Synthesize results from multiple agents into a concise, well-cited answer.
 Input: Original query, sub-question results, verification summary
@@ -651,7 +584,6 @@ Required Structure:
   4. Conclusions (confidence level and limitations)
 Citation Format: [source - section/URL, metadata]
 Output: JSON with answer, key findings, confidence, sources, gaps
-
 
 B    C ONFIGURATION PARAMETERS
 Table 5 lists the default configuration parameters used in our experiments. These can be tuned for
@@ -668,8 +600,4 @@ different quality-latency tradeoffs.
              max concurrent         3          Parallel agent executions
              agent timeout          600s       Per-agent timeout
 
-
-
-
                                                 10
-

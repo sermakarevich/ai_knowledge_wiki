@@ -6,7 +6,6 @@
 
 **In one sentence:** Each Claude Code session starts with a fresh context window, and two mechanisms (CLAUDE.md files you write and auto memory Claude writes) carry knowledge across sessions as context, not enforced rules, so CLAUDE.md files should be short, concrete, consistent and placed at the right scope.
 
-
 - Every session begins with a fresh context window; knowledge carries over only through CLAUDE.md files (instructions you write, plus optionally a repository's AGENTS.md) and auto memory (notes Claude writes from your corrections and preferences).
 - Both systems load at the start of every conversation, but Claude treats them as context, not enforced configuration; to block an action regardless, use a PreToolUse hook.
 - Auto memory loads the first 200 lines or 25KB each session and is per repository, shared across worktrees; CLAUDE.md can be scoped to project, user, or org.
@@ -19,7 +18,6 @@
 ## 2. [[wiki/02-imports-rules-and-personal-preferences|Imports, Rules and Personal Preferences]]
 
 **In one sentence:** Claude Code concatenates every CLAUDE.md it finds from the filesystem root down to your working directory, lets you split instructions into optional path-scoped `.claude/rules/` files, gates external imports behind an approval dialog, and lets organizations push a managed CLAUDE.md that guides behavior but does not enforce it.
-
 
 - An import is "external" when its path resolves outside the working directory; the first time Claude Code meets one in a project it shows an approval dialog, and if you decline, the imports stay disabled and the dialog does not reappear.
 - User-scope files (`~/.claude/CLAUDE.md`, `~/.claude/rules/`) are trusted without the dialog, except in Cowork sessions on the desktop, where imports resolving outside the working directory are skipped.
@@ -35,7 +33,6 @@
 
 **In one sentence:** In monorepos you can skip irrelevant ancestor CLAUDE.md files with `claudeMdExcludes` (managed policy files can never be excluded), Claude Code can read AGENTS.md directly under a "Project instructions" setting that decides which instruction files load, and auto memory lets Claude save four kinds of notes for itself across sessions.
 
-
 - `claudeMdExcludes` skips specific CLAUDE.md files by path or glob; patterns match absolute file paths, and the setting works at any layer (user, project, local, managed policy), with arrays merging across layers.
 - Managed policy CLAUDE.md files cannot be excluded, so organization-wide instructions always apply.
 - By default Claude reads AGENTS.md only when there is no CLAUDE.md, `.claude/CLAUDE.md` or CLAUDE.local.md in the working directory or above; if any exists, only the CLAUDE.md files are read. Reading AGENTS.md directly needs v2.1.277 or later.
@@ -48,7 +45,6 @@
 ## 4. [[wiki/04-auto-memory-and-troubleshooting|Auto memory and troubleshooting]]
 
 **In one sentence:** Each git repository gets its own machine-local auto memory directory (a MEMORY.md index plus topic files, of which only the first 200 lines / 25KB of the index load at session start), which you can inspect and edit with /memory, and a set of documented checks explains why CLAUDE.md, AGENTS.md or instructions may not take effect.
-
 
 - Auto memory lives at `~/.claude/projects/<project>/memory/`; `<project>` is derived from the git repository, so all worktrees and subdirectories of one repo share one directory, and outside a git repo the project root is used.
 - You can move it with `autoMemoryDirectory` in settings.json (absolute path or starting with `~/`), or set `CLAUDE_CODE_PROJECT_DIR_NAME` beside `CLAUDE_CONFIG_DIR` (v2.1.234+) so all projects launched with that config dir share one directory.

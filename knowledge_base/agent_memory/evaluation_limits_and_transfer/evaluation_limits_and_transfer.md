@@ -10,5 +10,4 @@ Part of [[../agent_memory|agent_memory]] — Where memory helps, where it hurts,
 - [[WhereSelfEvolvingMemorySystemsLoseTheirGains/summary]] — Self-evolving memory plateaus because scores wobble with no changes and fixes for one question break others; per-question traces over rounds show the decay.
 - [[MemoryTransferLearning/summary]] — Cross-domain memory transfer works at high abstraction (Insights) not raw traces; abstract meta-knowledge travels.
 
-<!-- no overview entry yet -->
-- [[AreWeReadyForAnAgentNativeMemorySystem/summary]]
+- [[AreWeReadyForAnAgentNativeMemorySystem/summary]] — Benchmarks 12 memory systems plus two baselines across 11 datasets in a four-module framework, finding no single architecture dominates every workload bottleneck.

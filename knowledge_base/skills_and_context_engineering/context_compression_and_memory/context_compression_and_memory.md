@@ -15,6 +15,5 @@ Part of [[../skills_and_context_engineering|skills_and_context_engineering]] —
 - [[CuratingAlwaysLoadedContextForLlmAgentsACapacitatedAssortmentModelWithCensoredFeedback/summary]] — Always-loaded instruction files should stay small: more instructions dilute compliance while costing tokens, and censored feedback needs careful trial-and-keep curation.
 - [[Caveman/summary]] — Injects compressed-communication style rules into Claude Code and 30+ agents via hooks; claims ~65% output-token reduction with no extra API call.
 
-<!-- no overview entry yet -->
-- [[ContextCompressionInteractionCosts/summary]]
-- [[DesigningProactiveThoughtPartnersForWriting/summary]]
+- [[ContextCompressionInteractionCosts/summary]] — Proves completion-only eval hides costs, showing sliding-window compression leaves success flat while sharply raising retrieval calls.
+- [[DesigningProactiveThoughtPartnersForWriting/summary]] — Deploys customizable proactive writing partners with writers, finding most suggestions ignored to preserve flow while opened ones aid ideation and self-monitoring.

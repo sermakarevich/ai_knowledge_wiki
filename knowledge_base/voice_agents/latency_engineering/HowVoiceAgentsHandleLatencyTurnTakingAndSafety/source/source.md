@@ -133,5 +133,4 @@ choose the technology   that's best for your use case, right?   Yeah, I was very
 the music in ElevenLabs.   I know that was a recent release.   I've had play around with it,   some really great stuff being there.   Before that, like, Suno
 was like the real,   really only service which did something   which was pretty decent, but ElevenLabs
 Music is pretty.   It's fun.   And a lot of your products
-are pretty up there   in quality, you know?   Thank you so much. 
-
+are pretty up there   in quality, you know?   Thank you so much.

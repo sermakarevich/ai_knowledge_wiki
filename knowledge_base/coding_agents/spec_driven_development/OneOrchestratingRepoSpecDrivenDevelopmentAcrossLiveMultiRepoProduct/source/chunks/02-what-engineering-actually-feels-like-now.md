@@ -26,10 +26,6 @@ Shipping a cross-repo change stopped being four jobs. One commit command, four m
 
 Documentation stayed alive. AWOS connects spec, implementation, and verification, so the documentation is the workflow. Refactoring became safer too: the spec is the feature’s documented intent, so re-running Verify flags a refactor that breaks it. That safety is only as strong as the acceptance criteria, but it beats refactoring against intent that lives nowhere.
 
-
-
-
-
 ## When This Isn’t the Right Pattern
 
 The orchestrating repo is overhead, and the overhead has to be worth carrying. A few cases where we would not recommend it:
@@ -43,10 +39,6 @@ A team in the middle of a platform reorg. Wait until the service map is stable. 
 Strict per-repo access controls. If different engineers are intentionally walled off from different services, a workspace that clones all of them defeats the access model.
 
 If none of those describe you, the pattern earns its keep.
-
-
-
-
 
 ## Why This Matters Beyond Greenfield
 
@@ -64,10 +56,6 @@ Agentic Development
 
 Agentic Ai
 
-
-
-
-
 ## Written by Provectus
 
 30 followers
@@ -75,10 +63,6 @@ Agentic Ai
 ·12 following
 
 Provectus is AI-first Systems Integrator and Solutions Provider with builders at its core.
-
-
-
-
 
 ## Published in Provectus Articles
 

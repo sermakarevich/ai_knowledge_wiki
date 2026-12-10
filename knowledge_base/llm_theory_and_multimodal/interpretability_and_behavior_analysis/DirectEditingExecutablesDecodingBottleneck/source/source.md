@@ -13,9 +13,6 @@ Tool: pdftotext
                                              or belongs to a third party. Maintenance then means patching the executable, and a language model could
                                              make that edit itself.
 
-
-
-
 arXiv:2611.35246v1 [cs.SE] 25 Nov 2026
                                              Objectives: To measure how often language models change the behaviour of a small executable by editing
                                              its bits, with and without source code and a disassembler listing, and where failed runs fail.
@@ -37,13 +34,8 @@ arXiv:2611.35246v1 [cs.SE] 25 Nov 2026
                                              Keywords: large language models, software maintenance, binary patching, executable editing, machine
                                              code, empirical study.
 
-
-
                                                                                                                                         Tasks, runs and code
                                                                                                                     https://doi.org/10.5281/zenodo.24449739
-
-
-
 
                                          1. Introduction
 
@@ -57,7 +49,6 @@ arXiv:2611.35246v1 [cs.SE] 25 Nov 2026
                                             This study tests that case, which we call direct editing. Figure 1 shows the design on one toy task. The
                                          model receives a small executable written out as bits, 8 per byte, and a request of one or two sentences for
                                          a change in behaviour. No tools are available. The answer is a list of search-and-replace edits on the bits,
-
 
                                                                                                   1
 and hidden tests run the edited file as it is. We evaluate six models on 100 tasks in 20 families, which gives
@@ -99,7 +90,6 @@ with the bits only, and its few failures sit in single bits of an encoding.
    • Implications for practice, scale and method, which Section 5 states as implications of these results and
      not as tested claims.
 
-
 2. Background and related work
 
     In this section we explain how an executable encodes its instructions, which sets what a direct edit must
@@ -107,16 +97,12 @@ get right; we review how existing tools change a program without its source, whi
 direct editing gives to a language model; and we place our study among prior work on language models
 below the source code.
 
-
-
-
                                                        2
 a The task
 
   CHANGE REQUEST                                                     EXECUTABLE                                                                      all 12,288 bits; dark = 1
 
   Raise the limit from 10 to 20.                                                                                                                                        header
-
 
   SOURCE CODE (C)
                                                   compiler                                                                                                              code
@@ -129,9 +115,6 @@ below the source code.
   }
                                                                      00001010 never appears.                                                                            tables
   rt_putn(n * 2);
-
-
-
 
 b The prompt
 
@@ -150,11 +133,7 @@ b The prompt
                                                                                                                        10 conditions          no listing
       All 1,536 bytes, with no markers.                 E     diff                -return 10; +return 20;              per task                  listing
 
-
-
-
                                                    Language model                text in, text out; no tools; one attempt
-
 
 c The answer and its score                      answer
 
@@ -171,14 +150,11 @@ c The answer and its score                      answer
   20. The ﬁle keeps its length.                                            compiled.
                                                                                                                      ./prog 5         10
 
-
-
 Figure 1: The design of the study on one toy task. (a) A change request, the C source and the compiled executable, drawn
 with one mark per 1-bit; the instruction that holds the constant is highlighted. (b) The prompt: the change request and the
 executable as bits are always given, the source information takes one of five levels, A to E, and the disassembler listing is absent
 or pasted as text, which gives 10 conditions per task. (c) The model answers with search-and-replace edits on the bits, and a
 run is solved when the edited file passes every hidden test.
-
 
 2.1. Executables and their encoding
     An executable holds the machine code of a program together with headers, constants and texts, grouped
@@ -193,9 +169,7 @@ meets in the failures of one model.
                                                                                        3
                                            the model reads             the model writes
 
-
                                                             SOURCE CODE
-
 
                                                                                                        Ma et al. [5]
                                                      DECOMPILED PSEUDOCODE                             generates source code
@@ -212,24 +186,18 @@ meets in the failures of one model.
     detects patches in assembly                                                                        Cummins et al. [12]
                                                                                                        optimises IR and assembly
 
-
                 Tan et al. [10]
 turns assembly back into source
-
-
 
                  Cui et al. [11]
 translates pseudocode to source
 
-
                                                towards the centre: closer to the machine
-
 
    Figure 2: Where models work on programs. Each ring is a level of program representation, with the machine code at the
    centre. Each prior work sits on the lowest level its model handles directly: on the left when the model reads at that level, on
    the right when it writes at it. In the nine works shown, the final bytes come from a compiler or an assembler, or no bytes are
    written. In this study the model reads and writes the machine code itself.
-
 
    and its word in hexadecimal. It prints the word with its most significant byte first, the reverse of the order
    in the file. Half of the runs of this study receive this output as the disassembler listing, a condition that
@@ -303,7 +271,6 @@ states hold on the programs.
 
   1 See gen_tasks.py in the artefact that Section 3.8 describes.
 
-
                                                               5
 Table 1: The 20 task families, 5 tasks each. Every task of a family applies the same kind of change with different names and
 constants. Edit lands in says whether the reference solution changes only data bytes or also instruction bytes; Bytes is the
@@ -332,8 +299,6 @@ number of bytes it changes.
         I5 Second range check           n > 65                   n > 65 || n < 16              instructions   16–17
         I6 Absolute difference          a - b                    a > b ? a - b : b - a         instructions   17
         I7 Rounding up                  n / 6                    (n + 5) / 6                   instructions   5–29
-
-
 
 3.2. Executables
      Each task has two C programs of 10 to 15 lines, the original and the modified one. Both call a runtime
@@ -376,8 +341,6 @@ one space between bytes. Bits are the lowest-level form of the file: without the
                                                                                 ret                                          11000000 00000011 01011111 11010110
   one byte, three of its bits
 
-
-
 b Two prompts                                                                                              c What the output is spent on                           working text            the answer
                                                                                                                                                              in output tokens; one attempt, limit of 60,000
 
@@ -390,23 +353,13 @@ b Two prompts                                                                   
                                                                                                             0            20,000              40,000         60,000      solved; 109 are the answer
   No source information (level A).
 
-
-
-
                                                                              text in, text out; no tools
                                                                                                              "Aha after NOPs there is `00111111 00000000 00000000 11101011`
-
-
-
 
                                                             Language model
                                 6,475 input tokens                                                           = 3f 00 00 eb."
 
-
-
-
            WITH THE LISTING                                                                                         WITH THE LISTING
-
 
   The same prompt, plus this listing:
                                                                                                                                                                         3,730 tokens
@@ -418,15 +371,11 @@ b Two prompts                                                                   
                                                                                                              "Could change csel condition? We want min."
                                 9,872 input tokens
 
-
-
-
 Figure 3: The decoding bottleneck in one task of the study, D2_04 at level A. (a) The requested change and the three
 instructions that decide it; the fix is one byte. (b) With the bits only, the three instructions sit unmarked among 1,544 bytes;
 with the listing, each one is named. (c) Output tokens of the same model, DeepSeek-V4.1-Flash, in one attempt: with the bits
 only the task is solved after 49,516 tokens, and the three instructions first appear 82% into the text; with the listing it is solved
 after 3,730. The quoted lines are verbatim from the stored output.
-
 
 must be located as a pattern of binary digits. A file of 1,526 bytes takes about 13,700 characters (9 per
 byte).
@@ -493,25 +442,19 @@ models, although the provider stops Nemotron-3 Super at 32,768. Because every ru
 stored output also tells what a smaller limit would give: the run counts as solved at that limit when its
 complete answer fits within it. Section 4.4 uses this to show how the runs solved grow with the limit.
 
-
                                                         8
      1    Did the output finish?                                    no   Cut
           the output ended before the limit of 60,000 tokens             the limit came before any answer
 
-
                                   yes
-
 
      2    Is there an edit?                                         no   No edit
           the answer holds a list of old and new bits                    the answer gives no edit to apply
 
-
                                   yes
-
 
      3    Can the edit be applied?                                  no   Not applicable
           every old run occurs once in the file; lengths match           the file cannot be changed as asked
-
 
                                   yes
                                                                          Wrong place                                  LOCATING
@@ -524,17 +467,13 @@ complete answer fits within it. Section 4.4 uses this to show how the runs solve
 
                                   yes                                    right place, but the new behaviour fails
 
-
                            Solved                                        Broke the rest                             PRESERVING
             every hidden test passes, new and old
                                                                          the new behaviour works, the old one fails
 
-
-
 Figure 4: How each run is scored. Four checks are applied in order, and the first one that fails names the outcome. A run is
 solved only when every hidden test passes. When a test fails, the outcome records the step that failed: locating the code to
 change, writing the new instruction, or preserving the rest of the program.
-
 
 3.7. Statistical analysis
     We answer RQ1 with two paired tests, and Table 3 reports both for every model. The first test concerns
@@ -568,8 +507,6 @@ counts the runs with the bits only that reached the output limit before giving a
                  DeepSeek-V4.1-Flash DeepSeek 238 (48%)           490 (98%)     254     42,985          7,240
                  Claude Opus 5.5     Anthropic 491 (98%)         498 (100%)       0      1,363          1,058
 
-
-
     Generating the tasks gives the measurements four properties. Each task has a reference solution and
 hidden tests, so a solved run has a precise meaning. The location of the change is known, so a failed test
 can be attributed to the wrong place or to a wrong change. The tasks were not published before the runs,
@@ -584,7 +521,6 @@ the model, task, condition, output limit, and the SHA-256 hashes of the prompt a
 A stored result is reused only if the fingerprint matches. Rerunning the models costs about as much as
 Supplementary Table S1 shows, and the responses can differ between calls. The data availability statement
 and Supplementary Figure S3 describe the archive.
-
 
 4. Results
 
@@ -621,9 +557,6 @@ p = 0.720). At task level the direction is the same. The columns tasks up and ta
                                98 to 100% solved
                      75
 
-
-
-
   runs solved (%)
                      50               gpt-oss-120b
                                       18 to 38% solved
@@ -632,19 +565,14 @@ p = 0.720). At task level the direction is the same. The columns tasks up and ta
                                                      14 to 22% solved              Nemotron-3 Super
                      25                                                            5 to 18% solved
 
-
-
-
                       0
                           0                  10                   20                      30                    40                   50             60
 
                                                                      mean output tokens per run (thousands)
 
-
 Figure 5: What the disassembler listing changes, for each model. Each arrow joins the two conditions of one model: the 500
 runs with the bits only and the same runs with the listing. The vertical move is the change in runs solved and the horizontal
 move is the change in the length of the output.
-
 
 Table 3: Paired tests on the 100 tasks. Listing: of the 500 pairs of runs that differ only in the disassembler listing, those
 solved only with the listing and only with the bits, with an exact McNemar test; tasks up and tasks down count the tasks on
@@ -659,8 +587,6 @@ of freedom), with the 100 tasks as blocks. All p-values are Holm-adjusted over t
                               MiniMax-M3                      109            14 <0.001           56         6  1.7  1.000 1.5              1.000
                               DeepSeek-V4.1-Flash             256             4 <0.001           85         1 27.9 <0.001 5.0              1.000
                               Claude Opus 5.5                   9             2  0.720            6         1 19.2  0.009 4.0              1.000
-
-
 
 the tasks on which the listing raises or lowers the number of levels solved: for each of the five models, it
 raises it on many more tasks than it lowers.
@@ -679,32 +605,25 @@ solves more runs with the listing than with the bits.
                                                                                      11
     solved       cut       no edit        not applicable                    wrong place              wrong change        broke the rest
 
-
-
  gpt-oss-120b                bits only         18                 14                                 48                             18
 
                            with listing                      38                                           37                        18
-
 
  Qwen3-235B                  bits only        14             13                                       51                             17
 
                            with listing            22                  8                    41                                 23
 
-
  Nemotron-3 Super            bits only                                                      90
 
                            with listing        18                                               68                                       8
-
 
  MiniMax-M3                  bits only    9                                                     86
 
                            with listing                 28                                      47                           17
 
-
  DeepSeek-V4.1-Flash         bits only                            48                                                51
 
                            with listing                                                    98
-
 
  Claude Opus 5.5             bits only                                                     98
 
@@ -712,11 +631,8 @@ solves more runs with the listing than with the bits.
 
                                                                               numbers inside the bars are percentages of the runs of that row
 
-
-
 Figure 6: Outcome of every run, by the four checks of the scoring procedure. Each bar is the 500 runs of one model in one
 condition.
-
 
 Decoding costs output tokens. The last two columns of Table 2 give the mean output tokens per run: with
 the listing, DeepSeek-V4.1-Flash produces about 83 percent fewer. With the bits only, about half of its
@@ -739,32 +655,22 @@ limit: almost every one of them is solved, at every level. What differs between 
 finish within the limit. Claude Opus 5.5 with the bits only also differs between levels (adjusted p = 0.009):
 it solves 94 runs at level A, 97 at level B and all 100 at levels C, D and E.
 
-
-
                                                                        12
                              bits only       with the disassembler listing
 
                          gpt-oss-120b    Qwen3-235B            Nemotron-3 Super       MiniMax-M3             DeepSeek-V4.1-Flash   Claude Opus 5.5
                    100
 
-
-
-
  runs solved (%)
                    50
-
-
-
 
                     0
                          A B C D E       A B C D E              A B C D E              A B C D E              A B C D E            A B C D E
 
                                            source information given: A none, B headers, C older source, D source file, E diff
 
-
 Figure 7: Runs solved by source information, for each model, with the bits only and with the disassembler listing. Each point
 is 100 runs. Levels: A none, B headers, C older source, D source file, E diff.
-
 
 For the other conditions, the tests detect no difference between levels. For the four other models, and for
 DeepSeek-V4.1-Flash and Claude Opus 5.5 with the listing, no adjusted p-value in Table 3 reaches signifi-
@@ -799,7 +705,6 @@ through the data. Figure 9b draws one of these runs, where the edit swaps the tw
 prints. The same route explains most of what gpt-oss-120b solves on instruction tasks with the bits only:
 Figure 10 shows that 20 of its 26 solved runs change no instruction.
 
-
                                                                               13
                                 bits only                                          with the disassembler listing
                                              edits to instructions                              edits to instructions
@@ -807,28 +712,19 @@ Figure 10 shows that 20 of its 26 solved runs change no instruction.
 
  gpt-oss-120b                      63/75      6/100       20/150          0/175       70/75      53/100      61/150      6/175
 
-
  Qwen3-235B                        63/75      1/100        5/150          0/175       58/75      19/100      34/150      1/175
-
 
  Nemotron-3 Super                  22/75      0/100        3/150          0/175       51/75      17/100      21/150      1/175
 
-
  MiniMax-M3                        41/75      4/100        1/150          1/175       47/75      34/100      50/150     11/175
-
 
  DeepSeek-V4.1-Flash               72/75      30/100      69/150      67/175          74/75      96/100      149/150    171/175
 
-
  Claude Opus 5.5                   75/75      99/100      150/150     167/175         75/75     100/100      148/150    175/175
-
-
-
 
 Figure 8: Runs solved by what the edit touches. Data only: the reference solution changes a text or a table of values. Edits to
 instructions are split by kind of change. Each cell gives solved runs over runs, over the five levels of source information; darker
 cells are higher shares.
-
 
 With the listing, four models rarely solve insert logic. With the listing, the four models solve part of the
 value runs and the decision runs on instructions, but at most 6.3 percent of the 175 insert logic runs, the
@@ -869,9 +765,6 @@ with a wrong new instruction.
 
           Qwen3-235B, with the listing
 
-
-
-
      b    Through the data
                                             the compiler changes          60       10    82      9a
 
@@ -882,9 +775,6 @@ with a wrong new instruction.
                                             the model changes              aligned            loose   14 bytes of text, no instruction
                                             two texts in the data
           gpt-oss-120b, bits only
-
-
-
 
                                             before                       after
      c    Shorter than
@@ -897,14 +787,11 @@ with a wrong new instruction.
           DeepSeek-V4.1-Flash,              0x400364 is the code that already prints error
           with the listing
 
-
-
 Figure 9: Three behaviours seen in the runs, each drawn from one stored run with its real bytes. (a) Byte-order slip: the
 disassembler prints each instruction as one number, and the edit searches the file for the bytes in that order. (b) Through
 the data: asked to negate a test, the edit swaps the two texts that the program prints and leaves the instruction as it is. (c)
 Shorter than the compiler: the edit removes the instruction that sets the frame pointer and puts in its place a test that jumps
 to code already in the program.
-
 
 The old behaviour often breaks, but rarely alone. The outcome broke the rest occurs in 37 of the 6,000 runs,
 against 219 for wrong place and 292 for wrong change. The checks assign a run to wrong place or wrong
@@ -925,32 +812,25 @@ and Claude Opus 5.5 have none. With the bits only, the six models together produ
                                                                     15
     the compiler’s bytes            other bytes, fewer                other bytes, as many or more                      data only
 
-
-
  gpt-oss-120b                  bits only           6                                              20                                              26 solved
 
                              with listing                              79                                     13            19                9   120 solved
-
 
  Qwen3-235B                    bits only       1                                              5                                                   6 solved
 
                              with listing                                        46                                                       4       54 solved
 
-
  Nemotron-3 Super              bits only                                              3                                                           3 solved
 
                              with listing                                   28                                                        7           39 solved
-
 
  MiniMax-M3                    bits only                                4                                          1                  1           6 solved
 
                              with listing                                   69                                         17                 7       95 solved
 
-
  DeepSeek-V4.1-Flash           bits only                 60                                  68                         21                17      166 solved
 
                              with listing                 165                                   171                              78               416 solved
-
 
  Claude Opus 5.5               bits only                    176                                         207                               33      416 solved
 
@@ -958,12 +838,9 @@ and Claude Opus 5.5 have none. With the bits only, the six models together produ
 
                                                        numbers inside the bars are runs; each bar is the solved runs of that row
 
-
-
 Figure 10: How the solved runs changed the file, on the tasks that edit instructions. The compiler’s bytes: the run changes
 exactly the bytes that differ in the compiled new version. Other bytes: it changes instructions, but a different set of bytes,
 fewer or not. Data only: it changes no instruction and reaches the new behaviour by editing data.
-
 
 Table 4: Byte-order slips. A disassembler prints each 4-byte instruction as one number, most significant byte first, while the
 file stores the same instruction least significant byte first. Slips counts the edits that cannot be applied as written but whose
@@ -977,8 +854,6 @@ those edits with both sequences reversed.
                     MiniMax-M3                                 15      1                84         52                            24
                     DeepSeek-V4.1-Flash                         5      0                 4          0                             0
                     Claude Opus 5.5                             1      0                 0          0                             0
-
-
 
 with the listing. Reversing the bytes of the edit would solve 65 of the 242 slips. For Qwen3-235B, the
 reversed slips would add about a fifth to its solved runs with the listing. Even with this correction, the four
@@ -995,26 +870,18 @@ changes fewer bytes than the compiler does. Claude Opus 5.5 does so in about hal
                          gpt-oss-120b         Qwen3-235B          Nemotron-3 Super      MiniMax-M3               DeepSeek-V4.1-Flash   Claude Opus 5.5
                    100
 
-
-
-
  runs solved (%)
                    50
-
-
-
 
                     0
                          0   20    40    60   0   20   40   60   0    20    40     60   0    20   40    60       0   20   40    60     0   20    40      60
 
                                                               output tokens available to the model (thousands)
 
-
 Figure 11: Runs solved as the output budget grows: for each number of output tokens, the share of runs whose answer was
 complete and correct within that budget. Each run had one attempt and up to 60,000 tokens, so a run counts as solved at a
 smaller budget when its complete answer fits within it. A dashed line marks the point where the provider stops a model before
 60,000 tokens.
-
 
 of 423 with the listing and 207 of 416 with the bits only. Figure 9c shows one such edit, which removes the
 instruction that sets the frame pointer and puts a test that jumps to code already in the program.
@@ -1062,7 +929,6 @@ only: calls solved out of 6 for each task and level, the run of the study and 5 
                                                                                                  I5_05                   1          1
                                                                                                  All five, of 30         4         13
 
-
                                                 the compiler                    Opus 5.5
       One bit short                                  sub x0, x0, #0x10            sub x0, x0, #0x10
                                                                                                               Wrong change
@@ -1074,12 +940,9 @@ only: calls solved out of 6 for each task and level, the run of the study and 5 
       Opus 5.5, bits only:                      byte 713, in bits                                             the range test needs hi
       8 of its 11 failures in 1,000 runs                1001 0111                      1101 0111
 
-
-
 Figure 12: One bit short. Claude Opus 5.5 with the bits only, task I5_01 at level A: the edit writes the new test with the
 compiler’s instructions, but keeps the signed condition of the original program in the last one. Byte 713 differs from the
 compiled new version in one bit. Eight of the 11 failures of this model have this form.
-
 
     Two sets of control runs, outside the 6,000 runs of the study, ask whether the eight failures in family I5
 depend on the bit form of the input or on the single attempt. Both use Claude Opus 5.5 with the settings
@@ -1099,7 +962,6 @@ Of the 60 calls, 17 are solved. All 43 unsolved calls keep the signed condition,
 only bit that differs from the compiled new version. The result of a single task changes between calls: eight
 of the ten pairs of task and level have solved and unsolved calls. The five repeated rounds of ten calls solve
 between 1 and 5, so the 2 of 10 of the study lies within their spread.
-
 
 5. Discussion
 
@@ -1157,9 +1019,6 @@ enough.
 Status of the elements. These elements come from observing all 100 tasks, and no task was held out. A test
 of the method needs tasks that the observation did not use, with the first two elements applied by a tool,
 the third as a measure and the fourth as a setting.
-
-
-
 
                                                        19
 5.2. Tasks that may stay hard
@@ -1247,7 +1106,6 @@ cannot be fitted, because at some levels every run is solved; the McNemar and Co
 apply to it. Supplementary Tables S5 and S6 give the paired differences between levels with intervals and
 the comparisons of RQ2 with the family as the unit.
 
-
 6. Conclusion
 
     On these small AArch64 executables, a model can edit the bytes directly. For RQ1, the listing raises
@@ -1268,25 +1126,21 @@ first, a byte-order check, edits measured against the compiler’s bytes and an 
 The elements come from observing every task of the study, so the next step is to test the method on tasks
 that the observation did not use, on larger executables and on the tasks that may stay hard.
 
-
                                                        21
 CRediT authorship contribution statement
 
    Camilo Chacón Sartori: Conceptualization, Methodology, Software, Investigation, Formal analysis,
 Writing – original draft, Writing – review & editing.
 
-
 Declaration of competing interest
 
    The author declares no known competing financial interests or personal relationships that could have
 appeared to influence the work reported in this paper.
 
-
 Funding
 
    This research did not receive any specific grant from funding agencies in the public, commercial, or
 not-for-profit sectors.
-
 
 Data availability
 
@@ -1301,7 +1155,6 @@ regenerates all of them except Figure 12 and Supplementary Tables S2 to S7; with
 regenerates these too, which need four Python packages at versions the archive pins and a disassembler that
 reads AArch64.
 
-
 Declaration of generative AI and AI-assisted technologies in the manuscript preparation pro-
 cess
 
@@ -1309,7 +1162,6 @@ cess
 analyses the experiments and draws the figures, and to polish the prose. After using this tool, the author
 reviewed and edited the content as needed and takes full responsibility for the content of the published
 article.
-
 
 References
 
@@ -1372,7 +1224,6 @@ References
 [17] S. Wu, X. Tan, Z. Wang, R. Wang, X. Li, M. Sun, Beyond Language Models: Byte Models are Digital
      World Simulators, arXiv preprint arXiv:2402.19155, 2024. doi:10.48550/arXiv.2402.19155.
 
-
                                                      23
 [18] F. Störtz, C.-A. Stan, A. Dinu, S. Servia-Rodríguez, M. Gaman, C. Miron, E. Raff, Large Byte Model:
      Teaching Language Models About Compiled Code, arXiv preprint arXiv:2606.02834, 2026. doi:10.
@@ -1389,8 +1240,4 @@ References
      ACM SIGSAC Conference on Computer and Communications Security, ACM, 2017, pp. 2201–2215.
      doi:10.1145/3133956.3134072.
 
-
-
-
                                                    24
-

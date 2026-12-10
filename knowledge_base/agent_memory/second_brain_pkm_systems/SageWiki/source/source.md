@@ -15,8 +15,6 @@ Commit: 165100aaa93d94cb361f013d5ef471a7f9b15728
 
 **English** | [中文](docs/translations/README_zh.md) | [日本語](docs/translations/README_ja.md) | [한국어](docs/translations/README_ko.md) | [Tiếng Việt](docs/translations/README_vi.md) | [Français](docs/translations/README_fr.md) | [Русский](docs/translations/README_ru.md)
 
-
-
 # sage-wiki
 
 **sage-wiki** is a graph memory and knowledge base that AI agents and humans build and query together. Drop in documents; an LLM compiler turns them into an interlinked wiki with a knowledge graph — agents query it through MCP, humans browse it as plain markdown. Enable the opt-in graph passes and it becomes an *evidenced* graph: typed entities, provenance-bearing relations, resolved aliases, and per-fact citations on answers. One Go binary scales it from a personal vault to a team hub to a company knowledge graph.
@@ -36,15 +34,11 @@ https://github.com/user-attachments/assets/c35ee202-e9df-4ccd-b520-8f057163ff26
 
 _Dots on the outer boundary represent summaries of all documents in the knowledge base, while dots in the inner circle represent concepts extracted from the knowledge base, with links showing how those concepts connect to one another._
 
-
-
 ## From personal vault to company knowledge graph
 
 - **Personal** — overlay an existing Obsidian vault (`init --vault`), run on [local models](docs/guides/local-models.md) for zero cost, and opt into the graph passes (`ontology.triples` + `ontology.resolve`) when you want the evidenced graph.
 - **Team** — share one wiki via git or a [self-hosted server](docs/guides/self-hosted-server.md), review entity-resolution proposals and [output trust](docs/guides/output-trust.md) together, and federate multiple wikis with the hub. See [Team Setup](docs/guides/team-setup.md).
 - **Company** — move storage to [PostgreSQL/pgvector](docs/guides/storage-backends.md), turn on [metrics](docs/guides/metrics.md), front the server with auth, and scale ingestion with [tiered compilation](docs/guides/large-vault-performance.md).
-
-
 
 ## Knowledge graph & graph memory
 
@@ -98,8 +92,6 @@ detection (`ontology.communities.enabled`) generates cached community
 summaries and answers via `wiki_graph_query` `mode: "global"`. Depth
 and mechanics: [graph memory](docs/guides/graph-memory.md).
 
-
-
 ## Guides
 
 | Guide | Description |
@@ -123,17 +115,12 @@ and mechanics: [graph memory](docs/guides/graph-memory.md).
 | [Security](docs/security.md) | Threat model, the limits table, prompt boundary, residual risks |
 | [Contribution Packs](CONTRIBUTING.md) | Creating packs, parser authoring, registry submission |
 
-
-
 ## Install
 
 ```bash
 
-
 # CLI only (no web UI)
 go install github.com/xoai/sage-wiki/cmd/sage-wiki@latest
-
-
 
 # With web UI (requires Node.js for building frontend assets)
 git clone https://github.com/xoai/sage-wiki.git && cd sage-wiki
@@ -141,17 +128,13 @@ cd web && npm install && npm run build && cd ..
 go build -tags webui -o sage-wiki ./cmd/sage-wiki/
 ```
 
-
-
 ### Greenfield (new project)
 
 ```bash
 sage-wiki init my-wiki && cd my-wiki
 
-
 # Add sources to raw/
 cp ~/papers/*.pdf raw/
-
 
 # Edit config.yaml to add api key, and pick LLMs
 sage-wiki compile                                  # first compile
@@ -184,14 +167,11 @@ my-wiki/
 └── .manifest.json        # source↔article mapping + compile state
 ```
 
-
-
 ### Vault Overlay (existing Obsidian vault)
 
 ```bash
 cd ~/Documents/MyVault
 sage-wiki init --vault
-
 
 # Edit config.yaml to set source/ignore folders, add api key, pick LLMs
 sage-wiki compile --watch
@@ -199,8 +179,6 @@ sage-wiki compile --watch
 
 Prefer containers? Prebuilt multi-arch Docker images and compose files are
 covered in the [self-hosted server guide](docs/guides/self-hosted-server.md).
-
-
 
 ## Supported Source Formats
 
@@ -339,4 +317,3 @@ require (
 - tests/ (dir, 2 files, ~243 lines)
 - tools/ (dir, 21 files, ~5506 lines)
 - web/ (dir, 28 files, ~4431 lines)
-

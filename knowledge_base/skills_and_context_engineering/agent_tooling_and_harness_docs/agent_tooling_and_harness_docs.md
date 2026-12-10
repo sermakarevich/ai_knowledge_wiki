@@ -12,5 +12,4 @@ Part of [[../skills_and_context_engineering|skills_and_context_engineering]] —
 - [[Beads/summary]] — Beads (`bd`) is a Dolt-backed CLI issue tracker for AI agents: hash ids, typed dependency graph, atomic claims, and computed "ready" work.
 - [[YourAiProductNeedsEvals/summary]] — AI products succeed by iterating fast on cheap tests, human-reviewed traces and a human-aligned LLM judge, which also yields fine-tuning data.
 
-<!-- no overview entry yet -->
-- [[McpServerArchitecturePatterns/summary]]
+- [[McpServerArchitecturePatterns/summary]] — Catalogs MCP server patterns from production servers, finding tool-selection accuracy drops past 10-30 tools depending on model size.

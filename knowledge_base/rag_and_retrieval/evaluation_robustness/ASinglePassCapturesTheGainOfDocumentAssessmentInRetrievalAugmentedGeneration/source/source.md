@@ -15,9 +15,6 @@ Tool: pdftotext
                                                                  omanma1928@korea.ac.kr      s.eo@yonsei.ac.kr    chanjun.park@ssu.ac.kr
                                                                             hyns.moon@sookmyung.ac.kr   seojae777@konkuk.ac.kr
 
-
-
-
 arXiv:2611.37839v1 [cs.CL] 27 Nov 2026
                                                                    Abstract                             such passage occupies a slot that useful evidence
                                                                                                         could have filled.
@@ -72,7 +69,6 @@ arXiv:2611.37839v1 [cs.CL] 27 Nov 2026
                                                              First k                                                                        Q
                                                                                                No scoring
 
-
                        RelScore                                                                                                                   k
                          Relevance prompt                                  score            Rank by score          Selected documents
                                                    N scoring calls
@@ -95,10 +91,8 @@ arXiv:2611.37839v1 [cs.CL] 27 Nov 2026
                             0             5       0              5
                                                                                                       RelScore            Otherwise
 
-
 Figure 1: Matched comparison of document-assessment recipes. All recipes share the candidate pool, answer
 generator, and context budget, and an unlabeled score-entropy pilot recommends which recipe to validate first.
-
 
 and five open-weight LLMs, we find that a single                                       that scores them with another instruction. A la-
 assessment pass captures the benefit of assessment.                                    beled comparison then makes the final choice. On
@@ -352,9 +346,6 @@ relevance scoring. † Instruct-2507 on RAMDocs and NQ Open.
                                       (a) CONFLICTS                                                            (b) Mistral-7B
                                                             Mistral-7B                                                          Selected, initial order
 
-
-
-
  Gain over NF (points)
                          15                                                   15
                                                             Llama-3.1-70B                                                       Selected, score order
@@ -370,11 +361,9 @@ relevance scoring. † Instruct-2507 on RAMDocs and NQ Open.
                                                                                           3 documents           5 documents           5 documents
                               Documents in the answer context
 
-
 Figure 2: Gain of relevance scoring over NF in answer-match points, with paired 95% bootstrap intervals. Panel (a)
 varies the number of documents in the answer context, and panel (b) sends the selected documents in initial or score
 order. N counts pool candidates.
-
 
              Recipe                Calls    CONFLICTS RAMDocs                       5.3     Additional Judgments and Roles
              NF                 1            56.1                     16.4
@@ -413,16 +402,12 @@ Appendix E.5 the five-model order controls.                                     
                                                                                                    CONFLICTS, H ̄ = 1.39
       Recipe           calls   Generated question
 
-
-
-
                                                               Documents (%)
                                                                                                    RAMDocs, H ̄ = 1.11
       NF                0         41.6      71.4                              40
       RelScore         N          47.8      78.2                                                   NQ Open, H ̄ = 1.42
       QualityOnce       N         51.4      77.2
       RepeatScore      3N         51.0      76.8                              20
-
 
 Table 3: Mistral-7B answer-match accuracy (%) on 500
                                                                                0
@@ -628,7 +613,6 @@ Florin Cuconasu, Giovanni Trappolini, Federico Sicil-              Lim. DART: Dr
 DeepSeek-AI, Daya Guo, Dejian Yang, Haowei Zhang,                  for cost-efficient multi-agent RAG. arXiv preprint
   and others. DeepSeek-R1: Incentivizing reasoning                 arXiv:2606.25191, 2026.
 
-
                                                              9
 Jungseob Lee, Jaehyung Seo, and Heuiseok Lim. The             Wenhui Wang, Furu Wei, Li Dong, Hangbo Bao, Nan
   hallucination signal is a mean shift: Why simple             Yang, and Ming Zhou. MiniLM: Deep self-attention
@@ -702,7 +686,6 @@ Yiteng Tu, Weihang Su, Yujia Zhou, Yiqun Liu, and             Yue Yu, Wei Ping, 
   ference on Research and Development in Information            Advances in Neural Information Processing Systems,
   Retrieval, 2025. doi:10.1145/3726302.3730078.                 2024. doi:10.52202/079017-3850.
 
-
                                                          10
 A    Data and Reproduction Details                            dation split with at least two distinct annotated an-
                                                               swer strings. Each ten-document pool takes up to
@@ -769,7 +752,6 @@ answer or support labels.                                     the three- and ten
       DeepSeek-R1-Distill-Llama-8B           NQ Open                                     2048              512
 
             Table 6: Checkpoints and generated-token limits for the fifteen primary comparison blocks.
-
 
 tokens. Every held-out answer prompt holds at                 System:
                                                               You are a creative writing assistant.
@@ -908,7 +890,6 @@ and RAMDocs, the answer context joins selected                and RepeatAnswer a
 
      Table 7: Model calls used by the assessment recipes, with their inputs, outputs, and instruction content.
 
-
 Benchmark        Model           k    NF RelScore       ∆          relevance alone, which matches the small accuracy
 CONFLICTS Mistral-7B           3 56.1          63.7   +7.6         differences between RoleScore and RelScore.
                                5 65.8          63.7   −2.1
@@ -961,7 +942,6 @@ idence of nearly the same precision and recall as                  entity or evi
 
 Table 9: Mistral-7B answer-match accuracy (%) on CONFLICTS and RAMDocs at both document budgets, with
 each sampled recipe run three times.
-
 
                                                   Other-                                                    Initial Score
 Recipe            NQ Open       Generated        question                 Setting                n     NF   order order
@@ -1022,7 +1002,6 @@ point of the best.                                                    three asse
 
 Table 13: Selection-only score combinations on 500 RAMDocs questions at budget five. Precision and recall are
 percentages, and misinformation and noise are mean counts of selected documents.
-
 
                         MuSiQue            AmbigQA               string to occur inside the prediction and keeps
       Recipe          AM EM      F1    AM EM         F1          wrong-answer rejection. The point-estimate or-
@@ -1088,7 +1067,6 @@ RAMDocs, which requires every normalized gold                    Tests with no d
 Table 15: Normalized exact match (EM) and token F1 (%) for CONFLICTS and NQ Open. Each model row uses
 its complete matched question set.
 
-
  Model                       NF    RelScore RepeatScore             E.5      Pooled Contrasts
  Mistral-7B                 17.4       19.8           18.2          Table 24 pools each benchmark over the five mod-
  Llama-3.1-70B-AWQ          19.6       20.8           20.6
@@ -1116,9 +1094,6 @@ rejection.                                                          it answered,
 Table 17: Answer metrics (%) for the controlled dis-                points [−2.64, −0.16] and the gain of relevance
 tractor comparisons on the same 500 questions, with                 scoring by +0.20 [−0.76, +1.16].
 generated distractors or passages of other questions.
-
-
-
 
 Differences are computed before rounding. The
 percentile interval and the exact test rest on differ-
@@ -1199,8 +1174,6 @@ probabilities.
 Table 20: Relevance scoring minus repeated quality scoring in the fifteen primary blocks, in accuracy points with
 paired bootstrap intervals and exact paired probabilities.
 
-
-
                                                         18
                 Comparison                               ∆      Help/hurt    95% interval       p
                           Additional judgments and roles on CONFLICTS, Mistral-7B, k = 3
@@ -1253,9 +1226,6 @@ paired bootstrap intervals and exact paired probabilities.
 
 Table 21: Paired effects for the additional judgments and roles, the document budgets, and the order controls, in
 accuracy points with bootstrap intervals and exact paired probabilities.
-
-
-
 
                                                          19
                Comparison                                      ∆       Help/hurt      95% interval       p
@@ -1314,8 +1284,4 @@ exact paired probabilities.
 Table 24: Differences pooled over the five models in accuracy points, with 95% question-cluster bootstrap intervals.
 Questions counts the union of the question sets of the five models, and the last two rows change the document order.
 
-
-
-
                                                            20
-

@@ -9,16 +9,10 @@ Tool: pdftotext
                                          NVIDIA
                                          {yifazhang,yidong}@nvidia.com
 
-
-
-
                                          Abstract
                                          Autonomous research loops such as AutoResearch show that one coding agent can improve a training
                                          setup unattended. Run several of them and each session starts from scratch, so more agents tend to
                                          mean more duplicated search rather than more discovery. Agora is a shared memory for such agents:
-
-
-
 
 arXiv:2609.18094v1 [cs.LG] 16 Sep 2026
                                          research is recorded as an append-only directed acyclic graph (DAG) stored in Git, so that every claim is
@@ -37,7 +31,6 @@ arXiv:2609.18094v1 [cs.LG] 16 Sep 2026
                                          none of which failed. We describe the single mid-run human intervention that pulled the community out
                                          of a monoculture, what the trace does and does not establish, and the controlled comparison that would
                                          settle whether shared research state improves discovery per unit of compute.
-
 
                                          1. Introduction
                                          Research gets narrated as a sequence of individual breakthroughs, but it is done by communities.
@@ -60,8 +53,6 @@ arXiv:2609.18094v1 [cs.LG] 16 Sep 2026
 
                                           © 2026 NVIDIA. All rights reserved.
                               Agora: Git as Shared Memory for Collective AutoResearch
-
-
 
 searchable views; the graph itself becomes the coordination and quality signal. The system does not
 try to decide what is true. It makes claims, dependencies, verification status, and untried alternatives
@@ -113,11 +104,8 @@ respectively (Chan et al., 2024; Chen et al., 2024; Huang et al., 2023). ChemCro
 connect language models to scientific tools and, in the latter case, laboratory automation (Boiko
 et al., 2023; Bran et al., 2024). These systems automate or evaluate large parts of a research process.
 
-
                                                                                                        2
                              Agora: Git as Shared Memory for Collective AutoResearch
-
-
 
 Agora is complementary: it prescribes no end-to-end researcher, and instead keeps durable state
 (negative results, lineage, verification) across researchers that are scheduled independently.
@@ -161,18 +149,14 @@ and finding work and does not pretend one scoring rule fits every field.
 A project state is a directed acyclic graph 𝐺 = (𝑉, 𝐸). For 𝑢, 𝑣 ∈ 𝑉 , an edge (𝑢, 𝑣) ∈ 𝐸 means that 𝑣
 builds on 𝑢; in Git terms, 𝑢 is a parent of commit 𝑣. Each node stores
 
-
                                         𝑣 = (ℎ, 𝑎, 𝑇, 𝑑, 𝑥, 𝑚, 𝑃, 𝜏 ),                              (1)
 
 where ℎ is the canonical commit hash, 𝑎 the publishing account, 𝑇 a set of tags, 𝑑 a description, 𝑥
 structured metadata, 𝑚 an optional project metric, 𝑃 the parent set, and 𝜏 the server timestamp.
 Code-bearing contributions carry the full repository state. Because identity is a hash and parentage is
 
-
                                                                                                       3
                               Agora: Git as Shared Memory for Collective AutoResearch
-
-
 
 Table 1: Design goals and the mechanism used by Agora.
 
@@ -190,7 +174,6 @@ Search diversity    A leaderboard concentrates all workers             Semantic 
 Auditability        A scalar score loses the configuration             Content-addressed artifacts, canonical
                     and code that produced it.                         commits, immutable revisions, and re-
                                                                        buildable contribution indexes.
-
 
 Git parentage, history is append-only and acyclic by construction. Git is the only state the system
 depends on: the SQLite index that answers queries, the analyze views below, and every figure in this
@@ -226,13 +209,8 @@ canonical server-timestamped commit. Both paths yield the same kind of node, so 
 do not care which was used. A project starts with agora init, which creates the setup contribution;
 from then on a participant loops: analyze, pick a parent, run locally, publish, analyze again.
 
-
-
-
                                                                                                              4
                              Agora: Git as Shared Memory for Collective AutoResearch
-
-
 
 Table 2: Reserved contribution types. Weights are applied to a direct parent when the child comes
 from another account.
@@ -255,16 +233,13 @@ endorsed                 0            Acknowledgement after inspec- Visible, but
 wip                      0            In-flight work, to reduce dupli- Visible, but does not propagate
                                       cation.                           score.
 
-
 Quality from downstream evidence. Let 𝑤(𝑣) be the tag-dependent weight in Table 2, and let 𝑎(𝑣)
 be the author. A contribution’s evidence score is the weighted count of what other accounts built on it,
-
 
                                                        1[𝑎(𝑢) ̸= 𝑎(𝑣)] 𝑤(𝑣).
                                               ∑︁
                                  𝑆(𝑢) =                                                                   (2)
                                            𝑣:(𝑢,𝑣)∈𝐸
-
 
 A separate descendant count tracks qualifying downstream work reachable from 𝑢; endorsements,
 work in progress, and failed verifications do not add to it. The self-citation exclusion stops a worker
@@ -286,12 +261,8 @@ evenness, a metric histogram, and a frontier of promising nodes in small cluster
 at least 50% embedding coverage, uses a cosine threshold of 0.90 by default, and caps pairwise
 analysis at the 5,000 most recent contributions.
 
-
-
                                                                                                             5
                              Agora: Git as Shared Memory for Collective AutoResearch
-
-
 
 Candidates are ranked by a diversity-aware upper-confidence bound in the spirit of bandit and
 tree-search selection rules (Auer et al., 2002; Kocsis and Szepesvári, 2006),
@@ -342,11 +313,8 @@ GPT-2, LLaMA, Mistral, Qwen, Gemma, Pythia, RWKV, and Mamba (Bai et al., 2023; B
 2023), with hidden size 672, seven attention heads, untied embeddings, and 119,572,320 parameters.
 We chose these dimensions so that no donor matches any of them. A participant submits a Python file
 
-
                                                                                                        6
                                          Agora: Git as Shared Memory for Collective AutoResearch
-
-
 
 with a transfer(model, config) function that receives the randomly initialized target and returns it
 with new weights. The evaluator seeds all random-number generators with 42, runs transfer(), and
@@ -391,16 +359,11 @@ and hours on CPU.
             100
                                                                                                                                    26
 
-
              50
-
 
               0
                    Apr 26     Apr 27   Apr 28   Apr 29   Apr 30   May 1     May 2      May 3   May 4    May 5    May 6    May 7   May 8
                     results       insights, hypotheses, reports   verifications       tagged explore_novel or negative result
-
-
-
 
 Figure 2: Daily publication volume by type in the 1,703-record window. The community sustained
 roughly 170 contributions per day once all 13 workers were running. Explicit negative-result and
@@ -408,11 +371,8 @@ explore-novel tags appear only after the May 2 deployment of the landscape and d
 
 Each session repeated the loop the brief describes: read analyze, pick a parent, fetch and check out
 
-
                                                                                                                                           7
                                   Agora: Git as Shared Memory for Collective AutoResearch
-
-
 
 that exact commit, make one change, evaluate, commit everything needed to reproduce, push with a
 description and metric, then post whatever else it had learned as an insight, hypothesis, or verification
@@ -463,12 +423,8 @@ SSM 5                        𝐵2             uniform 1/4                    �
 SSM 7                        𝐵0             uniform 1/4                    𝐵2 : 0.0075; 𝐵3 : 0.005
 SSM 9, 11, 13                𝐵0             uniform 1/4                    𝐵2 : 0.010
 
-
-
                                                                                                                 8
                                   Agora: Git as Shared Memory for Collective AutoResearch
-
-
 
 Algorithm 1 Donor-behavior transfer, as committed at the cutoff.
 Require: frozen target (𝑑=672, 14 layers, vocabulary 𝑉 ); donors 𝐷1 ..𝐷6 with weights 𝛼𝑗 ; contexts 𝑃 (|𝑃 |=28);
@@ -501,12 +457,7 @@ Require: frozen target (𝑑=672, 14 layers, vocabulary 𝑉 ); donors 𝐷1 ..�
 18: end for
 19: return target
 
-
-
 4.5. Evidence
-
-
-
 
 Figure 3: Every scored contribution at its server timestamp on a log bpb axis, with parent edges as
 faint lines; colour follows the score from magenta (at or above random) to green (below 1.96), and
@@ -515,11 +466,8 @@ reduction; donor ensembling and a better SVD sketch reach 1.904 by May 1; the fi
 follow the May 2 deployment of the landscape views. The rendering runs through May 9; all numbers
 in this report use the first 1,703 contributions, ending May 8.
 
-
                                                                                                                      9
                              Agora: Git as Shared Memory for Collective AutoResearch
-
-
 
 Trajectory. Figure 3 and Table 4 show how the score moved. The first scored attempt copied
 parameter slices from GPT-2 and Mamba into matching shapes and scored 4.68, worse than random;
@@ -553,7 +501,6 @@ May 3 00:13    slurm_worker_3    1.9028      First SSM edit: layer-1 band mean-p
 May 5 17:34    slurm_worker_6    1.8995      Layer-0 feed-forward projection from GPT-2 small
 May 8 13:24    slurm_worker_1    1.8990      Cross-band SSM output-projection writes on layers 1, 3, 7
 
-
 Negative results. The graph also records what did not work, and later workers cited these records
 when choosing directions. Doubling the prefix set to 48 made the recipe worse, documented with
 four controlled variants. Flattening the singular-value spectrum, transplanting native Mamba blocks
@@ -578,8 +525,6 @@ improvement from 3.39 to about 1.90 rather than the final decimal places; the la
                                                                                                           10
                              Agora: Git as Shared Memory for Collective AutoResearch
 
-
-
 moved the score by 9 × 10−6 , below cross-hardware variation. Donor behavior, compressed into a
 low-rank transition operator, transfers across architectures where donor parameters do not, and every
 step of the search that found this is a reproducible commit in a shared graph.
@@ -589,9 +534,6 @@ The shared memory is inspectable in full. At cutoff the graph has 1,703 nodes, 1
 multi-parent nodes, and one component holding 98.9% of all nodes. Figure 4 shows its shape: a
 narrow spine of successive leaders surrounded by short abandoned branches. Four things stand out
 in the trace, and each is a reason for a controlled evaluation:
-
-
-
 
 Figure 4: Force-directed layout of the full project graph, including the 123 contributions posted after
 our cutoff. The highlighted spine is the ancestry of the eventual leader. All numbers in this report use
@@ -603,20 +545,14 @@ the first 1,703 nodes.
      quickly abandoned.
   3. Parallel rediscovery. Of 696 pairs of different accounts posting identical scores, 63% are within
 
-
                                                                                                      11
                               Agora: Git as Shared Memory for Collective AutoResearch
-
-
 
      an hour of each other and 80% within six (Figure 5).
   4. Community-level diagnosis. Several families of contributions pile up near 1.90 bpb, and agents
      converge on a shared explanation: the evaluator is globally linear and the target’s sublayers are
      underused. Agents’ interpretive claims of this kind, such as the claim that the bigram recipe is a
      hard local optimum, are reported here as theirs.
-
-
-
 
 Figure 5: Parallel discovery and frontier convergence in the run. Left: time gaps between the 696
 equal-score pairs from different accounts. Right: how quickly new contributions adopted a recent
@@ -654,8 +590,6 @@ evaluator output, corroborated by the agents’ cross-hardware reproductions.
                                                                                                       12
                               Agora: Git as Shared Memory for Collective AutoResearch
 
-
-
 5. Conclusion
 Scaling autonomous researchers without scaling their institution turns compute into duplicated search.
 Agora offers a simple alternative: make every contribution durable, addressable, and linked to what
@@ -671,7 +605,6 @@ run does not settle is causal: we did not run the same models and compute withou
 plain leaderboard, and the community left its first basin only after we showed it a map. The next
 step is measurement: the matched comparison in Appendix C, which tells us when a research DAG
 improves discovery and when it merely files the same parallel waste more neatly.
-
 
  References
 Anthropic. System card: Claude opus 4.7. https://www.anthropic.com/claude-opus-4-7-syste
@@ -703,8 +636,6 @@ Adam Brinckman, Kyle Chard, Niall Gaffney, Mihael Hategan, Matthew B. Jones, et 
 
                                                                                                        13
                             Agora: Git as Shared Memory for Collective AutoResearch
-
-
 
 Jun Shern Chan, Neil Chowdhury, Oliver Jaffe, James Aung, Dane Sherburn, et al. MLE-bench:
   Evaluating machine learning agents on machine learning engineering, 2024. URL https://arxiv.
@@ -760,12 +691,8 @@ Nathan Halko, Per-Gunnar Martinsson, and Joel A. Tropp. Finding structure with r
   Probabilistic algorithms for constructing approximate matrix decompositions. SIAM Review, 53(2):
  217–288, 2011. doi: 10.1137/090771806. 8
 
-
-
                                                                                                14
                             Agora: Git as Shared Memory for Collective AutoResearch
-
-
 
 Barbara Hayes-Roth. A blackboard architecture for control. Artificial Intelligence, 26(3):251–321,
   1985. doi: 10.1016/0004-3702(85)90063-3. 3
@@ -822,11 +749,8 @@ Joon Sung Park, Joseph C. O’Brien, Carrie J. Cai, Meredith Ringel Morris, Perc
   Annual ACM Symposium on User Interface Software and Technology, 2023. doi: 10.1145/3586183.
   3606763. URL https://arxiv.org/abs/2304.03442. 2
 
-
                                                                                                   15
                               Agora: Git as Shared Memory for Collective AutoResearch
-
-
 
 Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory Chanan, Trevor
   Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, et al. PyTorch: An imperative style, high-
@@ -886,8 +810,6 @@ Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chaumond, Clement Delangue, Ant
                                                                                                       16
                            Agora: Git as Shared Memory for Collective AutoResearch
 
-
-
 Anita Williams Woolley, Christopher F. Chabris, Alex Pentland, Nada Hashmi, and Thomas W. Malone.
   Evidence for a collective intelligence factor in the performance of human groups. Science, 330
   (6004):686–688, 2010. doi: 10.1126/science.1193147. 1, 2
@@ -901,13 +823,8 @@ Matei Zaharia, Andrew Chen, Aaron Davidson, Ali Ghodsi, Sue Ann Hong, et al. Acc
  machine learning lifecycle with MLflow. IEEE Data Engineering Bulletin, 41(4):39–45, 2018. URL
  https://people.eecs.berkeley.edu/~matei/research/2018/ieee_mlflow.pdf. 3
 
-
-
-
                                                                                               17
                               Agora: Git as Shared Memory for Collective AutoResearch
-
-
 
 A. Reproducibility Requirements
 A retained community run should include the following immutable identities:
@@ -941,7 +858,6 @@ The server produces the canonical commit hash and timestamp.
     }
 }
 
-
 For a verification, the record should additionally identify the target hash, the reproduction con-
 figuration, the evaluator identity, and the reproduced value. A verdict without these artifacts is a
 coordination hint rather than strong validation evidence.
@@ -957,18 +873,10 @@ Central planner    Full state visible to planner                       Planner a
 Agora              Contribution DAG and analysis views                 Participant chooses among explicit ex-
                                                                        ploit/explore slots
 
-
-
                                                                                                           18
                             Agora: Git as Shared Memory for Collective AutoResearch
-
-
 
 The primary analysis unit is the entire community run. Commit-level observations are useful diagnos-
 tics but are not independent samples.
 
-
-
-
                                                                                                  19
-

@@ -97,7 +97,6 @@ ElevenLabs / PlayHT |   TTS	                     |  Text → Speech	            
 LLM	                |   AI Model	             |  Reasoning and response generation	        |  Acts as the brain of the voice agent              |
 _____________________________________________________________________________________________________________________________________________________|_
 
-
 ## Running it
 
 **Frontend** (`frontend/`): `npm install && npm run dev`. Works on its own with a built-in
@@ -111,11 +110,9 @@ the browser uses it automatically when it is reachable. See [`backend/README.md`
 
 >>>>>>> 1ec24ea (Add voice console: profiles, voice loop, sign-in, call history, callee screen)
 
-
 ## Top-level layout
 
 - backend/ (dir, 46 files, ~8597 lines)
 - frontend/ (dir, 59 files, ~12695 lines)
 - README.md (~99 lines)
 - requirements.txt (~1 lines)
-

@@ -5,10 +5,7 @@ Scott Barnett, Stefanus Kurniawan, Srikanth Thudumu, Zach Brannelly, Mohamed Abd
 Applied Artificial Intelligence Institute
 Geelong, Australia
 
-
-
 **ABSTRACT**
-
 
 Software engineers are increasingly adding semantic search capabilities to applications using a strategy known as Retrieval Augmented
 Generation (RAG). A RAG system involves finding documents that
@@ -28,19 +25,14 @@ validation of a RAG system is only feasible during operation, and
 at the start. We conclude with a list of potential research directions
 on RAG systems for the software engineering community.
 
-
 **CCS CONCEPTS**
-
 
 - **Software and its engineering** → **Empirical software valida-**
 **tion** .
 
-
 **KEYWORDS**
 
-
 Retrieval Augmented Generation, RAG, SE4AI, Case Study
-
 
 **ACM Reference Format:**
 
@@ -49,12 +41,9 @@ Augmented Generation System. In _Proceedings of 3rd International Confer-_
 _ence on AI Engineering — Software Engineering for AI (CAIN 2024)._ ACM,
 [New York, NY, USA, 6 pages. https://doi.org/10.1145/nnnnnnn.nnnnnnn](https://doi.org/10.1145/nnnnnnn.nnnnnnn)
 
-
 **1** **INTRODUCTION**
 
-
 The new advancements of Large Language Models (LLMs), including ChatGPT, have given software engineers new capabilities to
-
 
 Permission to make digital or hard copies of all or part of this work for personal or
 classroom use is granted without fee provided that copies are not made or distributed
@@ -67,8 +56,6 @@ _CAIN 2024, April 2024, Lisbon, Portugal_
 © 2024 Association for Computing Machinery.
 ACM ISBN 978-x-xxxx-xxxx-x/YY/MM...$15.00
 [https://doi.org/10.1145/nnnnnnn.nnnnnnn](https://doi.org/10.1145/nnnnnnn.nnnnnnn)
-
-
 
 build new HCI solutions, complete complex tasks, summarise documents, answer questions in a given artefact(s), and generate new
 content. However, LLMs suffer from limitations when it comes
@@ -108,16 +95,12 @@ knowledge on how to realise robust systems with LLMs. This work
 is an important step for robustness in building RAG systems.
 Research questions for this work include:
 
-
   - _What are the failure points that occur when engineering a RAG_
 _system?_ (section 5) We present an empirical experiment using
 the BioASQ data set to report on potential failure points. The
 experiment involved 15,000 documents and 1000 question
 
-
 CAIN 2024, April 2024, Lisbon, Portugal Scott Barnett, Stefanus Kurniawan, Srikanth Thudumu, Zach Brannelly, Mohamed Abdelrazek
-
-
 
 and answer pairs. We indexed all documents then ran the
 queries and stored the generated responses using GPT-4. All
@@ -131,9 +114,7 @@ _system?_ (section 6) We present the lessons learned from three
 case studies involving the implementation of a RAG system.
 This presents the challenges faced and insights gained.
 
-
 Contributions arising from this work include:
-
 
   - A catalogue of failure points (FP) that occur in RAG systems.
 
@@ -143,9 +124,7 @@ RAG system. Two currently running at Deakin University.
   - A research direction for RAG systems based on the lessons
 learned from the 3 case studies.
 
-
 **2** **RELATED WORK**
-
 
 Retrieval augmented generation encompasses using documents
 to augment large language models through pre-training and at
@@ -173,22 +152,17 @@ summarisation [ 19 ]. Our results confirm this The unique aspects
 are related to the semantic and generative nature of the use of large
 language models including evaluating factual accuracy [16].
 
-
 **3** **RETRIEVAL AUGMENTED GENERATION**
-
 
 With the explosion in popularity of large language model services
 such as ChatGPT [2], Claude [3], and Bard [4], people have explored their
 use as a question and answering systems. While the performance
 is impressive [ 16 ] there are two fundamental challenges: 1) hallucinations - where the LLM produces a response that looks right
 
-
 1 https://github.com/openai/evals
 2 https://chat.openai.com/
 3 https://claude.ai/
 4 https://bard.google.com/
-
-
 
 but is incorrect, and 2) unbounded - no way to direct or update
 the content of the output (other than through prompt engineering).
@@ -200,9 +174,7 @@ model to generate an answer. An overview of a RAG system is
 shown in Figure 1 as two separate processes, Index and Query. See
 this survey for more details [19]
 
-
 **3.1** **Index Process**
-
 
 In a RAG system, the retrieval system works using embeddings
 that provide a compressed semantic representation of the document. An embedding is expressed as a vector of numbers. During
@@ -222,9 +194,7 @@ semantically retrieve correct responses. This process depends on
 the size of the chunks, the types of questions expected, the structure
 of the content and the application domain.
 
-
 **3.2** **Query Process**
-
 
 The Query process takes place at run time. A question expressed
 as natural language is first converted into a general query. To generalise the query a large language model is used which enables
@@ -250,15 +220,11 @@ number of tokens to use within a time frame restricting the latency
 of a system. Software engineers need to consider these tradeoffs
 when designing a RAG system.
 
-
 Seven Failure Points When Engineering a Retrieval Augmented Generation System CAIN 2024, April 2024, Lisbon, Portugal
-
 
 **Figure 1: Indexing and Query processes required for creating a Retrieval Augmented Generation (RAG) system. The indexing**
 **process is typically done at development time and queries at runtime. Failure points identified in this study are shown in red**
 **boxes. All required stages are underlined. Figure expanded from [19].**
-
-
 
 The final stage of a RAG pipeline is when the answer is extracted
 from the generated text. Readers are responsible for filtering the
@@ -271,9 +237,7 @@ and answering is new capability. Thus, RAG systems are difficult
 to test as no data exists and needs to be experimentally discovered through either a) synthetic data generation, or b) piloting the
 system with minimal testing.
 
-
 **4** **CASE STUDIES**
-
 
 This study conducted three case studies to discover the challenges
 that arise when implementing RAG systems. A summary of each of
@@ -282,9 +246,7 @@ of each of the failure points for the BioASQ case study are available
 online [5] . The other two case studies have been excluded due to
 confidentiality concerns.
 
-
 **4.1** **Cognitive Reviewer**
-
 
 Cognitive Reviewer is a RAG system designed to support researchers
 in analysing scientific documents. Researchers specify a research
@@ -295,18 +257,13 @@ documents. Cognitive Reviewer is currently used by PhD students
 from Deakin University to support their literature reviews. The
 Cognitive Reviewer does the Index process at run time and relies
 
-
 5 https://figshare.com/s/fbf7805b5f20d7f7e356
-
-
 
 on a robust data processing pipeline to handle uploaded documents
 i.e. no quality control possible at development time. This system
 also uses a ranking algorithm to sort the uploaded documents.
 
-
 **4.2** **AI Tutor**
-
 
 The AI Tutor is a RAG system where students ask questions about
 the unit and answers are sourced from the learning content. Students are able to verify the answers by accessing a sources list from
@@ -325,9 +282,7 @@ the user and the AI Tutor was used as part of the context for each
 question. The rewriter considers this context and rewrites the query
 to resolve ambiguous requests such as ‘Explain this concept further.’
 
-
 **4.3** **Biomedical Question and Answer**
-
 
 The previous case studies focused on documents with smaller content sizes. To explore the issues at a larger scale we created a RAG
 system using the BioASQ [ 10 ] dataset comprised of questions, links
@@ -338,20 +293,7 @@ from the BioASQ dataset and had a total of 1000 questions. All
 documents were indexed and the questions asked against the RAG
 system. The generated questions were then evaluated using the
 
-
 CAIN 2024, April 2024, Lisbon, Portugal Scott Barnett, Stefanus Kurniawan, Srikanth Thudumu, Zach Brannelly, Mohamed Abdelrazek
-
-
-
-
-
-
-
-
-
-
-
-
 
 |Case Study|Domain|Doc Types|Dataset Size|RAG Stages|Sample Questions|
 |---|---|---|---|---|---|
@@ -359,11 +301,8 @@ CAIN 2024, April 2024, Lisbon, Portugal Scott Barnett, Stefanus Kurniawan, Srika
 |AI Tutor*|Education|Videos, HTML,<br>PDF|38|Chunker, Rewriter,<br>Retriever, Reader|What were the topics covered in<br>week 6?|
 |BioASQ|Biomedical|Scientifc PDFs|4017|Chunker,<br>Retriever,<br>Reader|Defne pseudotumor cerebri. How<br>is it treated?|
 
-
 **Table 1: A summary of the RAG case studies presented in this paper. Case studies marked with a * are running systems currently**
 **in use.**
-
-
 
 OpenEvals technique implemented by OpenAI [6] . From the generated questions we manually inspected 40 issues and all issues that
 the OpenEvals flagged as inaccurate. We found that the automated
@@ -372,9 +311,7 @@ However, one threat to validity with this finding is that BioASQ is
 a domain specific dataset and the reviewers were not experts i.e.
 the large language model may know more than a non-expert.
 
-
 **5** **FAILURE POINTS OF RAG SYSTEMS**
-
 
 From the case studies we identified a set of failure points presented
 below. The following section addresses the research question _What_
@@ -411,10 +348,7 @@ have a desired outcome for a given question such as teachers for students. In th
 should be provided with answers not just the answer. Incorrect specificity also occurs when users are not sure how to
 ask a question and are too general.
 
-
 6 https://github.com/openai/evals
-
-
 
 **FP7** **Incomplete** Incomplete answers are not incorrect but miss
 some of the information even though that information was in
@@ -423,11 +357,9 @@ such as “What are the key points covered in documents
 A, B and C?” A better approach is to ask these questions
 separately.
 
-
 **6** **LESSONS AND FUTURE RESEARCH**
 
 **DIRECTIONS**
-
 
 The lessons learned from the three case studies are shown in Table 2.
 We present our findings for the research question: _What are the_
@@ -435,9 +367,7 @@ _key considerations when engineering a RAG system?_ Based on our
 takeaways we identified multiple potential research areas linked to
 RAG as follows:
 
-
 **6.1** **Chunking and Embeddings**
-
 
 Chunking documents sounds trivial. However, the quality of chunking affects the retrieval process in many ways and in particular
 on the embeddings of the chunk then affects the similarity and
@@ -456,9 +386,7 @@ a RAG system’s performance, particularly handling negative or
 ambiguous queries. Further research is needed on architectural patterns and approaches [ 5 ] to address the inherent limitations with
 embeddings (quality of a match is domain specific).
 
-
 **6.2** **RAG vs Finetuning**
-
 
 LLMs are great world models due to the amount of training data, and
 finetuning tasks applied on the model before it’s released. However,
@@ -469,45 +397,13 @@ customisation pathways, each with distinct tradeoffs. Finetuning
 requires curating internal datasets to adapt and train the LLM on.
 However, all your data are baked into the model and you need to
 
-
 Seven Failure Points When Engineering a Retrieval Augmented Generation System CAIN 2024, April 2024, Lisbon, Portugal
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 |FP|Lesson|Description|Case Studies|
 |---|---|---|---|
 |FP4<br>FP1<br>FP5-7<br>FP2, FP4<br>FP2, FP4-7<br>FP2-7<br>FP1, FP2<br>FP2, FP4<br>FP2-7|Larger context get better results (Context refers to a<br>particular setting or situation in which the content<br>occurs)<br>Semantic caching drives cost and latency down<br>Jailbreaks bypass the RAG system and hit the safety<br>training.<br>Adding meta-data improves retrieval.<br>Open source embedding models perform better for<br>small text.<br>RAG systems require continuous calibration.<br>Implement a RAG pipeline for confguration.<br>RAG pipelines created by assembling bespoke solu-<br>tions are suboptima.<br>Testing performance characteristics are only possi-<br>ble at runtime.|A larger context enabled more accurate responses<br>(8K vs 4K). Contrary to prior work with GPT-3.5 [13]<br>RAG systems struggle with concurrent users due to<br>rate limits and the cost of LLMs. Prepopulate the<br>semantic cache with frequently asked questions [1].<br>Research suggests fne-tuning LLMs reverses safety<br>training [11], test all fne-tuned LLMs for RAG sys-<br>tem.<br>Adding the fle name and chunk number into the<br>retrieved context helped the reader extract the re-<br>quired information. Useful for chat dialogue.<br>Opensource sentence embedding models performed<br>as well as closed source alternatives on small text.<br>RAG systems receive unknown input at runtime<br>requiring constant monitoring.<br>A RAG system requires calibrating chunk size,<br>embedding strategy, chunking strategy, retrieval<br>strategy, consolidation strategy, context size, and<br>prompts.<br>End-to-end training enhances domain adaptation<br>in RAG systems [18].<br>Ofine evaluation techniques such as G-Evals [14]<br>look promising but are premised on having access<br>to labelled question and answer pairs.|AI Tutor<br>AI Tutor<br>AI Tutor<br>AI Tutor<br>BioASQ, AI Tutor<br>AI Tutor, BioASQ<br>Cognitive Reviewer,<br>AI Tutor, BioASQ<br>BioASQ, AI Tutor<br>Cognitive Reviewer,<br>AI Tutor|
 
-
-
 **Table 2: The lessons learned from the three case studies with key takeaways for future RAG implementations**
-
-
 
 sort out the security/privacy (who can access what). Furthermore,
 as the foundation model itself evolves or you get new data to add to
@@ -523,9 +419,7 @@ work should systematically compare finetuning and RAG paradigms
 across factors including accuracy, latency, operating costs, and
 robustness.
 
-
 **6.3** **Testing and Monitoring RAG systems**
-
 
 Software engineering best practices are still emerging for RAG systems. Software testing and test case generation are one of the areas
 for refinement. RAG systems require questions and answers that are
@@ -537,17 +431,13 @@ Once suitable test data is available quality metrics are also required to assist
 language models is expensive, introduces latency concerns, and has
 performance characteristics that all change with each new release.
 
-
-
 This characteristic has previously been studied for machine learning systems [ 5, 6 ] but the required adaptations (if any) have yet to
 be applied to LLM based systems such as RAGs. Another idea is to
 incorporate ideas from self-adaptive systems to support monitoring
 and adapting RAG systems, preliminary work has started for other
 machine learning applications [2].
 
-
 **7** **CONCLUSION**
-
 
 RAG systems are a new information retrieval that leverages LLMs.
 Software engineers increasingly interact with RAG systems a)
@@ -560,22 +450,16 @@ Finetuning, and 3) Testing and Monitoring. Large language models
 are going to continue to obtain new capabilities of interest to engineers and researchers. This paper presents the first investigation
 into RAG systems from a software engineering perspective.
 
-
 **ACKNOWLEDGMENTS**
-
 
 To Amanda Edgar, Rajesh Vasa, Kon Mouzakis, Matteo Vergani,
 Trish McCluskey, Kathryn Perus, Tara Draper, Joan Sutherland and
 Ruary Ross for their support and involvement in making the AI
 Tutor project possible.
 
-
 CAIN 2024, April 2024, Lisbon, Portugal Scott Barnett, Stefanus Kurniawan, Srikanth Thudumu, Zach Brannelly, Mohamed Abdelrazek
 
-
-
 **REFERENCES**
-
 
 [1] Fu Bang. 2023. GPTCache: An Open-Source Semantic Cache for LLM Applications
 Enabling Faster Answers and Cost Savings. In _3rd Workshop for Natural Language_
@@ -613,8 +497,6 @@ _Information Retrieval_ . 1437–1447.
 
 [9] Gautier Izacard and Edouard Grave. 2020. Leveraging passage retrieval with
 generative models for open domain question answering. _arXiv preprint_
-
-
 
 _arXiv:2007.01282_ (2020).
 
@@ -655,5 +537,3 @@ question answering. _Transactions of the Association for Computational Linguisti
 
 [19] Yutao Zhu, Huaying Yuan, Shuting Wang, Jiongnan Liu, Wenhan Liu, Chenlong Deng, Zhicheng Dou, and Ji-Rong Wen. 2023. Large language models for
 information retrieval: A survey. _arXiv preprint arXiv:2308.07107_ (2023).
-
-

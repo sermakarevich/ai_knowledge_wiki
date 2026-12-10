@@ -9,4 +9,3 @@ Tool: x
 https://t.co/CF54CU9Ddz
 
 likes 1766 · views 343465 · https://x.com/sydneyrunkle/status/2100754364545761643
-

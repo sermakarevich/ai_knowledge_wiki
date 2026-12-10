@@ -57,7 +57,6 @@ import pandas as pd
 
 from sklearn.linear_model import LinearRegression
 
-
 @dg.asset
 def country_populations() -> pd.DataFrame:
     df = pd.read_html("https://tinyurl.com/mry64ebh")[0]
@@ -65,12 +64,10 @@ def country_populations() -> pd.DataFrame:
     df["change"] = df["change"].str.rstrip("%").astype("float")
     return df
 
-
 @dg.asset
 def continent_change_model(country_populations: pd.DataFrame) -> LinearRegression:
     data = country_populations.dropna(subset=["change"])
     return LinearRegression().fit(pd.get_dummies(data[["continent"]]), data["change"])
-
 
 @dg.asset
 def continent_stats(
@@ -89,8 +86,6 @@ The graph loaded into Dagster's web UI:
 
 Dagster is built to be used at every stage of the data development lifecycle - local development, unit tests, integration tests, staging environments, all the way up to production.
 
-
-
 ## Quick Start:
 
 If you're new to Dagster, we recommend checking out the [docs](https://docs.dagster.io) or following the hands-on [tutorial](https://docs.dagster.io/etl-pipeline-tutorial/).
@@ -101,35 +96,25 @@ Dagster is available on PyPI and officially supports Python 3.9 through Python 3
 uv add dagster dagster-webserver dagster-dg-cli
 ```
 
-
-
 ## Documentation
 
 You can find the full Dagster documentation [here](https://docs.dagster.io), including the [Quickstart guide](https://docs.dagster.io/getting-started/quickstart).
 
 <hr/>
 
-
-
 ### Dagster as a productivity platform
 
 Identify the key assets you need to create using a declarative approach, or you can focus on running basic tasks. Embrace CI/CD best practices from the get-go: build reusable components, spot data quality issues, and flag bugs early.
 
-
-
 ### Dagster as a robust orchestration engine
 
 Put your pipelines into production with a robust multi-tenant, multi-tool engine that scales technically and organizationally.
-
-
 
 ### Dagster as a unified control plane
 
 Maintain control over your data as the complexity scales. Centralize your metadata in one tool with built-in observability, diagnostics, cataloging, and lineage. Spot any issues and identify performance improvement opportunities.
 
 <hr />
-
-
 
 ## Master the Modern Data Stack with integrations
 
@@ -141,8 +126,6 @@ Dagster provides a growing library of integrations for today’s most popular da
         <img width="100%" alt="image" src="https://raw.githubusercontent.com/dagster-io/dagster/master/.github/integrations-bar-for-readme.png">
     </a>
 </p>
-
-
 
 ## Community
 
@@ -370,4 +353,3 @@ module_name = "dagster_test.toys.repo"
 - scripts/ (dir, 21 files, ~4362 lines)
 - TODO.md (~2 lines)
 - ty/ (dir, 4 files, ~21202 lines)
-

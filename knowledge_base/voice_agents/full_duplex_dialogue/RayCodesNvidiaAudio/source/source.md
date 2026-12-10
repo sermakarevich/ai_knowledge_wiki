@@ -158,11 +158,9 @@ python main.py
 
 `nvidia-nemotron` `voicechat-11b` `full-duplex-ai` `speech-to-speech` `fast-conformer` `elevenlabs-alternative` `zero-latency-audio` `tool-calling-voice` `openmdw-1.1` `vllm-speech`
 
-
 ## Top-level layout
 
 - .gitignore (~7 lines)
 - main.py (~46 lines)
 - README.md (~146 lines)
 - voicechat_agent.py (~189 lines)
-

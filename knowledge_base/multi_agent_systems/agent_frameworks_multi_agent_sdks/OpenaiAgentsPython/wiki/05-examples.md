@@ -31,14 +31,12 @@ def is_auto_mode() -> bool:
     """Return True when examples should bypass interactive prompts."""
     return os.environ.get("EXAMPLES_INTERACTIVE_MODE", "").lower() == "auto"
 
-
 def input_with_fallback(prompt: str, fallback: str) -> str:
     """Return the fallback text in auto mode, otherwise defer to input()."""
     if is_auto_mode():
         print(f"[auto-input] {prompt.strip()} -> {fallback}")
         return fallback
     return input(prompt)
-
 
 def confirm_with_fallback(prompt: str, default: bool = True) -> bool:
     """Return default in auto mode; otherwise ask the user."""
@@ -108,7 +106,6 @@ import asyncio
 
 from agents import Agent, Runner
 
-
 async def main():
     agent = Agent(
         name="Assistant",
@@ -117,7 +114,6 @@ async def main():
 
     result = await Runner.run(agent, "Tell me about recursion in programming.")
     print(result.final_output)
-
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -132,7 +128,6 @@ class Weather(BaseModel):
     city: str = Field(description="The city name")
     temperature_range: str = Field(description="The temperature range in Celsius")
     conditions: str = Field(description="The weather conditions")
-
 
 @tool
 def get_weather(city: Annotated[str, "The city to get the weather for"]) -> Weather:

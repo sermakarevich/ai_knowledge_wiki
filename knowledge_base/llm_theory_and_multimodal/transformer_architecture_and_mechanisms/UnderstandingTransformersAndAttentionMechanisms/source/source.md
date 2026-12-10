@@ -10,19 +10,12 @@ Tool: pdftotext
 
                                                                                                      A P REPRINT
 
-
                                                                                                  Michel Fabrice Serret1
-
-
-
 
 arXiv:2604.00965v1 [math.NA] 1 Apr 2026
                                                           1
                                                               Center for Scientific Computing, Theory and Data, Paul Scherrer Institute, Switzerland.
                                                                                             michel.serret@psi.ch
-
-
-
 
                                                                                                      A BSTRACT
                                                      This document provides a brief introduction to the attention mechanism used in modern language
@@ -37,22 +30,13 @@ arXiv:2604.00965v1 [math.NA] 1 Apr 2026
 
                                           1   Introduction
 
-
                                                                   The     quick     brown         fox        jumps   over      the   lazy   dog
-
-
 
                                               " Th" "e" " qu" "ic" "k" " br" "ow" "n" " fo" "x"
                                                  1            2      3       4      5       6            7      8     9        10
 
-
-
-
                                                                           " ju" "mp" "s" " ov" "er" " th" "e" " la" "zy" " do" "g"
                                                                             11       12     13          14      15        16    17    18      19    20      21
-
-
-
 
                                                                      Figure 1: Example of character tokenization of at most two characters.
 
@@ -63,8 +47,6 @@ arXiv:2604.00965v1 [math.NA] 1 Apr 2026
                                           semantic information contained in a text to achieve, given a model, the natural language processing tasks this model
                                           is designed to address. For example, the task consisting of predicting the next token in the text might require a finer
                                    Understanding Transformers and Attention Mechanisms                       A P REPRINT
-
-
 
 tokenization than one classifying the complete sentence into two categories. However, it should also be as small as
 possible to avoid diluting the information contained in the sentence and to avoid unnecessarily increasing memory and
@@ -86,16 +68,9 @@ trained from scratch as model weights. To get an idea of the size of matrices at
 3 70b is ∼ 128k with an embedding dimension 8192 while for Gemma 3 27b it is ∼ 262k of embedding dimension
 5376. Note that these are relatively small open source models.
 
-
-
-
                                                        the lazy dog
 
-
-
-
                                      Tokens      the      lazy        dog
-
 
                       Vocabulary
 
@@ -111,29 +86,18 @@ trained from scratch as model weights. To get an idea of the size of matrices at
                                                                               Fifth row
                                                                                vector
 
-
-
-
                                         Input
                                         Matrix
 
-
-
-
          Figure 2: Example of sentence embedding for a word-based tokenizer for the phrase “the lazy dog”.
-
-
 
 Additionally, positional or feature embeddings (such as an embedding of the sentence to which the token belongs) can
 be applied to the sequence of token embedding vectors in order to enrich the semantic information contained therein.
 In some models, such as DeBERTa [He+21]or DeepSeek V2 [Dee+24], the positional encoding and token embedding
 are treated separately, either through concatenation or by design.
 
-
                                                                       2
                                 Understanding Transformers and Attention Mechanisms                                                                     A P REPRINT
-
-
 
                                                                       Attention Score:
                                                                   Key and Query Similarity
@@ -142,9 +106,6 @@ are treated separately, either through concatenation or by design.
                                    embedding               Products
                                                               &
                                                             Kernel
-
-
-
 
              the   lazy   dog
 
@@ -156,24 +117,15 @@ are treated separately, either through concatenation or by design.
                                                                       Weighted
                                                                        Sum
 
-
-
                                      Value
                                    embedding
-
-
-
 
                                                                                                      Output of the model:
                                                                                              Sum of value vectors weighted by the
                                                                                              similarity of their key with the query
 
-
-
-
 Figure 3: Example of an attention layer for the embeddings obtained from the tokenization example in Figure 2. Note
 that in this example we take the kernel to be linear for simplicity, i.e. for any x ∈ R, we set fκ (x) = x.
-
 
 2     Attention mechanism
 Attention mechanisms, the building blocks of the Transformer architecture [Vas+17], allow encoding of semantic
@@ -197,7 +149,6 @@ dimensions of the vectors. In the following, we take for simplicity, as the quer
 same embeddings in most cases, dQ        K     V
                                    in = din = din = din .
 
-
       Example: In the context of a conversation with chatGPT, the NQ query vectors, given by the rows of Q,
       would correspond to the NQ tokens in the last question asked to the model while the NKV key, encoded in
       the rows of K, and value vectors, encoded in the rows of V , would correspond to every token of the complete
@@ -211,11 +162,8 @@ module of the decoder of the original Transformer, the key and value vectors cor
 one language, while the query vectors correspond to the predicted tokens of the translation of the sentence in another
 language. For GPT models, such as chatGPT, the attention mechanism’s inputs all come from the same source. The
 
-
                                                            3
                                  Understanding Transformers and Attention Mechanisms                                   A P REPRINT
-
-
 
 only difference in the query and key/value vectors arises from the fact that when a new question is asked to the model,
 only the new query vectors from the question need to be calculated if the key/value vectors from the discussion have
@@ -277,12 +225,8 @@ Note that the output dimension of the attention mechanism is given by the value 
                                                (Z −1 A)[i, :] = σ       p               .
                                                                           dQK
 
-
-
                                                                  4
                                  Understanding Transformers and Attention Mechanisms                                 A P REPRINT
-
-
 
 2.2     Multi-headed attention
 
@@ -320,13 +264,9 @@ In natural language processing, a common method used for machine translation of 
 of an encoder-decoder architecture to first encode an input sentence in the first language into an intermediary state and
 then use a decoder to transform this intermediary state into the equivalent sentence in the second language.
 
-
                                           Sequence-to-Sequence Translation
 
-
       Sentence in language 1        Encoder              Intermediate state            Decoder            Sentence in language 2
-
-
 
                                                Figure 4: Encoder-Decoder model
 
@@ -343,12 +283,8 @@ components, assembled as shown in Figure 5,
            we have X Q = X K = X V . In Figure 5 this corresponds to the fact that the three input arrows originate from
            the previous layer.
 
-
                                                                  5
                                      Understanding Transformers and Attention Mechanisms                                 A P REPRINT
-
-
-
 
                           Multi-
                                                                Layer             Feed                    Layer
@@ -356,14 +292,9 @@ components, assembled as shown in Figure 5,
                                                                Norm.            Forward                  Norm.
                          Attention
 
-
-
-
                                                                                             L
 Figure 5: Encoder layer of the original Transformer architecture. Note that the                 sign in the diagram corresponds to
 the skip connections.
-
-
 
       2. Layer normalization sublayer:
          Given the input x ∈ Rd to a layer, layer normalization[BKH16] constructs a vector x̃ = √x−µ
@@ -391,11 +322,7 @@ the skip connections.
          the output of a sublayer its input. They allow the preservation of the flow of information through the neural
          network and reduces the problem of vanishing gradients which arises in deep neural networks.
 
-
 3.2   Decoder layers, Causal/Masked attention and Cross-attention
-
-
-
 
                                                        Key
                   Masked
@@ -407,23 +334,15 @@ the skip connections.
                   Attention
                                                       Query
 
-
-
-
 Figure 6: Decoder layer of the original Transformer architecture. Notice that the main differences with the encoder are
 the cross-attention sublayer where the key/value vectors are constructed not from the decoder state but from the final
 encoder state and the masked causal self-attention restricting the query vectors from seeing the key vectors of future
 tokens.
 
-
 Decoder layers in the Transformer architecture have two differences with the encoder layers, as can be seen in Figure 6.
-
 
                                                                             6
                                 Understanding Transformers and Attention Mechanisms                         A P REPRINT
-
-
-
 
     Remark: The architecture shown in Figure 5 is the original Transformer architecture. An alternative [Xio+20],
     reducing the problem of the vanishing gradients and allowing easier training but at the cost of performance,
@@ -438,20 +357,13 @@ Decoder layers in the Transformer architecture have two differences with the enc
                       Pre-Layer Normalization                                  Normalization
                            Encoder Layer
 
-
-
-
                                            Multi-
                       Layer                                         Layer             Feed
                                            Headed
                       Norm.                                         Norm.            Forward
                                           Attention
 
-
-
-
                                  Figure 7: Encoder layer with Pre-Layer Normalization
-
 
 Masked and causal attention The first difference is the use of masked attention. As the decoders construct the
 new sentence token by token, the self-attention mechanism that produces the token at step t is not able to take into
@@ -470,7 +382,6 @@ tokens that have been defined before itself, i.e. Si = {j ∈ N , j ≤ i} and t
                                           A = (1j≤i κ (Q[i, :], K[j, :])) 1≤i≤NQ .
                                                                         1≤j≤NKV
 
-
     Equivalently, given the contextual mask M such that
                                                     
                                                       0          if j ∈ Si ,
@@ -485,17 +396,11 @@ tokens that have been defined before itself, i.e. Si = {j ∈ N , j ≤ i} and t
     fij = 1S (j),, with 1S , the indicating function for the set Si , the masked attention is obtained as
              i             i
 
-
                                                       A = κ(QK T ) ⊙ M
                                                                      f.
 
-
-
                                                              7
                                                Understanding Transformers and Attention Mechanisms                                A P REPRINT
-
-
-
 
                    Encoder
 
@@ -507,11 +412,7 @@ tokens that have been defined before itself, i.e. Si = {j ∈ N , j ≤ i} and t
                                                                 Norm.                   Forward           Norm.
                                 Attention
 
-
-
-
                                                                         To next layer
-
 
                                                                                                                     Decoder
        Current
@@ -525,29 +426,16 @@ tokens that have been defined before itself, i.e. Si = {j ∈ N , j ≤ i} and t
                              Attention
                                                                  Query
 
-
-
-
                                                                         To next layer
-
-
-
 
                                                  Next token
                     Linear           Softmax      in output
                                                   sentence
 
-
-
-
                     Next token prediction
                             head
 
-
-
-
                                                               Figure 8: Transformer architecture.
-
 
 Cross-attention The second architectural difference in the decoder layers is that they use the encoder’s output, ENL
 in Figure 6, as the input of a second attention sublayer, which allows the decoder to relate its output sentence to the
@@ -558,7 +446,6 @@ and X V , of a multi-headed attention sublayer as shown in Figure 6.
       Cross-attention [Ala+22; Rom+22], or more generally, shared embedding spaces [KSK21; Rad+21] are at the
       root of modern multimodal LLMs in which embedding subspaces can be shared through attention, or directly
       through a scalar product in the embedding space, between texts and images.
-
 
 3.3    The Transformer and its variants
 
@@ -571,12 +458,8 @@ main groups, Encoder-only architectures such as BERT (Bidirectional Encoder Repr
 sentence classification and Decoder-only architectures such as GPT(Generative Pre-Trained Transformers) [Rad+18;
 Bro+20; Tou+23], suited to generative tasks such as next-token prediction for text generation. The current trend, put
 
-
                                                                                           8
                                     Understanding Transformers and Attention Mechanisms                          A P REPRINT
-
-
-
 
                    GPT Decoder
 
@@ -587,17 +470,11 @@ Bro+20; Tou+23], suited to generative tasks such as next-token prediction for te
                          Headed               Norm.      Forward              Norm.                              in sentence
                         Attention
 
-
-
-
                                                                                          Next token prediction
                                                                                                  head
                                                         To next layer
 
-
-
                                                  Figure 9: GPT architecture.
-
 
 forth in [Rad+18], lies in pretraining such models on tasks that require an understanding of the inherent structure of the
 text and with a huge amounts of available data, such as next-token prediction for the GPT architecture, using the archi-
@@ -639,7 +516,6 @@ prohibitive, especially in the long-context case.
       value input tokens, as opposed to full attention. Note that the key-value vectors need to be cached for this to
       work as the previous query tokens are required for their construction.
 
-
 4.1    Grouped Query Attention
 
 The size of the cache in memory is a bottleneck both in terms of storage and of communication overheads, methods
@@ -648,11 +524,8 @@ the same key-value heads for multiple query heads, hence reducing the size of th
 memory. This is known as Grouped Query Attention (GQA), and in the limit of a single key-value head for all query
 heads it is sometimes referred to as Multi-Query Attention (MQA).
 
-
                                                                  9
                                 Understanding Transformers and Attention Mechanisms                        A P REPRINT
-
-
 
 One recent method which generalizes the use of lower-dimensional embedding spaces is the Multi-Headed Latent
 Attention mechanism developed by DeepSeek [Dee+24]. Let us now look at how this fits into our framework.
@@ -678,7 +551,6 @@ Similarly, we set
                              
       W Q = W1Q · · · WNQheads ∈ Rdin ×Nheads dhead , W K = W1K · · · WNKheads ∈ Rdin ×Nheads dhead
                                                                                  
-
 
                                 and W V = W1V             WNVheads ∈ Rdin ×Nheads dhead .
                                                                   
@@ -736,11 +608,8 @@ WhLK can be merged, reducing the computational cost as dL and dLQ < din . Indeed
 which gives us, by indexing on each head h, the merged query tensor WhLQK                     ∈ RdLQ ×dL ×Nheads .
                                                                                  1≤h≤Nheads
 
-
                                                           10
                                Understanding Transformers and Attention Mechanisms                                     A P REPRINT
-
-
 
 Second, the Latent-to-Value weights W LV can be merged with the head combining output weights W O . Indeed, we
 can rewrite the output of the attention mechanism as follows
@@ -816,12 +685,8 @@ models, the Nheads in the dimensions needs to be re-
 placed with the number of KV heads for W K ,W V and
 the cache terms.
 
-
-
                                                            11
                               Understanding Transformers and Attention Mechanisms                       A P REPRINT
-
-
 
                  Parameter                        Llama 3 70B     Gemma 3 27B       Deepseek V2
                  Number of Layers                      80              62               60
@@ -835,7 +700,6 @@ Specifications. Note that DeepSeekV2 is a mixture-of-experts model with latent a
 mechanisms are used in parallel, these are known as attention heads. To reduce the computational overhead, the key
 and value matrices are shared between heads, the number of key/value matrices is denoted as the number of KV heads
 above.
-
 
 5   Acknowledgments
 The author would like to thank Alice Cortinovis and Laura Grigori for their valuable feedback on this document.
@@ -877,11 +741,8 @@ References
          (Oct. 2, 2024). arXiv: 2408.00118 [cs]. Pre-published.
 [The25]  The Gemma 3 Team. “Gemma 3 Technical Report”. In: arXiv preprint abs/2503.19786 (2025).
 
-
                                                         12
                             Understanding Transformers and Attention Mechanisms                      A P REPRINT
-
-
 
 [Tou+23]   Hugo Touvron et al. “LLaMA: Open and Efficient Foundation Language Models”. In: arXiv preprint
            (Feb. 27, 2023). arXiv: 2302.13971 [cs].
@@ -899,8 +760,4 @@ References
 [ZS19]     Biao Zhang and Rico Sennrich. “Root Mean Square Layer Normalization”. In: Advances in Neural Infor-
            mation Processing Systems (2019).
 
-
-
-
                                                       13
-

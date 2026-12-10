@@ -67,7 +67,6 @@ Define tools with the modern `@function_tool` decorator (recommended), or extend
 ```python
 from agency_swarm import function_tool
 
-
 @function_tool
 def my_custom_tool(example_field: str) -> str:
     """A brief description of what the custom tool does."""
@@ -79,7 +78,6 @@ def my_custom_tool(example_field: str) -> str:
 ```python
 from agency_swarm.tools import BaseTool
 from pydantic import Field
-
 
 class MyCustomTool(BaseTool):
     """

@@ -8,22 +8,14 @@ Topic: rag_and_retrieval
 
                                                                                    Available online at www.sciencedirect.com
 
-
-
-
                                                                                     Procedia Computer Science 00 (2026) 000–000
                                                                                                                                                     www.elsevier.com/locate/procedia
-
-
 
                                           30th International Conference on Knowledge-Based and Intelligent Information & Engineering
                                                                              Systems (KES 2026)
 
                                                     Chunking Methods on Retrieval-Augmented Generation –
                                                     Effectiveness Evaluation Against Computational Cost and
-
-
-
 
 arXiv:2606.00881v1 [cs.CL] 30 May 2026
                                                                            Limitations
@@ -32,8 +24,6 @@ arXiv:2606.00881v1 [cs.CL] 30 May 2026
                                           a Department of Artificial Intelligence, Faculty of Information and Communication Technology, Wrocław University of Science and Technology,
 
                                                                                                    Wrocław 50-370, Poland
-
-
 
                                          Abstract
                                          Retrieval-Augmented Generation (RAG) has demonstrated significant capabilities in enhancing the performance of Large Language
@@ -52,21 +42,15 @@ arXiv:2606.00881v1 [cs.CL] 30 May 2026
 
                                          Keywords: Large Language Models; Retrieval Augmented Generation; Chunking methods;
 
-
-
-
                                          1. Introduction
 
                                             Retrieval Augmented Generation (RAG) has been proposed as a response to several Large Language Models
                                          (LLMs) problems like accessing, manipulating and updating knowledge or providing provenance for their decision
                                          [16]. A standard RAG pipeline initially splits documents, especially the longer ones, into smaller units called chunks.
 
-
                                           ∗ Corresponding author. Tel.: +0-000-000-0000
 
                                             E-mail address: author@institute.xxx
-
-
 
                                          1877-0509 © 2026 The Authors. Published by Elsevier B.V.
                                          This is an open access article under the CC BY-NC-ND license (http://creativecommons.org/licenses/by-nc-nd/4.0/)
@@ -108,8 +92,6 @@ dataset selection process and the evaluation methodology employed in our study. 
 and analysis of the experimental results, highlighting performance differences, limitations, and inconsistencies across
 methods. Finally, we summarize our findings and discuss potential directions for future research.
 
-
-
 2. Related works
 
 2.1. Theoretical Background
@@ -127,14 +109,10 @@ be an embedding function (e.g., BERT-based encoder) mapping a text segment to a 
 process identifies a subset Cretrieved ⊂ C by minimizing the distance metric:
                                  Author name / Procedia Computer Science 00 (2026) 000–000                            3
 
-
-
-
                                                                                 !
                                                                  E(q) · E(c)
                                           Cretrieved = arg topk                                                      (1)
                                                           c∈C   ∥E(q)∥∥E(c)∥
-
 
   Ineffective segmentation leads to a mismatch in the embedding space, where the vector representation E(c) is
 dominated by irrelevant content, causing semantic misalignment with the query E(q) [22].
@@ -200,7 +178,6 @@ on lexical cohesion. Despite their historical relevance, these techniques are ra
 chunking strategies for RAG. As a result, it remains unclear whether such linguistically motivated approaches could
 complement or even outperform certain contemporary embedding- or model-based chunking methods.
 
-
 3. Methodology
 
     To comprehensively cover different approaches to chunking, we selected a diverse set of chunking methods repre-
@@ -224,7 +201,6 @@ imposing a 48-hour time limit for each chunking process, as we considered any me
 introduce excessive computational overhead. At this stage, we also propose a principled evaluation framework for the
 qualitative analysis of the generated chunks that we include in our code repository. After preparing the chunks, we
 designed two experiments corresponding to two different stages of the RAG pipeline.
-
 
 3.1. Evidence retrieval
 
@@ -277,8 +253,6 @@ TriviaQA
  merged         77.30         93.20          89.80          84.20           85.40           90.10         S               T
 Average         69.10         89.36          87.71          80.09           84.96           85.75         86.85           85.44
 
-
-
     Tab. 1 and 2 present the results of the first experiment – evidence retrieval, respectively: Accuracy@5 and Re-
 call@10, across a total of 88 experimental configurations. The best-performing results for each dataset are in bold.
     Across experiments, a substantial number of configurations did not produce usable outputs. We identified them as
@@ -316,8 +290,6 @@ TriviaQA
  merged          19.90          40.52            34.18          27.19            30.27            33.82          S                T
 Average          27.43          53.81            44.75          33.85            39.85            41.68          61.75            78.16
 
-
-
 Table 3. Chunking time per dataset and method
                                 Recursive                       Sequential
 Dataset          DenseX         semantic         Fixed-size        HAC           Text Tiling      Max-min        GraphSeg         Lumberchunker
@@ -338,9 +310,6 @@ TriviaQA
  merged          25.03h         2.51m            <1s            39s              48s              50s            -                -
 Average          15.05h         4.90m            <1s            2.10m            1.56m            2.44m          3.09h            8.37h
 
-
-
-
 ited by memory-related failures in the underlying implementation. Lumberchunker is highly inconsistent, occasionally
 achieving excellent retrieval performance, but failing on many datasets due to time constraints, which significantly
 reduces its overall robustness. These limitations are largely attributable to its reliance on an underlying LLM, whose
@@ -357,18 +326,11 @@ GraphSeg and Lumberchunker, however, required the longest execution times after 
 higher computational overhead.
                                        Author name / Procedia Computer Science 00 (2026) 000–000                            7
 
-
-
-
                                      Fig. 1. Number of chunks per chunking method on SQuAD dataset.
-
-
-
 
 Table 4. LLM-as-a-judge score in answer generation task
                                    Recursive                         Sequential
 Dataset            DenseX          semantic          Fixed-size        HAC            Max-min         GraphSeg   Lumberchunker
-
 
 GutenQA            -               3.65              3.30            2.50             3.05            3.41       -
 GutenQA
@@ -382,9 +344,6 @@ TriviaQA           3.99            4.37              4.32            4.09       
 TriviaQA
  merged            3.84            4.32              4.26            4.16             4.22            -          -
 Average            3.83            3.86              3.76            3.35             3.61            4.13       4.35
-
-
-
 
     Figure 4 shows the number of chunks per chunking method on SQuAD dataset. Methods with fewer but more
 coherent chunks (e.g., GraphSeg and Lumberchunker) achieve the strongest Recall@10 and Accuracy@5, despite
@@ -468,9 +427,6 @@ Table A.5.
  SQuAD                           100                      3,715                              92,637                              29,971
  TriviaQA                        1,000                    113                                430,874                             14,239
  TriviaQA merged                 1                        14,241,172                         14,241,172                          14,241,172
-
-
-
 
  References
 
@@ -579,4 +535,3 @@ Table A.5.
      https://aclanthology.org/2025.coling-main.384/.
 [36] Zhou, Y., Wang, S., Koopman, B., Zuccon, G., 2026. Beyond chunk-then-embed: A comprehensive taxonomy and evaluation of document
      chunking strategies for information retrieval. URL: https://arxiv.org/abs/2602.16974, arXiv:2602.16974.
-

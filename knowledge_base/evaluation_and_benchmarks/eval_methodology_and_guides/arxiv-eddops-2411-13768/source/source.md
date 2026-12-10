@@ -8,13 +8,9 @@ Tool: pdftotext
                                                 LLM AGENTS : A P ROCESS M ODEL AND R EFERENCE
                                                                  A RCHITECTURE
 
-
                                                  Boming Xia1,2,3 , Qinghua Lu3,4,1 , Liming Zhu3,4 , Zhenchang Xing3 , Dehai Zhao3 , Hao Zhang3,1
                                                                            1
                                                                               Responsible AI Research Centre, Australia
-
-
-
 
 arXiv:2411.13768v3 [cs.SE] 17 Nov 2025
                                                                                   2
@@ -23,9 +19,6 @@ arXiv:2411.13768v3 [cs.SE] 17 Nov 2025
                                                                                        CSIRO’s Data61, Australia
                                                                             4
                                                                               University of New South Wales, Australia
-
-
-
 
                                                                                              A BSTRACT
                                                   Large Language Models (LLMs) have enabled the emergence of LLM agents, systems capable of
@@ -44,7 +37,6 @@ arXiv:2411.13768v3 [cs.SE] 17 Nov 2025
 
                                          Keywords Agent, Agentic, AgentOps, Large Language Model, Foundation Model, Evaluation, Operation, Process
                                          Model, Reference Architecture
-
 
                                          1   Introduction
 
@@ -65,7 +57,6 @@ arXiv:2411.13768v3 [cs.SE] 17 Nov 2025
                                          stated objectives; it serves as an umbrella term that subsumes testing, benchmarking, validation/verification, online
                                          monitoring, and risk/impact assessment [4].
 Evaluation-Driven Development and Operations of LLM Agents
-
 
 While research on benchmarking and testing frameworks for LLMs and LLM agents is expanding (e.g., [5, 6, 7]), most
 existing approaches focus on model-level behavior, standardized benchmarks, static datasets, and aggregate scores.
@@ -127,10 +118,8 @@ ongoing refinement and alignment with evolving objectives and operational contex
    2
        https://docs.confident-ai.com/
 
-
                                                               2
 Evaluation-Driven Development and Operations of LLM Agents
-
 
 Guided by a systematic synthesis of evidence, we draw on a multivocal literature review (MLR) to integrate evaluation
 practices and architectural considerations across the LLM agent lifecycle, capturing insights from both academic and
@@ -156,7 +145,6 @@ model and reference architecture. Section 5 presents a lifecycle process model f
 operations, and Section 6 describes a reference architecture shaped by the evidence-derived, architecturally significant
 requirements. Section 7 examines the robustness of the MLR and assesses the applicability and adequacy of the process
 model and reference architecture. Section 8 concludes and outlines future work.
-
 
 2     Background and Related Work
 
@@ -190,10 +178,8 @@ methods have been proposed [31, 35]. These methods offer finer granularity, reve
 reasoning, and the progression of decision-making processes. However, overemphasis on step-level or trajectory-level
 analysis can lead to excessive complexity and make it difficult to aggregate findings into a coherent system-level
 
-
                                                             3
 Evaluation-Driven Development and Operations of LLM Agents
-
 
 view [36]. Effective frameworks therefore need to balance granularity with holistic assessment so that evaluations
 remain both diagnostically informative and practically actionable.
@@ -203,7 +189,6 @@ must be continuously updated to remain aligned with evolving deployment conditio
 Taken together, these strands indicate substantial progress on evaluation, but they provide limited guidance on how
 evaluation outputs should systematically drive change in agents and their surrounding systems. This motivates a closer
 look at work that explicitly uses experience and evaluated evidence to adapt agents.
-
 
 2.2   Learning from Evaluation
 
@@ -252,11 +237,8 @@ However, most of this work optimizes the agent or its immediate environment in r
 parameters during development, shaping the training or evaluation environment, or injecting self-authored guidance,
 memory, or corrective hints during operation. Our work on EDDOps is complementary. We treat evaluation as a
 
-
                                                             4
 Evaluation-Driven Development and Operations of LLM Agents
-
-
 
 Table 1: Comparison of TDD, BDD, and Evaluation-Driven Development and Operations (EDDOps) for LLM Agents
   Aspect              TDD                       BDD                         EDDOps
@@ -282,7 +264,6 @@ Table 1: Comparison of TDD, BDD, and Evaluation-Driven Development and Operation
 *
  In canonical form. Tests may also run in CI/CD after deployment, but the methods are defined around pre-deployment
 validation.
-
 
 first-class system function that spans design time, build time, and runtime operation, where evaluation is not a static
 leaderboard but a continuous source of evidence, both offline (for example, controlled tests, replay, and scaffolds)
@@ -321,29 +302,21 @@ integrating these complementary sources, the review captures both theoretical fo
    The research protocol and data extraction form can be access here: https://drive.google.com/drive/folders/
 1VbzxwEHyOJAX1x3k1lIzY2iO64XqmJha?usp=sharing
 
-
                                                              5
 Evaluation-Driven Development and Operations of LLM Agents
-
 
                                                                        MLR Planning
 
                    Identification of                  Research Protocol                  Pilot Study                     MLR Protocol
                   the Need for MLR                      Development
 
-
-
                                                                              MLR
 
                    Keyword         Screening                 Expanded              Quality                 Data                Data
                     Search         & Selection                Search             Assessment             Extraction           Synthesis
 
-
                   Academic: 4404       Academic: 70          Academic: 144         Academic: 134        Extracted Data
                      Grey: 222            Grey: 7               Grey: 33              Grey: 27
-
-
-
 
                                                              Evidence-to-Design Translation
 
@@ -351,9 +324,7 @@ integrating these complementary sources, the review captures both theoretical fo
                                                                                    Design Realization             Reference Architecture
                        Findings                  Evaluation Drivers
 
-
                                                         Figure 1: Research Methodology
-
 
 shape how evaluation is conducted in real systems. Findings from the MLR were distilled into evidence-derived design
 drivers that informed the development of the process model and reference architecture, providing empirical grounding
@@ -393,10 +364,8 @@ widely used platforms (e.g., GitHub stars), provided sufficient technical docume
 maintenance or community validation. After this screening, the final dataset comprised 134 academic sources and 27
 tools, frameworks, and platforms.
 
-
                                                                              6
 Evaluation-Driven Development and Operations of LLM Agents
-
 
 Data Extraction and Mapping: Data was extracted using a structured coding framework, mapping key evaluation
 dimensions relevant to the research questions. This included:
@@ -450,25 +419,19 @@ grey samples are analyzed separately; contrasts are descriptive given the smalle
 We examine evaluation efforts across three primary lifecycle stages: pre-deployment (offline (re)development), post-
 deployment (online production or shadow deployment), and continuous (spanning both offline and online). On this basis,
 
-
                                                                7
 Evaluation-Driven Development and Operations of LLM Agents
-
 
                                           100
                                                 93.28% (125/134)                                             Academic Sources
                                                                                                              Grey Sources
                                            80
 
-
-
-
                          Percentage (%)
                                            60
                                                           44.44% (12/27)
                                                                                                                40.74% (11/27)
                                            40
-
 
                                            20                                         14.81% (4/27)
 
@@ -477,7 +440,6 @@ deployment (online production or shadow deployment), and continuous (spanning bo
                                                                             Evaluation Stage
 
                              Figure 2: Distribution of Evaluation Efforts Across Lifecycle Stages
-
 
 academic sources skew heavily toward pre-deployment (125/134, 93.28%), with far fewer addressing post-deployment
 (3/134, 2.24%) or continuous evaluation (6/134, 4.48%). Offline evaluations help validate performance under controlled
@@ -515,12 +477,8 @@ In the grey literature subset, mixed metrics are most common (22/27, 81.48%). A 
 only (3/27, 11.11%), none use intermediate-only metrics (0/27, 0%), and two sources (2/27, 7.41%) do not report
 metrics and instead function as observability infrastructure. Many of the tool-oriented grey sources explicitly support
 
-
                                                                                   8
 Evaluation-Driven Development and Operations of LLM Agents
-
-
-
 
                                       Figure 3: Distribution of Evaluation Metrics
 
@@ -563,10 +521,8 @@ is the least common.
 Interpretive takeaways. The distributions indicate that where evaluation is focused shapes which failures are visible
 and which improvements carry over to operation. We draw three interpretations that align with these patterns:
 
-
                                                              9
 Evaluation-Driven Development and Operations of LLM Agents
-
 
                                           100
                                                                                                               Academic Sources
@@ -574,11 +530,8 @@ and which improvements carry over to operation. We draw three interpretations th
                                            80
                                                 66.42% (89/134)
 
-
-
                          Percentage (%)
                                            60                                                                   55.56% (15/27)
-
 
                                            40
                                                                                       29.63% (8/27)
@@ -590,7 +543,6 @@ and which improvements carry over to operation. We draw three interpretations th
                                                                               Evaluation Type
 
                             Figure 4: Distribution of Model-Level vs. System-Level Evaluations
-
 
         • Model-only focus can mask system behaviour. Testing prompts and responses in isolation does not capture
           orchestration effects, tool behaviour, external dependencies, or error propagation across steps, so models that
@@ -628,10 +580,8 @@ measurements track deployment realities:
           for comparability and add a small number of targeted adaptive checks to increase sensitivity to emerging
           failures without excessive overhead.
 
-
                                                                                   10
 Evaluation-Driven Development and Operations of LLM Agents
-
 
                                           100                                                97.76% (131/134)
                                                                                                                  Academic Sources
@@ -639,15 +589,10 @@ measurements track deployment realities:
                                                                                                                 81.48% (22/27)
                                            80
 
-
-
-
                          Percentage (%)
                                            60
 
-
                                            40
-
 
                                            20                     18.52% (5/27)
 
@@ -664,24 +609,18 @@ measurements track deployment realities:
                                            80
                                                                                               70.90% (95/134)
 
-
-
-
                          Percentage (%)
                                            60
-
 
                                            40
                                                 29.10% (39/134)
 
                                            20                                                                   18.52% (5/27)
 
-
                                             0     Evaluation-Driven Adaptation                     Evaluation as Checkpoints
                                                                          Use of Evaluation Results
 
                 Figure 6: Comparison of Evaluation-Driven Adaptation vs. Evaluation as Checkpoints
-
 
 In short, a balanced regimen of static baselines and targeted adaptive probes preserves comparability, improves the
 timeliness of failure detection, and keeps effort bounded as conditions change.
@@ -702,24 +641,18 @@ robustness and learning over time.
           updates to prompts, retrieval, tools, or workflows, so the same issues are more likely to recur in later runs or
           deployments.
 
-
                                                                                    11
 Evaluation-Driven Development and Operations of LLM Agents
-
 
                                           100
                                                                                                              Academic Sources
                                                 88.06% (118/134)                                             Grey Sources
                                            80
 
-
-
-
                          Percentage (%)
                                            60
                                                            44.44% (12/27)                                      44.44% (12/27)
                                            40
-
 
                                            20
                                                                                       11.11% (3/27)   8.96% (12/134)
@@ -728,7 +661,6 @@ robustness and learning over time.
                                                                                Evaluator Type
 
              Figure 7: Comparison of AI, Human, and Hybrid Evaluators in Academic vs. Grey Literature
-
 
         • Closed Loops Improve Responsiveness. When studies report changes tied to findings, evaluation functions as a
           feedback loop that shortens the path from detection to remedy and helps improvements generalize beyond the
@@ -768,10 +700,8 @@ agent evaluation:
         • Selective escalation and periodic calibration contain cost. Several sources describe patterns in which automated
           evaluation is used by default, with escalation to human review triggered by signals such as uncertainty,
 
-
                                                                                   12
 Evaluation-Driven Development and Operations of LLM Agents
-
 
          disagreement between models, or potential harm [59]. Periodically calibrating AI evaluators against human
          ratings helps monitor bias, agreement, and overconfidence over time [60]. This combination preserves much
@@ -830,12 +760,8 @@ Key Inputs: The evaluation plan is informed by three primary inputs:
          LLM-powered financial advisor should provide tax suggestions tailored to individual income brackets and
          locations”).
 
-
                                                            13
 Evaluation-Driven Development and Operations of LLM Agents
-
-
-
 
                                                                                       1.Define Evaluation Plan      User Goals,
                                                                                                                   Governance Reqs,
@@ -851,14 +777,10 @@ Key Inputs: The evaluation plan is informed by three primary inputs:
                                 Architecture
                                                                                                                    Evaluation Plan
 
-
-
-
                                                                              2. Generate Evaluation Test Cases        Domain
                       Identify Evaluation                                                                         Knowledge Bases
                          Benchmarks/
                          Frameworks
-
 
                        Collect Domain                              no                                                Identified
                       Knowledge Bases                                                                               Benchmarks/
@@ -868,19 +790,12 @@ Key Inputs: The evaluation plan is informed by three primary inputs:
                         with Domain                   more data
                            Experts                    needed?                                                       Test Cases
 
-
-
-
                                                                                     3. Conduct Offline & Online
                                                                                                     Evaluations     Eval. Results
-
 
                             Evaluate Final Results        Evaluate Intermediate
                                                           Pipelines and Artifacts                                   Meaningful
                                                                                                                      Feedback
-
-
-
 
                                                                                          4. Analyze and Improve   Model Evaluation
                                       Improve During Runtime (Online)                                                 Results
@@ -896,21 +811,12 @@ Key Inputs: The evaluation plan is informed by three primary inputs:
                                      Refine Agent        Fine-Tune/ Retrain/                                       Refined Agent
                                      Architecture            Select LLM                                             Architecture
 
-
                                                                                                                     Updated LLM
-
-
-
 
                                  Figure 8: Process Model for LLM Agent Evaluation
 
-
-
-
                                                                         14
 Evaluation-Driven Development and Operations of LLM Agents
-
-
 
 Table 2: From MLR Challenges to Cross-Cutting Evaluation Drivers (D1–D6) and Their Realization in the Process
 Model and Reference Architecture
@@ -950,7 +856,6 @@ Model and Reference Architecture
   AI-only evaluators      Human Oversight        Step 4 includes human audit of     Case Generators embed human
                                                           major changes                        checkpoints
 
-
       • Governance Requirements: Legal, ethical, and safety constraints (e.g., ensuring compliance with the EU AI
         Act) that shape scope and thresholds, and set privacy-safe logging and retention policies for traces [61].
       • Initial Agent Architecture: The system’s structural and behavioral blueprint, detailing key components,
@@ -980,10 +885,8 @@ adaptable assessments:
 
 Key Outputs. The main output is a structured and adaptive evaluation plan, including:
 
-
                                                            15
 Evaluation-Driven Development and Operations of LLM Agents
-
 
        • Evaluation Scope and Purpose. Defines objectives (e.g., accuracy, compliance) and evaluation targets (e.g.,
          reasoning pipelines, retrieval-augmented generation [66], and guardrails [4]); sets the lifecycle coverage map
@@ -1041,10 +944,8 @@ in evaluation:
          relevant cases [68, 69, 65]. For example, for a tax-copilot deployed in the US, this includes integrating IRS
          guidelines, tax codes, and relevant case law.
 
-
                                                            16
 Evaluation-Driven Development and Operations of LLM Agents
-
 
       3. Curate Test Data with Domain Experts: Collaborate with subject matter experts to identify edge cases,
          nuanced scenarios, and potential failure modes not captured by standardized benchmarks [68, 69]. Using the
@@ -1104,10 +1005,8 @@ Process Steps. Evaluation activities center around:
          escalation rate, user satisfaction, latency, unit cost). Online runs use conservative release controls: shadow
          evaluation (0% user-visible), canary rollout to a small traffic share, and staged expansion only when probe and
 
-
                                                             17
 Evaluation-Driven Development and Operations of LLM Agents
-
 
          SLO checks pass. Feature flags and a kill-switch enable immediate rollback if anomalies or policy violations
          are detected. Sampling rates, cost/latency budgets, and per-slice minima are enforced by policy from Step 1.
@@ -1167,10 +1066,8 @@ Process Steps:
             • selecting or minimally adjusting a prompt/profile for a specific intent that appears to fail under time
               pressure;
 
-
                                                            18
 Evaluation-Driven Development and Operations of LLM Agents
-
 
            • serving conditional in-context examples when an intent detector matches the failing pattern;
            • altering routing or policy for the slice (e.g., directing scheduling requests to a stronger toolchain; tightening
@@ -1226,11 +1123,8 @@ Our design is guided by three key principles, grounded in patterns observed in t
       • Evaluation as a driver of change (D5). Findings instantiate bounded runtime adjustments and governed
         redevelopment, recorded as evidence-linked changes rather than static reports.
 
-
                                                             19
 Evaluation-Driven Development and Operations of LLM Agents
-
-
 
                                     Agent Layer                                      Operation Layer                                Supply Chain Layer
                               Context
@@ -1248,9 +1142,6 @@ Our design is guided by three key principles, grounded in patterns observed in t
              Other Agent(s)                Reasoning &                                                                                Build/ Select and
                                          Planning Module                                 Test Cases                                   Evaluate Model
 
-
-
-
                                                                                                  Multilayered Guardrials
                                          Executable Workflow
                                                                                         Safety Cases                                    Build and
@@ -1264,16 +1155,11 @@ Our design is guided by three key principles, grounded in patterns observed in t
                                                                                                                                          Artifacts
                                          Result
 
-
          Operation                 AgentOps Infrastructure                                     Observability Data
            Layer                   (Monitoring, Logging, Analytics)
 
-
-
-
 Figure 9: Reference Architecture for Evaluation-Driven Development and Operations (EDDOps). The Evaluation
 Backbone and Control Loop links evidence to bounded runtime adaptations and governed redevelopment.
-
 
        • System-anchored, adaptive, and overseen (D2, D3, D4, D6). Mixed metrics with step-level signals, system-
          level anchoring of evaluations, signal-triggered probes, and hybrid human/AI oversight.
@@ -1307,10 +1193,8 @@ that feed the Evaluation Backbone:
 The Design/Dev. Artifacts repository aggregates these outputs as versioned architecture descriptions, evaluation plans,
 seed test cases, and draft safety cases (D2,D3,D5). Through Step 4 of the process model, later offline and online
 
-
                                                                             20
 Evaluation-Driven Development and Operations of LLM Agents
-
 
 evaluation results feed back into this store so that subsequent design and development changes remain grounded in
 accumulated evidence rather than ad-hoc judgment.
@@ -1368,10 +1252,8 @@ Evidence Stores and Traceability (D2,D3,D5,D6). Versioned Evaluation Results, Te
 the knowledge base that both paths rely on. Their structure (e.g., schema IDs, slice tags, workflow/tool identifiers)
 enables reproducible re-runs, targeted regression checks, and auditable evidence→change relationships.
 
-
                                                            21
 Evaluation-Driven Development and Operations of LLM Agents
-
 
 6.3.2    AgentOps Infrastructure and Observability
 The AgentOps Infrastructure is the operational environment where evaluation becomes actionable (D1–D6). It provides
@@ -1428,10 +1310,8 @@ The model was instantiated in a pre-deployment setting for an LLM-based tax assi
 provides citation-backed guidance over Australian Taxation Office materials [85]. The exercise covered planning,
 offline evaluation, and improvement proposals (no production rollout).
 
-
                                                             22
 Evaluation-Driven Development and Operations of LLM Agents
-
 
 Step 1 (Plan). Goals (reliable, citation-backed advice), governance constraints, and high-level architecture were defined.
 Risk-based prioritization focused on high-impact slices e.g., ambiguous deduction rules). Outputs included a metric-mix
@@ -1484,11 +1364,8 @@ but it allocates the concrete mechanisms needed to realize them in an implementa
 Functional suitability. The Evaluation module, including Evaluators, Eval. Results store, Test Case Generator, Safety
 Case Generator, and Safety Cases, together with the feedback paths to the Supply Chain and Agent layers, provide a
 
-
                                                             23
 Evaluation-Driven Development and Operations of LLM Agents
-
-
 
               Table 3: Comparative analysis highlighting evaluation as a structural, first-class concern.
                     Responsible AI Systems
@@ -1513,9 +1390,6 @@ Case Generator, and Safety Cases, together with the feedback paths to the Supply
     Human-in-        Governance and audit                                       Hybrid oversight for meaningful
                                                    Decision refinement
      the-loop                 checks                                                            HITL
-
-
-
 
 complete set of functions for planning, executing, and using evaluations, rather than ad hoc checks scattered across
 components.
@@ -1550,10 +1424,8 @@ Taken together, these checks indicate that the reference architecture allocates 
 the key quality characteristics relevant to evaluation-driven development and operation, and that it is adequate as an
 empirically grounded, facilitation-oriented reference architecture rather than a prescriptive implementation template.
 
-
                                                            24
 Evaluation-Driven Development and Operations of LLM Agents
-
 
 8   Conclusion
 This paper presented an empirically grounded approach, EDDOps, for embedding evaluation as a continuous, governing
@@ -1606,10 +1478,8 @@ References
 [17] Yanlin Wang, Tianyue Jiang, Mingwei Liu, Jiachi Chen, and Zibin Zheng. Beyond functional correctness:
      Investigating coding style inconsistencies in large language models. arXiv preprint arXiv:2407.00456, 2024.
 
-
                                                             25
 Evaluation-Driven Development and Operations of LLM Agents
-
 
 [18] Xiangru Tang, Qiao Jin, Kunlun Zhu, Tongxin Yuan, Yichi Zhang, Wangchunshu Zhou, Meng Qu, Yilun Zhao,
      Jian Tang, Zhuosheng Zhang, et al. Prioritizing safeguarding over autonomy: Risks of llm agents for science.
@@ -1664,10 +1534,8 @@ References
      Watch every step! llm agent learning via iterative step-level process refinement. arXiv preprint arXiv:2406.11176,
      2024.
 
-
                                                           26
 Evaluation-Driven Development and Operations of LLM Agents
-
 
 [36] Joe Benton, Misha Wagner, Eric Christiansen, Cem Anil, Ethan Perez, Jai Srivastav, Esin Durmus, Deep Ganguli,
      Shauna Kravec, Buck Shlegeris, et al. Sabotage evaluations for frontier models.
@@ -1721,10 +1589,8 @@ References
      Huang, Pin-Yu Chen, et al. Justice or prejudice? quantifying biases in llm-as-a-judge. In Neurips Safe Generative
      AI Workshop 2024.
 
-
                                                           27
 Evaluation-Driven Development and Operations of LLM Agents
-
 
 [58] Aparna Elangovan, Lei Xu, Jongwoo Ko, Mahsa Elyasi, Ling Liu, Sravan Babu Bodapati, and Dan Roth.
      Beyond correlation: The impact of human uncertainty in measuring the effectiveness of automatic evaluation and
@@ -1777,10 +1643,8 @@ References
 [78] Emre Can Acikgoz, Cheng Qian, Heng Ji, Dilek Hakkani-Tür, and Gokhan Tur. Self-improving llm agents at
      test-time. arXiv preprint arXiv:2510.07841, 2025.
 
-
                                                           28
 Evaluation-Driven Development and Operations of LLM Agents
-
 
 [79] Tamer Abuelsaad, Deepak Akkil, Prasenjit Dey, Ashish Jagmohan, Aditya Vempaty, and Ravi Kokku. Agent-
      e: From autonomous web navigation to foundational design principles in agentic systems. arXiv preprint
@@ -1803,8 +1667,4 @@ References
 [86] Cognition.AI. A review of openai’s o1 and how we evaluate coding agents, 2024.
 [87] Hamel Husain. Frequently asked questions (and answers) about ai evals, 2025.
 
-
-
-
                                                         29
-

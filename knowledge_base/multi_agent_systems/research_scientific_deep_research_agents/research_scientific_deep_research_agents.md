@@ -16,7 +16,6 @@ Part of [[../multi_agent_systems|multi_agent_systems]] — Agents doing science:
 - [[TrizAgents/summary]] — Supervised multi-agent system (LangGraph + GPT-4o) automates 6-step TRIZ innovation workflow via specialized domain-expert agents; exactly reproduced human physical-contradiction derivations on a gantry crane case study.
 - [[VerifiedMultiAgentOrchestration/summary]] — Splits complex queries across specialized agents, verifies coverage, and replans until complete.
 
-<!-- no overview entry yet -->
-- [[AutoResearchClaw/summary]]
-- [[Parser/summary]]
-- [[StellarColosseum/summary]]
+- [[AutoResearchClaw/summary]] — Builds a 23-stage research pipeline with adversarial role debate, self-healing executor, numeric registry, and human-in-the-loop; scores well above baseline.
+- [[Parser/summary]] — Splits documents across frozen parallel readers with a trained lead agent conducting scatter-gather queries; trains only the lead, reaching strong long-context QA with flat accuracy to ~900K tokens.
+- [[StellarColosseum/summary]] — Organizes math research into explore-gate-decompose-solve-verify stages with adversarial generate-falsify-aggregate; hits strong benchmark scores plus new published results.

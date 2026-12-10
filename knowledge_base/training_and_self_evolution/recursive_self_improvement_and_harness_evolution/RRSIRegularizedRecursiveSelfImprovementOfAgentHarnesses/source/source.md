@@ -6,22 +6,15 @@ Tool: pdftotext
 
                                                                                                                                                                  2026-09-22
 
-
-
                                          RRSI: Regularized Recursive
                                          Self-Improvement of Agent Harnesses
                                          Peng Xia1,2* , Rujun Han1 , Zifeng Wang1 , Yanfei Chen1 , Yufan Zhang1 , Yoonho Lee3 , Chengsong Huang4 , Han
                                          Yu1 , Zhongying CuiZhu1 , Yifei Ming1 , Huaxiu Yao2 , Burak Gokturk1 , Tomas Pfister1 and Chen-Yu Lee1
                                          1       Google Cloud AI Research, 2    UNC-Chapel Hill, 3   Stanford University, 4     Washington University in St. Louis
 
-
-
                                          An LLM agent’s capability is largely magnified by its harness, namely the prompts, control flow, tooling,
                                          memory, and context management surrounding the frozen backbone model. Recent methods increasingly
                                          automate this process by iteratively proposing and selecting component-wise edits of an agent harness,
-
-
-
 
 arXiv:2609.24972v1 [cs.LG] 21 Sep 2026
                                          practically establishing a form of recursive self-improvement (RSI) at the agent-system level. However,
@@ -38,7 +31,6 @@ arXiv:2609.24972v1 [cs.LG] 21 Sep 2026
                                          against and up to 4.7 points on the five out-of-distribution benchmarks, while producing a harness that
                                          runs on 30% fewer policy tokens than the unregularized evolution.
                                                                github.com/google-research/rrsi                                regularized-rsi.com
-
 
                                          1. Introduction
                                          Modern LLM agents are systems rather than standalone models (Lopopolo, 2026; Rajasekaran, 2026).
@@ -60,12 +52,9 @@ arXiv:2609.24972v1 [cs.LG] 21 Sep 2026
                                          corresponding gains on unseen tasks. Recent studies observe substantial gaps between evolution and
                                          held-out performance, and show that apparent improvements can arise from task-specific fitting or
 
-
                                          * This work was done while Peng was a Student Researcher at Google Cloud AI Research.
                                          Corresponding author(s): pxia@cs.unc.edu, {rujunh, chenyulee}@google.com
                                                                                                                          RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
                                                                                                                                                                                                                   l#m3&-2+             l$m+'2;-$>38096!$'      l&m	2+-2''8-2+&'9-+2
                                                                                                                                                                                                                                                         3#'2$,T=!£T
@@ -73,18 +62,12 @@ arXiv:2609.24972v1 [cs.LG] 21 Sep 2026
 832;-'8f	2+
                                                                                                                                                                                                   ¥
 
-
-
-
    8'£!;-='+!-232,'£&f3<;l¦m
                                                                                              
                                                                                                                                        ¤                                            
                                                                                                                                                     '8
                                                                                                                                           8!29(
                                                                                                                                V;                                                         ¥                              ¥W¥                                 W¤                                          W
-
-
-
 
                                                                                                                                                            ,'£&f3<;9$38'
                                                                                                                                                                                                                                                                                                 
@@ -107,7 +90,6 @@ Figure 1 | Evolution overfits on the split it is scored on whereas RRSI generali
 Prior methods retain little of their evolve-set gain and several end below 𝐻0 , the initial harness. (b-d)
 Out-of-distribution held-out score for 𝐻0 , average of the four baseline methods and our RRSI on
 SWE-bench Verified, the mean of JobBench, GDPval and APEX-Agents, and Frontier-Eng.
-
 
 increased test-time computation rather than reusable mechanisms (Ding et al., 2026; Lin et al., 2026b;
 Wang et al., 2026b). Accordingly, recent works explicitly separate evolution and evaluation tasks to
@@ -136,19 +118,14 @@ used for evolution. RRSI retains its improvements across substantially different
 settings, indicating that it learns broadly useful harness changes. More importantly, RRSI generalizes
 across held-out environments, outperforming the average prior baseline by up to 22.9%.
 
-
-
                                                                                                                                                                                                                                                                                                                                                   2
                                 RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
     Our contributions are threefold: (1) We identify the overfitting as a key challenge in harness-
 based recursive self-improvement. (2) We propose RRSI, which regularizes both proposal and
 selection during harness evolution while keeping each harness component editable. (3) Across eight
 benchmarks in three domains, RRSI improves both transfer and efficiency, showing the effectiveness
 of our proposed approach.
-
 
 2. Preliminaries
 Agents and Harnesses. We consider an agent 𝐴 = ( 𝜋, 𝐻 ) built from a backbone policy 𝜋 and a harness
@@ -172,7 +149,6 @@ evaluated on the same evolve set; and the best candidate is selected as the next
               H𝑡 = { 𝐻𝑡(1) , . . . , 𝐻𝑡( 𝑚𝑡 ) } ∼ 𝑃0 (· | 𝐻𝑡 , F𝑡 ) ,      𝐻𝑡+1 = arg max 𝑆ˆ( 𝐻 ′ ; Devolve ) ,                   (2)
                                                                                      𝐻 ′ ∈ H𝑡 ∪{ 𝐻𝑡 }
 
-
 where 𝑃0 denotes the unconstrained proposal process and 𝑆ˆ is the empirical score obtained from a
 finite number of stochastic agent runs. With 𝑘 trials per task, we use
                                                  𝑘                                                            𝑘
@@ -183,11 +159,9 @@ finite number of stochastic agent runs. With 𝑘 trials per task, we use
                        𝑘 |Devolve |                                                 𝑘 |Devolve |
                                       𝑥 ∈ Devolve 𝑗=1                                              𝑥 ∈ Devolve 𝑗=1
 
-
 Unlike ordinary evaluation, this reuse of Devolve is adaptive: the candidates proposed at round 𝑡
 depend on measurements obtained from the same tasks in earlier rounds. Harness evolution can
 therefore be viewed as adaptive empirical optimization over an unusually expressive search space.
-
 
 3. RRSI
 We study RSI through iterative harness evolution, where feedback from the current agent system
@@ -201,8 +175,6 @@ leakage, evaluation noise, or unjustified resource growth from becoming permanen
 
                                                                                                                                    3
                                                RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
             Proposal-side regularization                                                                          Selection-side regularization
 
@@ -241,13 +213,9 @@ leakage, evaluation noise, or unjustified resource growth from becoming permanen
          When progress stalls, redirect search toward                                                                                  contribution.
          underexplored components.
 
-
-
-
 Figure 2 | Overview of RRSI. RRSI regularizes the search trajectory, not restricting the potential
 harness edit space: proposal-side constraints control how search capacity is used, while selection-side
 constraints control which measured improvements are allowed to become a permanent state.
-
 
 3.1. A Regularization View of Harness Evolution
 
@@ -270,7 +238,6 @@ is analogous to Ridge/ 𝐿2 -style shrinkage since it suppresses unchecked grow
 resource footprint without requiring any particular component to be eliminated. Detailed algorithm
 description can be found in Appendix C.
 
-
 3.2. Regularizing the Proposal Distribution
 
 The proposal distribution determines how aggressively the search can respond to feedback from the
@@ -278,11 +245,8 @@ evolve set. RRSI regularizes it in three ways: it anneals how much update capaci
 may exercise, it makes credit assignment evidence-aware over the whole run, and it structures where
 that capacity is spent.
 
-
                                                                                                                                                                      4
                           RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
 𝐿0 -Style Annealed Update Sparsity.      An unconstrained proposer can bundle many unrelated mod-
 ifications into one candidate. Such candidates have high effective capacity: they can fit more
@@ -299,7 +263,6 @@ by binary activity indicators, the budget bounds their cardinality, i.e., an �
 update. The analogy applies to update sparsity rather than to a fixed model parameter vector; the
 edit pool can change across rounds, and we do not optimize an 𝐿0 -penalized objective.
 
-
 Evidence-Aware Credit Assignment. Constraining the size of an update only helps if the search
 knows what earlier updates established. Every evaluation is another adaptive look at the same finite
 evolve set, so repeatedly testing hypotheses that earlier rounds already falsified spends search capacity
@@ -310,7 +273,6 @@ later rounds: rejected mechanisms remain negative evidence, while successful mec
 explicit credit. As later rounds allow fewer edits per candidate, it becomes easier to identify which
 change is responsible for an observed improvement.
 
-
 Structured Exploration. The same history reveals when the proposer has collapsed onto a narrow
 edit family, for example repeatedly rewriting prompts while leaving agent structural mechanisms
 untouched. We treat the search as stalled when its progress over the previous 𝑤 rounds remains
@@ -318,7 +280,6 @@ within the empirical noise band 𝛿. During a stall, a small portion of the pro
 for components that have not yet been exercised in the run. This plays a role similar to diversity
 or entropy regularization: it redirects limited proposal capacity toward underexplored mechanisms
 without changing which mechanisms the harness is allowed to contain (Haarnoja et al., 2018).
-
 
 3.3. Regularizing Candidate Selection
 
@@ -328,7 +289,6 @@ empirical objective but regularizes which candidates are allowed to become perma
 candidate must satisfy several non-compensatory criteria before its score can justify replacing the
 incumbent.
 
-
 Leakage Screening. Before full evaluation, a critic reads each candidate diff and rejects edits that
 explicitly encode task names, entity names, task-specific values, answers, or other logic specific to the
 evolve benchmark, as well as edits that add inert machinery. The screen targets benchmark-specific
@@ -336,11 +296,8 @@ content rather than particular harness components: generic prompt or tool-descri
 remain valid candidates. Screening before evaluation is important because a leaking candidate never
 receives the inflated evolve-set score that could make it attractive to subsequent rounds.
 
-
                                                                                                         5
                           RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
 Stability-Aware Acceptance. Repeatedly selecting among noisy evaluations can convert stochastic
 winners into permanent search state. Before evolution, we repeatedly evaluate the unchanged base
@@ -352,7 +309,6 @@ far. A candidate must satisfy the noise-adjusted floor
 The floor prevents the search from walking downhill through a sequence of regressions that are
 individually small enough to be mistaken for noise. More broadly, it makes selection conservative to
 fluctuations induced by repeated stochastic evaluation on the same evolve set (Dwork et al., 2015).
-
 
 Ridge/ 𝐿2 -Style Complexity-Aware Acceptance. For a candidate 𝐻 ′ relative to the current harness
 𝐻𝑡 , let
@@ -374,7 +330,6 @@ common measurable proxy for this footprint. This is an analogy to Ridge’s non-
 control. The detailed rule for candidates whose measured change falls within the noise band is
 deferred to the Appendix C.3.
 
-
 Lasso/ 𝐿1 -Style Structural Pruning. The annealed budget in Equation (4) sparsifies each update;
 pruning sparsifies the retained harness. RRSI tracks whether recently exercised components have
 produced a strictly positive measured gain over a fixed pruning window. Components that remain
@@ -387,23 +342,18 @@ contribution. The shared intuition is selective sparsification: a mechanism must
 place rather than persist simply because score-only evolution has no incentive to remove it (Hastie
 et al., 2009).
 
-
 4. Experiments
 We evaluate RRSI on eight benchmarks spanning three domains: Terminal-Bench 2.1 and SWE-bench
 Verified for coding, Harvey LAB, JobBench, GDPval and APEX-Agents for agentic workspace tasks,
 and EngDesign and Frontier-Eng for engineering design. Our experiments address the following
 questions: 1) How does RRSI compare to state-of-the-art harness evolution methods? 2) Do the gains
 
-
                                                                                                         6
                           RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
 transfer to in-distribution held-out tasks and to out-of-distribution benchmarks that the search never
 saw? 3) What is the contribution of different components? 4) How does the harness evolve over a
 run, and what does it cost in tokens?
-
 
 4.1. Experimental Setup
 
@@ -430,7 +380,6 @@ et al., 2026), a ReAct loop (Yao et al., 2022) over an MCP tool gateway, a dynam
 et al., 2026), and ReSum-style context management (for Harvey LAB and EngDesign). Further
 hyperparameters are given in Appendix D.1.
 
-
 4.2. Main Results
 
 RRSI improves every split outside the evolve set, in all three domains. Figure 3 reports every
@@ -451,11 +400,8 @@ base one; AHE and TTHE finish below the harness they started from, TTHE by 1.7 p
 the smallest evolve-set gain of any evolved harness and the only out-of-distribution average that clears
 𝐻0 by more than a point, 43.6 against 39.7, which is the trade the regularizers are designed to make.
 
-
                                                                                                          7
                                                            RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
        '81-2!£f        	f#'2$,                                                                                                                                       	f                                              
 832;-'8f
@@ -471,14 +417,10 @@ the smallest evolve-set gain of any evolved harness and the only out-of-distribu
                                                                                                                            ¤W
                                                                                                                                                                                                                                                   W
 
-
-
-
                          3&-2+                                                                           +'2;-$>38096!$'                                                                         	2+-2''8-2+&'9-+2
                                              T<2'=3£='&,!82'99                 
 T96£-;-;-99$38'&32                
 T96£-;-;2'='89''9
-
 
 Figure 3 | Main results in all three domains.
 
@@ -493,7 +435,6 @@ Figure 3 | Main results in all three domains.
 
 Table 1 | Comparison with prior harness evolution methods on agentic workspace tasks.
 
-
 The transfer is not an artifact of judge-mediated grading or of a shared task format. Harvey LAB,
 JobBench and GDPval are all scored by a judging model, so a harness could in principle raise its score
 by writing the way a judge rewards rather than by producing better work. The engineering design
@@ -501,7 +442,6 @@ instance closes that route: each EngDesign and Frontier-Eng task is graded by it
 testbench, the grading is deterministic, and a design either meets the stated constraints or does not.
 The gains survive there unchanged, and deterministic grading also removes judge variance from the
 measurement.
-
 
 4.3. Analysis
 
@@ -516,11 +456,8 @@ score and lowers transfer. Without the acceptance constraints the evolve-set sco
 91.5 while the out-of-distribution average falls from 43.6 to 41.0 and token cost rises by half, showing
 that an unconstrained selection rule spends most of its accepted edits on noise and on context rather
 
-
                                                                                                                                                                                                                                                                        8
                            RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
  Variant                       Harvey LAB (Evolve)      Harvey LAB (ID Held-out)       OOD Avg.       Tokens/trial (m) ↓
  𝐻0 (no evolution)                     89.4                        86.9                   39.7              1.56
@@ -542,7 +479,6 @@ JobBench, GDPval and APEX-Agents.
 
 Table 3 | Policy robustness in the coding domain. Harness evolution is run independently with each
 frozen policy on Terminal-Bench, and the harness is evaluated unchanged on SWE-bench Verified.
-
 
 than on mechanism. Removing the proposal constraints costs only 0.2 points on the evolve split but
 1.7 out of distribution, suggesting that steering where the search looks matters even when nothing is
@@ -573,11 +509,8 @@ the 𝐿1 -style budget refuses growth that is not paid for when it is proposed,
 removes growth that has stopped being paid for since. No prior method carries either constraint,
 and Figure 4 (a) shows the consequence: all four sit in the region RRSI dominates, spending more
 
-
                                                                                                                            9
                                                           RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
                                                        Evaluation policy                                                                                𝐻0            RRSI             Δ
                                                        Gemini 3.5 Flash (search policy)                                                               64.6               78.7   +14.1
@@ -611,13 +544,11 @@ Figure 4 | Cost of the final harness of each arm, measured on the evolve split o
 instance. OOD Avg. is the mean over JobBench, GDPval and APEX-Agents. The shaded region in (a) is
 everything RRSI dominates: more policy tokens per trial for a lower out-of-distribution average.
 
-
 policy tokens per trial for a lower out-of-distribution average. AHE is the extreme case, at 3.82 million
 tokens per trial, 58% more than ours, for 4.4 points less out of distribution. The ordering carries over
 to trajectory length in Figure 4 (b), where RRSI runs 26.3 steps per trial against 27.3 to 34.6 for
 the prior methods. No evolved harness is as cheap as 𝐻0 , at 1.56 million tokens and 21.2 steps, so
 evolution does buy part of its gain with test-time compute; the budget decides how much.
-
 
 5. Related Work
 Agent harnesses. The harness, and not only the backbone model, determines what an agent can
@@ -635,11 +566,8 @@ component is evolved, such as skills (Xia et al., 2026a; Yang et al., 2026b), me
 Ouyang et al., 2026; Tang et al., 2025; Wu et al., 2026) or a preference signal over rollouts (Pan
 et al., 2026). This inherits both the mechanisms and the risks of self-improving agents that search
 
-
                                                                                                                                                                                                                                                10
                           RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
 over their own code under an empirical fitness signal (Huang et al., 2026a,c; Wang et al., 2025; Xia
 et al., 2026b,c; Zhang et al., 2026b,c). Throughout, the search is driven by the score on the suite it
@@ -653,7 +581,6 @@ edit. We keep the same open edit space and instead regularize the search dynamic
 over the full evolution history, task-specific logic filtered before scoring, and acceptance against a
 noise-adjusted baseline, so what survives is a mechanism rather than a fit to the evolution suite.
 
-
 6. Conclusion
 We study iterative harness evolution as a practical form of recursive self-improvement at the agent-
 system level, and show that this recursive process itself requires regularization. Because a finite
@@ -666,7 +593,6 @@ evolution. These results suggest that making agent systems increasingly capable 
 self-improvement requires controlling not only what can change, but also how repeated feedback is
 converted into persistent changes.
 
-
 Limitations
 Our study focuses on harness-level recursive self-improvement with frozen backbone models, and
 therefore does not address settings where model weights are updated during evolution. In addition,
@@ -675,7 +601,6 @@ may depend on the quality of the feedback signal and the chosen search budget. F
 we evaluate transfer across multiple domains, benchmarks, and policy models, broader validation is
 needed to determine how well the method generalizes to substantially different agent architectures,
 tool ecosystems, and longer-running self-improvement processes.
-
 
 References
 Anthropic. Introducing claude opus 4.8, 2026a. URL https://www.anthropic.com/news/
@@ -691,8 +616,6 @@ Y. Chi, D. Hong, D. Jiang, T. Luo, K. Yang, B. Zhang, Z. Cao, X. Fan, B. He, H. 
 
                                                                                                       11
                           RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
 W. Ding, Q. Lu, C. Yu, S. Li, S. Jin, X. Liu, and G. Durrett. What evolves when we talk about harness
   evolution? wenwen-d.github.io, August 2026. URL https://wenwen-d.github.io/blog/
@@ -744,13 +667,8 @@ S. Karten, A. L. Zhang, K. Thomas, S. Müller, and P. I. Team. Prime agent: A se
 S. Karten, J. Zhang, T. Upaa Jr, R. Feng, W. Li, C. Shi, C. Jin, and K. Vodrahalli. Continual harness:
    Online adaptation for self-improving foundation agents. arXiv preprint arXiv:2605.09998, 2026b.
 
-
-
-
                                                                                                       12
                            RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
 Z. Ke, V. Patil, H. Shi, Y. Li, Y. Liu, S. Shekkizhar, A. Koul, J. Wang, X. P. Nguyen, S. Yavuz, et al. Evohar-
    nessbench: Can your agents keep pace with an evolving harness? arXiv preprint arXiv:2609.04280,
@@ -805,11 +723,8 @@ S. Ouyang, J. Yan, I. Hsu, Y. Chen, K. Jiang, Z. Wang, R. Han, L. Le, S. Daruki,
    Reasoningbank: Scaling agent self-evolving with reasoning memory. In International Conference on
    Learning Representations, volume 2026, pages 94327–94354, 2026.
 
-
                                                                                                             13
                            RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
 W. Pan, S. Liu, C.-Y. Lin, J. Zeng, X. Tang, X. Zhou, Y. Lu, and X. Jia. Retrospective harness optimization:
   Improving llm agents via self-preference over trajectory rollouts. arXiv preprint arXiv:2606.05922,
@@ -862,12 +777,8 @@ P. Xia, J. Chen, H. Wang, J. Liu, K. Zeng, Y. Wang, S. Han, Y. Zhou, X. Zhao, H.
 P. Xia, J. Chen, X. Yang, H. Tu, J. Liu, K. Xiong, S. Han, S. Qiu, H. Ji, Y. Zhou, et al. Metaclaw: Just
    talk–an agent that meta-learns and evolves in the wild. arXiv preprint arXiv:2603.17187, 2026b.
 
-
-
                                                                                                           14
                           RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
 P. Xia, K. Zeng, J. Liu, C. Qin, F. Wu, Y. Zhou, C. Xiong, and H. Yao. Agent0: Unleashing self-evolving
    agents from zero data via tool-integrated reasoning. The Third Conference on Language Modeling,
@@ -901,17 +812,10 @@ L. Zhang, R. Zhou, D. Song, Z. Chen, Y. Tian, J. Yang, H. Ma, C. Li, G. Feng, X.
 Y. Zhang, Y. Dai, J. Tan, L. Yang, R. Mullur, T. Hoang, Z. Hu, J. Zhu, P. Mui, S. Savarese, et al. Darwinx:
    Evolving agent harnesses through natural selection. arXiv preprint arXiv:2608.07545, 2026e.
 
-
-
-
                                                                                                         15
                           RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
 
-
-
-
 Contents of Appendix
-
 
 A Evaluation                                                                                                17
    A.1 Terminal-Bench 2.1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         17
@@ -935,18 +839,12 @@ D Experiments                                                                   
 
 E Qualitative Case Study                                                                                    23
 
-
-
-
                                                                                                             16
                           RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
 A. Evaluation
 This shows how each environment is run and scored. A harness and its baseline are always evaluated
 in the same window, with the same tool environment, the same judge and the same number of trials.
-
 
 A.1. Terminal-Bench 2.1
 
@@ -957,7 +855,6 @@ is exact and cannot be produced by a plausible-looking answer. The reported accu
 of the 89 tasks solved in this way. Containers are torn down and rebuilt between arms so that no
 state carries from one evaluation to the next.
 
-
 A.2. SWE-bench Verified
 
 Each instance is a real GitHub issue paired with the repository snapshot at the time of the re-
@@ -965,7 +862,6 @@ port (Jimenez et al., 2024). The agent must produce a patch, which is then appli
 and checked against the instance’s fail-to-pass tests, which must go from failing to passing, and its
 pass-to-pass tests, which must remain passing. The reported resolve rate is the fraction of instances
 that satisfy both conditions.
-
 
 A.3. Harvey LAB
 
@@ -979,7 +875,6 @@ rubric contributes proportionally more evidence than a short one and a missing d
 criterion it was supposed to satisfy rather than being dropped. The 160 tasks are partitioned once
 into a 120-task evolve set and a 40-task held-out set, and the partition is fixed for the experiment.
 
-
 A.4. JobBench
 
 Tasks are drawn from real professional workflows (Li et al., 2026), each shipping a task folder of
@@ -990,18 +885,14 @@ Deliverables are graded by the benchmark’s own weighted rubric, and the report
 weighted rubric score over the evaluated split. We use an LLM judge (average score of Gemini-3.5-Flash
 and Claude Opus 4.8).
 
-
 A.5. GDPval
 
 For each task the deliverable produced by the harness is placed side by side with the human expert
 deliverable shipped with the benchmark (Patwardhan et al., 2026), a panel of three judges of different
 provenance picks the better of the two, and the reported number is the win rate against the expert
 
-
                                                                                                        17
                           RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
 over 185 tasks. The panel combines an open-weight model served locally (Qwen3.6-35B-A3B (Qwen
 Team, 2026)) with two proprietary models from different vendors (Claude Sonnet 4.6 (Anthropic,
@@ -1009,7 +900,6 @@ Team, 2026)) with two proprietary models from different vendors (Claude Sonnet 4
 remove position bias, and the verdict for a task is the majority vote of the three. Each judge therefore
 issues 204 comparisons per harness, and a win rate above 50% means the harness produces the
 preferred deliverable more often than the human expert it is compared against.
-
 
 A.6. APEX-Agents
 
@@ -1022,7 +912,6 @@ denominator, so a task whose rollout is missing because of an infrastructure fai
 rather than being excluded, which prevents a harness that crashes on hard worlds from looking better
 than one that attempts them.
 
-
 A.7. EngDesign
 
 We used the license-free subset of EngDesign (Guo et al., 2025), of which we take the 61 tasks that run
@@ -1031,7 +920,6 @@ the design must satisfy, and each is graded by its own frozen simulation or test
 a judge model, so grading is deterministic and every point of variance we measure comes from the
 policy. Evolution runs on all 61 tasks with no in-distribution held-out split, since the suite is too small
 to spend tasks on one.
-
 
 A.8. Frontier-Eng
 
@@ -1047,7 +935,6 @@ evolve set and is excluded, and tasks whose evaluation environment could not be 
 receive no credit in either arm, so 38 of the 47 tasks contribute credit and both arms are scored on
 exactly the same tasks.
 
-
 B. Baseline Methods
 We briefly summarize the four harness-evolution baselines used in our experiments.
 Meta-Harness (Lee et al., 2026b). Meta-Harness formulates harness engineering as an outer-loop
@@ -1055,11 +942,8 @@ optimization problem over executable harness code. Its agentic proposer has acce
 code, evaluation scores, and execution traces of previous candidates, and uses this accumulated
 experience to propose improved harnesses.
 
-
                                                                                                         18
                            RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
 Agentic Harness Engineering (AHE) (Lin et al., 2026a). AHE uses an observability-driven evolution
 loop for coding-agent harnesses. It organizes harness components, execution experience, and edit
@@ -1074,7 +958,6 @@ typed primitives spanning components such as prompts, tools, memory, and control
 driven adaptation mechanism uses execution feedback to modify and select harness configurations,
 enabling the runtime scaffold to evolve over time.
 
-
 C. Method Details
 This section gives the round-level formulation and implementation details omitted from Section 3.
 It specifies the same proposal- and selection-side regularizers used in the experiments. As in the
@@ -1082,7 +965,6 @@ main text, the 𝐿0 , Lasso/ 𝐿1 , and Ridge/ 𝐿2 terminology is used only 
 complexity control. The procedure does not optimize the corresponding norm-penalized objectives,
 and heterogeneous harness components are not treated as coordinates of a shared continuous
 parameter vector.
-
 
 C.1. Round-Level Formulation
 
@@ -1102,7 +984,6 @@ allowed to replace the incumbent.
 evolution, the unchanged base harness is evaluated repeatedly to estimate the empirical noise tolerance
 𝛿.
 
-
 C.2. Proposal-Side Bookkeeping
 
 Atomic edit representation. At round 𝑡 , the proposer drafts a pool 𝐸𝑡 of atomic edits to 𝐻𝑡 , and a
@@ -1117,9 +998,6 @@ than the set of components that may eventually be modified. This is the most dir
 
                                                                                                           19
                                      RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
-
 
 Algorithm 1 RRSI, proposal side.                                             Algorithm 2 RRSI, selection side.
 Require: 𝐻𝑡 , history L𝑡 , round 𝑡 of 𝑇                                      Require: screened H𝑡 , ( 𝐻𝑡 , 𝑆ˆ𝑡 , 𝐶ˆ𝑡 ), 𝑆★, 𝛿, 𝑘
@@ -1150,10 +1028,8 @@ Require: 𝑏min , 𝑏max , stall window 𝑤, noise band 𝛿                 
                                                                                  is 𝐻𝑡+1 ≠ 𝐻𝑡
                                                                              19: return 𝐻𝑡+1
 
-
 analogies: it is a cardinality constraint on the update, not an 𝐿0 penalty on a fixed model parameter
 vector.
-
 
 Edit history and component-level summaries. Every atomic edit in an evaluated candidate is
 tagged with a component ℓ, a hypothesis ℎ, and the candidate source diff 𝑑 . A candidate containing
@@ -1171,7 +1047,6 @@ gain associated with component ℓ over the pruning window. Because bundled edit
 candidate-level measurement, this evidence becomes more attributable as the edit budget anneals
 toward one.
 
-
 Structured exploration state. Let K denote the editable component vocabulary. In the implemen-
 tation,
                K = {prompt, control_flow, config, output_plumbing,
@@ -1181,14 +1056,11 @@ tation,
                                                                                                                                            20
                            RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
 
-
-
 The exploration directive is
                    E𝑡 = ( 𝜎𝑡 , U𝑡 , 𝑚draft ) ,         𝜎𝑡 = 𝟙[𝑆ˆ𝑡 − 𝑆ˆ𝑡 − 𝑤 ≤ 𝛿] ,   U𝑡 = K \ T𝑡 ,   (13)
 where 𝜎𝑡 indicates that progress over the previous 𝑤 rounds has not exceeded the empirical noise
 tolerance, U𝑡 contains components not yet exercised by a measured edit, and 𝑚draft reserves candidate
 slots for exploratory edits when the search is stalled.
-
 
 Structural pruning. The pruning target set is
                                              B𝑡 = { ℓ ∈ T𝑡 : 𝑔𝑡 ( ℓ) ≤ 0} .                          (14)
@@ -1208,7 +1080,6 @@ Equation (5),
 This permits fluctuations within the empirically calibrated tolerance while preventing the search from
 accumulating a sequence of small regressions.
 
-
 Novelty used by the within-band rule. The shaped rule uses novelty only for structural components.
 Let
                        Kstr = {client_tool, skill, memory, subagent}                         (15)
@@ -1223,7 +1094,6 @@ Hence 𝜈 ( 𝐻 ′ ) counts distinct structural component types touched by th
 previously appeared in a winning edit. Prompt, control-flow, configuration, output-plumbing, and
 context-management edits do not receive this novelty bonus.
 
-
 Acceptance when the gain exceeds the noise tolerance. For Δ𝑆 > 𝛿, the selector uses the gain-
 dependent cost condition from Equation (7),
                                                       Δ𝐶 ≤ 𝛽0 + 𝛽1 Δ𝑆.
@@ -1236,8 +1106,6 @@ squared-norm penalty.
 
                                                                                                        21
                            RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
 
 Acceptance when the gain does not exceed the noise tolerance. For candidates that pass the
 stability floor but whose measured gain does not exceed the empirical tolerance, Δ𝑆 ≤ 𝛿, the
@@ -1258,7 +1126,6 @@ use positive 𝑤𝑠 . All three weights are fixed for an evolution instance an
 Equation (17) is an implementation-level tie-breaking/admissibility rule inside the uncertainty region;
 it is not itself identified with an 𝐿 𝑝 penalty.
 
-
 Domain-specific non-compensatory guards. After the stability and cost checks, the implementation
 may apply a domain-specific guard 𝑔 ( 𝐻𝑡 , 𝐻 ′ ) ∈ {0, 1}. The coding and agentic-workspace instances
 use no additional guard, so 𝑔 = 1. The engineering-design instance additionally rejects a candidate if
@@ -1266,12 +1133,10 @@ its valid-output rate falls by more than 0.03 relative to the incumbent or if it
 by more than 0.02. These guards prevent a gain in the primary pass-rate objective from compensating
 for a substantial degradation in basic execution validity.
 
-
 Final round selection. A candidate is admissible only if it satisfies the noise-adjusted floor, the
 appropriate branch of the complexity-aware rule, and all active domain guards. Among admissible
 candidates, the selector chooses the one with the largest measured score; if none is admissible, the
 incumbent is retained. The running best score is then updated as 𝑆★ ← max(𝑆★, 𝑆ˆ( 𝐻𝑡+1 )).
-
 
 D. Experiments
 
@@ -1294,8 +1159,6 @@ passes out of 61 × 𝑘 = 244 trials. Likewise 𝛽1 corresponds to a 25% token
                                                                                                          22
                          RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
 
-
-
   Hyperparameter                  Role                    Coding      Agentic workspace     Engineering design
   𝑇                         evolution rounds                 20                20                  40
   𝑘                  trials per task per evaluation           2                 2                   4
@@ -1311,10 +1174,8 @@ passes out of 61 × 𝑘 = 244 trials. Likewise 𝛽1 corresponds to a 25% token
 Table 5 | Hyperparameters used by RRSI in each evolution setting. All choices are fixed without
 consulting held-out or OOD benchmarks.
 
-
 pass (coding), per 100 additional criteria (agentic workspace) and a 10% allowance per additional
 pass (engineering design).
-
 
 E. Qualitative Case Study
 To complement the aggregate results, we inspect representative decisions made during RRSI evolution.
@@ -1330,14 +1191,8 @@ control-flow correction is retained with little resource growth. Together, these
 that RRSI does not simply accumulate edits that improve the evolve-set score, but selectively retains
 changes whose measured benefit is sufficiently robust relative to their complexity.
 
-
-
-
                                                                                                                  23
                           RRSI : Regularized Recursive Self-Improvement of Agent Harnesses
-
-
-
 
  Domain     /   Harness change                                    Outcome                    What it illustrates
  Round
@@ -1370,8 +1225,4 @@ Table 6 | Representative harness-evolution decisions from RRSI. The examples sho
 is not driven by score alone: candidate specificity, evaluation stability, and inference cost jointly
 determine whether a change is retained.
 
-
-
-
                                                                                                                    24
-

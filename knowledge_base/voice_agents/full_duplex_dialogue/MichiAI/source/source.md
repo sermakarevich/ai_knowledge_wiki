@@ -19,18 +19,14 @@ Commit: e90b5857b5bb6b316fdb1f58cd559f5d125da3ad
 </div>
 </p>
 
-
 **MichiAI** is a lightweight, multimodal speech large language model designed for **full-duplex interaction**. \
 Unlike traditional serial pipelines (ASR → LLM → TTS), MichiAI can listen and speak simultaneously, mimicking natural human conversation with ultra-low latency.
-
 
 [![Read the Blog Post](https://img.shields.io/badge/Blog_post_1-Introducing_MichiAI-ff7200?style=for-the-badge&logo=ghost)](https://ketsuilabs.io/blog/introducing-michi-ai)
 
 [![Read the Blog Post](https://img.shields.io/badge/Blog_post_2-Beyond_ASR-ff7200?style=for-the-badge&logo=ghost)](https://ketsuilabs.io/blog/listen-head)
 
-
 [![Read the Blog Post](https://img.shields.io/badge/Blog_post_3-Natural_conversations-ff7200?style=for-the-badge&logo=ghost)](https://ketsuilabs.io/blog/natural-conversations)
-
 
 ## ⚡ Quick Specs
 
@@ -42,7 +38,6 @@ Unlike traditional serial pipelines (ASR → LLM → TTS), MichiAI can listen an
 | **Base Backbone** | SmolLM-360m |
 | **Key Innovation** | No Coherence Loss / Single Step Decoding |
 
-
 ## 🌟 Key Features
 
 * **Full-Duplex Capability:** Handles interjections and backchanneling implicitly. It "hears" while it "talks."
@@ -52,7 +47,6 @@ Unlike traditional serial pipelines (ASR → LLM → TTS), MichiAI can listen an
 * **No Coherence Loss:** Retains the reasoning and linguistic capabilities of the underlying text LLM without the typical degradation seen in speech-to-speech models.
 * **Paralinguistics:** Naturally models breathing, laughing, and emotional prosody learned directly from the dataset.
 
-
 ## 🤖 Architecture Overview
 
 ### 1. The Listening Head
@@ -60,7 +54,6 @@ A multi-modal encoder mapping raw audio into continuous embeddings while simulta
 
 ### 2. The Speaking Head
 Predicts audio embeddings using **Rectified Flow Matching**. This allows for fast, high-quality, and diverse speech generation. The embeddings are then processed through a lightweight, causal **HiFi-GAN vocoder** for real-time streaming.
-
 
 ## 📊 Performance Comparison
 
@@ -73,7 +66,6 @@ Despite being significantly smaller and trained on less data, MichiAI maintains 
 | Qwen-Omni | 7B+ | 8,000,000+ hours | Quantized |
 | **MichiAI** | **530M** | **~5,000 hours** | **Continuous** |
 
-
 ## 🚀 Roadmap
 
 * [x] **Core Architecture:** Continuous Embeddings + Flow Matching implementation.
@@ -82,7 +74,6 @@ Despite being significantly smaller and trained on less data, MichiAI maintains 
 * [ ] **Multilingual Support:** Integrating non-English datasets.
 * [ ] **Hugging Face Space:** Launching a live interactive demo.
 * [ ] **Release API client** Release an API client to this repo
-
 
 ## pyproject.toml
 
@@ -102,7 +93,6 @@ packages = [{include = "michiai"}]
 [tool.poetry.dependencies]
 python = "^3.9"
 
-
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
@@ -120,4 +110,3 @@ build-backend = "poetry.core.masonry.api"
 - pyproject.toml (~19 lines)
 - README.md (~71 lines)
 - tests/ (dir, 1 files, ~0 lines)
-

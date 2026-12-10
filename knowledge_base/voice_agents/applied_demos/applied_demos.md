@@ -13,8 +13,7 @@ Part of [[../voice_agents|voice_agents]] — Voice agents in the wild: call cent
 - [[LowLatencyAiVoiceAssistant/summary]] — Technical Analysis: Ankur2606/Low-latency-AI-Voice-Assistant
 - [[RealTimeVoiceAgent/summary]] — Technical Analysis: vishnu97770/Real-Time-Voice-Agent
 
-<!-- no overview entry yet -->
-- [[CyberVerse/summary]]
-- [[FormBharo/summary]]
-- [[Ira/summary]]
-- [[JarvisV3/summary]]
+- [[CyberVerse/summary]] — Acknowledges GPU and model-API sponsorship powering a real-time digital-human agent framework built on WebRTC, memory, tools, and RAG.
+- [[FormBharo/summary]] — Builds a hybrid LLM-plus-rules Hindi voice form-filler with a field pilot, plus a large call benchmark showing transcription errors cut completion substantially.
+- [[Ira/summary]] — Implements a single-process interruptible desktop voice loop with wake-word, endpointing, streaming models, shared cancellation, and a tool-call confirmation gate.
+- [[JarvisV3/summary]] — Runs a local-first dual-brain assistant where a fast layer speaks in ~300ms while a separate executor handles tools behind system services.

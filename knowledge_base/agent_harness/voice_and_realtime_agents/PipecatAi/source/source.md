@@ -174,7 +174,6 @@ Realtime media transport layer of the framework. Bidirectional audio, video, and
 **FN:** Kin Lane
 **Email:** kin@apievangelist.com
 
-
 ## Top-level layout
 
 - agentic-access/ (dir, 1 files, ~323 lines)
@@ -191,4 +190,3 @@ Realtime media transport layer of the framework. Bidirectional audio, video, and
 - README.md (~162 lines)
 - review.yml (~114 lines)
 - security/ (dir, 1 files, ~39 lines)
-

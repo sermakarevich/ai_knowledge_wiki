@@ -18,9 +18,6 @@ Topic: rag_and_retrieval
                                              1
                                                Texas A&M University 2 University of Waterloo 3 UC San Diego 4 Stanford University
 
-
-
-
 arXiv:2605.05242v1 [cs.IR] 3 May 2026
                                           5
                                             University of Washington 6 University of Illinois Urbana-Champaign 7 Verdent AI 8 Lambda
@@ -49,9 +46,6 @@ arXiv:2605.05242v1 [cs.IR] 3 May 2026
                                                     reasoning ability but also on the resolution of the interface through which the model
                                                     interacts with the corpus, with which DCI opens a broader interface-design space
                                                     for agentic search.
-
-
-
 
                                         Figure 1: Pareto frontier of performance vs. cost on BrowseComp-Plus, comparing two paradigms:
                                         retrieval (Qwen3-Embed-8B retriever) and our proposed direct corpus interaction (two DCI-Agents
@@ -116,7 +110,6 @@ agents have already surfaced some or all gold evidence, with the largest gains a
 surfaced evidence into higher-value, fine-grained local search and verification steps. We term this
 finer-grained mode of corpus access “retrieval interface resolution”, where “resolution” denotes the
 
-
                                                     2
 ability to operate on units smaller and more precise than entire documents or passages. The benefit
 persists even under a highly restricted tool profile. Separately, our scaling and context-management
@@ -175,7 +168,6 @@ et al., 2024) shows that agents equipped with bash, file search, and code editin
 outperform direct prompting, while Agentless (Xia et al., 2025) demonstrates that even a simple
 grep-and-read pipeline can match full agent frameworks. Platforms such as OpenHands (Wang et al.,
 
-
                                                    3
 Figure 2: Two retrieval interfaces for agentic search. (Left) Retriever-mediated retrieval relies on
 offline indexing over a corpus and a retriever: the agent queries the retriever and reasons over the
@@ -223,7 +215,6 @@ introduce DCI-Agent-Lite, a lightweight terminal coding agent adapted from Pi (Z
 Contributors, 2026) and restricted to raw terminal interaction. The agent accesses the corpus through
 bash and file reads, using general-purpose shell operations such as grep and rg for lexical matching,
 
-
                                                    4
 Figure 3: Visualization of runtime context-management strategies for long-horizon DCI. We use
 three mechanisms (i.e., tool-result truncation, history compaction, and summarization) to mitigate
@@ -266,7 +257,6 @@ management layer, visualized in Figure 3. The layer is built around three mechan
   placeholders that preserve the tool-call structure.
 • Summarization is a higher-intervention strategy that, under additional context pressure, replaces
   compacted history with a model-generated summary while keeping the most recent context intact.
-
 
                                                    5
 For controlled analysis, as shown in Table 1, we implement a small family of context-management
@@ -329,7 +319,6 @@ score when a is small relative to b.
 For the i-th candidate dt,i in observation ot that is aligned to a gold document d∗ , we define
                                seg-score(dt,i ; d∗ ) = ψ(ν(ℓt,i ); ν(|d∗ |)) .                             (3)
 
-
                                                       6
 This score measures how localized the exposed snippet is within the full gold document, assigning
 higher values when the exposed span is smaller relative to the document. Here, ℓt,i is the character
@@ -352,7 +341,6 @@ each surfaced gold document. Empirically, localization(·, ·) is a within-docum
 that a useful document has been reached, it tests whether the trajectory can narrow to a small, usable
 evidence span. A high localization score thus indicates the agent is not merely reaching relevant
 documents but also extracting concentrated evidence from them.
-
 
 4     Experiments
 
@@ -390,7 +378,6 @@ Benchmarks.      We evaluate DCI-Agents across three benchmark families:
 
 More benchmark details are provided in §A.1.
 
-
                                                          7
 Table 2: Accuracy on multi-hop QA benchmarks. ∆ Avg. denotes the improvement in average
 accuracy over ASearcher-Local-14B, the strongest retrieval-agent baseline. Bold and underlined
@@ -406,7 +393,6 @@ entries mark the best and second-best results in each column, respectively.
                                                    DCI Agents
    DCI-Agent-Lite (GPT-5.4 nano)     72      84       72        72     68      40         68.0   ↑ 15.7
    DCI-Agent-CC (Sonnet 4.6)         78      96       80        88     82      74         83.0   ↑ 30.7
-
 
 Table 3: NDCG@10 on IR ranking benchmarks. ∆ Avg. denotes the improvement in average
 accuracy over ReasonRank-32B, the strongest conventional retrieval baseline. Bold and underlined
@@ -424,7 +410,6 @@ entries mark the best and second-best results in each column, respectively.
       DCI-Agent-Lite (GPT-5.4 nano) 60.0 50.8        32.3       42.4    81.9       72.7   56.7   ↑ 9.7
       DCI-Agent-CC (Sonnet 4.6)     77.1 69.0        46.8       56.8    85.3       75.7   68.5   ↑ 21.5
 
-
 Baselines.      We include two categories of baselines to contextualize results:
 
 • Retrieval Agents. For BrowseComp-Plus, we adopt the official agentic search pipeline with
@@ -441,12 +426,10 @@ Baselines.      We include two categories of baselines to contextualize results:
 
 More details on baseline implementations are provided in §A.2.
 
-
 4.2     Main Results
 
 RQ1: Can a mature DCI agent already achieve strong performance? The answer is affirmative.
 We provide consistent evidence across three representative settings.
-
 
                                                        8
 Figure 4: Left: Results on all 830 BrowseComp-Plus questions with the Sonnet 4.6 backbone,
@@ -493,7 +476,6 @@ DCI-Agent-CC correctly answers 176 BrowseComp-Plus questions that the matched re
 misses, whereas only 76 show the reverse pattern. Crucially, this gap is not primarily due to outright
 retrieval failure: among the 176 CC-win cases, only 34 contain no gold documents retrieved by the
 
-
                                                   9
 Table 4: Trajectory analysis on a BrowseComp-Plus subset (n = 100). As mentioned in §3.3,
 coverage is computed over per–gold-document hit lists using three aggregations: any, mean (recall),
@@ -506,7 +488,6 @@ BM25                       19.07       0.0527       63.0         42.8        17.
 Qwen3-Embedding-8B         17.55       0.0498       74.0         56.7        28.0            21.7             45.0         –
 DCI-Agent-Lite (GPT-5.4-nano)
 Direct interaction (L4)   35.35        0.1021       70.0         28.0        1.0             48.4             73.0      ↑ 28.0
-
 
 retrieval agent, while the remaining 142 already surface at least one gold document. These errors
 fall into two regimes: partial-chain failures (0 < recall < 100, 83 cases), where retrieval exposes
@@ -544,7 +525,6 @@ patterns are provided in §B.1.
 Figure 5: Corpus-scaling results for DCI-Agent-                 read + grep (L4)            19            0.0355          61
 CC on a BrowseComp-Plus subset (n = 100).                       Open bash (L4)              35            0.1021          73
 
-
 RQ4: How does DCI scale with corpus size? As shown in Figure 5, DCI has a clear operating
 envelope: it scales well in search depth, but incurs rapidly rising costs in search breadth. We expand
 the BrowseComp-Plus corpus from 100K to 200K documents by injecting additional distractors from
@@ -555,7 +535,6 @@ falls to 37.5%, average tool usage rises to 122.4 calls, and 20 examples termina
 maximum tool budget. In short, the high-resolution interface remains powerful once the agent reaches
 a promising document, but the cost of locating that first useful anchor grows sharply as the candidate
 space expands.
-
 
                                                            10
 Table 6: DCI-Agent-Lite (GPT-5.4 nano) context-management ablation on a BrowseComp-Plus
@@ -568,7 +547,6 @@ baseline. Bold denotes the best result in each metric column.
               L2         29.95        4412.73          0.0590      27.2 (+0.3)   69 (−3)
               L3         36.89        8711.81          0.1109      27.0 (+0.1)   77 (+5)
               L4         35.35        4531.11          0.1021      28.0 (+1.1)   73 (+1)
-
 
 RQ5: How does runtime context management affect DCI-Agent-Lite? We isolate the impact
 of runtime context management on DCI by evaluating it under a minimal harness and identifying
@@ -595,7 +573,6 @@ detailed breakdown of DCI-Agent-Lite’s bash command usage is provided in §B.1
 results indicate that a small set of bash commands is sufficient to unlock most of the improvement,
 whereas additional expressivity yields incremental gains with reduced efficiency.
 
-
 5   Conclusion
 
 This paper formalizes direct corpus interaction (DCI) as an alternative retrieval paradigm for agentic
@@ -608,14 +585,12 @@ surfaced evidence into higher-value local inspection, verification, and composit
 hope these results encourage future work to evaluate not only retrieval models, but also the corpus
 interfaces available to capable agents.
 
-
 References
 Anthropic. Claude Code: Agentic coding tool. https://docs.anthropic.com/en/docs/claud
   e-code/overview, 2025.
 
 Anthropic. Introducing claude sonnet 4.5. https://www.anthropic.com/news/claude-sonne
   t-4-5, 2025.
-
 
                                                   11
 Anthropic. Claude cowork by anthropic. https://www.anthropic.com/product/claude-cowork,
@@ -666,7 +641,6 @@ Dongfu Jiang, Yi Lu, Zhuofeng Li, Zhiheng Lyu, Ping Nie, Haozhe Wang, Alex Su, H
   Zou, Chao Du, et al. Verltool: Towards holistic agentic reinforcement learning with tool use. arXiv
   preprint arXiv:2509.01055, 2025.
 
-
                                                  12
 Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press, and Karthik
   Narasimhan. SWE-bench: Can language models resolve real-world GitHub issues? In ICLR’24,
@@ -714,7 +688,6 @@ OpenAI. text-embedding-3-large. https://developers.openai.com/api/docs/models/te
   mbedding-3-large, 2024.
 OpenAI. Introducing GPT-4.1 in the API. https://openai.com/index/gpt-4-1/, 2025a.
 OpenAI. Introducing gpt-5. https://openai.com/index/introducing-gpt-5/, 2025b.
-
 
                                                 13
 OpenAI. Introducing gpt-5.2. https://openai.com/zh-Hans-CN/index/introducing-gpt-5-2
@@ -766,7 +739,6 @@ MiroMind Team, Song Bai, Lidong Bing, Carson Chen, Guanzheng Chen, Yuntao Chen, 
  research agents via model, context, and interactive scaling. arXiv preprint arXiv:2511.11793,
  2025a.
 
-
                                                  14
 Tongyi DeepResearch Team, Baixuan Li, Bo Zhang, Dingchu Zhang, Fei Huang, Guangyu Li, Guoxin
   Chen, Huifeng Yin, Jialong Wu, Jingren Zhou, et al. Tongyi deepresearch technical report. arXiv
@@ -815,7 +787,6 @@ ChengXiang Zhai. Information retrieval for artificial general intelligence: A ne
 Weinan Zhang, Junwei Liao, Ning Li, Kounianhua Du, and Jianghao Lin. Agentic information
  retrieval. arXiv preprint arXiv:2410.09713, 2024.
 
-
                                                15
 Yanzhao Zhang, Mingxin Li, Dingkun Long, Xin Zhang, Huan Lin, Baosong Yang, Pengjun Xie,
   An Yang, Dayiheng Liu, Junyang Lin, et al. Qwen3 embedding: Advancing text embedding and
@@ -823,9 +794,6 @@ Weinan Zhang, Junwei Liao, Ning Li, Kounianhua Du, and Jianghao Lin. Agentic inf
 Shengyao Zhuang, Xueguang Ma, Bevan Koopman, Jimmy Lin, and Guido Zuccon. Rank-r1:
   Enhancing reasoning in llm-based document rerankers via reinforcement learning. arXiv preprint
   arXiv:2503.06034, 2025.
-
-
-
 
                                               16
 Table of Contents
@@ -853,9 +821,6 @@ D Case Study                                                                    
    D.7 Case 4b: DCI-Agent-Lite on Information Retrieval . . . . . . . . . . . . . . . . .         38
    D.8 Case 5a: Failure Case of DCI-Agent-CC in Agentic Search . . . . . . . . . . . . .          40
    D.9 Case 5b: Failure Case of DCI-Agent-Lite in Agentic Search . . . . . . . . . . . .          49
-
-
-
 
                                                 17
 Appendix
@@ -915,7 +880,6 @@ IR Ranking
 
 Table 7 summarizes the retrieval corpora used across all benchmarks.
 
-
                                                  18
 Table 7: Retrieval corpus statistics. Avg. len. is the mean document length measured in whitespace-
 split words.
@@ -929,7 +893,6 @@ split words.
                               HotpotQA, 2WikiMHQA, MuSiQue
       BEIR-ArguAna            BEIR-ArguAna                              8,674                 167
       BEIR-SciFact            BEIR-SciFact                              5,183                 214
-
 
 A.2    Compared Baselines
 
@@ -973,7 +936,6 @@ Sparse & Dense Retrieval
 • BM25 (Robertson et al., 1994): a classical sparse method based on lexical matching and term
   frequency weighting. It is used as the standard sparse-retrieval baseline in IR ranking and as one of
   the two retrievers for retrieval agents on BrowseComp-Plus.
-
 
                                                   19
 • OpenAI text-embedding-3-large (OpenAI, 2024): a proprietary dense embedding model evaluated
@@ -1032,13 +994,11 @@ This fallback rule matters mainly for DCI because different tools expose evidenc
 granularities. Retriever-mediated access, by contrast, already standardizes both R(ot ) and σt,i
 through the retriever API.
 
-
                                                       20
 Figure 6: Distribution of Bash command patterns in DCI-Agent-Lite trajectories across 100 cases
 (3,168 commands total). The ratios aggregate command usage across both correct and incorrect runs
 and show that the agent relies primarily on compositional search operators such as rg | head and
 rg | rg, with full-document reads appearing only rarely.
-
 
 B     Further Discussion of Experimental Results
 B.1   In-Depth Analysis of DCI-Agent-Lite Search Patterns
@@ -1064,9 +1024,6 @@ single document using multiple keywords or localized searches (e.g., rg -n "term
 and (6) cross-document comparison, which alternates across multiple documents for verification,
 disambiguation, or analysis (e.g., rg -n "keyword" file1.txt file2.txt).
 
-
-
-
                                                   21
 C      Instruction Templates
 C.1     QA Instruction
@@ -1090,7 +1047,6 @@ C.1     QA Instruction
     Explanation: {{step-by-step reasoning with inline, e.g. [@corpus/relative_path]}}
     Exact Answer: {{concise final answer only}}
     Confidence: {{0–100%; use below 50% if evidence is weak, ambiguous, or missing}}
-
 
 C.2     IR Instruction
 
@@ -1118,8 +1074,6 @@ C.2     IR Instruction
 
     RANKING INSTRUCTIONS:
 
-
-
                                                        22
         • Rank the final list by relevance: the most directly useful document for answering the question
           goes first.
@@ -1135,7 +1089,6 @@ C.2     IR Instruction
  Explanation: {{step-by-step reasoning with inline citations, e.g. [corpus/relative_path]}}
  Exact Answer: {{concise final answer only}}
  Confidence: {{0% — 100%; use below 50% if evidence is weak, ambiguous, or missing.}}
-
 
 C.3   LLM as Judge
 
@@ -1158,15 +1111,11 @@ C.3   LLM as Judge
  Confidence: The extracted confidence score between 0% and 100% from Response. Put 100 if there is no
  confidence score available.
 
-
-
-
                                                     23
 D      Case Study
 
 In this section, we present a case study showing how DCI-Agent-Lite and DCI-Agent-CC conduct
 deep research with greater elegance, efficiency, and robustness.
-
 
 D.1     Case 1: Demonstration Example
 
@@ -1180,8 +1129,6 @@ corpus using Grep and Bash, enabling precise lexical matching over structured do
     Question: what is don quixote’s horse’s name
 
   Answer: Rocinante
-
-
 
       Success Case
       Turn 1:
@@ -1200,7 +1147,6 @@ corpus using Grep and Bash, enabling precise lexical matching over structured do
         with the ponies ...
         Document 135112: Rocinante is Don Quixote ' s horse in the novel ...
 
-
      Turn 2:
      Reasoning Content: The search found direct evidence. Document id 135082 explicitly mentions
      “Rocinante (Don Quixote’s horse),” and document 135112 confirms it. Let me also verify by searching
@@ -1214,14 +1160,11 @@ corpus using Grep and Bash, enabling precise lexical matching over structured do
             "head\_limit": 10
         }
 
-
       Turn 3:
       Reasoning Content: The file is too large for grep to search efficiently. Let me try a more targeted Bash
       approach to retrieve the exact confirmation.
        Tool: Bash
        Tool Call:
-
-
 
                                                         24
   {
@@ -1234,15 +1177,11 @@ corpus using Grep and Bash, enabling precise lexical matching over structured do
   {" id ": 135082 , " contents ": " Rocinante ( Don Quixote ' s horse )
   attempts to mate with the ponies ..."}
 
-
 Final Answer: The search found direct evidence in the wiki corpus.                   Document id
 135082 explicitly states: “Rocinante (Don Quixote’s horse) attempts to mate with the ponies”
 cite:[wiki_corpus/wiki_dump.jsonl, id: 135082, qid: test_1135]. Document id 339679 further confirms:
 “Don Quixote on his horse Rocinante” cite:[wiki_corpus/wiki_dump.jsonl, id: 339679, qid: test_1135].
 All sources consistently identify the horse’s name as Rocinante.
-
-
-
 
                                                 25
 D.2     Case 2a: DCI-Agent-CC on Agentic Search
@@ -1267,7 +1206,6 @@ verification, and cross-document inference.
 
   Answer: AJ Auxerre
 
-
       Success Case
       Turn 1:
       Reasoning Content: Let me analyze the clues in this question: 1. A football game in the second half
@@ -1283,7 +1221,6 @@ verification, and cross-document inference.
         {
             "query": "select:Grep,Bash"
         }
-
 
       Turn 2:
       Reasoning Content: The clues suggest this might be about a specific match in the World Cup or
@@ -1303,10 +1240,7 @@ verification, and cross-document inference.
         Don ' t \ _mention \ _the \ _penalties \ _ \ _England ' s \ _1990 \ _team \ _look \ _back \ _at \ _
               ...
 
-
       Turn 3:
-
-
 
                                                         26
 Reasoning Content: I see a file "England_1-0_Belgium__26_Jun__1990__Final_Score.txt" in
@@ -1333,7 +1267,6 @@ match that changed everything." Let me check both files.
   Assistant referees : Pierluigi Pairetto ( Italy ) , Zoran Petrovic ( Yugoslavia
       )
 
-
 Turn 4:
 Reasoning Content: Interesting! The England 1-0 Belgium match on 26 June 1990 was the match that
 had David Platt scoring in the 120th minute! Let me check if this matches all the clues: 1. Football
@@ -1359,7 +1292,6 @@ verify goalscorer details and Belgium players.
   Chris Waddle : " I played against Scifo in France ... I ' d seen him do it at
       Auxerre a lot ."
 
-
 Turn 5:
 Reasoning Content: Now I have the Guardian article confirming the “technique” quote from David
 Platt. I also have Paul Parker mentioning Enzo Scifo, and Chris Waddle saying “I’d seen him do it at
@@ -1367,9 +1299,6 @@ Auxerre a lot.” This strongly suggests the answer is Auxerre. But let me verif
 Belgium players to confirm.
  Tool: Bash
  Tool Call:
-
-
-
 
                                                  27
   {
@@ -1382,7 +1311,6 @@ Belgium players to confirm.
   St {\ ' e } phane Demol
   Born : 11 March 1966 ( age ...)
   Position : Defender
-
 
 Turn 6:
 Reasoning Content: Stéphane Demol was born 11 March 1966. Enzo Scifo was born 19 February
@@ -1404,7 +1332,6 @@ is AJ Auxerre.
   Position : Midfielder
   Clubs : Anderlecht , Inter Milan , Bordeaux , Auxerre , Torino , Monaco
 
-
 Final Answer: The match is England 1-0 Belgium at the 1990 FIFA World Cup Round of 16. The
 goalscorer is David Platt (born 10 June 1966). The two Belgium starting players born in 1966 and less
 than a month apart are Enzo Scifo (born 19 February 1966) and Stéphane Demol (born 11 March 1966),
@@ -1412,13 +1339,8 @@ a difference of exactly 20 days. Scifo is the older of the two. In the Guardian 
 mentions Scifo as “a great player,” and Chris Waddle adds: “I’d seen him do it at Auxerre a lot.” Thus,
 the club Scifo played for at the time was AJ Auxerre.
 
-
-
-
                                                   28
 D.3     Case 2b: DCI-Agent-Lite on Agentic Search
-
-
 
 This trace shows DCI-Agent-Lite—a lightweight variant equipped with only Bash and Read tools—
 successfully solving a multi-constraint BrowseComp-Plus query. The agent must identify a book
@@ -1433,9 +1355,6 @@ rg commands and verifies the answer by reading the candidate document.
   a young age. Prior to December 2023, the author spent their free time playing video games. What is the
   name of the book?
   Answer: Made You Up
-
-
-
 
       Success Case
       Turn 1:
@@ -1457,7 +1376,6 @@ rg commands and verifies the answer by reading the candidate document.
               Future China ' s Proposals and Actions . txt
         bc \ _plus \ _docs / www . beltandroadforum . org / The Belt ...
 
-
       Turn 2:
       Reasoning Content: **Searching for files**
       Alright, I’m considering how files are organized as .txt in each directory, which seems manageable even
@@ -1473,8 +1391,6 @@ rg commands and verifies the answer by reading the candidate document.
 
        Result:
 
-
-
                                                          29
   bc \ _plus \ _docs / keepthescore . com / How does baseball scoring work . txt :163:
         Keepthescore . com is the leading platform for online scoreboards and
@@ -1488,7 +1404,6 @@ rg commands and verifies the answer by reading the candidate document.
 
  Result:
   [... truncated , 31242 chars omitted ]
-
 
 Turn 3:
 Reasoning Content: (continuing search...)
@@ -1510,7 +1425,6 @@ Reasoning Content: (continuing search...)
         txt :33: - Mr . Paul Moore served as principal from 1936 -1942.
   bc \ _plus \ _docs / archiv ...
 
-
 Turn 4:
 Reasoning Content: (continuing search...)
  Tool: Bash
@@ -1525,7 +1439,6 @@ Reasoning Content: (continuing search...)
   [ Showing lines 2 -2 of 2 (50.0 KB limit ) . Full output : pi - bash -77
        d19cc22550d7c2 . log ]
 
-
 Turn 5:
 Reasoning Content: **Verifying clues about the book**
 I’m noticing that another file, titled "Interview with Francesca Zappia, author of Made You Up," might
@@ -1537,8 +1450,6 @@ regarding the main character, the boy with blue eyes, and the principal’s obse
 I’m noticing that prior to December 2023, the author mentioned spending free time playing video games,
 which seems to relate to a 2015 interview where she said that when she isn’t writing, she engages in
 gaming. But I need to confirm this information further to ensure accuracy. It might help to look into
-
-
 
                                                   30
 "thesweetsixteens" or "thesoundofyabooks" files. I also want to verify if the author started writing and
@@ -1566,7 +1477,6 @@ drawing at a young age, possibly noting, "I’ve been writing and drawing since 
   Menu
   Skip to content
 
-
 Turn 6:
 Reasoning Content: (continuing search...)
  Tool: Read
@@ -1591,11 +1501,7 @@ Reasoning Content: (continuing search...)
 
   " Do I know you ?"
 
-
 Final Answer: The book is Made You Up by Francesca Zappia.
-
-
-
 
                                                   31
 D.4     Case 3a: DCI-Agent-CC on Knowledge-Intensive QA
@@ -1609,7 +1515,6 @@ actor’s biography to produce a confident, cited answer.
   Question: who played the virgin in conan the destroyer
 
   Answer: Olivia d’Abo
-
 
       Success Case
       Turn 1:
@@ -1629,7 +1534,6 @@ actor’s biography to produce a confident, cited answer.
         Cast : Arnold Schwarzenegger , Grace Jones , Wilt Chamberlain , Tracey Walter ,
               Olivia d ' Abo
 
-
       Turn 2:
       Reasoning Content: I found the Conan the Destroyer article (id: 1460759) but it was cut off. I need
       to see more of it, especially the part about the virgin character. Let me search specifically for the
@@ -1647,15 +1551,11 @@ actor’s biography to produce a confident, cited answer.
         Document 4851059: D ' Abo ' s film debut was the supporting role of Princess
             Jehnna in ' Conan the Destroyer '.
 
-
       Final Answer: The evidence is clear. From document id 2205279 in the corpus, the article on “Conan
       the Destroyer” explicitly states: “He is to escort the Queen’s niece, Jehnna (Olivia d’Abo), a virgin...”
       And from document id 4851059, the Olivia d’Abo article confirms: “D’Abo’s film debut was the
       supporting role of Princess Jehnna in ’Conan the Destroyer’.” This directly identifies the virgin character
       as Jehnna, played by Olivia d’Abo.
-
-
-
 
                                                          32
 D.5     Case 3b: DCI-Agent-Lite on Knowledge-Intensive QA
@@ -1670,9 +1570,6 @@ teams associated with St. Louis.
 
   Answer: four
 
-
-
-
       Success Case
       Turn 1:
       Reasoning Content: I need to find the answer from the local Wikipedia corpus. I will start by checking
@@ -1685,7 +1582,6 @@ teams associated with St. Louis.
 
        Result:
         wiki \ _dump . jsonl
-
 
       Turn 2:
       Reasoning Content: The corpus is a single large dump. I will search for “St. Louis Cardinals” with
@@ -1700,7 +1596,6 @@ teams associated with St. Louis.
        Result:
         Document 200568: St . Louis Cardinals from 1960 to 1987 , and the St . Louis
             Rams from 1995 to 2015...
-
 
       Turn 3:
       Reasoning Content: This looks like the St. Louis city article and it may contain the complete list. I
@@ -1719,8 +1614,6 @@ teams associated with St. Louis.
 
        Result:
 
-
-
                                                        33
   St . Louis has been home to four different National Football League ( NFL )
        teams .
@@ -1729,16 +1622,11 @@ teams associated with St. Louis.
   St . Louis Cardinals from 1960 to 1987 , and the St . Louis Rams from 1995 to
         2015.
 
-
 Final Answer: St. Louis has had 4 NFL teams: the St. Louis All-Stars, St. Louis Gunners, St. Louis
 Cardinals, and St. Louis Rams.
 
-
-
-
                                                34
 D.6     Case 4a: DCI-Agent-CC on Information Retrieval
-
 
 This case showcases reasoning-intensive retrieval on the BRIGHT-Biology benchmark—an informa-
 tion retrieval task requiring domain-specific reasoning. The query is a complex scientific question
@@ -1767,9 +1655,6 @@ phototaxis article.
   alternative model is light-driven orientation/phototaxis: insects respond to light as the immediate cue, even
   if the evolutionary explanation is separate.
 
-
-
-
       Success Case
       Turn 1:
       Reasoning Content: Let me search for documents related to insects attracted to light in the biology
@@ -1790,14 +1675,11 @@ phototaxis article.
         Insect \ _ *\ _ *. txt , Entomology \ _ *. txt , Proximate \ _and \ _ultimate \ _causation \ _
             *. txt
 
-
       Turn 2:
       Reasoning Content: Let me search for specific keywords related to the question: phototaxis, light
       stimulus, positive phototaxis, proximate, and ultimate causation.
        Tool: Grep
        Tool Call:
-
-
 
                                                           35
   {
@@ -1811,7 +1693,6 @@ phototaxis article.
   Matched : Phototaxis \ _0 . txt , Phototaxis \ _3 . txt , Phototaxis \ _4 . txt ,
   Proximate \ _and \ _ultimate \ _causation \ _0 . txt , Proximate \ _and \ _ultimate \
       _causation \ _1 . txt
-
 
 Turn 3:
 Reasoning Content: The key phototaxis gold documents are Phototaxis_0.txt, Phototaxis_3.txt,
@@ -1838,7 +1719,6 @@ and Phototaxis_4.txt. I will read the core definition and the insect-specific se
   pronounced positive response ... resulting in the organism repeatedly
   responding to this new supernormal stimulus and innately flying toward it .
 
-
 Turn 4:
 Reasoning Content: Now I have the phototaxis evidence. Let me also read the proximate vs. ultimate
 causation gold documents, since the question specifically asks whether insects could be “evolutionarily
@@ -1856,9 +1736,6 @@ mechanism and ultimate evolutionary explanation.
 
  Result:
 
-
-
-
                                                   36
   A proximate cause is an event which is closest to , or immediately
   responsible for causing , some observed result . This exists in contrast
@@ -1867,7 +1744,6 @@ mechanism and ultimate evolutionary explanation.
   Ultimate causation explains traits in terms of evolutionary forces
   acting on them . Proximate causation explains biological function in
   terms of immediate physiological or environmental factors .
-
 
 Final Answer: Relevant Documents (gold evidence):
 insects_attracted_to_light/Proximate_and_ultimate_causation_0.txt,
@@ -1879,9 +1755,6 @@ causation: if insects still move toward a low-heat light source, heat is not the
 using. The phototaxis documents support light as the proximate attractant and describe innate positive
 phototaxis in flying insects. The evolutionary-programming hypothesis is an ultimate explanation and is
 not ruled out by itself; it is simply separate from the immediate mechanism.
-
-
-
 
                                                   37
 D.7     Case 4b: DCI-Agent-Lite on Information Retrieval
@@ -1896,8 +1769,6 @@ dosimetry papers.
 
   Answer: Yes. In non-toxic multinodular goitre, radioiodine treatment reduced thyroid volume; the directly
   relevant document is 9745001.txt.
-
-
 
       Success Case
       Turn 1:
@@ -1916,7 +1787,6 @@ dosimetry papers.
         ./6751418. txt : Dosimetry and risk estimates of radioiodine therapy for
             large , multinodular goiters .
         ./43122426. txt : 131 - I radioiodine therapy for hyperthyroidism ...
-
 
       Turn 2:
       Reasoning Content: The first search finds several thyroid-related papers, but only one appears to
@@ -1937,15 +1807,12 @@ dosimetry papers.
              24 months ...
         ./9745001. txt : ...60\% reduction , p < 0.0001...
 
-
       Turn 3:
       Reasoning Content: I should verify whether other multinodular-goitre documents are directly relevant
       or only tangential. I will list all documents containing the multinodular-goitre phrasing and then read
       the strongest candidate.
        Tool: Bash
        Tool Call:
-
-
 
                                                         38
   {
@@ -1957,7 +1824,6 @@ dosimetry papers.
   ./6751418. txt
   ./43122426. txt
   ./26026009. txt
-
 
 Turn 4:
 Reasoning Content: The candidate 9745001.txt directly matches the claim. I will read it to confirm
@@ -1981,14 +1847,10 @@ the treatment, population, and measured outcome before including it in the final
   CONCLUSIONS A substantial reduction in thyroid volume ... makes the use of
        radioactive iodine an attractive alternative to surgery ...
 
-
 Final Answer: Relevant Documents (ranked by relevance, most relevant first): 9745001.txt. The
 paper directly studies radioactive iodine in patients with non-toxic multinodular goitre and reports that
 median thyroid volume fell from 73 ml to 29 ml at 24 months, a 60% reduction. Therefore, the claim is
 supported.
-
-
-
 
                                                    39
 D.8     Case 5a: Failure Case of DCI-Agent-CC in Agentic Search
@@ -2008,7 +1870,6 @@ misattributes the UEFA Champions League bench appearance to the wrong opponent.
   bench appearance was against?
   Answer: FC Krasnodar
 
-
       Failure Case
       Turn 1:
       Reasoning Content: Let me search for this football incident in England in 2019 where a player was
@@ -2022,7 +1883,6 @@ misattributes the UEFA Champions League bench appearance to the wrong opponent.
        Result:
         [\{" type ": " tool \ _reference " , " tool \ _name ": " Grep "\} , \{" type ": " tool \
              _reference " , " tool \ _name ": " Bash "\}]
-
 
       Turn 2:
       Reasoning Content: Let me search for the water bottle squirting incident in England in 2019.
@@ -2049,10 +1909,7 @@ misattributes the UEFA Champions League bench appearance to the wrong opponent.
        Result:
         No matches found
 
-
       Turn 3 - 12:
-
-
 
                                                       40
 Reasoning Content: ... agent continues extensive search across multiple files and patterns, examining
@@ -2107,7 +1964,6 @@ Actually, I should narrow this down by searching for matches with those exact st
 
    Denis Suarez ( Barcelona ) -- 2018/19
 
-
 Turn 13 - 55:
 Reasoning Content: ... agent continues extensive search across multiple files and patterns, examining
 football match reports, player profiles, and club season archives ...
@@ -2117,9 +1973,6 @@ Turn 55:
 Reasoning Content: I found a very interesting detail! Barcelona loaned Andre Gomes to Everton for
 the 2018-19 season! Andre Gomes was at Everton on loan from Barcelona in 2018-19. Barcelona was
 in the Champions League in 2018-19.
-
-
-
 
                                                      41
 This fits much better than Denis Suarez! Andre Gomes was on loan at Everton from Barcelona in
@@ -2174,7 +2027,6 @@ check whether the loan deal allowed him to play in European competitions for Bar
   Contrary to the expectations and primarily due to stellar Lionel Messi
       performances , Barcelona were in the running for a th ...
 
-
 Turn 56 - 68:
 Reasoning Content: ... agent continues extensive search across multiple files and patterns, examining
 football match reports, player profiles, and club season archives ...
@@ -2184,8 +2036,6 @@ Turn 68:
 Reasoning Content: Let me check the 2018-19 FC Barcelona season article more carefully to look for
 Denis Suarez’s bench appearances in the Champions League.
  Tool: Bash
-
-
 
                                                   42
  Tool Call:
@@ -2211,7 +2061,6 @@ Denis Suarez’s bench appearances in the Champions League.
 
   On 23 September , Barcelona draw Girona 2 - -2. Sending off for Lenglet
       hinders home side , Messi and Pique f ...
-
 
 Turn 69:
 Reasoning Content: I found the key data! In the 2018-19 Barcelona season article, there’s a table
@@ -2242,9 +2091,6 @@ mention of a specific bench appearance.
 
  Result:
 
-
-
-
                                                   43
   Group stage
 
@@ -2257,7 +2103,6 @@ mention of a specific bench appearance.
   Semi - finals
 
   Statistics
-
 
 Turn 70:
 Reasoning Content: Key finding! The goalscorers table shows: "Denis Suarez | 0 | 0 | 2 | 0 | 2"
@@ -2309,9 +2154,6 @@ during their Champions League group stage against PSV, Tottenham, and Inter Mila
 Arsenal on loan from January 31, 2019. The water bottle incident happened at an Arsenal away match
 in England that season, but without access to specific match records, I can’t pinpoint exactly which
 
-
-
-
                                                     44
 game it was. I’m trying to figure out if Suarez was actually registered and available for Barcelona’s
 Champions League squad during the 2018-19 group stage, since the registration rules allow for a
@@ -2351,7 +2193,6 @@ this specific incident rather than continuing to speculate about which team it w
       Hartford Bi - Centennials in May 1976. Reuniting with Harry Gregg at
       Crewe Alexandra in August 1976 , he joi ...
 
-
 Turn 71 - 78:
 Reasoning Content: ... agent continues extensive search across multiple files and patterns, examining
 football match reports, player profiles, and club season archives ...
@@ -2371,9 +2212,6 @@ Suarez’s bench appearances.
 
  Result:
 
-
-
-
                                                  45
   370 - > Quarter - finals
       371 - >
@@ -2391,7 +2229,6 @@ Suarez’s bench appearances.
       379 - >
       380 - > UEFA Champions League
       381 - >
-
 
 Turn 79 - 89:
 Reasoning Content: ... agent continues extensive search across multiple files and patterns, examining
@@ -2435,9 +2272,6 @@ in football matches during 2019 might help narrow this down.
   Tool: Bash
   Tool Call:
 
-
-
-
                                                     46
   {
       "command": "find browsecomp-plus-corpus -name \"*.txt\" | xargs grep -li \"scuffle\\|
@@ -2470,7 +2304,6 @@ in football matches during 2019 might help narrow this down.
       . txt
   browsecomp - plus - corpus / cbsspo ...
 
-
 Turn 90 - 92:
 Reasoning Content: ... agent continues extensive search across multiple files and patterns, examining
 football match reports, player profiles, and club season archives ...
@@ -2502,9 +2335,6 @@ likely benched for the San Siro match in November, the question seems to be aski
 notable European game where he featured on the bench, which I’m trying to pinpoint.
   Tool: Bash
 
-
-
-
                                                   47
  Tool Call:
   {
@@ -2527,13 +2357,9 @@ notable European game where he featured on the bench, which I’m trying to pinp
   browsecomp - plus - corpus / about . underarmour . com / ANNUAL \ _REPORT . txt
   browsecomp - plus - corpus /...
 
-
 Final Answer: Based on all available corpus evidence, the bench appearance was for **FC Barcelona**
 in a 2018-19 UEFA Champions League Group B match. The team the bench appearance was against
 was: **Inter Milan (Internazionale)**.
-
-
-
 
                                                 48
 D.9     Case 5b: Failure Case of DCI-Agent-Lite in Agentic Search
@@ -2551,7 +2377,6 @@ Man) that partially matches some surface-level keywords.
   was poor. Both the actors are born in 1960’s. As of Nov 2023, the director of the movie had a dispute with
   one of the actors brother.
   Answer: Dosti: Friends Forever
-
 
       Failure Case
       Turn 1:
@@ -2573,7 +2398,6 @@ Man) that partially matches some surface-level keywords.
               boilerplate information . They provided no indication that they have
               adequate due dilige ...
 
-
       Turn 2:
       Reasoning Content: (continuing search...)
        Tool: Bash
@@ -2593,11 +2417,8 @@ Man) that partially matches some surface-level keywords.
              ceremonies of the Canadian Unison Festival held in Winnipeg on May
              21 -24 , 2010. Several GALA ...
 
-
       Turn 3:
       Reasoning Content: **Refining search strategy**
-
-
 
                                                      49
 I realize this approach is too broad since searching for "director" and "brother" brings up a lot of
@@ -2629,7 +2450,6 @@ the right context I need.
          stand - in for young Sorrentino , Fabietto is a massive soccer fan who
         wants to study philosophy at ...
 
-
 Turn 4:
 Reasoning Content: **Optimizing search commands**
 I’m figuring out how to use the command line for searching phrases. The initial idea was using a regex
@@ -2660,9 +2480,6 @@ Let’s go for it!
  Result:
   [... truncated , 28644 chars omitted ]
 
-
-
-
                                                     50
 Turn 5:
 Reasoning Content: (continuing search...)
@@ -2691,7 +2508,6 @@ Reasoning Content: (continuing search...)
   bc \ _plus \ _docs / carnegieendowment . org / The End of the Near Abroad . txt
   bc \ _plus \ _docs /...
 
-
 Turn 6:
 Reasoning Content: (continuing search...)
  Tool: Bash
@@ -2711,11 +2527,6 @@ Reasoning Content: (continuing search...)
          of John Lennon ' s murder the evening of December 8. Goodman departed
         the station a few mo ...
 
-
 Final Answer: The movie is **_The Family Man_ (2000)**.
 
-
-
-
                                               51
-

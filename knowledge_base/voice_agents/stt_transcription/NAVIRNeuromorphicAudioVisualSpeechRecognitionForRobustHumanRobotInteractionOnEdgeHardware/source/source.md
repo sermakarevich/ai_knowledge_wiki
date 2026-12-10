@@ -18,14 +18,8 @@ Tool: pdftotext
                       Corresponding author: Leonidas Delimpasis (e-mail: leonidasd@disroot.org).
                       This work was carried out within the NAVIR project, which received funding from the European Union’s Horizon Europe Research and
 
-
-
-
 arXiv:2609.24391v1 [cs.LG] 21 Sep 2026
                       Innovation Programme (dAIEDGE) under Grant Agreement No. 101120726.
-
-
-
 
                                          ABSTRACT Voice-controlled interaction in industrial settings is hampered by acoustic noise, which severely
                                          degrades audio-only speech recognition. Audio-visual speech recognition (AVSR) addresses this by fusing
@@ -45,7 +39,6 @@ arXiv:2609.24391v1 [cs.LG] 21 Sep 2026
                                          Pi central processing unit on the lip-reading model, and over 100-fold lower than a laptop graphics processing
                                          unit, while sustaining 14.5 inferences per second. To the best of our knowledge, this is the first complete
                                          multimodal AVSR pipeline running on neuromorphic hardware of this class.
-
 
                                          INDEX TERMS Akida, audio-visual speech recognition, BrainChip, edge computing, energy efficiency,
                                          human-robot interaction, lip reading, neuromorphic hardware, spiking neural networks.
@@ -72,9 +65,6 @@ arXiv:2609.24391v1 [cs.LG] 21 Sep 2026
 
                                                                                                                                                                               1
                                                 L. Delimpasis et al: NAVIR: Neuromorphic AVSR for Robust Human–Robot Interaction on Edge Hardware
-
-
-
 
 based spiking neural networks (SNNs) compiled via the                   SNNs, by virtue of their event-driven binary computation, can
 Akida MetaTF/CNN2SNN toolchain. It connects to a host                   in principle replace energy-intensive multiply-accumulate
@@ -134,9 +124,6 @@ processors such as Intel Loihi, IBM TrueNorth and Brain-                tion in 
 ScaleS. The motivation across this body of work is that                 pipeline, reducing total energy to less than a quarter of a
 2
 L. Delimpasis et al: NAVIR: Neuromorphic AVSR for Robust Human–Robot Interaction on Edge Hardware
-
-
-
 
 Jetson-Nano-only baseline. Benoot et al. [15] integrate the                   TABLE 1. State-of-the-art lip-reading WER on the GRID corpus. All
                                                                               baselines use full 3D convolutions, recurrent layers or attention, none of
@@ -206,14 +193,9 @@ remains substantial. Finally, no published results exist for full             pa
                                                                                                                                                            3
                                                    L. Delimpasis et al: NAVIR: Neuromorphic AVSR for Robust Human–Robot Interaction on Edge Hardware
 
-
-
-
 FIGURE 1. NAVIR audio-visual pipeline. Aligned video and audio windows are independently encoded by AkidaNet-based per-frame, temporal-video and
 spectrogram-audio encoders. Embeddings are concatenated and fed to an MLP predictor head, whose CTC output is decoded by constrained beam search.
 All blocks are AKD1000-compatible (no 3D convolutions, recurrence or attention).
-
-
 
 tecture purpose-designed for the BrainChip Akida hardware.                    The beam search maintains the top-B active hypotheses,
 Processing frames individually rather than as a volumet-                   each represented as a partial token prefix and an accumulated
@@ -258,9 +240,6 @@ that form a valid prefix of some legal sentence, dramatically              the o
 shrinking the search space.                                                ℓ1 penalty is applied.
 4
 L. Delimpasis et al: NAVIR: Neuromorphic AVSR for Robust Human–Robot Interaction on Edge Hardware
-
-
-
 
 IV. DATASETS                                                                  TABLE 2. Per-dataset training and pre-processing hyperparameters.
 A. GRID AUDIOVISUAL SENTENCE CORPUS
@@ -324,9 +303,6 @@ tracks of GRID and the NAVIR corpus at SNRs sampled                           to
                                                                                                                                                   5
                                                     L. Delimpasis et al: NAVIR: Neuromorphic AVSR for Robust Human–Robot Interaction on Edge Hardware
 
-
-
-
 TABLE 3. Non-quantized WER (%) on GRID (unseen-speaker split) under         TABLE 5. Non-quantized WER (%) on GRID (overlapped-speaker split)
 clean and noisy audio test conditions.                                      under clean and noisy audio test conditions. Both float and QAT models
                                                                             were trained for 100 epochs in this regime.
@@ -354,7 +330,6 @@ TABLE 4. Quantized WER (%) on GRID (unseen-speaker split) after QAT.
           Clean audio + video        3.2           77.8
                                                                                        Noisy audio + video         0.8            3.3
                                                                                        Clean audio + video         0.8           77.1
-
 
 visual modality anchors recognition when the acoustic signal
 degrades. Interestingly, in this fused noisy condition the quan-            tions), whereas training on noisy audio reduces noisy-test
@@ -396,12 +371,8 @@ training on clean audio alone collapses under noise (77.1–                  0%
 6
 L. Delimpasis et al: NAVIR: Neuromorphic AVSR for Robust Human–Robot Interaction on Edge Hardware
 
-
-
-
 TABLE 7. Non-quantized NAVIR results: WER (%) / command accuracy              TABLE 9. Model complexity and theoretical ANN inference energy on
 (%).                                                                          GRID.
-
 
            Training modalities    Clean audio    Noisy audio                    Model                WER (%)      Params    FLOPs       ANN energy
            Clean audio              5.4 / 93.0    97.5 / 2.8                    LipNet [28]            11.4        4.57 M   10.69 G       19.78 mJ
@@ -465,12 +436,8 @@ footprint respectively.                                                       co
                                                                                                                                                      7
                                                      L. Delimpasis et al: NAVIR: Neuromorphic AVSR for Robust Human–Robot Interaction on Edge Hardware
 
-
-
-
                                                                              TABLE 12. Audio-video model: per-inference power consumption across
                                                                              backends. Same idle baselines and measurement scopes as Table 11.
-
 
                                                                              Backend                     it/s   mWh@5 min        ∆mWh       mWh/inf.
                                                                              Pi + AKD1000 (Akida)      2.61          459.9         69.9      0.0894
@@ -478,15 +445,11 @@ footprint respectively.                                                       co
                                                                              Pi + CPU (Keras)          0.63          528.5        138.5      0.7381
                                                                              Laptop + GPU (Keras)      1.29        2,566.2       1,286.2     3.3354
 
-
-
-
 FIGURE 2. Pareto view of GRID lip-reading models, computational cost
 (GFLOPs, log scale) versus word error rate, for both overlapped-speaker
 (red diamonds) and unseen-speaker (blue circles) test conditions. Bubble
 area is proportional to parameter count. Our quantized video-only model
 (green) sits alone on the low-FLOPs frontier.
-
 
 TABLE 11. Video-only model: per-inference power consumption across
 backends. Idle baselines: Pi 390 mWh / 5 min, GPU 1,280 mWh / 5 min. Pi
@@ -530,9 +493,6 @@ model on CPU under the Akida backend (0.0810 mWh/inf.,                       ens
 15.55 it/s) the AKD1000 is 4.9× more energy-efficient per in-                view at deployment time. Recording start and stop is driven
 8
 L. Delimpasis et al: NAVIR: Neuromorphic AVSR for Robust Human–Robot Interaction on Edge Hardware
-
-
-
 
 by a standard USB keyboard. A uFactory xArm 6 robotic arm                     command accuracy and 1.5% WER. On the deployment plat-
 is connected directly to the Pi, closing the loop from voice                  form it sustains real-time throughput at approximately 5×
@@ -592,9 +552,6 @@ tains 14.0% WER under noise on the unseen-speaker split and                   in
 a task-specific industrial-command corpus it reaches 98.6%                    investigate magnitude pruning of the encoder weights below
                                                                                                                                            9
                                              L. Delimpasis et al: NAVIR: Neuromorphic AVSR for Robust Human–Robot Interaction on Edge Hardware
-
-
-
 
 a small threshold before quantization, or fine-tuning under          TABLE 13. Temporal-video encoder layers. Filter counts use the width
                                                                      multiplier α (1.0 on GRID, 0.5 on NAVIR). The output dimension D is 256
@@ -661,9 +618,6 @@ width axis of size 1 lets the AKD1000’s 2D convolution                       1
 10
 L. Delimpasis et al: NAVIR: Neuromorphic AVSR for Robust Human–Robot Interaction on Edge Hardware
 
-
-
-
  [2]   M. Horowitz, ‘‘1.1 Computing’s energy problem (and                     [16]    N. Lutes, V. Sriram, S. Nadendla, and K. Krishna-
        what we can do about it),’’ 2014 IEEE International                            murthy, ‘‘Few-shot transfer learning for individualized
        Solid-State Circuits Conference Digest of Technical                            braking intent detection on neuromorphic hardware,’’
@@ -722,9 +676,6 @@ width axis of size 1 lets the AKD1000’s 2D convolution                       1
 
                                                                                                                                           11
                                                         L. Delimpasis et al: NAVIR: Neuromorphic AVSR for Robust Human–Robot Interaction on Edge Hardware
-
-
-
 
 [31]    L. Qu, C. Weber, and S. Wermter, ‘‘LipSound: Neural                     General Staff, Athens, Greece. His research interests include interpretable
         Mel-Spectrogram Reconstruction for Lip Reading,’’ in                    machine learning, end-to-end development and deployment of AI systems,
@@ -800,9 +751,6 @@ Learning Engineer at Plaixus and serves under the Hellenic National Defence
 12
 L. Delimpasis et al: NAVIR: Neuromorphic AVSR for Robust Human–Robot Interaction on Edge Hardware
 
-
-
-
                            MICHAIL KARAMOUSADAKIS received the
                            five-year (M.Sc. equivalent) degree in Electri-
                            cal and Computer Engineering from the National
@@ -820,8 +768,4 @@ scalable and efficient AI systems in real-world environments. He has co-
 authored several publications in these areas, including works on edge AI
 systems, cyber-physical security, and data-driven intelligent platforms.
 
-
-
-
                                                                                                     13
-

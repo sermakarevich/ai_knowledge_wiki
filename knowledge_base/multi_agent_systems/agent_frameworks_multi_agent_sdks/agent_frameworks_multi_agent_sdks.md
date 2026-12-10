@@ -24,5 +24,4 @@ Part of [[../multi_agent_systems|multi_agent_systems]] — The frameworks: agent
 - [[Swarms/summary]] — Production multi-agent framework with Agent primitive, prebuilt topologies, and LiteLLM provider abstraction plus bidirectional MCP interop.
 - [[TrpcAgentGo/summary]] — Go-native agent framework covering LLM agents, graph workflows, multi-agent orchestration, tools, memory, and protocol servers for production services.
 
-<!-- no overview entry yet -->
-- [[GoogleAdkPython/summary]]
+- [[GoogleAdkPython/summary]] — Provides a code-first Python framework defining agent behavior and workflow graphs with routing, fan-out, delegation APIs, MCP/OpenAPI tools, and cloud deployment.

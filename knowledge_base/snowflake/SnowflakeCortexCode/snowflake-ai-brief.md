@@ -135,4 +135,3 @@ Interview line: “Prototype proves value; governed production proves safety, co
 3. How do Cortex Guard (output safety) and Cortex AI Guardrails (prompt injection/jailbreak at runtime) differ, and when would you still add `AI_REDACT`, masking, or human approval before action?
 4. How would you migrate a legacy Document AI pipeline to `AI_EXTRACT` + `AI_PARSE_DOCUMENT` without breaking compliance, and how do you prove the new path is auditable?
 5. A large enterprise wants model choice (Anthropic, OpenAI on Azure, Arctic) with strict residency. How do you design for cross-region inference, Agent Identity per-agent RBAC, and MCP tool governance (Natoma pattern) while keeping data inside Snowflake?
-

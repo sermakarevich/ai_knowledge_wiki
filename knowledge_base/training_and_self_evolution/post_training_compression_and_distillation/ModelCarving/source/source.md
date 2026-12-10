@@ -15,9 +15,6 @@ Tool: pdftotext
 
                                                    Machine learning has largely kept separate the choice of architecture and the process of
 
-
-
-
 arXiv:2611.27962v1 [cs.LG] 20 Nov 2026
                                                    training. A classic Transformer, for instance, trains a fixed set of attention and MLP
                                                    sublayers at every layer, in the same order, and optimizes the weights within. This uniformity
@@ -39,7 +36,6 @@ arXiv:2611.27962v1 [cs.LG] 20 Nov 2026
                                                    results show that architecture, like weights, should be learned and not fixed in advance, and
                                                    that inside every large transformer is a smaller, faster, stronger one waiting to be carved out.
 
-
                                          1     Introduction
 
                                          A long-standing north star for many in machine learning has been to build models as adaptive as the brain.
@@ -59,9 +55,6 @@ arXiv:2611.27962v1 [cs.LG] 20 Nov 2026
                                          state-of-the-art models already break uniformity by hand, such as Gemma 3 interleaving local and global
                                          attention (Gemma Team, 2025) or Jamba interleaving attention and state-space layers (Lieber et al., 2024).
                                              ∗ Project page: https://kadenzheng.com/model-carving/
-
-
-
 
                                                                                                      1
 Where structure is learned, it is usually learned outside of training through neural architecture search (NAS).
@@ -117,18 +110,15 @@ Transformer that defines what can be removed, in which every sublayer is present
 connections join each pair of distinct layers. Model Carving then removes the sublayers that do not earn
 their compute during training, while each connection grows or shrinks through its learned coefficient – thereby
 
-
                                                         2
          Overparameterized                                            Carving                                               Carved
             start of training                                        during training                                      end of training
-
 
  layer
                  MLP                                                       MLP
     L
                  ATTN                                                      ATTN
                                                                                                                                    MLP
-
 
                                             train weights                                           carve out
                  MLP                          and gates                    MLP                    as gates close
@@ -151,7 +141,6 @@ their compute during training, while each connection grows or shrinks through it
 
              learned connection (width = weight)              gate          closed (gate = 0)          ×R looped: gates per loop
 
-
 Figure 1: Model Carving trains the weights and the topology of a Transformer in one run. (Left)
 Training starts from an overparameterized Transformer: every sublayer writes through a gate (dot), and
 learned connections (arcs) join each pair of layers. A looped Transformer repeats the stack for R loops, with
@@ -159,7 +148,6 @@ its own gates in each loop. (Middle) During training, a gate falls when its subl
 (green) is below its pressure (orange), and a gate at zero closes its sublayer. (Right) The trainer removes the
 closed sublayers from the computation graph, and the freed FLOPs buy more training tokens, resulting in a
 smaller Transformer with a heterogeneous set of layers.
-
 
 “carving” an architecture from within. We demonstrate Model Carving on both standard and looped
 Transformers (Dehghani et al., 2019; Fu et al., 2026), where a looped Transformer is weight-tied across depth,
@@ -184,7 +172,6 @@ gates the connection itself. Specifically, after layer k with output hk and earl
 
 The coefficients ckj train with the weights and carry no pressure of their own, so each connection grows or
 shrinks as the loss requires. The bound ∥ck ∥1 ≤ 1 limits the total magnitude of the coefficients from inflating
-
 
                                                                        3
 the residual stream through the connections themselves (Appendix B gives their initialization and how we
@@ -239,9 +226,6 @@ Late in training, ρt falls toward zero (and the pressure with it), because comp
 almost no tokens. Therefore, through v(T ), a model that is still learning fast faces a high pressure on its
 compute, and a model near convergence faces a low one, and it learns to close gates early and less so as
 training proceeds. During the final learning-rate decay, we set the pressure to zero.
-
-
-
 
                                                       4
 2.3   Reading the rate of learning
@@ -298,8 +282,6 @@ falls to one twentieth of its value, the penalty decreases by exactly πu , beca
 gate therefore falls only when its quality cost is below πu / ln 20 (about a third of its pressure) which is the
 rule of Section 2.2 applied with a slight margin to keep removal conservative.
 
-
-
                                                          5
 We apply our rule with one change to the Adam step. First, the loss gradient takes an ordinary
                                                                                            √ Adam step.
@@ -355,7 +337,6 @@ the trained full-depth model and retraining it at equal total training compute. 
 model’s last save before its cooldown to approximately the same inference FLOPs per token as the carved
 model and continue training with the remaining budget until it matches the carved run’s training FLOPs. We
 
-
                                                       6
 test and compare three types of pruning. Sheared-LLaMA-style pruning (Xia et al., 2024) learns hard-concrete
 masks on whole attention and MLP sublayers under a Lagrangian constraint on the expected inference
@@ -408,8 +389,6 @@ while costing 8–34% fewer FLOPs per token at inference (Table 1, Figures 2 and
 also smaller and cheaper to run than the full-depth model it starts from, with 66% to 86% of the parameters
 in the standard Transformer family, and up to 26% fewer FLOPs per token in the looped Transformer family
 (Table 1). Moreover, the gains are not simply from the extra tokens per parameter a smaller model gets, as
-
-
 
                                                       7
 Table 1: Model Carving outperforms standard models in loss and downstream evaluations
@@ -468,9 +447,6 @@ loss (see Section 3). Finally, Table 14 gives the compute-optimal multiplier k �
          carved          1,751        42 / 64    196.4   2.36 × 1021       3.74     0.675      0.741      37.0   1.03
          change         0.66×          0.66×    1.49×        1.000×       0.66×    −0.001     −0.004      +1.0
 
-
-
-
                                                                 8
                   Full-depth                 Shallower           Carving               Cooldown start           Numbers at line ends: inference GFLOPs per token
 
@@ -478,9 +454,6 @@ loss (see Section 3). Finally, Table 14 gives the compute-optimal multiplier k �
 
                                       0.75                                    0.725
                  0.85
-
-
-
 
 Validation BPB
                                                                               0.700
@@ -517,8 +490,6 @@ inference FLOPs as the full-depth model’s 16 because each carved token costs 0
                                SQuAD                   0.624          0.623         −0.001 [−0.007, 0.005]          0.649     +0.025 [0.019, 0.032]
                                LAMBADA                 0.765          0.750        −0.015 [−0.024, −0.006]          0.782     +0.018 [0.008, 0.027]
 
-
-
 the shallower-depth model ends with higher loss and a lower CORE-22 score than the carved model at all
 scales and across seeds (Table 1).
 Carved models perform better on downstream tasks. On CORE-22, carved models match or
@@ -536,9 +507,6 @@ explicitly labeled in Figure 3). The standard 1.3B carved model outscores OPT-1.
 estimated training costs are 2.8 and 4.6 times its own, with fewer inference FLOPs than either, and the 2.7B
 carved model outscores the larger Delphi-3.4B (Appendix E contains all comparisons).
 
-
-
-
                                                                                               9
                                                                  Carving        Released models
 
@@ -550,9 +518,6 @@ carved model outscores the larger Delphi-3.4B (Appendix E contains all compariso
                                                                             50
                      30
 
-
-
-
            CORE-22
                                                                             40                           Huginn-3.5B (800B)
                      25
@@ -563,7 +528,6 @@ carved model outscores the larger Delphi-3.4B (Appendix E contains all compariso
                                                                             20
                      15
 
-
                           (c) Standard: inference cost                            (d) Standard: training compute
                                                                                                          Qwen2.5-1.5B (18T)
                      45                                                     45                         SmolLM2-1.7B (11T)
@@ -572,7 +536,6 @@ carved model outscores the larger Delphi-3.4B (Appendix E contains all compariso
                                                                                                                            Llama-3.2-1B (9T)
                      35                                                     35
                                                                                                                OPT-2.7B (180B)
-
 
            CORE-22
                                                                                                                           Qwen2.5-0.5B (18T)
@@ -588,13 +551,11 @@ carved model outscores the larger Delphi-3.4B (Appendix E contains all compariso
                               0.05   0.1    0.2      0.5     1      2                 1019    1020      1021    1022     1023    1024     1025
                                  Inference GFLOPs per byte (log scale)                            Training FLOPs (log scale)
 
-
 Figure 3: At matched inference cost, carved models outperform public models trained at similar
 scales. CORE-22 against inference FLOPs per byte (a, c) and training FLOPs (b, d) for looped (a, b) and
 standard (c, d) Transformers. We label explicitly released models with over 1T training tokens in (b, d).
 We rescore every released model with our own evaluation where weights are public (Section 3). We list the
 released models in Appendix E.
-
 
 4.2   Carved models decode faster
 
@@ -621,7 +582,6 @@ model (Appendix G with the full comparison).
 At equal training compute, Model Carving outperforms distillation from the full-depth model.
 We distill the trained full-depth model of each pair into a fresh student with the shallower-depth shape
 
-
                                                                            10
                                                              Full-depth              Shallower              Carving
 
@@ -634,9 +594,6 @@ We distill the trained full-depth model of each pair into a fresh student with t
                                                              0.90
                                                                                                                   0.72
                  0.85
-
-
-
 
 Validation BPB
                                                              0.85                         370M
@@ -662,7 +619,6 @@ Validation bpb against whole-model inference FLOPs per token for (a) looped and 
 (c) Validation bpb against measured decode tokens per second, each model at its largest batch. We decode
 on one H100 GPU at a 4,096-token context, with one compiled call per decode step. Each arrow shows the
 carved/full-depth throughput ratio (all contexts and batches in Appendix F).
-
 
 (Section 3), so the student has the shallower-depth model’s shape and training tokens and the carved model’s
 inference cost. All teacher training and forward pass costs are excluded. At every finished size, the student
@@ -694,22 +650,14 @@ attention-only sublayers to keep. On ListOps, Model Carving removes 17 to 20 of 
 three seeds. On S5 composition, Model Carving keeps full accuracy at the trained length while removing
 13 of the 24 sublayers in all three seeds (Appendix L).
 
-
-
                                                                                      11
 Looped Transformers
                          (a) Full-depth                           (b) Carving                                                                            (c) Minima
                  1.00                                                                                                                                                              Full-depth
 
-
-
-
                                                                                                                           Fitted minimum (BPB)
                                                                                                                                                                                    Carving
                                                                                                                                                  0.90
-
-
-
 
 Validation BPB
                  0.95
@@ -724,20 +672,13 @@ Validation BPB
                                   Parameters                                     Parameters                                                                           Training FLOPs
                                           Training FLOPs:               1.2e19             3.5e19         6.3e19                                     8.2e19          1.2e20
 
-
 Standard Transformers
                         (d) Full-depth                           (e) Carving                                                                             (f) Minima
                                                                                                                                              0.900
                                                                                                                                                                                    Full-depth
 
-
-
-
                                                                                                                    Fitted minimum (BPB)
                  1.0                                                                                                                         0.875                                 Carving
-
-
-
 
 Validation BPB
                                                                                                                                              0.850
@@ -751,7 +692,6 @@ Validation BPB
                         100M   300M        1B           3B       100M         300M           1B               3B                                         1e19             3e19         1e20
                                  Parameters                                     Parameters                                                                            Training FLOPs
                                           Training FLOPs:               1.2e19             3.5e19         6.3e19                                     8.2e19          1.2e20
-
 
 Figure 5: Model Carving’s advantage grows with scale. The carved compute-optimal loss is
 below the full-depth compute-optimal loss, and the gap grows with compute. Validation bpb
@@ -771,14 +711,10 @@ use diamonds to show their minima. (c, f) The minima against training FLOPs.
 
                                                                       Attention            MLP           Removed
 
-
 Figure 6: On symbolic tasks, Model Carving learns a minimal architecture for each task, down
 to an attention-only Transformer! Each row is the carved looped Transformer of one task, unrolled into
 its four loops. The colored sublayers are ones Model Carving kept and gray ones are removed. We label
 this number as kept, as well as the exact match accuracy. We show all the seeds in Table 19.
-
-
-
 
                                                                                            12
                                                 Attention        MLP   Removed
@@ -797,36 +733,26 @@ this number as kept, as well as the exact match accuracy. We show all the seeds 
                                                                                                                              0.1
                                         Layer
 
-
-
-
                                                                                                                                     Connection weight
                 (b) Looped 1.3B                                                          (d) Connections
 
        Loop 1                                                                        1                                       0
-
-
 
        Loop 2                                                                        2
                                                                                                                              −0.1
                                                                              Loop
        Loop 3                                                                        3                                       −1
 
-
-
        Loop 4                                                                        4
-
 
                                                                                              1      2        3      4
                 1                   8              16                  24                        Reads from loop
                                         Layer
 
-
 Figure 7: Carving learns diverse topologies. (a, b) The sublayers that the carved standard 2.7B and
 looped 1.3B models keep (attention, MLP) and remove, by layer and, for the looped model, by loop. (c, d)
 Their learned connection weights. Each row is a layer that reads, and each column an earlier output that it
 can read from.
-
 
 5     Analysis
 
@@ -857,7 +783,6 @@ we predict each sublayer of a held-out size from what Model Carving removed in o
 measures how well these predictions separate removed from kept sublayers (1.0 is perfect and 0.5 is chance),
 and we find this is at least 0.97 for standard Transformers and looser for looped Transformers (0.76 to 0.88).
 Therefore, Model Carving seems to have found a better architecture that indeed transfers across scales.
-
 
                                                                  13
 Model Carving gives each loop its own depth profile. Another benefit of Model Carving is allowing
@@ -914,7 +839,6 @@ from 140M to 1.3B, Model Carving’s final cooldown lowers the loss 10% to 16% l
 model’s, while the shallower-depth model’s cooldown gains as much as the full-depth model’s, ruling out the
 size confound (Appendix K).
 
-
                                                        14
 Table 3: After instruction tuning, the carved models keep their chat leads under both recipes.
 Full-depth and carved models after one epoch of tuning. CORE-22 on the 13 stable tasks (centered points)
@@ -955,8 +879,6 @@ full-depth model’s 16).
     TriviaQA                     0.551          0.592    +0.041 [+0.036, +0.046]            0.608 +0.057 [+0.051, +0.062]
     SQuAD                        0.930          0.946    +0.016 [+0.011, +0.020]            0.954 +0.024 [+0.019, +0.029]
 
-
-
 A cooldown fundamentally removes the excess loss that the noise of a constant learning rate adds (Hägele
 et al., 2024; Wen et al., 2025), and we find that carved models carry less of that excess. We test this by
 averaging the weights along the constant-rate trajectory to remove much of this noise. At standard 140M,
@@ -974,8 +896,6 @@ should keep in the same run that trains its weights. We take inspiration from pr
 objective but using some form of a sparsity penalty, as numerous approaches indeed apply L1 , L0 , and
 FLOP-based penalties on channels and heads (Liu et al., 2017; Gordon et al., 2018; Louizos et al., 2018).
 Structure can also be learned during training without a penalty, as Zhu & Gupta (2017) used a gradually
-
-
 
                                                                15
 increasing pruning schedule to sparsify the weights during training. Although these methods are adjacent,
@@ -1032,7 +952,6 @@ which is why one set of fixed settings works at every size and in both model fam
 Carving keeps its lead while removing computation early in training, contrary to pruning.
 Pruning at initialization or early in training is far from a new idea. These masks learned before training,
 
-
                                                       16
 such as in SNIP (Lee et al., 2019), GraSP (Wang et al., 2020a) and SynFlow (Tanaka et al., 2020), often fall
 short of pruning after training (Frankle et al., 2021). However, despite Model Carving making most of
@@ -1087,7 +1006,6 @@ the carved 140M model with 38% fewer updates, and we plan to test it at larger s
 Granularity and deployment costs. Model Carving currently prunes entire attention and MLP applica-
 tions. More generally, however, our method can prune any granular computational component that has a
 
-
                                                       17
 gating mechanism and a fraction of the FLOPs. It would be interesting to explore the use of Model Carving
 on attention heads and MLP dimensions, layer types, and to include device latency or memory in the pruning
@@ -1140,7 +1058,6 @@ Emmanuel J. Candès, Michael B. Wakin, and Stephen P. Boyd. Enhancing sparsity b
  minimization. Journal of Fourier Analysis and Applications, 14(5–6):877–905, 2008. doi: 10.1007/
  s00041-008-9045-x.
 
-
                                                       18
 Gal Chechik, Isaac Meilijson, and Eytan Ruppin. Synaptic pruning in development: A computational account.
  Neural Computation, 10(7):1759–1777, 1998. doi: 10.1162/089976698300017124.
@@ -1191,7 +1108,6 @@ Song Han, Jeff Pool, John Tran, and William J. Dally. Learning both weights and 
   neural networks. In Advances in Neural Information Processing Systems, 2015. URL https://proceedings.
   neurips.cc/paper_files/paper/2015/file/ae0eb3eed39d2bcef4622b2499a05fe6-Paper.pdf.
 
-
                                                     19
 Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for image recognition. In
  Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, pp. 770–778, 2016.
@@ -1237,8 +1153,6 @@ Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon 
   arXiv:2001.08361, 2020. URL https://arxiv.org/abs/2001.08361.
 Andrej Karpathy. nanochat: The best ChatGPT that $100 can buy, 2025. URL https://github.com/
  karpathy/nanochat.
-
-
 
                                                      20
 Yann LeCun, John S. Denker, and Sara A. Solla. Optimal brain damage. In Advances in Neural Information
@@ -1289,9 +1203,6 @@ Lovish Madaan, Aaditya K. Singh, Rylan Schaeffer, Andrew Poulton, Sanmi Koyejo, 
   Sharan Narang, and Dieuwke Hupkes. Quantifying variance in evaluation benchmarks. arXiv preprint
   arXiv:2406.10229, 2024.
 
-
-
-
                                                     21
 Ian Magnusson, Nguyen Tai, Ben Bogin, David Heineman, Jena D. Hwang, Luca Soldaini, Akshita Bhagia,
   Jiacheng Liu, Dirk Groeneveld, Oyvind Tafjord, Noah A. Smith, Pang Wei Koh, and Jesse Dodge.
@@ -1339,7 +1250,6 @@ Ofir Press, Noah A. Smith, and Omer Levy. Improving transformer models by reorde
   https://arxiv.org/abs/1911.03864.
 Qwen Team. Qwen2.5 technical report. arXiv preprint arXiv:2412.15115, 2025. URL https://arxiv.org/
  abs/2412.15115.
-
 
                                                     22
 Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, and Ilya Sutskever. Language models
@@ -1390,9 +1300,6 @@ Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N
   and Illia Polosukhin. Attention is all you need. In Advances in Neural Information Processing Systems,
   2017. URL https://arxiv.org/abs/1706.03762.
 
-
-
-
                                                    23
 Chaoqi Wang, Guodong Zhang, and Roger Grosse. Picking winning tickets before training by preserving
  gradient flow. In International Conference on Learning Representations, 2020a. URL https://arxiv.org/
@@ -1441,7 +1348,6 @@ Rui-Jie Zhu, Zixuan Wang, Kai Hua, Tianyu Zhang, Ziniu Li, Haoran Que, Boyi Wei,
 Barret Zoph and Quoc V. Le. Neural architecture search with reinforcement learning. In International
  Conference on Learning Representations, 2017. URL https://arxiv.org/abs/1611.01578.
 
-
                                                    24
 A    Models and training settings
 
@@ -1459,7 +1365,6 @@ the full-depth runs, at 512 sequences of 2,048 tokens per update.
                 770M       20    1,728      27              802                 40.1     38,223
                 1.3B       24    2,048      32            1,309                 65.4     62,401
                 2.7B       32    2,560      32            2,642                132.1    126,001
-
 
 Optimizer settings We use Muon (Jordan et al., 2024) for the weight matrices with momentum 0.95 and
 five Newton–Schulz steps, and AdamW (Loshchilov & Hutter, 2019) for the embeddings, unembedding, and
@@ -1497,7 +1402,6 @@ exponent. We take a snapshot from an earlier point Ds which is a quarter to half
 
 Exponent fit. The fit of Equation (7) places each snapshot reading (forward pass value) at the midpoint
 xt = 12 (ln Ds + ln Dt ) of its interval and solves, by least squares with a prior a0 on the exponent from
-
 
                                                      25
 published loss curves,
@@ -1559,7 +1463,6 @@ on one power law per run, and indeed the exponent each run learns settles within
 published range. As sublayers leave, the projected end of the run moves later by design and the trainer
 rescales the pressure on every sublayer, and, without a schedule set by hand, the pressure falls to under
 
-
                                                         26
                                (a) Lowest value and later rise                                           (b) Gates that fell below 10% of their peak
                          1                                                     2×
@@ -1567,9 +1470,6 @@ rescales the pressure on every sublayer, and, without a schedule set by hand, th
                                                                                     1×                                                          Kept, not doubled
                                                                                                  140M
                                                                                                                                                 Removed
-
-
-
 
 Highest later value
                         0.1                                                                      370M
@@ -1592,7 +1492,6 @@ Highest later value
                                          0.001           0.01            0.1                             0        10         20           30          40        50
                                             Lowest value before the freeze                                                        Gates
 
-
 Figure 8: Gates falling and rising behavior, and a gate at zero stays at zero. (a) For every gate of
 the nine carved runs, its lowest reading before the cooldown freeze against its highest later reading. Crosses:
 the removed sublayers whose gates reach zero and do not return. (b) The gates that fell below a tenth of
@@ -1608,8 +1507,6 @@ as a fraction of the full-depth model’s. Lead: the carved model’s lead in bp
                         0.1                           3 to 5         0.84 to 0.90    0.0005 to 0.0043                  11                      0.91   0.0149
                         0.2                           0 to 2         0.93 to 1.00    0.0070 to 0.0076                   2                      0.99   0.0161
                         0.4                                0                 1.00    0.0100 to 0.0110                   3                      0.98   0.0178
-
-
 
 a third of its starting value before the cooldown. The removals follow the rule of Section 2.4, namely a
 sublayer’s margin is its estimated contribution to the loss over its pressure (Figure 10).
@@ -1628,9 +1525,6 @@ overparameterized DenseFormer control while saving inference FLOPs for free – 
 (looped) less inference FLOPs comparatively. Therefore, Model Carving achieves the performance of an
 overparameterized model at the efficiency of a smaller model.
 
-
-
-
                                                                                          27
                                                         140M                         370M         770M        1.3B                        2.7B         Published range of a
 
@@ -1639,19 +1533,12 @@ overparameterized model at the efficiency of a smaller model.
                       100                                                                                                           0.1                                                        1.0
                                                                                1.2
 
-
-
-
                                                                                                                                                                        Closures made (share)
 Rate of learning r
                                                                                1.0                                                                                                             0.8
 
-
-
-
                                                                                                                   End rate v(T )
                                                                                                                                    0.05
-
 
                                                                   Exponent a
                                                                                0.8                                                                                                             0.6
@@ -1670,19 +1557,12 @@ Rate of learning r
                       100                                                                                                           0.1                                                        1.0
                                                                                1.2
 
-
-
-
                                                                                                                                                                        Closures made (share)
 Rate of learning r
                                                                                1.0                                                                                                             0.8
 
-
-
-
                                                                                                                   End rate v(T )
                                                                                                                                    0.05
-
 
                                                                   Exponent a
                                                                                0.8                                                                                                             0.6
@@ -1703,7 +1583,6 @@ training with the gray band indicating the published exponent values. (c, g) The
 forecasted rate of learning at the end of the run, v(T ) (Equation (5)). The pressure continues until the
 cooldown freeze at 80% of training. (d, h) The share of the final removals made by each training fraction.
 
-
 D                      Evaluation protocol
 
 Validation window and bits per byte. Every model is evaluated on the same 16,384 held-out blocks of
@@ -1723,7 +1602,6 @@ signal-to-noise ratio of at least 1.5.
 Pass@k. Every prompt starts with the start token, and we perform sampling with top-p 1.0, no top-k, and
 temperature 0.7. Our intervals use 10,000 paired bootstrap resamples over problems. When we say “the
 
-
                                                                                                               28
                                                                                                     Kept         Removed
 
@@ -1731,16 +1609,11 @@ temperature 0.7. Our intervals use 10,000 paired bootstrap resamples over proble
                                     (a) Pressure factors, 2.7B                                 (b) Sublayer margins, 2.7B                           (c) Margins by size
                              2.5
 
-
-
-
 Relative to pressure start
                                                    End rate v(T )
                                                    Tokens to come ρ                     10                                                    10
                              2.0
                                                    Compute share φ
-
-
 
                                                                             Margin m                                               Margin m
                                                    Pressure π
@@ -1751,21 +1624,16 @@ Relative to pressure start
                                                                                         0.1                                                   0.1
                              0.5
 
-
                                    0.0    0.2     0.4      0.6        0.8                     0.0    0.2         0.4   0.6   0.8                    140M 370M 770M 1.3B     2.7B
                                            Training fraction                                          Training fraction                                       Model size
 
            Looped Transformers
                                      (d) Pressure factors, 1.3B                                 (e) Sublayer margins, 1.3B                          (f) Margins by size
 
-
-
-
 Relative to pressure start
                              1.25
                                                                                          10                                                    10
                              1.00
-
 
                                                                              Margin m                                              Margin m
                                                                                           1                                                     1
@@ -1783,7 +1651,6 @@ pressure for the largest model of each family, namely the end rate v(T ), the to
 share ϕ of an MLP sublayer, and its pressure π. (b, e) The margin over training, from means over the last
 1,000 updates. (c, f) For each size, the margin of each removed sublayer just before its removal (gray) and
 the median margin of each kept sublayer over 60 to 80% of training (blue), and the bars being the medians.
-
 
 full-depth model’s inference allowance,” we mean the largest number of samples the carved model can draw
 before exceeding those of the full-depth model’s k samples: 24 against 16 at standard 2.7B, 22 at standard
@@ -1803,9 +1670,6 @@ rounding per output channel, and to 6, 5, 4 and 3 bits with GPTQ (Frantar et al.
 columns calibrated on 128 training sequences. Figure 14 shows Model Carving’s lead at each precision
 (down to 4 bits in every pair except standard 2.7B, and down to 3 bits in the looped family).
 
-
-
-
                                                                                                             29
                                                  Kept        Removed
 
@@ -1821,25 +1685,13 @@ columns calibrated on 128 training sequences. Figure 14 shows Model Carving’s 
  Looped Transformers (four rows per size: loops 1 to 4)
                            Attention                                              MLP
 
-
 140M
-
-
-
 
 370M
 
-
-
-
 770M
 
-
-
-
  1.3B
-
-
 
         0                     0.5                        1 0                       0.5                    1
                   Relative depth within a loop                         Relative depth within a loop
@@ -1847,7 +1699,6 @@ columns calibrated on 128 training sequences. Figure 14 shows Model Carving’s 
 Figure 11: The learned topology of all nine carved models. Blue: kept sublayer; gray: removed. The
 horizontal axis is relative depth within a loop, so models of different depth align. A standard model is one
 row, and a looped model is four rows with its loops 1 to 4 from top to bottom.
-
 
 E   Downstream results
 
@@ -1868,8 +1719,6 @@ workstation GPU with one request at a time, the carved standard 1.3B model decod
 faster than its full-depth model and the carved standard 2.7B model 1.42 to 1.44 times faster, at 1,024 and
 4,096 tokens in both timings.
 
-
-
                                                         30
                                                                                                                                           1.0
 
@@ -1877,20 +1726,13 @@ faster than its full-depth model and the carved standard 2.7B model 1.42 to 1.44
                   0
                                                                                                                                           0.5
 
-
-
-
                                                                                                                                                  Connection weight
 Layer            0.5                                                                                                                      0.0
-
-
 
                                                                                                                                           −0.5
                   1
                         0        0.5          1   0        0.5      1    0      0.5        1    0      0.5          1   0    0.5      1
                                                                  Reads from layer (relative depth)                                        −1.0
-
-
 
 Figure 12: Learned connection weights of the standard carved models. Reading layer goes down,
 source layer goes across (0: the embedding), and both on relative depth. Purple: the layer input moves
@@ -1903,9 +1745,6 @@ which we did not draw.
                  0.94                                            0.85
 
                                                                                                              0.78
-
-
-
 
 Validation BPB
                  0.93                                            0.84
@@ -1922,7 +1761,6 @@ Validation BPB
 Figure 13: Carved models run up to 22% fewer inference FLOPs than the DenseFormer-style
 models. Validation bpb against whole-model inference FLOPs per token comparing Model Carving vs.
 Model Carving without removal (DenseFormer controls). Labels: the carved model’s parameter count.
-
 
 G                  Pruning and distillation baselines
 
@@ -1942,7 +1780,6 @@ Overtraining. We trained two looped pairs a second time at larger budgets. The 3
 FLOPs, 2.55 times the budget of its main run, gives the full-depth model about 129 tokens per parameter,
 and it ends at 0.778 bits per byte versus the carved model at 0.758, the same as the main pair’s 0.020 with 45
 of 160 sublayer applications removed. The 140M pair at 1.2 × 1020 FLOPs (3.8 times the budget of its main
-
 
                                                                                   31
 Table 6: Carved models run up to 23% fewer inference FLOPs than DenseFormer-style models.
@@ -1966,14 +1803,10 @@ Carved models achieve matched or better performance with fewer inference FLOPs.
                                                     DenseFormer-style      802        40.1                1.746   0.762        27.4
                                                     carved                 622        50.1                1.366   0.767        27.2
 
-
                                (a) Looped Transformers                                             (b) Standard Transformers
 
                                                                                1.3B                                                             140M
                                                                                            0.004
-
-
-
 
 Lead of Carving (bpb)
                         0.02                                                   770M
@@ -1983,7 +1816,6 @@ Lead of Carving (bpb)
                         0.01
                                                                                        −0.004                                                   1.3B
 
-
                                                                                                                                                 2.7B
                                                                                        −0.008
                           0
@@ -1991,11 +1823,9 @@ Lead of Carving (bpb)
                                 16       8         6        5       4      3                         16       8       6        5        4   3
                                                   Bits per weight                                                     Bits per weight
 
-
 Figure 14: How robust Model Carving is under weight quantization. Full-depth bpb minus carved
 bpb at the same weight precision, for (a) looped and (b) standard Transformers, with 95% intervals over runs
 of 64 validation sequences. We trained originally in 16 bits.
-
 
 run) gives the full-depth model about 191 tokens per parameter, yet it ends at 0.853 bits per byte versus the
 carved model at 0.836 with 28 of 128 applications removed.
@@ -2012,9 +1842,6 @@ Table 16 shows the paired intervals of the instruct tuned models’ differences 
 for two epochs. Tuning also increases each model’s loss on the pretraining validation window (Table 17) by
 0.17 to 0.26 bits per byte with the default recipe, and by 0.02 to 0.03 with the gentler recipe.
 
-
-
-
                                                                                       32
                                Table 7: CORE-22 and stable-13 differences with paired 95% intervals over items (2,000 replicates).
 
@@ -2029,7 +1856,6 @@ for two epochs. Tuning also increases each model’s loss on the pretraining val
                                                                       1.3B       +1.46 [+0.36, +2.51]    +0.43 [−0.56, +1.39]
                                                                       2.7B       +0.99 [−0.07, +2.06]    +0.35 [−0.64, +1.33]
 
-
 Table 8: Pass@k (temperature 0.7) of the looped pairs within the full-depth model’s inference allowance as a
 fraction of problems, with paired 95% intervals over problems.
 
@@ -2040,8 +1866,6 @@ fraction of problems, with paired 95% intervals over problems.
     TriviaQA                                             +0.009 [+0.006,+0.013]      +0.035 [+0.031,+0.039]    +0.069 [+0.065,+0.074]     +0.044 [+0.040,+0.049]
     SQuAD                                                +0.046 [+0.040,+0.052]      +0.056 [+0.050,+0.062]    +0.063 [+0.058,+0.069]     +0.047 [+0.041,+0.052]
     LAMBADA                                              +0.019 [+0.010,+0.028]      +0.056 [+0.047,+0.065]    +0.058 [+0.050,+0.067]     +0.052 [+0.044,+0.060]
-
-
 
 K                                Cooldown
 
@@ -2057,33 +1881,23 @@ loss from the carved model in the same way (Figure 15b).
                                       (a) Cooldown                                                            (b) Weight averaging
                                0.08       full-depth   Carving                               0.90×
 
-
-
-
 Loss removed (bits per byte)
                                0.06
 
                                                                                                                    0.96×             0.94×           0.91×
                                0.04        0.91×          0.91×              0.90×
 
-
                                0.02
-
-
 
                                  0
                                             from           from              from             final                from              from             from
                                             3,960          4,680             5,400          cooldown               3,960             4,680            5,400
-
 
 Figure 15: Cooldown and weight averaging helps the carved model less than non-carved models
 (140m) (a) Validation loss decrease from a linear decay of the learning rate to zero (100 updates) at updates
 3,960, 4,680 and 5,400, and the final cooldowns. (b) Loss decrease by averaging weights at the peak learning
 rate. From each of the checkpoint updates above, we train for 200 more updates at the peak rate and average
 20 copies, each 10 updates apart. The ratio above each pair is the carved value divided by full-depth value.
-
-
-
 
                                                                                             33
 Table 9: CORE-22, training compute, and inference cost of the models in Figure 3. “proxy” marks an
@@ -2139,8 +1953,6 @@ generation context.
        Parcae baseline-770M                           61.6B   1.8 × 1020                     0.193       22.4
        Parcae baseline-1.3B                          104.0B   5.5 × 1020                     0.351       25.4
 
-
-
 L   Synthetic tasks
 
 Tasks. S5 composition gives a sequence of up to eight permutations of five objects and asks for their
@@ -2148,9 +1960,6 @@ composition (Liu et al., 2023). ListOps (Nangia & Bowman, 2018) gives as input a
 over digits with the operators MIN, MAX, median and sum modulo ten, nested at most five deep, and asks
 for its value. Modular addition takes two numbers below 113 and asks for their sum modulo 113 (Nanda
 et al., 2023). Each input ends with a query token, and we apply the loss at that position only.
-
-
-
 
                                                        34
 Table 10: Decoding throughput of the carved model relative to the full-depth model on one H100, by context
@@ -2170,7 +1979,6 @@ per step and with one compiled loop over the 256 steps.
                         4,096            1.39           1.45 (48)            48                68        1.48    1.47
                         8,192            1.42           1.45 (24)            24                34        1.48    1.61
 
-
     Table 11: Key–value cache per token. A looped model stores one cache for each loop of each layer.
 
                  Family      Size     Attention kept    Full-depth (KiB)      Model Carving (KiB)        Ratio
@@ -2184,17 +1992,12 @@ per step and with one compiled loop over the 256 steps.
                              1.3B           18 of 24                192.0                       144.0    0.75×
                              2.7B           22 of 32                320.0                       220.0    0.69×
 
-
-
 Model and pressure. We use a looped Transformer with three layers applied in four loops, width 64 and
 four attention heads, so 24 sublayer applications. The tasks have no natural training budget so we do not
 forecast the rate of learning on these tasks. Instead, we use a fixed value λ that replaces v(T ) in Equation (5),
 of values 0.28 for S5 , 0.4 for ListOps and 0.5 for modular addition. The training budget (for T and ρt ) is
 the full-depth model’s training FLOPs over about 1.05B tokens. Table 19 contains the final sublayers and
 accuracy.
-
-
-
 
                                                              35
  Table 12: Pruning the full-depth 1.3B standard Transformer and retraining it, versus the carved model.
@@ -2205,9 +2008,6 @@ accuracy.
      Minitron-style, distillation and cross-entropy                        1.00       0.761           28.1            +3.1 [+2.0, +4.2]
      ShortGPT-style, continued pretraining                                 1.00       0.745           27.9            +3.4 [+2.3, +4.5]
      Minitron-style, final full-depth save, distillation only              1.21       0.747           29.3            +1.9 [+0.8, +3.1]
-
-
-
 
 Table 13: Students distilled from the full-depth model of the same size into the shallower-depth shape, against
 the carved model. Validation bits per byte and CORE-22 of both, and the CORE-22 difference, student
@@ -2221,9 +2021,6 @@ minus carved, with its paired 95% interval over items (2,000 replicates). One tr
          Standard 1.3B         0.749                  0.727         29.73                     31.23           −1.50 [−2.51, −0.48]
          Looped 140M           0.915                  0.883         17.92                     19.92           −2.00 [−3.09, −0.87]
          Looped 370M           0.828                  0.788         23.81                     28.48           −4.66 [−5.67, −3.63]
-
-
-
 
          Table 14: Compute-optimal size and loss at each budget of Figure 5 from the fitted curves.
 
@@ -2240,9 +2037,6 @@ minus carved, with its paired 95% interval over items (2,000 replicates). One tr
                            8.2 × 1019                     1,073     0.802                1,043     0.792        −0.010     1.25
                            1.2 × 1020                     1,371     0.785                1,611     0.771        −0.014        –
 
-
-
-
 Table 15: Second carved seeds. Lead: full-depth minus carved validation bpb at equal training compute, with
 a 95% block-bootstrap interval over runs of 64 validation sequences, for seed 0 and seed 1. Our count is of
 closed gates at each completed run’s end.
@@ -2256,9 +2050,6 @@ closed gates at each completed run’s end.
   Looped 370M       0.0202                    –                           36 / 26 / 20                        160   update 15,210 of 21,560
   Looped 770M       0.0197                    –                           32 / 37 / 24                        160   update 6,511 of 49,730
   Looped 1.3B       0.0206                    –                           42 / 49 / 39                        192   update 25,740 of 78,840
-
-
-
 
                                                                      36
 Table 16: Tuned models: carved minus full-depth with paired 95% intervals, on CORE-22 over the 13 stable
@@ -2295,9 +2086,6 @@ nearly equal inference allowance (16 full-depth samples against 24, 22 or 20 car
                                               TriviaQA                   +0.004 [−0.001, +0.009] +0.028 [+0.022, +0.033]
                                               SQuAD                      +0.015 [+0.010, +0.021] +0.031 [+0.025, +0.037]
 
-
-
-
 Table 17: Forgetting: the rise of each model’s loss on the pretraining validation window after tuning in bpb,
 and the difference, carved minus full-depth (negative: the carved model forgets less).
 
@@ -2308,9 +2096,6 @@ and the difference, carved minus full-depth (negative: the carved model forgets 
                                      gentler            0.022                  0.022                   +0.000
                    Looped 1.3B       default            0.263                  0.253   −0.010 [−0.010, −0.009]
                                      gentler            0.034                  0.034                   −0.000
-
-
-
 
                                     Table 18: Gain of the final cooldown, in bpb.
 
@@ -2323,9 +2108,6 @@ and the difference, carved minus full-depth (negative: the carved model forgets 
                                   370M          0.0718          0.0719      1.00              0.0615      0.86
                                   770M          0.0697          0.0699      1.00              0.0612      0.88
                                   1.3B          0.0677          0.0690      1.02              0.0596      0.88
-
-
-
 
                                                                  37
 Table 19: Synthetic tasks. The sublayers each carved run keeps, and its exact match accuracy on the held-out
@@ -2357,8 +2139,4 @@ test split.
                                              MLP of loop 3 layers 1 to 3 and of loop 4
                                              layers 2 and 3
 
-
-
-
                                                            38
-

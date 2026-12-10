@@ -11,8 +11,6 @@ Deepak Babu Piskala
 Seattle, USA
 Technical Report
 
-
-
 _**Abstract**_ **—The** **rise** **of** **AI** **coding** **assistants** **has** **reignited** **in-**
 **terest** **in** **an** **old** **idea:** **what** **if** **specifications—not** **code—were**
 **the** **primary** **artifact** **of** **software** **development?** **Spec-driven** **de-**
@@ -36,7 +34,6 @@ _**Index**_ _**Terms**_ **—Spec-Driven** **Development,** **AI-Assisted** **Co
 **Behavior-Driven** **Development,** **Test-Driven** **Development,** **API**
 **Design** **First,** **Software** **Specifications**
 
-
 I. INTRODUCTION
 
 For decades, code has been the king of software development. Requirements documents exist, but they drift. Design
@@ -58,18 +55,13 @@ specifications. The spec becomes the authoritative description
 that both humans and machines use to understand, build, and
 maintain the system.
 
-
 _A._ _The_ _AI_ _Catalyst_
 
-
 While spec-first thinking is not new—Test-Driven Development (TDD) and Behavior-Driven Development (BDD) have
-
-
 
 advocated for it for years—the emergence of AI coding assistants [15], [28] has made SDD newly relevant. The problem
 is simple: AI models are excellent at pattern completion but
 poor at mind reading.
-
 
 Consider a developer who prompts an AI with: “Add photo
 sharing to my app.” The AI must guess: What format? What
@@ -82,7 +74,6 @@ from LLMs. By providing AI with unambiguous, executable
 contracts, SDD enhances the reliability of coding agents and
 opens new avenues for scalable software creation.
 
-
 Now consider the same request with a specification: “Users
 can upload JPEG or PNG photos up to 10MB. Photos are
 stored in S3 with user-ID-prefixed keys. Only the uploader
@@ -90,14 +81,7 @@ can delete their photos. Photos are resized to 1024px max
 dimension on upload.” The AI now has enough information
 to generate code that matches intent.
 
-
-
-
-
-
-
 _B._ _What_ _This_ _Paper_ _Provides_
-
 
 This paper serves as a practitioner’s guide to spec-driven
 development. We begin by defining clear levels of specification rigor—spec-first, spec-anchored, and spec-as-source—and
@@ -121,9 +105,7 @@ approaches. Understanding where your team falls on this
 spectrum—and where it should be—is the first step in adopting
 SDD effectively.
 
-
 _A._ _Spec-First:_ _Guided_ _Initial_ _Development_
-
 
 Spec-first represents the entry point to SDD. Before writing
 code, the developer or team articulates what the code should
@@ -150,10 +132,7 @@ However, spec-first does not protect against drift over time—
 if the codebase will be maintained long-term, teams should
 consider spec-anchored approaches.
 
-
 _B._ _Spec-Anchored:_ _Living_ _Documentation_
-
-
 
 In this approach, the specification and code evolve together
 as equal partners. Tests enforce the alignment between them,
@@ -169,17 +148,8 @@ generated from specifications. BDD frameworks like Cucumber exemplify this appro
 development, OpenAPI specifications paired with contract testing tools like Specmatic achieve the same alignment between
 spec and implementation.
 
-
 _C._ _Spec-as-Source:_ _Humans_ _Edit_ _Specs,_ _Machines_ _Generate_
 _Code_
-
-
-
-
-
-
-
-
 
 Spec-anchored development treats the spec as a living
 document that evolves with the codebase. When a feature
@@ -188,8 +158,6 @@ code. Automated checks—typically in the form of tests derived
 from the spec—ensure that spec and code remain aligned. If
 they drift, tests fail, providing immediate feedback that the
 system’s documentation no longer reflects its behavior.
-
-
 
 Spec-as-source represents the most radical form of SDD.
 The specification becomes, in effect, the source code—just
@@ -219,10 +187,7 @@ become “the new source code.” However, adopting spec-as
 
 _What_ _is_ _the_ _source_ _of_ _truth?_
 
-
 **Ad-hoc** **Spec-First** **Spec-Anchored** **Spec-as-Source**
-
-
 
 Spec maintained
 
@@ -230,42 +195,29 @@ alongside code
 
 Sync enforced
 
-
-
 Spec is the code
 
 Generate only
 Never edit code
 
-
-
 Code first
 Docs later
 Drift common
-
-
 
 Spec guides
 
 initial build
 May abandon
 
-
-
 Increasing specification authority _→_
-
 
 Fig. 1. The specification spectrum. Moving right increases the authority of specifications over code, but also increases the discipline required to maintain
 alignment.
 
-
-
 source requires high trust in generation quality and is currently
 practical only in domains where that trust has been established.
 
-
 III. THE SDD WORKFLOW
-
 
 How does spec-driven development work in practice? While
 specific tools vary, a common workflow emerges across SDD
@@ -274,34 +226,18 @@ insight is that each phase produces an artifact that constrains
 and guides the next, creating a chain of accountability from
 intent to implementation.
 
-
 Human review Human review Human review Automated + Human
-
-
 
 cover essential cases without over-specifying. Effective specs
 emphasize clarity, modularity, and self-checks that help guide
 AI agents during implementation.
 
-
-
-
-
-
-
-
-
-
-
 Refine spec if needed
-
 
 Fig. 2. The SDD workflow. Each phase produces an artifact that guides the
 next. Human review at each checkpoint ensures alignment with intent.
 
-
 _A._ _Phase_ _1:_ _Specify_
-
 
 The specify phase answers a fundamental question: _What_
 _should the software do?_ The output is a functional specification
@@ -322,10 +258,7 @@ rather than how; they are testable, with each requirement being
 verifiable; they are unambiguous, meaning different readers
 reach the same interpretation; and they are complete enough to
 
-
-
 _B._ _Phase_ _2:_ _Plan_
-
 
 The plan phase answers a different question: _How_ _should_
 _we_ _build_ _it?_ Given the functional spec, this phase produces a
@@ -348,9 +281,7 @@ should follow. Without this context, even a perfect functional
 spec may yield code that contradicts organizational standards
 or architectural decisions.
 
-
 _C._ _Phase_ _3:_ _Implement_
-
 
 The implement phase produces working code that realizes
 the spec according to the plan. In traditional development, this
@@ -373,9 +304,7 @@ Specifications act as “super-prompts” that break down complex problems into 
 context windows, enabling AI systems to handle complexity
 that would overwhelm single-shot prompts.
 
-
 _D._ _Phase_ _4:_ _Validate_
-
 
 The validate phase answers the crucial closing question:
 _Does_ _the_ _code_ _actually_ _meet_ _the_ _spec?_ Validation closes the
@@ -395,9 +324,7 @@ This discipline ensures that specifications stay trustworthy—
 teams can rely on them because violations are detected and
 addressed, not ignored.
 
-
 IV. HOW SDD BOOSTS AI CODING AGENTS
-
 
 Large language models like GPT-4 or Claude, when used
 as coding agents, benefit immensely from SDD by receiving
@@ -420,8 +347,6 @@ structured specs can lead to varying outputs. Techniques like
 property-based testing (PBT) address this by automatically
 verifying that invariants from specs are satisfied regardless
 
-
-
 of implementation variation. In embedded systems and other
 safety-critical domains, SDD combines LLM generation with
 formal verification to ensure compliance with standards like
@@ -438,9 +363,7 @@ same or another agent implements against it. This creates an
 explicit separation between planning and execution, catching
 requirement misunderstandings before code is written.
 
-
 V. TOOLS AND FRAMEWORKS
-
 
 A variety of tools support spec-driven development, from
 traditional testing frameworks to modern AI-assisted toolkits.
@@ -448,20 +371,15 @@ Table I summarizes key categories. Common approaches include phased workflows (s
 tools ranging from Kiro for VS Code-based specs to spec-kit
 for CLI-driven projects to Tessl for spec-as-source models.
 
-
 _A._ _Behavior-Driven_ _Development_ _(BDD)_ _Frameworks_
-
 
 BDD frameworks allow teams to write specifications in
 near-natural language that can be executed as tests. The canonical format is Gherkin [16], which uses structured scenarios
 with Given/When/Then clauses:
 
-
 Feature: Shopping Cart
 
-
 Scenario: Adding item to empty cart
-
 
 Given the cart is empty
 
@@ -471,16 +389,13 @@ Then the cart should contain 1 item
 
 And the item should be "Widget"
 
-
 These scenarios serve dual purposes: documentation that
 stakeholders can read and automated tests that verify
 code. Tools like Cucumber [7] (Ruby, Java, JavaScript),
 SpecFlow [21] (.NET), and Behave [22] (Python) execute
 these scenarios against the application, bridging the gap between business requirements and technical implementation.
 
-
 _B._ _API_ _Specification_ _Tools_
-
 
 In API development, spec-driven approaches have been
 standard practice under the names “design-first” or “APIfirst” [23] for years. OpenAPI [8] (formerly Swagger) enables teams to define REST APIs with complete endpoint
@@ -490,9 +405,7 @@ generate server stubs, client SDKs, and documentation from
 TABLE I
 TOOLS AND FRAMEWORKS SUPPORTING SPEC-DRIVEN DEVELOPMENT
 
-
 **Category** **Examples** **Role** **in** **SDD**
-
 
 BDD Frameworks Cucumber, SpecFlow, Behave Write executable specs in plain language (Gherkin)
 TDD Frameworks RSpec, JUnit, pytest Encode specifications as unit tests
@@ -500,8 +413,6 @@ API Specification OpenAPI/Swagger, GraphQL SDL, Protocol Buffers Define contract
 Contract Testing Pact, Specmatic Verify implementations match specs
 AI-Assisted SDD GitHub Spec Kit, Amazon Kiro, Tessl Structured AI workflows from spec to code
 Model-Based Design [26] Simulink, SCADE Visual specs that generate embedded code
-
-
 
 the spec. GraphQL SDL [17] allows teams to define types,
 queries, and mutations in a schema that becomes the contract
@@ -518,9 +429,7 @@ any implementation that matches the spec is valid by definition. Contract testin
 automate verification that implementations actually match their
 specs.
 
-
 _C._ _AI-Assisted_ _SDD_ _Tools_
-
 
 Emerging tools structure AI coding workflows explicitly
 around specifications, recognizing that multi-step prompting
@@ -553,13 +462,9 @@ from implementation allows agents to focus on execution
 within defined boundaries, reducing the non-determinism that
 plagues loosely-prompted AI coding.
 
-
 VI. CASE STUDIES
 
-
 _A._ _Case_ _Study_ _1:_ _API-First_ _Microservices_
-
-
 
 An enterprise software team found that developers and
 product managers frequently disagreed on what “done” meant
@@ -572,10 +477,6 @@ definition of expected behavior caused friction and rework.
 The team adopted Cucumber for all user-facing features
 as their solution. Product managers wrote Gherkin scenarios
 describing expected behavior in plain language. Developers
-
-
-
-
 
 A financial services company struggled with what they
 called “integration hell”—microservices frequently failed
@@ -603,7 +504,6 @@ rather than in production. The specs became the contract that
 all parties trusted, eliminating the ambiguity that had caused
 so much rework.
 
-
 _B._ _Case_ _Study_ _2:_ _BDD_ _for_ _Enterprise_ _Features_
 
 implemented step definitions to automate these scenarios as
@@ -620,12 +520,7 @@ from stakeholders; if the code was wrong, developers fixed it.
 This eliminated the ambiguity that had caused so much rework
 and conflict.
 
-
 _C._ _Case_ _Study_ _3:_ _Model-Based_ _Embedded_ _Development_
-
-
-
-
 
 An automotive supplier needed to develop engine control
 software that met ISO 26262 safety certification requirements.
@@ -652,9 +547,7 @@ with formal verification to ensure safety-critical compliance,
 demonstrating how specs ensure precision in domains like
 automotive and aerospace where errors can be catastrophic.
 
-
 VII. THE REDEFINITION OF DEVELOPER WORK
-
 
 SDD fundamentally reshapes what it means to be a software
 developer. Work is being redefined as developers shift from
@@ -668,8 +561,6 @@ In greenfield projects, developers become architects who
 design systems through specifications rather than code. They
 focus on requirements elicitation, constraint definition, and
 acceptance criteria—the “what” rather than the “how.” AI
-
-
 
 agents handle the translation from spec to implementation, but
 humans remain responsible for ensuring specs capture actual
@@ -688,43 +579,14 @@ specs ensure precision in safety-critical domains. In each case,
 the developer’s role shifts from code producer to spec author
 and AI orchestrator.
 
-
 VIII. WHEN TO USE SDD
-
 
 Spec-driven development is not universally applicable. Like
 any practice, it has costs—upfront spec effort, tooling investment, and discipline requirements—and benefits—clarity,
 quality, and maintainability. The decision framework in Figure 3 helps practitioners determine when SDD adds value.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Fig. 3. Decision framework for selecting SDD approach. Start with the level
 of rigor that matches your needs.
-
 
 SDD adds clear value when using AI coding assistants, as
 specifications dramatically improve output quality by removing the ambiguity that forces AI to guess. Complex requirements benefit from SDD because stakeholders can validate that
@@ -746,9 +608,7 @@ requirements need minimal spec—if requirements are unlikely
 to be misinterpreted, elaborate specifications add cost without
 value.
 
-
 IX. COMMON PITFALLS
-
 
 Teams adopting SDD often encounter predictable challenges
 that can undermine the approach’s benefits if not addressed.
@@ -785,14 +645,10 @@ Specifications require the same careful review as code; they are
 not a silver bullet that eliminates the need for human judgment
 about requirements.
 
-
 X. SDD VS TRADITIONAL DESIGN DOCUMENTS
-
 
 A natural question arises: how is SDD different from
 traditional High-Level Design (HLD) and Low-Level Design
-
-
 
 What SDD actually adds is threefold. First, executable
 specifications: traditional specs are read by humans, while
@@ -818,9 +674,7 @@ practitioners that specs should be authoritative, not advisory,
 and that modern tooling can enforce what was previously left
 to human discipline.
 
-
 XI. RELATIONSHIP TO EXISTING PRACTICES
-
 
 SDD is not a replacement for existing development
 practices—it builds on and extends them in the context of
@@ -828,8 +682,6 @@ AI-assisted development.
 
 Test-Driven Development (TDD) [11] is SDD at the unit
 level. Writing a test first is writing a micro-specification
-
-
 
 (LLD) documents that software engineering has always used?
 After all, HLD describes architecture, LLD details implementation, and requirements documents specify functionality.
@@ -872,9 +724,7 @@ treats these artifacts as authoritative rather than advisory, and
 enforces alignment through automation rather than relying on
 human discipline alone.
 
-
 XII. CONCLUSION
-
 
 Spec-driven development inverts the traditional relationship
 between specifications and code. Instead of code being the
@@ -908,10 +758,7 @@ tools while maintaining the clarity and traceability that complex systems requir
 that question systematically—making specifications, not code,
 the primary artifact of software development.
 
-
-
 REFERENCES
-
 
 [1] GitHub, “Spec-Driven Development with AI: Get Started with a
 
@@ -1013,4 +860,3 @@ able: https://www.asyncapi.com/
 [28] M. Chen et al., “Evaluating Large Language Models Trained on Code,”
 
 arXiv:2107.03374, 2021.
-

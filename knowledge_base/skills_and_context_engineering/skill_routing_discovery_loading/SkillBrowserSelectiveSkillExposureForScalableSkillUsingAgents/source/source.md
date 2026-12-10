@@ -14,13 +14,8 @@ Topic: skills_and_context_engineering
                                              Science and Technology  Science and Technology                              Science and Technology
                                              yej@smail.nju.edu.cn 231880465@smail.nju.edu.cn                                guolz@nju.edu.cn
 
-
-
                                                                Abstract                              dural instructions and may include auxiliary re-
                                              Large language model agents increasingly rely           sources such as scripts or references (Xu and Yan,
-
-
-
 
 arXiv:2610.23554v1 [cs.AI] 16 Oct 2026
                                              on reusable skills to extend their capabilities         2026). Unlike callable tools, loaded Skills con-
@@ -83,9 +78,6 @@ arXiv:2610.23554v1 [cs.AI] 16 Oct 2026
  prompt CKD-EPI-Equation                        white blood cells 13.32 × 10^9/L, creatinine 134 μmol/L, … <Other Medical Data>
                                                 Task: Using the 2021 CKD-EPI Creatinine equation, what is the patient's Glomerular Filtration Rate (GFR) in mL/min/1.73 m²?
 
-
-
-
    (a) Progressive Disclosure                               (b) Static Retrieval                                                              (c) SkillBrowser
                                                                                                                         Intent Extracted
                                                        Noisy Query Leads to Poor Retrieval
@@ -116,14 +108,10 @@ arXiv:2610.23554v1 [cs.AI] 16 Oct 2026
                                                                                                                           ……
      ANSWER: 48.3                                    ANSWER: 48.24                                                        ANSWER: 49.0
 
-
-
-
 Figure 1: Motivating example of Skill access over a large repository. (a) Progressive disclosure exposes excessive
 Skill metadata to the agent and distracts it from loading the required Skill, while (b) static retrieval is misled by a
 noisy user query. (c) S KILL B ROWSER lets the agent formulate a capability-oriented query and retrieve the required
 Skill on demand, enabling a correct solution.
-
 
    To address this problem, we propose S KILL -                                                             cide whether external Skills are needed, for-
 B ROWSER, a Meta-Skill-managed framework for                                                                mulate structured capability-oriented queries
@@ -225,7 +213,6 @@ refrain from tool use, while When2Tool studies tool          unnecessary procedu
                 70                                                                                            BM25 R@5        77.7 28.7   30.7  66.3     96.5
                 65                                       80
 
-
 Accuracy (%)
                 60
                                                                                                               SkillGrep R@5   82.0 31.7   32.1  81.3     86.9
@@ -244,8 +231,6 @@ Accuracy (%)
                                                -39%      80                                        -1%
                 60                             -26%                                               -62%
                                                -54%                                               -36%
-
-
 
 Gold Load (%)
                                                          60
@@ -302,7 +287,6 @@ procedural capability required by the agent.                                    
         “ SkillBrowser ”                                                                    Raw               Searchable
                                         Task Query & Meta Skill                             Skill              Library
 
-
                          Environment                                       Relevant
                                                   LLM Inference                                     Structured Query
                           Feedback                                          Skills
@@ -323,13 +307,9 @@ procedural capability required by the agent.                                    
                                              Skill                Generation                          Top K Filter
        retrieval
 
-
-
-
 Figure 3: Overview of S KILL B ROWSER. A reusable Meta-Skill enables the agent to decide whether external
 procedural support is needed and, when necessary, formulate a retrieval intent for S KILL G REP. Only selected Skills
 are introduced into the agent–environment interaction loop.
-
 
 4     Methods                                                     Skill is needed and zi⋆ = 1 indicates that external
                                                                   procedural support is required. When zi⋆ = 1, let
@@ -513,7 +493,6 @@ Table 2: End-task accuracy (%). Static S KILL G REP shares the retrieval backend
 Selection selects from a BM25 top-50 set. Gray rows denote Gold Exposure, a relevance-controlled reference rather
 than an upper bound.
 
-
 Avoiding unnecessary exposure. On skill-                      ures for a particular backbone and run; they do not
 unnecessary instances, Meta-Skill-managed access              establish model-independent Skill necessity or a
 reduces exposure and improves accuracy for every              causal effect of exposure alone.
@@ -667,7 +646,6 @@ on the task. The LLM Selection timing excludes
 precomputed BM25 retrieval, so reported latency                Xu Wang, Qin Wang, and Guangsheng Yu. 2026.
 is not a fully symmetric online-system compari-                Sok: Agentic skills – beyond tool use in llm agents.
 son. Pooled significance tests do not establish                Preprint, arXiv:2602.20867.
-
 
                                                         10
 Minghao Li, Yingxiu Zhao, Bowen Yu, Feifan Song,               Zhengliang Shi, Yuhan Wang, Lingyong Yan, Pengjie
@@ -950,9 +928,6 @@ Table 5: Source statistics for the five original SRA-Bench subsets; ToolQA evalu
 The complete retrieval corpus additionally contains web-collected distractor skills, resulting in 26,262 candidate
 skills in total.
 
-
-
-
                                                          15
 Benchmark      Query Example                                                                          Gold Skill Name
 TheoremQA      How many ways are there to divide a set of 8 elements into 5 non-empty ordered         Lah Numbers
@@ -983,9 +958,6 @@ BigCodeBench   Calculates the average of the sums of absolute differences betwee
                from random import shuffle
                def task_func(numbers=list(range(1, 3))):
                                                                                               Continued on the next page.
-
-
-
 
                                                            16
   Table 6 continued from the previous page.
@@ -1050,9 +1022,6 @@ MedCalcBench      Patient Note: An 87-year-old man was admitted to our hospital 
 
 Table 6: Representative instances and their annotated gold skills from the five SRA-Bench subsets used in our
 evaluation. Complete queries are retained without truncation.
-
-
-
 
                                                                17
 C    Full Results of Selective Skill Exposure                 for L OGIC B ENCH and CHAMP show that some
@@ -1143,8 +1112,6 @@ Table 7: Full results on skill-beneficial instances. These instances are answere
 but correctly when the annotated gold Skill is provided. BER denotes Beneficial Exposure Rate, i.e., the percentage
 of instances on which retrieved Skill contents are exposed.
 
-
-
             Model           Benchmark           #Unn.           UER ↓                  Accuracy ↑
                                                         Meta-Skill    SkillGrep   Meta-Skill   SkillGrep
                             CHAMP                  90          36.7       100.0         94.4        91.1
@@ -1175,8 +1142,6 @@ Table 8: Full results on skill-unnecessary instances. These instances are answer
 Skills and with the annotated gold Skill. UER denotes Unnecessary Exposure Rate, i.e., the percentage of instances
 on which retrieved Skill contents are exposed although they are not necessary for correctness under the evaluated
 model.
-
-
 
                                                          19
 D   Static Retrieval and Retriever                          ablation is not equivalent to setting those already-
@@ -1267,7 +1232,6 @@ reported at the reported precision; bold marks the best result.
 Table 10: Leave-one-component-out SkillGrep ablation. All values are proportions; bold marks the best results,
 including ties at the reported precision.
 
-
 rather than only the final answer. Combined token              provements therefore often involve retrieval, rather
 use is lower than LLM Selection on TheoremQA,                  than simply avoiding Skills, while losses more of-
 MedCalcBench, and BigCodeBench, and higher                     ten co-occur with failure to search or expose a
@@ -1327,7 +1291,6 @@ reverse transition they are 22.9% and 14.8%. Im-
 Table 11: ToolQA accuracy and retrieval behavior (proportions), with 100 valid trajectories per model. Dashes
 indicate that search metrics do not apply to direct gold exposure.
 
-
                        Model                   SkillBrowser Gold Exposure LLM Selection
                        Qwen3-8B                       8.66                4.30                5.30
                        Qwen3.6-Plus                   8.60                6.80                6.90
@@ -1336,7 +1299,6 @@ indicate that search metrics do not apply to direct gold exposure.
                        Gemini-3.1-Flash-Lite          5.40                2.20                4.80
 
                            Table 12: Average total LLM calls per ToolQA instance.
-
 
                          Benchmark         SkillBrowser        Gold Exposure     LLM Selection
                          TheoremQA     3014.1 / 947.7 1095.6 / 419.4 4035.1 / 411.9
@@ -1347,7 +1309,6 @@ indicate that search metrics do not apply to direct gold exposure.
                          BigCodeBench 1627.2 / 627.7 4827.5 / 272.4 4492.0 / 301.9
 
           Table 13: Average GLM-5.1 input / output tokens per instance over the complete trajectory.
-
 
                           Benchmark       SkillBrowser Gold Exposure LLM Selection
                           TheoremQA              23.384              8.601            10.055
@@ -1360,8 +1321,6 @@ indicate that search metrics do not apply to direct gold exposure.
 Table 14: Average GLM-5.1 latency in seconds per instance. LLM Selection excludes precomputed BM25 retrieval;
 SkillBrowser includes online retrieval and Skill loading.
 
-
-
                                                           22
                                        Gold Exposure SkillBrowser Share (%)
                                        Incorrect        Correct          5.0
@@ -1370,9 +1329,6 @@ SkillBrowser includes online retrieval and Skill loading.
                                        Incorrect        Incorrect       12.9
 
               Table 15: Correctness transitions, macro-averaged across 30 model–dataset settings.
-
-
-
 
                      Comparator            SB acc. Ref. acc.        N   b      c          p
                                                                                         −28
@@ -1384,8 +1340,4 @@ Table 16: Pooled valid-pair accuracy (%) and two-sided exact McNemar tests. b/c 
 Browser/comparator wins. Dashes denote paired sample sizes unavailable in the aggregate statistics; they must not
 be assumed equal across comparators.
 
-
-
-
                                                           23
-

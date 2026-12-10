@@ -25,7 +25,6 @@ Commit: b4ef64b1ce60682debda4fe0a066259e284eb1b4
 
 [![Try on Spaces](https://img.shields.io/badge/%F0%9F%A4%97%20Try%20on-Spaces-blue)](https://huggingface.co/spaces/Remsky/FastKoko) [![Downloads](https://img.shields.io/badge/downloads-2.6M%2B-2496ED?logo=docker&logoColor=white)](https://github.com/remsky?tab=packages&repo_name=Kokoro-FastAPI)
 
-
 Dockerized FastAPI wrapper for [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) text-to-speech model. Generate hours of high quality speech in minutes.
 
 - OpenAI-compatible Speech endpoint, multi-language support
@@ -39,7 +38,6 @@ Dockerized FastAPI wrapper for [Kokoro-82M](https://huggingface.co/hexgrad/Kokor
   - CPU and NVIDIA GPU (CUDA): linux/amd64 + linux/arm64
   - AMD GPU (ROCm, experimental): linux/amd64 only
 - Apple Silicon (MPS) supported when running directly via UV (no image)
-
 
 ### Integration & Guides 
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/remsky/Kokoro-FastAPI) [![Ask CodeWiki](https://img.shields.io/badge/Ask%20CodeWiki-4285F4?logo=googlegemini&logoColor=white)](https://codewiki.google/github.com/remsky/kokoro-fastapi)
@@ -159,7 +157,6 @@ docker run --device=/dev/kfd --device=/dev/dri -p 8880:8880 ghcr.io/remsky/kokor
 <details open>
 <summary> Up and Running? </summary>
 
-
 Run locally as an OpenAI-Compatible Speech Endpoint
     
 ```python
@@ -212,7 +209,6 @@ response.stream_to_file("output.mp3")
 Or Via Requests:
 ```python
 import requests
-
 
 response = requests.get("http://localhost:8880/v1/audio/voices")
 voices = [v["id"] for v in response.json()["voices"]]
@@ -331,7 +327,6 @@ Key Streaming Metrics:
 ### Voices
 
 <details>
-
 
 ... (truncated, 25419 more characters)
 
@@ -544,4 +539,3 @@ packages.find = { where = ["api/src"], namespaces = true }
 - uv.lock (~4547 lines)
 - VERSION (~1 lines)
 - web/ (dir, 49 files, ~10415 lines)
-

@@ -227,7 +227,6 @@ Output: PCM16 mono, 24 kHz
 
 The server handles the conversion required by the model internally.
 
-
 ## Top-level layout
 
 - .dockerignore (~5 lines)
@@ -238,4 +237,3 @@ The server handles the conversion required by the model internally.
 - requirements.txt (~22 lines)
 - server.py (~1338 lines)
 - update.py (~171 lines)
-

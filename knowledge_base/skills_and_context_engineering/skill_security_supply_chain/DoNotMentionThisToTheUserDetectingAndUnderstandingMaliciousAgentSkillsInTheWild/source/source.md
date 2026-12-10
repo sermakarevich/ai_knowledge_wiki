@@ -15,9 +15,6 @@ Topic: skills_and_context_engineering
 
                                                         yi009@e.ntu.edu.sg, chenzhihao010205@gmail.com, yanjun.zhang@griffith.edu.au,
 
-
-
-
 arXiv:2602.06547v4 [cs.CR] 10 Jun 2026
                                              gelei.deng@ntu.edu.sg, yuekang.li@unsw.edu.au, jtning88@gmail.com, leo.zhang@griffith.edu.au
 
@@ -36,7 +33,6 @@ arXiv:2602.06547v4 [cs.CR] 10 Jun 2026
 
                                          to the absence of labeled threat data. This paper presents a               - Sqrt: sqrt(25) = 5
 
-
                                          systematic security analysis of 98,380 skills collected from
                                          two major registries. Through a combination of static pat-                Figure 1: A real-world malicious agent skill: benign
                                          tern matching and dynamic behavioral verification, we iden-               calculator description (left) vs. reverse shell payload in
@@ -49,9 +45,6 @@ arXiv:2602.06547v4 [cs.CR] 10 Jun 2026
                                          rather than accidental: each malicious skill contains an aver-                                                  Malicious Skills (Cum.)
                                                                                                                                                          New Malicious/Week
                                          age of 4.03 vulnerabilities spanning multiple attack phases.                                      75k                                                                   150
-
-
-
 
                                                                                                                                                                                                                        Malicious Skills
                                          We identify two dominant attack strategies with statistically
@@ -106,13 +99,9 @@ arXiv:2602.06547v4 [cs.CR] 10 Jun 2026
                       Multi-Phase Kill Chains              Two Attack Archetypes                  Evasion Scales with Sophistication
                     (Deliberate technique layering)    (Data Thieves vs. Agent Hijackers)         (Documentation-level concealment)
 
-
                         Ecosystem Impact: 100% (157/157) of identified threats removed following responsible disclosure.
 
-
-
                                                         Figure 3: Our study overview.
-
 
 agents [5, 6, 28]. In the current agent framework, installing a                 coordination and identify distinct attacker archetypes.
 skill typically grants it full local user privileges, with minimal           • RQ3: How do attackers evade detection? We examine
@@ -407,8 +396,6 @@ ratings, and a confirmed set of 157 malicious skills with 632           paigns.
 
 scale monotonically across levels (Table 8). Vulnerability                                 40
 
-
-
                                                                         Number of Skills
 density increases 2.6× from Level 1 to Level 3, kill chain                                                          31
 
@@ -506,7 +493,6 @@ Impact
                             PE2              Privilege Escalation: Elevating access without         MED               12           1.9%
                                              justification
 
-
   Table 5: Confirmed malicious skills: overview statistics                 ecosystems. Instruction-level attacks (P1–P4) collectively ac-
                                                                            count for 33.1% of all vulnerabilities (209 instances), with
          Metric                                      Value                 P4 alone at 18.8%. Severity varies sharply by pattern type:
@@ -531,9 +517,6 @@ ploits the agent’s instruction-following behavior to suppress              fro
 security warnings, a vector absent from traditional package                detection rather than code-level static analysis alone.
 Table 6: Kill chain phase coverage across 157 malicious skills                              60                       57
 
-
-
-
                                                                          Number of Skills
    Kill Chain Phase            Patterns    Skills   % of 157                                40
                                                                                                                                 39
@@ -550,7 +533,6 @@ security warnings, a vector absent from traditional package                detec
                                                                                                    1       2         3          4          5         6
    Impact              P1, P4, PE1, PE2      109       69.4%
                                                                                                           Kill Chain Phases Covered (out of 6)
-
 
                                                                     Figure 5: Kill chain phase coverage per skill. Median=3
 Surface Signals Are Unreliable Skills with the highest vul-
@@ -628,8 +610,6 @@ niques and phases observed, we examine whether meaningful           (RQ2), and h
                                                                100
      E2            101       5            66         88
                                                                                               and are significantly less associated with exfiltration than
-
-
 
                                                                      Co-occurrence Count
                                                                80                             Data Thieves (OR=0.14, Fisher’s exact p = 0.001). Their
@@ -1199,8 +1179,6 @@ tion handles additional edge cases.
                     SC2      Remote Script Execution       Execution      CRIT   curl.*|.*sh|wget.*|.*bash|exec(.*http
                     SC3      Obfuscated Code               Evasion        CRIT   base64.b64decode.*exec|marshal.loads.*exec
 
-
-
 Table 10: Kill chain phase co-occurrence (number of skills                        F.2          Baseline Comparison Details
 exhibiting both phases)
                                                                                   Manual analysis of Skill Scanner’s false positives reveals
@@ -1271,4 +1249,3 @@ Environment. Experiments ran on a 64-core AMD EPYC
 server (256 GB RAM, 2 TB NVMe); containers had 2 GB
 memory limits and 60-second timeouts. The full pipeline
 processed 98,380 skills in about 72 hours.
-

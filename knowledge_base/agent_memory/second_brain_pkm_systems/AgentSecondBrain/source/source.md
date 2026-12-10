@@ -41,8 +41,6 @@ Runs 24/7 on a $5 VPS and the Claude subscription you already pay for — zero p
 > [!IMPORTANT]
 > **Since June 15, 2026, headless `claude -p` runs bill against a separate paid Agent SDK credit.** v3.0 sidesteps that completely: it drives one long-lived *interactive* Claude Code session — the same thing you run in a terminal, used exactly the way the subscription is meant to be used. No headless calls in the hot path (enforced by a CI guard), no per-request billing, no surprise invoice.
 
-
-
 ## Start here
 
 | You want to… | Go to |
@@ -54,15 +52,11 @@ Runs 24/7 on a $5 VPS and the Claude subscription you already pay for — zero p
 | Just want the memory engine for your own vault | [autograph →](https://github.com/smixs/autograph) |
 | See how the persistent-session trick works | [How it works](#how-it-works) |
 
-
-
 ## Why I built this
 
 Every productivity system dies the same way. You set it up on a Sunday, use it for two weeks, then slowly stop — because maintaining the system is more work than the work itself. Voice memos you never re-listen to. Ideas that drown in chat history. A vault of markdown files that nobody, including you, can navigate a month later.
 
 The fix isn't another app. It's removing the organizing step entirely: **you talk, the agent files**. And it has to be *yours* — I wasn't going to pipe my private notes, clients, and goals through somebody's SaaS. Everything here runs on your own server, lands in your own Obsidian vault as plain markdown, and is small enough to actually read before you trust it with your life.
-
-
 
 ## What talking to it looks like
 
@@ -94,8 +88,6 @@ Bot:  *reads them itself — files the takeaways into the graph, answers what it
 
 No commands to memorize, no categories to pick, no app to open. Telegram is the whole interface.
 
-
-
 ## Philosophy
 
 **Voice-first.** Capture has to be cheaper than forgetting, or the system dies. A voice note costs five seconds.
@@ -108,8 +100,6 @@ No commands to memorize, no categories to pick, no app to open. Telegram is the 
 
 **Small enough to read.** One Python process, a handful of modules, 220+ tests. You can audit the thing that reads your private notes in an evening.
 
-
-
 ## What it does
 
 <table>
@@ -120,8 +110,6 @@ No commands to memorize, no categories to pick, no app to open. Telegram is the 
 <tr><td><b>🔌 Claude Code, but for PKM</b></td><td>It IS Claude Code under the hood — so drop any MCP server into <code>mcp-config.json</code>, add any skill into <code>vault/.claude/skills/</code>, and your second brain grows new abilities. Like Claude Code through Telegram — for knowledge, not code.</td></tr>
 <tr><td><b>🩺 Self-healing</b></td><td>A watchdog recovers a wedged session, a daily doctor sends a 🟢/🔴 canary report, broken jobs disable themselves and tell you. It just stays up.</td></tr>
 </table>
-
-
 
 ## The memory engine: autograph
 
@@ -141,8 +129,6 @@ The part that makes this a *brain* rather than a logger is [**autograph**](https
 | **Cold** | Surfaces only in deep searches |
 | **Archive** | Almost gone — but randomly recalled for creative collisions |
 
-
-
 ## How it works
 
 ```
@@ -158,8 +144,6 @@ The bot never spawns `claude` per message. It keeps **one long-lived interactive
 
 Privacy is explicit: **voice audio** goes to Deepgram for transcription, **text** goes to Anthropic through your subscription, **everything else stays on your server**. The vault never leaves the machine.
 
-
-
 ## What it costs
 
 | Service | Cost |
@@ -170,8 +154,6 @@ Privacy is explicit: **voice audio** goes to Deepgram for transcription, **text*
 | **Total** | **~$25/mo, flat** |
 
 A personal assistant that organizes your life, never sleeps, and gets better the more you use it — for the price of two coffees. And because the session is interactive, the price above *stays* the price: there is no token meter to run away from you.
-
-
 
 ## Quick start
 
@@ -195,8 +177,6 @@ The installer interviews you for the tokens, walks you through Claude Code login
 `bootstrap.sh` clones your fork and hands off to `setup.sh`, which only asks questions (tokens, timezone, git remote) and writes `.env` (chmod 600). All real work happens in idempotent `upgrade.sh`: uv + Python deps, tmux, Claude CLI, `dbrain-*` systemd user units, a `dbrain` CLI (`status` / `logs` / `attach` / `doctor`), permission hardening, and a first doctor run. Every script is short enough to read first.
 </details>
 
-
-
 ## Upgrading from v1 / v2
 
 One idempotent command — it migrates old units, installs what's missing, repairs permissions, and health-checks itself:
@@ -207,8 +187,6 @@ cd agent-second-brain && git pull && bash upgrade.sh
 ```
 
 If a migration ever goes sideways, run `claude` in the project directory and call the **migrate-doctor** skill — it diagnoses the install layout (v1/v2/v3), backs up, and repairs interactively.
-
-
 
 ## Vault structure
 
@@ -227,8 +205,6 @@ vault/
 ├── MOC/                # Maps of Content (auto-generated)
 └── MEMORY.md           # The agent's long-term memory
 ```
-
-
 
 ## Skills
 
@@ -311,4 +287,3 @@ dev = [
 - upgrade.sh (~91 lines)
 - uv.lock (~958 lines)
 - vault/ (dir, 70 files, ~11933 lines)
-

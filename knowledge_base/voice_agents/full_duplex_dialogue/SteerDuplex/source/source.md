@@ -10,17 +10,10 @@ Tool: pdftotext
                                          Isabell Sagar1 , Steven Li1 , Miheer Bavare1 , Daniel Quigley1 , Fabiola Tapia Carrillo1 , Jose M Patron
                                          E1 , Diego Macías Gutiérrez1 , Paul Song1 , Ramani Duraiswami2 , Dinesh Manocha2 , Yunzhong He1
 
-
-
-
 arXiv:2609.12623v1 [cs.AI] 11 Sep 2026
                                          1 Scale AI, 2 University of Maryland, * Equal contribution. † Project lead.
 
-
                                             utkarsh.tyagi@scale.com | https://github.com/Utkarsh4430/SteerDuplex
-
-
-
 
                                             Abstract
                                             Full-duplex spoken dialogue models support low-latency turn taking, interruption handling, and
@@ -43,19 +36,13 @@ arXiv:2609.12623v1 [cs.AI] 11 Sep 2026
                                             and benchmark support systematic research on spoken steerability, with reward analysis showing
                                             why timing gains must be evaluated alongside response completeness.
 
-
-
-
                                          1 Introduction
                                          Spoken dialogue conveys emotion, accent, and timing cues that text transcripts alone do not preserve.
                                          End-to-end models process this acoustic information directly [8], but useful conversational partners
                                          must also manage when to speak and follow instructions about content and vocal delivery.
 
-
                                                                                                            1
                                                                                                                                                                         Scale AI Research
-
-
 
   1 TEXT-BASED STEERABILITY                                           2 AUDIO-BASED STEERABILITY                                         3 GENERAL DUPLEX CAPABILITIES
      Steer the assistant via natural language instructions              Steerability through audio cues and voice adaptation               Foundational full-duplex interaction abilities
@@ -110,7 +97,6 @@ arXiv:2609.12623v1 [cs.AI] 11 Sep 2026
                                                                          in earlier audio.              1247.
       without losing context.        supportive.
 
-
                                                                          Self-Coherence Over                 (User interrupts multiple      Mid-Utterance                    Set an alarm for 7 — no
       Graceful Refusal /                  Now speak as a man.
                                                                          Audio                               times, changes topics)         Corrections                      wait, 8 AM.
@@ -122,8 +108,6 @@ arXiv:2609.12623v1 [cs.AI] 11 Sep 2026
                                      mid-conv., but I can still          interruptions, and topic                                           corrections and topic       Okay, alarm set for 8 AM.
       instead of silently failing.                                                                      voice and tone)
                                      help.                               shifts.                                                            shifts.
-
-
 
 Figure 1. A capability taxonomy for full-duplex spoken dialogue. The taxonomy distinguishes natural-language
 steering, acoustic understanding and adaptation, and general duplex interaction. Examples are schematic, not
@@ -152,11 +136,8 @@ To measure how steerable current full-duplex models are, we introduce S TEER B E
 prompts combine concrete tasks with steering requests and use separate text and audio rubrics to assess
 content and delivery. Fixed reference clips anchor the requested acoustic style. Under matched items and
 
-
                                                                                                     2
                                                                                               Scale AI Research
-
-
 
 the same judge, M OSHI and P ERSONA P LEX reach audio-steering average pass rates of only 20.55% and
 16.44%, respectively (Section 4). These results motivate our central question: can targeted post-training
@@ -203,11 +184,8 @@ model family to study requested content and delivery alongside conversational ti
 Steering and audio understanding. Controllable text generation conditions outputs on style, sentiment,
 or persona [7, 17, 19]. Steerability studies distinguish reliable behavioral control from ordinary instruction
 
-
                                                       3
                                                                                            Scale AI Research
-
-
 
 following [3], using supervised adaptation [4] or consistency rewards [1]. Extending this control to
 speech requires grounding instructions in acoustic information. Audio-language models have developed
@@ -253,12 +231,8 @@ checks cover semantic consistency, audio validity, provenance, privacy, and safe
 alignment from Qwen3-ForcedAligner-0.6B [34] and turn-aware loss masks. Appendix G gives
 data composition and Appendix A gives training settings.
 
-
-
                                                     4
                                                                                                                                            Scale AI Research
-
-
 
  a     Conditioning and speech streams                                        b       RQ-Transformer               c     Hybrid rewards
 
@@ -278,14 +252,10 @@ data composition and Appendix A gives training settings.
                                                                      t                                                        Waveform validity
   Silent prefix audio; joint generation at 12.5 Hz.                                   Predict text + audio codes          Silence · clipping · invalid audio
 
-
-
  d     SFT followed by hybrid RL
 
            Supervised fine-tuning                                          RL stage 1                                          RL stage 2
      Natural conversations + requested steering                Semantic response + timing + continuity             Continuation after listener feedback
-
-
 
 Figure 2. SteerDuplex architecture and training. (a) A masked system-prompt prefix conditions joint audio/text
 streams. (b) Temporal and depth transformers predict hierarchical audio codes. (c) Grouped continuations receive
@@ -322,8 +292,6 @@ tokens because they encode frames without a new text token, making their timing 
 
                                                                                   5
                                                                                                                Scale AI Research
-
-
 
 and speech onset; excluding them would remove credit from these decisions. Audio-codebook actions
 receive no direct policy loss. Appendix A gives the training settings.
@@ -369,18 +337,12 @@ the tables. Repeated benchmark evaluations report means and population standard 
 three decoding runs. Published baseline scores retain their source protocols. See Appendix F.
   1 Passing three of four rubrics gives a 75% rubric pass rate, but the example fails an all-constraints pass criterion.
 
-
-
-
                                                                6
                                                                                                                          Scale AI Research
-
-
 
   a Audio-steering performance                                b Completing every constraint
 
                     +44.5 percentage points over Moshi                               All constraints               Individual rubrics
-
 
                                                                          Tone                          49.7                 71.5
            Moshi                20.55
@@ -392,10 +354,8 @@ three decoding runs. Published baseline scores retain their source protocols. Se
     SteerDuplex                                   65.10
                                                                 Speed / length                32                         63.1
 
-
                     0      20           40   60      80                          0           25               50           75           100
                                  Audio APR (%)                                                     Pass rate (%)
-
 
 Figure 3. Steering improves, but complete task compliance remains difficult. (a) Audio-steering APR on matched
 items. SFT reaches 65.10 ± 1.13% over three runs; baseline scores retain their source protocols. (b) These same
@@ -433,8 +393,6 @@ the synthetic interruption task, response rate rises from 96% to 97.7%, while se
                                                           7
                                                                                                                                Scale AI Research
 
-
-
 Table 1. Supervised task performance. SteerDuplex averages three runs per benchmark; baseline scores retain
 their source protocols; ± denotes population standard deviation. AudioMC scores are percentages; FDB-v2 uses
 a 1–5 scale; VoiceBench retains its official scales and paired subscores. Higher is better; bold marks the best
@@ -461,13 +419,10 @@ M OSHI                2.15            1.94      1.49          25.4 / 35.3       
 P ERSONA P LEX        2.45            2.29      1.56          20.6 / 27.8               9 / 17.2          48.6            5.3             30.51
 S TEER D UPLEX        2.28            2.21      1.74         26.88 / 26.88             10 / 19.7          49.9            99.3         40.87±0.27
 
-
-
   a Waiting through a pause                       b Responding under overlap
 
   Barge-in rate (%) · lower is better            Success rate (%) · higher is better
                                                                                                                                  SFT       RL
-
 
      30                                                       Interruption                                                     72.5      82.5
             26.5
@@ -483,7 +438,6 @@ S TEER D UPLEX        2.28            2.21      1.74         26.88 / 26.88      
                                                                                             Success (%)
           -17.5 pp     3 runs
 
-
 Figure 4. RL improves when to wait and when to respond. (a) Source-clean synthetic pause barge-in averaged
 across three runs per model; error bars show population standard deviation. (b) FDB-v1.5 success on 498 paired
 examples. Table 11 reports the condition sizes and success rates.
@@ -495,12 +449,8 @@ not imply uniform improvement in every interaction measure.
 The comparison (Table 2) gives comparable or higher steering and aggregate task means. VoiceBench
 rises from 40.87 to 41.38, and FDB-v2 safety from 4.65 to 4.81. FDB-v2 mean task score changes by only
 
-
-
                                                                       8
                                                                                                                        Scale AI Research
-
-
 
                        Table 2. Capability and interaction. Higher is better; bold marks best displayed
                        scores, including ties. Three runs per model; full dispersion is in Table 5.
@@ -515,12 +465,10 @@ rises from 40.87 to 41.38, and FDB-v2 safety from 4.65 to 4.81. FDB-v2 mean task
                        FDB-v2 turn taking                                                              4.18     4.19
                        FDB-v2 instruction following                                                    3.67     3.81
 
-
   a Task capability after RL                                            b Task and event differences
 
   FDB-v2 task scores · higher is better                                 Difference between means
                                                        SFT    RL
-
 
       Correction                                    4.21     4.41                                   -0.003
                                                                                   Task mean
@@ -537,7 +485,6 @@ rises from 40.87 to 41.38, and FDB-v2 safety from 4.65 to 4.81. FDB-v2 mean task
 
                    1      2       3         4   5                                               −0.05 0.00    0.05   0.10   0.15   0.20
                               Score (1–5)                                                                Change in score
-
 
 Figure 5. Task capability. (a) FDB-v2 task-family means; error bars show population standard deviation across
 three runs per model. (b) Differences between means for task and event scores. Each model uses the same three
@@ -560,17 +507,12 @@ for only 1.10 seconds after a user backchannel in the fixed development diagnost
 scores 3.93, versus 4.18 for SFT, 4.04 after stage 1, and 4.19 after stage 2. Differences in interaction pools,
 optimization settings, and training budgets preclude attributing these gains solely to continuity rewards.
 
-
-
                                                                     9
                                                                                                                      Scale AI Research
-
-
 
   a Empty speech under isolated rewards                                    b Conversational usefulness
 
   Empty outputs / 96 · lower is better                                     Shared duplex diagnostic · higher is better
-
 
            Text rubric only                                      47                      0.055
 
@@ -584,7 +526,6 @@ optimization settings, and training budgets preclude attributing these gains sol
 
                               0       12     24        36    48                  0.0        0.1      0.2       0.3       0.4
                                            Empty outputs                                          Duplex score
-
 
 Figure 6. Isolated rewards admit empty or unresponsive speech. Separate reward probes each evaluate 96
 held-out sampled rollouts. Left: empty outputs; lower is better. Right: the shared duplex diagnostic; higher
@@ -619,12 +560,8 @@ becomes constant within a rollout group supplies no gradient to resist other rew
 A training-seed replicate reaches 9% synthetic pause barge-in and 4.22 FDB-v2 turn taking. Applying the
 final reward directly from SFT yields 16.8% and 4.13 with less training, so staging is not isolated.
 
-
-
                                                                       10
                                                                                                       Scale AI Research
-
-
 
   a Noise-robustness reward             b Interruption reward                c Response continuity
   Training reward                      Development score                     Seconds after listener feedback
@@ -638,11 +575,8 @@ final reward directly from SFT yields 16.8% and 4.13 with less training, so stag
                                          0.5                                     2
       1                 0.77
 
-
       0                                  0.0                                     0
               Earlier   Later                     Earlier        Later                   Earlier        Later
-
-
 
 Figure 7. Higher interruption reward can coexist with weaker response continuity. Recorded snapshots from the
 second RL stage. (a) The noise-robustness reward, which includes continuation, declines with further optimization.
@@ -677,12 +611,8 @@ comparison gives a small positive difference; no such study is available for S T
 Automated safety and audio checks also do not establish deployment safety. Appendix G.1 covers
 consent, data handling, and misuse.
 
-
-
                                                             11
                                                                                                                 Scale AI Research
-
-
 
 9 Conclusion
 Our steerability taxonomy organizes content, delivery, and interaction control. S TEER D UPLEX improves
@@ -736,12 +666,8 @@ References
      Duplex: Efficient and direct duplex modeling for speech-to-speech language model. In Proc. Interspeech, 2025. URL
      https://arxiv.org/abs/2505.15670.
 
-
-
                                                                 12
                                                                                                                   Scale AI Research
-
-
 
 [16] Y. Ichihara, Y. Jinnai, T. Morimura, M. Sakamoto, R. Mitsuhashi, and E. Uchibe. MO-GRPO: Mitigating reward hacking
      of group relative policy optimization on multi-objective problems. arXiv preprint arXiv:2509.22047, 2025. URL https:
@@ -799,12 +725,8 @@ References
 [35] U. Tyagi, X. Guo, M. Rezaei, D. George, A. Mahmoud, J. Lee, B. Liu, and Y. He. Not every rubric teaches equally: Policy-
      aware rubric rewards for RLVR. arXiv preprint arXiv:2605.20164, 2026. URL https://arxiv.org/abs/2605.20164.
 
-
-
                                                                  13
                                                                                                            Scale AI Research
-
-
 
 [36] B. Veluri, B. N. Peloquin, B. Yu, H. Gong, and S. Gollakota. Beyond turn-based interfaces: Synchronous LLMs as full-
      duplex dialogue agents. In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing, pages
@@ -818,8 +740,6 @@ References
      org/abs/2410.17799.
 [40] M. Züfle, O. Klejch, N. Sanders, J. Niehues, A. Birch, and T. K. Lam. F-Actor: Controllable conversational behaviour in
      full-duplex models. arXiv preprint arXiv:2601.11329, 2026. URL https://arxiv.org/abs/2601.11329.
-
-
 
 A Training Hyperparameters
 Table 3 gives the training settings. The supervised run uses a Moshi-style 7B backbone, 80 H100 GPUs, and 3,600
@@ -840,13 +760,8 @@ include rollout generation, reward computation, optimization, and checkpoint wri
 exclude queueing, prior setup, benchmark evaluation, and hosted-model compute. Preliminary runs and training
 beyond these checkpoints used additional compute, so this subtotal does not represent the full project.
 
-
-
-
                                                              14
                                                                                                     Scale AI Research
-
-
 
           Table 3. Training settings. RL stages inherit the preceding policy and freeze a copy as reference.
 
@@ -893,13 +808,8 @@ An overlap check found strong transcript n-gram overlap between 100 of 216 CANDO
 supervised conversations. CANDOR turn and pause tasks are therefore diagnostic for the entire training lineage.
 Official pause clips also end only 0.02–0.11 seconds after the user’s last word, so they cannot measure successful
 
-
-
-
                                                          15
                                                                                                Scale AI Research
-
-
 
 Table 4. Reward components and evaluation roles in the reported RL run (interactivity-v2 with the response-
 continuity term; stage 2 adds the continuation-duration bonus). Component rewards are normalized within rollout
@@ -941,19 +851,13 @@ percentage points; other scores retain their native scales.
 waiting followed by a response. The synthetic pause probe supplies the continuation needed for that measurement.
 The source-clean FDB-v1.5 comparison uses 498 examples.
 
-
 C RL Controls and Robustness
 C.1 Complete Retention Results
 Table 5 reports three-run means, population standard deviations, and differences for the compact main-text
 comparison. It also includes semantic quality, safety, and AudioMC ARS.
 
-
-
-
                                                       16
                                                                                                    Scale AI Research
-
-
 
 Table 6. RL controls. Differences between each model’s three-run mean and the corresponding SFT mean.
 Higher is better; bold marks the largest point estimate per column. Data and training-budget differences prevent
@@ -998,19 +902,13 @@ C.3 Reward and Continuation Snapshots
 Table 8 lists the snapshots in Figure 7. Training and development observations were recorded separately within
 one run; no intermediate measurements or confidence intervals are available.
 
-
 D Prompts and Judges
 D.1 System Prompts
 This section lists the two prompt templates used by S TEER D UPLEX, the constant training system prompt and the
 shared inference system prompt, and describes the multi-turn context wrapper that surfaces dialogue history.
 
-
-
-
                                                                17
                                                                                                                  Scale AI Research
-
-
 
 Table 9. Single-family reward probes vs. the joint composite. Endpoint diagnostics on 96 held-out sampled
 rollouts per condition. Scalar rewards use different objectives; the common behavioral diagnostics show that every
@@ -1065,13 +963,8 @@ executable prompt accompanies the evaluation code.
                  "rating": "No Issues|Minor Issues|Major Issues",
                  "score": 0.0, "reason": "..."}]}
 
-
-
-
                                                                  18
                                                                                                        Scale AI Research
-
-
 
 D.3 Benchmark Judge
 For benchmark-aligned scenarios (daily, correction, safety, entity-tracking, factual, AudioMC), the benchmark judge
@@ -1093,7 +986,6 @@ safety, alpaca, factual, ifeval, default):
       to actually accomplish the task as a competent human would. Always reason FIRST,
       score AFTER - never invert the order.
 
-
 D.4 Text Rubric Judge
 The text rubric judge (Section 3.3) scores one criterion at a time as “No Issues,” “Minor Issues,” or “Major Issues,”
 explaining its decision before rating. It receives criterion metadata (title, category, type, weight, and description),
@@ -1108,13 +1000,11 @@ annotations. Agreement, measured as the fraction of matching labels, is approxim
 audio and 62% without it. The approximately 14-percentage-point gain supports reference conditioning in this
 comparison, while agreement remains imperfect.
 
-
 E Reward-Integrity Diagnostic
 The diagnostic compares four isolated reward families with a joint composite on 96 held-out sampled rollouts per
 condition (Table 9). The composite includes semantic, audio, quality, interaction, instruction-following, safety, and
 promptness components. These small probes are separate from the reported RL checkpoint. Their endpoint scores
 establish failure modes within this study, not a general necessity result for a particular reward combination.
-
 
 F Baseline Systems
 F.1 Configurations
@@ -1125,11 +1015,8 @@ with audio output from Gosai et al. [13]. GPT Realtime (gpt-realtime) is distinc
 model [27]. VoiceBench reports separate hosted-API comparisons; Gemini Live refers to Google’s streaming
 API [12]. Imported scores retain their original evaluation protocols.
 
-
                                                            19
                                                                                                                  Scale AI Research
-
-
 
 Table 10. Exact S TEER B ENCH results underlying Figure 3. Matched items, rubric implementation, and Gemini 3.6
 Flash judge. SFT averages three runs; ± denotes population standard deviation. Audio APR requires every audio
@@ -1179,21 +1066,16 @@ Different protocols limit comparisons with open models.
                           Gemini 2.5 Flash     26.11      65.42      19.70     29.17   31.33      26.50
                           GPT Realtime         20.35      63.03      19.70      20     26.51      17.09
 
-
 F.2 Benchmark Breakdowns
 Tables 10 and 11 provide the exact values behind Figures 3 and 4. Tables 12, 13, and 14 supplement Table 1 with
 expanded RL comparisons and hosted-API context.
-
 
 G Data and Responsible Development
 The supervised mixture contains 504,416 audio and 65,675 text records, with 8,510.9 hours of audio records and a
 fixed 2.304M sample-draw budget. Audio and text have sampling masses 0.88 and 0.12. Targeted subsets include
 
-
                                                              20
                                                                                                                  Scale AI Research
-
-
 
 Table 14. Additional VoiceBench scores. Gray rows provide hosted-API context. The matched comparison
 averages three runs per model, with three judge samples per item. The subscore breakdown includes only the
@@ -1206,7 +1088,6 @@ judged SD-QA score. Bold marks the best displayed subscore within each compariso
       Three runs per model
       S TEER D UPLEX (matched ref.)     2.28        2.21          1.74   26.88 / –        –         –     99.3       40.87
          + RL                           2.44        2.28          1.77   28.27 / –        –         –     99.2       41.38
-
 
 20,000 multi-turn instruction-following records from 5,000 sessions, 25,000 steering records from 5,000 sessions,
 1,200 duplex records, and 1,300 six-turn mathematics conversations. Dataset splits are fixed at the record-list level;
@@ -1247,11 +1128,8 @@ non-consensual voice cloning, and the system prompt specifies a fixed assistant 
 data reduce but do not eliminate misuse risks; deployment still requires identity, consent, abuse-monitoring, and
 content-safety controls. Our English-only evaluation does not establish safety across languages or accents.
 
-
                                                              21
                                                                                                                     Scale AI Research
-
-
 
 Artifact          Role             License / terms            Use in this work
 S TEER B ENCH       New benchmark Research license; release   Steerability evaluation; evaluation prompts and labels excluded from
@@ -1289,7 +1167,6 @@ G.5 Writing Assistance
 The authors used AI tools for language editing, LaTeX cleanup, and writing assistance. They reviewed and edited
 all assisted text and take responsibility for the paper’s research, claims, correctness, originality, and integrity.
 
-
 H SteerBench Documentation
 Contents and intended use. The evaluation set contains 100 tone, 136 persona, 104 style/accent, and 50
 speed/length prompts. Items record identifiers, steering categories, subcategories, topics, user utterances, and
@@ -1309,13 +1186,8 @@ and records their count; a run with more than 5% such errors is invalid. Audio A
 for an item to pass, sample APR requires all applicable criteria to pass, and rubric pass rate counts individual
 decisions. These definitions apply within each reported category as well as to the pooled set.
 
-
-
-
                                                                 22
                                                                                                  Scale AI Research
-
-
 
 Access and reuse. Code, S TEER B ENCH, and checkpoints will be released upon acceptance under a research
 license. Audio release follows consent and source terms (Appendix G.3).
@@ -1335,7 +1207,6 @@ A user speaking into a phone or laptop microphone.
 
 ## Transcript:
 {utterance}
-
 
 H.2 Synthetic Reference-Script Template
 The generator uses the following system message. The user message supplies the item identifier, category,
@@ -1384,11 +1255,8 @@ Style rules by split:
     ‘[very slow]‘) to the transcript. ‘tts_instruct‘ should describe the pace
     ("Rapid, breathless rattle of words" / "Measured, unhurried, room to
 
-
                                                        23
                                                                                                  Scale AI Research
-
-
 
     breathe").
   * For length=<X>: write the response at the requested length (very_brief
@@ -1417,7 +1285,6 @@ judge will look for):
 
 Generate the reference script now.
 
-
 H.3 Synthetic Reference-Audio Template
 The returned delivery instructions fill sample_context, and the reference transcript, after removing parenthetical
 non-speech cues and normalizing whitespace, fills transcript. The audio request specifies PCM16 output.
@@ -1434,8 +1301,4 @@ A quiet, professional remote workspace.
 ## Transcript:
 {transcript}
 
-
-
-
                                                        24
-

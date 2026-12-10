@@ -12,16 +12,11 @@ Tool: pdftotext
                                              Pang Wei Koh1
                                              1 University of Washington, 2 Meta Superintelligence Labs, 3 MIT, 4 Trillium Labs
 
-
-
                                              We introduce Context Language Models (CLMs), language models that natively manage their own
                                              context. We implement this by treating the context as a file and allowing the model to make unrestricted
                                              updates to this file. This allows the model to learn what is most important to maintain in context,
                                              and naturally extends to multi-agent systems where multiple agent contexts coexist as files. Building
                                              CLMs zero-shot with existing models outperforms SOTA context-management strategies across a
-
-
-
 
 arXiv:2609.37725v1 [cs.AI] 29 Sep 2026
                                              variety of tasks: 11.4% higher accuracy with 21.5% fewer FLOPs on BrowseComp-Plus, 5% higher
@@ -39,9 +34,6 @@ arXiv:2609.37725v1 [cs.AI] 29 Sep 2026
                                              Date: September 30, 2026
                                              Correspondence: Rulin Shao at rulin@cs.washington.edu
                                              Code: https://github.com/facebookresearch/context-language-models
-
-
-
 
                                          1   Introduction
                                          Despite the fact that context is the cornerstone that allows a language model (LM) to process and retain
@@ -64,7 +56,6 @@ arXiv:2609.37725v1 [cs.AI] 29 Sep 2026
                                          naturally extends to multi-agent systems, where multiple context files can coexist and be managed by CLMs
                                          for agent-swarm or subagent workloads.
 
-
                                                                                                    1
 Figure 1 Context Language Models (CLMs) natively manage their own context by treating context as a file. CLMs work out of
 the box and can be further improved through in-context learning and reinforcement learning. (a) Qualitative examples of
@@ -74,7 +65,6 @@ six interdependent repositories. (c) CLMs can follow textual instructions to ado
 strategies (top) or evolve better strategies through a skill-evolution loop on ContextBench (bottom). (d) CLMs can explore
 and internalize context-management strategies through online reinforcement learning. By using a success-gated efficiency
 advantage for stepwise GRPO, we improve both accuracy and efficiency for CLMs simultaneously.
-
 
 Arbitrary context edits in CLMs pose new challenges for existing serving systems, which typically only reuse
 cached states for matching prefixes, forcing re-prefilling after in-the-middle edits. We account for this by
@@ -104,7 +94,6 @@ enable in-context learning and parametric learning for context management. We fi
 context management simply by telling the agent their desired strategy. In addition, CLMs can evolve an
 in-context skill document that captures useful context-management procedures for future reuse, improving
 
-
                                                             2
 held-out accuracy on ContextBench by up to 35.9 points at lower compute. For training, we introduce a
 success-gated efficiency advantage in stepwise GRPO (Shao et al., 2024) that rewards efficient CLM trajectories
@@ -112,7 +101,6 @@ among successful ones. Training Qwen3.5-9B on deep research tasks in this manner
 28.8% to 42.5% on BrowseComp-Plus, outperforming a Codex-style summary harness trained with the same
 recipe by 0.4 points while using 38.8% fewer FLOPs. Overall, we show that by treating context management
 as a native LM capability, CLMs enable more effective and efficient strategies to be searched for and learned.
-
 
 2    Related Work
 From harness-defined to action-based context management. Most existing harnesses compact accumulated
@@ -132,7 +120,6 @@ In contrast, our work makes the live context editable, giving CLMs full control 
 We provide extended related work in Appendix A, with more detailed comparisons to existing context-
 management baselines and a discussion of meta-harness optimization, reinforcement learning, cache reuse,
 and the relationship between context management and external memory.
-
 
 3   Pilot Study with ContextBench: A Diagnostic for Context Management
 We start with a pilot study showing how existing context management strategies can fail in simple tasks. To
@@ -154,22 +141,14 @@ edit; and standard coding tools can offload information on KV Store and Log Tria
 the live context on demand. As a result, none of the existing methods performs perfectly even on these simple
 tasks. These failures motivate fully adaptive, model-controlled context management.
 
-
-
-
                                                        3
                        Needle Retention               Sudoku Sketchpad                           KV Store                             Log Triage
                   (selective verbatim retention)    (in-place surgical editing)          (offloading & retrieval)               (offloading & retrieval)
 
-
-
-
            1.0
-
 
 Accuracy
            0.5
-
 
            0.0
               0.5×        2×        8×      24×     0.5×   1×     2×     4×   8×         0.5×      2×       8×      24×    0.25×     1×        4×          16×
@@ -179,7 +158,6 @@ Accuracy
 
 Figure 2 Illustration of the four tasks in ContextBench and a performance comparison of CLM against baselines using
 GPT-5.4 with a 32K context limit.
-
 
 4                Context Language Models (CLMs)
 
@@ -209,8 +187,6 @@ Multi-agent extensions of CLMs. Our implementation naturally extends to multi-ag
 multiple context files to coexist and remain synchronized with their respective LLM servers. For example, an
 agent swarm can be implemented by initializing the workspace with multiple context files, while subagents
 can be initialized and terminated by creating and deleting additional context files.
-
-
 
                                                                                   4
 (a) CLM builds in-context scoreboards and trackers to orchestrate and          (b) CLM creates a new role alongside the original template roles for its
@@ -251,7 +227,6 @@ BrowseComp-Plus, step 13                                                       C
 Figure 3 Qualitative examples of CLM context-management behaviors. CLMs treat context as a file and can arbitrarily edit it
 using general code interface.
 
-
 Qualitative examples. We show qualitative examples of CLMs managing context as a file in Figure 3, revealing
 both novel context-management behaviors and effective compaction strategies. For multi-agent orchestration,
 CLM maintains an in-context scoreboard and updates agent status through 163 in-place edits while keeping
@@ -272,17 +247,13 @@ metric we call prefix-reuse FLOPs (see Appendix C for details). Formally,
                                         |                       {z                         } |                     {z                      }
                                             tokens from the first prefix mismatch onward                    new output tokens
 
-
-
 4.2     In-Context Learning and Reinforcement Learning for CLMs
 By treating context management as an LM-native capability, CLMs can learn better strategies in context or in
 weights.
 Steering CLMs with in-context instruction or skill documents. Let 𝑠 denote an in-context instruction or skill
 document. CLMs can be steered by simply providing 𝑠 as additional in-context guidance to the CLM:
 
-
                                                                 𝑐 𝑡+1 = 𝑓𝜃CLM (𝑐 𝑡 ; 𝑠).                                                           (4)
-
 
                                                                            5
 Evolving CLMs with an optimization loop. CLMs can also be optimized through textual evolution. For task
@@ -311,7 +282,6 @@ rewards successful trajectories with lower prefix-reuse FLOPs. Let 𝑐 𝑖 den
 trajectory 𝜏𝑖 , and let 𝒢 𝑔+ denote the successful trajectories in group 𝑔. We define 𝑐¯ 𝑔 = |𝒢1+ | 𝑘∈𝒢 𝑔+ 𝑐 𝑘 , and
                                                                                                    Í
                                                                                                               𝑔
-
 
                                                                   𝑐¯ 𝑔 − 𝑐 𝑖
                                                                                       
@@ -345,9 +315,6 @@ be beneficial in some cases, as it retains richer information from the past. By 
 reuse must re-prefill all tokens after the first mismatch ( 𝐵′ and 𝐶 ). 1 Throughout the paper, we report
 prefix-reuse FLOPs under standard serving; additional SCR savings are reported separately in Section 5.3.
 
-
-
-
 Figure 4 Comparison of standard serving and Suffix Cache Reuse (SCR). Standard serving reuses only prefix-matched cache,
 while SCR reuses cached states for all surviving tokens, reducing re-prefilling.
 
@@ -356,15 +323,11 @@ while SCR reuses cached states for all surviving tokens, reducing re-prefilling.
 Completions API, reasoning tokens from previous turns are stripped before the next turn, forcing the preserved suffix to be re-prefilled.
 SCR can also reuse the cached states of these preserved tokens.
 
-
-
                                                                              6
                     (a) BrowseComp-Plus (b) TerminalBench 2.1       (c) TBLite          Table 1 CLMs outperform specialized OpenEvolve
                       (avg. context 97K)    (avg. context 47K)   (avg. context 33K)     evolutionary workflows on mathematical optimization
                                                                    CLM
                                                                                         problems. Best-of-run scores with Claude 4.6 Son-
-
-
 
 Accuracy (%)
                75            CLM
@@ -385,7 +348,6 @@ Figure 5 CLMs perform better than action-based and harness-defined              
 baselines at lower cost on coding and deep research tasks. All methods                  CLM              2.618   0.03653     0.07758     0.38094
 use Qwen3.6-27B with a 32K context limit and a 100-turn cap. Blue                       CLM (SA)        2.636     0.03617    0.07758      0.38109
 dashed lines indicate the Pareto frontier.
-
 
 5                   Results
 
@@ -427,8 +389,6 @@ for program generation, evaluation, and evolutionary selection. We also include 
 in-context skills. This follows our less-is-more design principle: we keep as little as possible hard-coded at the harness level, so that tools
 can be flexibly defined, added, or revised at inference time.
 
-
-
                                                                               7
                                               Base            Summary             CLM               CLMs (subagents)                        Summary (agent swarm)                                    CLMs (agent swarm)
                     Qwen3.6-27B
@@ -457,7 +417,6 @@ can be flexibly defined, added, or revised at inference time.
                                                                             44.2 | 181 PF                   4545         451.0                                                                                                       1.044
                                                                                                                                                                                                                                        1.044   1.044
 
-
                                                                                                                                                                                       Held-out speedup
 
                                                                                                                                                                                                            Held-out speedup
@@ -465,7 +424,6 @@ can be flexibly defined, added, or revised at inference time.
                                                                                                                                                requests†requests†
                                                                             42.3 | 437 PF 50                                                                                 2.34.2
                                                                                                                                                                                2.34.2   2.34.2
-
 
 Best score so far
 
@@ -485,7 +443,6 @@ Best score so far
                                                                                                                                                           requests-gssapi 1.4.0 1.4.0    1.4.0
                                                                                          40                                                                                                                                          1.026
                                                                                                                                                                                                                                        1.026   1.026
-
 
 Best score so far                                                                                                                                                                     Held-out speedup
                                                    Base
@@ -569,7 +526,6 @@ Best score so far                                                               
                     GPT-5.6-Sol and a 272K context budget. Six agents jointly optimize interdependent repositories and are evaluated on four
                     unseen downstream packages; the right panel shows geometric-mean speedup over 17 evaluation tasks.
 
-
                     replaces its proposer with a Mini-SWE-Agent that can interact with the environment before each submission.
                     For CLM, we use the same base harness with a minimal Bash interface and provide the evolutionary algorithm
                     as in-context guidance, leaving planning and context management to the agent. Using Claude 4.6 Sonnet
@@ -606,13 +562,9 @@ Best score so far                                                               
                     both settings improve over their initialization and expand the performance–cost Pareto frontier, with evolved
                     skills that can strictly dominate the starting point. Additional results are in Appendix F.
 
-
                                                                                                                                    8
                         “Compact to 4k tokens                                         “Compact at                                                                         “Back up on disk                                           start (no instruction)                      final Pareto frontier
                        once you reach Y tokens.”                                sub-question boundaries.”                                                               before you compact.”                           earlier            later (assisted)                     earlier        later (self)
-
-
-
 
                                                                                                                                          Edits preceded by a backup
                                                                                                                                                                       1.0
@@ -622,16 +574,10 @@ Best score so far                                                               
                                                                                 0.8                              0.77                                                            partial backup
                                                                                                                                                                       0.8
 
-
-
-
  First compaction
                                          30.9k                                                                                                                                                                        100                                                100
                                                                                                                                                                                              +0.09
                      32k                                                        0.6                              0.88 within 2 turns
-
-
-
 
                                                                                                                                                                                                        Accuracy (%)                                       Accuracy (%)
                                                                                                                  0.40 within 2 turns                                  0.6
@@ -650,13 +596,10 @@ Best score so far                                                               
                                                                                                                                                                             instruction
                            Instructed threshold Y                  Turns after a sub-question boundary                                                                                                                             PFLOPs / task                                      USD / task
 
-
 Figure 7 One sentence in the prompt changes the context-management                                                                                                                                    Figure 8 Textual evolution for CLMs on KV Store
 policy. Natural-language instructions steer compaction timing, semantic                                                                                                                               (32K budget). Assisted evolution uses Qwen3.6-
 boundaries, and backup behavior. Gray denotes no instruction and blue                                                                                                                                 27B with Claude Fable 5.1 as proposer; self-
 the instructed setting; exact prompts are in Appendix E.                                                                                                                                              evolution uses Opus 5 for both roles.
-
-
 
 Reinforcement learning for CLMs. We post-train Qwen3.5-9B on                                                                                                                                                           Method                   Acc. (%) ↑                           PFLOPs / Q ↓
 OpenResearcher using the reward formulation from Section 4.2 and
@@ -681,14 +624,8 @@ from reasoning-token stripping, and remaining opportunities for improvement in S
 
                                          Standard SGLang                                                    Suffix Cache Reuse                                                             prefix-cache hit                  reused by Suffix Cache Reuse                                   prefilled
 
-
-
-
                                                                                       PFLOPs per question
                      100                                                                                                                prefill                                                                   All turns
-
-
-
 
  Task accuracy (%)
                                                                                                                      10.98              decode
@@ -706,9 +643,6 @@ from reasoning-token stripping, and remaining opportunities for improvement in S
 Figure 9 Comparison of Suffix Cache Reuse and standard SGLang serving on BCP with Qwen3.6-27B. Left: Task accuracy and
 prefix-reuse FLOPs per question. Right: Server-side compute decomposition, showing the fraction of prompt tokens by
 compute type across all turns and turns following context edits.
-
-
-
 
                                                                                                                                                                                  9
 6    Discussion and Future Work
@@ -736,7 +670,6 @@ Foundation and the National AI Group in the Singapore Ministry of Digital Develo
 under the AI Visiting Professorship Programme (award number AIVP-2024-001) and the AI2050 program at
 Schmidt Sciences.
 
-
 References
 Lakshya A Agrawal, Shangyin Tan, Dilara Soylu, Noah Ziems, Rishi Khare, Krista Opsahl-Ong, Arnav Singhvi, Herumb
   Shandilya, Michael J Ryan, Meng Jiang, et al. Gepa: Reflective prompt evolution can outperform reinforcement learning.
@@ -760,9 +693,6 @@ Junhao Hu, Wenrui Huang, Weidong Wang, Haoyi Wang, Tiancheng Hu, Qin Zhang, Hao 
 Vasilis Kontonis, Yuchen Zeng, Shivam Garg, Lingjiao Chen, Hao Tang, Ziyan Wang, Ahmed Awadallah, Eric Horvitz,
   John Langford, and Dimitris Papailiopoulos. Memento: Teaching llms to manage their own context. arXiv preprint
   arXiv:2604.09852, 2026.
-
-
-
 
                                                           10
 Yoonho Lee, Roshen Nair, Qizheng Zhang, Kangwook Lee, Omar Khattab, and Chelsea Finn. Meta-harness: End-to-end
@@ -813,9 +743,6 @@ Sikuan Yan, Xiufeng Yang, Zuchao Huang, Ercong Nie, Zifeng Ding, Zonggen Li, Xia
    learning. In Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers),
    pages 12805–12825, 2026.
 
-
-
-
                                                               11
 John Yang, Carlos E Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao, Karthik R Narasimhan, and Ofir Press.
   SWE-agent: Agent-computer interfaces enable automated software engineering. In The Thirty-eighth Annual Conference
@@ -846,9 +773,6 @@ Zĳian Zhou, Ao Qu, Zhaoxuan Wu, Sunghwan Kim, Alok Prakash, Daniela Rus, Jinhua
 Deyao Zhu, Xin Zhou, Shengling Qin, Xuekai Zhu, Hangliang Ding, Shu Zhong, Zixin Wen, Zhonglin Xie, Chenhui
   Gou, Linxuan Ren, et al. Edgebench: Unveiling scaling laws of learning from real-world environments. arXiv preprint
   arXiv:2607.05155, 2026.
-
-
-
 
                                                            12
 Appendix
@@ -904,7 +828,6 @@ Non-prefix KV cache reuse.
                          With standard prefix caching, changing an early part of a prompt forces the serving
 system to recompute the KV states of everything that follows, even when the later text is unchanged. Prior
 
-
                                                        13
 work relaxes this requirement in different settings. Prompt Cache (Gim et al., 2024) precomputes attention
 states for predefined prompt modules, allowing a module to be reused in prompts that do not share the same
@@ -954,18 +877,14 @@ the input to subsequent model calls. Other files can serve as external memory, w
 the context when retrieved. Making the live context editable therefore complements external memory by
 letting the model decide how retrieved information is incorporated and when it is removed.
 
-
 B    Suffix Cache Reuse
 Background: radix tree and prefix cache reuse in SGLang.   SGLang (Zheng et al., 2024) keeps the KV cache
 of served requests in a radix tree over token sequences: each edge holds a token span and the KV entries
 computed for it, so requests with a common prefix share one path. A new request walks the tree to its longest
 matching prefix, reuses the KV entries along that path, and prefills only the remaining tokens; unused nodes
 
-
                                                        14
 Figure 10 Suffix Cache Reuse for full attention layers and linear attention layers.
-
-
 
 are evicted in least-recently-used order. Reuse therefore stops at the first mismatched token. This is exact for
 append-only histories, since each token’s key and value depend on all preceding tokens and, through rotary
@@ -1007,24 +926,17 @@ We conduct a small-scale sensitivity analysis over 𝐾 ∈ {1, 2, 3, 6, 12, 64}
 with Qwen3.6-27B (Figure 11). Performance is robust across 𝐾, while cache-reuse gains largely saturate by
   3 Qwen3.6-27B is a hybrid model in which 48 of 64 layers use linear attention.
 
-
-
-
                                                                  15
 𝐾 = 6. We therefore use 𝐾 = 6 throughout as a conservative choice that captures most reusable cache while
 limiting the approximation introduced by any single edit. In this small-scale analysis, varying 𝐾 mainly
 affects cache-reuse efficiency, with no observed performance degradation.
 
-
                                         Standard SGLang                        Suffix Cache Reuse               Suffix Cache Reuse, repeat run
 
                            K = 6 (used)
 
-
                                                                                                                         Relocated tokens
                  80
-
-
 
   Accuracy (%)
                                                                                                                                            4
@@ -1036,7 +948,6 @@ affects cache-reuse efficiency, with no observed performance degradation.
                                                                                                                           per edit (k)
                                                                            5                                                               2
 
-
                  40                                                        0                                                               0
                       1   2 3       6    12            64                        1    2 3        6   12          64                            1     2 3     6      12     64
                                                                           Relocated blocks per edit, K
@@ -1045,7 +956,6 @@ Figure 11 Small-scale sensitivity study of relocated spans per edit, 𝐾 . Resu
 Qwen3.6-27B. Left: task accuracy. Middle: prefix-reuse PFLOPs per question. Right: relocated tokens per edited request.
 Dashed lines show standard SGLang; hollow markers show a repeat run; the shaded column marks 𝐾=6, used elsewhere.
 Error bars show ±1 standard error across questions; the gray band shows ±1 standard error for standard SGLang.
-
 
 Bonus: Suffix Cache Reuse for stripped reasoning tokens in chat endpoints.       Chat templates for reasoning
 models, including Qwen3.6, often remove the reasoning block from earlier assistant turns once the next user
@@ -1056,7 +966,6 @@ Figure 12 shows that this effect accounts for a significant portion of SCR’s s
 Of the 7.8% of all prompt tokens reused by SCR beyond prefix-cache hits, 5.3 points come from reasoning
 stripping and only 2.5 from other context edits. Thus, a large fraction of SCR’s benefit applies even to standard
 reasoning-model serving without model-driven context editing.
-
 
                                               prefix-cache hit           reused: after reasoning stripping       reused: after context edits                 prefilled
 
@@ -1074,7 +983,6 @@ Figure 12 Suffix Cache Reuse also benefits standard chat serving. On BrowseComp-
 after model-driven context edits but also after reasoning tokens are stripped from prior turns in standard chat endpoints.
 Results use Qwen3.6-27B on 830 questions with 𝐾 = 6.
 
-
 A common serving bottleneck and future improvement space. Figure 13 shows that SCR removes most re-
 prefilling of unchanged suffix tokens after an edit. Much of the remaining redundant prefill instead comes
 from unchanged prefixes that standard prefix caching should ideally reuse. This is a limitation of the current
@@ -1082,12 +990,10 @@ SGLang caching implementation for hybrid models, rather than SCR itself. Linear-
 recurrent states, which SGLang stores only at cached request boundaries; when a later prompt diverges inside
 a cached span, no recurrent state is available near the branch point, so cache matching can fall back to a
 
-
                                                                                             16
 much shorter prefix. This affects both standard prefix caching and the efficiency attainable with SCR. Storing
 recurrent states at finer-grained locations, such as message boundaries, is therefore a promising direction for
 improving both.
-
 
                                          prefix-cache hit       prefilled: new text             prefilled: unchanged suffix
                                          reused                 prefilled: unchanged prefix     prefilled: unclassified
@@ -1105,8 +1011,6 @@ improving both.
 Figure 13 Remaining re-prefill under Suffix Cache Reuse on BrowseComp-Plus. SCR removes most re-prefilling of unchanged
 suffix tokens, while substantial unchanged-prefix prefill remains due to the current hybrid-model caching behavior in
 SGLang. Same runs as Figure 12.
-
-
 
 C     Prefix-Reuse FLOPs Computation
 Prefix-reuse FLOPs measure the computation performed by a server with prefix caching over an agent
@@ -1147,7 +1051,6 @@ Example: Qwen3.6-27B.       Qwen3.6-27B has 𝐿 = 64 layers with 𝑑 = 5120 an
 full-attention layers have ℎ 𝑞 = 24, ℎ 𝑘𝑣 = 4 and 𝑑 ℎ = 256, and its 𝐿lin = 48 Gated DeltaNet layers have ℎ 𝑘 = 16,
 ℎ 𝑣 = 48 and 𝑑 𝑘 = 𝑑𝑣 = 128. Substituting these values gives 𝐶token = 48.70 × 109 FLOPs per token, of which the
 
-
                                                                          17
 MLP accounts for 34.23 × 109 , the full-attention projections for 3.36 × 109 and the Gated DeltaNet projections
 for 11.12 × 109 , and 𝐶attn = 3.93 × 105 FLOPs per query–key pair.
@@ -1158,7 +1061,6 @@ context, prefix caching avoids 87% of the computation the turn would need withou
 costs 1.41 × 1014 FLOPs. An edit in the middle of the context leaves 10,000 reusable tokens and raises the
 cost to 5.74 × 1014 FLOPs. An edit at the start, equivalent here to having no reusable prefix, costs 10.81 × 1014
 FLOPs, 7.7 times the append-only turn.
-
 
               Append only                                                 1.41×1014 computed, 87% of compute avoided
              (Rt = 18,000)
@@ -1174,8 +1076,6 @@ FLOPs, 7.7 times the append-only turn.
 Figure 14 FLOPs of one Qwen3.6-27B turn for illustrative lengths (𝑃𝑡 = 20,000, 𝐺 𝑡 = 500) and three reusable-prefix
 lengths 𝑅 𝑡 . Colors split the FLOPs actually computed by operation; gray shows the additional computation that would be
 required without prefix caching.
-
-
 
 D    ContextBench
 Design and examples of ContextBench tasks.     Each ContextBench task grades what the agent kept, updated,
@@ -1202,7 +1102,6 @@ context management on that task. This helps isolate context-management capabilit
 task understanding or tool use. For each task, every method receives the same task instruction, followed
 by a skill tailored to its context-management mechanism. The task instruction specifies the input stream,
 
-
                                                           18
       Task                 Input stream                             Queries                         Metric
 
@@ -1217,7 +1116,6 @@ by a skill tailored to its context-management mechanism. The task instruction sp
 
 Table 3 The four ContextBench tasks. All metrics are computed from the agent’s context; answers held only in files are
 not credited.
-
 
                                                 1× (context full)
                                             4                                   24                  60                    192
@@ -1238,7 +1136,6 @@ Figure 15 Context pressure of every ContextBench level. Each row varies one gene
 on each point is its value. Total input is every message the environment pushes over the episode, including the task
 instruction and, for Sudoku, the board once per move, counted in o200k tokens; pressure is total input divided by 32,768.
 
-
 turn protocol, answer format, and grading procedure, without giving context-management advice. The
 method skill explains how to manage context using the tools exposed by that harness, including the relevant
 commands or tool calls, when they take effect, how to verify them, and common failure modes. We write each
@@ -1246,7 +1143,6 @@ skill to a level of detail comparable to the CLM skill, so that baseline perform
 enables rather than what the model must infer about how to use it. Table 4 shows excerpts of each method’s
 KV Store skill. Skills are inserted at the same position relative to the task instruction for all methods, and all
 are released with the benchmark.
-
 
 E    Experimental Configurations
 We use the original baseline implementations when available and run all methods with the model and budget
@@ -1264,8 +1160,6 @@ ContextBench.    Every method uses GPT-5.4 through the API with a 32,768-token c
 
 environmental hints substantially improve estimation, so we use them as a temporary augmentation. Future models may acquire
 stronger context awareness directly or estimate usage on demand through context tools.
-
-
 
                                                                     19
 Needle Retention (first of 4 chunks)
@@ -1331,13 +1225,9 @@ Log Triage (a batch, the last query, and its answer)
  4
  <<<ANSWER END>>>
 
-
 Figure 16 Operations as the agent receives them, from the smallest level of each task, shortened where marked. Blue text
 is the output the agent is expected to produce in response; it is graded from the agent’s context. Needle Retention asks for
 no output: its needles are graded in the final context.
-
-
-
 
                                                                               20
        Method            Excerpt of the KV Store skill
@@ -1396,9 +1286,6 @@ how the mechanism works, what to do with each batch, how to answer a query, and 
 Blue marks the concrete instruction for using the method’s own tools; . . . marks omitted text and square brackets
 paraphrase code.
 
-
-
-
                                                                         21
 run with four seeds, or eight for selected levels to reduce variance. Results are in Figure 2.
 
@@ -1453,13 +1340,10 @@ prefix-reuse FLOPs per run, including the subagents’ computation. Results are 
 Table 5 EdgeBench-10 tasks. Scores are rescaled to 0–100 by the EdgeBench judge. Start: files and lines of code in the
 working directory before any edit.
 
-
 Software World.    Six agents, one per repository (requests, urllib3 and four downstream packages), work
 in parallel for over 24 hours to make their repositories faster. The score is the geometric-mean speedup, in
 executed instructions, on 17 held-out CPU benchmarks from four downstream packages the agents never see;
 a benchmark that breaks counts as 1.0. Every agent runs in the Pi agent harness with Pi’s default model and
-
-
 
                                                                     22
 context limit, GPT-5.6-Sol with a 272K-token context. Both swarms, with CLM and with summary compaction,
@@ -1495,7 +1379,6 @@ and for backup:
   Before every edit to your context, you must back up the current context file into a new file inside a new
   folder named compaction_backup; never overwrite or delete earlier backups.
 
-
 In-context evolution.    The loop runs on ContextBench. Each proposed skill is first run on six training instances;
 if its accuracy there is at least that of the current frontier, it is run on twelve more, and then on a development
 split of 102 instances per task with one seed, the only split used to decide frontier membership and selection.
@@ -1517,7 +1400,6 @@ sampling that removes groups with no reward variation. Each step samples 8 promp
 prompt. We use a learning rate of 10−6 , weight decay of 0.1, and a clipping range of [0.2, 0.28], and train for
 70 steps. Rollouts are served with SGLang at temperature 0.7 and top-𝑝 0.95, with thinking enabled and up to
 
-
                                                         23
 4,096 generated tokens per turn. CLM uses a 28K context budget with a 2,048-token reserve and up to 80
 turns, excluding editing turns from the count; the summary harness compacts at 28,672 tokens and runs for
@@ -1529,7 +1411,6 @@ select the checkpoint with the highest accuracy on 500 held-out OpenResearcher q
 within one standard error in favor of the earlier checkpoint, and evaluate it on all 830 BrowseComp-Plus
 questions using the same judge. Prefix-reuse FLOPs are computed with Qwen3.5-9B model constants and
 exact token-level prefix matching against the previous turn. Results are reported in Table 2 and Figure 21.
-
 
 F   Supplementary Results
 TerminalBench 2.1, TBLite and BrowseComp-Plus with models of different sizes.    Figure 17 places Qwen3.5-9B
@@ -1543,9 +1424,6 @@ The median peak context is correspondingly higher for Qwen3.5-9B, 30.2K tokens o
 with 17.6K for Qwen3.6-27B.
 
                           Qwen3.5-9B · BrowseComp-Plus                              Qwen3.5-9B · TerminalBench 2.1                        Qwen3.5-9B · TBLite
-
-
-
 
       Accuracy (%)                                              Accuracy (%)                                          Accuracy (%)
                                                  CLM                           30   Summary
@@ -1563,9 +1441,6 @@ with 17.6K for Qwen3.6-27B.
                           Qwen3.6-27B · BrowseComp-Plus                             Qwen3.6-27B · TerminalBench 2.1                       Qwen3.6-27B · TBLite
 
                                           CLM                                                CLM                                                     CLM
-
-
-
 
       Accuracy (%)                                              Accuracy (%)                                          Accuracy (%)
                                                                                60                                                    80
@@ -1588,7 +1463,6 @@ Figure 17 Qwen3.5-9B and Qwen3.6-27B. Accuracy against compute for Qwen3.5-9B (t
 BrowseComp-Plus, TerminalBench 2.1 and TBLite with a 32K context limit. Cost is prefix-reuse PFLOPs per question;
 dashed lines indicate the Pareto frontier.
 
-
 Math optimization problems. Figure 18 shows the best score so far against the number of scored attempts for
 each method on the four problems.
 
@@ -1596,13 +1470,9 @@ EdgeBench-10 with a 128K context budget.  Figure 19 repeats the EdgeBench-10 com
 a 128K context budget. The three methods that manage context keep improving over the twelve hours,
 while the base harness stops improving within the first two hours. At a 32K budget, CLM with and without
 
-
                                                                                                  24
                                              OpenEvolve                                      OpenEvolve-Agent                                 CLM                CLMs (subagents)                          100 attempts                                                                    5 h wall
                                                                                                           0.080.08
-
-
-
 
                                                                                                                                                                                                                                                  Min. triangle area ( ↑ )
                                                                                                                                                                                                                 Min.
@@ -1619,9 +1489,6 @@ while the base harness stops improving within the first two hours. At a 32K budg
                                                                                                                                                            C5 bound((↓↓))
                                  2 222                                                                    0.060.06                                                               0.38150.3815                                                    0.03
                                                                                                                                                                                                                                                 0.03
-
-
-
 
                                                                                                                                                                                                                 Min. triangle area
                                                                                                              0.06
@@ -1732,7 +1599,6 @@ while the base harness stops improving within the first two hours. At a 32K budg
                         Sonnet with a 32K context limit and stop after 100 attempts or five hours. Lines show the best score so far, dots individual
                         scored candidates, and insets the final-score range.
 
-
                         subagents end within 0.4 points of each other (44.2 and 44.6). At 128K, CLM with subagents reaches 50.2,
                         compared with 47.3 for CLM and 47.8 for summarization, using 219, 142 and 222 prefix-reuse PFLOPs per
                         trial.
@@ -1742,14 +1608,8 @@ while the base harness stops improving within the first two hours. At a 32K budg
                                                                                         Qwen3.6-27B
                                                                                                                                                                                         50
 
-
-
-
 Best score so far
                     50                                                                                                50.2 | 219 PF                                                                                              50
-
-
-
 
                                                            Best score so far
                                                                                50                                                                   50.2 | 219 PF
@@ -1774,7 +1634,6 @@ Best score so far
                         Figure 19 EdgeBench-10 single-repository optimization with a 128K context budget. Qwen3.6-27B, ten tasks, three seeds.
                         End labels give final scores and mean compute per trial (PF = prefix-reuse PFLOPs); insets show the base harness.
 
-
                         In-context evolution.   Figure 20 extends Figure 8 to all four tasks of ContextBench. In assisted evolution,
                         starting without any context-management instruction, the selected skill raises development accuracy from
                         97.6% to 100.0% on Needle Retention, from 45.3% to 65.8% on Sudoku Sketchpad, from 22.3% to 83.8% on KV
@@ -1786,15 +1645,10 @@ Best score so far
                                              Figure 21 shows accuracy and compute on BrowseComp-Plus during training for
                         CLM and the summary harness, each trained with and without the FLOPs reward.
 
-
-
-
                                                                                                                                                       25
                                       start (no instruction)          final Pareto frontier                            earlier                       later, assisted           earlier            later, self
                                       Needle Retention                                     Sudoku Sketchpad                                           KV Store                                    Log Triage
                                                                   Assisted evolution: Qwen3.6-27B agent, Claude Fable 5.1 proposer
-
-
 
         Accuracy (%)
                        100                                             100                                                  100                                                      100
@@ -1806,8 +1660,6 @@ Best score so far
                                          PFLOPs / task                                         PFLOPs / task                                        PFLOPs / task                                PFLOPs / task
 
                                                                                            Self-evolution: Opus 5 as agent and proposer
-
-
 
         Accuracy (%)
                        100                                             100                                                  100                                                      100
@@ -1824,21 +1676,14 @@ Best score so far
    gateway cost per task in USD. Skills are proposed based on training-split rollouts and never use the held-out evaluation
    set.
 
-
-
-
                                       CLM               Summary                W/ FLOPs Reward            W/o FLOPs Reward
                                (a) BrowseComp-Plus Performance (held-out, 32K context) 50      (b) Accuracy vs FLOPs
                                                           4                                                             step 0
                 40                                                                                                                                              better                                          step 35
                                                                                                                                                                   70
 
-
-
                                                                        PFLOPs / question
                                                                                                                                                                                                                 step 70
-
-
 
                                                                                                                                      Accuracy (%)
                                                                                                                                                 40                                               70
@@ -1854,9 +1699,6 @@ Accuracy (%)
    Figure 21 RL training curves. Qwen3.5-9B trained on OpenResearcher and evaluated on BrowseComp-Plus with a 32K
    context limit, through training step 70. (a) Accuracy and prefix-reuse PFLOPs per question against training step. (b)
    Accuracy against compute, shaded from light to dark by training step.
-
-
-
 
                                                                                                                        26
 G    Analysis on the Context Length Awareness of Existing LMs
@@ -1876,15 +1718,8 @@ results indicate that existing LMs have limited context-length awareness at long
 environmental hints can help substantially. Future CLM training may incorporate such signals to improve
 context-length awareness.
 
-
-
-
 Figure 22 Context length awareness. Each point compares a model’s estimated context length with the provider-reported
 prompt length for the same 50 inputs. Panels vary the available hint: none or a token-count anchor at 25%, 50%, or 75% of
 the input. The dashed line indicates perfect calibration; legend values report mean absolute error (MAE) in tokens.
 
-
-
-
                                                            27
-

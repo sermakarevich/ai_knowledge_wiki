@@ -8,19 +8,12 @@ Topic: coding_agents
 
                                          September 13, 2023     1:2   WSPC/INSTRUCTION FILE                     ws-ijseke
 
-
-
-
                                                International Journal of Software Engineering and Knowledge Engineering
                                                © World Scientific Publishing Company
-
-
-
 
 arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
                                                  Demystifying Practices, Challenges and Expected Features of Using
                                                                           GitHub Copilot
-
 
                                                                              Beiqi Zhang, Peng Liang,∗ Xiyu Zhou
                                                           School of Computer Science, Hubei Luojia Laboratory, Wuhan University
@@ -37,11 +30,9 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
                                                                                   Wuhan 430072, China
                                                                                   m.waseem@whu.edu.cn
 
-
                                                                                  Received Day Month Year)
                                                                                  Revised (Day Month Year)
                                                                                  Accepted (Day Month Year)
-
 
                                                    With the advances in machine learning, there is a growing interest in AI-enabled tools
                                                    for autocompleting source code. GitHub Copilot, also referred to as the “AI Pair Pro-
@@ -66,16 +57,10 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
 
                                                ∗ Corresponding author.
 
-
-
                                                                                                1
 September 13, 2023     1:2      WSPC/INSTRUCTION FILE                   ws-ijseke
 
-
-
-
           2   B. Zhang et al.
-
 
                which requires developers to carefully consider various aspects when deciding whether
                or not to use it. Our study provides empirically grounded foundations that could inform
@@ -83,7 +68,6 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
                on the role of Copilot as an AI pair programmer in software development.
 
                Keywords: GitHub Copilot, Stack Overflow, GitHub Discussions, Repository Mining
-
 
           1. Introduction
           Large Language Models (LLMs) and Machine Learning (ML) for autocompleting
@@ -124,11 +108,7 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           to 303 posts and 927 discussions in total) for purposes of enhancing the external
 September 13, 2023   1:2   WSPC/INSTRUCTION FILE                  ws-ijseke
 
-
-
-
                   Demystifying Practices, Challenges and Expected Features of Using GitHub Copilot   3
-
 
           validity of our study results.
               This paper is an extension of our previous conference paper [9] published in
@@ -144,7 +124,6 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           presents the research design of this study. Section 4 provides the study results, which
           are further discussed in Section 5. The potential threats to validity are clarified in
           Section 6 and Section 7 concludes this work with future directions.
-
 
           2. Related Work
           2.1. Analyzing the Code Generated Using Copilot
@@ -165,7 +144,6 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           important than other expectations. Several studies focused on the limitations and
           challenges in Copilot assisted programming.
 
-
           2.2. Capabilities and Limitations of Copilot
           Several studies have explored the capabilities and limitations of GitHub Copilot.
           Dakhel et al. [13] explored Copilot’s capabilities through empirical evaluations, and
@@ -175,11 +153,7 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           Copilot’s suggestions for different programming languages do not differ significantly,
 September 13, 2023     1:2      WSPC/INSTRUCTION FILE           ws-ijseke
 
-
-
-
           4   B. Zhang et al.
-
 
           and they identified potential shortcomings of Copilot, like generating complex code.
           Bird et al. [5] conducted three studies to understand how developers use Copilot
@@ -192,7 +166,6 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           the practices, challenges, and expected features of using Copilot by exploring various
           aspects of Copilot’s usage.
 
-
           3. Research Design
           The goal of this study is to understand the practices, benefits and challenges, and
           expected features of using GitHub Copilot from the point of view of practitioners in
@@ -203,13 +176,7 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           3.1 with their rationale. The overview of the research process is shown in Figure 1
           and detailed in Section 3.2 and Section 3.3.
 
-
-
-
                                    Fig. 1: Overview of the research process
-
-
-
 
           3.1. Phase A - Outlining the Research Questions
           We aimed to explore the characteristics of practices, challenges, and expected fea-
@@ -219,11 +186,7 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           RQ1.1: What programming languages are used with GitHub Copilot?
 September 13, 2023   1:2   WSPC/INSTRUCTION FILE                  ws-ijseke
 
-
-
-
                   Demystifying Practices, Challenges and Expected Features of Using GitHub Copilot   5
-
 
           Rationale: In software development, the role of programming languages is funda-
           mental - enabling programmers to translate requirements by writing source code
@@ -270,16 +233,9 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           to the development team of GitHub Copilot, guiding them to make Copilot an AI-
 September 13, 2023     1:2      WSPC/INSTRUCTION FILE          ws-ijseke
 
-
-
-
           6   B. Zhang et al.
 
-
           enabled coding tool that can better meet users’ needs.
-
-
-
 
           3.2. Phase B - Data Collection and Filtering
           This study focuses on understanding the practices, challenges, and expected features
@@ -320,11 +276,7 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           discussions related to Copilot is 927.
 September 13, 2023   1:2   WSPC/INSTRUCTION FILE                    ws-ijseke
 
-
-
-
                   Demystifying Practices, Challenges and Expected Features of Using GitHub Copilot      7
-
 
           3.3. Phase C - Data Extraction and Analysis
           To answer the RQs in Section 3.1, similar to Data Collection and Filtering in Sec-
@@ -346,7 +298,6 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           rechecked all the extraction results by the two authors from the filtered posts and
           discussions to ensure the correctness of the extracted data.
 
-
                       Table 1: Data items extracted and their corresponding RQs
             #     Data Item                  Description                                        RQ
             D1    Programming language       Programming languages used with Copilot            RQ1.1
@@ -357,9 +308,6 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
             D6    Benefit                    Benefits brought by using Copilot                  RQ2.1
             D7    Limitation and challenge   Restrictions and difficulties when using Copilot   RQ2.2
             D8    Expected feature           Features that users want Copilot to provide        RQ2.3
-
-
-
 
                              Table 2: Data items and their analysis methods
             #     Data Item                           Data Analysis Method                       RQ
@@ -373,11 +321,7 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
             D8    Expected Feature                    Constant comparison                       RQ2.3
 September 13, 2023     1:2      WSPC/INSTRUCTION FILE          ws-ijseke
 
-
-
-
           8   B. Zhang et al.
-
 
           3.3.1. Analyze Data
           For RQ1.1, RQ1.2, and RQ1.3, we used descriptive statistics [20] to analyze and
@@ -396,11 +340,9 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           The data analysis methods with their corresponding data items and RQs are listed
           in Table 2. The data analysis results are provided in [24].
 
-
           4. Results
           In this section, the study results of RQ1.1 to RQ1.4 are visualized in Fig 2, and the
           results of RQ1.5 and RQ2.1 to RQ2.3 are provided in Table 3, 4, 5, and 6.
-
 
           4.1. RQ1: Programming Languages, IDEs, Technologies, and
                Functions of Using GitHub Copilot
@@ -424,11 +366,7 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           within them according to the results of RQ2.2.
 September 13, 2023              1:2       WSPC/INSTRUCTION FILE                                                                      ws-ijseke
 
-
-
-
                          Demystifying Practices, Challenges and Expected Features of Using GitHub Copilot                                                                                                                                                                                  9
-
 
                                                                                                                                                                                                                                                                          Eclipse (0.1%)
                                                                                                                                           Jupyter Notebook                                                                                                               RubyMine (0.1%)
@@ -489,18 +427,12 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
                                                                                   Dlib (1.4%)
           MongoDB (1.4%)
 
-
-
-
                                                                                                                                                                                                         Front-end element control
                                                               Node.js                                                          Test (15.1%)
                  Vue (5.6%)                                                             React (4.2%)
 
-
-
                                                                                                                                                                  Image processing   String processing
                                              most used                                         Vanilla JS (1.4%)                                                                                                                                                           Data processing
-
 
                                                                                                                                                                                                                                            Data processing
              Three.js (1.4%)
@@ -526,10 +458,8 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
 
                        (c) RQ1.3: Development Technologies                                                                               (d) RQ1.4: Implemented Functions
 
-
           Fig. 2: Programming languages, IDEs, technologies, and implemented functions of
           using Copilot (results of RQ1.1 to RQ1.4)
-
 
           RQ1.3: What technologies are used with GitHub Copilot?
           Figure 2c presents 23 technologies used with Copilot. We find that these identified
@@ -548,11 +478,7 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           implemented by Copilot is data processing, indicating that developers tend to make
 September 13, 2023    1:2   WSPC/INSTRUCTION FILE             ws-ijseke
 
-
-
-
           10   B. Zhang et al.
-
 
           use of Copilot to write functions working with data. Besides, test (15.1%) and
           front-end element control (13.2%) are the functions that account for more than
@@ -583,7 +509,6 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           5.0%. Besides, two developers (3.3%) made use of Copilot to check the code because
           they could not find why the code did not work.
 
-
           4.2. RQ2: Benefits, Limitations & Challenges, and Expected
                Features of Using GitHub Copilot
           RQ2.1: What are the benefits of using GitHub Copilot?
@@ -599,11 +524,7 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           good adaptation to users’ code patterns. Four developers mentioned that Copilot
 September 13, 2023       1:2   WSPC/INSTRUCTION FILE                      ws-ijseke
 
-
-
-
                   Demystifying Practices, Challenges and Expected Features of Using GitHub Copilot          11
-
 
                          Table 3: Purposes of using GitHub Copilot (results of RQ1.5)
            Purpose                       Example                                                  Count    %
@@ -632,9 +553,6 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
                                          and they all say this is correct. (SO #76311798)
            For research purposes         I am working on a scientific study testing how Copi-       2     3.3%
                                          lot will effect the academic setting (GitHub #8324)
-
-
-
 
                          Table 4: Benefits of using GitHub Copilot (results of RQ2.1)
            Benefit                        Example                                                 Count    %
@@ -665,17 +583,11 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
            Ease of study and use          when using this plugin, can study at a relatively        1      1.6%
                                           low cost (GitHub #8028)
 
-
-
           can give them better user experience than other AI-assisted programming tools, for
           example, one developer stated that “Copilot works totally different compared to all
 September 13, 2023       1:2       WSPC/INSTRUCTION FILE                    ws-ijseke
 
-
-
-
      12   B. Zhang et al.
-
 
      the other products out there, it is a lot more fun to use and does not annoy me like
      some other AI systems” (GitHub #7254), without providing the names of the other
@@ -705,7 +617,6 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
      user complained “so looks like people with a free plan are stuck on a rate-limit for
      now with no way out” (GitHub #43893).
 
-
             Table 5: Limitations and challenges of using Copilot (results of RQ2.2)
 
       Limitation & Challenge          Example                                                Count    %
@@ -728,11 +639,7 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
                                       over 10 days (GitHub #36190)
 September 13, 2023     1:2     WSPC/INSTRUCTION FILE                     ws-ijseke
 
-
-
-
                   Demystifying Practices, Challenges and Expected Features of Using GitHub Copilot          13
-
 
            High pricing                   it is obvious that no one in South America will pay      14    3.4%
                                           that price, it is too expensive (GitHub #24594)
@@ -759,9 +666,6 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
            Need of basic programming      It is useless if you do not understand the program-      1     0.2%
            knowledge                      ming language or the task you want to do (GitHub
                                           #35850)
-
-
-
 
                   Table 6: Expected features of users about Copilot (results of RQ2.3)
            Expected Feature                                                                      Count    %
@@ -795,16 +699,10 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
            View the code-related data shared by Copilot                                            1     0.9%
            Disable notification sounds of suggestions                                              1     0.9%
 
-
-
           RQ2.3: What are the expected features of users about GitHub Copilot?
 September 13, 2023    1:2   WSPC/INSTRUCTION FILE              ws-ijseke
 
-
-
-
           14   B. Zhang et al.
-
 
           Table 6 presents 29 features that users expected to use about Copilot. The most of-
           ten mentioned feature by users is that they hope Copilot can be integrated with more
@@ -830,7 +728,6 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           the suggestions. Besides, four developers also mentioned that they hoped Copilot
           could be compatible with other code generation tools like ReSharper.
 
-
           5. Implications
           This section presents the key implications of our study, which represent empirically
           grounded findings that could help researchers and developers to understand the
@@ -851,11 +748,7 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           be able to install it because the IDEs are not officially supported by Copilot, and
 September 13, 2023   1:2   WSPC/INSTRUCTION FILE                  ws-ijseke
 
-
-
-
                  Demystifying Practices, Challenges and Expected Features of Using GitHub Copilot   15
-
 
           they cannot find solutions as few developers use Copilot with these IDEs. To reduce
           the difficulty of integration, we recommend practitioners to use mainstream IDEs
@@ -902,11 +795,7 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           work. Otherwise, it will bring difficulties and restrictions to development, making
 September 13, 2023    1:2   WSPC/INSTRUCTION FILE               ws-ijseke
 
-
-
-
           16   B. Zhang et al.
-
 
           developers feel frustrated and constrained. The study results can help practitioners
           being aware of the potential advantages and disadvantages of using Copilot and
@@ -953,11 +842,7 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           Towards an Effective Use of Copilot: Further investigation about the practices
 September 13, 2023   1:2   WSPC/INSTRUCTION FILE                  ws-ijseke
 
-
-
-
                  Demystifying Practices, Challenges and Expected Features of Using GitHub Copilot   17
-
 
           of Copilot can be conducted by questionnaire and interview. Under what conditions
           the challenges of using Copilot will show up as advantages or disadvantages, and how
@@ -967,8 +852,6 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           (e.g., developers, educators, and students) who use Copilot, when and how they
           use Copilot. By exploring these aspects, researchers can get meaningful information
           which would help guide towards an effective use of Copilot.
-
-
 
           6. Threats to Validity
           The validity threats are discussed according to the guidelines in [16], and internal
@@ -1004,11 +887,7 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
           discussions has been provided online for validation and replication purposes [24].
 September 13, 2023    1:2   WSPC/INSTRUCTION FILE                 ws-ijseke
 
-
-
-
           18   B. Zhang et al.
-
 
           7. Conclusions
           We conducted an empirical study on SO and GitHub discussions to understand
@@ -1056,11 +935,7 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
                Engineering (ASE). ACM, 2023, pp. 1–5.
 September 13, 2023    1:2   WSPC/INSTRUCTION FILE                   ws-ijseke
 
-
-
-
                   Demystifying Practices, Challenges and Expected Features of Using GitHub Copilot   19
-
 
            [7] N. Nguyen and S. Nadi, “An empirical evaluation of github copilot’s code sugges-
                tions,” in Proc. of the 19th Int. Conf. on Mining Software Repositories (MSR). IEEE,
@@ -1112,4 +987,3 @@ arXiv:2309.05687v1 [cs.SE] 11 Sep 2023
                2023, https://doi.org/10.5281/zenodo.8123302.
           [25] GitHub Next — GitHub Copilot Labs, https://githubnext.com/projects/copilot-labs.
           [26] Introducing GitHub Copilot X, https://github.com/features/preview/copilot-x.
-

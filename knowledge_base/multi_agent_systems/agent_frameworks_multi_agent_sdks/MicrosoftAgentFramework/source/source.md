@@ -22,7 +22,6 @@ Commit: 91ab44faa4824a30247d00c341f3498ba46b1ca3
 [![NuGet](https://img.shields.io/nuget/v/Microsoft.Agents.AI)](https://www.nuget.org/profiles/MicrosoftAgentFramework/)
 [![GitHub stars](https://img.shields.io/github/stars/microsoft/agent-framework?style=social)](https://github.com/microsoft/agent-framework)
 
-
 Microsoft Agent Framework (MAF) is an open, multi-language framework for building **production-grade AI agents and multi-agent workflows** in **.NET and Python**.
 
 Microsoft Agent Framework is built for teams taking agents from prototype to production. It provides a consistent foundation for building, orchestrating, and operating agent systems across Python, .NET and Go, while keeping architecture choices open as requirements evolve, and supports a broad ecosystem including Microsoft Foundry, Azure OpenAI, OpenAI, and the GitHub Copilot SDK, with samples and hosting patterns for both local development and cloud deployment.
@@ -42,8 +41,6 @@ Microsoft Agent Framework is built for teams taking agents from prototype to pro
   </a>
 </p>
 
-
-
 ## Is this the right framework for you?
 
 MAF is a strong fit if you:
@@ -52,8 +49,6 @@ MAF is a strong fit if you:
 - want graph-based patterns such as sequential, concurrent, handoff, and group collaboration,
 - care about durability, restartability, observability, governance, or human-in-the-loop control,
 - need provider flexibility so your architecture can evolve without major rewrites.
-
-
 
 ## Key Features
 Explore new MAF capabilities and real implementation patterns on the [official blog](https://devblogs.microsoft.com/agent-framework/).
@@ -80,14 +75,11 @@ Explore new MAF capabilities and real implementation patterns on the [official b
 - **DevUI**: Interactive developer UI for agent development, testing, and debugging workflows
   - [See the DevUI in action](https://www.youtube.com/watch?v=mOAaGY4WPvc)
 
-
-
 ### Installation
 Python
 
 ```bash
 pip install agent-framework
-
 
 # It may take a minute on first install on Windows.
 ```
@@ -97,14 +89,11 @@ pip install agent-framework
 ```bash
 dotnet add package Microsoft.Agents.AI
 
-
 # For Foundry integration (used in the .NET quickstart below):
 dotnet add package Microsoft.Agents.AI.Foundry
 dotnet add package Azure.AI.Projects
 dotnet add package Azure.Identity
 ```
-
-
 
 ### Learning Resources
 
@@ -115,8 +104,6 @@ dotnet add package Azure.Identity
 - **[Migration from Semantic Kernel](https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-semantic-kernel)** - Guide to migrate from Semantic Kernel
 - **[Migration from AutoGen](https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen)** - Guide to migrate from AutoGen
 
-
-
 ### Quickstart
 
 #### Basic Agent - Python
@@ -125,14 +112,12 @@ Create a simple Azure Responses Agent that writes a haiku about the Microsoft Ag
 
 ```python
 
-
 # Use `az login` to authenticate with Azure CLI
 import os
 import asyncio
 from agent_framework import Agent
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-
 
 async def main():
     # Initialize a chat agent with Microsoft Foundry
@@ -175,8 +160,6 @@ AIAgent agent =
 Console.WriteLine(await agent.RunAsync("Write a haiku about Microsoft Agent Framework."));
 ```
 
-
-
 ### Python
 
 - [Getting Started](./python/samples/01-get-started): progressive tutorial from hello-world to workflows
@@ -184,8 +167,6 @@ Console.WriteLine(await agent.RunAsync("Write a haiku about Microsoft Agent Fram
 - [Workflows](./python/samples/03-workflows): workflow creation and integration with agents
 - [Hosting](./python/samples/04-hosting): A2A, self-hosted protocol helpers, and Foundry hosted agents. Durable Task and Azure Functions samples are in the [Durable Agent Framework extension](https://github.com/microsoft/agent-framework-durable-extension/tree/main/python/samples).
 - [End-to-End](./python/samples/05-end-to-end): full applications, evaluation, and demos
-
-
 
 ### .NET
 
@@ -196,15 +177,11 @@ Console.WriteLine(await agent.RunAsync("Write a haiku about Microsoft Agent Fram
 - [Hosting](./dotnet/samples/04-hosting): A2A and Foundry hosted agents. Durable agent and workflow samples are in the [Durable Agent Framework extension](https://github.com/microsoft/agent-framework-durable-extension/tree/main/dotnet/samples).
 - [End-to-End](./dotnet/samples/05-end-to-end): full applications and demos
 
-
-
 ## Community & Feedback
 
 - **Found a bug?** File a [GitHub issue](https://github.com/microsoft/agent-framework/issues) to help us improve.
 - **Enjoying MAF?** [![GitHub stars](https://img.shields.io/badge/Star-us%20on%20GitHub-yellow)](https://github.com/microsoft/agent-framework) to show your support and help others discover the project.
 - **Have questions?** Join our [Discord](https://discord.gg/b5zjErwbQM) or visit [weekly office hours](./COMMUNITY.md#public-community-office-hours).
-
-
 
 ### Authentication
 
@@ -215,12 +192,8 @@ Console.WriteLine(await agent.RunAsync("Write a haiku about Microsoft Agent Fram
 
 > **Tip:** `DefaultAzureCredential` is convenient for development but in production, consider using a specific credential (e.g., `ManagedIdentityCredential`) to avoid latency issues, unintended credential probing, and potential security risks from fallback mechanisms.
 
-
-
 ### Environment Variables
 For environment variable configuration specific to each sample, refer to the README in the sample directory ([Python samples](./python/samples/) | [.NET samples](./dotnet/samples/)).
-
-
 
 ## Contributor Resources
 
@@ -230,8 +203,6 @@ For environment variable configuration specific to each sample, refer to the REA
 - [Python Development Guide](./python/DEV_SETUP.md)
 - [Design Documents](./docs/design)
 - [Architectural Decision Records](./docs/decisions)
-
-
 
 ## Important N
 
@@ -259,4 +230,3 @@ For environment variable configuration specific to each sample, refer to the REA
 - SECURITY.md (~41 lines)
 - SUPPORT.md (~17 lines)
 - TRANSPARENCY_FAQ.md (~141 lines)
-

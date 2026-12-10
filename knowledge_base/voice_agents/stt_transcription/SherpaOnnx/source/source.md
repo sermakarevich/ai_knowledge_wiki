@@ -35,7 +35,6 @@ Commit: 040afe360a38e25daaa325ce8889abf93ea02609
 |------------------|-----------------|--------------------|
 |     ✔️            |       ✔️         |      ✔️             |
 
-
 ### Supported platforms
 
 |Architecture| Android | iOS     | Windows    | macOS | linux | HarmonyOS |
@@ -59,7 +58,6 @@ Commit: 040afe360a38e25daaa325ce8889abf93ea02609
 | 9. Go | 10. Dart | 11. Rust | 12. Pascal |
 |-------|----------|----------|------------|
 | ✔️     |  ✔️       |   ✔️      |    ✔️       |
-
 
 It also supports WebAssembly.
 
@@ -105,7 +103,6 @@ It also supports WebAssembly.
 [openvino-npu]: OPENVINO.md
 
 [Join our discord](https://discord.gg/fJdxzg2VbG)
-
 
 ## Introduction
 
@@ -256,12 +253,10 @@ from cmake.cmake_extension import (
     need_split_package,
 )
 
-
 def read_long_description():
     with open("README.md", encoding="utf8") as f:
         readme = f.read()
     return readme
-
 
 def get_package_version():
     with open("CMakeLists.txt") as f:
@@ -283,12 +278,10 @@ def get_package_version():
 
     return latest_version
 
-
 package_name = "sherpa_onnx"
 
 with open("sherpa-onnx/python/sherpa_onnx/__init__.py", "a") as f:
     f.write(f"__version__ = '{get_package_version()}'\n")
-
 
 def get_binaries_to_install():
     if need_split_package():
@@ -310,7 +303,6 @@ def get_binaries_to_install():
         t = bin_dir / (f + suffix)
         exe.append(str(t))
     return exe
-
 
 setuptools.setup(
     name=package_name,
@@ -446,4 +438,3 @@ with open("sherpa-onnx/python/sherpa_onnx/__init__.py", "w") as f:
 - tauri-examples/ (dir, 52 files, ~23264 lines)
 - toolchains/ (dir, 5 files, ~1009 lines)
 - wasm/ (dir, 55 files, ~11821 lines)
-

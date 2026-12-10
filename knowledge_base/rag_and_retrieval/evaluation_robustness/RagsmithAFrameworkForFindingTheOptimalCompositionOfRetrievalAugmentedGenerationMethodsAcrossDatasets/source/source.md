@@ -14,12 +14,8 @@ Topic: rag_and_retrieval
                                                        m.kartal@etu.edu.tr kagan.kose@roketsan.com.tr
                                                        ksevinc@etu.edu.tr burak.aktas@roketsan.com.tr
 
-
-
-
 arXiv:2511.01386v1 [cs.CL] 3 Nov 2025
                                                                                    November 4, 2025
-
 
                                                                                         Abstract
                                                  Retrieval-Augmented Generation (RAG) quality depends on many interacting choices across
@@ -40,7 +36,6 @@ arXiv:2511.01386v1 [cs.CL] 3 Nov 2025
                                              These results provide practical, domain-aware guidance for assembling effective RAG systems
                                              and demonstrate the utility of evolutionary search for full-pipeline optimization.
 
-
                                         1    Introduction
                                         Large Language Models (LLMs) have demonstrated remarkable capabilities in natural language
                                         understanding and generation, yet they face persistent challenges with factual accuracy, knowledge
@@ -55,7 +50,6 @@ arXiv:2511.01386v1 [cs.CL] 3 Nov 2025
                                         simple pipeline has evolved substantially. Advanced RAG techniques now encompass sophisticated
                                         components including query expansion [2], multi-stage reranking [3], contextual embeddings [4], and
                                         iterative refinement strategies [5]. These techniques aim to enhance retrieval precision, improve
-
 
                                                                                              1
 context utilization, and refine generated responses, collectively pushing RAG performance beyond
@@ -124,7 +118,6 @@ evolutionary search methodology. Section 4 details experimental setup, datasets,
 metrics. Section 5 presents results and discussion of our experiment. Section 6 concludes with key
 findings and implications for RAG system design. Our codebase and datasets used in this paper can
 be found at https://github.com/yAquila/RAGSmith.
-
 
 2     Related Work
 2.1   Retrieval-Augmented Generation (RAG) Foundations
@@ -202,7 +195,6 @@ the entire corpus, so they act only on a shortlist.
     Cross-encoder reranking has become a standard recipe in open-domain QA and web search:
 retrieve k ∈ [20, 100] candidates using BM25 or DPR, then apply a cross-encoder BERT ranker to
 produce the final ordering [12]. For RAG, this increases the chance that truly relevant passages
-
 
                                                    4
 appear in the top few contexts fed into the generator, which in turn improves grounding and factual
@@ -300,7 +292,6 @@ guide retrieval. For example, doc2query trains a sequence-to-sequence model to g
 queries for each document, effectively augmenting the document index with “imagined” questions
 and improving matching for sparse and dense retrievers alike [20]. More recent approaches invert
 that direction: instead of expanding documents, they expand the query. Hypothetical Document
-
 
                                                   6
 Embeddings (HyDE) prompt a large language model to generate a short “pseudo answer passage”
@@ -451,7 +442,6 @@ Reasoning-aware integration (retrieval ↔ chain-of-thought). Classical RAG assu
 single retrieval step before answer generation. However, complex or multi-hop questions often require
 iterative evidence gathering. Recent work proposes interleaving retrieval with step-by-step reasoning,
 
-
                                                     9
 so that intermediate hypotheses guide what to fetch next, and the newly retrieved evidence, in turn,
 updates the reasoning chain. For example, ReAct prompts an LLM to alternate between reasoning
@@ -498,8 +488,6 @@ An increasingly popular alternative to retrieval is to skip retrieval entirely a
 very large chunks of source text. Commercial frontier models have rapidly expanded context windows
 (e.g., hundreds of thousands of tokens up to the order of a million tokens), making it technically
 feasible to “paste the corpus into the prompt” and ask the model to answer directly [38, 39]. This
-
-
 
                                                   10
 long-context (LC) paradigm challenges the premise that we must retrieve, rerank, and truncate
@@ -549,7 +537,6 @@ sensitive (product SKUs, internal codenames); and discourse is fragmented across
 dense retrievers trained on encyclopedic QA (e.g., DPR) degrade under this distribution shift because
 the relevance signal in chat-like corpora is often pragmatic (conversation state, speaker identity)
 
-
                                                    11
 rather than purely lexical or encyclopedic [8, 43].
     Practitioners compensate with domain-tuned adaptations: (1) Custom negative sampling that
@@ -597,7 +584,6 @@ resource languages (e.g., Turkish, Swahili, Bengali), the situation is qualitati
 available corpora are smaller or noisier, (ii) pretrained dense retrievers may not cover the language at
 all, and (iii) morphologically rich languages (including Turkish) exhibit agglutinative surface forms
 that hurt naive lexical matching [42, 51, 52].
-
 
                                                     12
     Two broad adaptation strategies appear in multilingual / low-resource RAG:
@@ -648,7 +634,6 @@ which are typically wired in at decoding time rather than left to general-purpos
 be sanctionable. Accordingly, systems often force extractive answers: the model must produce a
 span copied from retrieved statutes or case law, optionally followed by a short natural-language
 
-
                                                    13
 paraphrase. Retrievers for this domain are commonly fine-tuned on statute-to-clause relevance and
 trained to respect jurisdictional boundaries (federal vs. provincial, etc.), which is information absent
@@ -696,9 +681,6 @@ Beyond “lego block” assembly, a parallel line of work tries to automate part
 We group these under automatic RAG configuration search and automatic evaluation / feedback for
 improvement.
 
-
-
-
                                                   14
 AutoRAG-style pipeline search. Recent work explicitly frames RAG construction as a search
 or optimization problem. The AutoRAG framework proposes to “automatically identify suitable
@@ -745,9 +727,6 @@ systems usually optimize one slice at a time: iterative retrieval control [64], 
 or evaluator-driven suggestions [73]. They rarely provide a systematic, corpus-driven search across
 the full pipeline design space (chunking granularity, hybrid vs. dense retrievers, rerankers, generator
 style, etc.) and then rank those pipelines with objective task metrics.
-
-
-
 
                                                   15
 2.6.2    Agentic and Feedback-Loop Retrieval Control
@@ -797,7 +776,6 @@ technique families), and then reports which combinations dominate on that datase
 data-grounded model selection across different domains is, to our knowledge, not provided by existing
 libraries or self-tuning approaches [63, 73, 75].
 
-
                                                   16
     Despite substantial progress in retrieval-augmented generation (RAG), modern systems remain
 fragmented: individual works improve retrieval quality [9, 17, 78], stabilize the generator through
@@ -810,25 +788,15 @@ domain-aware search procedure that, given a specific corpus, empirically discove
 configuration. The framework we propose is designed to fill exactly that gap: it treats RAG not as a
 static architectural choice, but as a controlled design space to be searched per domain.
 
-
 3     Method
 3.1   Problem Statement and Scope
 We formalize the modular RAG design by selecting one technique (or not selecting any technique)
 from each of the nine RAG technique families to maximize an overall evaluation objective. Let the
 search space be a product of discrete sets with conditional dependencies across families.
 
-
-
-
                                 Figure 1: RAG Technique Categories
 
-
-
-
                          Figure 2: All RAG Techniques used in RAGSmith
-
-
-
 
                                                   17
 3.2     Modular RAG Design Space (Concrete Families)
@@ -877,7 +845,6 @@ or wider query pool to retrieve more related chunks during retrieval.
    contextually consistent with the user’s intent, making this method particularly valuable for
    complex or multi-dimensional questions. [86]
 
-
                                                   18
 2. RAG Fusion: RAG Fusion integrates retrieval-augmented generation with reciprocal rank fusion
    to improve the ranking and selection of retrieved documents. By issuing multiple queries, it
@@ -924,7 +891,6 @@ or wider query pool to retrieve more related chunks during retrieval.
    the knowledge graph. Then these relations are considered as expanded queries and used similar
    to Multi-Query Retrieval. This method is one of the novel Advanced RAG Techniques in our
    comprehensive pipeline.
-
 
                                                  19
 3.2.3   Retrieval
@@ -1019,8 +985,6 @@ and more coherent context for generation.[97]
    may hold supplementary information. This method enhances coherence and recall by ensuring
    that relevant surrounding context is not overlooked during retrieval.[97]
 
-
-
                                                   21
 2. Relevant Segment Extraction (RSE):Relevant Segment Extraction is a query-time technique
    that merges clusters of related text chunks into larger, semantically coherent segments. This
@@ -1094,7 +1058,6 @@ report component metrics alongside F (x).
                             F (x) =     (RetrievalScore(x) + GenerationScore(x))                              (3)
                                       2
 
-
 Algorithm 1 RAGSmith: Genetic Architecture Search for Modular RAG
 Require: category sizes (d1 , . . . , d9 ), population P , generations T , rates (pc , pm ), elitism size k
  1: Initialize population S0 with random genes xi ∈ {0, . . . , di − 1}
@@ -1108,8 +1071,6 @@ Require: category sizes (d1 , . . . , d9 ), population P , generations T , rates
  9:     end if
 10: end for
 11: return Best individual and run statistics
-
-
 
 4     Experiment
 4.1    General Setup and Purpose
@@ -1136,7 +1097,6 @@ configuration, RAGSmith employs a genetic search algorithm, as described in Sect
   factual             25%      23%     19%         23%         24%               30%           24%
   interpretation      34%      49%     51%         53%         46%               37%           45%
   long-answer         41%      28%     30%         24%         30%               33%           31%
-
 
 this study, our goals are threefold: (i) to evaluate the effectiveness of RAGSmith in discovering
 high-performing combinations of RAG techniques, (ii) to analyze whether the performance gains
@@ -1258,7 +1218,6 @@ The integrated caching mechanism and modular GA design enabled rapid experimenta
 different mutation, crossover, and selection operators, ultimately resulting in a robust and efficient
 optimization pipeline.
 
-
 5     Results and Discussion
 5.1    Main Performance Comparison
 Applying RAGSmith to the six distinct datasets, we obtained substantial improvements over the
@@ -1268,9 +1227,6 @@ naive RAG baseline. As illustrated in Figure 3, the highest improvement in retri
      (a) Retrieval performance comparison.             (b) Generation performance comparison.
 
               Figure 3: Retrieval and generation score comparisons across datasets.
-
-
-
 
       (a) Overall performance comparison.               (b) Relative improvement percentages.
 
@@ -1287,16 +1243,12 @@ naive RAG baseline. As illustrated in Figure 3, the highest improvement in retri
             Computer Science          0.889             0.832             +6.9%
             Average                  0.886             0.853              +3.8%
 
-
 was observed in the Computer Science dataset (+12.5%), whereas the greatest improvement in
 generation quality was found in the Mathematics dataset. The overall highest combined score (mean
 of retrieval and generation metrics) was achieved in Computer Science (+6.9% overall), followed by
 Mathematics (+5.1%), as shown in Figure 4.
     Table 3 presents the overall performance comparison between our optimized RAG configurations
 and the naive RAG baseline across all datasets.
-
-
-
 
                                                 27
 Table 4: Comparison of Best vs. Baseline results across domains for Retrieval metrics. Overall is the
@@ -1324,7 +1276,6 @@ change of Best over Baseline.
                            Baseline    0.785       0.837       0.721       0.763       0.818
                            %∆         +12.5%       +6.3%      +14.1%      +14.4%      +15.5%
 
-
 Improvements The results demonstrate consistent improvements across all domains, with the
 most substantial gains observed in Computer Science (+6.9%) and Mathematics (+5.1%), while more
 modest improvements were achieved in Defense Industry (+1.2%) and Medicine (+1.9%). These
@@ -1347,7 +1298,6 @@ especially beneficial because technical terminology can be expressed in multiple
 table" vs. "hash map" vs. "dictionary structure"), and query expansion helps capture these lexical
 variations.
 
-
                                                  28
 Table 5: Comparison of Best vs. Baseline results across domains for LLM-based and Semantic
 evaluation metrics. Overall is the mean of the two for each dataset (higher is better). Additional
@@ -1362,7 +1312,6 @@ evaluation metrics. Overall is the mean of the two for each dataset (higher is b
  Medicine             0.903    0.867      +4.2%   0.881    0.837    +5.3%     0.924    0.898    +2.9%
  Defense Industry     0.875    0.865      +1.2%   0.837    0.823    +1.7%     0.913    0.906    +0.8%
  Computer Science     0.895    0.879      +1.8%   0.887    0.860    +3.1%     0.903    0.897    +0.7%
-
 
     Medicine, despite having the highest baseline retrieval performance (R@5: 0.906), shows more
 modest improvements (+1.9%), suggesting that the naive RAG baseline was already performing
@@ -1410,8 +1359,6 @@ and Passage Filtering. "–" indicates the module was not applied in that config
  Defense Industry               –                     –          vector_retrieval   hybrid_rerank     simple_threshold
  Computer Science               –                multi_query     vector_retrieval   hybrid_rerank   similarity_threshold
 
-
-
 Table 6.
     Across all domains, vector_retrieval emerged as the dominant retriever. This consistency
 reflects its balanced performance between semantic precision and contextual coherence, suggesting
@@ -1449,7 +1396,6 @@ tions.
     Notably, passage compression was never selected by the evolutionary search, implying that
 compression-induced information loss outweighed any gain in input efficiency. This finding is
 
-
                                                         30
 Table 7: Best-performing Generation-side module combinations discovered by RAGSmith for each
 dataset. The generation pipeline includes Passage Augmentation, Passage Compression, Prompt
@@ -1462,8 +1408,6 @@ Making, and Post-Generation phases. "–" indicates the module was not applied i
  Medicine              prev_next_augmenter                  –          long_context_reorder   reflection_revising
  Defense Industry   relevant_segment_extractor              –          long_context_reorder   reflection_revising
  Computer Science      prev_next_augmenter                  –                   –             reflection_revising
-
-
 
 significant: it demonstrates that the genetic algorithm correctly learned to prune ineffective design
 branches, and suggests that for current LLM context window sizes, information enrichment strategies
@@ -1550,8 +1494,6 @@ The highest chunk density (50.9 chunks/article) and token count (106,552 total t
 the encyclopedic comprehensiveness of medical articles, providing abundant information where
 most chunks are potentially relevant. This reduces the marginal benefit of sophisticated retrieval
 
-
-
                                                   32
 optimization. The configuration’s omission of query expansion reinforces this: medical terminology
 is sufficiently standardized that single-query retrieval suffices.
@@ -1599,7 +1541,6 @@ optimization for modular RAG pipelines.
      The systematic absence of certain modules provides valuable insights. Passage compression
 was never selected, indicating the algorithm correctly learned that compression-induced information
 loss outweighs efficiency gains. Alternative query expansion methods (decomposition, step-back
-
 
                                                   33
 prompting) were pruned in favor of multi-query expansion, suggesting that flexible, unrestricted
@@ -1697,7 +1638,6 @@ a subject-agnostic backbone. Other modules—query expansion, reranking, passage
 and prompt maker—serve as adaptive attachments selected by evolutionary search to match dataset-
 specific characteristics, enabling scalable multi-domain deployment.
 
-
                                                  35
 6    Conclusion
 This work presents a comprehensive investigation into domain-specific optimization of modular
@@ -1747,7 +1687,6 @@ could elucidate these interactions and enable more targeted optimization strateg
     Looking forward, several promising research directions emerge from this work. First, the develop-
 ment of RAG techniques specifically designed for interpretive reasoning—potentially incorporating
 
-
                                                   36
 multi-hop reasoning chains, explicit reasoning traces, or knowledge graph integration—could address
 the performance gap on interpretation questions. Second, multi-objective optimization incorporating
@@ -1786,15 +1725,11 @@ identification of robust RAG components alongside domain-adaptive extensions. Th
 collectively advance our understanding of RAG system design and provide practitioners with both
 methodology and guidance for optimizing RAG pipelines across diverse domains and question types.
 
-
 7    Acknowledgement
 We acknowledge the open-source RAG community whose tools and code informed this work, and the
 Wikipedia volunteer editors and the Wikimedia Foundation for making key data openly available. We
 used AI-assisted tools for copy-editing under the authors’ supervision; the authors remain responsible
 for all content and any errors.
-
-
-
 
                                                   37
 References
@@ -1847,8 +1782,6 @@ for all content and any errors.
 [13] Y. Luan, J. Eisenstein, K. Toutanova, and M. Collins, “Sparse, dense, and attentional repre-
      sentations for text retrieval,” in Transactions of the Association for Computational Linguistics
      (TACL), 2021.
-
-
 
                                                 38
 [14] J. Johnson, M. Douze, and H. Jégou, “Billion-scale similarity search with GPUs,” in Proceedings
@@ -1904,7 +1837,6 @@ for all content and any errors.
 [27] A. Talmor and J. Berant, “Break it down: A question understanding benchmark,” in Proceedings
      of the 2018 Conference on Empirical Methods in Natural Language Processing (EMNLP), 2018.
 
-
                                                 39
 [28] S. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, S. Narayanan, K. Chen, S. Narang, Y. Zhou, and
      Q. V. Le, “React: Synergizing reasoning and acting in language models,” in arXiv preprint
@@ -1958,7 +1890,6 @@ for all content and any errors.
 [41] G. Izacard, E. Grave, M. Dehghani, O. Vinyals, L. Hosseini, I. Beltagy, N. Cancedda, S. Lam-
      prier, and G. Obozinski, “Contriever: Unsupervised dense passage retrieval,” in International
      Conference on Learning Representations (ICLR), 2022.
-
 
                                                  40
 [42] X. Zhang, X. Ma, Xueguang Wang, J. Callan, et al., “Mr.tydi: A multi-lingual benchmark for
@@ -2067,9 +1998,6 @@ for all content and any errors.
      module tuning,” 2025. Technical description of DSPy’s automated prompt optimization and
      module selection routines.
 
-
-
-
                                                42
 [69] O. Khattab, K. Santhanam, H. Zhang, et al., “Dspy: Compiling declarative language model calls
      into self-improving pipelines,” 2024. Introduces DSPy and shows automatic prompt/module
@@ -2123,8 +2051,6 @@ for all content and any errors.
 [83] Z. McCormick and N. McCormick, “dsrag: High-performance retrieval engine for unstructured
      data,” 2024. Accessed: 2025-08-12.
 
-
-
                                                 43
 [84] G. V. K, V. M. S, S. G. Raolji, and B. Das, “Comparative analysis of advanced rag techniques
      using mahabharata,” in 2025 IEEE 17th International Conference on Computer Research and
@@ -2174,8 +2100,4 @@ for all content and any errors.
       and critique through self-reflection,” in The Twelfth International Conference on Learning
       Representations (ICLR) (oral presentation), 2024.
 
-
-
-
                                                 45
-

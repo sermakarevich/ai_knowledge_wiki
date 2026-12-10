@@ -13,14 +13,12 @@ Topic: multi_agent_systems
        Chengdu, China                   Chengdu, China                  Chengdu, China                   Chengdu, China
    yuchaojia82@gmail.com             czh051228@gmail.com          gmtd3328696811@gmail.com            gaoyishuo1@gmail.com
 
-
            Zexu Luo                        Yijin Wang                     Hangbin Zheng                    Yong Zhao*
   School of Computer Science       School of Computer Science       School of Computer Science      School of Computer Science
        Sichuan University              Sichuan University               Sichuan University              Sichuan University
         Chengdu, China                  Chengdu, China                   Chengdu, China                  Chengdu, China
     luozexu535@gmail.com         2024141520284@stu.scu.edu.cn     zhenghangbin2006@gmail.com           yong.zhao@scupi.cn
                                                                                                       *Corresponding author
-
 
     Abstract—In the age of large language models (LLMs),          example, Auto-GPT is a product of an experimental project
 autonomous agents have emerged as a powerful paradigm for         developed to make the use of GPT-4 autonomous [1].
@@ -790,4 +788,3 @@ that benefits research and industry alike.                          A survey,”
      Vardhamanan, S. Haq, A. Sharma, T. T. Joshi, H. Moazam et al., “Dspy:
      Compiling declarative language model calls into self-improving
      pipelines,” arXiv preprint arXiv:2310.03714, 2023.
-

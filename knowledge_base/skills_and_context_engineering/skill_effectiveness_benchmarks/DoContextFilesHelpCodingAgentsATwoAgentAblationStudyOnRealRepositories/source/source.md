@@ -13,8 +13,6 @@ Topic: skills_and_context_engineering
                                                                                 Independent Researcher
                                                                            prakharkhatri123@gmail.com
 
-
-
                                                                Abstract                          The two studies differ in agent (Codex-family vs.
                                                                                                  Claude-family), evaluation method, and experi-
                                              Persistent context files (AGENTS.md,
@@ -25,9 +23,6 @@ Topic: skills_and_context_engineering
                                              a controlled ablation of context-injection             This paper presents such a study. We conduct
                                              strategy across two frontier agents (Claude         a controlled ablation of context-injection strategy
                                              Code and Codex), 17 real tasks from 3               on real merged pull requests, evaluated with hid-
-
-
-
 
 arXiv:2607.27250v1 [cs.SE] 28 Jul 2026
                                              repositories (15 shared + 2 Codex-only), and
@@ -285,7 +280,6 @@ correctness—and tasks sit at the floor (0) or ceiling (1). The markers separat
 tasks, which differ by agent (e.g. pdm#3790 for Claude; pdm#3769, firebase#926 for Codex), illustrating the agent-
 specific difficulty of §4.3.
 
-
 matter). We address this with borderline-task ex-           mechanically rather than as a strategy benefit:
 pansion: on 4 Codex-borderline tasks (17–67%                SELECTIVE keeps only a short retrieval hint
 baseline pass rate), NONE achieves 58% vs. AL -             in the system prompt and reads a few files on
@@ -320,8 +314,6 @@ pytest invocations targeting the whole suite per cell.    come. pdm#3790 is bord
       NONE               3.67               2689                 Task           Claude            Codex
       ALWAYS ON          2.44               2066                 pdm#3790    1/3 · 2/3 · 1/3   0/3 · 0/3 · 0/3
       SELECTIVE          1.67               2032                 pdm#3769    3/3 · 3/3 · 3/3   2/3 · 3/3 · 1/3
-
-
 
 above noise is a dose-dependent mechanism:                man ρ=0.75, p=0.001; Pearson r=0.77): diffi-
 counting the agent’s pytest invocations, the              culty largely transfers, yet the informative band
@@ -610,4 +602,3 @@ Fengji Zhang, Bei Chen, Yue Zhang, Jacky Keung,
   ArXiv:2303.12570.                                       python3 power_analysis.py \
         experiment_full.db claude_code
 python3 efficiency_stats_correct.py
-

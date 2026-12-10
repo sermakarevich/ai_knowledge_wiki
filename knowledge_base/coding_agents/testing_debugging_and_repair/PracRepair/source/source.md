@@ -9,22 +9,14 @@ Topic: coding_agents
 
                                          IEEE TRANSACTIONS ON SOFTWARE ENGINEERING, VOL. 14, NO. 8, AUGUST 2021                                                                      1
 
-
-
-
                                                     P RAC R EPAIR: LLM-Empowered Automated
                                                       Program Repair Inspired by Human-Like
                                                                 Debugging Practices
                                                               Yu Cheng, Zhongxin Liu, Zhenchang Xing, Chao Ni, Qing Huang, Xiaoxue Ren
 
-
-
                                             Abstract—As software systems grow in scale and complexity,                by inspecting the buggy method and failing tests, navigating
                                          debugging and repair remain costly and time-consuming. Large                 to relevant implementations, and tracing execution through
                                          language models (LLMs) have advanced automated program
-
-
-
 
 arXiv:2606.17612v1 [cs.SE] 16 Jun 2026
                                                                                                                       interactive operations such as step into and step over. Through
@@ -79,8 +71,6 @@ arXiv:2606.17612v1 [cs.SE] 16 Jun 2026
                                          qh@jxnu.edu.cn.                                                              pair [27], RepairAgent [26], and ReInFix [28] incorporate test
                                            X. Ren is the corresponding author.                                        feedback, richer repair context, or iterative interaction, their
 IEEE TRANSACTIONS ON SOFTWARE ENGINEERING, VOL. 14, NO. 8, AUGUST 2021                                                             2
-
-
 
 repair processes are still largely driven by static or retrieved    by P RAC R EPAIR with GPT-3.5 and 93 unique correct fixes
 context, error messages, and coarse-grained validation out-         under GPT-4o when compared with ReInFix. Across repair
@@ -143,8 +133,6 @@ unsolved bugs, including 75 unique correct fixes achieved           signals, but
                                                                     ple, ChatRepair [25] and ThinkRepair [27] use buggy code,
 IEEE TRANSACTIONS ON SOFTWARE ENGINEERING, VOL. 14, NO. 8, AUGUST 2021                                                                                                                                                                            3
 
-
-
                                 Bug Information                                     A. Repairing with Static Context                           Question-driven Diagnosis                          C. Feedback-guided Patch Refinement
          Test Suite:                                                                      ## Task: generate a corrected patch...
          public void testSevenEmptyFiles() throws Exception {                             ## Input: Bug_Info, Program_Context                   What are cache and shift when if (shift
@@ -202,12 +190,8 @@ unsolved bugs, including 75 unique correct fixes achieved           signals, but
                          ......}}                                                         ......                                                                                                                                 All Tests Pass
                                                                                                              Unknown property 128
 
-
-
 Fig. 1: A motivating example based on Compress-21, illustrating the need for dynamic execution trace, question-driven diagnosis, and feedback-guided
 refinement in APR.
-
-
 
 failing tests, and validation feedback, but do not expose fine-                                                                     As shown in the Validation Feedback panel, the initial patch
 grained execution traces such as executed paths, variable                                                                           changes if (shift == 0) to if (shift < 0), which
@@ -248,8 +232,6 @@ patches [25]–[27], but validation feedback is often reduced to                
 coarse outcomes such as pass/fail results or error messages.                                                                        three intermediate artifacts: the diagnostic QA history, the
 IEEE TRANSACTIONS ON SOFTWARE ENGINEERING, VOL. 14, NO. 8, AUGUST 2021                                                                                                                                 4
 
-
-
          Stage I: Static-dynamic Context Construction                         Stage II: Question-driven Failure Diagnosis                         Stage III: Feedback-guied Patch Refinement
                          CPG Constructing                                                                                                          Feedback Extracting and
                                                                                                                                                        Re-diagnosing
@@ -270,11 +252,7 @@ coarse outcomes such as pass/fail results or error messages.                    
                                                                                   Question                                                                                        Result    Patch
                   Trace Collecting
 
-
-
                                                                    Fig. 2: The Overall Framework of P RAC R EPAIR.
-
-
 
 repair hypothesis, and the validation feedback. The diagnosis                                        collects runtime execution evidence from triggering test execu-
 loop updates the QA history by asking and answering one                                              tions. Since the goal is to observe actual failing behavior with-
@@ -325,7 +303,6 @@ to failure-relevant locations.                                                  
 support the diagnosis of faulty behavior, P RAC R EPAIR further                                      abnormal state changes; and (3) statement-level state inspec-
 IEEE TRANSACTIONS ON SOFTWARE ENGINEERING, VOL. 14, NO. 8, AUGUST 2021                                                                                                                                                         5
 
-
                                                         TABLE I: Unified interface for accessing static and dynamic context in P RAC R EPAIR
  Access Capability                           Function Calls                                                          Diagnostic Use
  Dependency & entity localization            get_imports_of_path;         find_class;         find_method            Support why- and how-type questions by locating referenced entities and dependencies
@@ -334,9 +311,6 @@ support the diagnosis of faulty behavior, P RAC R EPAIR further                 
  Execution-path inspection                   get_execution_path                                                      Support what-type questions by revealing what actually happens during failing execution
  Runtime-value inspection                    get_runtime_values                                                      Support what- and why-type questions by tracking variable evolution and abnormal states
  Statement-level state inspection            get_state_at_statement                                                  Support what-, why-, and how-type questions by examining concrete states and checking repair hypotheses
-
-
-
 
 tion, which helps examine concrete program states at specific                                           question. For example, a what-type question may target the
 locations and check whether a repair hypothesis is consistent                                           value of a variable at a suspicious statement, while a why-
@@ -401,8 +375,6 @@ a stopping signal. When raising a question, the LLM must                        
 specify the question type, the target program entity or runtime                                         execution, and unsuccessful validation produces feedback that
 behavior to inspect, and the evidence needed to answer the                                              is fed back into Stage II to refine the diagnosis and the next
 IEEE TRANSACTIONS ON SOFTWARE ENGINEERING, VOL. 14, NO. 8, AUGUST 2021                                                                6
-
-
 
 repair hypothesis. This refinement loop continues until the           removed statement executions, and divergent runtime values.
 maximum number of refinement rounds is reached (i.e., 3),             The resulting feedback therefore explains not only whether the
@@ -475,7 +447,6 @@ both versions, collects traces using the same instrumentation         introduced
 procedure, aligns trace records by executed statement and exe-        recent APR studies [25]–[28] and use perfect fault localization
 cution order, and extracts changed branch outcomes, added or          as the default setting, where the repair system is provided
 IEEE TRANSACTIONS ON SOFTWARE ENGINEERING, VOL. 14, NO. 8, AUGUST 2021                                                               7
-
 
                    TABLE II: Statistics of Studied Datasets.
                                                                        and Question-driven Failure Diagnosis. Specifically, it re-
@@ -550,7 +521,6 @@ the framework.                                                       the standar
     the contribution of Static-dynamic Context Construction          plausible patches pass all test cases but are not necessarily
 IEEE TRANSACTIONS ON SOFTWARE ENGINEERING, VOL. 14, NO. 8, AUGUST 2021                                                                                                                                   8
 
-
                      TABLE III: Repair results (correct patches / plausible patches) of APR tools under perfect fault localization on Defects4J.
 
  APR Tool            P RAC R EPAIRGPT-4o   P RAC R EPAIRGPT-3.5   ReInFixGPT-4o   ReInFixGPT-3.5   ChatRepair   ThinkRepair   RepairAgent      AlphaRepair      KNOD       Tare    SelfRepair    TBar
@@ -567,7 +537,6 @@ the framework.                                                       the standar
 
  #Sum                     333/413                275/332            291/397          241/299         162/–         205/–        164/186          110/109        121/170    77/–      100/–       76/95
 Note: “–” indicates that no result was reported in the original work.
-
 
                                                                                                     TABLE IV: Repair results (correct patches / plausible patches) without perfect
                                                                                                     fault localization on Defects4J V1.2.
@@ -624,7 +593,6 @@ comparisons assume perfect fault localization, where exact                      
 buggy statement locations are provided. To examine whether                                             While RQ1 evaluates the overall repair effectiveness of
 P RAC R EPAIR remains effective without this assumption, we                                         P RAC R EPAIR, analyzing its performance under specific repair
 IEEE TRANSACTIONS ON SOFTWARE ENGINEERING, VOL. 14, NO. 8, AUGUST 2021                                                                          9
-
 
                                                                     TABLE VI: Repair results (correct patches / plausible patches) of the ablation
 scenarios provides a more fine-grained understanding of its ca-     study on Defects4J V1.2.
@@ -689,7 +657,6 @@ Static-dynamic Context Construction increases the number of         produces 89 
 correct patches from 115 to 139 and plausible patches from          after one and two refinement rounds, respectively, indicating
 126 to 167. Overall, the results show that all three stages         that iterative feedback helps correct early patch errors. Per-
 IEEE TRANSACTIONS ON SOFTWARE ENGINEERING, VOL. 14, NO. 8, AUGUST 2021                                                                          10
-
 
 TABLE VII: Repair results (correct fixes) of the generalizability study on
 RWB.
@@ -761,8 +728,6 @@ These results suggest that the proposed approach generalizes                    
 well across both benchmarks and foundation models, rather                         [50]. Additional work integrates repair into static analysis
 than depending on a specific dataset or model family.
 IEEE TRANSACTIONS ON SOFTWARE ENGINEERING, VOL. 14, NO. 8, AUGUST 2021                                                                                         11
-
-
 
 pipelines or retrieves similar code fragments as repair ingredi-                    [3] René Just, Darioush Jalali, and Michael D. Ernst. Defects4j: a database
 ents [51], [52]. Beyond functional bugs, prior studies have also                        of existing faults to enable controlled testing studies for java programs.
@@ -842,8 +807,6 @@ stronger generalizability.                                                      
      learning for repairing security vulnerabilities in c code. IEEE Transac-      [23] He Ye and Martin Monperrus. Iter: Iterative neural repair for multi-
      tions on Software Engineering, 49(1):147–165, 2023.                                location patches. In Proceedings of the IEEE/ACM 46th International
 IEEE TRANSACTIONS ON SOFTWARE ENGINEERING, VOL. 14, NO. 8, AUGUST 2021                                                                                     12
-
-
 
      Conference on Software Engineering, ICSE ’24, New York, NY, USA,          [47] Dongsun Kim, Jaechang Nam, Jaewoo Song, and Sunghun Kim. Au-
      2024. Association for Computing Machinery.                                     tomatic patch generation learned from human-written patches. In Pro-
@@ -929,4 +892,3 @@ stronger generalizability.                                                      
 [46] Claire Le Goues, ThanhVu Nguyen, Stephanie Forrest, and Westley                1430–1442. IEEE Press, 2023.
      Weimer. Genprog: A generic method for automatic software repair.
      IEEE Transactions on Software Engineering, 38(1):54–72, 2012.
-

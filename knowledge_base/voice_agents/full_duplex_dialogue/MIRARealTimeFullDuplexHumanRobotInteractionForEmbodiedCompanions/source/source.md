@@ -16,9 +16,6 @@ Tool: pdftotext
                                             leaves open how a deployed robot can dynamically synchronize response content, prosodic timing, and physical
                                             safety under incremental inputs and uncertain turn boundaries. We present MIRA, a unified framework
 
-
-
-
 arXiv:2609.24547v1 [cs.RO] 21 Sep 2026
                                             for full-duplex embodied companion interaction. Given streaming user speech, dialogue history, and vocal
                                             affect, MIRA predicts both the response text and an explicit embodiment cue. Discrete social behaviors
@@ -32,9 +29,6 @@ arXiv:2609.24547v1 [cs.RO] 21 Sep 2026
                                             real-robot deployment measurements characterize streaming responsiveness and interruption handling.
 
                                              Homepage: https://gagajian.github.io/MIRA/
-
-
-
 
                                          1. Introduction
                                          A companion robot is not only expected to answer a user’s questions, but also to participate in an ongoing
@@ -86,7 +80,6 @@ When a user barge-in occurs (red dashed path), active speech and joint trajector
 and cancelled at the execution boundary, enabling safe physical halting while retaining conversational context
 for subsequent turn arbitration.
 
-
 changing conversational state. We focus on explicit behavior selection, continuity across motion updates, and
 response-level control of outputs awaiting execution.
 We present a Full-Duplex Embodied Companion for Natural Human–Robot Interaction (MIRA), for real-time
@@ -118,7 +111,6 @@ The contributions of this work are:
     • We propose MIRA, a real-time full-duplex human-robot interaction framework that coordinates dialogue
       decisions, social behaviors, and streaming co-speech motion through an explicit embodiment-cue protocol
 
-
                                                                  2
      and unified response-lifecycle management.
    • We introduce CORTEX, a comprehensive interaction architecture bridging high-level cognition to
@@ -130,7 +122,6 @@ The contributions of this work are:
      prediction with bounded, interruptible physical commitment.
    • We present a system-level evaluation of motion quality, streaming performance, and interruption
      handling, demonstrating these capabilities on a physical Astribot S1 humanoid robot.
-
 
 2. Related Work
 2.1 Streaming and Full-Duplex Spoken Dialogue Systems
@@ -170,7 +161,6 @@ expression must remain legible and appropriate to the specific interaction conte
 also reflected in work on expressive face and body representations, which models identity, pose, and affect
 as structured but uncertain components of animation [17, 9, 27, 38]. MIRA aligns with this conservative
 paradigm. Instead of mapping noisy vocal affect directly to low-level motor commands, the speech-derived
-
 
                                                        3
 affect cue is fused with transcript semantics, dialogue history, and interaction state to select an appropriate
@@ -224,8 +214,6 @@ MIRA treats these challenges as core components of the motion interface rather t
 details. Under RHPC, ROSCO predicts an overlapping future horizon from causal audio and generated motion
 history, but commits only a short prefix for execution. Retrieved discrete motions and generated continuous
 
-
-
                                                         4
   (a) CORTEX interaction policy                                                                           (b) Embodiment routing                         (c) Robot-side execution
 
@@ -256,11 +244,9 @@ history, but commits only a short prefix for execution. Retrieved discrete motio
                                    Reject stale packets
               Abort                                                     Admit next turn
 
-
                                   Dialogue history is retained                                                                                                 Accepted
                                                                                                                               Retrieved motion clips          commands
                                                                                                                                                                                   Astribot S1
-
 
 Figure 2 - MIRA system architecture. (a) CORTEX combines the transcript, vocal affect, dialogue
 history, and playback state to manage turn admission and stream responses. The cue parser separates
@@ -270,10 +256,8 @@ The robot-side execution layer applies configured joint and collision checks bef
 audio playback. Speech and motion share a response identity; the red dashed paths indicate cancellation
 requests for the active response, allowing its pending outputs to be invalidated while retaining dialogue history.
 
-
 trajectories then converge at a robot-side execution boundary that validates session identity, checks physical
 constraints, converts timing, and dispatches commands.
-
 
 3. MIRA System Architecture and Interaction Policy
 3.1 System Overview
@@ -296,7 +280,6 @@ Interaction Policy processes incoming user audio to obtain linguistic and vocal-
 conversational and interaction state, and produces a natural-language response together with a symbolic
 embodiment cue. The internal decision process, including the dual-timescale policies and interruption handling,
 is described in Sec. 3.2. The Embodiment Routing stage maps the selected cue to its corresponding
-
 
                                                                                                       5
 physical pathway. Discrete social behaviors (e.g., greeting, listen) are retrieved from a validated behavior
@@ -352,9 +335,6 @@ through shared connection state, including playback status, an abort flag, and t
 TTS segments and motion-control messages with that response. An interruption marks the current response
   1 https://github.com/snakers4/silero-vad
 
-
-
-
                                                         6
 Table 1 - Representative embodiment-cue vocabulary. The table shows a representative subset of the
 cue vocabulary used in our system. Each cue specifies a communicative behavior family or execution route,
@@ -367,8 +347,6 @@ which is realized through either streaming co-speech generation or pre-validated
  confused         Uncertainty, misunderstanding, or failed understanding      Confusion / clarification bank
  apologize        Conversational repair or explicit apology                   Apology / repair bank
  idle             Neutral hold or fallback                                    Idle bank / default pose
-
-
 
 as aborted, clears pending output queues, and dispatches speech-stop and motion-end commands. These
 operations stop ongoing response production while retaining the dialogue history for subsequent arbitration
@@ -409,7 +387,6 @@ co-speech motion, with each motion stream represented as a sequence of qpos fram
 these inputs into robot-side commands and enforces the final physical execution constraints.
 Discrete embodiment cues are mapped to pre-validated robot actions and dispatched to the robot. For speak,
 
-
                                                        7
 the bridge opens a realtime co-speech session and receives a motion stream generated by ROSCO (Sec. 4).
 The first qpos frame of the stream is sent to a brief move_to transition. This transition moves the robot
@@ -439,7 +416,6 @@ robot-side controller. The modular architecture also makes the individual servic
 Streaming speech APIs, dialogue models, and downstream behavior services can be wrapped behind the
 session-scoped CORTEX interface without changing the cue-routing protocol.
 
-
 4. ROSCO: Robotic Streaming Co-Speech Generation
 The <motion:speak> route requires robot motion to remain synchronized with the temporal structure of
 speech, including its rhythm, pauses, and prosodic emphasis. Unlike retrieved behavior families, whose
@@ -466,9 +442,6 @@ positions of 44 tracked body segments, and Rt ∈ R
                                               6D     264
                                                          the local link rotations in the continuous 6D
   2 https://mujoco.org/
-
-
-
 
                                                           8
  (a) Streaming generation
@@ -507,8 +480,6 @@ positions of 44 tracked body segments, and Rt ∈ R
                                                                                                                                 Lrollout                       Causal SA / CA
  Same noisy motion, prefix and diffusion step                                                                                                                  key time ≤ query time
 
-
-
 Figure 3 - Overview of ROSCO. (a) Streaming generation. ROSCO-DiT predicts a clean motion
 window conditioned on the preceding motion context and causal audio features. The cached rich-motion
 history provides the prefix for subsequent updates. (b) Prefix-DiT block. ROSCO-DiT consists of stacked
@@ -521,7 +492,6 @@ margin-based audio loss contrasts matched and shuffled conditions through recons
 prediction separation. For autoregressive rollout, the matched prediction is detached, its joint velocities are
 recomputed from the predicted qpos, and the latest C frames are retained to form the next prefix Pi+1 . The
 shared model then predicts the next chunk for rollout supervision.
-
 
 representation [43]. Joint qpos and local-body positions are normalized using statistics computed over the
 training split, with the same statistics reused during inference. Joint velocities are computed from the
@@ -545,7 +515,6 @@ The model then reconstructs the clean target motion conditioned on the motion pr
 
                                                                            X̂i = fθ (X̃iτ , Pi , Ai , Aprev
                                                                                                        i    , τ ),                                                                      (5)
-
 
                                                                                                       9
 where τ is the diffusion timestep. The noisy target tokens X̃iτ and clean prefix tokens Pi are concatenated
@@ -608,7 +577,6 @@ corresponding motion predictions to respond differently:
                                           + λsep msep − mean |q̂ + − q̂ − | + ,
                                                                           
 
-
                                                        10
   Predict-more-than-commit streaming inference
   50-frame prediction / 15-frame commitment / 10-frame prefix / 30 fps
@@ -628,13 +596,11 @@ corresponding motion predictions to respond differently:
 
      Calli+2                                                  Prefix          Commit 15                   Revisable prediction (35)
 
-
                                                                                                                                       time
   Only committed rich frames enter the next prefix; joint-angle slices are sent to the controller.
 Figure 4 - Overlapping-window streaming inference. Each call predicts 50 frames but commits only
 the first 15. The next call advances by 15 frames, reuses the latest 10 committed frames as prefix context,
 and predicts an overlapping future horizon.
-
 
 where q̂ + and q̂ − denote the predicted joint qpos under matched and shuffled audio conditions, respectively.
 The margin maudio encourages a margin between the reconstruction losses under matched and mismatched
@@ -643,7 +609,6 @@ between the corresponding motion predictions in joint qpos space. The stop-gradi
 the matched-condition loss from being optimized through this comparison. The complete training objective is:
 
                                           L = λrich Lrich + λroll Lrollout + λaudio Laudio .                                             (10)
-
 
 4.4 Receding-Horizon Prefix Commitment Inference
 To balance the need for a sufficiently long temporal context with the low-latency requirements of streaming
@@ -670,8 +635,6 @@ which is beneficial for full-duplex interaction. Since only 15 frames (0.50 s) a
 interruption triggered by CORTEX does not require discarding a long pre-generated trajectory. Instead, the
 active motion session can be terminated after the currently committed segment, while continuity is preserved
 up to the last committed frame and the system remains responsive to user barge-in.
-
-
 
                                                                        11
 5. Experiments
@@ -725,27 +688,16 @@ different beat extraction and alignment procedures, we report them separately ra
 scores as directly interchangeable. For BC, let A = {ai } denote the audio-onset timestamps detected from the
 input waveform, where each ai marks the temporal location of a detected audio onset. Let pt,j ∈ R3 denote
 
-
                                                         12
  Wave
 
-
-
-
  Wiggle
 
-
-
-
  Dance
-
-
-
 
 Figure 5 - Visualization of representative robot motions in the embodiment-cue vocabulary.
 Each embodiment cue is associated with multiple pre-authored motion chunks, from which one is randomly
 selected during interaction.
-
 
 the FK position of the j-th selected joint at frame t. We compute the frame-to-frame speed of each selected
 joint and detect local minima using an order of seven frames. We then retain local minima with normalized
@@ -784,7 +736,6 @@ global motion-beat set M . BeatAlign then computes the audio-to-motion alignment
 where σB = 3 motion frames = 0.1 s at FPS = 30. This score averages over audio onsets and therefore
 measures how well the generated robot motion covers the detected audio onsets.
 
-
                                                         13
 Table 2 - Quantitative evaluation of ROSCO. BC and BeatAlign measure audio-motion synchronization,
 FID-G measures geometric motion-distribution discrepancy, and Collision Rate measures the rate of kinematic
@@ -795,8 +746,6 @@ self-collision. Bold values indicate the best performance among generative basel
  GestureLSM [22]             0.0049                0.5849               0.3420                    3.09%
  MIBURI [25]                 0.0766                0.5552               0.2427                    3.01%
  ROSCO (Ours)                0.3039                0.5726               0.1111                    2.61%
-
-
 
 Motion-Distribution Fidelity. To measure motion-distribution fidelity, we compute FID-G distance. For
 each prediction-reference pair, we first truncate both trajectories to their common duration and resample them
@@ -841,7 +790,6 @@ Streaming Efficiency: motion synthesis must run faster than physical playback to
 motion execution; (ii) Turn Responsiveness: the system should minimize the delay before speech and
 motion begin; and (iii) Full-Duplex Preemption: ongoing speech and physical execution must be promptly
 
-
                                                        14
 Table 3 - Runtime latency and full-duplex responsiveness of MIRA on Astribot S1. Evaluated
 across multi-turn interaction sessions. user_turn denotes the committed user transcript post-ASR. All metrics
@@ -860,7 +808,6 @@ report the median (P50).
    Co-Speech Motion Synchronization                       user_turn → first_motion_udp            2.36 s
  Full-Duplex Preemption
    Deterministic Interruption Preemption                  speech_started → abort_cmd_sent        466 ms
-
 
 interruptible upon user barge-in. We benchmark these three aspects on the physical Astribot S1 platform across
 continuous multi-turn interaction sessions. Table 3 summarizes the median (P50) runtime measurements.
@@ -896,7 +843,6 @@ examples, this trace-based evaluation examines whether CORTEX can distinguish sp
 robot from concurrent third-party speech and decide whether an ongoing response should be continued or
 interrupted. Four representative cases are summarized in Table 4.
 
-
                                                      15
 Table 4 - Representative multi-party turn-arbitration cases. The examples show how the arbiter uses
 dialogue context for unclear cases and predefined rules for clear cases. The Fast Interruption Gate provides a
@@ -907,7 +853,6 @@ separate fast path for physical interruption.
    Case B            “No, that will not work.”       Dialogue context             INTERRUPT_AND_REPLY
    Case C                     “Um.”                  Predefined rule              IGNORE
    Case D                    “MIRA.”                 Predefined rule              INTERRUPT_AND_REPLY
-
 
 Non-addressed speech. Case A demonstrates CORTEX’s ability to handle multi-party overhearing and
 recover gracefully from false-alarm early aborts. While the robot is presenting, a bystander says “Just sent
@@ -941,7 +886,6 @@ dialogue context. The Fast Interruption Gate handles the time-critical physical 
 robot to stop promptly without waiting for the dialogue-level decision. This design enables CORTEX to avoid
 unnecessary interruptions while responding quickly when an interruption is clearly required.
 
-
 6. Discussion and Limitations
 System Insights: Hybrid Embodiment and Streaming Quality. MIRA couples dialogue reasoning,
 motion generation, and physical execution into a unified interactive loop. Rather than treating motion as
@@ -949,7 +893,6 @@ a passive downstream rendering step, our hybrid routing separates discrete socia
 speaking: pre-validated motion libraries provide deterministic safety envelopes for repeatable behaviors
 (e.g., greetings, listening), while streaming diffusion dynamically adapts to unpredictable speech prosody.
 In continuous physical deployment, streaming quality emerges as an end-to-end system property. Beyond
-
 
                                                       16
 the generative capacity of the diffusion backbone, real-time fluidity depends critically on prefix feedback,
@@ -965,7 +908,6 @@ benchmarks establish the essential technical viability, streaming throughput, an
 for embodied interaction, long-term human-subject studies in naturalistic environments remain an important
 next step to fully assess subjective companion dynamics and sustained user engagement.
 
-
 7. Conclusion
 We presented MIRA, a unified framework for real-time embodied companion interaction. MIRA links user-
 intent understanding, response generation, embodiment-cue prediction, and robot motion within a single
@@ -977,7 +919,6 @@ long prediction horizon for smooth streaming motion while limiting physical comm
 segment. Finally, a robot-side bridge provides a final safety layer, enforcing timing and physical constraints
 for safe execution. Together, these components form an extensible architecture that translates companion
 responses and embodiment cues into timely, expressive, and physically contained robot behavior.
-
 
 References
  [1] Michael Ahn, Anthony Brohan, Noah Brown, et al. 2023. Do As I Can, Not As I Say: Grounding
@@ -1001,7 +942,6 @@ References
  [8] Daniel Cudeiro, Timo Bolkart, Cassidy Laidlaw, Anurag Ranjan, and Michael J. Black. 2019. Capture,
      Learning, and Synthesis of 3D Speaking Styles. In Proceedings of the IEEE/CVF Conference on Computer
      Vision and Pattern Recognition (CVPR). IEEE, Los Alamitos, CA, USA, 10101–10111.
-
 
                                                       17
  [9] Radek Danecek, Michael J. Black, and Timo Bolkart. 2022. EMOCA: Emotion Driven Monocular Face
@@ -1052,8 +992,6 @@ References
      In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR).
      IEEE, Los Alamitos, CA, USA, 10462–10472.
 
-
-
                                                     18
 [24] Matthew Loper, Naureen Mahmood, Javier Romero, Gerard Pons-Moll, and Michael J. Black. 2015.
      SMPL: A Skinned Multi-Person Linear Model. ACM Transactions on Graphics (Proc. SIGGRAPH Asia)
@@ -1102,8 +1040,6 @@ References
      on Pattern Analysis and Machine Intelligence 48, 2 (2026), 1778–1794. doi:10.1109/TPAMI.2025.3618174
 [39] Youngwoo Yoon, Bok Cha, Joo-Haeng Lee, Minsu Jang, Jaeyeon Lee, Jaehong Kim, and Geehyuk Lee.
 
-
-
                                                      19
     2020. Speech Gesture Generation from the Trimodal Context of Text, Audio, and Speaker Identity. ACM
     Transactions on Graphics (TOG) 39, 6 (2020), 222:1–222:16.
@@ -1123,8 +1059,4 @@ References
      Models for Audio-Driven Co-Speech Gesture Generation. In IEEE/CVF Conference on Computer Vision
      and Pattern Recognition (CVPR). IEEE, Los Alamitos, CA, USA, 10544–10553.
 
-
-
-
                                                     20
-

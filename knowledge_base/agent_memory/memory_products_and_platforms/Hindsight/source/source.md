@@ -34,8 +34,6 @@ Commit: a921929a0e0ea82fb49da1daa0ca3e152e41fcc1
 
 ---
 
-
-
 ## What is Hindsight?
 
 Hindsight™ is an agent memory system built to create smarter agents that learn over time. Most agent memory systems focus on recalling conversation history. Hindsight is focused on making agents that learn, not just remember.
@@ -55,8 +53,6 @@ It eliminates the shortcomings of alternative techniques such as RAG and knowled
 - [Resources](#resources)
 
 ---
-
-
 
 ## Memory Performance & Accuracy
 
@@ -79,8 +75,6 @@ Hindsight is being used in production at Fortune 500 enterprises and by a growin
 > Works with Claude Code, Cursor, and other AI coding assistants.
 
 ---
-
-
 
 ### 1. Start a server
 
@@ -137,8 +131,6 @@ helm install hindsight oci://ghcr.io/vectorize-io/charts/hindsight \
 
 All options, including Windows and air-gapped setups, are covered in the [installation guide](https://hindsight.vectorize.io/developer/installation).
 
-
-
 ### 2. Connect a client
 
 ```bash
@@ -155,17 +147,11 @@ from hindsight_client import Hindsight
 
 client = Hindsight(base_url="http://localhost:8888")
 
-
-
 # Retain: Store information
 client.retain(bank_id="my-bank", content="Alice works at Google as a software engineer")
 
-
-
 # Recall: Search memories
 client.recall(bank_id="my-bank", query="What does Alice do?")
-
-
 
 # Reflect: Generate disposition-aware response
 client.reflect(bank_id="my-bank", query="Tell me about Alice")
@@ -190,8 +176,6 @@ main();
 
 Full reference: [Python](https://hindsight.vectorize.io/sdks/python) · [Node.js](https://hindsight.vectorize.io/sdks/nodejs) · [Go](https://hindsight.vectorize.io/sdks/go) · [CLI](https://hindsight.vectorize.io/sdks/cli) · [REST API](https://hindsight.vectorize.io/api-reference)
 
-
-
 ### Supported Platforms
 
 | Platform | Docker | Bare Metal (pip) | Embedded DB (pg0) |
@@ -202,8 +186,6 @@ Full reference: [Python](https://hindsight.vectorize.io/sdks/python) · [Node.js
 | **Windows** (x86_64) | ✅ | ✅ | ✅ |
 
 ⚠️ Intel Macs: use `hindsight-all-slim` — see the [installation guide](https://hindsight.vectorize.io/developer/installation#supported-platforms) for details.
-
-
 
 ### Python Embedded (no server required)
 
@@ -231,8 +213,6 @@ A [Node.js equivalent](https://hindsight.vectorize.io/sdks/hindsight-all-npm) an
 
 ---
 
-
-
 ### LLM Wrapper (2 lines of code)
 
 The easiest way to add memory to an existing agent is the LLM Wrapper. Swap your LLM client for a wrapped one — memories are then stored and retrieved automatically on every call, with no other changes to your code.
@@ -245,16 +225,12 @@ pip install hindsight-litellm
 from openai import OpenAI
 from hindsight_litellm import wrap_openai
 
-
-
 # Defaults to Hindsight Cloud; pass hindsight_api_url for a self-hosted server.
 client = wrap_openai(
     OpenAI(),
     bank_id="user-123",
     hindsight_api_url="http://localhost:8888",
 )
-
-
 
 # and retains the conversation after it.
 response = client.chat.completions.create(
@@ -266,8 +242,6 @@ response = client.chat.completions.create(
 `wrap_anthropic()` does the same for the Anthropic SDK, and every setting — bank, recall budget, fact types, reflect instead of recall — can be overridden per call with `hindsight_*` kwargs. LiteLLM sits underneath, so the same integration covers **100+ models**. See the [LiteLLM integration](https://hindsight.vectorize.io/sdks/integrations/litellm).
 
 If you need explicit control over *when* memories are stored and recalled, use the [SDKs or REST API](#2-connect-a-client) directly instead.
-
-
 
 ### Integrations
 
@@ -436,4 +410,3 @@ dev-dependencies = []
 - SECURITY.md (~39 lines)
 - skills/ (dir, 162 files, ~56181 lines)
 - uv.lock (~5709 lines)
-

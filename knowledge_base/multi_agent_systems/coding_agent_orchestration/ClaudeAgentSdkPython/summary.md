@@ -237,14 +237,12 @@ Positioning: this repo is a version-pinned, CLI-coupled Python binding for Claud
 ```python
 from claude_agent_sdk import query, ClaudeAgentOptions, AssistantMessage, TextBlock
 
-
 # Simple query
 async for message in query(prompt="Hello Claude"):
     if isinstance(message, AssistantMessage):
         for block in message.content:
             if isinstance(block, TextBlock):
                 print(block.text)
-
 
 # With options
 options = ClaudeAgentOptions(
@@ -261,7 +259,6 @@ async for message in query(prompt="Tell me a joke", options=options):
 ```python
 from claude_agent_sdk import tool, create_sdk_mcp_server, ClaudeAgentOptions, ClaudeSDKClient
 
-
 # Define a tool using the @tool decorator
 @tool("greet", "Greet a user", {"name": str})
 async def greet_user(args):
@@ -270,7 +267,6 @@ async def greet_user(args):
             {"type": "text", "text": f"Hello, {args['name']}!"}
         ]
     }
-
 
 # Create an SDK MCP server
 server = create_sdk_mcp_server(

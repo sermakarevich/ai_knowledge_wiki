@@ -38,10 +38,6 @@ Video
 
 Marko Crnjanski
 
-
-
-
-
 # The Real Source of Truth Is No Longer Code – It’s the Specifications
 
       AI can write the code. The harder question is whether anyone still understands what it was supposed to do six months later.
@@ -52,10 +48,6 @@ Spec-driven development aims to change that: the source of truth is no longer th
 
 At WeAreDevelopers in Berlin, I spoke with Predrag Radenkovic, CTO at Codeplain, about why some developers are skeptical of “review the spec, not the code” – and where this approach works today, and where teams still need to be careful.
 
-
-
-
-
 ## What is the main shift from prompt-driven coding to spec-driven development?
 
 Predrag: Prompt-driven coding operates at the level of code. Every decision an engineer makes gets translated directly into the implementation. All the maintenance happens on the level of code, where the intent behind the original solution is no longer available to the coding agent.
@@ -63,10 +55,6 @@ Predrag: Prompt-driven coding operates at the level of code. Every decision an e
 Spec-driven development raises the level of abstraction. You treat the spec as the only source of truth: you define the necessary detail in natural language, and the system is built and validated from that. The intent persists in a simpler, more readable form. So you’re maintaining specs instead of code, and regenerating the code from them.
 
 Agentic skills are what make that workable in practice. Developers don’t want to write specs from scratch, but they’re happy to read them, so the agent drafts the spec incrementally, and the developer reviews and shapes it.
-
-
-
-
 
 ## Why are integrations a good fit for AI-assisted development, and where does direct LLM-based code generation usually break down?
 
@@ -78,10 +66,6 @@ With spec-driven development, the intent lives in the spec. So, when a third-par
 
 Photo: Codeplai.ai
 
-
-
-
-
 ## Codeplain treats reusable specifications as the source of truth. What makes a good spec, and what do developers often get wrong when writing one?
 
 Predrag: Good specs are complete, precise, unambiguous, and free of conflicting requirements. Also, their functionality is split into smaller chunks of reasonable complexity. Free-form specs aren’t ideal because the agent has to process everything at once and validating the requirements gets hard. Structuring the spec into units is what makes it both readable and checkable.
@@ -89,10 +73,6 @@ Predrag: Good specs are complete, precise, unambiguous, and free of conflicting 
 That’s why we built the ***plain language. It lets engineers express intent precisely and keep full control over the functionality that gets implemented from it.
 
 What we’ve noticed over 2.5 years of working on spec-driven development is that engineers aren’t especially good at writing precise specs, but AI agents are. And the other way around: engineers are willing to review a spec thoroughly. That’s the reason why we built agentic skills for writing and validating specs.
-
-
-
-
 
 ## If implementations can be checked against the specification, how does that change testing, code review, and trust in AI-generated code?
 
@@ -104,19 +84,11 @@ Play video: How *codeplain Validates Third-Party APIs with Spec-Driven Agents
 
 Playing loads content from YouTube.
 
-
-
-
-
 ## From your experience scaling integrations, what was the biggest technical lesson about using structured specs instead of direct code generation?
 
 Predrag: When you develop integrations, you become an expert in someone else’s system without creating any additional value compared to your competitors. And it gets harder as the volume of integrations grows. The biggest issue, though, is maintaining them, because around 5% of integrations break each month due to changes in systems you can’t control.
 
 Coding agents are already great at researching and understanding external systems, and we use them to help us write the proper specifications. Once an integration is fully defined in a spec, it’s easier and faster to maintain, because the review cycle boils down to changes in the specs and the rest is automated.
-
-
-
-
 
 ## Some developers are skeptical of ideas like “review the spec, not the code”. Where does this approach work today, and where should teams still be careful?
 

@@ -20,8 +20,6 @@ Commit: 6af0b4caf37dca4526dfd98e9fbd8ce36e7eeb22
 >
 > We recommend migrating to the Agents SDK for all production use cases.
 
-
-
 ## Install
 
 Requires Python 3.10+
@@ -36,8 +34,6 @@ or
 pip install git+https://github.com/openai/swarm.git
 ```
 
-
-
 ## Usage
 
 ```python
@@ -47,7 +43,6 @@ client = Swarm()
 
 def transfer_to_agent_b():
     return agent_b
-
 
 agent_a = Agent(
     name="Agent A",
@@ -74,8 +69,6 @@ New paths converge gracefully,
 What can I assist?
 ```
 
-
-
 # Overview
 
 Swarm focuses on making agent **coordination** and **execution** lightweight, highly controllable, and easily testable.
@@ -87,15 +80,11 @@ These primitives are powerful enough to express rich dynamics between tools and 
 > [!NOTE]
 > Swarm Agents are not related to Assistants in the Assistants API. They are named similarly for convenience, but are otherwise completely unrelated. Swarm is entirely powered by the Chat Completions API and is hence stateless between calls.
 
-
-
 ## Why Swarm
 
 Swarm explores patterns that are lightweight, scalable, and highly customizable by design. Approaches similar to Swarm are best suited for situations dealing with a large number of independent capabilities and instructions that are difficult to encode into a single prompt.
 
 The Assistants API is a great option for developers looking for fully-hosted threads and built in memory management and retrieval. However, Swarm is an educational resource for developers curious to learn about multi-agent orchestration. Swarm runs (almost) entirely on the client and, much like the Chat Completions API, does not store state between calls.
-
-
 
 # Examples
 
@@ -108,8 +97,6 @@ Check out `/examples` for inspiration! Learn more about each one in its README.
 - [`support_bot`](examples/support_bot): A customer service bot which includes a user interface agent and a help center agent with several tools
 - [`personal_shopper`](examples/personal_shopper): A personal shopping agent that can help with making sales and refunding orders
 
-
-
 ## Running Swarm
 
 Start by instantiating a Swarm client (which internally just instantiates an `OpenAI` client).
@@ -119,8 +106,6 @@ from swarm import Swarm
 
 client = Swarm()
 ```
-
-
 
 ### `client.run()`
 
@@ -157,15 +142,11 @@ Once `client.run()` is finished (after potentially multiple calls to agents and 
 | **agent**             | `Agent` | The last agent to handle a message.                                                                                                                                                                                                                                          |
 | **context_variables** | `dict`  | The same as the input variables, plus any changes.                                                                                                                                                                                                                           |
 
-
-
 ## Agents
 
 An `Agent` simply encapsulates a set of `instructions` with a set of `functions` (plus some additional settings below), and has the capability to hand off execution to another `Agent`.
 
 While it's tempting to personify an `Agent` as "someone who does X", it can also be used to represent a very specific workflow or step defined by a set of `instructions` and `functions` (e.g. a set of steps, a complex retrieval, single step of data transformation, etc). This allows `Agent`s to be composed into a network of "agents", "workflows", and "tasks", all represented by the same primitive.
-
-
 
 ## `Agent` Fields
 
@@ -176,8 +157,6 @@ While it's tempting to personify an `Agent` as "someone who does X", it can also
 | **instructions** | `str` or `func() -> str` | Instructions for the agent, can be a string or a callable returning a string. | `"You are a helpful agent."` |
 | **functions**    | `List`                   | A list of functions that the agent can call.                                  | `[]`                         |
 | **tool_choice**  | `str`                    | The tool choice for the agent, if any.                                        | `None`                       |
-
-
 
 ### Instructions
 
@@ -210,8 +189,6 @@ print(response.messages[-1]["content"])
 ```
 Hi John, how can I assist you today?
 ```
-
-
 
 ## Functions
 
@@ -284,4 +261,3 @@ aggressive = 3
 - setup.cfg (~29 lines)
 - swarm/ (dir, 6 files, ~512 lines)
 - tests/ (dir, 5 files, ~292 lines)
-

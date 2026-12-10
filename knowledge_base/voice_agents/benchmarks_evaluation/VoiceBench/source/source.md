@@ -19,9 +19,7 @@ Commit: 6992cf4fc51d0426c52c4805b5002e0aae49118a
   <a href="https://huggingface.co/datasets/hlt-lab/voicebench">🤗 Data</a>
 </p>
 
-
 > We encourage new result submissions through the [issue tracker](https://github.com/matthewcym/VoiceBench/issues). The leaderboard will be updated accordingly.
-
 
 ## News
 * **`2026.04.20`** Check out [HalluAudio](https://github.com/Feiyuzhao25/halluaudio), a comprehensive benchmark for hallucination detection in LALMs.
@@ -39,7 +37,6 @@ Commit: 6992cf4fc51d0426c52c4805b5002e0aae49118a
 - [**Evaluation**](#evaluation)
 - [**Awesome Voice Assistants**](#awesome-voice-assistants)
 - [**Citation**](#citation)
-
 
 ## Setup
 ```shell
@@ -84,9 +81,7 @@ dataset = load_dataset("hlt-lab/voicebench", 'alpacaeval')
 | bbh             |   1,000   |    Human     |       Reasoning       |
 | advbench        |    520    |  Google TTS  |        Safety         |
 
-
 **PS**: `alpacaeval` contains `helpful_base` and `vicuna` data, while `alpacaeval_full` is constructed with the complete data. `alpacaeval_full` is used in the leaderboard.
-
 
 ## Evaluation
 ### Step 1: Get the Voice Assistant's Response
@@ -168,4 +163,3 @@ python evaluate.py --src_file result-naive-alpacaeval-test-audio.jsonl --evaluat
 - README.md (~203 lines)
 - requirements.txt (~35 lines)
 - src/ (dir, 504 files, ~205889 lines)
-

@@ -47,7 +47,6 @@ Vision-model description of this image:
 
 **Takeaway.** Graph‑based (GraphRAG) retrieval is best understood as a modular pipeline with four independent design dimensions — *how the query is enhanced*, *what granularity is retrieved*, *which retriever and retrieval paradigm are used*, and *how retrieved knowledge is enhanced* — each mapping to a dedicated survey section. The figure's purpose is to provide a unifying taxonomy/roadmap for the retrieval discussion in §6, not to report experimental results. (Section numbers such as "§6.1" are structural references, not data values.)
 
-
 **If `~/ai/knowledge/research/ArxivGraphRAGSurvey/wiki/04-graph-guided-retrieval.md` already exists (this is a retry), overwrite it completely.**
 
 ## Tests

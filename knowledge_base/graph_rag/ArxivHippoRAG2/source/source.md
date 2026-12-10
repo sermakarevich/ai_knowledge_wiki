@@ -9,15 +9,10 @@ Topic: graph_rag
                                                      From RAG to Memory: Non-Parametric Continual Learning for
                                                                     Large Language Models
 
-
                                                             Bernal Jiménez Gutiérrez * 1 Yiheng Shu * 1 Weijian Qi 1 Sizhe Zhou 2 Yu Su 1
-
 
                                                                    Abstract                                  1. Introduction
                                                Our ability to continuously acquire, organize, and            In an ever-evolving world, the ability to continuously ab-
-
-
-
 
 arXiv:2502.14802v2 [cs.CL] 19 Jun 2025
                                                leverage knowledge is a key feature of human                  sorb, integrate, and leverage knowledge is one of the most
@@ -67,13 +62,9 @@ arXiv:2502.14802v2 [cs.CL] 19 Jun 2025
                                                                                                          1
                    From RAG to Memory: Non-Parametric Continual Learning for Large Language Models
 
-
-
-
 Figure 1. Evaluation of continual learning capabilities across three key dimensions: factual memory (NaturalQuestions, PopQA), sense-
 making (NarrativeQA), and associativity (MuSiQue, 2Wiki, HotpotQA, and LV-Eval). HippoRAG 2 surpasses other methods across all
 benchmark categories, bringing it one step closer to a true long-term memory system.
-
 
 PageRank algorithm (Haveliwala, 2002) and an LLM’s abil-             PageRank (PPR) methodologies while addressing its query-
 ity to automatically construct a KG and endow the retrieval          based contextualization limitations by integrating passages
@@ -252,7 +243,6 @@ between such pair. This process enables the KG to link                 different
 synonyms across different passages, facilitating the integra-          encodes information through the simultaneous activation
 tion of both old and new knowledge during learning. 3)                 of many neurons, resulting in a distributed and redundant
 
-
                                                                    4
                   From RAG to Memory: Non-Parametric Continual Learning for Large Language Models
 
@@ -329,13 +319,11 @@ Recall involves actively retrieving information without exter-       using PPR r
                                                                  5
                    From RAG to Memory: Non-Parametric Continual Learning for Large Language Models
 
-
                                                       Table 1. Dataset statistics
 
                                      NQ    PopQA        MuSiQue       2Wiki     HotpotQA      LV-Eval   NarrativeQA
                 Num of queries    1, 000     1, 000        1, 000     1, 000         1, 000       124            293
                 Num of passages   9, 633     8, 676       11, 656     6, 119         9, 811   22, 849         4, 111
-
 
 4.2. Datasets                                                         corpus collection, we segment long-form contexts of LV-
                                                                       Eval into shorter passages while maintaining the same RAG
@@ -402,7 +390,6 @@ atlas?tab=readme-ov-file#corpora
                                                                   6
                     From RAG to Memory: Non-Parametric Continual Learning for Large Language Models
 
-
 Table 2. QA performance (F1 scores) on RAG benchmarks using Llama-3.3-70B-Instruct as the QA reader. No retrieval means evaluating
 the parametric knowledge of the readers. All structure-augmented RAG baselines and HippoRAG 2 use Llama-3.3-70B-Instruct as the
 LLM to generate their structure and NV-Embed-v2 as their retriever. This table, along with the following ones, highlight the best and
@@ -428,7 +415,6 @@ the best NV-Embed-v2 baseline (p < 0.05).
   HippoRAG (Gutiérrez et al., 2024)           55.3      55.9       35.1      71.8          63.5         8.4           16.3         53.1
   HippoRAG 2                                  63.3†      56.2        48.6†      71.0†       75.5       12.9†           25.9         59.8
 
-
 Table 3. Retrieval performance (passage recall@5) on RAG benchmarks. * denotes the report from the original paper. The compared
 structure-augmented RAG methods are reproduced with the same LLM and retriever as ours for a fair comparison. GraphRAG and
 LightRAG are not presented because they do not directly produce passage retrieval results.
@@ -449,7 +435,6 @@ LightRAG are not presented because they do not directly produce passage retrieva
                HippoRAG (reproduced)                      44.4    53.8     53.2               90.4        77.3        63.8
                HippoRAG 2                                    78.0        51.7      74.7       90.4        96.3        78.2
 
-
 QA Performance. Table 2 presents the QA performance of                   poRAG, HippoRAG 2 shows even greater improvements,
 various retrievers across multiple RAG benchmarks using                  validating its neuropsychology-inspired approach. These
 Llama-3.3-70B-Instruct as the QA reader. HippoRAG 2                      results highlight HippoRAG 2 as a state-of-the-art RAG
@@ -463,10 +448,8 @@ while struggling in complex cases. Notably, HippoRAG 2                   augment
 outperforms NV-Embed-v2 by 9.5% F1 on 2Wiki and by                       in multi-hop QA. HippoRAG 2 consistently outperforms
 3.1% on the challenging LV-Eval dataset. Compared to Hip-                all other methods across nearly all settings. An analysis
 
-
                                                                      7
                      From RAG to Memory: Non-Parametric Continual Learning for Large Language Models
-
 
 Table 4. Ablations. We report passage recall@5 on multi-hop QA
 benchmarks using several alternatives to our final design in graph                  60
@@ -529,7 +512,6 @@ improves Recall@5 by 12.5% compared to NER-to-node.                      and NV-
                                                                      8
                    From RAG to Memory: Non-Parametric Continual Learning for Large Language Models
 
-
 Table 6. We show exemplary retrieval results (the title of passages) from HippoRAG 2 and NV-Embed-v2 on different types of questions.
 Bolded items denote the titles of supporting passages.
 
@@ -541,7 +523,6 @@ Bolded items denote the titles of supporting passages.
  QA              Erik Hort’s birth-     2. Horton Park (Saint Paul,         bello)                              2. Horton Park (Saint Paul,
                  place a part of?       Minnesota)                          (Erik Hort, born in, New York)      Minnesota)
                                         3. Hertfordshire                                                        3. Monstebello, New York
-
 
                                                                             “Montebello” during the query-to-triple step, which contains
 Table 7. Robust to different dense retrievers. Passage recall@5
@@ -828,7 +809,6 @@ left with zero triples after filtering. Although not necessarily an error in fil
                                                                13
          From RAG to Memory: Non-Parametric Continual Learning for Large Language Models
 
-
                                                          Triple Filter
 
 Instruction:
@@ -844,7 +824,6 @@ an empty list, {"fact": []}.
 The accuracy of your response is paramount, as it will directly impact the decisions made by these high-level
 stakeholders. You must only use facts from the candidate list and not generate new facts. The future of critical decision-
 making relies on your ability to accurately filter and present relevant information.
-
 
 Demonstration:
 
@@ -893,22 +872,15 @@ by", "ravi"], ["ravi shankar sharma", "composed music for", "hindi films"], ["gu
 Fact After Filter: "{"fact":[["aulad","has music composed by","chitragupta shrivastava"],["aulad","is a","1968 hindi
 language drama film"]]}"
 
-
 Input:
 
 Question: {}
 Fact Before Filter: {}
 Fact After Filter: {}
 
-
-
-
                            Figure 4. LLM prompts for triple filtering (recognition memory).
                                                                   14
 From RAG to Memory: Non-Parametric Continual Learning for Large Language Models
-
-
-
 
                                        Query to Triple
 
@@ -919,13 +891,11 @@ Fact After Filter: {}
  Filtered Triples      ("Erik Hort", "born in", "Montebello"), ("Erik Hort", "born in", "New
  York")
 
-
                                        PPR Seed Nodes
 
  Seed Phrase Nodes               ("Montebello", 1.0), ("Erik Hort", 0.995), ("New York", 0.989)
  Seed Passage Nodes (Title) ("Erik Hort", 0.05), ("Horton Park (Saint Paul, Minnesota)",
  0.031), ("Hertfordshire”, 0.028), …
-
 
                                    Returned Top Passages
 
@@ -959,15 +929,10 @@ Fact After Filter: {}
  the north shore of the Ottawa River and is part of the Outaouais, one of roughly 12
  historical regions of Québec.
 
-
                         Figure 5. An example of HippoRAG 2 pipeline.
-
-
-
 
                                                 15
                        From RAG to Memory: Non-Parametric Continual Learning for Large Language Models
-
 
 Table 8. QA performance (EM / F1 scores) on RAG benchmarks. No retrieval means evaluating the parametric knowledge of the readers.
 HippoRAG (and HippoRAG 2) uses the denoted LLM for OpenIE (triple filtering) and QA reading.
@@ -997,9 +962,6 @@ HippoRAG (and HippoRAG 2) uses the denoted LLM for OpenIE (triple filtering) and
  HippoRAG (Gutiérrez et al., 2024)        37.2 / 52.2   42.5 / 56.2   24.0 / 35.9    59.4 / 67.3   46.3 / 60.0    4.8 / 7.6      2.1 / 16.1    38.9 / 51.2
  HippoRAG 2                                43.4 / 60.0   41.7 / 55.7   35.0 / 49.3    60.5 / 69.7   56.3 / 71.1   10.5 / 14.0     5.8 / 25.2    44.3 / 58.1
 
-
-
-
 the triples has failed, where HippoRAG 2 directly uses the results from dense retrieval as a substitute. Overall, though
 recognition memory is an essential component, the precision of the triple filter has room for further improvement.
 Graph Construction Graph construction is challenging to evaluate, but we find that only 2% of the samples do not contain
@@ -1028,7 +990,6 @@ time and memory efficiency, HippoRAG 2 is the only one that outperforms this str
                                                                             16
                   From RAG to Memory: Non-Parametric Continual Learning for Large Language Models
 
-
 Table 9. Passage recall@2 / @5 on RAG benchmarks. * denotes the report from the original paper while we reproduce the HippoRAG
 results with aligned LLM and retriever.
 
@@ -1051,12 +1012,10 @@ results with aligned LLM and retriever.
  HippoRAG 2 (GPT-4o-mini)                  44.4 / 76.4   43.5 / 52.2   53.5 / 74.2   74.6 / 90.2   80.5 / 95.7   59.3 / 77.7
  HippoRAG 2 (Llama-3.3-70B-Instruct)       45.6 / 78.0   43.9 / 51.7   56.1 / 74.7   76.2 / 90.4   83.5 / 96.3   61.1 / 78.2
 
-
 G. Implementation Details and Hyperparameters
 G.1. HippoRAG 2
 We provide a detailed explanation of the PPR initialization process used in HippoRAG 2 here. The key goal is to determine
 the seed nodes for the PPR search and assign appropriate reset probabilities to ensure an effective retrieval process.
-
 
 Seed Node Selection The seed nodes for the PPR search are categorized into two types: phrase nodes and passage nodes.
 All the scores given by the embedding model below use normalized embedding to calculate. 1) Phrase Nodes: These seed
@@ -1068,14 +1027,12 @@ Passage Nodes: Each passage node is initially scored using an embedding-based si
 follows. All passage nodes are taken as seed nodes since we find that activating a broader set of potential passages is more
 effective for uncovering passages along multi-hop reasoning chains compared to focusing only on the top-ranked passages.
 
-
 Reset Probability Assignment After determining the seed nodes, we assign reset probabilities to control how likely the
 PPR algorithm will return to these nodes during the random walk. The rules are: 1) Phrase nodes receive reset probabilities
 directly as their ranking scores. 2) Passage nodes receive reset probabilities proportional to their embedding similarity
 scores, i.e., to balance the influence of phrase nodes and passage nodes, we apply a weight factor to the passage node scores.
 Specifically, the passage node scores are multiplied by the weight factor discussed in Section 6.2. This ensures that passage
 nodes and phrase nodes contribute appropriately to the retrieval process.
-
 
 PPR Execution and Passage Ranking Once the seed nodes and their reset probabilities are initialized, we run PPR over
 the constructed graph. The final ranking of passages is determined based on the PageRank scores of the passage nodes.
@@ -1088,9 +1045,6 @@ retrieval of relevant passages, especially for multi-hop reasoning tasks.
 
                                                                17
                    From RAG to Memory: Non-Parametric Continual Learning for Large Language Models
-
-
-
 
 Table 10. Knowledge graph statistics using different LLMs for OpenIE. The nodes and triples are counted based on unique values.
 
@@ -1111,9 +1065,6 @@ Table 10. Knowledge graph statistics using different LLMs for OpenIE. The nodes 
  # of synonym edges        1, 094, 651      901, 528      1, 304, 605      715, 763      1, 126, 501      3, 268, 084            14, 075
  # of context edges           142, 419      127, 568         146, 293       68, 348         133, 220         404, 210            38, 632
  # of total edges          1, 351, 970      494, 082      1, 576, 801      846, 737      1, 379, 351      3, 975, 785            77, 080
-
-
-
 
                            Table 11. Two examples from MuSiQue where passage recall@5 is less than 1.0.
 
@@ -1148,11 +1099,8 @@ Table 10. Knowledge graph statistics using different LLMs for OpenIE. The nodes 
  Filtered Triple                (”Fleetboston Financial”, ”was acquired by”, ”Bank of America”)
                                 All above subjects and objects appear in supporting passages
 
-
-
                                                                   18
                    From RAG to Memory: Non-Parametric Continual Learning for Large Language Models
-
 
 Table 12. We report the computational resource requirements (indexing tokens, indexing time, time per query, GPU memory requirements
 during QA) for the RAG baselines on the MuSiQue corpus (11,656 passages). For each metric, we include the percentage that this method
@@ -1165,8 +1113,6 @@ obtains with respect to the HippoRAG 2 metric (100%).
  QA Time/Query (sec)       0.3 (25.0%)       0.6 (50.0%)     13.3 (1008.3%)      10.7 (891.7%)          0.9 (75.0%)     1.2 (100.0%)
  QA GPU Memory (GB)        1.7 (17.2%)      1.4 (14.1%)       4.5 (45.5%)            3.7 (37.4%)        6.0 (60.6%)    9.9 (100.0%)
 
-
-
 Hyperparameters We perform hyperparameter tuning on 100 examples from MuSiQue’s training data. The hyperparame-
 ters are listed in Table 13.
 
@@ -1177,7 +1123,6 @@ ters are listed in Table 13.
                                                   Damping Factor of PPR        0.5
                                                       Temperature              0.0
 
-
 G.2. Comparison Methods
 We use PyTorch (Paszke et al., 2019) and HuggingFace (Wolf et al., 2019) for dense retrievers and BM25s (Lù, 2024)
 for the BM25 implementation. For GraphRAG (Edge et al., 2024) and LightRAG (Guo et al., 2024), we adhere to their
@@ -1186,7 +1131,6 @@ from HippoRAG (Gutiérrez et al., 2024) is applied to rephrase the original res
 
 Hyperparameters We keep the default indexing hyperparameters for GraphRAG and LightRAG. For QA, we perform
 hyperparameter tuning on the same 100 samples as Appendix G.1.
-
 
                                      Table 14. Hyperparameters set on GraphRAG and LightRAG
 
@@ -1201,8 +1145,4 @@ hyperparameter tuning on the same 100 samples as Appendix G.1.
                                     Max Cluster Size                            10                −
                                     Entity Summary Max Tokens                   −                500
 
-
-
-
                                                                  19
-

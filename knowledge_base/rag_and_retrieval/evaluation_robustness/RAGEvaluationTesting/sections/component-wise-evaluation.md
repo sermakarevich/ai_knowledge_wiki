@@ -149,4 +149,3 @@ Rubric: 2 = reproducibility + diffing.
 - Bucket everything. Averages hide risk.
 - Pin versions for reproducibility.
 - Convert incidents into tests (auto-curation).
-

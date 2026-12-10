@@ -20,7 +20,6 @@ Commit: 28b842988bcebde172f8f961c7ef152ecfbfce8b
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge&labelColor=555555)](https://opensource.org/licenses/Apache-2.0)
 
-
 <!-- <img src="PENDING" alt="Watermark" style="width: 40px; height: auto"> -->
 > ⚠️ X-Talk is in active prototyping. Interfaces and functions are subject to change. We will try to keep interfaces stable.
 
@@ -37,7 +36,6 @@ X-Talk is an open-source full-duplex cascaded spoken dialogue system framework f
     - **Concurrency** is ensured through asynchronous backend
     - Websocket-based implementation empowers deployment **from web browsers to edge devices**.
 
-
 ## 📚 Contents
 
 - [Demo](#demo)
@@ -50,13 +48,10 @@ X-Talk is an open-source full-duplex cascaded spoken dialogue system framework f
 
 <a id="demo"></a>
 
-
 ### Online Demo
 [Demo Link](https://xtalk.sjtuxlance.com/)
 
 This demo runs on 4090 cluster with 8-bit quantized *SenseVoice* as speech recognizer, *IndexTTS 1.5* as speech generator, and 4-bit quantized *Qwen3-30B-A3B* as language model. Though at the cost of intelligence due to a relatively small language model, it demonstrates low latency.
-
-
 
 ### Demo Videos
 <table class="center">
@@ -106,7 +101,6 @@ The tour guiding demos are conducted with *Qwen3-Next-80B-A3B-Instruct* as langu
 
 <a id="installation"></a>
 
-
 ## 🛠️ Installation
 
 ```bash
@@ -114,7 +108,6 @@ pip install git+https://github.com/xcc-zach/xtalk.git@main
 ```
 
 <a id="quickstart"></a>
-
 
 ## 🚀 Quickstart
 
@@ -168,7 +161,6 @@ python examples/sample_app/configurable_server.py  --port 7635 --config <PATH_TO
 Finally, our demo is ready at `http://localhost:7635`. View it in the browser!
 
 <a id="docs"></a>
-
 
 ## 📕 Docs
 
@@ -376,4 +368,3 @@ exclude = ["*_pb2.py", "*_pb2_grpc.py"]
 - scripts/ (dir, 2 files, ~2482 lines)
 - src/ (dir, 124 files, ~30537 lines)
 - tests/ (dir, 19 files, ~5121 lines)
-

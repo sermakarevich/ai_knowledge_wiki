@@ -33,13 +33,11 @@ MIN_SEGMENT_SENTENCES = 3           # don't create tiny segments
 
 model = SentenceTransformer(EMBED_MODEL)
 
-
 def split_into_sentences(text: str) -> list[str]:
     """Split text into sentences. Use spaCy or nltk for production."""
     # Simple regex splitter -- replace with spaCy for better quality
     sentences = re.split(r'(?<=[.!?])\s+', text)
     return [s.strip() for s in sentences if len(s.strip()) > 10]
-
 
 def find_topic_boundaries(sentences: list[str]) -> list[int]:
     """Find topic shift indices using kernel change-point detection.
@@ -70,7 +68,6 @@ def find_topic_boundaries(sentences: list[str]) -> list[int]:
     
     return boundaries
 
-
 def split_document(text: str, doc_id: str) -> list[dict]:
     """Split a multi-topic document into single-topic segments."""
     sentences = split_into_sentences(text)
@@ -93,7 +90,6 @@ def split_document(text: str, doc_id: str) -> list[dict]:
         })
     
     return segments
-
 
 # ─── Batch processing ────────────────────────────────────────────────────
 
@@ -181,7 +177,6 @@ List each distinct topic as a numbered item. For each, give:
 If the entire document covers a single topic, respond with just one entry.
 Be specific -- "financial analysis" is better than "business topics"."""
 
-
 # ─── Agent 2: Boundary Marker ────────────────────────────────────────────
 # Given the topic outline, identifies exact split points.
 
@@ -218,7 +213,6 @@ Rules:
 - If two topics are interleaved (not sequential), group by the dominant topic
   and note it."""
 
-
 # ─── Agent 3: Integrity Validator ────────────────────────────────────────
 # Checks that no important content was orphaned or misassigned.
 
@@ -243,7 +237,6 @@ If there are problems, respond with:
 <issues>
 [Describe each issue and suggest how to fix it]
 </issues>"""
-
 
 def agentic_split(text: str, doc_id: str, max_retries: int = 2) -> list[dict]:
     """Split a document using a 3-agent pipeline."""
@@ -305,7 +298,6 @@ def agentic_split(text: str, doc_id: str, max_retries: int = 2) -> list[dict]:
     # If rejected and retries left, could re-run with feedback
     # For simplicity, accept anyway at scale
     return segments
-
 
 def parse_and_split(
     full_text: str, boundaries_xml: str, doc_id: str
@@ -463,7 +455,6 @@ def structural_presplit(text: str) -> list[str]:
     sections = [s.strip() for s in sections if len(s.strip()) > 50]
     
     return sections if len(sections) > 1 else [text]
-
 
 def full_splitting_pipeline(text: str, doc_id: str) -> list[dict]:
     """Complete pipeline: structural split, then semantic split within each."""

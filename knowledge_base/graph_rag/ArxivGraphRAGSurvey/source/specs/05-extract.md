@@ -50,7 +50,6 @@ Overlaid on this main path are three purple "enhancement" stages that intervene 
 
 *(No exact numeric values are present in the figure; the §‑numbers above are the only labels and are reproduced as shown.)*
 
-
 **If `~/ai/knowledge/research/ArxivGraphRAGSurvey/wiki/05-graph-enhanced-generation.md` already exists (this is a retry), overwrite it completely.**
 
 ## Tests

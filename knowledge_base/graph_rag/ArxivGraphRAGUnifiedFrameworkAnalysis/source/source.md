@@ -17,9 +17,6 @@ Topic: graph_rag
                                                     Kong, Shenzhen, China                                      Kong, Shenzhen, China                               Kong, Shenzhen, China
                                                  shuwang3@link.cuhk.edu.cn                                 taotaowang@link.cuhk.edu.cn                          123090163@link.cuhk.edu.cn
 
-
-
-
 arXiv:2503.04338v2 [cs.IR] 27 Apr 2026
                                                           Yongwei Zhang                                               Sicong Liang                                        Xilin Liu
                                                    Huawei Cloud Computing                                     Huawei Cloud Computing                             Huawei Cloud Computing
@@ -94,8 +91,6 @@ arXiv:2503.04338v2 [cs.IR] 27 Apr 2026
  LLightRAG [25]      Rich Knowledge Graph      Entity, Relationship   Low-level keywords in question      Entity, Relationship, Chunk                  ✓             ✓
  GLightRAG [25]      Rich Knowledge Graph      Entity, Relationship   High-level keywords in question     Entity, Relationship, Chunk                  ✓             ✓
  HLightRAG [25]      Rich Knowledge Graph      Entity, Relationship   Both high- and low-level keywords   Entity, Relationship, Chunk                  ✓             ✓
-
-
 
 as a prompt into LLM to generate answers. Consequently, RAG tech-                               Our work. To address the above issues, in this paper, we conduct
 niques have been widely applied in various fields, especially in do-                         an in-depth study on graph-based RAG methods. We first summa-
@@ -265,7 +260,6 @@ vector database, where for each relationship, its embedding vector      vant rel
  TKG         ✓           ✓             ✓                 ✗                 ✗                  ✓                ✓             ★★★            ★★★            ★★★★                ★★★
  RKG         ✓           ✓             ✓                 ✗                 ✓                  ✓                ✓             ★★★            ★★★           ★★★★★                ★★★
 
-
           Elon Musk, the multifaceted         ❶ Tree            Layer 3:       New Chunk             Visionary founders              ❷ Passage graph
           entrepreneur behind Tesla and                                                              revolutionized technology …
           PayPal, is the founder of Space                                       summary                                                       Chunk 1           Chunk 5
@@ -282,7 +276,6 @@ vector database, where for each relationship, its embedding vector      vant rel
                                                                                                         Name: Elon Musk
                      Chunk 4                                                                            Description: Elon Musk is a CEO…                   Description: Elon Musk is a CEO…
 
-
                      Chunk 5
 Corpus                                                              Source: Elon Musk
                                                                     Target: SpaceX
@@ -292,7 +285,6 @@ Corpus                                                              Source: Elon
                      Chunk 6                                        Name : Founder of      Name : Founder of Weight: 2                           Description: Individual founded organization
                                                                     Weight: 2              Description: Individual founded organization          Keywords: startup, industry
                       Chunks
-
 
                                                              Figure 3: Examples of five types of graphs.
 
@@ -311,7 +303,6 @@ Corpus                                                              Source: Elon
          LLightRAG                      VDB                         Onehop                    Occurrence                               N/A                              N/A
          GLightRAG                    FromRel                         VDB                      FromRel                                 N/A                              N/A
          HLightRAG                 VDB + FromRel                 Onehop + VDB            Occurrence + FromRel                          N/A                              N/A
-
 
 interactions. Specifically, the score of each relationship is obtained                         for each relationship, we identify its two associated entities. If both
 by summing the scores of the two entities it connects. Thus, the                               entities appear in the same chunk, the chunk’s score is incremented
@@ -416,7 +407,6 @@ K-means, as the former fails to finish within two days; The results of this vers
  HippoRAG             53.760   47.671      48.297       59.900    24.946      17.000    28.117      50.324     58.860     23.357       6.962    43.671
  LGraphRAG           55.360    50.429       37.036      45.461    18.657      12.467     23.996     33.063      42.691    28.448       8.544    54.747
  RAPTOR              56.064     44.832     56.997      62.545    27.304     24.133†    35.595†     55.321†    62.424†    35.255†    11.076†    65.401†
-
 
         dataset contents, including five datasets: Mix [72], Multi-           350 Ascend 910B-3 NPUs [35]. Besides, Zeroshot [5], and vanilla
         hopSum [82], Agriculture [72], CS [72], and Legal [72].               RAG (denoted by VanillaRAG) [43] are also included in our study,
@@ -603,7 +593,6 @@ chunks. Then, by combining the four elements above, we construct                
   RAPTOR              1,200                 56.064         44.832             47.963     21.399            31.983         39.864        34.044           10.971        62.342
                       2,400                56.299          44.610             48.177     21.289            31.983         39.122         33.432           10.654       61.181
 
-
            VR    RA     GS     LR   FG                VR    RA       GS    LR   FG            VR     RA     GS      LR    FG              VR      RA     GS     LR   FG
    VR      50    58     30     36   93        VR      50     66      58    35   90      VR    50     60     29      28    92       VR     50       60    19     32   93
    RA      42    50     39     26   82        RA      34     50      54    20   76      RA    40     50     45      22    82       RA     40       50    44     24   82
@@ -729,7 +718,6 @@ into its retrieval process. After retrieving the top-𝑘 most relevant         
     Agriculture                       17.4 s 5,091                    20.7 s 3,753                    712.3 s 448,762                       25.3 s 4,364           28.8 s  5,640           47.1 s 10,544
     CS                                17.8 s 4,884                    32.7 s 4,921                    442.0 s 322,327                       51.4 s 4,908           28.2 s  5,692           48.8 s 17,699
     Legal                             26.2 s 2,943                    59.8 s 3,573                    231.2 s 129,969                       31.1 s 4,441           34.0 s  5,411           34.8 s 14,586
-
 
            Com.   Div.     Emp.       Overall               Com.     Div.    Emp.    Overall                Com.   Div.   Emp.    Overall           Com.   Div.   Emp.    Overall        Com.    Div.   Emp.    Overall
    VR      68      56    55              62         VR       74   47    64               68          VR      84    54    66           75       VR   86      47   71           78    VR   82       45   62           68
@@ -1096,12 +1084,9 @@ QA datasets and present the results in Table 15.
                                                     Figure 14: Token cost of graph building on specific QA datasets.
   RKG                                                    RKG                                                   RKG                                                                  RKG
 
-
   TKG                                                    TKG                                                   TKG                                                                  TKG
 
-
    KG                                                     KG                                                    KG                                                                   KG
-
 
   Tree                                                   Tree                                                  Tree                                                                 Tree
          0      20      40      60    80      100               0       20      40    60       80     100               0          20         40        60        80     100                 0          20         40         60        80     100
@@ -1111,11 +1096,7 @@ QA datasets and present the results in Table 15.
 
   RKG                                                    RKG                                                   RKG                                                                  RKG
 
-
-
   TKG                                                    TKG                                                   TKG                                                                  TKG
-
-
 
   Tree                                                   Tree                                                  Tree                                                                 Tree
          0      20      40      60    80      100               0       20      40    60       80     100               0          20         40        60        80     100                 0          20         40         60        80     100
@@ -1158,9 +1139,7 @@ Table 14: Descriptions of the different variants of LGraphRAG.                  
 
    104                                                                                                             104
 
-
    103                                                                                                             103
-
 
    102                                                                                                             102
            ro                    To                 KG P                                                               Ze                        To    KG        LL     DA LK
@@ -1296,7 +1275,6 @@ MusiqueQA             Recall                   5.072                       27.87
 
                                Figure 17: Effect of chunk quality on the performance of specific QA tasks.
 
-
 directly reflects the inherent capabilities of the underlying LLM.          shared entity relationships, where each node represents a chunk
 (2) We observe that the three variants of LightRAG, LLightRAG,              in PG. In fact, the probability of two chunks sharing at least a few
 GLightRAG, and HLightRAG as well as LGraphRAG, achieve signifi-             entities is quite high, leading to a high graph density (i.e., the ratio
@@ -1369,7 +1347,6 @@ Orange denotes the best result excluding the best one.
                           600             56.729    46.358      61.830    28.176      56.132    63.584     35.111     12.236    63.186
           RAPTOR          1200             56.064   44.832       47.963    21.399      31.983    39.864    34.044     10.971     62.342
                           2400            56.299    44.610       48.177    21.289      31.983    39.122     33.432     10.654    61.181
-
 
 detailed failure case analysis focusing on the top-performing meth-             (1) Incorrect or incomplete entity extraction from the question.
 ods. Specifically, we examine why RAPTOR, HippoRAG, RAPTOR and                      Consider the example in Figure 19(a), where HippoRAG ex-
@@ -1472,7 +1449,6 @@ to the detailed analysis provided below.                                        
 
                         (a) MultihopQA (Accuracy) (b) MultihopQA (Recall)                                     (c) PopAll (Accuracy)           (d) PopAll (Recall)           (e) HotpotAll (Accuracy)
 
-
                                                                           35                                                12
                    60                                                                                                                                                  60
                                                                                                                             10
@@ -1503,7 +1479,6 @@ MultihopSum                              2,053              2,052               
  Agriculture                             2,156              2,155                      N/A                N/A                   N/A              N/A             15,772                   7,333              17,793    12,600
      CS                                  2,244              2,243                      N/A                N/A                   N/A              N/A             10,175                   6,560              12,340     8,692
    Legal                                 5,380              5,379                      N/A                N/A                   N/A              N/A             15,034                  10,920              16,565    17,633
-
 
      HotpotQA                                                                                                                          Records” and “If You Ever Get Lonely”. Since HippoRAG fails
 If You Ever Get Lonely was covered by what Lyric Street Records-affiliated band?
@@ -1611,7 +1586,6 @@ Answer: [All Blacks]                                                            
                                       107                          107                               107
         106                                                                                                                      107
 
-
         105                           106                          106                               106                         106
               Tree     TKG    RKG            Tree   TKG    RKG           Tree    TKG        RKG            Tree     TKG    RKG         Tree   KG      TKG
                     (a) Mix                  (b) MultihopSum              (c) Agriculture                         (d) CS                  (e) Legal
@@ -1700,7 +1674,6 @@ insights as follows:                                                            
        LR        40      17   39      50    53    LR    33     18     10       50    53     LR     34    17    14      50     57    LR    38     17    30     50     54
        FG        33      12   37      47    50    FG    31     18     10       47    50     FG     25    9     11      43     50    FG    32     10    28     46     50
                  (a) Comprehensiveness                       (b) Diversity                          (c) Empowerment                             (d) Overall
-
 
                                    Figure 27: The abstract QA results on the MultihopSum dataset (chunk size = 2400).
 
@@ -1968,10 +1941,7 @@ variants. The reasons can be summarized in three aspects below:          identif
         resulting in 125 questions in total. The Output should present the whole tasks and questions for each user.
         Output:
 
-
-
                                        Figure 34: The prompt for generating abstract questions.
-
 
 relationship index tends to have a larger size, whereas the commu-       to support graph-based RAG methods, further reinforcing the grow-
 nity index is more compact but incurs the highest construction cost      ing intersection between AI and graph data management. In the
@@ -2037,10 +2007,7 @@ Neo4j [65], NebulaGraph [63], and PostgreSQL [71] are beginning          demic a
           }
           Output:
 
-
-
                                          Figure 35: The prompt for the evaluation of abstract QA.
-
 
 significant attention (e.g., 1.4k+ GitHub stars 1 ) and has been suc-     six chunks. We then illustrate how to construct different types of
 cessfully adopted by Huawei Cloud for domain-specific QA, thanks          graphs based on this corpus:
@@ -2075,7 +2042,6 @@ consider a corpus from the IT domain, which is segmented into                   
          Explanation: The second response omits key distinctions like mutability and side effects, and lacks detail on how such
        differences influence program structure or architecture.
 
-
    Diversity:
      Why it matters: A diverse answer should present multiple angles, use cases, and comparisons.
      Diverse Answer: Functional and object-oriented paradigms differ across many dimensions. Syntactically, FP uses higher-order
@@ -2091,7 +2057,6 @@ consider a corpus from the IT domain, which is segmented into                   
          Explanation: The second answer focuses on only one or two differences and lacks variety in perspectives, missing concrete use
        cases and deeper design implications.
 
-
    Empowerment
      Why it matters: An empowering answer helps readers apply the concepts to make better design decisions.
      Empowerment Answer: Understanding the core trade-offs between functional and object-oriented paradigms equips developers
@@ -2106,7 +2071,6 @@ consider a corpus from the IT domain, which is segmented into                   
 
          Explanation: The second answer discourages understanding by dismissing functional programming as impractical, instead of
        helping the reader see when and why each paradigm is appropriate.
-
 
 Figure 36: Representative good and bad answers across three evaluation dimensions. Cyan italics highlight informative content
 in good answers; gray italics indicate vague or unhelpful points in bad answers.
@@ -2175,7 +2139,6 @@ Occurrence.                                                          by score an
                                                                                                      Name: Elon Musk
                      Chunk 4                                                                         Description: Elon Musk is a CEO…                  Description: Elon Musk is a CEO…
 
-
                      Chunk 5
 Corpus                                                             Source: Elon Musk
                                                                    Target: SpaceX
@@ -2185,7 +2148,6 @@ Corpus                                                             Source: Elon 
                      Chunk 6                                       Name : Founder of    Name : Founder of Weight: 2                          Description: Individual founded organization
                                                                    Weight: 2            Description: Individual founded organization         Keywords: startup, industry
                       Chunks
-
 
                                                            Figure 38: Examples of five types of graphs.
 
@@ -2209,8 +2171,5 @@ Corpus                                                             Source: Elon 
  Description: This community compiles data from                towards continuous learning and adaptation.
  social media platforms, surveys…                              Relevance Score: 80
 
-
-
 Figure 39: An illustrative example of GGraphRAG’s Map-Reduce generation process. The analysis presents partial answers derived
 from each community, with the portions incorporated into the final answer highlighted in green.
-

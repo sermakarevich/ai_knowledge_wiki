@@ -44,7 +44,6 @@ For context, here are statements from nearby groups that are NOT part of the gro
 
 Do not elaborate beyond what you say in the tags. Remember to analyze both the statements and the contrastive statements carefully to ensure your summary and name accurately represent the specific group while distinguishing it from others."""
 
-
 def get_contrastive_samples(
     cluster_id: int,
     embeddings: np.ndarray,
@@ -60,7 +59,6 @@ def get_contrastive_samples(
     dists[labels == cluster_id] = np.inf
     # Get closest n_samples
     return np.argsort(dists)[:n_samples].tolist()
-
 
 def describe_cluster(
     cluster_id: int,
@@ -106,7 +104,6 @@ def describe_cluster(
         "description": summary_match.group(1).strip() if summary_match else "",
         "size": len(in_cluster),
     }
-
 
 # Generate descriptions for all clusters
 unique_clusters = sorted(set(doc["cluster_id"] for doc in documents))

@@ -116,9 +116,7 @@ The citation will be updated when a permanent paper identifier or venue record b
 
 Please open an issue in this repository for questions and updates.
 
-
 ## Top-level layout
 
 - assets/ (dir, 2 files, ~0 lines)
 - README.md (~104 lines)
-

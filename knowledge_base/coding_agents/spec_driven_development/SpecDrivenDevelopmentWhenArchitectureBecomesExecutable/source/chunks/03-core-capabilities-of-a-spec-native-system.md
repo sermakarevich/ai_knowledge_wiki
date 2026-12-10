@@ -30,43 +30,23 @@ The most profound shift introduced by these five capabilities is not technical; 
 
 The unit of delivery is no longer a service or a codebase. The unit of delivery becomes the specification itself. This realigns outcomes with outputs: what is declared is what is delivered. This stands in direct contrast to vibe-driven, generative coding approaches, in which deviation is an emergent property of creativity (or hallucination), rather than a governed act of design.
 
-
-
-
-
 ## Conclusion: Engineering Tradeoffs and Challenges Exist
 
 Every major abstraction leap in software engineering has delivered extraordinary productivity gains, while simultaneously introducing entire new classes of systemic risk. Garbage collection eliminated vast swathes of memory errors while introducing pause time behavior and new failure modes. Virtual machines simplified deployment while creating orchestration complexity. Cloud platforms removed infrastructure burden while introducing deep operational coupling. Spec Driven Development is no exception.
 
 By elevating the system’s source of truth into specifications and generators, SDD does not remove complexity; it simply relocates it. The trade-offs below define the real engineering costs we have experienced while adopting this paradigm at scale.
 
-
-
-
-
 ### Specifications Become a Primary Complexity Surface
 
 In SDD, specifications cease to be documentation artifacts and become long-lived executable infrastructure. As a result, they acquire properties traditionally associated with source code. They inherit all the properties usually associated with source code: technical debt, cross-team coupling, compatibility inertia, and architectural gravity. Schema engineering, therefore, becomes a first-class architectural discipline, on par with data modeling and distributed systems design.
-
-
-
-
 
 ### Generator Trust Becomes a Supply Chain Problem
 
 In SDD, AI code generators are no longer developer conveniences. They become structural components of the system’s trusted computing base. Determinism, reproducibility, auditability, sandboxed execution, and verifiable provenance are no longer optional properties; they are mandatory. Code generation is elevated from tooling to critical infrastructure.
 
-
-
-
-
 ### Runtime Enforcement Has a Real Cost
 
 SDD shifts enforcement from social process to technical control. That shift is powerful, but it is not free. Runtime contract validation introduces real computational overhead. At a small scale, this cost is negligible. At a large scale, we need to contend with the system's purpose, be it high-frequency APIs, real-time streams, or latency-sensitive systems. This becomes an explicit architectural budget item. Correctness becomes a metered resource rather than a default-free property.
-
-
-
-
 
 ### The Cognitive Shift is Non-Trivial
 
@@ -81,10 +61,6 @@ Expressing intent declaratively instead of procedurally
 Treating schemas as executable programs
 
 Every historical abstraction shift expanded human leverage while introducing unfamiliar failure modes that took years to master. SDD is now entering the same maturation curve.
-
-
-
-
 
 ### The Price of Architectural Authority
 
@@ -118,10 +94,6 @@ This is not a reason to avoid SDD. It is a reason to adopt it deliberately, with
 
 SDD simply relocates that rigor to where it has always belonged: the definition of system truth itself.
 
-
-
-
-
 ## About the Authors
 
 #### Leigh Griffin
@@ -131,10 +103,6 @@ Show moreShow less
 #### Ray Carroll
 
 Show moreShow less
-
-
-
-
 
 ### Rate this Article
 
@@ -192,12 +160,7 @@ Architecture
 
 									Looks Good to Me: Why Judging AI Output Takes Knowledge of Your Own
 
-
-
-
-
 ### The InfoQ Newsletter
-
 
         A round-up of last week’s content on InfoQ sent out every Tuesday. Join a community of over 250,000 senior developers.
         

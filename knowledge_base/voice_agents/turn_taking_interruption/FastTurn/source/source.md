@@ -16,7 +16,6 @@ Tool: pdftotext
                                                                                                QualiaLabs
                                                                                asd6404112a@mail.nwpu.edu.cn, lxie@nwpu.edu.cn
 
-
                                                                        Abstract                                       In practical deployments, existing full-duplex spoken dia-
                                                                                                                  logue systems [9, 10] often rely on turn detection to provide a
                                               Recent advances in AudioLLMs have enabled spoken di-               controllable interface between speech processing and response
@@ -25,9 +24,6 @@ Tool: pdftotext
                                          cide when to speak, yield, or interrupt while the user is still talk-   activity detection (VAD) and infers interruption timing from
                                          ing. Existing full-duplex approaches either rely on voice activ-        acoustic energy or activity patterns [11, 12, 13]. These methods
                                          ity cues, which lack semantic understanding, or on ASR-based            are lightweight and fast, but primarily capture speech presence
-
-
-
 
 arXiv:2604.01897v6 [cs.SD] 13 Jul 2026
                                          modules, which introduce latency and degrade under overlap-             rather than communicative intent, making them prone to false
@@ -158,7 +154,6 @@ latency advantage of early textual conditioning.                                
    1 https://github.com/qualialabsAI/SmoothConv                                   iors. By combining dual-channel audio with these rich, multi-
             FastTurn-Cascaded               Modality Alignment                  Joint Training                  Modality Fusion
 
-
        ASR Data        Text Data                 ASR Data                   Turn-Detection Data                Turn-Detection Data
 
                                                  Encoder                           Encoder                     FastTurn-Semantic
@@ -173,7 +168,6 @@ latency advantage of early textual conditioning.                                
                                       FastTurn-Semantic                 FastTurn-Semantic                  Adapter         Detector
 
                                                           Figure 2: Training Strategy
-
 
 dimensional annotations and transcriptions, the test set serves            of 8. Both the LLM and acoustic adapters are based on 4-layer
 as an important resource for research on dialogue coordination,            Transformer architectures, each with approximately 24 million
@@ -257,7 +251,6 @@ Table 3: Turn-detection performance comparison across test sets. Acc denotes ove
   Easy Turn                 850     57.16    687.8     96.38   355.9     78.05    297.1      –       –        –      –        –       –
   FastTurn-Cascaded         650     75.42    150.1     96.13   153.1     62.50    126.3    76.18    4.93   41.99   76.09   42.76   4.30
    +FastTurn-Unified        700     76.58    139.0     94.50   136.4     79.62    120.1    77.34    5.24   39.40   77.35   40.01   4.59
-
 
 capabilities. Table 3 shows results for the Smart Turn, Easy               achieves performance close to CTC decoding on most evalu-
 Turn, and FastTurn test sets. The Smart Turn model outper-                 ation sets. During training, only the adapter parameters are
@@ -365,4 +358,3 @@ differ only in the LLM adapter architecture.                               and e
      Q. Zhang, P. Zhang et al., “Open source magicdata-ramc: A rich
      annotated mandarin conversational (ramc) speech dataset,” arXiv
      preprint arXiv:2203.16844, 2022.
-

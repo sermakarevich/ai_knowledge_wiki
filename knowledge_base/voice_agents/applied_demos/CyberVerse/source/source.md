@@ -205,7 +205,6 @@ inference:
 
 With `enabled: false`, CyberVerse runs as a pure voice agent assistant.
 
-
 ### Step 5: Install project dependencies
 
 ```bash

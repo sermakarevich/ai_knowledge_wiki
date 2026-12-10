@@ -12,9 +12,6 @@ Tool: pdftotext
                                          SAMPO AUTIO, Etteplan, Finland
                                          JUHO POTERI, Etteplan, Finland
 
-
-
-
 arXiv:2611.35997v1 [cs.SE] 26 Nov 2026
                                          ARTO SALMINEN, Etteplan, Finland
                                          PEKKA ABRAHAMSSON, Tampere University, Finland
@@ -105,10 +102,8 @@ LLMs and across positions within the dependent task sequence. Moreover, retrieva
 is not a sufficient indicator of effective memory behavior. Systems that retrieve more records do not
 necessarily achieve stronger task progress or higher measured application of retrieved information.
 
-
 1 https://www.etteplan.com/
 Memory Matters, but Retrieval Is Not Enough: An Empirical Study of Memory Systems                    3
-
 
 These results support evaluating memory at the level of the complete LLM and memory-system
 configuration rather than treating it as a uniformly beneficial capability.
@@ -209,7 +204,6 @@ design.
 The study addresses four research questions:
 Memory Matters, but Retrieval Is Not Enough: An Empirical Study of Memory Systems                                                                                                                5
 
-
        Experimental Setup                                                   Agent-Memory Pipeline (per task)                                                 Evaluation & Analysis
         Memory Systems (4)                                                 Memory reset before each execution                                                  Task-level Analysis (RQ1)
           Stateless (baseline)                                                                                                                                 Progress, strict success,
@@ -238,7 +232,6 @@ The study addresses four research questions:
                                                                                                                                                                overlap, marked usage, failures
           Gemini 3.5 Flash
 
-
       MemoryArena Benchmark
                                          Query current            Background facts           Selected LLM              GPT-4o-mini
       40 tasks × 6 ordered subtasks                                                                                                             Store one
@@ -255,14 +248,8 @@ The study addresses four research questions:
       Completion threshold: 0.6                         No conversation                     No previous                     Memory is the only
                                                         history                             answers or scores               cross-subtask channel
 
-
-
-
 Fig. 1. Matched comparative evaluation of three implemented memory systems and a stateless baseline
 across three LLMs.
-
-
-
 
        • RQ1: How does task performance differ between memory-enabled configurations and the
          stateless baseline?
@@ -339,7 +326,6 @@ evaluation measures rather than human-validated ground truth.
 3.5.2    Task Performance. For each task-level observation, we calculate:
 Memory Matters, but Retrieval Is Not Enough: An Empirical Study of Memory Systems                   7
 
-
      • Score: the mean judge score across the six subtasks.
      • progress_score: the proportion of subtasks with a score of at least 0.6.
      • Strict success: an indicator equal to one when all six subtasks meet the threshold.
@@ -407,8 +393,6 @@ each task. This produces 40 task-level differences per contrast. We apply paired
       averaged within each memory-condition, LLM, and task combination, after which the three LLM means are averaged within each task
       and memory condition. N/A indicates that no comparison applies to the baseline.
 
-
-
 correction across the six contrasts, and report task-level 𝑑𝑧 . Associations with task progress use
 Pearson correlations on complete-case observations after subtracting the corresponding task mean
 from both variables. Significance is assessed using the residual degrees of freedom from the
@@ -445,21 +429,14 @@ substantial variation across LLM and memory-system combinations. We examine this
 directly in RQ3.
 Memory Matters, but Retrieval Is Not Enough: An Empirical Study of Memory Systems                                                                                                                                                                            9
 
-
                                                     Stateless      Mem0            Hindsight      Acontext                                                                                             Pooled Gain over Stateless Baseline
                                       Mean Progress by Selected LLM and Memory System                                                                                        0.09
                                                                                                                                                                                           +0.079
                           0.40                                            0.378 0.375                                                                                        0.08                                    +0.074
 
-
-
-
                                                                                                                                                Gain in mean progress_score
                                           0.343                                         0.344
                           0.35                                                                                                                                               0.07
-
-
-
 
     Mean progress_score
                                                   0.303           0.306
@@ -493,9 +470,6 @@ enabled system relative to the stateless baseline across all LLMs.
 
                                                                                                                                                                    2.5
 
-
-
-
 Mean score gap                                                                                                                    Retrieved records
                           0.10
                                                                                                                                                                    2.0
@@ -514,7 +488,6 @@ Mean score gap                                                                  
 
 Fig. 3. Performance and retrieval across six ordered subtasks. Panel (a) reports mean memory-versus-stateless
 score gaps, and Panel (b) reports the average number of retrieved records.
-
 
                            Answer to RQ1: Memory-enabled configurations achieve higher partial task progress than
                           the stateless baseline, but they do not provide reliable full-task completion. Mem0 and Hind-
@@ -563,9 +536,6 @@ differs reliably from stateless at subtask 0. A task-level sensitivity analysis 
        Execution-specific trajectories cannot be reconstructed because the event logs do not preserve execution identifiers. Holm correction
        is applied jointly across the 18 contrasts. Subtasks are indexed from 0 to 5. Bold values remain significant after correction.
 
-
-
-
 and subtask-3 gains for both systems, while the Mem0 subtask-5 result becomes borderline (Holm
 𝑝 = 0.056).
       Retrieval volume increases across the task: Mem0 retrieves no records at subtask 0, an
@@ -591,9 +561,6 @@ correction.
      performance.
 Memory Matters, but Retrieval Is Not Enough: An Empirical Study of Memory Systems                                                                                                       11
 
-
-
-
               Gain in mean progress_score over stateless
                                                                                                    Mem0           Hindsight            Acontext
 
@@ -617,7 +584,6 @@ correction.
                                                                                GPT-5.5                       Claude Opus 4.8                     Gemini 3.5 Flash
                                                                                                              Selected LLM
 
-
 Fig. 4. LLM-specific memory gains over the stateless baseline. Bars report the difference in mean progress_score
 between each memory-enabled system and the stateless baseline within the same LLM.
 
@@ -634,8 +600,6 @@ between each memory-enabled system and the stateless baseline within the same LL
    per comparison. Holm correction is applied jointly across the nine memory-system-versus-stateless comparisons. Bold values indicate
    gains that remain significant after correction. The Claude Opus 4.8 and Hindsight comparison is borderline, with an unrounded adjusted
    𝑝 -value of 0.04996.
-
-
 
 4.3    LLM-Specific Memory Effects (RQ3)
 To answer RQ3, we examine whether the effects of the evaluated memory systems vary across the
@@ -673,8 +637,6 @@ reaches 0.375, corresponding to a gain of +0.069 (𝑝 Holm = 0.04996, 𝑑𝑧 
      assignments of the harness-derived incorrect_use_of_retrieved_memory label, not independently verified errors. Written-memory count
      is fixed at six per run by design.
 
-
-
 lies at the significance threshold and should therefore be interpreted cautiously. Acontext’s gain of
 +0.039 does not remain significant.
    . Memory provides no reliable gain for Gemini 3.5 Flash: Its stateless mean is 0.229. Mem0
@@ -711,7 +673,6 @@ defined diagnostics, Mem0 obtains the highest answer overlap (0.111) and marked 
 together with the highest mean progress_score among the memory-enabled systems (0.316). Its
 Memory Matters, but Retrieval Is Not Enough: An Empirical Study of Memory Systems                                                      13
 
-
                   Table 5. Task-level paired differences in answer overlap and marked usage.
 
      Metric                     Contrast                                      𝑛         Mean diff.          Holm 𝑝           𝑑𝑧
@@ -725,9 +686,6 @@ together with the highest mean progress_score among the memory-enabled systems (
         averaged within each task, producing 40 task-level differences. Mean difference is the first system minus the second.
         Two-sided paired 𝑡 -tests are Holm-corrected across the six contrasts. Effect sizes are paired-difference 𝑑𝑧 values computed
         from the task-level differences.
-
-
-
 
 absolute answer overlap nevertheless remains low. Moreover, Mem0’s diagnostic means exclude
 27 failed-retrieval runs, while its retrieval count and progress include all 360 runs. Its diagnostic
@@ -752,7 +710,6 @@ retrieved-record count (𝑟 = 0.237, Holm 𝑝 < 0.001). Acontext progress is a
 usage (𝑟 = 0.232, Holm 𝑝 < 0.001) and retrieved-record count (𝑟 = 0.162, Holm 𝑝 = 0.030). The
 Hindsight marked-usage association does not remain significant (𝑟 = 0.139, Holm 𝑝 = 0.089). These
 modest associations do not establish that the diagnostics caused the observed progress differences.
-
 
     Answer to RQ4: Retrieval volume alone does not indicate effective memory application.
    Conditional on successful retrieval, Mem0 achieves the highest measured answer overlap and
@@ -812,7 +769,6 @@ reflection, and retrieval to support later behavior [12], Reflexion stores feedb
 decisions [14], and MemGPT separates memory management from immediate context use [11].
 Our findings show that enabling a memory interface alone does not ensure measurable benefit.
 Memory Matters, but Retrieval Is Not Enough: An Empirical Study of Memory Systems                 15
-
 
 5.3   Memory Effectiveness Depends on the LLM
 RQ3 shows that memory effectiveness depends on the LLM with which the memory system is
@@ -913,7 +869,6 @@ low marked usage motivate attention to selection and response conditioning. Thes
 concern the evaluated configurations and should be validated in the intended deployment setting.
 Memory Matters, but Retrieval Is Not Enough: An Empirical Study of Memory Systems                   17
 
-
 6   Threats to Validity
 Construct validity. Answer overlap, non-contradiction, and marked usage are automatically
 derived proxies rather than independently human-validated assessments, and we therefore treat
@@ -1013,7 +968,6 @@ Data Availability
 The experiment code [18] and the study dataset [19] are publicly available.
 Memory Matters, but Retrieval Is Not Enough: An Empirical Study of Memory Systems                                       19
 
-
 References
  [1] AContext. 2026. AContext: Agent Skills as a Memory Layer. https://acontext.io/. Accessed: 2026-05-28.
  [2] David Castillo-Bolado, Joseph Davidson, Finlay Gray, and Marek Rosa. 2024. Beyond Prompts: Dynamic
@@ -1099,4 +1053,3 @@ References
 [26] Wanjun Zhong, Lianghong Guo, Qiqi Gao, He Ye, and Yanlin Wang. 2024. MemoryBank: Enhancing Large Language
      Models with Long-Term Memory. In Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 38. 19724–19731.
      doi:10.1609/aaai.v38i17.29946
-

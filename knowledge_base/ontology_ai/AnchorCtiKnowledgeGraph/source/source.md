@@ -16,9 +16,6 @@ Topic: ontology_ai
                                                                         Korean National Police Agency                  Korea University
                                                                           Seoul, Republic of Korea                  Seoul, Republic of Korea
 
-
-
-
 arXiv:2606.01208v1 [cs.CR] 31 May 2026
                                             Abstract—Cyber threat intelligence (CTI) reports now serve as      properties (object and datatype), and structural constraints.
                                          essential resources for capturing adversary tactics, techniques,      Notable efforts include the unified cyber ontology (UCO) [7],
@@ -276,14 +273,10 @@ hop queries over attack chains.                                   text attached 
           Vuln. DB                                                                                                                    Indicator   Tool      Vuln.
                                                                        Navigation
 
-
-
 Fig. 2. Architecture of the A NCHOR System: (i) Schema-agnostic extraction preprocesses CTI documents and extracts entities, coreferences, and triplets
 without binding to a fixed ontology schema; (ii) Hybrid ontology discovery maps each entity and predicate to an ontology class or property URI via
 embedding search when confidence meets τ , or recursive navigation otherwise; (iii) Knowledge graph construction applies SHACL validation with closed-loop
 self-correction to build an ontology-aligned threat knowledge graph.
-
-
 
 DatatypeProperty triplets capture entity-to-literal associations                          Algorithm 1. For this phase, the algorithm is instantiated using
 such as language strings, timestamps, or boolean flags. The                               class-specific semantic search, the root class set Uroots , and
@@ -480,7 +473,6 @@ demonstrating accurate resolution of numerical CVE refer-                       
      CTINexus [16]   0.4439   0.5698   0.6370     0.5502           Search-Only             0.9184                    0.3142
      LLM4CTI [17]    0.4521   0.7886   0.6891     0.6432           Recurse-Only            0.7914                    0.6416
      A NCHOR         0.7347   0.8724   0.6942     0.7371           Hybrid (ours)           0.9364                    0.7843
-
 
                            TABLE IV                               performance on STIX and MALOnt, since its template-based
  P REDICATE O NTOLOGY T YPING P ERFORMANCE ON T HREE S CHEMAS     approach cannot produce property URIs outside the predefined
@@ -843,7 +835,6 @@ component dominates the workload.
           ObjectProperty       0.244    0.300    13.2%
           All                  0.624    0.702    57.9%
 
-
    Embedding similarity distribution. As shown in Table IX,
 the top-1 similarity statistics align with the routing pattern
 in Table VIII. The median top-1 similarities for entity-
@@ -858,4 +849,3 @@ than on the surface verb, so embedding similarity over surface
 forms is a weak signal, which is consistent with the drop in
 median top-1 similarity from 0.837 for entity-class queries to
 0.244 for ObjectProperty queries. DatatypeProperty queries
-

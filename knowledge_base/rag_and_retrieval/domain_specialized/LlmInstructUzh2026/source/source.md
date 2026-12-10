@@ -29,9 +29,6 @@ Topic: rag_and_retrieval
                                              quires paragraph-type classification, prediction             This paper makes three contributions. First, it de-
                                              of a subset of 141 official tags, and directed            scribes the end-to-end pipeline of the first-ranked LLM-
 
-
-
-
 arXiv:2607.20430v1 [cs.CL] 10 May 2026
                                              relation prediction under a strict JSON schema            INSTRUCT submission under the official shared-task
                                              setting using only open-weight models up to 8B            constraints. Second, it identifies the key design choice
@@ -91,7 +88,6 @@ Figure 1: System pipeline. The winning configuration reduces the decision space 
 retrieval creates an admissible tag set, organizer-provided metadata is encoded in the tag prototypes and reused
 for per-dimension caps, and high-uncertainty cases are escalated to a three-agent debate branch whose output is
 projected back onto the same admissible label set before final schema validation.
-
 
 Table 1: Representative triggers used by the type heuris-                     date set is rejected. Together, these controls address
 tic.                                                                          the main failure mode observed during development,
@@ -398,4 +394,3 @@ An Yang, Anfeng Li, Baosong Yang, Beichen Zhang,
   Ge, Haoran Wei, Huan Lin, Jialong Tang, and 41
   others. 2025. Qwen3 technical report. Preprint,
   arXiv:2505.09388.
-

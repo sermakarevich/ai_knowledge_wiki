@@ -10,7 +10,6 @@ Research on **core LLM theory, transformer architecture, reasoning mechanics, sc
 - [[reasoning_cot_latent_and_looped/reasoning_cot_latent_and_looped]] — How models reason: chain-of-thought vs latent thought, looped/recurrent reasoning, and inference-time aggregation. (6 papers)
 - [[transformer_architecture_and_mechanisms/transformer_architecture_and_mechanisms]] — The engine room: attention, MoD/MoE variants, recurrence, multi-token training objectives, consolidation, and sparsity. (8 papers)
 
-
 ## Tutorials
 
 - [[tutorials/llm_blocks/index|llm_blocks]] — LLM building blocks with intuition, from-scratch PyTorch, tests against transformers, and reproducible plots: neural-net basics, tokens/embeddings, attention (GQA, QK-norm, KV cache), RoPE, normalization/residuals, SwiGLU MLP and MoE, linear attention/Gated DeltaNet, sampling, training dynamics, assembling a decoder that matches Qwen3 exactly.

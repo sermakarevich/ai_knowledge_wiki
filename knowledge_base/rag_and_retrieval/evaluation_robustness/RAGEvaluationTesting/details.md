@@ -51,4 +51,3 @@ Hands-on exercises (8 total) are paired with chapters:
 8. Drift monitoring probes
 
 See [[summary#appendices|Appendices]] for lab details.
-

@@ -51,4 +51,3 @@ review_count: 0
 ### Q11. Evaluation: you are building an assistant that loads a whole chat history into every prompt. Based on this study, what would you change and why?
 > [!tip]- Answer
 > Don't rely on a huge context window; send only the relevant parts, since focused ~300-token prompts beat full ~113k-token ones for every model. Add retrieval or summarisation, and watch for abstentions or confident wrong answers depending on the model family. The authors' conclusion is that how information is presented matters more than whether it is present. See [[wiki/04-repeated-words-and-model-behaviors|Conclusion and context engineering]].
-

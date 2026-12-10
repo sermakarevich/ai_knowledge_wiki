@@ -34,16 +34,11 @@ Second Brain gives those tools one persistent memory system. It runs in your own
 
 The desktop app is the easiest way to start. It builds your Second Brain and connects your AI tools in about two minutes—no terminal or Cloudflare setup required.
 
-
-
 ### [Download for Mac or Windows](releases/latest)
 
 ---
 
 [Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/rahilp/second-brain-cloudflare) · [Read the documentation](wiki)
-
-
-
 
 ## What it does
 
@@ -54,8 +49,6 @@ The desktop app is the easiest way to start. It builds your Second Brain and con
 - **Captures from where you already work.** Use MCP clients, the CLI, browser extension, Obsidian, Notion, calendars, email, iOS Shortcuts, or the web dashboard.
 - **Acts on what matters next.** Add dates to memories, review overdue and upcoming commitments, and let the installed PWA proactively push a reminder when something becomes due. See the [Reminders and Push guide](https://github.com/rahilp/second-brain-cloudflare/wiki/Reminders-and-Push).
 - **Stays in your account.** Memories, vectors, credentials, and application resources live in your own Cloudflare account.
-
-
 
 ## Team Edition
 
@@ -76,8 +69,6 @@ The same Worker supports personal and team use; there is no separate team deploy
 
 **v3.0.0 scope:** each brain has **one** shared team. The API and MCP layer include optional `team` parameters and a `list_teams` tool so multi-team support can ship later without breaking changes; the dashboard and admin flows do not create or switch between multiple teams yet. See [CHANGELOG.md](CHANGELOG.md).
 
-
-
 ## How it works
 
 Second Brain runs as a Cloudflare Worker backed by D1, Vectorize, Workers AI, and KV. Every app and AI client connects to that Worker through REST or the Model Context Protocol (MCP).
@@ -89,8 +80,6 @@ Second Brain runs as a Cloudflare Worker backed by D1, Vectorize, Workers AI, an
 If Vectorize is unavailable, captures and keyword recall continue working. Your memories remain usable while semantic indexing is restored. The shipped embedding models read English best; the desktop app's Settings can switch a brain to a multilingual reading.
 
 Search now finds the hard things: exact names, ticket numbers, versions, and phrases in any language, even when they sit in old memories, and finding them is dramatically faster and cheaper, staying that way as the brain grows, which keeps the free plan comfortable. It does this with a full-text index that ranks matches by relevance instead of scanning every memory. The upgrade is automatic: new installs use the index immediately, existing brains build it over nightly runs, and no client needs updating.
-
-
 
 ### Memory tools
 
@@ -116,8 +105,6 @@ On a team brain, memory tools accept a `workspace` of `personal` or `company` wh
 
 Optional `team` (workspace id) and MCP `list_teams` / `GET /team/workspaces` are wired for a future multi-team release. **In v3.0.0 you can omit them** — each brain has one shared team and the primary team is used automatically.
 
-
-
 ### Projects
 
 Memories live on four axes: **workspace** = who can see it (personal / company / team) — tenancy, unchanged. **project** = what it's about — a named, managed container. **tags** = free-form facets, unchanged. **source** = where it came from, unchanged. Call `list_projects` to discover projects in scope and pass `project` on remember to group related memories. A memory can belong to one or more projects; use projects to organize by topic, initiative, or context rather than bare topic tags.
@@ -129,8 +116,6 @@ brain remember --workspace company "We ship on Thursdays"
 brain recall --workspace company "when do we ship?"
 brain recall --project website "what did we decide about hosting?"
 ```
-
-
 
 ### Prompt Capsules
 
@@ -292,4 +277,3 @@ Capsu
 - vitest.global-setup.ts (~17 lines)
 - vitest.setup.ts (~60 lines)
 - wrangler.jsonc (~76 lines)
-

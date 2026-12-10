@@ -49,7 +49,6 @@ Rules:
 - Do not invent numbers, citations, or claims not present in the chunk text.
 - If the chunk is mostly proofs/derivations, summarize the setup, the key lemma/proposition statements, and their informal implication — do not transcribe full equation derivations line by line, but do keep the final stated bounds/results verbatim.
 
-
 ## If this is a retry
 
 If the output file already exists (a retry), overwrite it completely — do not
@@ -62,7 +61,6 @@ style reference; the format contract above is the only convention you need. On a
 retry, do not try to diagnose the prior failure by reading logs — just re-read the
 chunk and write the page directly.
 
-
 ## Definition of done
 
 1. Write the full page to the output path below.
@@ -70,4 +68,3 @@ chunk and write the page directly.
 
 Scope: touch ONLY the one output file listed below. Do not run any fleet/bd
 commands other than the final `bd close`. No git commands — this repo auto-syncs.
-

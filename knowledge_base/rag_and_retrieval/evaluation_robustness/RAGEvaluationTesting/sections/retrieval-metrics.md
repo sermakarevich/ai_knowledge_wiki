@@ -142,4 +142,3 @@ Rubric: 2 = includes risk buckets + stratified thresholds.
 - Report per-bucket metrics (avoid hiding tail risk)
 - Validate k matches real token/candidate budget
 - Use bucketed thresholds (high-risk buckets stricter)
-

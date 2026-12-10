@@ -11,7 +11,6 @@ Part of [[../coding_agents|coding_agents]] — The tools themselves: terminal ag
 - [[Composer2TechnicalReport/summary]] — Cursor's Composer 2 (Kimi K2.5 + RL in realistic harness) matches frontier on coding benchmarks at lower cost.
 - [[ClaudeCodeForJavaDevelopers/summary]] — Claude Code suits Java because the compiler catches AI mistakes instantly; clear examples and iterative review yield better services and tests.
 
-<!-- no overview entry yet -->
-- [[ByoCodingAgent/summary]]
-- [[KimiCodeDocs/summary]]
-- [[AgentAsARouter/summary]]
+- [[ByoCodingAgent/summary]] — Teaches coding-agent internals through a small Go harness wiring chat LLMs to tools, terminal UI, session memory, and MCP with bilingual exercises.
+- [[KimiCodeDocs/summary]] — Documents a terminal coding agent with membership-bundled quotas, multi-model provider switching, Markdown skills, MCP tools, and a rule-based permission engine.
+- [[AgentAsARouter/summary]] — Routes coding tasks via a small orchestrator, sandbox verifier, and online memory loop, achieving lowest cumulative regret on a 10k-task routing benchmark across eight frontier models.

@@ -50,8 +50,6 @@ simplify building, deploying, and orchestrating agent workflows, from simple
 tasks to complex systems. While optimized for Gemini, ADK is model-agnostic,
 deployment-agnostic, and compatible with other frameworks.
 
-
-
 ## ✨ Key Features
 
 - **Workflow Runtime**: A graph-based execution engine for composing
@@ -81,8 +79,6 @@ deployment-agnostic, and compatible with other frameworks.
 - **Deploy Anywhere**: Easily containerize and deploy agents on Cloud Run or
   scale seamlessly with Vertex AI Agent Engine.
 
-
-
 ### Stable Release (Recommended)
 
 You can install the latest stable version of ADK using `pip`:
@@ -100,7 +96,6 @@ Choose the constraints file matching your Python version:
 
 ```bash
 
-
 # For example, for Python 3.11
 curl -o constraints-3.11.txt https://raw.githubusercontent.com/google/adk-python/main/constraints-3.11.txt
 pip install google-adk -c constraints-3.11.txt
@@ -115,8 +110,6 @@ pip install "google-adk[extensions]"
 
 The release cadence is roughly bi-weekly.
 
-
-
 ### Development Version
 
 Bug fixes and new features are merged into the main branch on GitHub first. If you need access to changes that haven't been included in an official PyPI release yet, you can install directly from the main branch:
@@ -127,15 +120,11 @@ pip install git+https://github.com/google/adk-python.git@main
 
 Note: The development version is built directly from the latest code commits. While it includes the newest fixes and features, it may also contain experimental changes or bugs not present in the stable release. Use it primarily for testing upcoming changes or accessing critical fixes before they are officially released.
 
-
-
 ## Quick Start
 
 > **Beginner Note:** ADK applications are built using two main classes:
 > **`Agent`** (defines an AI's instructions, tools, and behavior) and
 > **`Workflow`** (orchestrates agents and tasks in a graph-based flow).
-
-
 
 ### Agent
 
@@ -148,8 +137,6 @@ root_agent = Agent(
     instruction="You are a helpful assistant. Greet the user warmly.",
 )
 ```
-
-
 
 ### Workflow
 
@@ -172,23 +159,16 @@ root_agent = Workflow(
 )
 ```
 
-
-
 ### Run Locally
 
 ```bash
 
-
 # Interactive CLI
 adk run path/to/my_agent
-
-
 
 # Web UI (supports multi-agent directories or pointing directly to a single agent folder)
 adk web path/to/agents_dir
 ```
-
-
 
 ### Development UI
 
@@ -197,8 +177,6 @@ A built-in development UI to help you test, evaluate, debug, and showcase your a
 [![ADK Web UI](https://raw.githubusercontent.com/google/adk-python/main/assets/adk-web-dev-ui.png)](https://youtu.be/TEjqk0eeNy8)
 
 [![Watch on YouTube](https://img.shields.io/badge/YouTube-Watch%20ADK%20Web%20Demo-FF0000?style=flat&logo=youtube&logoColor=white)](https://youtu.be/TEjqk0eeNy8)
-
-
 
 ### Evaluate Agents
 
@@ -210,8 +188,6 @@ adk eval \
     contributing/samples/evaluation/basic_criteria/home_automation.evalset.json \
     --config_file_path contributing/samples/evaluation/basic_criteria/eval_config.json
 ```
-
-
 
 ### 🚀 Deployment Options
 
@@ -233,8 +209,6 @@ You may set the following environment variables in adk command, or in a .env fil
 adk deploy cloud_run --with_ui --env GOOGLE_GENAI_USE_ENTERPRISE=1 <agent-folder>
 ```
 
-
-
 ## 📚 Documentation
 
 - **Getting Started**: https://adk.dev/
@@ -246,21 +220,15 @@ adk deploy cloud_run --with_ui --env GOOGLE_GENAI_USE_ENTERPRISE=1 <agent-folder
   [`contributing/samples/`](https://github.com/google/adk-python/tree/main/contributing/samples)
   for runnable example agents.
 
-
-
 ## Community Repo
 
 We have the [adk-python-community repo](https://github.com/google/adk-python-community) that is home to a growing ecosystem of community-contributed tools, third-party
 service integrations, and deployment scripts that extend the core capabilities
 of the ADK.
 
-
-
 ## Vibe Coding
 
 If you want to develop an agent via vibe coding the [llms.txt](https://adk.dev/llms.txt) and the [llms-full.txt](https://adk.dev/llms-full.txt) published on the ADK documentation site can be used as context to an LLM. While the former one is a summarized one and the latter one has the full information in case your LLM has a big enough context window.
-
-
 
 ## Community Events
 
@@ -530,4 +498,3 @@ optional-dependencies.extensions = [
 - src/ (dir, 951 files, ~242599 lines)
 - tests/ (dir, 923 files, ~467222 lines)
 - tox.ini (~10 lines)
-

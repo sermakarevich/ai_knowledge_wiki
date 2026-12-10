@@ -64,10 +64,8 @@ Continuous dictation passes a callback to `text()` so transcription completes as
 ```python
 from RealtimeSTT import AudioToTextRecorder
 
-
 def process_text(text):
     print(text)
-
 
 if __name__ == "__main__":
     recorder = AudioToTextRecorder()

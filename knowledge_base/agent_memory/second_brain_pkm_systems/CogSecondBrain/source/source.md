@@ -37,8 +37,6 @@ graph LR
     D --> F[iCloud]
 ```
 
-
-
 ## Quick Start
 
 **1. Clone & enter the repo:**
@@ -66,8 +64,6 @@ npx skills add huytieu/COG-second-brain
 
 Done — COG is personalized and ready in ~2 minutes. See [SETUP.md](SETUP.md) for optional config (Git sync, iCloud, Obsidian Tasks, etc.).
 
-
-
 ## Agent Support Matrix
 
 COG ships a **full Claude Code surface**, a **full Antigravity surface**, plus **core native surfaces** for Kiro and Gemini CLI, with `AGENTS.md` as the universal fallback for Codex and other markdown-reading agents.
@@ -84,8 +80,6 @@ COG ships a **full Claude Code surface**, a **full Antigravity surface**, plus *
 
 Before publishing or updating framework files, run `./scripts/validate-agent-surface.sh` to catch drift between manifests, docs, and shipped files. See [docs/AGENT-SUPPORT.md](docs/AGENT-SUPPORT.md) for the detailed support matrix and contributor rules.
 
-
-
 ### Core Skills (Personal Knowledge)
 
 | Skill | What it does | Try saying... |
@@ -99,8 +93,6 @@ Before publishing or updating framework files, run `./scripts/validate-agent-sur
 | **update-cog** | Update framework files without touching your content | "Update COG" |
 | **memory-hygiene** | Trust sweep of persistent memory — re-verify claims against the live environment, stamp `last_verified` + confidence | "Audit my memories" |
 
-
-
 ### Team Intelligence Skills (for Product & Engineering Leads)
 
 | Skill | What it does | Try saying... |
@@ -108,8 +100,6 @@ Before publishing or updating framework files, run `./scripts/validate-agent-sur
 | **team-brief** | Cross-reference GitHub + Linear + Slack + PostHog into a daily team intelligence brief with two-way Linear sync-back | "Team brief" / "What did we ship?" |
 | **meeting-transcript** | Process meeting recordings into structured decisions, action items, and team dynamics | "Process this meeting" |
 | **comprehensive-analysis** | Deep 7-day analysis for weekly reviews, board prep, or strategic planning (~8-12 min) | "Weekly analysis" / "Board prep" |
-
-
 
 ### PM Workflow Skills (for Product Managers)
 
@@ -124,23 +114,17 @@ Before publishing or updating framework files, run `./scripts/validate-agent-sur
 
 > **PM Workflow:** These skills form a complete product management lifecycle: **Research** (`/auto-research`) → **PRD** (`/generate-prd`) → **Stories** (`/create-user-story`) → Development → **Release Notes** (`/generate-release-notes`) → **Knowledge Base** (`/update-knowledge-base`). Use `/export-open-issues` for audits and `/publish-to-confluence` to share externally.
 
-
-
 ### Strategic Research
 
 | Skill | What it does | Try saying... |
 |---|---|---|
 | **auto-research** | Deep strategic research engine — decomposes questions into parallel research threads with multiple agents | "Research the future of AI testing tools" |
 
-
-
 ### Content Creation
 
 | Skill | What it does | Try saying... |
 |---|---|---|
 | **content-factory** | Autonomous content pipeline — scout announcements, triage by trend momentum + your unique angle, publish with ledger dedup, hard volume caps, and screenshot-verified posting | "Run the content factory" |
-
-
 
 ### Verification Harness
 
@@ -154,8 +138,6 @@ Opt-in. Ask for one of these and work walks a **V**: decompose left into falsifi
 | **retro** | Audit the run's checkpoints and *evidence quality*. A run can pass every gate on weak observations | "Retro this run" |
 | **review-cockpit** | One living doc per multi-item session: progress, per-item cards, and an approval slot you edit in place | "Set up a review cockpit" |
 
-
-
 ### Craft Skills (Writing & Visuals)
 
 | Skill | What it does | Try saying... |
@@ -168,8 +150,6 @@ Opt-in. Ask for one of these and work walks a **V**: decompose left into falsifi
 | **museum-art** | Real public-domain artwork from museum open-access APIs instead of AI-generated or stock imagery | "Find a hero image for this post" |
 | **daily-journal** | A passive work journal the agent keeps for you, plus a guided reflection on request | "Reflect on today" |
 
-
-
 ### Design Skills (Anti-Slop UI)
 
 A paired set. `taste-skill` owns first-impression surfaces, `product-ui-taste` owns surfaces people use every day. Never run both on the same component.
@@ -178,8 +158,6 @@ A paired set. `taste-skill` owns first-impression surfaces, `product-ui-taste` o
 |---|---|---|
 | **taste-skill** | Landing pages, portfolios, marketing, editorial. States a "Design Read" before writing code so it stops defaulting to one house aesthetic | "Build a landing page for this" |
 | **product-ui-taste** | Dashboards, data tables, forms, wizards, settings, admin consoles. Budgets the frame in px first, then survives real data: overflow, long labels, empty/error/permission-denied states | "Build the admin table for this" |
-
-
 
 ### Agents (Specialist Sessions)
 
@@ -206,8 +184,6 @@ COG uses a worker agent architecture inspired by [garrytan/gstack](https://githu
 > Workers write results to `/tmp/` files and return only a status + path. The lead reads the file for synthesis. This eliminates slow token generation in agent output.
 >
 > Verifiers receive **paths only**, never a worker's output. Pasted context induces narrativisation: the verifier classifies the framing instead of independently reading the source.
-
-
 
 ### People CRM (Knowledge-Based Team Profiles)
 
@@ -252,4 +228,3 @@ Track the people you work with using progressive, evidence-based profiles in `05
 - SETUP.md (~532 lines)
 - skills/ (dir, 72 files, ~13876 lines)
 - WORKFLOW.md (~186 lines)
-

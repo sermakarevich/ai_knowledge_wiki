@@ -19,21 +19,15 @@ Commit: 632d82c5b40db84ddbc610e0c10346305114dc98
 
 🚀 [Getting Started](https://caipe.io/docs/getting-started/quick-start) | 🎥 [Meeting Recordings](https://caipe.io/docs/community/meeting-recordings) | 🏛️ [Governance](https://github.com/caipe-io/governance) | 🗺️ [Roadmap](https://caipe.io/roadmap)
 
-
-
 ## What is CAIPE?
 
 **CAIPE** (pronounced like *cape* 🦸) is an open-source AI platform for building, deploying, governing, and operating AI agents and agentic workflows for platform engineering and beyond. It combines agent creation, runtime execution, workflow automation, skills and MCP integrations, enterprise knowledge, identity and authorization, observability, and multi-channel experiences.
-
-
 
 ### 🗓️ Weekly Meetings
 
 * **Every Monday**
   * 🕕 19:00–20:00 CET | 🕔 18:00–19:00 GMT (London) | 🕘 10:00–11:00 PST
 * 🔗 [Webex Meeting](https://go.webex.com/meet/cnoe) | 📅 [Google Calendar](https://calendar.google.com/calendar/u/0/embed?src=064a2adfce866ccb02e61663a09f99147f22f06374e7a8994066bdc81e066986@group.calendar.google.com&ctz=America/Los_Angeles) | 📥 [.ics Download](https://github.com/caipe-io/ai-platform-engineering/raw/main/docs/docs/community/caipe-community-meeting.ics)
-
-
 
 ### 💬 Slack
 

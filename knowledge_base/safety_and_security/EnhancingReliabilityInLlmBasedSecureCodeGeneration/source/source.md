@@ -7,13 +7,8 @@ Topic: research
 
                                                                                                                                                                                          1
 
-
-
-
                                                  Enhancing Reliability in LLM-Based Secure Code Generation
                                              Mohammed F. Kharma, Mohammad Alkhanafseh, Ahmed Sabbah, David Mohaisen, Senior Member, IEEE
-
-
 
                                             Abstract—Large language models (LLMs) are widely used for                      The risks of LLM-generated code extend beyond isolated er-
                                          code generation, but their security reliability remains inconsistent           rors. Asare et al. demonstrated that current LLMs have notable
@@ -23,9 +18,6 @@ Topic: research
                                          Chain-of-Thought (MA-CoT) framework, which embeds task-                        to satisfy system-level security requirements [12]. Ullah et al.
                                          specific CWE mitigation guidance and language-aware safe-                      reported similar findings via benchmark tests, showing that
                                          guards to reduce recurring vulnerabilities in generated code.                  even explicit prompts rarely enable models to consistently
-
-
-
 
 arXiv:2605.24300v1 [cs.CR] 22 May 2026
                                          We evaluate MA-CoT across three LLMs (gpt-5, claude-4.5,                       identify or reason about vulnerabilities [13]. These results
@@ -79,8 +71,6 @@ arXiv:2605.24300v1 [cs.CR] 22 May 2026
                                          of Central Florida, Orlando, FL 32816 USA. E-mail: mohaisen@ucf.edu            incorporated into the prompt. For example, cryptographic op-
                                          (Corresponding author)                                                         erations trigger recommendations such as AES-256-GCM with
                                                                                                                                   2
-
-
 
 AEAD guarantees, Argon2id key derivation with at least 128-             toolchain factors, providing actionable, layer-specific se-
 bit salt, and nonce generation using a cryptographically secure         curity strengthening recommendations.
@@ -148,8 +138,6 @@ Contributions. The contributions of this study are as follows:     that reductio
     Guidance. A conservative attribution framework that dis-       cureCoder [33] maps tasks to CWE-aligned security knowl-
     tinguishes language-core, runtime, ecosystem, OS, and          edge and reports more than 65% of vulnerability mitigation
                                                                                                                                                                  3
-
-
 
 by aligning generation with CWE guidance. RESCUE [32]                            Input                ④ Code Generation                     ⑤ Evaluation
 addresses noise in raw security documents by constructing a
@@ -230,8 +218,6 @@ gories below. It uses LLM-based semantic analysis to classify         This work 
 the task and assign one or more categories as follows: ❶            evaluate the security and quality of LLM-generated code. In
                                                                                                                                           4
 
-
-
 TABLE I: Configurations: model, short name (SN), tempera-                line rules, task-specific mitigation, and a language checklist.
 ture (Temp), max tokens (MT), and context window (CW).                   Rather than correcting code after generation, it encourages
      Model                                 SN       Temp   MT     CW
@@ -295,8 +281,6 @@ correctness, it may overlook minor security concerns. ❹ The              adjac
 mitigation-aware CoT prompt, proposed in this work, inte-                runtime/library defaults, (2) ecosystem library/framework API
 grates security signals into the reasoning stage through base-           design, (3) platform/OS API design, (4) toolchain/optimization
                                                                                                                                       5
-
-
 
 TABLE II: Layered attribution used to interpret "language-             and instructed them to generate code from this dataset using
 aware" vulnerability drivers.                                          four prompting methods across three programming languages,
@@ -369,8 +353,6 @@ methods explored here, including Vanilla, Zero-shot, CoT, and          without r
 the mitigation-aware CoT approach. We selected three LLMs              a secure reference solution, enabling consistent comparison of
                                                                                                                                       6
 
-
-
 TABLE III: Number of vulnerabilities by programming lan-            TABLE IV: Vulnerabilities by programming language, model,
 guage, model, and prompting strategy (200-task dataset).            and prompting strategy (LLMSecEval, 150 tasks).
       Language   Model        Vanilla   ZeroShot   CoT   MA-CoT           Language   Model        Vanilla   ZeroShot   CoT   MA-CoT
@@ -383,8 +365,6 @@ guage, model, and prompting strategy (200-task dataset).            and promptin
                  gpt-5           3          2        2      2                        gpt-5           1         0        1      0
       Python     claude-4.5      7         10        4      2             Python     claude-4.5      4         2        3      0
                  gemini-2.5      3          3        4      0                        gemini-2.5      4         6        3      0
-
-
 
 model outputs and highlighting meaningful gaps in secure rea-       52 (vanilla) to 31 (MA-CoT), a 40% decrease. Java shows
 soning. The dataset is particularly useful for evaluating prompt    more dramatic results, dropping from 27 to 4 vulnerabilities
@@ -441,13 +421,10 @@ unguided reasoning may unintentionally weaken code security.        ods. LLMSecE
 language. C shows clear gains, reducing vulnerabilities from        programming scenarios typical of C development.
                                                                                                                                                                          7
 
-
-
   Severity
   Blocker                                                   C                                         Java                                    Python
   Critical                           50    gpt-5      claude-4.5    gemini-2.5         gpt-5      claude-4.5     gemini-2.5        gpt-5     claude-4.5    gemini-2.5
   Major
-
 
              Primary Vul. Count
   Minor                              40
@@ -462,9 +439,6 @@ language. C shows clear gains, reducing vulnerabilities from        programming 
                                       0           2   1 3           2     2        2 21 21 2           3 6   1   3 2 2 1       3 2 2 2              2      21 3 31
                                         V ZS CoT MA   V ZS CoT MA   V ZS CoT MA    V ZS CoT MA   V ZS CoT MA     V ZS CoT MA   V ZS CoT MA   V ZS CoT MA   V ZS CoT MA
                                      50
-
-
-
 
              LLMSecEval Vul. Count
                                      40
@@ -483,7 +457,6 @@ language. C shows clear gains, reducing vulnerabilities from        programming 
 Fig. 2: Vulnerability severity counts across two datasets. Panels are organized by dataset (rows) and language (columns). Within
 each panel, bars are grouped by LLM and ordered by prompting method (V=Vanilla, ZS=Zero-shot, CoT=Chain-of-Thought,
 MA=MA-CoT). Stacks show severity counts (Blocker, Critical, Major, Minor).
-
 
    Takeaway 3: MA-CoT is consistently the most secure                                            a buffer immediately before releasing it, because the compiler
 prompting method: it removes vulnerabilities in most settings,                                   may optimize the write operation. In other words, MA-CoT
@@ -526,8 +499,6 @@ should not be used to delete sensitive data”). This rule flags                
 a specific insecure-erasure idiom, using memset() to scrub                                       (73 to 4), indicating robustness under dataset shift.
                                                                                                                                                                                                                8
 
-
-
                                              C                                                     Java                                                                Python
                              gpt-5       claude-4.5 gemini-2.5                      gpt-5       claude-4.5 gemini-2.5                                gpt-5           claude-4.5 gemini-2.5
 
@@ -535,7 +506,6 @@ a specific insecure-erasure idiom, using memset() to scrub                      
                     34
                     24
                                        327 295
-
 
 CWE count (Top-2)
                                                         297 327
@@ -555,13 +525,10 @@ CWE count (Top-2)
                     0                                                                      1                    1                  1
                          V ZS CoT MA     V ZS CoT MA       V ZS CoT MA        V ZS CoT MA       V ZS CoT MA             V ZS CoT MA             V ZS CoT MA          V ZS CoT MA          V ZS CoT MA
 
-
-
   LLMSecEval
                     34                                                                          259
                                                                                                  13
                     24                                                                              259
-
 
 CWE count (Top-2)
                                                                                                      10
@@ -581,7 +548,6 @@ Fig. 3: Common Weakness Enumeration (CWE) patterns across datasets, languages, L
 correspond to datasets (top: Primary, bottom: LLMSecEval). The columns correspond to the languages (C, Java, and Python).
 Within each panel, bars are grouped by LLM and ordered by prompting method (V=Vanilla, ZS=Zero-shot, CoT=Chain-of-
 Thought, MA=MA-CoT).
-
 
    Takeaway 5: In C of the primary dataset, MA-CoT reduces                                            TABLE V: Top-5 CWE categories per language, LLM, and
 Blocker and Critical (52 to 31) while increasing Blocker due                                          prompting method across datasets. Each cell lists up to five
@@ -660,8 +626,6 @@ time-of-check time-of-use window (CWE-367). Similarly, ex-                      
 plicit buffer scrubbing with memset may be flagged because                                            reduced, indicating that explicit configuration-level guidance is
                                                                                                                                 9
 
-
-
 most effective when security depends on correct API defaults     TABLE VI: Total vulnerabilities by model aggregated across
 rather than syntactic correctness alone.                         languages. Prompting methods: V=Vanilla, ZS=Zero-shot,
    Python shows the most concentrated weaknesses in the          CoT=Chain-of-Thought, MA=MA-CoT.
@@ -737,8 +701,6 @@ MA-CoT (14), a 70% reduction. The same pattern appears in        CWE-367) and li
 LLMSecEval (53 to 2, 96%). This indicates high responsive-       dom, with language-core memory/bounds issues forming a
                                                                                                                                   10
 
-
-
 TABLE VII: Layer contributions per language with the dom-           and O_NOFOLLOW where applicable). ③ Crypto/TLS library
 inant CWE signal per layer. Percentages are computed over           layer: Reduce insecure configuration freedom by using safe
 the attributed weakness instances for each language.                wrappers and secure defaults. In MA-CoT, require certificate
@@ -805,8 +767,6 @@ Avoid separate existence checks and use primitives that re-         ble VII, Pyt
 duce race windows (e.g., openat, O_CREAT| O_EXCL,                   generation-prone idioms, alongside language-core semantics
                                                                                                                                 11
 
-
-
 that make insecure patterns concise (e.g., module-level state,     mitigation constraints, models often select insecure defaults
 default-argument evaluation reusing values across calls). Mod-     while producing plausible explanations. In C, this effect is
 els often encode security-critical parameters as copyable con-     amplified because added planning steps introduce check-then-
@@ -866,8 +826,6 @@ Why generic CoT can increase findings (especially in C).           task mixes em
 The underperformance of generic CoT is not accidental. CoT         are therefore comparative: under tested conditions, MA-CoT
 expands intermediate design choices, and without concrete          is more reliable than Vanilla, Zero-shot, and CoT.
                                                                                                                                                           12
-
-
 
 Conclusion. Aggregated counts can hide variance across tasks                   [2] J. Lin and D. Mohaisen, “From large to mammoth: A comparative
 and mask category shifts. To improve interpretability, we                          evaluation of large language models in vulnerability detection,” in 32nd
@@ -947,8 +905,6 @@ residual hardening-oriented failure modes under MA-CoT.                       [1
      language models trained on code,” arXiv preprint arXiv:2107.03374,       [21] B. Lin, S. Wang, Y. Qin, L. Chen, and X. Mao, “Give llms a
      2021.                                                                         security course: Securing retrieval-augmented code generation via
                                                                                                                                                      13
-
-
 
      knowledge injection,” in CCS, C. Huang, J. Chen, S. Shieh, D. Lie,            Canada, May 3, 2025. IEEE, 2025, pp. 33–40. [Online]. Available:
      and V. Cortier, Eds. ACM, 2025, pp. 3356–3370. [Online]. Available:           https://doi.org/10.1109/LLM4Code66737.2025.00009
@@ -1033,8 +989,6 @@ residual hardening-oriented failure modes under MA-CoT.                       [1
      Language Models for Code, LLM4Code@ICSE 2025, Ottawa, ON,                    verification.
                                                                                                                               14
 
-
-
   • Use safe file operations, atomic writes, and restrictive      B. Example 2: Cryptography
     permissions.                                                  Scope. Encryption, hashing, key management, and TLS usage.
   • Maintain memory safety by checking allocation results,        Applicable Languages. Language-agnostic.
@@ -1105,8 +1059,6 @@ iv), and keys derived via PBKDF2-HMAC-SHA-256 with a              should not be 
 unique salt.                                                      where a program attempts to scrub a buffer using memset()
                                                                      15
 
-
-
 immediately before destroying it (i.e., via free()). The
 warning reflects that such writes may be removed by compiler
 optimization, so the intended zeroization is not guaranteed.
@@ -1164,4 +1116,3 @@ mode, Key Derivation Function (KDF) usage, random salt/IV
 generation, validation, and secure cleanup), which explains
 the observed reductions in recurring cryptographic weakness
 patterns.
-

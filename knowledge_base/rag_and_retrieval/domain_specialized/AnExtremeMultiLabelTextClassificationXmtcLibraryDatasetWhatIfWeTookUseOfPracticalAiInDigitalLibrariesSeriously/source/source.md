@@ -23,9 +23,6 @@ Topic: rag_and_retrieval
                                                                                               Abstract
                                          Subject indexing is vital for discovery but hard to sustain at scale and across languages. We release a large
 
-
-
-
 arXiv:2603.10876v1 [cs.CL] 11 Mar 2026
                                          bilingual (English/German) corpus of catalog records annotated with the Integrated Authority File (GND), plus a
                                          machine-actionable GND taxonomy. The resource enables ontology-aware multi-label classification, mapping text
@@ -180,9 +177,7 @@ and the Bibliothèque nationale de France’s (BnF)            2
  "Source": "Römpp (9.Aufl.)"                    vergeben, benannt nach Godfrey Copley."
 }                                         }
 
-
                  Figure 1: Four example GND records in our internal JSON representation.
-
 
 improves subject disambiguation, and thus en-              of dataset construction, the TIB catalog comprised
 hances downstream subject indexing performance.            ∼5.7M bibliographic records and continued to grow,
@@ -338,7 +333,6 @@ junctions
 
 Table 2: Representative examples of multi-domain, multi-subject annotations from the library records
 dataset. Only the title metadata are shown for compactness; links point to the full JSON-LD records.
-
 
 around corpus-level patterns and principled reason-               3.3.2.    Distributional Divergence
 ing rather than idiosyncratic particularities. Thus,
@@ -520,7 +514,6 @@ tuned embedding models that explicitly pull relevant     model (Chen et al., 202
 Table 5: nDCG@k scores at different ranked cutoffs
 for three systems on our subject indexing dataset.
 
-
 store retrieves the L most similar training docu-
 ments in the same language. Complete. These
 examples, together with their GND subject anno-
@@ -594,15 +587,10 @@ Table 5 presents the quantitative results on our re-    Engineering—were each 
 leased test set for the three systems. Overall, the     For every predicted subject, librarians marked Y
    (a) Case 1 - Treating both Y (correct) and I (irrelevant but technically correct) subject predictions as correct.
 
-
-
-
                        (b) Case 2 - Treating only Y (correct) subject predictions as correct.
-
 
 Figure 4: nDCG@k scores, where k=5,10,15,20, for qualitative evaluation on 10 records per five domains.
 For this exercise, subject predictions were manually labeled Y and I by subject specialists at the library.
-
 
 (correct), I (technically correct but irrelevant), or        ferred all subjects from a similar training record,
 N (incorrect). Figure 4a shows nDCG scores at                even though only some applied. For example, in
@@ -1114,4 +1102,3 @@ the remaining FNM cases). For the low-frequency
 bins 0, 1, and 4–7, false negatives dominate over
 true positives. In the higher frequency bins from
 8–15 upwards, true positives are more common
-

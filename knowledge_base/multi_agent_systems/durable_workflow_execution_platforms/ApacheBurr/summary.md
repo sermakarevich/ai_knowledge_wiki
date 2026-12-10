@@ -254,7 +254,6 @@ def counter(state: State) -> State:
     print(f"counted to {result['counter']}")
     return state.update(**result)
 
-
 def application(
     count_up_to: int = 10,
     partition_key: str = "demo-user",

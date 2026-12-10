@@ -20,18 +20,14 @@ Commit: 9ad19234536ab3b374b97cff4b9171f528aace85
 LangGraph for Java. A library for building stateful, multi-agents applications with LLMs, built for work with [langchain4j] and [Spring AI]
 > It is inspired by [LangGraph] solution, part of [LangChain AI project].
 
-
-
 ## Releases
 
 ‼️ **the repo has been updated to `1.9`, the version `1.8` has been moved to the branch `support/1.8.x`.**.
 Take a look to [What's new in release 1.9](https://langgraph4j.github.io/langgraph4j/1.9/whats-new-v1.9/)
 
-
 | Date         | Release        | info
 |--------------|----------------| ---
 | Oct 01, 2026 | `1.9.3` | last release
-
 
 | Release line | Java baseline | Notes |
 |---|---|---|
@@ -39,22 +35,15 @@ Take a look to [What's new in release 1.9](https://langgraph4j.github.io/langgra
 | `1.9.3` development builds | Java 17+ | Snapshot users should expect active development and pre-release changes |
 | `1.8.x` LTS release | Java 17+ | This release will be maintained for LTS support in branch `support/1.8.x`. Only bugfix and/or minor improvement |
 
-
-
-
 # Getting Started
 
 Welcome to LangGraph4j! This guide will help you understand the core concepts of LangGraph4j, install it, and build your first application.
-
-
 
 ## Introduction
 
 LangGraph4j is a Java library for building stateful, multi-agent applications with Large Language Models (LLMs). It is inspired by the Python library [LangGraph](https://github.com/langchain-ai/langgraph) and is designed to work seamlessly with popular Java LLM frameworks like [Langchain4j](https://github.com/langchain4j/langchain4j) and [Spring AI](https://spring.io/projects/spring-ai).
 
 At its core, LangGraph4j allows you to define cyclical graphs where different components (agents, tools, or custom logic) can interact in a stateful manner. This is crucial for building complex applications that require memory, context, and the ability for different "agents" to collaborate or hand off tasks.
-
-
 
 ## Core Features & Benefits
 
@@ -71,8 +60,6 @@ LangGraph4j offers several features and benefits:
 *   **Asynchronous & Streaming Support:** Build responsive applications with non-blocking operations and stream results from LLMs.
 *   **Playground & Studio:** A web UI to visually inspect, run, and debug your graphs.
 
-
-
 ## Pattern Matrix
 
 | Pattern | Best for | Main abstraction | Start here |
@@ -83,19 +70,13 @@ LangGraph4j offers several features and benefits:
 | Framework-integrated agents | Using LangGraph4j with Java AI frameworks | LangChain4j / Spring AI integrations | [`## BONUS: built-in integrations`](#bonus-built-in-integrations) |
 | Visual debugging and inspection | Observing and iterating on graphs interactively | Studio | [`## Studio 🤩 - Running Your Graph visually`](#studio--running-your-graph-visually) |
 
-
-
 ## Core Concepts Explained
 
 Understanding these concepts is key to using LangGraph4j effectively:
 
-
-
 ### `StateGraph<S extends AgentState>`
 
 The `StateGraph` is the primary class you'll use to define the structure of your application. It's where you add nodes and edges to create your graph. It is parameterized by an `AgentState`.
-
-
 
 ### `AgentState`
 
@@ -106,8 +87,6 @@ The `AgentState` (or a class extending it) represents the shared state of your g
 *   **`Channel.Default<T>`:** Provides a default value for a state attribute if it's not already set.
 *   **`Channel.Appender<T>` / `MessageChannel.Appender<M>`:** A common type of reducer that appends the new value to a list associated with the state attribute. This is useful for accumulating messages, tool calls, or other sequences of data. `MessageChannel.Appender` is specifically designed for chat messages and can also handle message deletion by ID.
 
-
-
 ### `Nodes`
 
 Nodes are the building blocks of your graph that perform actions. A node is typically a function (or a class implementing `NodeAction<S>` or `AsyncNodeAction<S>`) that:
@@ -117,8 +96,6 @@ Nodes are the building blocks of your graph that perform actions. A node is typi
 
 Nodes can be synchronous or asynchronous (`CompletableFuture`).
 
-
-
 ### `Edges`
 
 Edges define the flow of control between nodes.
@@ -127,13 +104,9 @@ Edges define the flow of control between nodes.
 *   **Conditional Edges:** The next node is determined dynamically based on the current `AgentState`. After a source node completes, an `EdgeAction<S>` (or `AsyncEdgeAction<S>`) function is executed. This function receives the current state and returns the name of the next node to execute. This allows for branching logic (e.g., if an agent decided to use a tool, go to the "execute_tool" node; otherwise, go to the "respond_to_user" node). Conditional edges are defined with `addConditionalEdges(...)`.
 *   **Entry Points:** You can also define conditional entry points to your graph using `addConditionalEntryPoint(...)`.
 
-
-
 ### `Compilation`
 
 Once you've defined all your nodes and edges in a `StateGraph`, you `compile()` it into a `CompiledGraph<S extends AgentState>`. This compiled graph is an immutable, runnable representation of your logic. Compilation validates the graph structure (e.g., checks for orphaned nodes).
-
-
 
 ### `Checkpoints (Persistence)`
 
@@ -150,8 +123,6 @@ Useful starting points for persistence:
 - [`langgraph4j-redis-saver/README.md`](langgraph4j-redis-saver/README.md) for Redis-backed checkpoints
 
 If you only want to see the minimal integration point first, look for `CompileConfig.builder().checkpointSaver(...)` in the saver module examples before diving into the full storage details.
-
-
 
 ## Project Structure
 
@@ -245,14 +216,12 @@ langgraph4j/
         <flatten-maven-plugin.version>1.5.0</flatten-maven-plugin.version>
     </properties>
 
-
     <distributionManagement>
         <site>
             <id>${project.artifactId}-site</id>
             <url>${project.baseUri}</url>
         </site>
     </distributionManagement>
-
 
     <dependencyManagement>
         <dependencies>
@@ -455,4 +424,3 @@ langgraph4j/
 - spring-ai/ (dir, 119 files, ~11085 lines)
 - src/ (dir, 33 files, ~2975 lines)
 - studio/ (dir, 125 files, ~11039 lines)
-

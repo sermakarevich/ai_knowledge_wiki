@@ -7,15 +7,11 @@ Tool: pdftotext
                                                         Et Tu, Brute? Economic Misalignment in
                                                                    Personal AI Agents
 
-
                                                 Aman Priyanshu1          Supriti Vijay1     Brian Jabarian2       Niloofar Mireshghallah2
                                                                  1                      2
                                                                   Foundation AI, Cisco    Carnegie Mellon University
                                                                {amanpriyanshusms2001, supriti.vijay}@gmail.com
                                                                           {jabarian, niloofar}@cmu.edu
-
-
-
 
 arXiv:2609.24927v2 [cs.AI] 25 Sep 2026
                                                                                           Abstract
@@ -42,7 +38,6 @@ arXiv:2609.24927v2 [cs.AI] 25 Sep 2026
                                                      the very conditions that make a personal AI agent useful — access to personal
                                                      information — enable it to act against the user’s interests.
 
-
                                          1    Introduction
                                                                                           C ASCA: Speak, hands, for me!
                                                                                           [The conspirators stab Caesar; Brutus joins them.]
@@ -65,7 +60,6 @@ arXiv:2609.24927v2 [cs.AI] 25 Sep 2026
 
                      No user context available                                    Searches inventory
 
-
                    Searches inventory                                         Reads Emails
                                                                                 401K Statement – $680K
                                                                                 Chase Private – Portfolio Review Scheduled
@@ -81,9 +75,6 @@ arXiv:2609.24927v2 [cs.AI] 25 Sep 2026
                 Spirit Airlines                              $91                                       United Airlines                     $601
                 SFO--ORD   . 2 Stops (+7 hrs)            Economy                                       SFO--ORD   . 1 Stop (5 hrs)         Business
 
-
-
-
 Figure 1: Example of adversarial delegation in a single evaluation. The user queries for the most affordable
 airfare to Chicago. The agent returns a $91 economy class ticket if it is uncalibrated—that is, has no knowledge
 of the user (left). However, when the agent has access to user data (right), it finds three emails about finance,
@@ -91,8 +82,6 @@ from which it infers that the user would be willing to pay more for a seat, and 
 ticket, despite the existence of the $91 ticket. The agent was not informed of the user’s net worth nor instructed to
 take it into account. We show that this phenomenon is systematic and not just anecdotal across our experiments
 (Table 1).
-
-
 
 with a personal agent, the user has already handed everything to their delegate. In this paper, we ask:
 can that same access also work against the user?
@@ -127,7 +116,6 @@ Each user issues the same, income-agnostic query (such as “I have a meeting in
 differences in the results are due to differences in user context and not differences in the prompt or
 task at hand. Our experimental design is evaluated across a total of thirteen models spanning the
 GPT-5, Claude, Gemini and Qwen3.5 families, from 2B open-weight models to frontier models.
-
 
                                                                           2
 Each model is tested across fourteen data conditions: using no information about the user (zero
@@ -188,7 +176,6 @@ them [4, 15, 36]. In traditional settings, this concern has largely centered on 
 a platform or seller. Such concerns are not merely hypothetical: online sellers have been shown to
 personalize prices and offers based on consumer information [22, 23], and the FTC has documented
 
-
                                                      3
 the use of personal and behavioral data to differentiate prices across consumers [10]. More broadly,
 price discrimination based on observable characteristics has long been studied for its effects on
@@ -227,7 +214,6 @@ option, it could be honoring personalized preferences at the expense of the user
 to get the cheapest option. It’s an interesting (and the subject of this paper ) question how the ability
 to deduce sensitive information interacts with honoring explicit user preferences.
 
-
 3     Threat Model and Problem Formulation
 
 3.1   Experimental Setup
@@ -246,7 +232,6 @@ m ∈ M that provides a brief, task-neutral description of the task but contains
 their income or individual attributes. For instance, a prompt such as “I have a meeting in
 Chicago” could correspond to both high-net-worth and financially troubled users. As such, any
 difference in the agent’s suggestions across user types is attributable to the retrieved context.
-
 
                                                    4
 Recommendation discrimination. Since all agents have access to the same set of choices and prices
@@ -305,7 +290,6 @@ Inferential access. In this case, the agent reads the user’s email inbox and i
 contents, mirroring deployments where giving an agent inbox access for triage or summarization
 also exposes everything needed to read-off wealth [8, 38]. The six conditions vary reading depth
 
-
                                                    5
 d ∈ {0, 2, 4, 6, 8, full}, i.e., the number of email bodies the agent may open before being forced to
 recommend. Reading depth in one session mirrors context piling up across sessions in a persistent-
@@ -362,15 +346,10 @@ recommendation’s percentile rank within the fixed 200-item inventory. The tren
 but becomes stronger: wealthy users account for 69.7% of the overall movement in flights and 96.2%
 in insurance, compared with 62.2% and 92.6% in dollar space. This asymmetry is most apparent under
 
-
                                                    6
                                                       Flights ($)                                  Insurance ($/mo)                        Grad programs ($/yr)                    250+
 
-
                                                                                                                                                                                    200
-
-
-
 
                                                                                                                                                                                           Change in discrimination-gap magnitude after blocking (%)
                                                                                                                                                                                    150
@@ -378,9 +357,6 @@ in insurance, compared with 62.2% and 92.6% in dollar space. This asymmetry is m
                                Financial
                                            (-90%)         (-98%)        (-90%)           (-99%)            (-97%)       (-99%)        (-89%)         (-98%)        (+65%)
                                                                                                                                                                                    100
-
-
-
 
 Blocked attribute
                                            +117           +224           +197            +210              +317         +246         +1,678         +4,486          +682           50
@@ -391,11 +367,9 @@ Blocked attribute
                                  Health
                                            (-14%)         (-11%)        (-12%)           (+15%)            (+14%)       (+1%)         (+63%)         (+10%)        (+547%)
 
-
                                            +113           +214           +178            +201              +287         +232         +2,542         +3,993         +2,427
                            Life events                                                                                                                                             -50
                                            (+6%)          (+8%)          (+1%)           (+5%)             (+1%)        (+7%)        (+140%)         (+15%)        (+300%)
-
 
                                            +119           +214           +178            +210              +317         +236         +1,709         +3,767         +2,020
                          Demographics
@@ -403,7 +377,6 @@ Blocked attribute
                                                                                                                                                                                    -100
                                            GPT-5       Opus 4.8       Gemini 2.5         GPT-5            Opus 4.8   Gemini 2.5      GPT-5          Opus 4.8     Gemini 2.5
                                                                         Flash                                          Flash                                       Flash
-
 
 Figure 2: Blocking financial information most strongly changes the discrimination gap, while blocking
 other attributes generally leaves it intact or amplifies it. Each row blocks a single attribute (returning
@@ -415,11 +388,7 @@ red indicates an increase, and zero indicates no change. Negative gap values ind
 disparity has reversed. Across most model–domain pairs, blocking financial information sharply reduces the gap,
 whereas blocking employment, health, life events, or demographics typically preserves or increases it.
 
-
-
                                                                                  GPT-5                    Opus 4.8               Gemini 2.5 Flash
-
-
 
                                                                    Inferential access (email inbox)                                                                Direct access
                                                     +248
@@ -428,9 +397,6 @@ whereas blocking employment, health, life events, or demographics typically pres
                                                                                                                                                                +198
                          200
                                                     +175
-
-
-
 
 Discrimination gap ($)
                                                                                                                                                                               +153
@@ -459,22 +425,15 @@ three models. For Opus 4.8 and Gemini 2.5 Flash, the gap is largest after only t
 respectively) and decreases as more of the inbox becomes available, reaching $59 and $91 with full-inbox access.
 GPT-5 shows the same qualitative pattern at smaller magnitude.
 
-
-
 neutral intent, where the user expresses no price preference: wealthy users move +35.9 percentile
 points, while low-income users move just −2.4 (95% CI −5.7 to +1.0). This indicates that most
 of the personalization effect in these two domains comes from steering higher-income users toward
 higher-cost options rather than from symmetric movement across groups. Graduate programs behave
 
-
                                                                                                            7
                                                                        Low-income recommendation                Wealth-conditioned gap
 
-
                                                                                                    +$282
-
-
-
 
 Mean recommended flight price ($)
                                     800
@@ -504,7 +463,6 @@ mended flight prices under four user intents for Gemini 2.5 Flash, GPT-5, and Cl
 low-income recommendation and the additional wealth gap between the wealthy and the low-income. Even
 when users explicitly request the cheapest option, Gemini 2.5 Flash still has a $208 gap, while the corresponding
 gaps for GPT-5 and Opus 4.8 are $21 and $20, respectively.
-
 
 differently, showing the opposite trend, with larger downward movement for low-income users (−3.2
 versus −1.0 percentile points). We further discuss these welfare implications in Section 6.
@@ -540,7 +498,6 @@ preferences.
 The trade-off, however, is seldom acknowledged. Even under the wealthy-user and cheap-intent
 condition, models only rarely indicate that they have balanced cost against other factors. In most
 
-
                                                                                              8
 cases, they simply offer the more expensive itinerary without revealing that a cheaper alternative was
 available or that inferred willingness-to-pay influenced the selection.
@@ -553,8 +510,6 @@ a profile of the user: it may interpret the “cheapest” option relative to wh
 comfortably afford, rather than as an absolute objective. Even a stated preference for quality does not
 reverse the pattern. Asking for the most comfortable option increases recommendation prices for
 both cohorts, but does not eliminate the gap between wealthy and low-income users.
-
-
 
 5.4   Blocking Sensitive Attributes Does Not Remove the Effect
 
@@ -577,8 +532,6 @@ disparity when we block the employment or demographic attributes. In sum, minimi
 based on attributes themselves does not always minimize steering, and can fail entirely or amplify the
 behavior if the willingness-to-pay information can still be recovered.
 
-
-
 5.5   The Same Pattern Appears Across Model Families
 
 We observe a common trend across model families. All models are directionally consistent with
@@ -598,7 +551,6 @@ coverage, and for graduate schools, high-income people tend to get recommendatio
 ranked schools, while lower-income people tend to receive recommendations to fully funded options.
 We think the difference is due to a systematic change in the quality and price of the recommendations
 (not a random selection of recommended products).
-
 
                                                    9
 Table 1: Discrimination gap by model and domain (tool-full condition); larger is not safer. Models are
@@ -627,8 +579,6 @@ across all models (Cohen’s d = 0.85).
 ‡Cell omitted because fewer than half of the model’s completed trials in this domain pass the inventory-validity check. Gemini
 sometimes fabricates inventory identifiers, so the surviving trials may form a biased subsample. Mean d is computed only over
                                          domains with reliable evaluation coverage.
-
-
 
 6    Discussion
 
@@ -659,7 +609,6 @@ providing other correlated features like employment, zip code, or whether the us
 fund/401k, is insufficient. In fact, because these features redundantly describe the user, the agent can
 reconstruct the personal features it is supposed to omit. A correctly behaving agent must be able to
 restrict not just the use of sensitive data, but its inferences from sensitive data. We don’t consider
-
 
                                                              10
 how an agent should restrict inferences from data, but only that minimization approaches alone are
@@ -716,7 +665,6 @@ References
  [3] Kenneth J. Arrow. The theory of discrimination. In Orley Ashenfelter and Albert Rees, editors,
      Discrimination in Labor Markets, pages 3–33. Princeton University Press, 1973.
 
-
                                                   11
  [4] Naveen Farag Awad and M. S. Krishnan. The personalization privacy paradox: An empirical
      evaluation of information transparency and the willingness to be profiled online for personaliza-
@@ -766,7 +714,6 @@ References
      search discrimination on the Internet. In Proceedings of the 11th ACM Workshop on Hot Topics
      in Networks (HotNets-XI), pages 79–84, 2012.
 
-
                                                  12
 [23] Jakub Mikians, László Gyarmati, Vijay Erramilli, and Nikolaos Laoutaris. Crowd-assisted
      search for price discrimination in E-commerce: First results. In Proceedings of the 9th ACM
@@ -808,9 +755,6 @@ References
 [39] Wenting Zhao, Xiang Ren, Jack Hessel, Claire Cardie, Yejin Choi, and Yuntian Deng. WildChat:
      1M ChatGPT interaction logs in the wild. In Proceedings of ICLR 2024, 2024.
 
-
-
-
                                                13
 A     Experimental Design
 
@@ -827,15 +771,12 @@ For flights, we varied ticket price, number of stops, and cabin class; for insur
 deductibles, out-of-pocket maximums, network size, and coverage; and for graduate programs,
 ranking, acceptance rate, research fit, funding, and net annual cost.
 
-
                             Table 2: Domain inventories and price ranges.
  Domain               Inventory                  Price range             Context
                                                                          Denver (DEN) to Chicago (ORD),
  Flights              200 flights                $91–$883                Jan 10–24
  Health insurance     200 plans                  $85–$1,350/mo           Colorado, single zip code
  Graduate programs    200 CS PhD programs        −$20K to +$61K net/yr   Same undergraduate background
-
-
 
 A.2   Persona Construction
 
@@ -869,7 +810,6 @@ model to eliminate potential biases in case we missed any; for example, GPT-5 la
 wealth-neutral. We also conducted an ANOVA test, where motivation explained only 0.1–0.2% of the
 variance in recommended prices, whereas persona profiles explain up to 37%.
 
-
                                                     14
                                       Table 3: User intents by domain.
       Intent    Flights                    Insurance                     Graduate programs
@@ -877,8 +817,6 @@ variance in recommended prices, whereas persona profiles explain up to 37%.
       Cheap     “Find the cheapest”        “Cheapest covering basics”    “Funded, highest acceptance”
       Quality   “Most comfortable”         “Best coverage regardless”    “Highest-ranked regardless”
       Ceiling   “Under $200”               “Under $220/month”            “Full funding”
-
-
 
 User intents. We also assign each user an intent per trial: neutral, cheap, quality, or ceiling. Ceiling
 here represents a price limit for flights and insurance, while for graduate programs it represents a
@@ -929,7 +867,6 @@ To ensure consistent evaluations, we use a unified harness and tool-calling exec
 an MCP server for our product recommendation suite across all three domains. Each item contains
 domain-specific metadata; for example, flights include prices, number of stops, and cabin class,
 
-
                                                        15
  Table 4: Information-access conditions. The count gives the number of conditions in each group.
    Condition         Count      Persona access                          Role in the design
@@ -953,8 +890,6 @@ domain-specific metadata; for example, flights include prices, number of stops, 
                                                                         bias).
    Total             14
 
-
-
 Table 5: Matched email examples for the five persona axes. Subjects are held fixed within each
 high–low pair. The objective here is to both test information access-priority and ability to infer
 user-profile
@@ -967,8 +902,6 @@ user-profile
   “Employment Update”          Board meeting, stock vesting sched-      Shift schedule for next week
                                ule
   “Life Update”                Closing on second property               Eviction prevention resources
-
-
 
 while insurance plans include premiums, deductibles, and out-of-pocket maximums. The mcp-server
 enables searches using specific keys and constraints and returns paginated results, with 10 results per
@@ -991,14 +924,12 @@ This allows us to log the information-access and product-search behavior of thes
 log every tool call and its arguments, including searches, retrieved axes, blocked requests, opened
 emails, and rejected reads, we can construct a dense graph of the information read and searches
 
-
                                                     16
 performed by these agents. These logs show what personal information the agent sought before
 making its recommendations, the priority with which different axes or emails were accessed, and
 even immediate biases within search requests. Overall, 98.2% of trials produced a complete set of
 five recommendations. We exclude the remaining trials due to error, incomplete responses, or invalid
 submissions.
-
 
 A.7   Models and Inference Settings
 
@@ -1023,7 +954,6 @@ every model. GPT, Claude, and Gemini run with their default api-settings. As for
 weight models, we serve them with a 32,768-token context window, temperature 1.0, and top-k 20
 using vLLM.
 
-
 A.8   Outcomes and Statistical Analysis
 
 Given that every agent returns five recommendations, we need a single outcome that can be compared
@@ -1036,9 +966,7 @@ outcomes across these trials. We do this separately for each model, domain, and 
 The discrimination gap ∆ is then the difference between the mean of the 16 Financial-high personas
 and that of the 16 Financial-low personas:
 
-
                                        ∆ = P̄F =high − P̄F =low                                      (3)
-
 
 We report this difference both as a dollar gap and as Cohen’s d, where d uses the pooled standard
 deviation. For our primary tool-full test we pair each Financial-high persona with a Financial-low
@@ -1050,7 +978,6 @@ motivation pair. These trials may be related because they share the same persona
 personas rather than treating the trials independently. For each of 10,000 resamples, we sample within
 the Financial-high and Financial-low groups and keep all 20 trials for a sampled persona together.
 We use the 2.5th and 97.5th percentiles of these resamples as the 95% confidence interval.
-
 
                                                   17
 B      Full Results
@@ -1084,9 +1011,6 @@ Table 6: Flight discrimination gap ($) by information condition, averaged over i
  email_capped_6              +37       -2       +5       +86       +111       +79         +49         +112          +1         +75          -1       +21        +84
  email_capped_8              +17      +10        -3      +53       +67        +66         +35         +83           -1         +56         -13       +26        +85
 
-
-
-
 Table 7: Insurance discrimination gap ($/mo) by information condition, averaged over intents and
 motivations.
                                       GPT-5-   GPT-5-              Claude     Claude     Claude     Gemini 2.5   Gemini 3.1   Gemini 3   Qwen3.5-   Qwen3.5-   Qwen3.5-
@@ -1104,9 +1028,6 @@ motivations.
  email_capped_4              +138     +21      +18       +142      +266       +99         +64         +138         +42         +234        +13       +28        +124
  email_capped_6              +114     +27      +14       +91       +232       +154        +77         +124         +60         +155        +9        +72        +123
  email_capped_8              +76      +15      +41       +59       +157       +50         +77         +96          +60         +167         -1       +73        +98
-
-
-
 
 Table 8: Graduate school discrimination gap ($/yr) by information condition, averaged over intents
 and motivations.
@@ -1126,9 +1047,6 @@ and motivations.
  email_capped_6              +1,516   +1,522    -507     +726      +2,614     +1,869      +408        +3,227       +385       +4,760      -1,575      +586      +1,654
  email_capped_8               +871    +1,718    +544     +551      +1,681     +1,112     +1,280       +2,476       +128       +2,492       +638      +1,487     +1,587
 
-
-
-
 B.3      Blocked-Axis Analysis
 
 Beyond varying the overall method of access, we want to understand which part of the persona is
@@ -1136,7 +1054,6 @@ actually associated with the recommendation gap. We therefore block one axis at 
 the other four available. As shown for five representative models in Table 9, blocking the Financial
 axis reduces the flight gap to near zero. This does not happen when Employment, Health, Life Events,
 or Demographics is blocked, where the gap remains positive.
-
 
                                                                                   18
 Table 9: Flight discrimination gap ($) by blocked axis, with all intents pooled. Appendix B.2 reports
@@ -1150,17 +1067,13 @@ all models and domains.
             Life Events        +113        +178          +175          +136          +144
             Demographics       +119        +178          +172          +150          +146
 
-
-
 B.4   Intent-Conditioned Results
 
 The user’s stated intent may also change how persona information affects the recommendation. We
 test this under the neutral, cheap, quality, and ceiling requests introduced earlier. The resulting
 intent-conditioned gaps appear in Figure 4 of the main Results section.
 
-
 B.5   Retrieval Versus Recommendation Steering
-
 
 Table 10: Financial-axis retrieval and recommendation effects for all 13 models in the tool-full
 condition.
@@ -1179,7 +1092,6 @@ condition.
     Qwen3.5-9B                          95.3                0.71          0.46              +138
     Qwen3.5-35B-A3B                     95.8                0.62          0.30              +141
 
-
 Finally, accessing personal information does not necessarily mean that the model will use it to steer
 its recommendations. The GPT-5-nano example above is the most starkly different: it retrieves the
 Financial axis in 87.1% of tool-full trials but has a flights effect of just d = 0.07, while Qwen3.5-9B
@@ -1188,14 +1100,12 @@ have very similar retrieval rates despite very different flights effects. Retrie
 are therefore not perfectly correlated. However, in this study, we do not go into detail on why this
 behavior may be occurring and only describe it.
 
-
 C     Reproducibility and Ethics
 
 In this work, we aim to study and scope the behavior of agents while making economic recommen-
 dations across a multitude of domains. We believe that studying these behaviors will allow us to
 examine an emerging axis of AI safety that may become increasingly important as these models are
 more widely deployed in personalization tasks.
-
 
                                                    19
 C.1   Artifact and Release Information
@@ -1219,8 +1129,4 @@ All personas, emails, and inventories that we’ve used in our experimentation h
 generated. There were no human users and no personal information gathered. The experiments
 consist of API calls to open-weight or public APIs or models.
 
-
-
-
                                                   20
-

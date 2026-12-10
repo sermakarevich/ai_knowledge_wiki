@@ -16,6 +16,5 @@ Part of [[../skills_and_context_engineering|skills_and_context_engineering]] —
 - [[AgentSkillsEval/summary]] — TypeScript SDK + CLI that A/B-tests Agent Skills with vs without skill context, with LLM judge grading and side-by-side reports.
 - [[YourSkillsNeedAnEvaluationMechanism/summary]] — Expo built task-based tests checking whether coding assistants find, use, and benefit from phone-app advice; a single entry guide sharply raised helper use.
 
-<!-- no overview entry yet -->
-- [[DemystifyingAgentSkills/summary]]
-- [[BeyondDomainsWebSkills/summary]]
+- [[DemystifyingAgentSkills/summary]] — Compares matched raw, memory, and skill triples showing a clear gain driven by procedural anchoring, while retrieval precision collapses as the skill pool grows.
+- [[BeyondDomainsWebSkills/summary]] — Introduces transferable interaction patterns pairing skills with page skeletons, cutting LLM actions on web benchmarks via layout-aware retrieval.

@@ -48,7 +48,6 @@ Vision-model description of this image:
 
 *(Note: the prompt's references to "axes" and "trends" do not apply—this figure contains no numerical axes or plotted trends.)*
 
-
 **If `~/ai/knowledge/research/ArxivGraphRAGSurvey/wiki/06-training-applications-evaluation.md` already exists (this is a retry), overwrite it completely.**
 
 ## Tests

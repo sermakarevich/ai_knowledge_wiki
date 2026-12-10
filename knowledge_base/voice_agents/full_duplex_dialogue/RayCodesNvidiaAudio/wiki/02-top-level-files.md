@@ -42,7 +42,6 @@ from voicechat_agent import VoiceChatAgent
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 
-
 def run_voicechat_demo():
     # Initialize agent (downloads Hugging Face checkpoint if not present)
     agent = VoiceChatAgent(checkpoint_dir="./checkpoint")  # main.py:39

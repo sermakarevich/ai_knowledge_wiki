@@ -45,14 +45,12 @@ Python (README.md:76-83):
 ```bash
 pip install agent-framework
 
-
 # It may take a minute on first install on Windows.
 ```
 
 .NET (README.md:85-95):
 ```bash
 dotnet add package Microsoft.Agents.AI
-
 
 # For Foundry integration (used in the .NET quickstart below):
 dotnet add package Microsoft.Agents.AI.Foundry
@@ -83,7 +81,6 @@ import asyncio
 from agent_framework import Agent
 from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-
 
 async def main():
     # Initialize a chat agent with Microsoft Foundry

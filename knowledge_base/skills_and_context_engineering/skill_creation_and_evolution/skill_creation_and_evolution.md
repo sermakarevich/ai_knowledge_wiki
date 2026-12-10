@@ -14,5 +14,4 @@ Part of [[../skills_and_context_engineering|skills_and_context_engineering]] —
 - [[GepaReflectivePromptEvolution/summary]] — Prompt optimizer via natural-language reflection + Pareto evolution; +10% over GRPO with 35x fewer rollouts.
 - [[SimplicityIsEnoughReActAgentsForPromptOptimization/summary]] — ReAct loop that reads test results and rewrites the prompt matches or beats complex prompt-optimizers with far fewer tests; transfers across models.
 
-<!-- no overview entry yet -->
-- [[CodingAgentsAreStrongPromptOptimizers/summary]]
+- [[CodingAgentsAreStrongPromptOptimizers/summary]] — Replaces iterative search with a single offline pass where a coding agent writes skills from rollout statistics, gaining double-digit points cheaply per prompt.

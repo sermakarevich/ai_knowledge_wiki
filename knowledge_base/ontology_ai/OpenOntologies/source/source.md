@@ -14,9 +14,6 @@ Topic: ontology_ai
                                                         The Tesseract Academy, London, United Kingdom
                                                                fabio@thetesseractacademy.com
 
-
-
-
 arXiv:2605.09184v1 [cs.AI] 9 May 2026
                                               Abstract. We present Open Ontologies, an open-source ontology en-
                                               gineering system implemented in Rust that integrates LLM-driven con-
@@ -38,8 +35,6 @@ arXiv:2605.09184v1 [cs.AI] 9 May 2026
 
                                               Keywords: Ontology engineering · Ontology alignment · Stable match-
                                               ing · Large language models · Model Context Protocol · OWL reasoning.
-
-
 
                                         1    Introduction
 
@@ -70,8 +65,6 @@ arXiv:2605.09184v1 [cs.AI] 9 May 2026
    reasoning, alignment, and lifecycle management into an LLM-orchestrated
    workflow.
 
-
-
 2   Related Work
 
 Ontology matching. The OAEI [3] benchmarks alignment systems annually.
@@ -82,13 +75,11 @@ uses LLM world knowledge for candidate adjudication. Our alignment module
 differs in demonstrating that the matching constraint (1-to-1 assignment) dom-
 inates signal design.
 
-
 OWL reasoning. HermiT [2] implements hypertableau calculus for OWL2-DL.
 Pellet [10] and FaCT++ [11] provide alternative implementations. ELK [12]
 achieves polynomial-time reasoning for the EL profile. All are Java-based. Our
 system provides Rust-native OWL-RL forward chaining with a partial SHIQ
 tableaux for consistency checking.
-
 
 AI-assisted ontology construction. OntoGPT [13] extracts ontology terms from
 text. OntoChat [14] provides conversational construction. LLMs4OL [15] evalu-
@@ -96,7 +87,6 @@ ates LLMs for ontology learning. OntoAxiom [1] benchmarks axiom identifica-
 tion across 9 ontologies, finding that even o1 achieves only F1 = 0.197 from name
 lists. None integrate formal validation into the construction loop or evaluate the
 effect of tool access modality on extraction quality.
-
 
 Programmatic ontology engineering. The OWL API [19] provides the Java foun-
 dation for most ontology tools. ROBOT [20] offers command-line management
@@ -142,7 +132,6 @@ enforce (design pattern compliance), apply (safe reload or migration), monitor
 (SPARQL watchers with alerts), drift (version comparison). All operations
 recorded in an append-only lineage trail.
 
-
 4     Evaluation
 Reproducibility. LLM benchmarks use Claude Opus 4 (Anthropic, model ID
 claude-opus-4-20250514), default temperature. Single-run results. Non-LLM
@@ -159,8 +148,6 @@ recall gap due to the conservative label penalty.
                       LogMap [4]         0.930 0.890 0.912
                       OLaLa [7]          0.900 0.880 0.890
                       Open Ontologies 0.963 0.733 0.832
-
-
 
 4.1   OAEI Alignment: Anatomy Track
 
@@ -180,7 +167,6 @@ when supported by external evidence. The system’s alignment module accepts
 pluggable similarity functions and can load domain-specific ONNX embedding
 models.
 
-
 4.2   OAEI Alignment: Conference Track
 
 On the Conference track (7 ontologies, 21 pairwise alignments, 15 evaluated with
@@ -189,7 +175,6 @@ R = 0.320).
     Precision remains reasonable (0.693), but recall is low (0.320) because con-
 ference ontologies use heterogeneous modelling styles where label overlap is min-
 imal.
-
 
 4.3   Tool-Augmented Ontology Interaction
 
@@ -221,8 +206,6 @@ actively harmful.
                  D LLM + raw OWL file File in context 0.323
                  C LLM + MCP tools   File via SPARQL 0.717
 
-
-
 Why D ¡ B. The LLM reading raw Turtle makes systematic extraction errors,
 particularly on domain/range triples (F1 = 0.0 on 4 of 9 ontologies for domain
 extraction). The Turtle syntax is ambiguous to read: property IRIs are confused
@@ -240,7 +223,6 @@ tors: richer input and structured tool access. Condition D isolates these: riche
 input without tools hurts (−25% vs B), while structured tools provide +122%
 over raw file access. MCP tools are not merely “richer input”; they provide a
 qualitatively different access modality.
-
 
 4.4   Reasoning Performance
 
@@ -271,14 +253,11 @@ benchmark/oaei/run ablation.py.
        No      Label only                                1,590 0.711 0.746 0.728
        No      Structural only                           1,590 0.711 0.746 0.728
 
-
-
    On the Pizza ontology (4,179 triples), HermiT computes 312 subsumptions in
 213 ms; our OWL-RL materialises inferred triples in 43 ms but does not compute
 the same subsumptions. We do not claim to be a “faster HermiT.” OWL-RL
 covers the inference patterns needed for engineering workflows at interactive
 speeds.
-
 
 4.5   Pizza Ontology Construction
 
@@ -286,7 +265,6 @@ Using the Manchester Pizza Tutorial [16] (∼4 hours manual work), LLM-driven
 construction through the MCP tool pipeline produces a 91-class ontology in un-
 der 5 minutes, achieving 96% class coverage (95/99 classes). The 4 missing classes
 are teaching artifacts that exist only to demonstrate OWL syntax variants.
-
 
 5     Ablation: Stable Matching Dominates Alignment
 
@@ -306,8 +284,6 @@ figurations produce identical F1 = 0.728.
                               0.80   1,154   0.961 0.732 0.831
                               0.85   1,069   0.977 0.689 0.808
 
-
-
 Why. On the Anatomy track, most class pairs have no structural data (no shared
 properties, no instances, no OWL restrictions). When structural signals are all
 zero, confidence falls back to label similarity. Changing weights on zero-valued
@@ -322,7 +298,6 @@ Implication. The alignment improvement from F1 = 0.182 to F1 = 0.832 is en-
 tirely attributable to the matching strategy. For ontologies with limited struc-
 tural metadata, the assignment constraint matters more than the similarity func-
 tion.
-
 
 6   Discussion
 Tool access is qualitatively different from information access. The Condition D
@@ -369,7 +344,6 @@ Single-developer project. 17,400 lines of Rust, one primary developer.
 LLM dependency. All LLM benchmarks use Claude (Anthropic). Performance
 with other models not evaluated.
 
-
 8   Conclusion
 
 We have presented Open Ontologies and two empirical findings. First, stable
@@ -382,7 +356,6 @@ LLM reading raw OWL (F1 = 0.323) performs worse than unaided inference
 reproducible, and surprising.
     The system is available under the MIT licence at https://github.com/
 fabio-rovai/open-ontologies.
-
 
 Supplemental Material Statement
 
@@ -402,7 +375,6 @@ turing of related work and evaluation sections. Claude was also used as the LLM
 component within the system under evaluation, which is the subject of this pa-
 per. All experimental design, benchmark execution, data analysis, and technical
 claims were performed and verified by the author.
-
 
 References
  1. Chen, B., Lin, Z., Li, Y., Zhang, N., Wen, H., Chen, H.: OntoAxiom: Evaluating
@@ -454,4 +426,3 @@ References
     SOM). Database 2022, baac035 (2022)
 23. Motik, B., Grau, B.C., Horrocks, I., et al.: OWL 2 Web Ontology Language Profiles
     (Second Edition). W3C Recommendation (2012)
-

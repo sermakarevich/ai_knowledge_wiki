@@ -24,14 +24,9 @@ Topic: skills_and_context_engineering
                                           6
                                             Department of Electronic Engineering, BNRist, Tsinghua University, Beijing, China
 
-
-
-
 arXiv:2609.32274v1 [cs.AI] 26 Sep 2026
                                           7
                                             Yuanpei College, Peking University, Beijing, China
-
-
 
                                                                                       A BSTRACT
 
@@ -49,7 +44,6 @@ arXiv:2609.32274v1 [cs.AI] 26 Sep 2026
                                                   average absolute gain of 4.3%. Most of this advantage comes from allocation across
                                                   task groups. Evidence for additional within-group selection value is strongest on
                                                   ToolQA and weaker elsewhere. Code is available at this public repository.
-
 
                                          1    I NTRODUCTION
                                          Agent skills promise to improve task execution through reusable procedures without retraining the
@@ -73,11 +67,9 @@ arXiv:2609.32274v1 [cs.AI] 26 Sep 2026
                                          Topic similarity alone is insufficient; useful history must cover the target, and the representation must
                                          capture similarity in skill benefit.
 
-
                                                                                              1
        Paired evidence                             Encoding and transfer                                 Selective use
  Same agent            Off         On              Task text       Embeddings                            Before execution
-
 
                                                                                Task space                    Predicted gain
     Case                                Gain
@@ -100,11 +92,9 @@ arXiv:2609.32274v1 [cs.AI] 26 Sep 2026
                                                                         ̂𝜏(𝑡⋆ ) = ∑" 𝑤" 𝐷
                                                                                                         ̂𝜏(𝑡⋆ ) ≤ 𝜂         ̂𝜏(𝑡⋆ ) > 𝜂
 
-
 Figure 1: S KILL D ELTA predicts skill gains before execution. Paired outcomes provide observed gains,
 which are transferred through nearby task embeddings to predict gain on a new task. Thresholding this
 prediction determines whether to use the skill. Only task text is encoded; the geometry is schematic.
-
 
 We develop S KILL D ELTA, a local predictor that aggregates paired gains from eligible historical
 tasks without retraining the agent. Skill or family information restricts the support, and fixed task
@@ -140,8 +130,6 @@ For a binary success outcome Y (t), define
                                          µ1 (t, s) = E[Y (t) | t, s] = Pr(Y (t) = 1 | t, s),
                                         µ0 (t, s0 ) = E[Y (t) | t, s0 ] = Pr(Y (t) = 1 | t, s0 ),                                     (1)
                                           τ (t, s) = µ1 (t, s) − µ0 (t, s0 ).
-
-
 
                                                                    2
 The subscripts label execution conditions. The gain τ (t, s) is the change in the agent’s success
@@ -202,9 +190,6 @@ and repetitions, with mean τ (ti ). LetPnonnegative weights sum to one and let 
                                                                                                b i.
 Define the weighted radius ρw (t) = i wi (t)d(ϕ(t), ϕ(ti )).
 
-
-
-
                                                        3
 Theorem 1 (Local gain-prediction bound). Under Equation (4), for any fixed target t, weights
 independent of support outcomes, and δ ∈ (0, 1), with probability at least 1 − δ,
@@ -216,7 +201,6 @@ independent of support outcomes, and δ ∈ (0, 1), with probability at least 1 
                                                                                   ri
                                 coverage representation residual  |        {z         }
                                                                              execution noise
-
 
 The same εϕ appears in both equations because averaging with weights that sum to one preserves
 the residual bound. The bound distinguishes three ways to change the evidence. A larger support
@@ -277,9 +261,6 @@ Input: Scope I(t, s), neighborhood size k, and threshold η
  8: return (b
             τ (t, s), π
                       b(t, s))
-
-
-
 
                                                          4
 The historical bank stores task descriptions, skill or family identities, fixed question vectors, and
@@ -343,7 +324,6 @@ precision. Execution profiles and token ledgers are frozen separately for each s
 never pooled across stacks. Protocol details, artifact audits, and task–skill structure are reported in
 Sections B and C.
 
-
                                                          5
 4.2     W ITHIN - INVENTORY LEAVE - ONE - TASK - OUT EVALUATION
 
@@ -399,18 +379,13 @@ probing whether representation and support preserve skill-effect structure (Theo
                              0.00     0.25    0.50     0.75        0.00     0.25     0.50      0.75        0.00       0.25   0.50   0.75
                                       Gain-sign AUROC                        Gain-sign AUROC                          Gain-sign AUROC
 
-
-
-
                  Figure 2: Paired history improves observed-gain ranking in most settings.
   Bars report AUROC for positive versus nonpositive observed gains, comparing paired history with relevance, self-judge, and with-skill-only
   scores. Dashed lines denote chance performance. Paired and with-skill-only scores use identical target-excluded, same-family k = 6
   neighborhoods and weights.
 
-
 Across the 15 stack–benchmark panels in Figure 2, paired evidence improves AUROC over the
 no-outcome reference on 12 panels and over the with-skill-only reference on 12; it exceeds both on
-
 
                                                                       6
                      Table 2: Task success and token change under the unified protocol.
@@ -433,8 +408,6 @@ no-outcome reference on 12 panels and over the with-skill-only reference on 12; 
                                   SpreadsheetBench    46.5   61.4            49.4            59.9        -28.5               8.0
  Token savings are relative to Always-on. S KILL D ELTA uses target-excluded, same-family cosine-weighted k = 6 signed-gain scores and
  threshold zero. Its execution costs exclude history collection and encoding; self-judge includes its routing call.
-
-
 
 10. The gains are most consistent on ToolQA and MedCalc-Bench. BigCodeBench provides the
 clearest contrast: on all three stacks, its outcome-free lexical score ranks gains better than the paired
@@ -472,7 +445,6 @@ Ridge controls use fixed grouped splits for all three agents (Table 6). Dual Rid
 token head to gain regression; matched-rule single Ridge uses the same validation search without a
 cost term. Cost prediction saves more tokens on several panels, sometimes at lower test success.
 
-
                                                                     7
                                                              SkillDelta (η = 0)              Best observed                Always-on               Always-off
 
@@ -490,7 +462,6 @@ cost term. Cost prediction saves more tokens on several panels, sometimes at low
                              30
                                                                                 40                                                      75
                                   0   2.5     5        7.5     10 12.5                   0     10      20     30    40        50             0       20         40      60
-
 
           GLM
                         47.5                                                  87.5                                                     85
@@ -514,17 +485,13 @@ cost term. Cost prediction saves more tokens on several panels, sometimes at low
                                   0    1   2   3   4    5                                0      5   10    15    20                           0     10   20    30    40
                                        Tokens saved (%)                                        Tokens saved (%)                                    Tokens saved (%)
 
-
-
                                       Figure 3: Success–token trade-offs as the decision threshold changes.
            Fixed within-family, cosine-weighted k = 6 scores with each target excluded from support. Stars mark the default (η = 0); triangles
            mark the highest success found retrospectively in each sweep.
 
-
                                            ToolQA                                             MedCalc-Bench                                           LogicBench
                0.30                                                          0.35
                                                                                                                                       0.35
-
 
     Gain MAE
                0.25                                                          0.30
@@ -536,7 +503,6 @@ cost term. Cost prediction saves more tokens on several panels, sometimes at low
                              20       22          24           26                   20        21         22    23        24                  20           22           24
                                       Support pool n                                            Support pool n                                        Support pool n
            0.225                                                             0.30                                                      0.4
-
 
 Gain MAE
            0.200
@@ -561,21 +527,14 @@ Gain MAE
                                   Support repetitions r                                      Support repetitions r                                 Support repetitions r
                                                                     Qwen-Turbo                     GLM-5.3-Flash                   DeepSeek-V4-Flash
 
-
-
                              Figure 4: Support, neighborhood size, and repetition affect prediction differently.
       Gain MAE (lower is better) against fixed targets while varying support-pool size (top), neighbors (middle), or execution repetitions
       (bottom). Support helps unevenly; larger neighborhoods trade locality for pooling; repetitions consistently reduce error.
-
-
 
 4.3.3                        RQ3: W HAT MAKES TRANSFER WORK ?
 Figure 4 varies support-pool size n, neighborhood size k, and execution repetitions r across three
 benchmarks and three models. The rows probe coverage, aggregation, and execution noise in
 Equation (5), using held-out gain MAE.
-
-
-
 
                                                                                                    8
 Support size: benefits depend on the benchmark. Larger within-family pools generally help
@@ -629,9 +588,6 @@ cover execution and exclude bank construction, target encoding, and retrieval. C
 scratch adds an investment whose value depends on reuse; agent or skill changes require rechecking
 its evidence. This makes history availability and reuse central to deployment.
 
-
-
-
                                                   9
 7   C ONCLUSION
 S KILL D ELTA predicts whether a supplied skill improves a fixed agent’s chance of success before
@@ -680,7 +636,6 @@ Atty Eleti, Jeff Harris, and Logan Kilpatrick. Function calling and other API up
 Tingxu Han, Yi Zhang, Wei Song, Chunrong Fang, Zhenyu Chen, Youcheng Sun, and Lijie Hu.
   SWE-Skills-Bench: Do agent skills actually help in real-world software engineering? arXiv
   preprint arXiv:2603.15401, 2026.
-
 
                                                  10
 Wassily Hoeffding. Probability inequalities for sums of bounded random variables. Journal of the
@@ -732,7 +687,6 @@ Uri Shalit, Fredrik D. Johansson, and David Sontag. Estimating individual treatm
   ization bounds and algorithms. In Proceedings of the 34th International Conference on Machine
   Learning, pp. 3076–3085, 2017.
 
-
                                                  11
 Zhengliang Shi, Yuhan Wang, Lingyong Yan, Pengjie Ren, Shuaiqiang Wang, Dawei Yin, and
   Zhaochun Ren. Retrieval models aren’t tool-savvy: Benchmarking tool retrieval for large language
@@ -766,9 +720,6 @@ YanZhao Zheng, ZhenTao Zhang, Chao Ma, YuanQiang Yu, JiHuai Zhu, Yong Wu, Tianze
 Zhengyuan Zhou, Susan Athey, and Stefan Wager. Offline multi-action policy learning: Generalization
   and optimization. Operations Research, 71(1):148–183, 2023. doi: 10.1287/opre.2022.2271.
 
-
-
-
                                                 12
 A      P ROOFS AND G ENERALIZATION G UARANTEES
 A.1     R EADING GUIDE AND NOTATION
@@ -793,10 +744,8 @@ We use the fixed agent, supplied-skill condition, and notation of Sections 2 and
       |b
        τ − τ | ≤ Bδ                     Correctness and regret             Average error and loss
 
-
       Separate evaluation argument (A.6): outcome-independent actions give unbiased finite-panel
       value; token costs must be integrable. No transfer assumption is needed.
-
 
 Figure 5: How the theory fits together. The main chain turns historical evidence into prediction and
 decision guarantees. Policy evaluation uses a separate action–outcome independence argument.
@@ -833,7 +782,6 @@ A.3     L OCAL GAIN - PREDICTION BOUND
 We prove Theorem 1 by separating transfer mismatch from execution noise. Condition on a nonempty
 eligible support set, representations, repetition counts, and outcome-independent weights throughout
 
-
                                                      13
 this proof. The bound includes the cosine-weighted predictor. With empty support, the algorithm’s
 zero score is a fallback, not an estimated zero gain.
@@ -849,7 +797,6 @@ Step 2: bound transfer mismatch. By Equation (4), nonnegative weights, and      
                                    X
                         |bw (t)| ≤   wi (t)|τ (ti ) − τ (t)| ≤ Lρw (t) + εϕ .
                                            i
-
 
 P P3:ri bound execution noise. Write Zw (t) as a sum of independent centered variables
 Step
@@ -899,7 +846,6 @@ Proof of Theorem 3. If b aη (t) ̸= aη (t), then η lies between τb(t) and τ
                                        |τ (t) − η| ≤ |bτ (t) − τ (t)|.
 Multiplying by the disagreement indicator proves Equation (8); if the actions agree, the left-hand side
 is zero. On the event in Theorem 1, regret is at most Bδ (t).
-
 
                                                            14
 A.4.3    U NCERTAINTY BANDS AND SELECTIVE ABSTENTION
@@ -966,7 +912,6 @@ Mean regret. In Equation (10), independence and Dp iℓ ∈ [−1, 1] give Var(Z
 inequality bounds its expected absolute value by vw (t). Adding the transfer-mismatch bound,
 averaging over T , and applying Equation (8) proves Equation (17).
 
-
                                                     15
 Margin consequence. If Bδ (T ) ≤ b almost surely and PrT (|τ (T ) − η(T )| ≤ u) ≤ Cuα for u ∈
                                                                       aη (T ) ̸= aη (T )) ≤ δ + Cbα .
@@ -1028,9 +973,6 @@ Proof. Conditioning on tasks and frozen actions aj = π           b(tj ), indepe
 t1:m , a1:m ] = µa (tj ) for a ∈ {0, 1}. Substituting into Equation (20) and applying linearity proves
 the claim. The same argument applies to any integrable condition-specific cost.
 
-
-
-
                                                  16
 Leave-one-task-out evaluation. Suppose the full predictor configuration is fixed independently of
 evaluation outcomes, and task executions are independent conditional on task identities. An action aj
@@ -1083,9 +1025,6 @@ Table 3 collects the outcome-free relevance and self-judge diagnostics that comp
 prediction and policy results. Table 4 compares estimators given the same paired history on Qwen-
 Turbo.
 
-
-
-
                                                    17
 Table 3: No-history baseline controls. BA gain is the absolute balanced-accuracy advantage of
 S KILL D ELTA over self-judge.
@@ -1113,9 +1052,6 @@ S KILL D ELTA over self-judge.
  The relevance gate uses task–skill TF–IDF cosine and an inventory-median threshold. DeepSeek retains its published relevance scores. BA
  intervals use 10,000 paired task resamples with decisions fixed. Self-judge success and total token costs appear in Table 2.
 
-
-
-
          Table 4: Paired-evidence estimator controls on the complete Qwen-Turbo inventories.
                    Benchmark                 Estimator           AUROC Success (%) Tokens saved (%)
                    ToolQA                    S KILL D ELTA           0.879             44.55                     10.37
@@ -1137,16 +1073,11 @@ S KILL D ELTA over self-judge.
  cosine k = 6 aggregation; its word unigram/bigram vocabulary uses only inventory text. Family mean averages all other tasks in the group.
  Savings are relative to Always-on.
 
-
-
 B.3     P OLICY VALUE AND UNCERTAINTY
 
 Table 5 reports uncertainty for the main metrics; Figure 6 compares matched-rate selection value
 across agents and benchmarks. Predictions and actions are held fixed during resampling; Section A.6
 distinguishes this analysis from uncertainty for the full fitting procedure.
-
-
-
 
                                                                    18
 Table 5: Task-bootstrap intervals for the main results. Gains are absolute success-rate differences
@@ -1171,33 +1102,23 @@ from Always-off. Point estimates appear in Figure 2 and Table 2. Scores and acti
  The gain interval includes zero for Qwen-Turbo SpreadsheetBench. Percentile intervals condition on the fixed scores and actions; they
  exclude configuration-selection uncertainty.
 
-
-
-
                                            Qwen-Turbo                     GLM-5.3-Flash                   DeepSeek-V4-Flash
 
                         ToolQA
 
-
               MedCalc-Bench
-
 
                BigCodeBench
 
-
                    LogicBench
 
-
           SpreadsheetBench
-
 
                                        0            10                    0            10                    0            10
 
                                                               Absolute success-rate advantage (%)
 
                                                    Equal-weight mean: 4.33% · Thin: task CI; pale: family CI
-
-
 
 Figure 6: Selection value at the same expected skill-use rate. Points show the absolute success-rate
 advantage over random activation. Bars are 95% intervals from 5,000 task or whole-family resamples,
@@ -1222,7 +1143,6 @@ the value of allocating more use to groups with larger average gains. Groups fol
 task structure: skill families for ToolQA, MedCalc-Bench, and LogicBench, focal groups for Big-
 CodeBench, and task types for SpreadsheetBench. They need not identify identical skill bundles.
 
-
                                                                  19
 Figure 7 keeps every main-table action and outcome unchanged. Across the 15 panels, the equal-
 weight within-group mean is 0.61% [0.37, 0.93], and the between-group mean is 3.72% [3.47,
@@ -1237,31 +1157,23 @@ the other two include zero. All remaining within-group intervals include zero. T
 advantage thus combines reliable local selection on ToolQA with substantial allocation value across
 groups.
 
-
                                Qwen-Turbo                   GLM-5.3-Flash                 DeepSeek-V4-Flash
 
                    ToolQA
 
-
            MedCalc-Bench
-
 
             BigCodeBench
 
-
                LogicBench
 
-
         SpreadsheetBench
-
 
                                0      5     10               0      5       10              0      5     10
 
                                                  Absolute success-rate contribution (%)
 
                                                    Within groups          Between groups
-
-
 
 Figure 7: Where selection value comes from. Within-group selection and between-group allocation
 sum to the advantage over global matched-rate random activation. Bars show conditional 95%
@@ -1288,7 +1200,6 @@ All sweeps in Figure 4 use fixed three-repeat target gains, shared question vect
 support, nonnegative cosine weights, and signed-gain aggregation. Nested support pools are averaged
 over five orderings, with k = min(n, 3). The pool and neighborhood sweeps stop at 99, 19, and 39
 supports for ToolQA, MedCalc-Bench, and LogicBench, respectively, retaining every target at every
-
 
                                                     20
 Table 6: Ridge policy controls on identical fixed test tasks across three agents. Acc. and Save are
@@ -1320,8 +1231,6 @@ uses the same validation search as Dual Ridge with λ = 0.
  use 5,000 task-group bootstrap draws with the policy fixed. Qwen and GLM use their canonical outcomes and shared 1,536-dimensional
  question vectors; DeepSeek uses three-repeat means and its archived 1,024-dimensional vectors.
 
-
-
 point. The repetition sweep fixes k = 3 and independently samples one to three executions without
 replacement from each support task’s two arms, using 50 draws when fewer than three are retained.
 These three-repeat diagnostic targets are distinct from the single-execution Qwen/GLM ToolQA
@@ -1352,8 +1261,6 @@ Bundles and sparse groups. BigCodeBench injects all annotated skills together, f
 distinct bundles. Its 3,140 annotation edges give each task two to six supplied skills; these edges
 record membership, not separate skill interventions. The 86 focal analysis groups have median size
 
-
-
                                                                      21
 three, including 29 singletons. Consequently, a large inventory can still offer little support within a
 particular group.
@@ -1378,7 +1285,6 @@ main retrospective inventories. All predictions were serialized before the corre
 outcomes were collected. They retain their historical configurations, distinct from the current k = 6,
 zero-threshold main analysis. Table 7 distinguishes the target constructions and sequential follow-ups.
 
-
 Table 7: Prospective generalization stress tests. Success gain is the absolute difference between
 S KILL D ELTA and Always-off; tokens saved are relative to Always-on. The panels differ in target
 construction.
@@ -1392,7 +1298,6 @@ construction.
   Note. Known is the number of paired support tasks used to freeze the predictor; Target is the outcome-unseen
   audit panel. BigCode scale is a sequential follow-up after a 12-task/family pilot; the natural panel is a later
   remaining-population extension.
-
 
 Frozen predictor settings. All four panels use question-only text-embedding-3-small
 vectors and nonnegative-cosine-weighted signed gains. ToolQA and MedCalc use same-family k = 3
@@ -1414,6 +1319,4 @@ assessed separately under shift.
 The archived ToolQA frozen-action re-execution concerns trajectory stability on reused tasks and is
 kept separate from these new-task panels. None of these panels evaluates unseen skills.
 
-
                                                                  22
-

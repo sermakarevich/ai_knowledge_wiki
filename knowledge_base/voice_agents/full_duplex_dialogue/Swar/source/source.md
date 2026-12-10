@@ -171,7 +171,6 @@ python examples/02_llm_voice_chat.py \
 - Running summary statistics (median, mean, p95, min, max) are automatically updated in `benchmarks/latest_summary.json`.
 - When exiting with `Ctrl+C`, a comprehensive summary table across all conversational turns is displayed.
 
-
 ---
 
 ## 🛡️ Speaker Echo Rejection & 3-Mode Barge-In Guard
@@ -245,4 +244,3 @@ py-modules = ["swar"]
 - swar.py (~69 lines)
 - tools/ (dir, 1 files, ~494 lines)
 - voice_pipeline/ (dir, 14 files, ~3940 lines)
-

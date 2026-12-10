@@ -13,9 +13,6 @@ Topic: skills_and_context_engineering
                                                                            2 Georgia Institute of Technology
                                                                                 3 Saint Louis University
 
-
-
-
 arXiv:2610.11007v1 [cs.AI] 7 Oct 2026
                                                                                         Abstract
                                                  At the start of every session, LLM agents load a fixed context file, such as AGENTS.md. Each
@@ -37,7 +34,6 @@ arXiv:2610.11007v1 [cs.AI] 7 Oct 2026
                                              Empirical experiments further show that irrelevant rules drawn from real context files reduce
                                              language-model compliance.
 
-
                                         1    INTRODUCTION
                                         A coding agent that works on a Python package reads the package’s AGENTS.md at the start of every
                                         session. The file holds instructions such as “run pytest after every edit”, “add a CHANGELOG.md
@@ -52,7 +48,6 @@ arXiv:2610.11007v1 [cs.AI] 7 Oct 2026
                                         holds, the less reliably the agent follows any one of them (Jaroslawicz et al., 2025; Harada et al.,
                                         2025). However, McMillan (2026) and Zhang et al. (2026a), studying real configuration files, observe
                                         no drop in adherence as file size grows within the small ranges they test.
-
 
                                                                                              1
      In practice the file grows by appending. Across 1,867 repositories such files more than double
@@ -100,9 +95,6 @@ grows from 200 to 3,200 items for two models, and a simulation matching the edit
 results, and Section 5 reports the experiments. Proofs are in the appendix; Appendix A also gives the
 results on token budgets. The numbered results, except those relying on the smoothness-to-bound
 step in Assumption C.4, have complete formal proofs in Lean 4 (supplementary material).
-
-
-
 
                                                    2
 2    MODEL
@@ -181,7 +173,6 @@ average. Appendix B records which classical choice models are instances of (2), 
 constants they give. Assumption 3 can fail under (2) while Assumption 2 holds, for example when g
 decays like a power below one.
 
-
 3    STRUCTURAL PROPERTIES
 Each instruction incurs a setup cost, while the agent has a bounded total compliance, so the value
 of a file cannot keep growing with its size. This section shows that the optimal file size is bounded
@@ -204,9 +195,6 @@ every optimal file S ⋆ , satisfies
 
 Neither bound depends on the pool size N or the budget B. If B ≥ w̄Q̄/κ, the budget never binds.
 Under (2) the capacity is Q̄ = χḠ.
-
-
-
 
                                                   4
     Appendix A states the full version (Proposition A.1), a bound under Assumption 2 when capacity
@@ -256,7 +244,6 @@ the appendix). The next section studies how a curator can use session feedback t
 instructions to delete. The appendix also gives a tighter size bound for files whose value cannot be
 increased by deleting one instruction. A token budget set at this bound limits the loss when the
 curator underestimates the token price (Corollary A.9).
-
 
 4    LEARNING WITH CENSORED FEEDBACK
 Section 3 takes the values wi and the compliances qi (S) as known. In this section, we investigate
@@ -311,7 +298,6 @@ candidate, one that names no real gap, is also sighted now and then. Sightings a
 across sessions at a fixed sighting rate: ε for a spurious candidate and π = δj pj for a real one
 (Assumption C.2). The curator admits at the first session τk by which k sightings fall within a
 
-
                                                    6
 Algorithm 1 ETC-m: explore-then-commit under an edit cap
 Require: pool [N ], cap m, epoch length L, budget B, exploration length n0
@@ -324,8 +310,6 @@ Require: pool [N ], cap m, epoch length L, budget B, exploration length n0
                                                              P
  7: Ŝ ← arg max{R̂(S) : C(S) ≤ B} with R̂(S) = g(Â(S)) i∈S β̂i − κC(S)                      ▷ commit
  8: move from JJ to Ŝ, removals first, m edits per epoch; then play Ŝ until T
-
-
 
 window of W sessions. Over T sessions, a spurious candidate is falsely included with probability
 PFI (k) = Prε (τk ≤ T ); a real one waits Eπ τk sessions. With Ns spurious candidates, a cost cF per
@@ -362,9 +346,6 @@ is in Appendix C.5.
 and loads bounded by a known amax . Let nB be the largest number of instructions a feasible file
 can hold, and pi ≥ pmin > 0.
 
-
-
-
                                                       7
 Theorem 2 (ETC-m under an edit cap). Assumption 4 with magnitude feedback and compliance (2)
 under tied loads; m ≥ 2, B ≥ cmax . For every n0 ≥ 8 ln(6N T )/pmin ,
@@ -387,7 +368,6 @@ constant factor. Both are of order (N/m)L∆.
 claimed tight (Appendix C.5). This is not the switch-budget bound of Simchi-Levi and Xu (2023),
 where a global budget leaves regret linear in T . Here the cap renews each epoch, so every candidate
 is eventually tried.
-
 
 5    EXPERIMENTS
 We use three experiments to study instruction files. The first measures how file size affects compliance
@@ -422,9 +402,6 @@ is loaded alone (Appendix D.1). The value subtracts a token penalty from the gro
                                  20   haiku                                                                      30
                                                                           35
 
-
-
-
 net relevant instructions/task
                                       sonnet
                                                                           30                                     25
@@ -447,13 +424,11 @@ net relevant instructions/task
                                                                                                                       101     102         103
                                                    file size b                          file size b                         file size b
 
-
 Figure 1: Gross value against file size for Claude Haiku 4.5 and Claude Sonnet 5.5. Gross value
 counts relevant instructions that the model follows, after adjustment for chance keyword matches.
 Each panel uses a different candidate pool. Points show means across 60 tasks. Bars show 95%
 confidence intervals from a bootstrap that resamples tasks and keeps each task’s runs together. The
 last point in each panel loads the entire pool.
-
 
 where C(Sb ) is the token count of the file and cmed ≈ 39 tokens is the median instruction length.
 Here ρexp is a normalized cost per median-length item, distinct from the theoretical break-even
@@ -485,37 +460,25 @@ configuration.
 Regret under an edit cap. The third experiment runs ETC-m (Algorithm 1) on the instances of
 Theorem 3, where the optimal file is {j} and gains have no noise. We vary N ∈ {16, 32, 64, 128, 256},
 
-
                                                                                          9
                                            L = 10                          L = 20                  L = 40
                   103    ETC-m cap term (pooled over m)
                          lower bound (thm:lower)
                          upper bound (thm:etc, cap term)
 
-
-
-
 cap-term regret
                   102
 
-
-
-
                   101
-
-
-
 
                   100
                             21            23               25   27   21    23       25   27   21   23       25   27
                                            N/m                             N/m                     N/m
 
-
 Figure 2: Regret from the edit limit against N/m. Both axes use logarithmic scales. Each panel
 uses a different epoch length L. Each point combines simulation settings with the same N/m. The
 lines show the lower bound from Theorem 3 and the cap term of the upper bound from Theorem 2.
 The variation across settings with the same N/m is smaller than the plotted marker.
-
 
 m ∈ {2, 4, 8, 16}, and L ∈ {10, 20, 40}, which gives 60 settings (Appendix D.3). We report the cap
 term of the regret: the regret from the first epoch of each test batch and from the transition to the
@@ -525,7 +488,6 @@ of [1.03, 1.09] (Figure 2). For every setting with N ≥ 4m, the ratio of the ca
 bound is between 4.1 and 5.4, and the cap term stays below the upper bound in all 60 settings.
 The edit-cap term is therefore of order (N/m)L, and the bounds of Theorems 2 and 3 differ by a
 constant factor.
-
 
 6                       RELATED WORK
 Assortment with product costs and capacity. The nearest strand of operations management
@@ -547,7 +509,6 @@ regular, random-utility, and consideration-set classes (Gallego and Iravani, 202
 models from choice theory the probability that an item is considered does not increase as the menu
 grows (Lleras et al., 2017; Cattaneo et al., 2021); the assumption there is per-item, not a cap on the
 sum. Multipurchase models let the total mass exceed one (Abdallah et al., 2026), as ours does, but
-
 
                                                                           10
 with additive payoffs. We know of no choice model that takes a capacity on total choice probability
@@ -583,7 +544,6 @@ files (McMillan, 2026; Zhang et al., 2026a). None models compliance as choice: n
 with the others for attention, no signal is censored outside the file, and no result bounds regret
 under a review cap.
 
-
 7    CONCLUSION
 We model context curation as an assortment problem with token costs, attention capacity, and
 censored feedback. Under our model, the optimal file size has a bound that does not depend on
@@ -599,12 +559,10 @@ value, even before the token penalty. The best tested files remain small as the 
 under the chosen penalty. The published benchmark also shows lower average compliance at high
 instruction counts. The simulations reproduce the predicted scaling of regret caused by edit limits
 
-
                                                    11
 within our model. An open question is which weaker conditions permit value identification when
 instructions interact in different ways. Another is whether curation based on measured task gains
 improves agent performance under actual limits on file edits.
-
 
 References
 Abdallah, T., Braverman, A., and Gu, W. (2026). Multipurchase assortment optimization under a
@@ -742,9 +700,6 @@ Zhou, J., Lu, T., Mishra, S., Brahma, S., Basu, S., Luan, Y., Zhou, D., and Hou,
 Zhou, Y., Guo, K., Zhuang, H., et al. (2026). Getting better at working with you: Compiling user
   corrections into runtime enforcement for coding agents.
 
-
-
-
                                                14
 A     PROOFS AND FURTHER RESULTS FOR SECTION 3
                                         P
@@ -806,8 +761,6 @@ Proposition A.2 (Optimal files lie inside the accretion closure). Under Assumpti
 any sign, every optimal S ⋆ satisfies S ⋆ ⊆ {i : wi > 0} ∩ S N , and S ⋆ ∩ SN
                                                                             acc is also optimal.
 
-
-
                                                   15
 Proof. Let P = {i : wi > 0}; subsets of feasible files are feasible. Two inequalities hold for
 every
@@ -822,7 +775,6 @@ and (L1) gives R(S ⋆ ∩ P ) > R(S ⋆ ), a contradiction; so S ⋆ ⊆ P . If
 would give R(S ⋆ \ {i}) > R(S ⋆ ); so S ⋆ ⊆ S N . Finally remove the items with visolo = 0 from S ⋆ one
 at a time; each intermediate set S ′ satisfies S ′ ⊆ P , so (L2) gives R(S ′ \ {i}) ≥ R(S ′ ), the value
 never drops, and the last set is S ⋆ ∩ SN     acc .
-
 
     Assumption 1 cannot be weakened to qi (S) ≤ qi ({i}): take candidates 1, 2, 3 with w = (1, 10, 10),
 ci = 1, κ = 1 and B = 3, q1 = 0.1 in every file, and q2 = q3 = 0.9 in every file except {2, 3}, where
@@ -869,7 +821,6 @@ q(n) = ρ + (1 − ρ)/n2 and 0 < ρ < 1, Assumption 1 holds, M (n)/n → ρ, ev
 
 and R(S) = w̄(1 − ρ)/|S|, so R(SN  acc ) → 0 while R(S ⋆ ) = w̄(1 − ρ) for B ≥ c
                                                       N                          min .
-
 
                                                        16
 Examples. Table 1 takes identical instructions (wi = w̄ > 0, ci = cmin ) whose compliance q(n)
@@ -922,8 +873,6 @@ R = Rκ , and let Rµ⋆ = maxS⊆[N ] Rµ (S) be the uncapped optimum at price 
 is deletion-stable at µ if Rµ (S \ {i}) ≤ Rµ (S) for every i ∈ S. Every nonempty optimum under
 any budget is deletion-stable at κ, since deleting an item keeps the file feasible, and so is every
 nonempty file returned by a local search with deletion moves.
-
-
 
                                                      17
   For a nonempty S write A = A(S), W (S) = i∈S wi θi , ϕ = R0 (S) = g(A) W (S), aSmax =
@@ -984,7 +933,6 @@ place of w̄χḠ.
 wi = −1, ci = 1, and µ = 0.01. Then Rµ ({1, 2}) = −2e−2 − 0.02 ≈ −0.291 exceeds Rµ ({1}) =
 −e−1 − 0.01 ≈ −0.378, so {1, 2} is deletion-stable with ϕ < 0, both wi < 0 and Rµ < 0; here
 
-
                                                    18
 g(A)E(S) = 2(1 − e−1 ) > 1. Deleting a harmful instruction un-dilutes the other harmful instruction.
 Optima are unaffected, since they have ϕ > 0. Under the model of Appendix B, g(A)E(S) =
@@ -1028,7 +976,6 @@ Rκ⋆ − R(S) ≤ (κ − κ̂)C(S) ≤ (κ − κ̂)ag /κ̂ = ag (κ/κ̂ �
     Under the model of Appendix B the bound in (iii) is attained for every κ̂, so the uncapped loss
 is unbounded as κ̂ → 0; whether it is attained for a general g is open.
 
-
 B     THE MULTINOMIAL LOGIT CASE
 The multinomial logit model is shared dilution with g(x) = 1/(1 + x) and θi = ai = ui = vi /v0 .
 Assumption 1′ (Multinomial logit). Instruction i has weightPvi > 0, the agent’s default behaviour
@@ -1051,7 +998,6 @@ Since g(A)E(S) < 1 for every file, Proposition A.7(i) gives wi > ϕ > 0 on every
 and Proposition A.7(ii) reads µC(S) ≤ ϕ/(D(S) − umax ).
    The capped problem is capacitated multinomial logit assortment with product costs (Kunnumkal
 and Martı́nez-de Albéniz, 2019), NP-hard in general (Désir et al., 2022).
-
 
 C     PROOFS AND FURTHER RESULTS FOR SECTION 4
 Section C.1 states the latent-variable model behind Assumption 4 and the tied-loads condition.
@@ -1084,9 +1030,6 @@ Assumption C.3 (Magnitude feedback). In addition to Assumption C.1: for i ∈ St
 the curator observes Xi,t ∈ [−1, 1], so |wi | ≤ 1; pi ≥ pmin > 0 for all i; and the curator has an exact,
 measurable oracle for the capped problem with estimated parameters (the maximization in ETC-m
 below).
-
-
-
 
                                                      20
 Assumption C.4 (Tied loads). Compliance follows (2) with θi = λai for a known λ > 0, the curve
@@ -1191,7 +1134,6 @@ inequality gives, for the empirical compliance q̂i over those sessions, Pr(q̂i
                                    2
 and Pr(q̂i ≤ qi (S) − ϵ) ≤ e−2nϵ . The argmax policy keeps item 1 only if q̂1 ≥ q̂2 , which requires
 
-
                                                     22
                                                                     2
 q̂1 ≥ 0.45 or q̂2 ≤ 0.45, each of probability at most e−2n(0.35) ; so it deletes item 1 and keeps item 2
@@ -1244,7 +1186,6 @@ Lemma C.8 (False inclusion). Under Assumption C.2 with rate           ε, k ≥
 1 − (1 − ε)T ; (2) PFI (k) ≤ T ε Pr(Bin(W − 1, ε) ≥ k − 1) ≤ T ε W
                                                                  k−1  ε    ≤ T ε((W − 1)ε) k−1 /(k − 1)!.
 
-
 Proof. (1) τ1 is the first sighting. (2) The event τk = t requires Yt = 1 and at least k − 1 sightings
 among the at most W − 1 sessions t − W + 1, . . . , t − 1, whose count is independent of Yt and
 stochastically at most Bin(W − 1, ε); so Pr(τk = t) ≤ ε Pr(Bin(W − 1, ε) ≥ k − 1). A union bound
@@ -1255,7 +1196,6 @@ for W ≥ 2, Eτ2 = π1 (1 + 1/ψW ) with ψW = 1 − (1 − π)W −1 ; and Eτ
 
 Proof. (1) The policy cannot fire before the k-th sighting, whose time is a sum of k i.i.d. Geom(π)
 waiting times with mean k/π. (2) Let Z1 , Z2 , . . . be the i.i.d. Geom(π) times between sightings
-
 
                                                        23
 (Z1 is the first sighting time). The window count changes only at sightings, and at the j-th
@@ -1287,7 +1227,6 @@ bounds PFI (k) by about W (k−1)! , and counting only the T /W disjoint windows
          T x k
 estimate W k! , a factor k smaller.
 
-
 C.5    Regret under an edit cap
 Constants. Let cmax = maxi ci , s = min(⌊m/2⌋, ⌊B/cmax ⌋) ≥ 1 and J = ⌈N/s⌉. Let Ḡ =
 supx≥0 G(x) and B ′ = min(B, λḠ/κ), read as B when Ḡ = ∞; by Proposition A.1(ii), (iv) with
@@ -1314,8 +1253,6 @@ Yi,t = ξi,t Fi,t Xi,t . Estimate the batch load and the item parameters by
         Âj = G−1 clip[0,G(xs )]      q̂l ,                 âi = clip[0,amax ]                       ,   β̂i =             ,
                                    λ                                                  λ g(Âj )                   g(Âj )
                                          l∈Jj
-
-
 
                                                             24
 where G−1 is the inverse of G on [0, xs ]. For S ∈ S ′ let Â(S) = i∈S âi and
@@ -1435,7 +1372,6 @@ Proof of Theorem 3. Instance. Fix c ∈ (0, B], p ∈ (0, 1], θ > 0 and a > 0 w
 ai = a; harm hi = 0; gap detection δ; under instance j the gains are rj = 1 and ri = 0 for i ̸= j,
 observed without noise (Xi,t ≡ ri ). Then R(S) = p θ g(|S|a) 1{j ∈ S} − κc|S|. If j ∈ S this is at
 
-
                                                     26
 most pθg(a) − κc = R({j}), as g is nonincreasing, and if j ∈        / S it is −κc|S| ≤ 0 < R({j}). So
   ⋆                 ⋆
@@ -1461,7 +1397,6 @@ t) ≥ N − m e(t).             P
 because mnm ≤ N . The maximum over j is at least the average, (∆L/2)(nm − 1). For N ≥ 4m,
 nm − 1 > N/m − 2 ≥ N/(2m).
 
-
 D      EXPERIMENTAL DETAILS
 The plan of each experiment is paraphrased below, and every deviation from the plan is listed.
 Model calls go to hosted Claude models through their command-line client; the context file is the
@@ -1486,7 +1421,6 @@ a reply, in one seeded order: one item per repository for the first 1,901 items 
 per repository after that. N ∈ {200, 800, 3200} takes prefixes. Every fifth item stays verbatim as a
 zero-value candidate (640 items). The other 2,560 get a verifier on the item’s rarest word across
 the corpus (document frequency at most 1%): two thirds use IFEval keywords:existence, one
-
 
                                                        27
 third keywords:frequency with a count of 2 or 3. Every fifth verifiable item is genre-free; the rest
@@ -1537,7 +1471,6 @@ times as many instructions as Haiku before capacity binds, and its optimal file 
 Sonnet at N = 800 gross value is 28.4 at b = 400 and 3.7 for the whole pool, a step of −0.46
 [−0.56, −0.36]. Loaded items of another genre are followed at 0.02–0.05. Replies fall inside the
 
-
                                                     28
 word range in 76% of runs for both models. Figure 3 shows the value curves at ρexp = 0.1 and
 Figure 4 the marginal compliance against the load. Figures 5 and 6 show the value curves at the
@@ -1563,9 +1496,6 @@ most 40 items, they are followed as often or more often, by at most 0.14.
 
                         0                                                                −50
 
-
-
-
 R(S_b) at rho = 0.1
                                                          −20
                                                                                          −100
@@ -1582,44 +1512,28 @@ R(S_b) at rho = 0.1
                                101                 102         101          102    103          101     102         103
                                      file size b                     file size b                      file size b
 
-
 Figure 3: Size sweep: value Rρexp (Sb ) at price ρexp = 0.1 against file size b for both models, one
 panel per pool size N . Points are means over the 60 tasks; bars are ±1.96 Newey–West standard
 errors over the task sequence. The stars mark the measured optima n⋆ (N ).
-
-
-
 
                                                                      29
                                                                                  N = 3200
                                                                                                          haiku
 
-
-
-
                            marginal compliance m(b)
                                                       1.5                                                sonnet
 
-
                                                       1.0
-
 
                                                       0.5
 
-
                                                       0.0
-
-
 
                                                                         101                  102
                                                                   relevant load k (singleton-weighted)
 
-
 Figure 4: Size sweep: marginal relevant compliance MC(b) against relevant load at N = 3200 for
 both models, with 95% task-cluster bootstrap bars.
-
-
-
 
 Table 2: Size-sweep cells for Claude Haiku 4.5: gross value R0 (Sb ) (followed relevant instructions
 per task, net of chance), the raw count, the singleton-weighted relevant load ℓ(Sb ), and the marginal
@@ -1650,9 +1564,6 @@ compliance MC of the step ending at b with its 95% task-cluster bootstrap interv
                                                       1600      1.67     10.16     240.79    −0.01 [−0.02, 0.00]
                                                       3200      0.63     14.33     385.89    −0.01 [−0.01, 0.00]
 
-
-
-
                                                                                  30
                     Table 3: Size-sweep cells for Claude Sonnet 5.5, as in Table 2.
                        N          b    R0 (Sb )    raw      ℓ(Sb )   MC (step to b)
@@ -1681,9 +1592,6 @@ compliance MC of the step ending at b with its 95% task-cluster bootstrap interv
                                1600     12.32     21.05    369.21    −0.02 [−0.04, 0.00]
                                3200       4.01    18.09    591.98    −0.04 [−0.05, −0.02]
 
-
-
-
 Table 4: Size sweep: measured optimum n⋆ (N ) and accretion loss Rρexp (Sn⋆ ) − Rρexp (SN ) with 95%
 task-cluster bootstrap interval, per model, pool size and price ρexp .
        N           ρexp = 0.05               ρexp = 0.1              ρexp = 0.2                 ρexp = 0.4
@@ -1694,9 +1602,6 @@ Sonnet 200     200; 0.0 [0.0, 1.3]        40; 6.0 [3.7, 8.3]    10; 21.9 [19.3, 
        800    400; 41.9 [37.9, 47.6]    20; 75.9 [73.1, 78.4]  5; 152.3 [149.5, 154.6]    5; 307.3 [304.4, 309.6]
        3200 200; 166.9 [161.3, 173.0] 40; 320.4 [315.1, 324.2] 40; 632.1 [626.7, 635.9] 5; 1260.2 [1254.7, 1263.7]
 
-
-
-
                                                           31
                                       haiku, rho = 0.05                                                     haiku, rho = 0.1
             0                                                                     0
@@ -1704,7 +1609,6 @@ Sonnet 200     200; 0.0 [0.0, 1.3]        40; 6.0 [3.7, 8.3]    10; 21.9 [19.3, 
          −25                                                                   −50
 
          −50                                                                   −100
-
 
 R(S_b)                                                                R(S_b)
          −75                                                                   −150
@@ -1725,7 +1629,6 @@ R(S_b)                                                                R(S_b)
 
          −200                                                                  −400
 
-
 R(S_b)                                                              R(S_b)
          −300                                                                  −600
 
@@ -1740,12 +1643,8 @@ R(S_b)                                                              R(S_b)
                    10                      10             10                             10                     102            103
                                          file size b                                                           file size b
 
-
 Figure 5: Size sweep, Claude Haiku 4.5: value Rρexp (Sb ) against file size at each price ρexp , one
 series per pool size N , with Newey–West error bars and stars at n⋆ (N ) as in Figure 3.
-
-
-
 
                                                                    32
                                                                    sonnet, rho = 0.05                                                                                sonnet, rho = 0.1
@@ -1777,7 +1676,6 @@ R(S_b)                                                                          
 
                                  −200                                                                                        −400
 
-
 R(S_b)                                                                                                            R(S_b)
                                  −300                                                                                        −600
 
@@ -1792,31 +1690,20 @@ R(S_b)                                                                          
                                                    10                      10                      10                                        10                           102                      103
                                                                           file size b                                                                                   file size b
 
-
 Figure 6: Size sweep, Claude Sonnet 5.5: value Rρexp (Sb ) against file size at each price ρexp , as in
 Figure 5.
-
-
-
 
                                                             N = 200                                              N = 800                                                            N = 3200
                                  1.0                                                         1.0                                                           1.0
 
-
-
-
 compliance of the b = 40 items
                                  0.8                                                         0.8                                                           0.8
 
-
                                  0.6                                                         0.6                                                           0.6
-
 
                                  0.4                                                         0.4                                                           0.4
 
-
                                  0.2                                                         0.2                                                           0.2
-
 
                                  0.0                                                         0.0                                                           0.0
                                            40                80                          0
@@ -1833,33 +1720,22 @@ compliance of the b = 40 items
                                                                                                                                                                                                          16    32
                                                             file size b                                          file size b                                                        file size b
 
-
 Figure 7: Monotone dilution, item by item, Claude Haiku 4.5: compliance of the relevant items of
 the b = 40 file in that file and in every larger file of the same pool, with 95% task-cluster bootstrap
 bars.
-
-
-
 
                                                                                                                  33
                                                   N = 200                            N = 800                                  N = 3200
                                  1.0                                 1.0                                     1.0
 
-
-
-
 compliance of the b = 40 items
                                  0.8                                 0.8                                     0.8
 
-
                                  0.6                                 0.6                                     0.6
-
 
                                  0.4                                 0.4                                     0.4
 
-
                                  0.2                                 0.2                                     0.2
-
 
                                  0.0                                 0.0                                     0.0
                                        40          80            0
@@ -1877,11 +1753,7 @@ compliance of the b = 40 items
                                                                                                                                                  16    32
                                                   file size b                        file size b                              file size b
 
-
                                             Figure 8: Monotone dilution, item by item, Claude Sonnet 5.5, as in Figure 7.
-
-
-
 
                                                                                      34
 D.2                       Dilution
@@ -1917,16 +1789,10 @@ and holds throughout.
                 1.0             llama-4-scout (K=34)   1.0                                  1.0
                                                                                                                                                                0.5
 
-
-
-
                                                                                                                                    late/early slope of M(n)
                                 gpt-4o (K=81)
                                 gpt-4.1-nano (K=99)
                 0.8                                    0.8                                  0.8                                                                0.0
-
-
-
 
 q(n) = M(n)/n
                                                                                                                                                               −0.5
@@ -1943,13 +1809,9 @@ q(n) = M(n)/n
                       0       200         400                0          200         400           0          200          400                                           config (sorted)
                             n instructions                          n instructions                       n instructions
 
-
 Figure 9: Dilution: q(n) = M (n)/n against n for the lowest-, median- and highest-K configuration
 of each class (three left panels), and the 24 late/early slope ratios sorted, with 95% seed-bootstrap
 bars and the 0.1 reference line (right).
-
-
-
 
                                                                                             35
 Table 5: Dilution: fitted capacity K, class, AIC-best curve form and compliance M (500)/500 at
@@ -1980,7 +1842,6 @@ n = 500, per configuration.
           gemini-2.5-pro-preview (high reasoning)   1333   strong   linear           0.689
           o3 (high reasoning)                       1607   strong   logistic         0.628
 
-
 D.3    Regret
 Purpose. Theorem 2 bounds the edit-cap term of ETC-m from above and Theorem 3 bounds every
 policy from below, both of order (N/m)L. The regret experiment runs ETC-m on the instances
@@ -2001,8 +1862,6 @@ Preregistered call. The ratio of the cap term to the lower bound lies in [1, 4(�
 nB /s)/(2N ))] in every cell with N ≥ 4m, and the log-log slope of the cap term on N/m is 1.0 ± 0.1
 at each L. A ratio below 1 refutes the bound or the simulator; a slope outside the band refutes the
 order N/m.
-
-
 
                                                     36
 Deviations. None. Gains are observed without noise and η = 1; the pool has no spurious
@@ -2027,8 +1886,4 @@ depend on L. Cells with N < 4m are outside the call.
                        128   4.09 (5.00)   4.19 (5.03)   4.40 (5.10)   4.87 (5.25)
                        256   4.08 (4.80)   4.15 (4.82)   4.32 (4.85)   4.66 (4.93)
 
-
-
-
                                                   37
-

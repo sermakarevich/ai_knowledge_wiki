@@ -30,7 +30,6 @@ Documentation on the website is currently English-first. If wording drifts betwe
 
 <!-- readme-section:try-it -->
 
-
 ## Try It in 30 Seconds
 
 ```bash
@@ -70,8 +69,6 @@ No API keys are required for the first run. The built-in heuristic provider runs
 - `state/retrieval/` - local search index
 - `wiki/graph/share-card.md`, `wiki/graph/share-card.svg`, and `wiki/graph/share-kit/` - copyable and visual first-run summaries
 
-
-
 ### Three-Layer Architecture
 
 SwarmVault uses three layers, following the pattern described by Andrej Karpathy:
@@ -88,7 +85,6 @@ SwarmVault turns the LLM Wiki pattern into a local toolchain with graph navigati
 
 <!-- readme-section:why -->
 
-
 ## Why SwarmVault
 
 If you liked Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), SwarmVault is the production-grade version. Here's how it addresses the most common concerns from the community:
@@ -102,7 +98,6 @@ If you liked Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf
 **"Do I need API keys?"** — No. The built-in `heuristic` provider is fully offline. For sharper extraction, pair with a free local LLM via [Ollama](https://ollama.com). Cloud providers are optional.
 
 <!-- readme-section:comparison -->
-
 
 ## From Gist to Production
 
@@ -130,14 +125,11 @@ If you liked Karpathy's [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf
 
 <!-- readme-section:install -->
 
-
 ### Desktop App (no Node.js required)
 
 Download the desktop app for macOS, Windows, or Linux — bundles its own runtime:
 
 **[Download Desktop App](https://www.swarmvault.ai/download)** | [GitHub Releases](https://github.com/swarmclawai/swarmvault-desktop/releases)
-
-
 
 ### CLI
 
@@ -162,7 +154,6 @@ npm install -g @swarmvaultai/cli@latest
 The global CLI already includes the graph viewer workflow and MCP server flow. End users do not need to install `@swarmvaultai/viewer` separately.
 
 <!-- readme-section:quickstart -->
-
 
 ### Fast Path
 
@@ -189,8 +180,6 @@ my-vault/
 
 If you want to keep generated artifacts outside the source tree, run with `SWARMVAULT_OUT=.swarmvault-out`. `swarmvault.config.json` and `swarmvault.schema.md` stay in the project root; `raw/`, `wiki/`, `state/`, `agent/`, and `inbox/` resolve under the output directory.
 
-
-
 ### Learn The Main Loop
 
 Once the fast path makes sense, the same workflow can be run step by step:
@@ -207,8 +196,6 @@ swarmvault graph serve
 ```
 
 Use `swarmvault source add https://github.com/karpathy/micrograd`, `swarmvault source add https://example.com/docs/getting-started`, `swarmvault source list`, `swarmvault source reload --all`, and `swarmvault source session transcript-or-session-id` when the same repo, folder, or docs hub should stay registered and refreshable. For public GitHub repos, `swarmvault clone https://github.com/owner/repo --no-viz` and `swarmvault source add https://github.com/owner/repo --branch main --checkout-dir .swarmvault-checkouts/repo` are the reusable checkout paths.
-
-
 
 ### Common Next Commands
 
@@ -313,4 +300,3 @@ Want the minimal LLM-Wiki starter instead? `swarmvault init --lite` creates just
 - tsconfig.base.json (~15 lines)
 - validation/ (dir, 1 files, ~105 lines)
 - worked/ (dir, 16 files, ~554 lines)
-

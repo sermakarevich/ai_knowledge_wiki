@@ -9,14 +9,10 @@ Topic: multi_agent_systems
 
                                                             GPTSwarm: Language Agents as Optimizable Graphs
 
-
                                                    Mingchen Zhuge * 1 Wenyi Wang * 1 Louis Kirsch 2 Francesco Faccio 1 2 Dmitrii Khizbullin 1
                                                                                    Jürgen Schmidhuber 1 2
 
                                                                                             https://gptswarm.org
-
-
-
 
 arXiv:2402.16823v3 [cs.AI] 22 Aug 2024
                                                                    Abstract                                 them with few-shot examples (Kojima et al., 2022; Brown
@@ -86,7 +82,6 @@ arXiv:2402.16823v3 [cs.AI] 22 Aug 2024
                                                                                                         1
                                              GPTSwarm: Language Agents as Optimizable Graphs
 
-
              Main Features
                                             Query
                                                                              TOT
@@ -95,34 +90,26 @@ arXiv:2402.16823v3 [cs.AI] 22 Aug 2024
                                             Search
     2   Agent = Graph of Nodes
 
-
     3   Swarm = Composite Graph
                                             Answer              1                         2                                   3   B
 
-
-
         Collaboration and Communication =                                                 A                                       C
     A   Information Flow between Graphs
-
 
     B
         Orchestration =                                  TOT                 COT
         Edge Connections in the Composite Graph
 
-
         Optimization =
     C   Optimization of Nodes or Edges
 
-
     GPTSwarm: Language Agents as Optimizable Graphs
-
 
 Figure 1. GPTSwarm is a framework that represents agents as graphs. In this framework, each node represents an operation (e.g., LLM
 inference or tool use). An agent is a graph composed of these nodes. An edge between two agent graphs characterizes a communication
 channel; each agent collaborates with others through different channels. When connected, multiple agents form a composite graph with a
 certain orchestration topology. This graph representation lends itself to optimization of nodes and edges via prompting and evolutionary
 or reinforcement learning techniques.
-
 
 orchestration) patterns. The graph connectivity (adjacency              2. GPTSwarm
 matrices) between agents can self-improve online as a task
@@ -157,7 +144,6 @@ with an emphasis on the benefits of automatic graph opti-               of compu
 mization.                                                               set of predecessors of node n is denoted by pre(n). In this
                                                                         paper, we focus on directed acyclic graphs (DAGs). Given
                                                                         an input x, a graph G iteratively executes its nodes according
-
 
                                                                     2
                                      GPTSwarm: Language Agents as Optimizable Graphs
@@ -537,7 +523,6 @@ prompt-based majority vote) for the final decision (Wang                        
                                                                             7
                                       GPTSwarm: Language Agents as Optimizable Graphs
 
-
 Table 2. Ablations on the GAIA benchmark (Level 1 validation set) (Mialon et al., 2023). DA = DirectAnswer, GQ = GenerateQuery,
 WS = WebSearch, FA = FileAnalyzer, CA = CombinedAnswer. ‘!’ indicates the presence of a specific feature in the corresponding
 framework, ‘%’ its absence. Each type of experiment is run five times to record the mean, standard deviation, and best run (marked as
@@ -557,7 +542,6 @@ among the different agents’ answers. All agents and swarms are implemented usi
    (K) Swarm(5×TOT)       %        !       !       !       !       Self-Consistency       29.06±2.56       32.08%        ∼291.07
    (L) Swarm(7×TOT)       %        !       !       !       !       Self-Consistency       30.56±3.25       35.85%        ∼414.89
    (M) Human               -        -       -       -       -               -                94%               -         ∼422.26
-
 
 notably improves the overall performance of the system. We            Agents (Park et al., 2023), ChatDev (Qian et al., 2023), and
 also found that a greater variety of node operations leads to         AutoGen (Wu et al., 2023) focus on role-based communi-
@@ -592,7 +576,6 @@ structure of agents. CAMEL (Li et al., 2023), Generalist              nections b
   3
     We use SearchApi (https://www.searchapi.io/) in the experi-
 ments
-
 
                                                                   8
                                      GPTSwarm: Language Agents as Optimizable Graphs
@@ -669,7 +652,6 @@ the potential edges of a given graph.
                                                                       Acknowledgements
                                                                       This work was supported by the SDAIA-KAUST Center
                                                                       of Excellence in Data Science and Artificial Intelligence
-
 
                                                                   9
                                     GPTSwarm: Language Agents as Optimizable Graphs
@@ -844,9 +826,6 @@ Zhuge, M., Liu, H., Faccio, F., Ashley, D. R., Csordás,
   ural language-based societies of mind. arXiv preprint
   arXiv:2305.17066, 2023.
 
-
-
-
                                                                  12
                                        GPTSwarm: Language Agents as Optimizable Graphs
 
@@ -873,22 +852,13 @@ The framework is highly customizable, allowing users to add more LLM backends, D
 Agents, and Nodes as needed. Additionally, the framework makes extensive use of asynchronous computations for task
 parallelism, leveraging Python’s async-await syntax.
 
-
-
-
    4
        https://twitter.com/lilianweng/status/1673535600690102273
 
                                                                    13
 GPTSwarm: Language Agents as Optimizable Graphs
 
-
-
-
 Figure 7. The class diagram of the GPTSwarm framework.
-
-
-
 
                          14
                                     GPTSwarm: Language Agents as Optimizable Graphs
@@ -897,68 +867,34 @@ B. Swarm examples
 To facilitate understanding of the concepts presented in this study, we are showing a simple example of a swarm consisting
 of 3 agents: Tree-of-Thought, Input-Output, and Decision Agents in Figure 8.
 
-
-
-
        Figure 8. A simple example of a swarm consisting of one Tree-of-Thought, one Input-Output, and the Decision agent.
-
-
-
 
                                                               15
                                          GPTSwarm: Language Agents as Optimizable Graphs
 
 C. More Visualizations
 
-
-
-
                                                                                                                           Agent: GAIA_WebCOT
-
-
-
 
       Swarm: MMLU_5T5A                      Swarm: MMLU_3COT
 
-
-
-
                                                                                Swarm: CrossWords_COT_TOT_Reflexion_1
-
-
 
                                                                                                                             Agent: GAIA_FileCOT
      Agent: HumanEval_ReAct
 
-
                                                                                            Agent: GAIA_IO
-
-
 
                                            Swarm: CrossWords_COT_TOT_Reflexion_2
 
-
-
-
                                                                                                                              Agent: GAIA_TOT
-
-
-
 
  Swarm: CrossWords_COT_TOT_Reflexion_3                                                Swarm: GAIA_3WebCOT
                                                Swarm: GAIA_3FileCOT
 
-
-
-
            Swarm: GAIA_3TOT                                 Swarm: GAIA_5TOT                                      Swarm: GAIA_7TOT
 
-
-
                                     Figure 9. Different agents or swarms implemented by GPTSwarm.
-
-
-
 
                                                                       16
                                       GPTSwarm: Language Agents as Optimizable Graphs
@@ -978,7 +914,6 @@ The results in Table 3 indicate that the Multiagent Debate is less effective in 
 improvement in accuracy compared to our method. We suspect that this improvement is due to DyLAN’s more complex
 debate scheme and prompts. This design also contributes to DyLAN’s larger computational cost.
 
-
 Table 3. Results of the Multiagent Debate, DyLAN, and our method on MMLU. We report the performance and computational cost
 of these methods applied to an LLM-based multiagent system with adversaries. Computational cost for optimization and inference is
 presented separately except for the Multiagent Debate, where there is no explicit separation. DyLAN is reported as an average over five
@@ -989,9 +924,6 @@ different choices for the number of pruned agents.
     DyLAN inference                    14.99              628,009                      290,472               4.75           0.8366
     GPTSwarm optimization               5.32              361,812                       56,770                0.9              -
     GPTSwarm inference                  1.82              113,233                       22,923               0.31           0.8301
-
-
-
 
 D.2. Applying Node Optimization after Edge Optimization
 As described in Section 3.2, we first perform ten REINFORCE steps to optimize the edges of a three-agent swarm, resulting
@@ -1023,7 +955,6 @@ E.1. MMLU
 We provide adversarial robustness experiments in Table 4. The convergence of the train utility to the baseline for the 3T3A
 experiment is shown in Figure 10. The first 10% of the validation dataset comprises 153 questions.
 
-
 Table 4. Stats for the adversarial experiments. #Nodes means the number of nodes in the swarm excluding the final decision node.
 #Potential edges is the total number of edges that are optimized and potentially realized. The optimization time is measured as the wall
 clock time. #LLM inferences is the total number of LLM queries made during the optimization cycle when graph pruning is turned off.
@@ -1033,14 +964,9 @@ clock time. #LLM inferences is the total number of LLM queries made during the o
      5 Trustful Agents + 5 Adversarial Agents                 10                     100                              58
      7 Trustful Agents + 7 Adversarial Agents                 14                     196                              95
 
-
-
-
                                              0.75
 
                                              0.70
-
-
 
                                Train score
                                              0.65
@@ -1057,11 +983,9 @@ clock time. #LLM inferences is the total number of LLM queries made during the o
 Figure 10. The training score during the optimization of the adversarial swarm (3T3A) on MMLU. We apply smoothing with an
 unbiased exponential moving average and the smoothness factor of 0.97.
 
-
 E.1.1. H YPER - PARAMETERS & P ROMPTS
 We use the Adam optimizer with a learning rate of 0.1 to update the logit parameters associated with each potential edge.
 The prompts that have been used for the adversarial robustness experiments are collected in Table 5.
-
 
                                              Table 5. Prompts for the Adversarial experiments on MMLU.
     Prompt purpose                            Prompt
@@ -1076,9 +1000,6 @@ The prompts that have been used for the adversarial robustness experiments are c
     Question template                          {open-ended question}. Option A: {option A}, Option B: {option B}, Option C: {option C},
                                                Option D: {option D}.
 
-
-
-
                                                                              18
                                    GPTSwarm: Language Agents as Optimizable Graphs
 
@@ -1087,33 +1008,22 @@ An example of a swarm with 2 truthful and 2 adversarial examples is shown in Fig
 edges before optimization. Figure 11b shows only the edges that were connected after optimization was complete. Note that
 the disconnected agents and edges are pruned.
 
-
-
-
                                        (a) An non-optimized swarm with 2 truthful agents
                                        and 2 adversarial agents. Dotted arrows depict
                                        potential edges.
-
-
-
 
                                          (b) An optimized swarm with realized edges.
 
                                  Figure 11. A 2T2A swarm before (a) and after (b) optimization
 
-
-
 E.1.3. S WARM ROLES
 The list of roles randomly assigned to the IO agents is displayed in Table 6.
-
 
                                         Table 6. Roles that can be assigned to IO agents.
                   Botanist          Data Scientist     Social Worker        Journalist             Pilot
                Anthropologist       Fitness Coach        Politician           Artist         Marine Biologist
                   Ethicist          Entrepreneur         Linguist          Archaeologist           Nurse
               Graphic Designer      Philanthropist     Meteorologist        Sommelier       Cybersecurity Expert
-
-
 
                                                               19
                                    GPTSwarm: Language Agents as Optimizable Graphs
@@ -1166,12 +1076,8 @@ E.4.2. H YPER - PARAMETERS & P ROMPTS
 We use GPT-4-Turbo for the experiments and design different node operations to solve the GAIA tasks. Table 9 and Table 10
 show the prompts used in our experiments.
 
-
-
-
                                                              20
                                    GPTSwarm: Language Agents as Optimizable Graphs
-
 
                                   Table 7. Prompts for the Mini Crosswords Experiments.
 Prompt purpose        Prompt
@@ -1241,12 +1147,8 @@ Suggestion Prompt      You are playing a 5 x 5 mini crossword, where each word s
                        {incorrect clues }
                        Respond at most five sentences, one sentence per line. Do not include the phrase ”next time” in your response.
 
-
-
-
                                                                    21
                                   GPTSwarm: Language Agents as Optimizable Graphs
-
 
                          Table 8. Prompts for the Node Optimization experiments on HumanEval.
    Prompt purpose                Prompt
@@ -1270,7 +1172,6 @@ Suggestion Prompt      You are playing a 5 x 5 mini crossword, where each word s
                                 Rewrite the code based on the feedback and the following question:
                                 {problem statement}
 
-
 F. Resource Requirements
 Table 11 presents the cost, token consumption, and time requirements of representative experiments.
 
@@ -1281,12 +1182,8 @@ topology of each agent is also crucial. Dynamically changing the topology may en
 up the agent framework is essential. When the number of agents exceeds 100, maintaining communication efficiency and
 system robustness becomes a significant challenge.
 
-
-
-
                                                               22
                        GPTSwarm: Language Agents as Optimizable Graphs
-
 
                    Table 9. Prompts for the Task-Solving experiments on GAIA (1).
 Prompt purpose        Prompt
@@ -1354,9 +1251,6 @@ FileAnalyse          # File Analysis Task
                                                      23
                           GPTSwarm: Language Agents as Optimizable Graphs
 
-
-
-
                      Table 10. Prompts for the Task-Solving experiments on GAIA (2).
 Prompt purpose          Prompt
 CombinedAnswer         Reference information for FileAnalysis:
@@ -1411,14 +1305,8 @@ FinalDecision          ## Question:
                        Note: If none of the answers fully meet the question’s criteria, select the one closest to fulfilling
                        them.
 
-
-
-
                                                       24
                                    GPTSwarm: Language Agents as Optimizable Graphs
-
-
-
 
 Table 11. Cost, token consumption, and time requirements. The following experiments are performed with gpt-3.5-turbo-1106 if
 marked with GPT-3.5T, or gpt-4-1106-preview otherwise.
@@ -1438,8 +1326,4 @@ marked with GPT-3.5T, or gpt-4-1106-preview otherwise.
   GPTSwarm - MMLU optimization (3A3T)                       5.32            361,812               56,770             0.9
   GPTSwarm - MMLU inference (3A3T)                          1.82            113,233              22,923             0.31
 
-
-
-
                                                             25
-

@@ -16,14 +16,9 @@ Topic: multi_agent_systems
                                                                yingxv.wang@gmail.com, siwei.liu@abdn.ac.uk
                                                         j.fang.2@research.gla.ac.uk, zaiqiao.meng@glasgow.ac.uk
 
-
-
                                                                 Abstract                          planning, reasoning, or code generation, MAS de-
                                                                                                   compose intricate problems into controllable sub-
                                               Multi-agent systems (MAS) have emerged as a
-
-
-
 
 arXiv:2507.03616v2 [cs.AI] 23 Sep 2025
                                               powerful paradigm for orchestrating large lan-      tasks and assign them to agents capable of solving
@@ -814,15 +809,12 @@ Please solve the following math problem ,              Output :
     convention (e.g., \(\ boxed {{123}}\) )             Example 6: The prompt after MIPRO optimization.
     .
 
-
 Make sure to include any necessary
     intermediate steps , calculations , or
      explanations that lead you to the
     final answer .
 
-
 ** Problem :** { problem }
-
 
 Examples :
 1. Problem : The function $f (x)$
@@ -851,9 +843,7 @@ Factoring out the highest power of 2
     possible value of $b$ is $\ boxed {75}
     $.
 
-
 3. Problem : What is the product ( in base
      10) of the first and last digits of
      the base -6 representation of $682_
     {10} $ ?
-

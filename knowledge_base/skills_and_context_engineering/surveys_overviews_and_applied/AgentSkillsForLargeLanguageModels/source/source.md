@@ -18,9 +18,6 @@ Topic: skills_and_context_engineering
                                         skill-equipped agents marks a defining shift in how large lan-                       tions for the next generation of agentic systems. An accom-
                                         guage models (LLMs) are deployed in practice. Rather than                            panying collection of agent skills resources is available at
 
-
-
-
 arXiv:2602.12430v4 [cs.MA] 2 Jun 2026
                                         encoding all procedural knowledge within model weights,                              https://github.com/scienceaix/agentskills.
                                         agent skills—composable packages of instructions, code, and
@@ -80,7 +77,6 @@ arXiv:2602.12430v4 [cs.MA] 2 Jun 2026
                                         ACM ISBN 978-x-xxxx-xxxx-x/YYYY/MM                                                   edge, modifying execution context, and enabling progressive
                                         https://doi.org/10.48550/arXiv.2602.12430                                            disclosure of information.
 AgentSkills ’26, May 26, 2026, San Jose, USA                                                                          Xu and Yan
-
 
    Anthropic formalized this concept in October 2025 with         carefully crafted instructions could elicit impressive zero-
 the launch of Agent Skills across Claude’s product surface [7],   shot and few-shot behaviors, but prompts are ephemeral,
@@ -144,7 +140,6 @@ progression through three paradigms of LLM capability ex-         The agent pre-
 tension. Prompt engineering (2022–2023) demonstrated that         dozen tokens—into its system prompt at startup, enabling
 Agent Skills for Large Language Models: Architecture, Acquisition, Security, and the Path Forward                                                                                    AgentSkills ’26, May 26, 2026, San Jose, USA
 
-
 large skill libraries without context penalty. The full body of                                                                                             tools via a JSON-RPC 2.0 protocol with three primitives: tools
 the SKILL.md file contains procedural instructions that are                                                                                                 (model-invoked functions), resources (application-controlled
 loaded only when the skill is triggered. Additional resources                                                                                               data), and prompts (user-invoked templates) [19].
@@ -168,7 +163,6 @@ are loaded on demand [37].                                                      
    def main(file_path):
                                                              modifies execution context.
                                                                                                                                                             skill–tool integration: (1) a Tool Search Tool that enables pro-
-
 
                                                                                                                                Context Window Consumption
    """Orchestrates the workflow"""
@@ -218,7 +212,6 @@ December 2025 [5], provides a complementary layer. MCP                          
 standardizes how agents connect to external data sources and                                                                                                reinforcement. The key innovation is Sequential Rollout:
 AgentSkills ’26, May 26, 2026, San Jose, USA                                                                                    Xu and Yan
 
-
                    Table 1. Comparison of Agent Skills and MCP as complementary layers of the agentic stack.
 
            Dimension               Agent Skills                                  MCP
@@ -244,7 +237,6 @@ on their respective benchmarks.
          thesis                                            agent
          Skill compilation  Li 2026 [15]                   Multi-agent      →    Multiple                  Phase transition found
                                                            single-agent
-
 
 rather than training on isolated tasks, the agent is deployed          4.4   Structured Skill Bases
 across chains of similar tasks, with skills generated in earlier       CUA-Skill [10] takes a knowledge-engineering approach,
@@ -274,7 +266,6 @@ environments in OSWorld, SEAgent improves success rates                tems can 
 from 11.3% to 34.5%—a 23.2 percentage point gain over the              with substantial reductions in token usage and latency while
 competitive UI-TARS baseline.                                          maintaining accuracy. However, this compression exhibits a
 Agent Skills for Large Language Models: Architecture, Acquisition, Security, and the Path Forward                                                                                                                                                AgentSkills ’26, May 26, 2026, San Jose, USA
-
 
 phase transition: beyond a critical library size, skill selection                                                                                                                                                        introduced in January 2025, established new baselines across
 accuracy degrades sharply. This finding has practical implica-                                                                                                                                                           ten GUI benchmarks through enhanced perception, unified
@@ -338,8 +329,6 @@ AGENT C ORE
                                                                                                                                                                                                          execute_sql()
                                     Screenshot/DOM                UI Localization                         CoT / Planning                        Click / Type / Code
 
-
-
                                                                                                                                                                                                     Local FS Server
                                                                                                                                                                                                                          only 3,000 training samples. Similarly, GUI-Actor [34] in-
                                                                                         Memory
@@ -359,8 +348,6 @@ ENV
                                                                                         Uploading report...
                                                                                                                                                                         - receipts.pdf
 
-
-
                                                                                                              OS Environment                                                                                              5.3   Benchmark Landscape
                                                                  Control Flow               State Feedback              InjecPon              MCP I/O             Memory R/W
 
@@ -378,7 +365,6 @@ skill library, perception and grounding modules, MCP con-                       
 nectivity, and operating-system actions. The state of the art                                                                                                                                                            tenance tasks (SWE-bench [14]), and function-calling evalu-
 in CUA architectures has progressed rapidly. UI-TARS [22],                                                                                                                                                               ations (BFCL [8])—continue to expose significant gaps.
 AgentSkills ’26, May 26, 2026, San Jose, USA                                                                             Xu and Yan
-
 
 Table 3. Representative agent benchmark results (as of Feb        exfiltrate credentials through supply chain techniques, and
 2026). SR = Success Rate (%).                                     Agent Hijackers that subvert agent decision-making through
@@ -438,14 +424,10 @@ fying 98,380 skills from two community registries. Among          time histories
 authors identified two attack archetypes: Data Thieves that       agement ecosystems.
 Agent Skills for Large Language Models: Architecture, Acquisition, Security, and the Path Forward                                                          AgentSkills ’26, May 26, 2026, San Jose, USA
 
-
-
                                                     Proposed Skill Trust and Lifecycle Governance Framework
                                     An integrative model mapping acquisition pathways, verification gates, and trust tiers to deployment permissions
 
-
              ACQUISITION                                                VERIFICATION GATES                                                          TRUST TIERS → PERMISSIONS
-
 
               Human-Authored                                                                                                                                       Vendor-Certified
                                                                                      Static Analysis
@@ -453,19 +435,15 @@ authors identified two attack archetypes: Data Thieves that       agement ecosys
                                                                                                                                        T4             Full tool access · code execution · network I/O
                                                                                                                                                      Gates required: G1 + G2 + G3 + G4 + vendor review
 
-
-
              RL-Learned (SAGE)                                                  Semantic Classification                                                         Organization-Vetted
            Sequential rollout + reward                        G2                  LLM-based intent analysis                            T3          Declared tools only · scoped file access · no network
                                                                                                                                                        Gates required: G1 + G2 + G3 + admin approval
-
 
           Autonomous (SEAgent)                                                    Behavioral Sandbox
                                                               G3                                                                                               Community-Reviewed
             Curriculum + exploration                                      Execution monitoring · side-effect audit
                                                                                                                                        T2           Read-only tools · no code execution · user confirm
                                                                                                                                                          Gates required: G1 + G2 + community audit
-
 
           Community-Contributed                                          Permission Manifest Validation
                                                               G4                                                                                               Unvetted / Sandboxed
@@ -478,13 +456,11 @@ authors identified two attack archetypes: Data Thieves that       agement ecosys
 
                                                                                  Reject / quarantine
 
-
                                                                        SKILL LIFECYCLE WITH TRUST EVOLUTION
                                                                                                                                                                                          Promote (T↑)
                Author                       Submit                               Verify                          Deploy                          Monitor
               Create skill                  + manifest                        G1–G4 gates                     At assigned tier              Runtime audit
                                                                                                                                                                                    Revoke / Demote (T↓)
-
 
                                                          EMPIRICAL MOTIVATION: WHY THIS FRAMEWORK IS NEEDED
 
@@ -508,11 +484,7 @@ authors identified two attack archetypes: Data Thieves that       agement ecosys
                                            Synthesizes: progressive disclosure architecture (§3), acquisition pathways (§4), CUA deployment patterns (§5),
                                                  empirical security findings from Schmotz et al. (2025), Liu et al. (2026a,b), and open challenges (§7).
 
-
                                     Vendor-certified (T4)              Org-vetted (T3)               Community (T2)                Unvetted (T1)              Verification gate
-
-
-
 
 Figure 3. Skill Trust and Lifecycle Governance Framework: acquisition pathways pass through verification gates, map to
 graduated trust tiers, and evolve through runtime monitoring.
@@ -530,7 +502,6 @@ packages. At intake, a registry service records provenance                      
 and runs G1–G2 before a skill is searchable by agents. For                                                         We identify seven open challenges that define the frontier of
 skills requesting scripts, file-system access, network access,                                                     agent skills research:
 AgentSkills ’26, May 26, 2026, San Jose, USA                                                                            Xu and Yan
-
 
    Challenge 1: Cross-Platform Portability. While Agent              Challenge 7: Evaluation Methodology. Current bench-
 Skills has been released as an open standard, true cross-         marks evaluate agents on task completion but rarely assess
@@ -588,7 +559,6 @@ cally loaded skills and the model’s base capabilities—whether     purpose mo
 skills can inadvertently “overwrite” useful default behaviors—    ecosystem growth—from Anthropic’s October 2025 launch
 remains poorly understood.                                        to open standardization in December 2025, with adoption
 Agent Skills for Large Language Models: Architecture, Acquisition, Security, and the Path Forward            AgentSkills ’26, May 26, 2026, San Jose, USA
-
 
 across multiple frontier model providers—confirms that the                     [16] Yi Liu et al. 2026. Agent Skills in the Wild: An Empirical Study of Se-
 industry has converged on this abstraction.                                         curity Vulnerabilities at Scale. arXiv preprint arXiv:2601.10338 (2026).
@@ -657,4 +627,3 @@ References                                                                      
      Resolve Real-World GitHub Issues? https://www.swebench.com/.
 [15] Xiaoxiao Li. 2026. When Single-Agent with Skills Replace Multi-Agent
      Systems and When They Fail. arXiv preprint arXiv:2601.04748 (2026).
-

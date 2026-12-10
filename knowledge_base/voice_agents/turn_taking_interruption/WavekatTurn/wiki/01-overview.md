@@ -96,14 +96,11 @@ wavekat-voice -->  orchestrates VAD + turn + ASR + LLM + TTS
 ```rust
 use wavekat_turn::audio::{PipecatSmartTurn, SmartTurnVariant};
 
-
 # #[cfg(feature = "wavekat-smart-turn")]
 use wavekat_turn::audio::SmartTurnLang;
 
 // Embedded upstream weights — works offline, no setup.
 let detector = PipecatSmartTurn::new()?;
-
-
 
 # #[cfg(feature = "wavekat-smart-turn")]
 // WaveKat Mandarin fine-tune — downloaded from HuggingFace on first call,

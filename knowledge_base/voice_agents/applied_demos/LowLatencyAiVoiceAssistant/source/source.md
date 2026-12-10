@@ -165,7 +165,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 Thank you for checking out the AI Voice Assistant Pipeline! If you find this project useful, please give it a star ⭐ on GitHub!
 >>>>>>> e60660f (added all relevant files)
 
-
 ## Top-level layout
 
 - .env.example (~4 lines)
@@ -182,4 +181,3 @@ Thank you for checking out the AI Voice Assistant Pipeline! If you find this pro
 - requirements.txt (~13 lines)
 - Testing/ (dir, 11 files, ~1447 lines)
 - utils/ (dir, 4 files, ~166 lines)
-

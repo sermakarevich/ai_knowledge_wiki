@@ -39,23 +39,16 @@ flowchart LR
     depgraph <-->|"bd dolt push / pull"| remote[("other machines<br/>and agents")]
 ```
 
-
-
 ## ⚡ Quick Start
 
 ```bash
 
-
 # Install beads CLI (system-wide - don't clone this repo into your project)
 curl -fsSL https://raw.githubusercontent.com/gastownhall/beads/main/scripts/install.sh | bash
-
-
 
 # Initialize in YOUR project
 cd your-project
 bd init
-
-
 
 # Optional: refresh or install richer instructions for your agent
 bd setup codex    # Codex CLI - installs skill, AGENTS.md guidance, and hooks
@@ -80,8 +73,6 @@ This project uses bd (beads) for issue tracking.
 - Do not use markdown TODO lists for task tracking.
 ```
 
-
-
 ## 🛠 Features
 
 * **[Dolt](https://github.com/dolthub/dolt)-Powered:** Version-controlled SQL database with cell-level merge, native branching, and built-in sync via Dolt remotes.
@@ -90,8 +81,6 @@ This project uses bd (beads) for issue tracking.
 * **Compaction:** Semantic "memory decay" summarizes old closed tasks to save context window.
 * **Messaging:** Message issue type with threading (`--thread`), ephemeral lifecycle, and mail delegation.
 * **Graph Links:** `relates-to`, `duplicates`, `supersedes`, and `replies-to` for knowledge graphs.
-
-
 
 ## 📖 Essential Commands
 
@@ -104,8 +93,6 @@ This project uses bd (beads) for issue tracking.
 | `bd show <id>` | View task details and audit trail. |
 | `bd prime` | Print agent workflow context and persistent memories. |
 | `bd remember "insight"` | Store project memory that `bd prime` injects later. |
-
-
 
 ## 🔗 Hierarchy & Workflow
 
@@ -121,8 +108,6 @@ Beads supports hierarchical IDs for epics:
 
 * **Contributors** (forked repos): Run `bd init --contributor` to route planning issues to a separate repo (e.g., `~/.beads-planning`). Keeps experimental work out of PRs.
 * **Maintainers** (write access): Beads auto-detects maintainer role via SSH URLs or HTTPS with credentials. Only need `git config beads.role maintainer` if using GitHub HTTPS without credentials but you have write access.
-
-
 
 ## 📦 Installation
 
@@ -145,8 +130,6 @@ and run `bd bootstrap`. See the full
 [upgrade guide](https://beads.gascity.com/getting-started/upgrading)
 or [docs/getting-started/installation.md](docs/getting-started/installation.md#updating-bd).
 
-
-
 ### Security And Verification
 
 Before trusting any downloaded binary, verify its checksum against the release `checksums.txt`.
@@ -156,8 +139,6 @@ The install scripts verify release checksums before install. For manual installs
 On macOS, `scripts/install.sh` preserves the downloaded signature by default. Local ad-hoc re-signing is explicit opt-in via `BEADS_INSTALL_RESIGN_MACOS=1`.
 
 See [docs/reference/antivirus.md](docs/reference/antivirus.md) for Windows AV false-positive guidance and verification workflow.
-
-
 
 ## 💾 Storage Modes
 
@@ -176,8 +157,6 @@ migrate between modes with `bd backup`; reclaim space with `bd prune` /
 
 Full detail — connection flags, sockets, maintenance, backup, and migration —
 in the [Dolt backend guide](docs/architecture/dolt.md).
-
-
 
 ### Schema Version Guard
 
@@ -212,15 +191,11 @@ are unaffected.
 the guard with a warning on stderr. Use this only if you know the forward
 migrations are additive and safe for your specific workload.
 
-
-
 ## 🌐 Community Tools
 
 See [docs/community-tools.md](docs/community-tools.md) for a curated list of community-built UIs, extensions, and integrations—including terminal interfaces, web UIs, editor extensions, and native apps.
 
 See [docs/related-projects.md](docs/related-projects.md) for adjacent or complementary projects that solve different problems in the same neighborhood.
-
-
 
 ## 🚀 Git-Free Usage
 
@@ -229,12 +204,9 @@ integration (hooks, repo discovery, identity) is optional.
 
 ```bash
 
-
 # Initialize without git
 export BEADS_DIR=/path/to/your/project/.beads
 bd init --quiet --stealth
-
-
 
 # All core commands work with zero git calls
 bd create "Fix auth bug" -p 1 -t bug
@@ -253,8 +225,6 @@ This is useful for:
 - **Monorepos** — point `BEADS_DIR` at a specific subdirectory
 - **CI/CD** — isolated task tracking without repo-level side effects
 - **Evaluation/testing** — ephemeral databases in `/tmp`
-
-
 
 ## 📝 Documentation
 
@@ -518,4 +488,3 @@ require (
 - tools/ (dir, 20 files, ~2842 lines)
 - VERSIONED-BEADS-WRITE-PATHS.md (~156 lines)
 - winget/ (dir, 5 files, ~154 lines)
-

@@ -14,9 +14,6 @@ Topic: multi_agent_systems
 
                                                                                       November 10, 2025
 
-
-
-
 arXiv:2512.19769v1 [cs.SE] 22 Dec 2025
                                          Abstract                                                      1. Introduction
 
@@ -183,7 +180,6 @@ management, tool marshaling, and conversation                4         AgenticPi
 state handling, while still failing to meet real-time        5             .runPipelineWhen(
 response requirements.                                       6                 AgenticCondition.pathExists(
 
-
                                                          3
                   Table 1: Comparison with existing agent development approaches
        Approach               Declarative Language           Hot    Real-time Enterprise
@@ -193,7 +189,6 @@ response requirements.                                       6                 A
        AutoGPT                      ×              ×          ×          ×         ×
        Airflow/Temporal             ✓              ✓          ×          ×         ✓
        Our System                   ✓              ✓          ✓          ✓         ✓
-
 
  7                   "item.price"),                        the tool’s pipeline, and formats results according to
  8               AgenticPipeline.builder()                 the LLM’s expected schema.
@@ -250,23 +245,15 @@ tion, the tool executor marshals arguments, executes       back into the convers
                                                                                                      Compilation
                                   Builder Pattern                                                      Phase
 
-
                                      JSON IR
-
-
 
  Variable Store                                                            Exec Context               Execution
                                 Pipeline Executor                                                      Phase
-
-
-
 
                             Service Integration Layer
                                                                                                       Integration
        iterate                                                                                           Phase
                     Tools              LLMs              Functions
-
-
 
                                Response Aggregator
                                                                                                        Response
@@ -278,7 +265,6 @@ and compiled to a JSON intermediate representation (IR). The executor maintains 
 execution context while orchestrating calls to tools, LLMs, and custom functions. Responses from all
 services are aggregated and can either feed back into the executor for continued processing or produce the
 final output.
-
 
 3.2.5. Custom Functions                                           systems (e.g., payment processing, inventory man-
                                                                   agement)
@@ -301,7 +287,6 @@ with full access to the execution context:                    1 // Function regi
                                                               6
 • Service Integration: Functions encapsulate                  7      args.outputValues().put("tax", price *
   calls to external APIs, databases, and enterprise                      taxRate);
-
 
                                                          5
  8         args.responses().add(Response.builder()               data manipulation, service calls) and composed
@@ -683,7 +668,6 @@ agent patterns.                                              tures:
                                   *
                                       Time to add new tool or modify workflow
 
-
    Configuration-as-Code Paradigm: Maintain-                     Performance vs. Flexibility: The interpreta-
 ing agent behaviors as versioned configuration files          tion overhead of pipeline execution adds 10-20ms
 fundamentally changed our development workflow.               latency compared to compiled code. However, this
@@ -787,7 +771,6 @@ Chuang and Sudhanshu Garg for implementing e-
 commerce workflows that validated the language’s
 expressiveness.
 
-
 References
 [ASF, 2015] ASF (2015). Apache Airflow: A plat-
   form to programmatically author, schedule and
@@ -824,8 +807,4 @@ References
   Temporal Technologies, Inc. Accessed: November
   2025.
 
-
-
-
                                                       14
-

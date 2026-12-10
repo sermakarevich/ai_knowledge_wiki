@@ -16,8 +16,6 @@ Commit: 63135c89e3562106529c48f6ebeeb6ed93ce279e
 
 **中文** · [English](./README.en.md)
 
-
-
 ### 信息流会忘，知识库会记，Agent 会用。
 
 把视频、播客、文章和本地文档保存为 Markdown，整理成能搜索、能回查来源、能交给 Agent 使用的素材库。
@@ -30,8 +28,6 @@ Commit: 63135c89e3562106529c48f6ebeeb6ed93ce279e
 [快速开始](#快速开始) · [安装到 Agent](#安装到-agent) · [Skill 目录](#skill-目录) · [文档](#文档入口) · [更新日志](./CHANGELOG.md)
 
 </div>
-
-
 
 ## 这是什么
 
@@ -55,13 +51,9 @@ Chubby Skills 是一套面向内容创作者和个人知识库的 **14 个 Agent
 
 <a id="安装方式"></a>
 
-
-
 ## 快速开始
 
 建议使用 **Python 3.11 或 3.12，macOS / Linux shell**。下面用一份示例 Markdown 跑通「导入 → 搜索 → 资料包」，无需安装第三方 Python 包、配置 API Key 或下载模型。
-
-
 
 ### 1. 获取项目并配置知识库
 
@@ -75,14 +67,11 @@ python3 tools/chubby.py init --vault "$PWD/creator-vault"
 
 `init` 会创建 `chubby.yaml` 和知识库目录。下面的命令在仓库根目录运行，沿用这份配置。已有知识库可将 `--vault` 换成它的根目录；已有配置的调整见[创作者工作流](./docs/creator-workflow.md)。
 
-
-
 ### 2. 导入一份文档
 
 ```bash
 mkdir -p demo-input
 cat > demo-input/notes.md <<'NOTE'
-
 
 # 内容复用笔记
 
@@ -93,8 +82,6 @@ python3 tools/chubby.py import demo-input/notes.md --no-enrich
 ```
 
 将示例路径换成自己的 `.md`、`.markdown` 或 `.txt` 文件即可导入真实材料。已知原始网页时，加 `--source-url "原始网页地址"`；本地文件默认记录文件 URI。
-
-
 
 ### 3. 搜索并导出资料包
 
@@ -114,8 +101,6 @@ python3 tools/chubby.py status --latest
 打开资料包核对引用，然后交给 Agent 整理选题。`brief` 在本地导出证据，不调用云模型，也不判断原文观点是否正确。上面的演示材料是人工样例；平台采集需要下一节对应的依赖。
 
 再次导出时请换一个输出文件名；确认要替换已生成的资料包后再加 `--force`。
-
-
 
 ### 平台链接
 
@@ -143,8 +128,6 @@ python3 tools/chubby.py search "原文中的关键词"
 
 平台抓取受 Cookie、字幕、地区和页面变化影响。失败时查看[平台状态](./docs/platform-status.md)和[替代处理方式](./docs/platform-fallbacks.md)，也可以保存正文后走本地导入。支持范围与最近的实测结果分开记录，见[真实平台验证](./docs/live-verification.md)。
 
-
-
 ### 本地文档与 PDF
 
 ```bash
@@ -154,8 +137,6 @@ python3 tools/chubby.py import "/你的资料目录/report.pdf" \
 ```
 
 导入器保留原文件，把文档引用的目录内附件复制到产物旁；缺失或越界的本地附件会报错。PDF 只提取文字层，不做 OCR；扫描件需先由其他工具识别。详见[文档导入](./docs/document-import.md)。
-
-
 
 ### 播客与可选云转录
 
@@ -170,8 +151,6 @@ v0.13.0 新增 **Atlas Cloud / MuAPI 实验后端**。需要主动选择 provide
 
 播客自动下载仅接受公网 HTTP(S) 直连地址，不跟随重定向，也不使用代理。需要跳转或代理的资源，先自行下载，再传本地文件。配置和恢复方法见[云转录说明](./docs/cloud-transcription.md)。云服务的真实转录尚未完成验收。
 
-
-
 ### 重复采集、批量与重试
 
 相同来源、处理参数和目的地的有效产物会复用；原文件或引用附件变化后会重新导入。`--refresh` 重新处理并保留旧版本。
@@ -185,8 +164,6 @@ python3 tools/chubby.py retry --all-failed
 ```
 
 采集入库后和统一查询前，索引会增量同步。更多例子见[创作者工作流](./docs/creator-workflow.md)；已有索引的迁移和重建见[知识库自动化](./docs/knowledge-automation.md)。
-
-
 
 ### 按需安装技能
 
@@ -209,8 +186,6 @@ Claude Code、OpenCode、OpenClaw、Hermes 等客户端使用各自实际配置�
 
 首页的 `tools/chubby.py` 统一流程需要完整仓库。独立知识库技能使用其自带的 `tools/import_document.py`、`tools/vault_index.py` 和 `tools/evidence_brief.py`，命令见[文档导入](./docs/document-import.md)。
 
-
-
 ### 通过 MCP 连接知识库
 
 ```bash
@@ -219,8 +194,6 @@ python3 tools/mcp_smoke.py --json
 ```
 
 MCP 提供搜索、语义检索、读取原文、最近笔记、重新索引和统计共 6 个工具。上面的命令用临时知识库检查真实服务启动和交互；连接自己的 Agent 时，还需配置服务器命令与 `VAULT_DIR`。见 [MCP 配置](./docs/mcp-workflow.md)。
-
-
 
 ## Skill 目录
 
@@ -241,8 +214,6 @@ MCP 提供搜索、语义检索、读取原文、最近笔记、重新索引和�
 | 工作流 | [industry-intelligence-radar](./industry-intelligence-radar/SKILL.md) | 多源情报扫描和趋势简报 |
 | 工作流 | [learning-notes-automation](./learning-notes-automation/SKILL.md) | 学习笔记、闪卡和知识关联 |
 
-
-
 ## 数据与处理边界
 
 素材默认保存在本地。不同处理路径的联网范围如下：
@@ -259,8 +230,6 @@ MCP 提供搜索、语义检索、读取原文、最近笔记、重新索引和�
 
 API 服务可能计费，密钥和 Cookie 不要写入笔记或提交到仓库。外部解析工具可以把完整 Markdown 交给本地导入；cue-omni-reader 等入口及其验证状态见[可选集成](./docs/integrations.md)。
 
-
-
 ## 输出协议
 
 采集与导入产物使用带 frontmatter 的 Markdown，记录标题、类型、平台、来源和日期。统一 CLI 还会补充 schema v1 的任务 ID、采集时间、来源摘要与附件信息，供索引和重试使用。[查看输出样例](./examples/README.md)
@@ -268,8 +237,6 @@ API 服务可能计费，密钥和 Cookie 不要写入笔记或提交到仓库�
 ```bash
 python3 tools/validate_outputs.py output/ --schema-v1
 ```
-
-
 
 ## 验证与社区贡献
 
@@ -287,8 +254,6 @@ python3 tools/chubby.py quickstart --ephemeral --no-state
 
 欢迎提交可复现的问题、修正 PR 或平台适配。贡献方式见 [CONTRIBUTING.md](./CONTRIBUTING.md) 和[平台适配指南](./docs/contributor-platform-adapter.md)。
 
-
-
 ## 文档入口
 
 | 文档 | 内容 |
@@ -303,8 +268,6 @@ python3 tools/chubby.py quickstart --ephemeral --no-state
 | [可选集成](./docs/integrations.md) | 外部解析工具的 Markdown 交接 |
 | [更新日志](./CHANGELOG.md) | 版本变化；当前版本为 **0.13.0** |
 
-
-
 ## 使用范围与许可
 
 采集类技能用于个人学习与研究。请遵守来源平台条款、`robots.txt` 和相关法律，使用自己有权访问和保存的内容；不要用于批量抓取、商用爬取、二次分发或侵犯他人权益的场景。原内容版权归原作者，引用与转载按需要取得授权并注明来源。
@@ -317,8 +280,6 @@ python3 tools/chubby.py quickstart --ephemeral --no-state
 感谢 [Agent Skills](https://agentskills.io)、[yt-dlp](https://github.com/yt-dlp/yt-dlp)、[SenseVoice](https://github.com/FunAudioLLM/SenseVoice)、[faster-whisper](https://github.com/SYSTRAN/faster-whisper)、[Whisper](https://github.com/openai/whisper)、[MarkItDown](https://github.com/microsoft/markitdown)、[PyMuPDF](https://github.com/pymupdf/PyMuPDF)、[Obsidian](https://obsidian.md/)、[GraphRAG](https://github.com/microsoft/graphrag)、[DeepSeek](https://platform.deepseek.com/) 以及 [khazix-skills](https://github.com/KKKKhazix/khazix-skills) 提供工具、标准和参考。
 
 </details>
-
-
 
 ## 关于 Chubby
 
@@ -365,4 +326,3 @@ python3 tools/chubby.py quickstart --ephemeral --no-state
 - xiaohongshu-ingest/ (dir, 4 files, ~708 lines)
 - youtube-transcribe/ (dir, 4 files, ~496 lines)
 - zhihu-transcribe/ (dir, 3 files, ~148 lines)
-

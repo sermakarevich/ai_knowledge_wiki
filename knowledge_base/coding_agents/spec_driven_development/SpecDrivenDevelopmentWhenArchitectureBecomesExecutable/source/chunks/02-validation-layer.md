@@ -10,10 +10,6 @@ The artifacts created by our Generation layer are ultimately governed here, wher
 
 Violations are detected at build time, during deployment, and in our CI systems. Architectural correctness is enforced continuously rather than reviewed manually.
 
-
-
-
-
 ### Runtime Layer
 
 This is the operational system itself, composed of a typical mix of artifacts such as :
@@ -37,10 +33,6 @@ POST /orders
 }
 
 We are returned a 400 ValidationError, not because the runtime rejected the request, but because the behavior was declared in the Specification Layer, materialized by the Generation Layer, instantiated by the Artifact Layer, and continuously enforced by the Validation Layer, long before the system executed any request.
-
-
-
-
 
 ## Architectural Inversion
 
@@ -92,10 +84,6 @@ From informal interface agreements to schema and contract-enforced APIs, where i
 
 In each case, correctness moved from being conventionally enforced by humans to being structurally enforced by the platform. SDD applies this same principle to system boundaries, architecture, and behavior itself.
 
-
-
-
-
 ## Drift Detection: Making Architecture Self-Enforcing
 
 Once specifications become authoritative, drift detection is no longer a testing convenience; it becomes a mandatory architectural capability. It is the enforcement mechanism that turns intent into an invariant. In this model, drift is not merely a schema mismatch; it is any divergence between declared system intent and observed system behavior. That divergence may be structural, behavioral, semantic, security-related, or evolutionary. Some examples that we have experienced in our experiments include:
@@ -119,10 +107,6 @@ This enforcement requirement becomes even more critical in an inherently multi-m
 The net effect is a profound shift in governance. Architecture is no longer a design phase artifact; it becomes a continuously enforced runtime invariant. Specifications shift from passive reference material to active control surfaces, with drift detection serving as the feedback signal that keeps the system aligned with the intent.
 
 However, this does not imply a fully autonomous system in which machines unilaterally define correctness. A spec is not merely a mechanical contract; it is a human expression of purpose, risk tolerance, and trade-off. Drift detection can identify that a system has diverged, but it cannot, on its own, decide whether that divergence is acceptable, accidental, or desirable. Some drift represents defects, while other drift represents evolution. At this boundary, where automated enforcement meets interpretive judgment, the role of the human becomes critical again. Not as a passive reviewer of logs after failure, but as an active participant in governing meaning, intent, and controlled change. This is where Human-in-the-Loop becomes not a safety net but a first-class design principle.
-
-
-
-
 
 ## Human-in-the-Loop: Preserving Intent in an Automated Architecture
 

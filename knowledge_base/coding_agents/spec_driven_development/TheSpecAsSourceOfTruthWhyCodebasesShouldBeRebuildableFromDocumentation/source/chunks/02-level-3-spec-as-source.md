@@ -12,10 +12,6 @@ Named example:Netflix UDA treats the domain model as the spec; GraphQL schemas, 
 
 Core tradeoff: Spec-as-source provides near-zero drift risk by construction, but introduces high organizational friction and high debugging complexity because generated code is harder to trace.
 
-
-
-
-
 ### How the Three Rigor Levels Compare
 
 The three levels trade drift risk against organizational friction, and the right entry point depends on which failure mode costs the team more.
@@ -46,10 +42,6 @@ Named examplesStripeNetflix (GraphQL Federation)Netflix (UDA), Uber (design syst
 
 The rigor levels form a progression. Teams that attempt Level 3 without first establishing Level 2's CI gates and contract tests find that their specs become aspirational documents rather than enforced contracts.
 
-
-
-
-
 ### The Adoption Sequence
 
 A practical adoption path moves one service through the levels in sequence:
@@ -68,19 +60,11 @@ Test the rebuild: delete generated code, regenerate from spec, confirm tests pas
 
 Scale to other services once the workflow proves reliable
 
-
-
-
-
 ## What Generation-Grade Specs Actually Contain
 
 A spec that passes the rebuild test contains more than endpoints and request schemas. Generation-grade specs encode business rules with enforcement levels, architectural decisions with rationale, security constraints with CWE mappings, and generation provenance metadata.
 
 The spec-as-source research captures the distinction: the planning phase "encodes constraints that the implementation must respect... Without this context, even a perfect functional spec may yield code that contradicts organizational standards or architectural decisions."
-
-
-
-
 
 ### Documentation-Grade vs. Generation-Grade
 
@@ -99,10 +83,6 @@ Generation metadataNoneModel version, timestamp, rebuild trigger
 Error semanticsHTTP status codes onlyReason codes, retry semantics, business-rule references
 
 Security constraintsImplicit in implementationExplicit, with CWE mappings and enforcement levels
-
-
-
-
 
 ### Example: OpenAPI with Generation-Grade Extensions
 
@@ -170,19 +150,11 @@ x-business-rule-ref:"BR-042, BR-043"
 
 The x-business-rules entries carry both the rule and the rationale inline. The x-architectural-decisions entry links to a specific ADR with its reasoning. The x-validation-note on the path parameter encodes a security constraint (403 vs. 404 to prevent enumeration) that documentation-grade specs leave entirely implicit.
 
-
-
-
-
 ### The Constitution Pattern
 
 Constitutional spec-driven development research introduces a separate constraint layer: a versioned document encoding non-negotiable security requirements with CWE vulnerability mappings. The constitution's constraints and feature-specific logic govern each feature spec.
 
 yaml
-
-
-
-
 
 # constitution.yaml
 
@@ -210,19 +182,11 @@ rationale:"Supports logging, monitoring, and auditability objectives relevant to
 
 This separation enforces security and compliance constraints structurally; individual feature specs no longer carry the burden of remembering to include them.
 
-
-
-
-
 ## Run the Rebuild Test on Your Most Critical Service This Week
 
 The gap between "we have documentation" and "we have a rebuildable spec" is the gap between intent and execution. Every implicit decision not captured in the spec is one that the next AI agent session will make differently.
 
 The right starting point is the one service where an implicit decision has already caused a production incident or confusing agent output. The first spec element to write is the decision rationale for the behavior that is hardest to explain to a fresh agent. That single entry, "cancellation returns 200 on duplicate requests because retry safety matters more than strict idempotency semantics", is the difference between a spec that describes what the code does and one that explains why. Run the rebuild test. The failures are the roadmap.
-
-
-
-
 
 ## Related
 
@@ -236,19 +200,11 @@ The right starting point is the one service where an implicit decision has alrea
 
 Best AI Agent Evaluation Tools for Production Teams (2026)
 
-
-
-
-
 ### Written by
 
 #### Ani Galstian
 
 Ani writes about enterprise-scale AI coding tool evaluation, agentic development security, and the operational patterns that make AI agents reliable in production. His guides cover topics like AGENTS.md context files, spec-as-source-of-truth workflows, and how engineering teams should assess AI coding tools across dimensions like auditability and security compliance
-
-
-
-
 
 ## Related reading
 
@@ -259,10 +215,6 @@ Spec-Driven Development for Brownfield Enterprise Codebases
 Agentic Swarm vs. Spec-Driven Coding: Why AI Coding Agents Fail on Enterprise Codebases
 
 Get Started
-
-
-
-
 
 ## Give your codebase the agents it deserves
 

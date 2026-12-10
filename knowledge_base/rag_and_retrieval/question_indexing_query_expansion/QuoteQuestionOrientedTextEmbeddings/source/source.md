@@ -17,9 +17,6 @@ Topic: rag_and_retrieval
                                                                                  Vectorize.io                                  Virginia Tech
                                                                                     USA                                            USA
 
-
-
-
 arXiv:2502.10976v1 [cs.IR] 16 Feb 2025
                                          ABSTRACT                                                                   results to optimize latency and computation costs in iterative or
                                          We present QuOTE (Question-Oriented Text Embeddings), a novel              repetitive query scenarios.
@@ -67,7 +64,6 @@ arXiv:2502.10976v1 [cs.IR] 16 Feb 2025
                                          caching [8], a strategy to reuse previously retrieved or generated                anced understanding of the content is required. This idea
                                                                                                                 1
                                                                           Andrew Neeser, Kaylen Latimer, Aadyant Khatri, Chris Latimer, and Naren Ramakrishnan
-
 
           holds promise beyond RAG by opening up the possibility                2.4     Distractions vs Noise in RAG
           of question generation as a fundamental indexing strategy.            Cuconasu et al. [5] study the performance of RAG for QA tasks in
@@ -130,7 +126,6 @@ methods may struggle with long-tail queries or datasets containing              
 subtle semantic distinctions.                                                   achieve state-of-the-art performance across diverse NLP tasks.
                                                                            2
 QuOTE: Question-Oriented Text Embeddings
-
 
 Algorithm 1 Building the QuOTE Index (Pseudocode)                           3.2    Embedding
 Require: Corpus C, LLM, VectorDB, NumQuestions                              Instead of storing just the original chunk embedding, we store each
@@ -200,7 +195,6 @@ rank highly, leading to more accurate retrieval.                            dist
                                                                         3
                                                                          Andrew Neeser, Kaylen Latimer, Aadyant Khatri, Chris Latimer, and Naren Ramakrishnan
 
-
 Table 1: Overview of candidate datasets for RAG evaluation. SQuAD, MultiHop-RAG, and Natural Questions are included to
 help evaluate retrieval performance. Other datasets (ELI5, HotpotQA, Frames, TriviaQA) were considered but are excluded
 either because they are geared toward assessing generation quality or for other reasons described.
@@ -236,7 +230,6 @@ either because they are geared toward assessing generation quality or for other 
                      style” queries.                                                                     MultiHop-RAG. Would require extensive chunk-
                                                                                                          ing / ground-truth alignment.
 
-
 4.2    SQuAD                                                                  article as ground truth. We use the following metrics aimed at
 The Stanford Question Answering Dataset (SQuAD) [23] is widely                capturing whether QuOTE can precisely isolate the article along
 recognized as a benchmark for reading comprehension and extrac-               with the correct answer span.
@@ -264,7 +257,6 @@ For Natural Questions (NQ) and SQuAD, each query typically has                  
 a single correct Wikipedia article and a specific paragraph in that                     ing, the query is marked as a failure under this measure.
                                                                           4
 QuOTE: Question-Oriented Text Embeddings
-
 
        • Partial Match Accuracy (Part@k): Because missing one                 advanced prompting yields modest but meaningful improvements
          or more documents can still lead to a partially correct an-          in precisely identifying relevant questions for specific passages.
@@ -334,9 +326,7 @@ the paragraph selection level. These observations suggest that more             
                                                                           5
                                                                        Andrew Neeser, Kaylen Latimer, Aadyant Khatri, Chris Latimer, and Naren Ramakrishnan
 
-
                        Table 2: Prompt templates for Natural Questions (NQ), SQuAD, and MultiHop-RAG.
-
 
      Dataset + Prompt            Prompt Text (Single String)
      NQ and SQuAD (Basic)        "Generate numerous questions to properly capture all the important parts of the text. Separate each
@@ -368,8 +358,6 @@ the paragraph selection level. These observations suggest that more             
                                  instead, use the actual names or entities. Format each question on a single new line as Question? Answer
                                  without any additional separators or spaces around the question mark. Text:\{chunk_text\}"
 
-
-
 Table 3: Key retrieval results across Natural Questions (NQ), SQuAD, and MultiHop-RAG for Naive, Basic, and Complex
 prompting strategies. For NQ and SQuAD, we report Top-1 (𝐶@1) and Top-5 (𝐶@5) Context Accuracy, along with Top-1 (𝑇 @1)
 and Top-5 (𝑇 @5) Title Accuracy. For MultiHop-RAG, we present Full Match at 𝑘 = 5 and 𝑘 = 20 (Full@5, Full@20), and Partial
@@ -381,7 +369,6 @@ Match (Part@5, Part@20). Bolded entries denote the best performance for each met
       Naive       32.92%    89.23%   99.85%   100.00%    82.58%    96.00%     98.70%     99.13%      8.00%       21.50%       29.6%        50.0%
       Basic       34.77%    92.46%   99.85%   100.00%    85.82%    98.16%     99.46%     99.89%      3.00%       16.50%       27.7%        47.5%
       Complex     38.00%    92.15%   99.69%   100.00%    90.26%    98.81%     99.68%     99.78%      8.50%       26.50%       31.7%        54.9%
-
 
      • Diminishing returns. Beyond 10–15 questions, the gains                      • Title Accuracy. By contrast, Title Accuracy climbs above
        in Top-1 Context Accuracy plateau around 74–76%. For                          79% at Top-1 (with 15–20 questions), indicating that ques-
@@ -405,7 +392,6 @@ when 15+ questions are used.                                                    
                                                                         6
 QuOTE: Question-Oriented Text Embeddings
 
-
 Table 4: Performance of Naive vs. QuOTE modes on SQuAD, NQ, and MultiHop-RAG, across five embedding models. Per-row
 bolded entries denote the better value for that metric.
 
@@ -428,7 +414,6 @@ bolded entries denote the better value for that metric.
      sentence-transformers/all-MiniLM-L6-v2
                                                     QuOTE           72.35     97.75    51.19    88.57      5.50       20.00      26.9      47.0
 
-
 Table 5: Performance comparison across different numbers of generated questions on SQuAD, NQ, and MultiHop-RAG datasets.
 Results show Context and Title Accuracy at different k values for SQuAD and NQ, and Full/Partial Match for MultiHop-RAG.
 Bolded entries denote the best performance per metric.
@@ -444,7 +429,6 @@ Bolded entries denote the best performance per metric.
     20 Questions        76.24     93.07    95.73   96.45   35.85      92.31       99.69    100.00       14.00       35.00       34.9      63.8
     30 Questions        76.05     92.18    95.05   95.73   34.00      90.15       99.54     99.69       11.00       30.00       31.5      58.5
     LLM Decides         77.65     93.97    96.30   97.13    38.00     92.15      99.69     100.00       18.00       35.00       41.9       62.7
-
 
        letting the LLM decide (without specifying a question count)                    • In multi-hop scenarios, partial match is also improved by
        yields 18% at 𝑘 = 5 and 35% at 𝑘 = 20.                                            question generation, indicating that the system at least
@@ -468,7 +452,6 @@ tions) yield noticeable improvements over a naive approach.                     
        (NQ, SQuAD) and multi-hop (RAG) settings.                                 transformations), HyDE, and QuOTE on all three benchmarks.
                                                                             7
                                                                         Andrew Neeser, Kaylen Latimer, Aadyant Khatri, Chris Latimer, and Naren Ramakrishnan
-
 
 For SQuAD and NQ we showcase Top-1 Context Accuracy and                      of the model size—helps QuOTE hone in on the correct article. Once
 for MultiHop-RAG (multi-hop), because queries need multiple                  we allow for more retrieved chunks (Top-10 or Top-20), nearly all
@@ -532,19 +515,16 @@ above 98%, indicating that the question generation step—regardless           A
                                                                          8
 QuOTE: Question-Oriented Text Embeddings
 
-
 Table 6: Comparison of Naive, HyDE, and QuOTE across three QA tasks. The fastest (lowest time) and most accurate (highest
 accuracy) entries in each column are bolded. In SQuAD, Naive is fastest while QuOTE achieves the highest accuracy; for NQ, Naive
 runs fastest while HyDE slightly outperforms the others in accuracy; and in MultiHop-RAG, Naive remains fastest, whereas
 QuOTE attains the highest full-match rates.
-
 
                                      SQuAD                                   NQ                              MultiHop-RAG
        Approach Time(s)           ms/q      C@1       C@5    Time(s)     ms/q     C@1     C@5     Time(s)    ms/q    Full@5 Full@20
        Naive           99.97 108.31 79.31% 95.88% 198.96 187.34 32.92% 89.23%      3.10    15.14                      7.00%     23.00%
        HyDE           1176.20 1274.32 76.60% 92.63% 2707.56 2549.49 33.23% 90.46% 1155.80 4157.83                     6.00%     23.50%
        QuOTE           130.56 141.46 90.03% 98.48% 388.38 365.71 38.00% 92.15% 926.41 100.75                          8.00%     29.00%
-
 
 Table 7: Comparison of retrieval approaches. Index=time to
 build database (seconds), Query=time to process all queries
@@ -555,7 +535,6 @@ racy, T@1=Title accuracy. Bold indicates best per column.
      Naive       10.36     99.97      108.31       79.31%   96.64%
      HyDE       10.14     1176.20     1274.32      76.60%   94.58%
      QuOTE      170.32     130.56      141.46      90.03%   98.37%
-
 
 Table 8: Comparison of different models on a SQuAD subset.
 We report Context Accuracy (C@k) and Title Accuracy (T@k)
@@ -591,7 +570,6 @@ reflecting its simpler context structure. The improvements start             ing
 at about 6% for a small number of contexts and reach peaks of                egy, possibly with an LLM fine-tuning approach, that adapts over
                                                                          9
                                                                                          Andrew Neeser, Kaylen Latimer, Aadyant Khatri, Chris Latimer, and Naren Ramakrishnan
-
 
 time. Specifically, we could monitor user queries and their corre-                             [18] Alexandria Leto, Cecilia Aguerrebere, Ishwar Bhati, Ted Willke, Mariano Tepper,
 sponding feedback (e.g., whether the user found the retrieved con-                                  and Vy Ai Vo. 2024. Toward Optimal Search and Retrieval for RAG. arXiv preprint
@@ -672,4 +650,3 @@ REFERENCES                                                                      
      Lee, et al. 2019. Natural questions: a benchmark for question answering research.
      Transactions of the Association for Computational Linguistics 7 (2019), 453–466.
                                                                                           10
-

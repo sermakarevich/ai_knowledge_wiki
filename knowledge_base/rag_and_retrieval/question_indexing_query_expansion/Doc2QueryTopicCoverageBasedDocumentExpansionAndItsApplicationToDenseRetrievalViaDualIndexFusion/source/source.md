@@ -17,9 +17,6 @@ Topic: rag_and_retrieval
                                                                         ma@iis.sinica.edu.tw                                      pjcheng@csie.ntu.edu.tw
                                                                          Academia Sinica                                         National Taiwan University
 
-
-
-
 arXiv:2510.09557v2 [cs.IR] 13 Oct 2025
                                                                           Taipei, Taiwan                                               Taipei, Taiwan
 
@@ -68,7 +65,6 @@ arXiv:2510.09557v2 [cs.IR] 13 Oct 2025
                                                                                                                   for grounding—and prompt an LLM to generate multiple queries in
                                          ∗ Both authors contributed equally to this research.                     a single pass that collectively span all topics while incorporating
                                                                                                                                                        Kuo et al.
-
 
    Document (Topic1: UK Student Loan, Topic2: Debt & Invest-                                query appending [51], our Dual-Index Fusion isolates and
    ment Strategy, Topic3: Asset Disposal)                                                   fuses query/text embeddings, boosting both precision and
@@ -139,7 +135,6 @@ contributions are as follows:                                                   
           retrieval performance caused by noise injected by direct                  human-like, contextually relevant text without costly task-specific
 Doc2Query++: Topic-Coverage based Document Expansion and its Application to Dense Retrieval via Dual-Index Fusion
 
-
 training. Early methods like InPars [5] prompt models with docu-                              query embeddings, aggregating signals via max-pooling,
 ments to create relevant queries for unsupervised IR datasets, while                          and fusing scores with a tunable weight.
 Promptagator [14] uses few-shot learning with document-query                          An overview of this pipeline is illustrated in Figure 1, providing a
@@ -205,8 +200,6 @@ plementation:                                                                   
         ing separate indices for original document embeddings and                     1We use the sent_tokenize function from NLTK [3].
                                                                                                                                                                                               Kuo et al.
 
-
-
                              scam, shady, faking,
                                illegal, jailed, …
                                                                                                        Scams and Frauds
@@ -247,12 +240,9 @@ plementation:                                                                   
                                             query                                           queries
        Dual-Index Fusion
 
-
-
 Figure 1: Overview of the Doc2Query++ framework. The model infers latent topics via BERTopic, extracts topic- and document-
 level keywords, and uses them to guide LLM-based query generation. Generated queries are appended for sparse retrieval and
 fused through Dual-Index Fusion for dense retrieval.
-
 
 we adopt BERTopic’s default settings (𝑀 = 10, 𝐿 = 3), which yield                                                thematic novelty, while 𝐾𝑑doc emphasize salient in-text n-grams re-
 robust and coherent results.                                                                                     flecting the document’s specific content. Inspired by Lin et al.’s
@@ -301,7 +291,6 @@ yielding our document-level keywords 𝐾𝑑doc . Next, let 𝐾𝑑         an
                             topic
 𝑑, respectively. Here, 𝐾𝑑           provides “new-term” signals for broader                                      to distribute queries across topics while weaving in keywords (see
 Doc2Query++: Topic-Coverage based Document Expansion and its Application to Dense Retrieval via Dual-Index Fusion
-
 
 Appendix A.3 for the full prompt). To balance generation efficiency                            Since multiple queries may be retrieved from the same
 with coverage control, we generate queries in batches of size 𝑏 = 3                            document, we aggregate their relevance using max-pooling:
@@ -367,7 +356,6 @@ back to its source document 𝑑. At retrieval time, given a user query         
                        𝑆𝑞 (𝑑, 𝑗) = sim v𝑄 , u 𝑗 .                                     strong zero-shot performance on BEIR. We encode passages with
                                                                                                                                                                                  Kuo et al.
 
-
                                             NFCorpus                       SCIDOCS                       FiQA-2018                       Arguana                       Scifact
  Retrieval   Method                MAP       N@10      R@100      MAP      N@10      R@100      MAP       N@10      R@100       MAP      N@10      R@100      MAP      N@10      R@100
              BM25                  0.1489     0.3223    0.2438    0.0977    0.1430    0.3433    0.2038     0.2466     0.5523    0.2381    0.3437    0.9450    0.6384    0.6776     0.9198
@@ -387,8 +375,6 @@ back to its source document 𝑑. At retrieval time, given a user query         
 Table 2: Retrieval performance of different document expansion methods on NFCorpus, SCIDOCS, FiQA-2018, Arguana, and
 Scifact for both sparse (BM25) and Dual-Index Fusion dense (Contriever) retrieval. Best results are shown in bold, and second-
 best are underlined.
-
-
 
 the facebook/contriever-msmarco checkpoint and index embed-                                    derive topics/keywords via BERTopic/KeyBERT, and manually craft
 dings in FAISS [17] for inner-product search. To mitigate noise from                           queries to illustrate topic coverage.
@@ -432,7 +418,6 @@ pus, SPECTER [11] for SCIDOCS, all-mpnet-v2 [42] for Scifact and                
 Arguana, and Fin-MPNET [36] for FiQA-2018. For few-shot prompt-                                semantics with the target dataset’s characteristics, a benefit that is
 ing in Doc2Query++, we sample 6 held-out examples per dataset,                                 not that critical in the less-sensitive sparse setting.
 Doc2Query++: Topic-Coverage based Document Expansion and its Application to Dense Retrieval via Dual-Index Fusion
-
 
                          F                 F+K             Doc2Query++
   Dataset
@@ -496,7 +481,6 @@ matches without precision loss. In sparse retrieval, however, cor-              
 relations weaken or turn negative. We attribute this to BM25’s                        LLM selection successfully synthesizes these complementary
                                                                                                                                                                            Kuo et al.
 
-
              No Expansion       Append        Dual-Index       Gain (%)                  0.30                               Doc2Query nDCG@10
  Dataset                                                                                                                    Doc2Query Recall@100                           0.60
              N@10 R@100 N@10 R@100 N@10 R@100 N@10 R@100                                                                    Ours (30 q): nDCG@10=0.2972, Recall@100=0.6197
@@ -521,7 +505,6 @@ is computed as values of Dual-Index - Second Best)/Second                       
 Best in percentage.                                                                      0.23
                                                                                                 0 30 50   100         200         300         400          500       600
                                                                                                                 Number of Generated Queries per Document
-
 
                                                                            Figure 3: Retrieval performance (nDCG@10 and Recall@100)
 strengths, generating a balanced final keyword set that establishes
@@ -585,7 +568,6 @@ tigate this, we designed an experiment using the FiQA-2018 dataset         itera
 under sparse retrieval, scaling the number of Doc2Query-generated          Also, extending these ideas to multilingual and cross-modal set-
 queries per document from 0 up to 600 (e.g., 30, 50, 100, 200, etc.).      tings further offers a compelling test of Doc2Query++’s generality,
 Doc2Query++: Topic-Coverage based Document Expansion and its Application to Dense Retrieval via Dual-Index Fusion
-
 
 pushing toward a generation framework that is not only effective                         [23] Maarten Grootendorst. 2020. KeyBERT: Minimal keyword extraction with BERT.
 but also adaptive and interpretable across retrieval paradigms.                               doi:10.5281/zenodo.4461265
@@ -667,7 +649,6 @@ References                                                                      
      arXiv:2407.21783 (2024).                                                                 407–414.
                                                                                                                                                                                                                                                                   Kuo et al.
 
-
 [48] Nandan Thakur, Nils Reimers, Andreas Rücklé, Abhishek Srivastava, and Iryna                                                                                                       A.1   Prompt for Topic Name Refinement
      Gurevych. 2021. Beir: A heterogenous benchmark for zero-shot evaluation of
      information retrieval models. arXiv preprint arXiv:2104.08663 (2021).                                                                                                               Few-shot Template for Natural Language Topic Name Gen-
@@ -698,9 +679,6 @@ References                                                                      
                                                                                                          0.40                                                                            ...
               0.16
 
-
-
-
     nDCG@10                                                                                 Recall@100
                                                                                                          0.38
               0.15                                                                                                                                                                       Your Task
@@ -730,7 +708,6 @@ References                                                                      
               0.34
 
                                                                                                          0.64
-
 
                                                                                             Recall@100
               0.32
@@ -763,8 +740,6 @@ across different document expansion methods.                                    
                                                                                                                                                                                          words]
                                                                                                                                                                                          Final Keywords:
 
-
-
                                                                                                                                                                                        A.3   Prompt for Topic-Coverage Multi-Query
 A               Full Prompts for Query Generation                                                                                                                                            Generation
                                                                                                                                                                                          Few-shot Template for Multi-Query Generation from Doc-
@@ -782,8 +757,6 @@ Multi-Query Generation (described in Section 3.3).2                             
 refinement and topic-coverage multi-query generation in the anonymous github.                                                                                                            ting in at a lower price. Buy low, sell high. Don’t lose money. These are
 https://anonymous.4open.science/r/doc2queryPlusPlus-41BB/
 Doc2Query++: Topic-Coverage based Document Expansion and its Application to Dense Retrieval via Dual-Index Fusion
-
-
 
      common mantras for long term investment mentality. 5-8 years is plenty
      of time – I’d call it medium-term. As you get closer to your goals (2-3 years
@@ -818,7 +791,6 @@ https://anonymous.4open.science/r/doc2queryPlusPlus-41BB/
      Example 6
      ...
 
-
      Your Task:
      Now generate 3 relevant queries for this passage that collectively cover
      specified topics by using given keywords:
@@ -826,4 +798,3 @@ https://anonymous.4open.science/r/doc2queryPlusPlus-41BB/
      Topics: <topics 𝑇𝑑 >
      Keywords: <keywords 𝐾𝑑 >
      Queries:
-

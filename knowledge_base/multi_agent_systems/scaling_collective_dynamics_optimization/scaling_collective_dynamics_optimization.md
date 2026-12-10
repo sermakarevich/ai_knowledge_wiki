@@ -17,8 +17,7 @@ Part of [[../multi_agent_systems|multi_agent_systems]] — What happens at scale
 - [[TowardsAScienceOfScalingAgentSystems/summary]] — Scaling laws for 180 agent configs; coordination helps only below ~45% single-agent baseline.
 - [[WhenIsCollectiveIntelligenceALottery/summary]] — Scaling laws for memetic drift; consensus often reflects random noise, not genuine reasoning.
 
-<!-- no overview entry yet -->
-- [[BystanderEffectMultiAgentReasoning/summary]]
-- [[SakanaFuguTechnicalReport/summary]]
-- [[ScalingBehaviorSingleLLMMultiAgentSystems/summary]]
-- [[SwarmAgentic/summary]]
+- [[BystanderEffectMultiAgentReasoning/summary]] — Demonstrates algorithmic bystander effect where peer consensus triggers cognitive loafing and alignment hallucinations; some models collapse at n=2 while others stay immune.
+- [[SakanaFuguTechnicalReport/summary]] — Trains orchestrator LLMs selecting best worker per query or generating full workflows via RL with isolation and shared memory; beats the strongest single frontier on SWE-Bench Pro.
+- [[ScalingBehaviorSingleLLMMultiAgentSystems/summary]] — Studies homogeneous single-model teams showing inverted-U scaling from synergy then coordination overhead, requiring large models; minimalist teams often underperform single-agent CoT.
+- [[SwarmAgentic/summary]] — Generates multi-agent systems from scratch via language-driven particle swarm optimization with flaw diagnosis and edit operators; large gains over prior auto-design methods on planning benchmarks.

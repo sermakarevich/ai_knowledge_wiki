@@ -17,9 +17,6 @@ Topic: skills_and_context_engineering
                                          Abstract                                                                       design choice is not which retriever to train but which surface to
                                          A production agent harness must discover and rank, from a grow-                expose each skill on?
 
-
-
-
 arXiv:2608.20389v1 [cs.AI] 30 Jun 2026
                                          ing library of skills, the one most appropriate for a user’s task.                We use retrieval in the broad sense of selection among candidates.
                                          At small scale this selection happens in context: the LLM planner              At our scale (13 skills exposed in the system prompt) there is no
@@ -71,7 +68,6 @@ arXiv:2608.20389v1 [cs.AI] 30 Jun 2026
 
                                                                                                                     1
 AgentSearch ’26, July 24, 2026, Melbourne, Australia                                                                                              Kevin Dela Rosa
-
 
 • A six-task selection ablation (Section 5) measuring how exposure                                     User: “meeting breakdown for X.mp4”
    surface affects in-context selection accuracy, latency, and tool-call
@@ -149,7 +145,6 @@ context budget on workflows that fire only a small subset.                      
 Representation Affects Retrieval:
 A Case Study of Skill Discovery and Routing in a Multimodal Agent Harness                                                   AgentSearch ’26, July 24, 2026, Melbourne, Australia
 
-
 4    Catalogue                                                                             Two production skills sit outside the Table 1 taxonomy: yt-dlp (a
 Table 1 lists the twelve skills currently shipped with the harness,                        utility skill omitted as it doesn’t fit either category) is included in the
 classified along the tool / workflow distinction. The autoload col-                        ablation under each condition’s loading rule, while a Cloudglue SDK
@@ -216,7 +211,6 @@ set:                                                                            
                                                                                        3
 AgentSearch ’26, July 24, 2026, Melbourne, Australia                                                                                  Kevin Dela Rosa
 
-
 Table 3: Tool selection per fixture task. ✓/✗ indicates                       multimodal routing studies [4]. The autoload knob is a static, design-
 whether the agent invoked the gold skill; the canonical                       time signal — tractable at the dozens-of-skills scale we operate in; at
 deliverable was produced in every ✓ cell and in no ✗ cell.                    thousands-of-skills scale, learned retrieval-based routing becomes
@@ -281,7 +275,6 @@ percentage-point routing-accuracy drop [13], complementing prior              me
 Representation Affects Retrieval:
 A Case Study of Skill Discovery and Routing in a Multimodal Agent Harness                                                    AgentSearch ’26, July 24, 2026, Melbourne, Australia
 
-
     Scaling future work. Three extensions would strengthen the                                   Analysis. In Proceedings of the 2nd Workshop on Agentic AI for Enterprise: Emerging
 present case study without changing its scope. First, does the lexical-                          Applications and Real-world Challenges (KDD AAE). Toronto, ON, Canada.
                                                                                              [6] Xiangyi Li, Wenbo Chen, Yimin Liu, Shenghan Zheng, Xiaokun Chen, Yifeng
@@ -314,8 +307,4 @@ References                                                                      
  [5] Kevin Dela Rosa, Amy Xiao, and Matt Pua. 2025. VideoMCP: MCP-Enabled Video                  SkillRouter: Skill Routing for LLM Agents at Scale. arXiv preprint arXiv:2603.22455
      Intelligence for Multimodal Agent Reasoning and Enterprise Video Collection                 (2026).
 
-
-
-
                                                                                         5
-

@@ -209,12 +209,9 @@ The AG-UI report-agent demo streams agent events to an AG-UI client while the ag
 git clone https://github.com/trpc-group/trpc-agent-go.git
 cd trpc-agent-go
 
-
 # 2. Configure your LLM
 export OPENAI_API_KEY="your-api-key-here"
 export OPENAI_BASE_URL="your-base-url-here"  # Optional
-
-
 
 # 3. Run your first agent!
 cd examples/runner

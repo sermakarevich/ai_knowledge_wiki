@@ -18,8 +18,6 @@ Commit: a1a854690a9f82f1d2862c01fe9fc80217f708e7
   </a>
 </p>
 
-
-
 ![Hermes + Home Assistant Logo](logo.png)
 
 Connect **Hermes Agent** to **Home Assistant** so Hermes can understand your home, call HA services, and optionally run a wake-word → STT → LLM → TTS voice loop.
@@ -386,4 +384,3 @@ exclude = ["addon*", "custom_components*", "skills*", "tests*"]
 - scripts/ (dir, 1 files, ~218 lines)
 - skills/ (dir, 1 files, ~45 lines)
 - tests/ (dir, 7 files, ~2564 lines)
-

@@ -16,9 +16,8 @@ Part of [[../voice_agents|voice_agents]] — What to build on: orchestration run
 - [[VoxForge/summary]] — Technical Analysis: Brohammad/VoxForge
 - [[Voxray/summary]] — Technical Analysis: Voxray-AI/Voxray
 
-<!-- no overview entry yet -->
-- [[InworldAi/summary]]
-- [[ITestedEveryAIPhoneCallerPlatform2026/summary]]
-- [[StreamcoreServer/summary]]
-- [[Talkio/summary]]
-- [[VuiNano2/summary]]
+- [[InworldAi/summary]] — Catalogs a voice platform's APIs as machine-readable specs with tiered review, containing no runnable software.
+- [[ITestedEveryAIPhoneCallerPlatform2026/summary]] — Benchmarks seven phone platforms on the same script and voice, ranking the fastest at under 2s and finding costs cluster around 8-13 cents per minute.
+- [[StreamcoreServer/summary]] — Ships a single binary owning the WebRTC media path with adaptive VAD, barge-in, and streaming TTS separated from agent logic.
+- [[Talkio/summary]] — Provides a provider-agnostic orchestration library coordinating BYO speech, language, and voice models via actor-based state machines with dual-path interruption.
+- [[VuiNano2/summary]] — Ships a locally runnable streaming voice assistant around a compact TTS model with dialogue-conditioned prosody, WebRTC turn-taking, and speculative prefill.

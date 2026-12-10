@@ -10,8 +10,6 @@ Retrieval-augmented generation, chunking strategies, document segmentation, know
 - [[question_indexing_query_expansion/question_indexing_query_expansion]] — Closing the question-to-index gap: doc2query, HyDE/HyPE/QuOTE, atomic questions, and query expansion. (9 papers)
 - [[retrieval_models/retrieval_models]] — The retriever itself: late interaction, direct-corpus search, theory of embeddings, and structured retrieval. (9 papers)
 
-
-
 See also: [[../graph_rag/graph_rag|GraphRAG]] — graph-based RAG has its own category, including the curated top-10 materials collection.
 
 ## Research

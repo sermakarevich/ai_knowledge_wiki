@@ -16,9 +16,6 @@ Topic: rag_and_retrieval
                                                                     2
                                                                       {first}.{last}@glasgow.ac.uk
 
-
-
-
 arXiv:2301.03266v3 [cs.IR] 27 Feb 2023
                                                  Abstract. Doc2Query — the process of expanding the content of a
                                                  document before indexing using a sequence-to-sequence model — has
@@ -33,7 +30,6 @@ arXiv:2301.03266v3 [cs.IR] 27 Feb 2023
                                                  up to 16%, while simultaneously reducing mean query execution time by
                                                  23% and cutting the index size by 33%. We release the code, data, and
                                                  a live demonstration to facilitate reproduction and further exploration.1
-
 
                                          1     Introduction
                                          Neural network models, particularly those based on contextualised language
@@ -72,8 +68,6 @@ Fig. 1. Example passage from MS MARCO and generated queries using the T5
 Doc2Query model. The relevance of each query to the passage is scored by the au-
 thors on a scale of 0–3 using the TREC Deep Learning passage relevance criteria.
 
-
-
     Based on this observation, we hypothesise that retrieval performance of
 Doc2Query would improve if hallucinated queries were removed. In this paper, we
 conduct experiments where we apply a new filtering phase that aims to remove
@@ -95,7 +89,6 @@ tational cost when indexing. To facilitate last-metre, last-mile, and complete
 reproduction efforts [36], we release the code, indices, and filtering scores.1 In
 summary, we contribute a technique to improve the effectiveness and efficiency
 of Doc2Query by filtering out queries that do not reflect the original passage.
-
 
 2    Related Work
 
@@ -132,7 +125,6 @@ also prone to hallucination,2 the bag-of-words nature of MLM expansion means
 that individual expansion tokens may not have sufficient context to apply fil-
 tering effectively. We therefore focus only on sequence-style expansion and leave
 the exploration of MLM expansion for future work.
-
 
 3    Doc2Query--
 Doc2Query-- consists of two phases: a generation phrase and a filtering phase.
@@ -229,8 +221,6 @@ marked with † are taken from the corresponding submissions to the public leade
     w/ MonoT5 Filter (40%)   *0.311 *0.298                - 0.665 0.609        28    1.04
     w/ TCT Filter (50%)      *0.293 *0.283                - 0.642 0.588        28    1.05
 
-
-
 5      Results
 
 We first explore RQ1: whether relevance filtering can improve the retrieval of
@@ -263,7 +253,6 @@ scoring. The second is our overall best-performing setting, using the ELECTRA fi
 at n = 80 generated queries.
 6              Gospodinov et al.
 
-
                                         30%       40%
             0.325                                         50%
                                                                 60%
@@ -287,8 +276,6 @@ Fig. 2. Effectiveness (RR@10) on the Dev set, compared with the total number of
 indexed tokens. The generation phase is shown in dotted black (at various values of
 n), and the ELECTRA filtering phase is shown in solid blue (at various values of p).
 
-
-
 filter), this amounts to a 33% reduction in index size (1.41 GB down to 0.95 GB).
 Naturally, such a reduction has an impact on query processing time as well; it
 yields a 23% reduction in mean response time (30ms down to 23ms).
@@ -301,7 +288,6 @@ locate the time spent filtering to generating additional queries for each passag
 For instance, the 15 hours spent scoring n = 5 queries could instead be spent
 generating 6 more queries per passage (for a total of n = 11). We find that when
 comparing against an unfiltered n that closely approximates the total time when
-
 
 Table 2. Retrieval effectiveness comparison for comparable indexing computational
 budgets (in hours of GPU time). Values of n without a filter are chosen to best approx-
@@ -337,7 +323,6 @@ compute budget), Doc2Query-- is also preferable to Doc2Query.
 ness at lower query-time costs, even when controlling for the additional compute
 required at index time.
 
-
 6    Conclusions
 
 This work demonstrated that there are untapped advantages in generating natural-
@@ -354,13 +339,11 @@ are potentially affected by hallucinated content. Furthermore, future work could
 explore approaches for relevance filtering over masked language modelling ex-
 pansion [19], rather than sequence-to-sequence expansion.
 
-
 Acknowledgements
 
 Sean MacAvaney and Craig Macdonald acknowledge EPSRC grant EP/R018634/1:
 Closed-Loop Data Science for Complex, Computationally- & Data-Intensive An-
 alytics.
-
 
 References
  1. Amati, G., Van Rijsbergen, C.J.: Probabilistic models of information retrieval
@@ -456,4 +439,3 @@ References
     sparse transformer matching retrieval. arXiv abs/2009.13013 (2020)
 40. Zhuang, S., Zuccon, G.: TILDE: Term independent likelihood model for passage
     re-ranking. In: Proceedings of SIGIR (2021)
-

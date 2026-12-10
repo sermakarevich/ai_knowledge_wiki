@@ -85,7 +85,6 @@ If DuplexSLA is useful in your research, please consider giving the repository a
 
 This project is released under the [MIT License](LICENSE).
 
-
 ## Top-level layout
 
 - .gitignore (~57 lines)
@@ -93,4 +92,3 @@ This project is released under the [MIT License](LICENSE).
 - DuplexSLA.pdf (~0 lines)
 - LICENSE (~21 lines)
 - README.md (~73 lines)
-

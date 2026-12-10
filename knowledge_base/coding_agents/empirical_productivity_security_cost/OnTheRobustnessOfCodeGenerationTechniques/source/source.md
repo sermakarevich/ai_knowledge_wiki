@@ -14,14 +14,9 @@ Topic: coding_agents
                                                               ∗ SEART @ Software Institute, Università della Svizzera italiana (USI), Switzerland
                                                                                              † University of Molise, Italy
 
-
-
                                            Abstract—Software engineering research has always being               Intuitively, the ability of the developer to provide “proper” in-
                                         concerned with the improvement of code completion approaches,         puts to the model will become central to boost the effectiveness
                                         which suggest the next tokens a developer will likely type while      of its recommendations. In the concrete example of GitHub
-
-
-
 
 arXiv:2302.00438v1 [cs.SE] 1 Feb 2023
                                         coding. The release of GitHub Copilot constitutes a big step
@@ -299,9 +294,6 @@ between the two descriptions.                                      output of our
 
             652 644
 
-
-
-
                          112 122
                                    96   99
 
@@ -311,9 +303,7 @@ between the two descriptions.                                      output of our
 
                        Unit Test Results                                  CodeBLEU                           Levenshtein Distance on Code
 
-
                      Fig. 2. Results achieved by Copilot when considering the Full context code representation on paraphrasesmanual .
-
 
                      III. R ESULTS D ISCUSSION                     These findings suggest that the two paraphrasing techniques
                                                                  can be adopted as testing tools to assess the robustness of
@@ -360,9 +350,6 @@ the latter obtains ∼87% of correctly generated paraphrases.                   
               479
                     463
 
-
-
-
                             88   92        87
                                       73
 
@@ -380,22 +367,16 @@ the latter obtains ∼87% of correctly generated paraphrases.                   
               509
                     495
 
-
-
-
                                  87        83
                             77        77
 
                                                 25   23
-
 
                FAIL          PASS     ERROR     EMPTY      ALL         FAIL          PASS                     ALL             FAIL             PASS
 
                           Unit Test Results                         CodeBLEU                            Levenshtein Distance on Code
 
        Fig. 3. Results achieved by Copilot when considering the Full context code representation on paraphrasesPEGASUS and paraphrasesTP .
-
-
 
   Also, as we will discuss, the quality of Copilot’s recom-                      Only ∼13% of instances (112 and 122 depending on the
 mendations is very similar when using the original and the                    used description) resulted in test-passing methods. While such
@@ -572,13 +553,9 @@ c                                                                  c            
 e                                                                  e                                                                 e
               Description                        Code                           Description                         Code                        Description                         Code
 
-
-
 Fig. 6. Levenshtein distance between the original description and (i) the manually paraphrased descriptions (left part) and (ii) the descriptions automatically
 paraphrased by PEGASUS (middle part) and Translate Pivoting (right). Similarly, we report the Levenshtein distance between the method recommended using
 the original description and the three paraphrases. The latter is only computed for recommendations in which the obtained output differs.
-
-
 
    Those are open-source projects from GitHub, and it is likely                                       A. Empirical Studies on Code Recommenders
 that at least some of them have been used for training Copilot
@@ -825,4 +802,3 @@ Research Council (ERC) under the European Union’s Horizon                     
      next method,” in 43rd IEEE/ACM International Conference on Software
      Engineering, ICSE 2021, Madrid, Spain, 22-30 May 2021. IEEE, 2021,
      pp. 138–149.
-

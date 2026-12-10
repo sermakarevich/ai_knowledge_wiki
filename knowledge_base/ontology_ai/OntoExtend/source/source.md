@@ -8,9 +8,6 @@ Topic: ontology_ai
 
                                          April 2026
 
-
-
-
                                                        OntoExtend: A Framework for
                                                       Requirement-driven and Scalable
                                                       Ontology Extension with LLMs
@@ -19,16 +16,11 @@ Topic: ontology_ai
                                                          Eva BLOMQVIST a Andrea Giovanni NUZZOLESE d
                                                                      a Linköping University, Sweden
 
-
-
-
 arXiv:2607.17963v1 [cs.AI] 20 Jul 2026
                                                                       b University of Bologna, Italy
                                                                             c Bosch, Germany
                                                                             d ISTC-CNR, Italy
                                                             * These authors contributed equally to this work.
-
-
 
                                                       Abstract. Ontology extension refers to the process of enriching an existing ontol-
                                                       ogy in response to emerging requirements, making it more complete. This task is a
@@ -49,9 +41,6 @@ arXiv:2607.17963v1 [cs.AI] 20 Jul 2026
                                                       Keywords. Ontology extension, Ontology generation, Ontology engineering,
                                                       Large Language Models
 
-
-
-
                                          1. Introduction
 
                                          In recent years, Large Language Models (LLMs) have been increasingly integrated into
@@ -63,14 +52,10 @@ arXiv:2607.17963v1 [cs.AI] 20 Jul 2026
                                          reusing ontology elements while modelling additional requirements provided in the form
 July 2026
 
-
-
-
 Figure 1. Overview of Ontoextend: 1) The Ontology Retriever extracts the relevant ontology elements of the
 input ontologies given a new competency question. 2) The Ontology Extender uses the retrieved ontology
 elements together with the competency question to prompt an LLM to generate missing ontology fragments.
 3) The Ontology Integrator integrates the fragments into the extended ontologies.
-
 
 of competency questions (CQs), i.e. natural language questions outlining and constrain-
 ing the scope of an ontology. This task, which we call ontology extension, poses several
@@ -106,7 +91,6 @@ To answer these questions, we propose the following contributions:
 are available at https://github.com/dersuchendee/OntoExtend
 July 2026
 
-
      2. Experiments comparing retrieval and prompting strategies to identify effective
         configurations for LLM-based ontology extension on two domain-specific, real-
         world case studies, demonstrating the approach’s applicability across different
@@ -119,7 +103,6 @@ Section 3 describes OntoExtend; Section 4 describes the experimental setup; Sect
 shows the evaluation, and Section 6 reports the experimental results. Finally, Section 7
 discusses the evaluation metrics, the impact and extensibility of the benchmark, and Sec-
 tion 8 concludes the paper and outlines future research directions.
-
 
 2. Related Work
 
@@ -202,9 +185,6 @@ dence of scalability (Scal.). Symbols: Y = yes, P = partial, N = not reported.
            assistant
       Ours OntoExtend                  Y      Y         Y     Y          Y          Y     Y       Y        Y        Y
 
-
-
-
      These works reveal that current LLM-based ontology extension is predominantly
 semi-automatic enrichment of existing inputs with a bias toward taxonomic growth, fac-
 ing recurring constraints around reproducibility, reliance on interactive tools, limited sup-
@@ -220,9 +200,6 @@ for ontology engineering [16,24,25,27]. These works reinforce the usefulness of 
 support throughout the ontology lifecycle, but they do not yet address retrieval-aware,
 requirement-driven extension of a mature input ontology.
 July 2026
-
-
-
 
                         Figure 2. Example of the element to be embedded.
 
@@ -269,7 +246,6 @@ that the subsequent generation is tightly anchored in the terminology and modell
 terns of the reference ontologies. Moreover, it is the key for promoting reuse of existing
 ontology elements.
 July 2026
-
 
 3.2. Ontology Extender
 
@@ -321,7 +297,6 @@ sequent CQs, promoting cross-fragment consistency. However, this was disabled in
 evaluation so that each CQ fragment could be assessed independently.
 July 2026
 
-
 4. Experimental setup
 
 In this section, we describe the experimental setup, including the dataset we created,
@@ -360,7 +335,6 @@ tokenizer), see Table 2.
                EU-project — part 4        6 000          228               54
                Industry use case         22 000          979              134
 
-
 Parameter and configuration tuning
     We ran the experiment on a separate subset to find out the best embedding model
 and parameter configuration to test on the main experiment, along with the best prompt
@@ -370,7 +344,6 @@ Best retrieval configuration
 experiment to choose the embedding model and text configuration before the main study
   2 https://cordis.europa.eu/project/id/101058682
 July 2026
-
 
 to find a good set of parameters and embedders. Basing on the results of previous research
 [14,25], we compared three OpenAI embedding models: text-embedding-3-small,
@@ -403,7 +376,6 @@ and how to separate axioms in the raw text.
             text-embedding-3-large         Newline, without Comments          0.20    0.54
             text-embedding-ada-002         Pipe, with Comments                0.23    0.63
 
-
 Best prompt and LLM extender
      For the LLMs, we selected o1-preview, reported as the best-performing model
 in previous work [16], and GPT-5, the latest LLM from OpenAI. We did not select
@@ -421,7 +393,6 @@ wording, constraints accordingly.
      The final prompt comprises (i) a general template that specifies the task and required
 output format, (ii) a section into which the Ontology Retriever’s elements are inserted,
 July 2026
-
 
 (iii) a placeholder for the given CQ, and (iv) a directive that indicates the expected mod-
 elling formalism. The framework populates all components automatically, while the style
@@ -472,9 +443,6 @@ such as one containing issues in the generated code. A rating of 3 is assigned w
   3 https://rdflib.readthedocs.io/en/stable/
 July 2026
 
-
-
-
 Figure 3. Evaluation workflow: input ontologies, the generated fragments, and the extended ontologies are fed
 to different evaluation metrics to create the final report.
 
@@ -491,7 +459,6 @@ modification. A rating of 3 reflects the need for moderate changes, with approxi
 are required, typically affecting around 1–10% of the fragment. A rating of 5 indicates
 that the generated fragment, in combination with the input ontology, is complete and
 correct.
-
 
 5. Evaluation
 
@@ -517,7 +484,6 @@ disagreement is resolved through discussion. This adjudication process follows t
 general workflow as in the work by [14].
 July 2026
 
-
 Superfluous elements. After CQ verification, the same pair of engineers inspects the
 integrated file to identify and count superfluous elements introduced by the generated
 extension by comparing the number of superfluous elements before and after adding
@@ -539,7 +505,6 @@ Participants were free to use any tools they preferred to visualise the ontology
      After data collection, we computed the mean correctness and completeness metrics
 from the surveys. We also computed the Fleiss weighted observed agreement Po [20] to
 quantify the inter-annotator agreement among our evaluators.
-
 
 6. Results
 In this section, we present the results of our experimental setup according to the evalua-
@@ -577,7 +542,6 @@ fluous elements) evaluation for the EU-Project and the Industry ontologies, all 
   EU-Project           13 (7,6)        100% (100%, 100%)           0% (0%,0%)           2% (3.8%,0%)
   Industry           141(70,71)        100% (100%,100%)           2.5% (5%,0%)           0% (0%,0%)
 
-
 Table 5. Survey results on evaluating ontology extension fragments for the EU-Project and industry ontolo-
 gies. The ratings are between 1 and 5 (see section 4.1)
 
@@ -589,7 +553,6 @@ gies. The ratings are between 1 and 5 (see section 4.1)
                o1-preview         Completeness      4.56         0.89      3.11       0.85
                GPT-5              Correctness       4.96         0.98      3.66       0.87
                GPT-5              Completeness      4.54         0.87      2.94       0.87
-
 
 the limited minor issues observed are confined to specific use cases and are straightfor-
 ward to fix.
@@ -621,7 +584,6 @@ contained syntactically incorrect axioms, which were not shown by the tools used
 Structural evaluation, assigned incorrect domains to some properties, and created object
 July 2026
 
-
 properties that appeared too specific compared to individual CQs. Overall, the evaluators
 with high agreement concluded that the generated fragments require moderate revision
 before they can be safely integrated into the input ontologies.
@@ -637,7 +599,6 @@ ing from the CQ or the input ontologies. In this case, the LLM anticipated some 
 sions purely based on patterns available in the input ontology. Overall, however, the re-
 sults regarding the industry ontology show a high degree of user satisfaction (minor or no
 changes needed to the fragments) and strong observed agreement among the evaluators.
-
 
 7. Discussion
 
@@ -671,7 +632,6 @@ experts and ontology engineers so that high-level modelling choices were already
 and each CQ primarily required the tool to generate a missing class or a small set of
 properties from the natural-language question. By contrast, the CQs for the EU-Project
 July 2026
-
 
 ontology were defined in a more open manner. I.e., the authors, mostly domain experts,
 left many of the modelling decisions to the tool. Consequently, the tool in this case has
@@ -722,7 +682,6 @@ erage is not publicly available. For the industry ontology, it was not dissemina
 public code or data repositories, which reduces the risk that related artefacts have been
 July 2026
 
-
 seen during model training. Future work will explore more rigorous safeguards against
 leakage, such as on-the-fly benchmark generation, experiments with open-weight mod-
 els trained on controlled corpora, and dedicated checks for overlap between evaluation
@@ -731,7 +690,6 @@ formulation of requirements (in our case, CQs) have a substantial impact on the 
 come. Future work should explicitly analyse and improve CQ quality itself, for example
 by (semi-)automatically generating CQs, or mapping them to existing CQ templates (see
 the work by Keet et al. [11]).
-
 
 8. Conclusion
 
@@ -774,7 +732,6 @@ and edited the content as needed and take full responsibility for the content of
 Disclosure of Interests. The authors have no competing interests to declare that are relevant to the content of
 this article.
 July 2026
-
 
 References
  [1]   Aggarwal, T., Salatino, A., Osborne, F., Motta, E.: Leveraging large language models for generating
@@ -834,7 +791,6 @@ References
        llm-generated ontologies. In: The Semantic Web-ISWC (2024)
 July 2026
 
-
 [22]   Pour, M.A.N., Li, H., Armiento, R., Lambrix, P.: Phrase2onto: a tool to support ontology extension.
        Procedia Computer Science 225, 1415–1424 (2023)
 [23]   Poveda-Villalón, M., Gómez-Pérez, A., Suárez-Figueroa, M.C.: Oops!(ontology pitfall scanner!): An
@@ -855,4 +811,3 @@ References
        chatgpt. The semantic web: ESWC satellite events 2024 (2024)
 [29]   Wu, G., Ling, C., Graetz, I., Zhao, L.: Ontology extension by online clustering with large language
        model agents. Frontiers in Big Data 7, 1463543 (2024)
-

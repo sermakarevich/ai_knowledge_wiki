@@ -26,14 +26,10 @@ Commit: c896016a6aa61ddbb09b84b7784420f62233f7ba
 
 GraphAI is an asynchronous data flow execution engine, which allows developers to build *agentic applications* by describing *agent workflows* as declarative data flow graphs in YAML or JSON.
 
-
-
 ## Application Samples
 - [Tutorial](https://graphai.info/guide/tutorial.html)
 - [GraphAI samples for developers](./packages/samples/README.md)
 - [GraphAI samples for end users](https://github.com/receptron/graphai_samples)
-
-
 
 ## Use Case
 - [Mulmocast](https://github.com/receptron/mulmocast-cli)  
@@ -50,27 +46,17 @@ GraphAI is an asynchronous data flow execution engine, which allows developers t
       - `images.ts`
       - `translate.ts`
 
-
-
 ### GraphAI
 https://www.npmjs.com/package/graphai
-
-
 
 ### GraphAI Agents
 https://www.npmjs.com/org/graphai
 
-
-
 ### GraphAI Utilities
 https://www.npmjs.com/org/receptron
 
-
-
 ### GraphAI web demo
 https://github.com/receptron/graphai-demo-web
-
-
 
 ### Grapys - GraphAI GUI tool
 https://github.com/receptron/grapys
@@ -144,4 +130,3 @@ https://github.com/receptron/grapys
 - README.md (~73 lines)
 - src/ (dir, 2 files, ~47 lines)
 - yarn.lock (~2776 lines)
-

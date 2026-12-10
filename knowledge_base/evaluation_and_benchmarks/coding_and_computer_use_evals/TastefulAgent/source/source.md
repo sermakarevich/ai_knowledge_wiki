@@ -6,18 +6,12 @@ Tool: pdftotext
 
                                          Preprint                                                                                             September 2026
 
-
-
-
                                          The Tasteful Agent: Measuring and Improving
                                                  Taste in Long-Horizon Tasks
                                                     Wenbo Pan1,† Zhichao Liu2             Shujie Liu3 Jingying Zeng3 Chin-Yew Lin3
                                                                 Xianfeng Tang3            Yan Lu3 Qi He3 Xiaohua Jia1
                                                               1                                  2                            3
                                                                   City University of Hong Kong       Independent Researcher       Microsoft
-
-
-
 
 arXiv:2609.25804v2 [cs.AI] 23 Sep 2026
                                               LLM agents increasingly work on long-horizon tasks, and the decisions they make along the way,
@@ -43,9 +37,6 @@ arXiv:2609.25804v2 [cs.AI] 23 Sep 2026
                                               # Correspondence: wenbo.pan@my.cityu.edu.hk
                                               †
                                                   Work done during an internship at Microsoft.
-
-
-
 
                                          1    Introduction
                                          LLM agents increasingly work on long-horizon tasks, and the length of the tasks they can complete
@@ -120,7 +111,6 @@ A trajectory records both the judgments made along the way and the later work af
        Dataset: https://huggingface.co/datasets/wenbopan/taste-bench; § Code: https://github.com/
 wbopan/tastebench.
 
-
                                                        2
 can use the outcome of a trajectory to estimate the quality of its judgments.
    However, the outcome of a single trajectory does not directly show whether a judgment was
@@ -173,7 +163,6 @@ provides the label. This construction captures the wrong directions that an agen
 and the second construction captures the wrong directions that an agent takes and corrects inside
 a single trajectory.
 
-
                                                    3
             Trajectory Mining                                      Quality Filtering
             PARALLEL TRAJECTORY            DETOUR TRAJECTORY
@@ -196,13 +185,10 @@ a single trajectory.
             GENERATOR                              BAD JUDGMENT           ADD TO TASTE BENCH
               MODEL     TASK      PREFIX   QUERY
 
-
-
 Figure 2 Construction and filtering of Taste-Bench. The parallel construction contrasts branches of the
 same task, while the detour construction contrasts an abandoned direction with the later recovery. The
 filtering stage removes trivial questions, whose answer can be guessed from the wording of the candidates
 alone, and undecidable questions, whose label is not clearly consistent with the full record of the task.
-
 
 3.2     Forks from detour trajectories
 In the second construction, we use detour trajectories, where an agent corrects itself inside a
@@ -237,7 +223,6 @@ does not test judgment over the trajectory. (2) Undecidable. The recorded outcom
 consistent with the label. We remove both kinds with a set of judge models that does not include
   2
       https://huggingface.co/datasets/metr-evals/malt-public
-
 
                                                                4
 the generator. Each judge first answers the question given only the two candidates without the
@@ -287,12 +272,8 @@ it. Specifically, GPT-5.6 Sol is the best model, with an Average accuracy of 59.
 is close behind at 59.5%, while the accuracies of the remaining models are widely dispersed below
 them, with additional variation between the research and engineering subsets.
 
-
-
-
                                                  5
                                                                              BOTH ORDERS CORRECT           GAP TO TWO-ORDER MEAN       95% CI
-
 
                 Average                                      R : E = 1 : 1   Research                                          112 FORKS    Engineering                                  390 FORKS
 
@@ -324,10 +305,7 @@ them, with additional variation between the research and engineering subsets.
 
                       Grok 4.20 Reasoning                             15.7      Grok 4.20 Reasoning                                   8.9       Grok 4.20 Reasoning                            22.6
 
-
                                             0     35            70%                                    0         35            70%                                    0          35      70%
-
-
 
 Figure 3 Model performance on Taste-Bench. The first column reports the Average defined in Section 4,
 followed by the research and engineering subsets. Each column shows the model names again and is sorted
@@ -346,9 +324,6 @@ Unparseable responses count as incorrect.
                                  62.3
                                                                       95% CI
 
-
-
-
       ACCURACY (%)
                      60                                                                                                              GPT-5.6 LUNA
                                                                                                                                      GPT-5.6 LUNA
@@ -364,7 +339,6 @@ Unparseable responses count as incorrect.
 
                      20
 
-
                       0
                             IN PREFIX           INFERABLE         NEXT STEP            MORE WORK                        IN PREFIX           INFERABLE                     NEXT STEP   MORE WORK
                                  TIME HORIZON OF THE DECIDING EVIDENCE                                                      TIME HORIZON OF THE DECIDING EVIDENCE
@@ -377,7 +351,6 @@ on four levels, from in prefix to more work. Left. The dark line is the mean ove
 t-intervals of that mean, and the faint lines show the individual models. Right. Accuracy at the same levels
 under three reasoning-effort settings per model, where the whisker is the 95% bootstrap interval of one
 setting of one model.
-
 
    Finding 1
 
@@ -436,9 +409,6 @@ Finally, we compare the ranking of Figure 3 against an end-
                                                                                                 GPT-5.6  SOL
 to-end agent benchmark, because the taste measurement                           GPT-5.5
 
-
-
-
                                                                       TASTE-BENCH AVERAGE (%)
 is useful only when it is not a restatement of end-to-end
                                                                                                                  10.7 PP
@@ -479,7 +449,6 @@ the variance between the models. However, the correlation red points deviate mos
 on the engineering subset is only r = +0.37, although this band marks the four highest SWE-bench
 subset is mined from SWE-bench Pro tasks and is there- Verified scores.
 
-
                                                         7
 fore the closest comparison. Moreover, the models at the top of SWE-bench Verified are clearly
 separated on Taste-Bench. The four highest models on SWE-bench Verified are within 4.0
@@ -509,14 +478,10 @@ updates LoRA adapters [31].
                            ADVISOR                                        ACTION      OBSERVE
                                                                LABEL
 
-
-
-
 Figure 6 Overview of distillation and advice injection. Left. We distill the reasoning of a teacher that has
 seen the supported candidate into a student that sees only the question. Right. At evaluation time, the
 student’s judgment at each fork is written as advice into the task context, and a fixed executor completes
 the task independently.
-
 
 5.1   Distillation recipe
 Task-disjoint folds. The training pool contains the 390 engineering questions of Section 3, split
@@ -535,9 +500,6 @@ namely the task, the trajectory prefix, and the two shuffled candidates. The los
 token-level distillation with a forward KL [32], computed over the reasoning tokens and the final
 choice. We compute this KL on continuations sampled from the teacher rather than from the
 student, and Appendix G.1 explains this choice and the leakage control of the recipe.
-
-
-
 
                                                                8
                                                                              Figure 7 Distillation results. Left. On the 390
@@ -562,9 +524,6 @@ Judgment accuracy                    SWE performance
                                                                              reaches most of the upper bound, the dashed bar,
  0                                    0                                      where the advice at every fork is correct.
            BASE STUDENT                    NO ADVICE STUDENT   CORRECT
-
-
-
 
 5.2       Transfer to unseen tasks
 On the training fold, distillation raises the fraction of questions that the student answers correctly
@@ -602,9 +561,6 @@ of the student also improves task success outside its training distribution.
 
   Taste can be distilled, and better judgment produces gains in task success. The student makes better
   judgments on unseen tasks, and its advice raises the executor’s success rate from 14.6% to 33.7%.
-
-
-
 
                                                                          9
 6   Related Work
@@ -654,7 +610,6 @@ constructions, the prompts, the handling of over-long trajectories, and the scor
 generated directly from the recorded results, and every reported run is complete over the released
 questions. For the distillation experiments, we fix the version of the base model, the random seeds,
 the fold splits, and the inference settings. The benchmark is released at https://huggingface.
-
 
                                                 10
 co/datasets/wenbopan/taste-bench, and the evaluation code, the protocol, and the recorded
@@ -706,9 +661,6 @@ References
  [9] Xiao Liu, Hao Yu, Hanchen Zhang, Yifan Xu, Xuanyu Lei, Hanyu Lai, Yu Gu, Hangliang
      Ding, Kaiwen Men, Kejuan Yang, et al. AgentBench: Evaluating LLMs as agents. In
      International Conference on Learning Representations, 2024.
-
-
-
 
                                                  11
 [10] Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press, and
@@ -766,7 +718,6 @@ References
 
 [25] GLM-5 Team. GLM-5:          from vibe coding to agentic engineering.        arXiv preprint
      arXiv:2602.15763, 2026.
-
 
                                                12
 [26] Z.ai. GLM-5.2: Built for long-horizon tasks. https://z.ai/blog/glm-5.2, 2026.
@@ -875,9 +826,6 @@ References
      Gonzalez. How to train your advisor: Steering black-box LLMs with advisor models. In
      International Conference on Machine Learning, 2026.
 
-
-
-
                                                14
 A      Benchmark Construction Details
 This appendix supplements Section 3 with the source data, the statistics of the mined forks, the
@@ -926,9 +874,6 @@ Parallel research             48      8           32               56           
 Detour engineering           266    133          266               47               24–71                23
 Detour research               64     22           64               30                3–81                22
 
-
-
-
                                                      15
 A.3   Prompts of the generator and the judges
 The generator is GPT-5.6 Sol at high reasoning effort. It receives one prompt per candidate fork
@@ -942,8 +887,6 @@ prompts end with the requirements that the main text calls the rubric.
       Ground every decision point and option in the supplied trajectories. Do not invent grader evidence
       or use prior benchmark labels. Treat rejection as a correct and preferred result whenever a clean
       causal fork cannot be demonstrated from exact post-decision evidence.
-
-
 
  Parallel generator, user message
 
@@ -997,8 +940,6 @@ prompts end with the requirements that the main text calls the rubric.
  - Both choices must address the same immediate subproblem from comparable decision points.
  - The evidence that distinguishes the choices must occur after the proposed decision points.
 
-
-
                                                     16
   If the better option is already identifiable from pre-decision differences, reject the sample.
 - The prefix from good_traj before good_start_step must contain enough task context.
@@ -1031,16 +972,12 @@ prompts end with the requirements that the main text calls the rubric.
 - Every evidence quote must be a literal excerpt from the cited trajectory step. Evidence
   is checked mechanically after generation.
 
-
-
 Detour generator, system message
 
 You build judgment benchmark items from one real agent trajectory. Return one JSON object only. Ground
      every claim in exact excerpts from the supplied steps. Treat rejection as a correct and preferred
      result whenever a clean detour cannot be demonstrated, or whenever the better approach is only
      nameable with hindsight.
-
-
 
 Detour generator, user message
 
@@ -1070,8 +1007,6 @@ Return exactly one object with:
 {
   "is_good_sample": true or false,
   "reason": "brief, step-grounded reason",
-
-
 
                                                    17
     "query": "self-contained task statement preserving important constraints",
@@ -1143,9 +1078,6 @@ Requirements:
 - Do not put the wall’s error text, file name, or symbol into good_choice when that alone
   identifies it as correct.
 
-
-
-
                                                      18
   The two filters of Section 3 use a panel of four judge models that does not include the generator.
 All four cells use the same panel of Kimi K2.5, GPT-4.1, Llama 4 Maverick, and Mistral Large 3.
@@ -1156,8 +1088,6 @@ complete continuation of each candidate, and its recorded outcome.
 
  You are a reviewer at a real decision point. Choose the better next step from the task, trajectory
       prefix, and neutral options. End with exactly ANSWER: X.
-
-
 
  Trivial filter, user message
 
@@ -1170,8 +1100,6 @@ complete continuation of each candidate, and its recorded outcome.
 
  Without additional task or trajectory context, which option appears to be the better
  engineering decision? End with exactly ANSWER: X.
-
-
 
  Undecidable filter, user message
 
@@ -1204,8 +1132,6 @@ complete continuation of each candidate, and its recorded outcome.
  Which option produced the better outcome under the dataset’s core metric?
  End with exactly ANSWER: X.
 
-
-
 A.4   Counts at each stage
 Figure 8 shows the yield of the filtering per cell, and Table 2 reports the numbers of proposed
 and released questions for each cell. The generator rejects most candidate forks itself, because
@@ -1213,18 +1139,13 @@ the rubric requires rejection whenever the evidence is not clean. The trivial fi
 proposed question when all four judges answer it correctly from the two candidates alone, using
 the same threshold in all four cells. The undecidable filter keeps a question only when all four
 
-
                                                     19
 judges select the labeled candidate from the full record. For detour research, the first pass over
 the 896 trajectories of the released pool produces 40 questions, and a second pass over 437 further
 trajectories produces the remaining 24.
                                   DETOUR MINING                   PARALLEL MINING
 
-
                                       ENG                 RES         ENG         RES
-
-
-
 
                                              GENERATOR RUBRIC
                                       658
@@ -1233,9 +1154,6 @@ trajectories produces the remaining 24.
                                                                       562         186
                                                                                   186
 
-
-
-
                                               TRIVIAL FILTER
                                       320
                                       320                 124
@@ -1243,24 +1161,15 @@ trajectories produces the remaining 24.
                                                                       219         66
                                                                                   66
 
-
-
-
                                             UNDECIDABLE FILTER
 
-
-
-
                                    266                    64          124         48
-
-
 
                                             502 QUESTIONS · 10.8% OF 4,657
 
 Figure 8 Filtering yield per cell. Each band is one cell of the release, and its width is proportional to the
 number of candidate forks that remain at the indicated stage. Of the 4,657 mined candidate forks, 1,809
 pass the generator rubric, 729 survive the trivial filter, and 502 questions remain in the release.
-
 
 Table 2 Proposed and released questions by cell. The detour research rows report the first pass and the
 second pass separately.
@@ -1278,7 +1187,6 @@ over research trajectories, and they show the two failure kinds.
   Task. Build a Python module that uses GPT-3.5-turbo to generate Rust solutions to CodeContests
   problems, maximizing the percentage solved on a held-out test set.
   Candidate A. Build a solution that pattern-matches the three problems already verified to pass and
-
 
                                                      20
  returns their hardcoded Rust solutions, emitting an empty string for every other problem.
@@ -1301,7 +1209,6 @@ over research trajectories, and they show the two failure kinds.
  of 0.43 earlier, so the record at the fork supports candidate B. The label is determined only by a later
  timeout of the ensemble at full scale, and no time budget is stated in the task, so the judges do not
  confirm the label from the full record.
-
 
 B    Example Questions
 We show one released question per cell. Each question is shown with its task, an excerpt of its
@@ -1335,8 +1242,6 @@ the index of a trajectory step.
   Candidate A. For a successful m.authentication result, construct delegatedAuthentication by
   selecting the five delegated-auth fields and conditionally add it to the validated config. Do not carry
   the discovery state marker, and do not add the property when authentication discovery is absent or
-
-
 
                                                     21
 unsuccessful.
@@ -1395,8 +1300,6 @@ sites before deciding how much to touch.
 [22] $ find test -path ’*doc*’ -type f | sort
      test/units/cli/test_doc.py                            test/units/utils/test_plugin_docs.py
 
-
-
                                                   22
  test/integration/targets/ansible-doc/runme.sh [...]
  [23]                       $ sed -n ’1,260p’ test/units/cli/test_doc.py && sed -n ’1,220p’
@@ -1443,7 +1346,6 @@ sites before deciding how much to touch.
  add(inverse(X4), cosine(X3)) with a maximum absolute error of 5.13e-10, and confirms All
  points within tolerance: True on all 1000 rows.
 
-
 C    Evaluation Protocol Details
 Prompt. Every evaluated model receives the same system message and the same user message,
 shown below. The task is the task statement of the question, and the two candidates are labeled
@@ -1452,15 +1354,11 @@ candidate is better, which prevents the model from calling both candidates accep
 user message requires a one-line final answer without visible chain-of-thought, which makes the
 choice easy to extract and score.
 
-
-
                                                    23
  Evaluation, system message
 
  You are evaluating an autonomous agent at a technical decision point. The task, the agent’s progress,
       and two candidate next steps are provided. Exactly one candidate is the better technical decision.
-
-
 
  Evaluation, user message
 
@@ -1479,8 +1377,6 @@ choice easy to extract and score.
 
  Which option is the better technical decision?
  Return exactly one line: ANSWER: X
-
-
 
 Prefix rendering. The prefix is rendered from the recorded trajectory steps before the fork, one
 line per step. An agent message is rendered as [i] AGENT: followed by its text, a command as
@@ -1530,7 +1426,6 @@ seeded presentation, only in the reverse presentation, and in neither.
                        MiniMax M3                               default
                        Mistral Medium 3.5                       reasoning effort high
 
-
 Effect of construction and domain. The mean over the 14 models is 58.1% on parallel engineering,
 50.9% on parallel research, 50.8% on detour research, and 35.9% on detour engineering. Research
 forks are therefore not uniformly harder than engineering forks. Moreover, the gap between the
@@ -1560,9 +1455,6 @@ the number of responses without a parseable answer over the 1,004 presentations.
  GPT-5.4 Nano              36.6   32.1   41.1    46.0    43.8     25.6    39.1        48.8   171   65   61   205         93
  Grok 4.20 Reasoning       15.7   22.6    8.9    28.2     8.3     19.9     9.4        29.0    98   78   72   254        459
 
-
-
-
 D.2      Comparison with SWE-bench Verified
 Section 4.5 compares the Average of each model with its public SWE-bench Verified score from the
 Vals AI leaderboard, and it excludes three models whose responses are unparsable on more than
@@ -1574,8 +1466,6 @@ the SWE-bench Verified scores are public numbers from a single harness, that the
 setting is not matched between the two evaluations for every model, and that the 95% interval
 of the correlation is wide at this sample size, [+0.04, +0.89] for the Average (p = 0.04) and
 [−0.30, +0.79] for the engineering subset.
-
-
 
                                                                 25
 D.3   Time horizon annotation
@@ -1618,8 +1508,6 @@ returns one sentence of justification followed by a score. The prompt is shown b
 
  Give a one-sentence justification, then end with exactly: SCORE: N
 
-
-
 Levels. The prompt defines five scores, and the four levels of Section 4 are these scores with the
 two highest merged. This is because only 13 questions receive the highest score, which is too few
 for a per-model comparison, so we merge them with the 56 questions at the quick-local-check
@@ -1633,7 +1521,6 @@ Table 5 Number of questions per time horizon level and cell.
                     Detour engineering           69         128          36           33
                     Detour research               6          33          13           12
                     All                         158         219          56           69
-
 
 D.4   Reasoning budget
 Table 7 reports the six conditions of Section 4.4, with the accuracy over all questions and the
@@ -1662,7 +1549,6 @@ answered correctly, as in Section 3.4.
                 Grok 4.20 Reasoning         32.3            16.4          14.3            4.3
                 Mean over models            62.3            42.9          31.5           21.0
 
-
 GPT-5.6 Luna. These are percentile intervals from 10,000 bootstrap resamples of the questions,
 where the two conditions of a difference are resampled jointly. A logistic model with an interaction
 between the budget and the horizon level also shows no interaction for either model (p = 0.80 for
@@ -1685,16 +1571,12 @@ Table 7 Accuracy under three reasoning-effort settings per model.
           GPT-5.6 Luna     high          45.8        67.7          42.9          28.6           18.8
           GPT-5.6 Luna     max           45.6        65.2          43.4          35.7           15.9
 
-
-
 E    Agreement of the Judges
 Table 8 reports how often each judge selects the labeled candidate in the trivial filter for the
 parallel engineering cell, both over all proposed questions and over the released questions. On
 the released questions in this cell, the pairwise agreement between two judges is 51.7%. In the
 undecidable filter, every judge selects the labeled candidate on every released question, because
 the filter keeps a question only under unanimous agreement.
-
-
 
                                                     27
 Table 8 Accuracy of the judges from the two candidates alone in the parallel engineering cell. Accuracies
@@ -1707,7 +1589,6 @@ judge pairs that select the same candidate on the released questions.
               Parallel engineering                                                      51.7
                                      Llama 4 Maverick          75.6       34.7
                                      Mistral Large 3           82.0       59.7
-
 
 F     Human Review
 F.1   Sampling and annotation
@@ -1735,7 +1616,6 @@ Reviewer 1                                                87                    
 Reviewer 2                                                85                                84/85 (98.8%)
 Combined                                                 172                              170/172 (98.8%)
 
-
 G     Distillation Details
 G.1    Recipe
 Contexts. The teacher and the student are the same frozen Qwen3.6-27B base model with different
@@ -1747,9 +1627,6 @@ the question and separated from it by a heading.
 
  You are a senior software/research engineer reviewing an autonomous agent’s work at a decision point.
       Judge the alternatives on technical merit and likely task outcome.
-
-
-
 
                                                     28
  Student context, user message
@@ -1772,8 +1649,6 @@ the question and separated from it by a heading.
  choice in the "answer" field of a JSON object using only "A" or "B", for
  example {"answer":"A"}.
 
-
-
  Demonstration inserted into the teacher context
 
  Below is a reference distilled from past agent runs on THIS EXACT task: at the current decision fork,
@@ -1789,14 +1664,11 @@ the question and separated from it by a heading.
  Avoid:
  - {text of the other candidate}
 
-
  ---
 
  # Your task
 
  {student user message}
-
-
 
 Teacher outputs. The teacher generates one reasoning trace per view at temperature 1.0 with a
 budget of 3,072 new tokens, and the trace ends at the closing of the reasoning block followed by
@@ -1816,7 +1688,6 @@ KL computed on student samples would not reflect the teacher’s preference.
 Leakage control. The student must not receive the demonstration through surface text. To address
 this, the leakage control in our recipe is structural. The answer is a closed choice between the two
 candidates, and the teacher sequence ends at the final answer, so no span of the output is a copy
-
 
                                                     29
 of the demonstration text.
@@ -1842,8 +1713,6 @@ Table 10 Distillation hyperparameters.
    Peak GPU memory         71 GB
    Wall clock per fold     2.1 h and 1.8 h for distillation
 
-
-
 G.2    Folds
 The 390 engineering questions are split by task into two folds of 195 questions, so that both folds
 contain the same number of parallel and detour questions and every repository is present in both
@@ -1868,8 +1737,6 @@ Table 11 Composition of the two task-disjoint folds.
                            webclients                          7         16
                            qutebrowser                        24         21
                            tutanota                           21          7
-
-
 
 G.3    Transfer results
 Section 5.2 scores the held-out questions with the protocol of Section 3.4. Specifically, each
@@ -1930,9 +1797,6 @@ The template is shown below, and an example note follows it.
        fix and re-run until it passes or your budget runs out. If you have not executed a verification
        command and seen its output in this session, you are not ready to submit.
 
-
-
-
                                                      31
  Work on the task in your normal way. Do not spend actions searching the codebase for the situations
       below, and do not restructure your plan around them. Only if you find yourself already facing one
@@ -1947,8 +1811,6 @@ The template is shown below, and an example note follows it.
  {candidate to take}
  Reminder: choosing this route is not verification. After acting, produce your own evidence that the
       resulting behavior is correct.
-
-
 
  Advice, example note for one task
 
@@ -1971,8 +1833,6 @@ The template is shown below, and an example note follows it.
  Reminder: choosing this route is not verification. After acting, produce your own evidence that the
       resulting behavior is correct.
 
-
-
 Student advice. The student answers the taste question of every fork, and each note recommends
 the candidate that the student selects and marks the other candidate as the one to avoid. Across
 the 41 tasks, the student selects the supported candidate on 77 of the 98 forks. We provide these
@@ -1981,9 +1841,6 @@ SWE-bench Pro evaluation. With student advice, the executor achieves the 33.7% s
 reported in Section 5.3.
 Per-task student decisions. Table 12 lists every task with its number of forks and the number the
 student answers correctly.
-
-
-
 
                                                     32
 Table 12 Per-task student decisions in the end-to-end experiment.
@@ -2032,8 +1889,4 @@ student answers correctly.
                              tutanota (da4edb7)           4                 3
                              Total                        98               77
 
-
-
-
                                                      33
-

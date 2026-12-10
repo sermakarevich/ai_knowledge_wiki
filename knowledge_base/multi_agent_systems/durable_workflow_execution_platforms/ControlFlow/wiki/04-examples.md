@@ -22,7 +22,6 @@ class AnonymizationResult(BaseModel):
         description=r"The replacements made during anonymization, {original} -> {placeholder}"
     )
 
-
 def anonymize_text(text: str) -> AnonymizationResult:
     return cf.run(
         "Anonymize the given text by replacing personal information with generic placeholders",
@@ -47,7 +46,6 @@ Headline classification pins the model and the label set explicitly:
 
 ```python
 classifier = cf.Agent(model="openai/gpt-4o-mini")
-
 
 def classify_news(headline: str) -> str:
     return cf.run(

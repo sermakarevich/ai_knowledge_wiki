@@ -25,4 +25,3 @@ Chat with Paper: https://t.co/TU5Ot5vcoV
 
 https://pbs.twimg.com/media/HWXY_67bUAA2CuZ.jpg
 likes 110 · views 9422 · https://x.com/dair_ai/status/2118337806120718495
-

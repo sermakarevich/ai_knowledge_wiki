@@ -204,7 +204,6 @@ labeled in the tracker.
 
 [MIT](LICENSE). Use it, change it, ship it.
 
-
 ## package.json
 
 ```
@@ -262,4 +261,3 @@ labeled in the tracker.
 - services/ (dir, 36 files, ~4011 lines)
 - tsconfig.base.json (~18 lines)
 - vitest.config.ts (~10 lines)
-

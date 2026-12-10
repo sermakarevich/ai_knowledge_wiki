@@ -234,7 +234,6 @@ speech_stream = speech_generator.generate_stream(
 audio_frames = [audio_frame for audio_frame, _ in speech_stream]
 sf.write('output_stream.wav', np.concatenate(audio_frames), config.mimi_sr)
 
-
 # Full streaming & fixed speaking rate control (2 syllables per second)
 speech_stream = speech_generator.generate_stream(
     prompt_audio_path=Path('assets/audio/english_female.wav'),

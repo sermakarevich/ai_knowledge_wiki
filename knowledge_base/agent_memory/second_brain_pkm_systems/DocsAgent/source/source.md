@@ -35,8 +35,6 @@ engine**. BM25 full-text search + query-ranked passage retrieval over **1,000+ P
 
 ---
 
-
-
 ## Architecture
 
 ```
@@ -60,8 +58,6 @@ Tool schemas and error codes: [spec/](spec/).
 
 ---
 
-
-
 ### 1. Start the core
 
 ```bash
@@ -78,8 +74,6 @@ docsagent-mcp-zotero core start
 
 (`core stop` / `core restart` also available. The core reads your Zotero data directory,
 builds the full-text index, and serves JSON-RPC on `http://0.0.0.0:23120/rpc`.)
-
-
 
 ### 2. Configure your MCP client
 
@@ -115,21 +109,15 @@ core is not running it fails fast with startup instructions — it never spawns 
 
 ---
 
-
-
 ## MCP Tools (external API)
 
 8 tools, 5 read + 3 write. Schemas are the single-sourced contract in
 [`spec/tools/*.json`](spec/tools) (mirrored into both packages); arguments are validated
 before handlers run and failures map to typed docsagent error codes.
 
-
-
 ### `list_sources`
 Every searchable source with capabilities, supported targets/includes/browse modes,
 filters, and document counts. **Call this first.**
-
-
 
 ### `search`
 Cross-entry search over the whole library.
@@ -146,25 +134,17 @@ Returns `results[]` with global ids (`zotero:KEY`), titles, relevance, snippets;
 searches group by target. Results are deduped (id, then normalized title + year) and packed
 under a token budget.
 
-
-
 ### `get_content`
 Read one entry. `mode=passages` (query-ranked passages, `k`) or `mode=fulltext`
 (offset pagination with `nextOffset`). Notes return their body with tags and metadata.
-
-
 
 ### `get_metadata`
 `include`: `metadata`, `abstract`, `annotations`, `notes`, `citation` (bibtex / csljson /
 formatted via `citationFormat`/`citationStyle`). Notes are packed under the token budget.
 
-
-
 ### `list_library`
 Browse modes: `collections` (drill-down via `parentId`), `items` (by `containerId`),
 `tags`, `saved_searches`, `standalone_notes`.
-
-
 
 ### Write tools (three-layer safety gate)
 
@@ -181,8 +161,6 @@ consumes no rate-limit quota; **layer 3** confirmed writes consume a per-hour ra
 `requiresConfirmation` in the preview.
 
 ---
-
-
 
 ## Engine performance
 
@@ -203,8 +181,6 @@ retrieval stack ships in this MCP server. Benchmark on a real Zotero installatio
 - For comparison: a typical web page load takes 1,000–3,000 ms; a blink of an eye is
   100–150 ms. PapersGPT answers in ~15 ms, fully offline.
 - Privacy: your library never leaves your machine.
-
-
 
 ## Configuration
 
@@ -232,8 +208,6 @@ the JS shell, the Python wrapper, and the C++ core. Validated against
 
 ---
 
-
-
 ## Distribution
 
 | Channel | Package | Bundled core | Size |
@@ -244,8 +218,6 @@ the JS shell, the Python wrapper, and the C++ core. Validated against
 Both shells read the same config and talk to the same core — pick either (or both) as
 your MCP distribution channel. Core lifecycle (`start` / `stop` / `restart` / `status`)
 is available from both CLIs.
-
-
 
 ## Links
 
@@ -341,4 +313,3 @@ is available from both CLIs.
 - src/ (dir, 28 files, ~3066 lines)
 - tests/ (dir, 3 files, ~722 lines)
 - tsconfig.json (~16 lines)
-

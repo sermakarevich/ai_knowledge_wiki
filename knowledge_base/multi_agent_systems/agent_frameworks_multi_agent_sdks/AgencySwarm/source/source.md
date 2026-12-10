@@ -28,8 +28,6 @@ This framework continues the original vision of Arsenii Shatokhin (aka VRSEN) to
 [![Join our Discord!](https://img.shields.io/discord/1200037936352202802?label=Discord)](https://discord.gg/cw2xBaWfFM)
 [![Agents-as-a-Service](https://img.shields.io/website?label=Agents-as-a-Service&up_message=For%20Business&url=https%3A%2F%2Fvrsen.ai)](https://agents.vrsen.ai)
 
-
-
 ### Key Features
 
 - **Customizable Agent Roles**: Define distinct agent roles (e.g., CEO, Virtual Assistant, Developer) with tailored instructions, tools, and capabilities within the Agency Swarm framework, leveraging the underlying OpenAI Agents SDK.
@@ -40,8 +38,6 @@ This framework continues the original vision of Arsenii Shatokhin (aka VRSEN) to
 - **Multi-Agent Orchestration**: Build agent workflows on the OpenAI Agents SDK foundation, enhanced by Agency Swarm’s structured orchestration layer.
 - **Production-Ready Focus**: Built for reliability and designed for easy deployment in real-world environments.
 
-
-
 ## Installation
 
 ```bash
@@ -51,8 +47,6 @@ pip install -U agency-swarm
 > **v1.x note:** The framework targets the OpenAI Agents SDK + Responses API.
 > Migrating from v0.x? See the [Migration Guide](https://agency-swarm.ai/migration/guide).
 
-
-
 ### Compatibility
 - **Python**: 3.12+
 - **Model backends:**
@@ -61,8 +55,6 @@ pip install -U agency-swarm
 - **OS**: macOS, Linux, Windows
 
 If you hit environment issues, see the [Installation guide](https://agency-swarm.ai/welcome/installation).
-
-
 
 ## Getting Started
 
@@ -79,7 +71,6 @@ Define tools using the modern `@function_tool` decorator (recommended), or exten
     ```python
     from agency_swarm import function_tool
 
-
     @function_tool
     def my_custom_tool(example_field: str) -> str:
         """A brief description of what the custom tool does."""
@@ -91,7 +82,6 @@ Define tools using the modern `@function_tool` decorator (recommended), or exten
     ```python
     from agency_swarm.tools import BaseTool
     from pydantic import Field
-
 
     class MyCustomTool(BaseTool):
         """
@@ -135,7 +125,6 @@ Define tools using the modern `@function_tool` decorator (recommended), or exten
     )
     ```
 
-
 3. **Define Agent Roles**: Start by defining the roles of your agents. For example, a CEO agent for managing tasks and a developer agent for executing tasks.
 
     ```python
@@ -160,7 +149,6 @@ Define tools using the modern `@function_tool` decorator (recommended), or exten
     - Browse `./examples` for runnable demos and patterns you can adapt.
     - Use the `.cursorrules` file at the repo root with your AI coding agent (Cursor, Claude Code, etc.).
     - Follow the Cursor IDE guide: https://agency-swarm.ai/welcome/getting-started/cursor-ide
-
 
 4. **Define Agency Communication Flows**:
 Establish how your agents will communicate with each other.
@@ -208,18 +196,14 @@ Programmatic (async):
 ```python
 import asyncio
 
-
 async def main():
     resp = await agency.get_response("Create a project skeleton.")
     print(resp.final_output)
-
 
 asyncio.run(main())
 ```
 
 Need sync? `agency.get_response_sync(...)` exists, but async is recommended.
-
-
 
 ### Folder Structure
 
@@ -242,8 +226,6 @@ Recommended agent folder structure:
 
 This structure ensures that each agent has its dedicated space with all necessary files to start working on its specific tasks. The `tools.py` can be customized to include tools and functionalities specific to the agent's role.
 
-
-
 ## Learn More
 
 - Installation: https://agency-swarm.ai/welcome/installation
@@ -256,8 +238,6 @@ This structure ensures that each agent has its dedicated space with all necessar
 - Running an agency: https://agency-swarm.ai/core-framework/agencies/running-agency
 - Agent Swarm CLI: https://agency-swarm.ai/core-framework/agencies/agent-swarm-cli
 - Observability: https://agency-swarm.ai/additional-features/observability
-
-
 
 ## Need Help?
 
@@ -525,4 +505,3 @@ format-command = "ruff format --stdin-filename {filename}"
 - tests/ (dir, 249 files, ~56693 lines)
 - tsconfig.json (~25 lines)
 - uv.lock (~4558 lines)
-

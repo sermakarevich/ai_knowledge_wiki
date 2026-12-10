@@ -8,9 +8,6 @@ Topic: graph_rag
 
                                          Published as a conference paper at ICLR 2026
 
-
-
-
                                          W HEN TO USE G RAPHS IN RAG: A C OMPREHENSIVE
                                          A NALYSIS FOR G RAPH R ETRIEVAL -AUGMENTED G EN -
                                          ERATION
@@ -22,9 +19,6 @@ Topic: graph_rag
                                           xiangzhishang@stu.xmu.edu.cn; wuchuanjie@stu.xmu.edu.cn;
                                           qinggangg.zhang@connect.polyu.hk; zijin.hong@connect.polyu.hk;
                                           {sheng-yuan.chen, xiao.huang}@polyu.edu.hk; jssu@xmu.edu.cn
-
-
-
 
 arXiv:2506.05690v3 [cs.CL] 22 Feb 2026
                                                                                               A BSTRACT
@@ -48,7 +42,6 @@ arXiv:2506.05690v3 [cs.CL] 22 Feb 2026
                                                       application. All related resources and analysis are collected for the community at
                                                       https://github.com/GraphRAG-Bench/GraphRAG-Benchmark.
 
-
                                          1       I NTRODUCTION
                                          Large language models (LLMs), like Claude (Anthropic, 2024) and GPT (OpenAI, 2023) series,
                                          have surprised the world with their remarkable capabilities in many real-world tasks, like linguistic
@@ -70,12 +63,8 @@ arXiv:2506.05690v3 [cs.CL] 22 Feb 2026
                                              ∗
                                                  Equal contribution.† Corresponding author.
 
-
                                                                                                   1
 Published as a conference paper at ICLR 2026
-
-
-
 
 vary widely in accuracy and completeness (Guo et al., 2025). The information retrieved by RAG
 systems can be extensive, complex, and lack clear organization, since domain knowledge is typically
@@ -135,12 +124,8 @@ the absence of corpora with varying information densities, ranging from tightly 
 knowledge to loosely organized real-world documents, further restricts the evaluation of graph
 structures’ scalability and adaptability.
 
-
                                                      2
 Published as a conference paper at ICLR 2026
-
-
-
 
  Naive RAG                                                   Knowledge retrieval with implicit relationships                                                                                                       Graph RAG
                                                            Semantic                                                                                                                                     Graph
@@ -169,7 +154,6 @@ structures’ scalability and adaptability.
                                 Select top-K                    Prompt inflation                                                                     …..               …..
                                                                                                                                                                              …..
 
-
                                                                                                                                                                                      …..
                                                                                                                                                                                            …..           Prompt inflation
                                                                                                                                                                  ..
@@ -182,13 +166,9 @@ structures’ scalability and adaptability.
                                                                                                                                                                  ……………
                                                                                                                                                                               ……………
 
-
-
-
                               Only keep passages with           - Low prompt cost                                                   Link many related                                                 - Low prompt cost
     No graph construction                                       - Minimal preprocessing                   Graph construction                                                                          - Minimal preprocessing
                               high semantic similarity                                                                              passages by graph
-
 
     Figure 1: RAG vs. GraphRAG. The pipelines of RAG and GraphRAG and their characteristics.
 
@@ -200,7 +180,6 @@ Summarize, and creative generation, and ❸ systematic evaluation across the ent
 graph construction and knowledge retrieval to final generation. Leveraging this novel benchmark, we
 systematically investigate the conditions when GraphRAG surpasses traditional RAG systems and
 the underlying reasons for its success, offering guidelines for its practical application.
-
 
 2        P RELIMINARY S TUDY
 
@@ -234,12 +213,8 @@ and UltraDomain (Qian et al., 2024), were primarily designed to evaluate traditi
 RAG frameworks. While these benchmarks have advanced the field, they exhibit critical limitations
 when applied to assessing GraphRAG.
 
-
                                                                                               3
 Published as a conference paper at ICLR 2026
-
-
-
 
 First, existing benchmarks narrowly focus on testing retrieval difficulty, the ability to
 locate scattered information from the corpus, while neglecting the equally critical challenge of
@@ -270,9 +245,6 @@ Level 3    Contextual Summarize   Involve synthesizing fragmented information   
 Level 4    Creative Generation    Require inference beyond retrieved content,     Retell the scene of King Arthur’s comparison
                                   often involving hypothetical or novel           to John Curgenven and the exploration of the
                                   scenarios.                                      Cornish coastline as a newspaper article.
-
-
-
 
 Second, the corpora used in existing       Table 2: Average number of entities and relations across
 benchmarks suffer from inconsistent        benchmarks. (Details are in Table 13 in Appendix E)
@@ -306,12 +278,8 @@ solely on the final outputs, answer accuracy or fluency, while treating GraphRAG
 how graph structures contribute to the retrieval and reasoning processes. To truly assess GraphRAG,
 a more holistic evaluation is necessary, encompassing the entire pipeline. This includes examining
 
-
                                                          4
 Published as a conference paper at ICLR 2026
-
-
-
 
 Figure 3: The overall framework of GraphRAG-Bench. It consists of three key components: (i)
 pipeline of benchmark construction (left), (ii) task classification by difficulty (upper right), and (iii) a
@@ -322,7 +290,6 @@ of the knowledge retrieved via the graph, and finally, the faithfulness of the g
 graph-derived context. Such a comprehensive view is essential to understand the actual impact and
 benefits of graph structures within retrieval augmented generation systems. Detailed corpus statistics
 and analysis for these benchmarks can be found in Section E of the Appendix.
-
 
 3     G RAPH RAG-B ENCH
 
@@ -359,12 +326,8 @@ contamination. This combination ensures the corpus balances unstructured, real-w
 domain-specific hierarchies, enabling rigorous evaluation of both retrieval robustness and reasoning
 depth. We include more details about these datasets (Novel and Medical Datasets) in Appendix C.
 
-
                                                      5
 Published as a conference paper at ICLR 2026
-
-
-
 
 Logic and evidence extraction. To overcome the superficial treatment of reasoning in existing bench-
 marks, where multi-hop queries often reduce to linear fact retrieval, our framework systematically
@@ -425,12 +388,8 @@ effective system should not only ensure the completeness of retrieved informatio
 also reduce irrelevant content (i.e., high relevance). We introduce two corresponding retrieval-quality-
 based metrics: 1) C ONTEXT R ELEVANCE measures how well the retrieved content aligns with the
 
-
                                                    6
 Published as a conference paper at ICLR 2026
-
-
-
 
 Table 3: Results of Generate Evaluation using GPT-4o-mini, covering tasks of varying complexity.
 
@@ -459,7 +418,6 @@ Table 3: Results of Generate Evaluation using GPT-4o-mini, covering tasks of var
                Fast-GraphRAG (CircleMind-AI, 2024)    60.93   31.04       61.73    21.37      67.88      52.07       65.93   56.07   44.73
                     RAPTOR (Sarthi et al., 2024)      54.07   17.93       53.20    11.73      58.73      78.28       62.38   59.98   63.63
                 Lazy-GraphRAG (Darren Edge, 2024)     60.25   31.66       47.82    22.68      57.28      55.92       62.22   30.95   43.79
-
 
 question’s intent by calculating the semantic similarity between the question and the retrieved context.
 2) E VIDENCE R ECALL measures retrieval completeness by assessing whether all critical components
@@ -502,12 +460,8 @@ fact retrieval tasks that does not require com- Figure 4: Retrieval and generati
 plex reasoning across connected concepts. This RAG and GraphRAG across four different tasks.
 suggests that in less complex scenarios, basic
 
-
                                                                       7
 Published as a conference paper at ICLR 2026
-
-
-
 
 Table 4: Results of Retrieval performance using GPT-4o-mini, covering tasks of varying complexity.
 
@@ -536,9 +490,6 @@ Table 4: Results of Retrieval performance using GPT-4o-mini, covering tasks of v
              Fast-GraphRAG (CircleMind-AI, 2024)    66.82    45.86       74.93     38.80     77.27      47.58       62.99      25.15
                   RAPTOR (Sarthi et al., 2024)      85.40    69.38       89.70     53.20     88.86      58.73       72.70      52.71
               Lazy-GraphRAG (Darren Edge, 2024)     74.29    19.90       78.65     17.50     78.72      21.35       83.41      15.09
-
-
-
 
 RAG’s straightforward retrieval method is sufficient, while GraphRAG’s extra graph-based processing
 may introduce redundant or noisy information for simpler queries, degrading answer quality.
@@ -578,12 +529,8 @@ knowledge graph. By indexing over the graph structure, GraphRAG establishes logi
 connections between the knowledge graph and the original context, resulting in a well-structured
 and knowledge-complete index graph. To reveal the structural characteristics of the index graph and
 
-
                                                                      8
 Published as a conference paper at ICLR 2026
-
-
-
 
 highlight differences introduced by various GraphRAG, we introduce the following metrics: number
 of nodes, number of edges, average degree, and average clustering coefficient.
@@ -610,8 +557,6 @@ with the retrieval performance, which       Avg. Clust. Coeff      0.315        
 shows that HippoRAG2 achieves                                                  Medical Dataset
                                             Average Degree          1.82        13.31         2.58         5.50          2.06
 higher recall than other baselines.         Avg. Clust. Coeff      0.300        0.497        0.139        0.347         0.087
-
-
 
 4.4   E FFICIENCY (Q4)
 
@@ -649,12 +594,8 @@ introduces graph structures to explicitly model entity relationships and hierarc
 enabling more coherent and effective knowledge retrieval. Despite its conceptual promise, empirical
 studies report that GraphRAG often fails to outperform vanilla RAG on many NLP tasks, raising
 
-
                                                          9
 Published as a conference paper at ICLR 2026
-
-
-
 
 questions about its real-world effectiveness. This paper systematically investigates when and why
 GraphRAG succeeds, offering practical guidelines for its application. Specifically, we first conduct
@@ -706,12 +647,8 @@ Shengyuan Chen, Qinggang Zhang, Junnan Dong, Wen Hua, Qing Li, and Xiao Huang. E
   alignment with noisy annotations from large language models. arXiv preprint arXiv:2405.16806,
   2024b.
 
-
                                                   10
 Published as a conference paper at ICLR 2026
-
-
-
 
 Shengyuan Chen, Chuang Zhou, Zheng Yuan, Qinggang Zhang, Zeyang Cui, Hao Chen, Yilin Xiao,
   Jiannong Cao, and Xiao Huang. You don’t need pre-built graphs for rag: Retrieval augmented
@@ -762,12 +699,8 @@ Zijin Hong, Zheng Yuan, Qinggang Zhang, Hao Chen, Junnan Dong, Feiran Huang, and
   Huang. Next-generation database interfaces: A survey of llm-based text-to-sql. arXiv preprint
   arXiv:2406.08426, 2024.
 
-
                                                11
 Published as a conference paper at ICLR 2026
-
-
-
 
 Zijin Hong, Hao Wu, Su Dong, Junnan Dong, Yilin Xiao, Yujing Zhang, Zhu Wang, Feiran Huang,
   Linyi Li, Hongxia Yang, et al. Benchmarking large language models via random variables. arXiv
@@ -817,12 +750,8 @@ Hongyin Luo, Yung-Sung Chuang, Yuan Gong, Tianhua Zhang, Yoon Kim, Xixin Wu, Dan
   Helen Meng, and James Glass. Sail: Search-augmented instruction learning. In Findings of
  Empirical Methods in Natural Language Processing (EMNLP), 2023.
 
-
                                                12
 Published as a conference paper at ICLR 2026
-
-
-
 
 Renqiang Luo, Huafei Huang, Shuo Yu, Xiuzhen Zhang, and Feng Xia. FairGT:a fairness-aware graph
   transformer. In Proceedings of the 32rd International Joint Conference on Artificial Intelligence,
@@ -873,12 +802,8 @@ Xiaohua Wang, Zhenghua Wang, Xuan Gao, Feiran Zhang, Yixin Wu, Zhibo Xu, Tianyua
   Zhengyuan Wang, Shizheng Li, Qi Qian, et al. Searching for best practices in retrieval-augmented
   generation. In Empirical Methods in Natural Language Processing (EMNLP), 2024a.
 
-
                                                 13
 Published as a conference paper at ICLR 2026
-
-
-
 
 Yu Wang, Nedim Lipka, Ryan A Rossi, Alexa Siu, Ruiyi Zhang, and Tyler Derr. Knowledge graph
   prompting for multi-document question answering. In Conference on Artificial Intelligence (AAAI),
@@ -928,12 +853,8 @@ C ONTENTS
     2.1   RAG vs. GraphRAG . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        3
     2.2   Current RAG Benchmarks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        3
 
-
                                                  14
 Published as a conference paper at ICLR 2026
-
-
-
 
 3   GraphRAG-Bench                                                                                   5
     3.1   Task Formulation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     5
@@ -978,12 +899,8 @@ G Additional Experiments                                                        
     G.2 Experiments on open-source model . . . . . . . . . . . . . . . . . . . . . . . . . .        26
     G.3 Experiments on graph construction efficiency . . . . . . . . . . . . . . . . . . . .        26
 
-
                                                   15
 Published as a conference paper at ICLR 2026
-
-
-
 
     G.4 Experiments on the impact of LLM size . . . . . . . . . . . . . . . . . . . . . . .       27
     G.5 Experiments on Scalability with Corpus Size . . . . . . . . . . . . . . . . . . . .       27
@@ -1003,14 +920,8 @@ K Broader Impact                                                                
 
 L The Use of Large Language Models (LLMs)                                                         34
 
-
-
-
                                                  16
 Published as a conference paper at ICLR 2026
-
-
-
 
 A     F REQUENTLY A SKED Q UESTIONS (FAQ S )
 
@@ -1023,11 +934,7 @@ required to reproduce and extend our work. In addition, we will continue to main
 repository to reflect future improvements. Besides that, the leaderboard visualization is provided in
 Figure 6. We have also updated the related resources to the leaderboard.
 
-
-
-
       Figure 6: Overview of the leaderboard, ranked by average generation performance (ACC).
-
 
 A.2    W HY IS IT IMPORTANT TO INCLUDE TASKS WITH VARYING COMPLEXITY ?
 
@@ -1039,12 +946,8 @@ models on tasks of varying complexity, from factual retrieval to creative genera
 whether they truly leverage graph structures to reason like humans: inferring causality, resolving
 conflicting contexts, and extrapolating insights beyond explicit data. Without measuring how models
 
-
                                                 17
 Published as a conference paper at ICLR 2026
-
-
-
 
 handle complexity, evaluations risk overestimating their utility for real applications, where success
 hinges on synthesizing interconnected concepts, not just retrieving them. Complexity-aware assess-
@@ -1071,8 +974,6 @@ results are shown in Table 8.
                                               Medical Dataset
    Knowledge Breadth        1.25               3.45                     5.1                   10.14
    Reasoning Depth          1.82               5.23                     4.27                  8.27
-
-
 
 A.4   W HY CONSTRUCT TWO DATASETS FROM BOTH NOVELS AND THE MEDICAL CORPUS ?
 
@@ -1105,22 +1006,15 @@ GraphRAG model performs at each phase of its pipeline, rather than relying solel
 output metrics like answer accuracy. Traditional benchmarks often treat the entire process as a
 “black box”, obscuring whether failures stem from flawed knowledge graph construction, suboptimal
 
-
                                                       18
 Published as a conference paper at ICLR 2026
-
-
-
 
 Figure 7: An overview of building an effective GraphRAG system. It consists of two key parts: (i)
 the crucial principles for system design (left), and (ii) the most suitable application scenarios (right).
 
-
-
 retrieval, or weak reasoning. By designing metrics tailored to individual stages, such as graph
 completeness during logic mining, retrieval relevance in evidence collection, or contextual coherence
 in question generation, we isolate and diagnose weaknesses in specific components.
-
 
 A.7    C OMPARISON WITH EXISTING BENCHMARKS AND ANALYSIS PAPERS .
 
@@ -1132,8 +1026,6 @@ novels) with tasks of increasing complexity and stage-specific metrics to expose
 whether in graph construction, knowledge retrieval, or contextual synthesis. Leveraging this novel
 benchmark, we systematically investigate the conditions when GraphRAG surpasses traditional RAG
 systems and the underlying reasons for its success, offering guidelines for its practical application.
-
-
 
 B     TAKEAWAY F INDINGS
 
@@ -1153,12 +1045,8 @@ GraphRAG retrieves entities, relationships, and raw text snippets, risking sudde
 and hig reasoning costs. Future solutions need search boundaries to curb context growth and
 significantly lower costs.
 
-
                                                    19
 Published as a conference paper at ICLR 2026
-
-
-
 
 Table 9: Results of Generation Evaluation using GPT-4o-mini, covering tasks of varying complexity.
 
@@ -1198,9 +1086,6 @@ Table 9: Results of Generation Evaluation using GPT-4o-mini, covering tasks of v
                     StructRAG (Li et al., 2024)         55.38    27.53     56.17    22.79      62.48      65.66       60.21   42.35   45.76
                   KET-RAG (Huang et al., 2025)          60.35    31.99     39.56    19.52      45.27      29.04       43.04   33.67   31.93
 
-
-
-
 C     B ENCHMARK C ONSTRUCTION
 
 To address the critical limitations of existing RAG evaluation frameworks, we present a novel bench-
@@ -1236,12 +1121,8 @@ precise identification of what constitutes a reasoning step and how concepts int
 these relationships explicit, we establish a measurable foundation for distinguishing factual retrieval
 from genuine logical synthesis, a prerequisite for controlling question difficulty.
 
-
                                                                      20
 Published as a conference paper at ICLR 2026
-
-
-
 
 Table 10: Results of Retrieval performance using GPT-4o-mini, covering tasks of varying complexity.
 
@@ -1281,9 +1162,6 @@ Table 10: Results of Retrieval performance using GPT-4o-mini, covering tasks of 
                     StructRAG (Li et al., 2024)        63.25     37.26     61.75     35.68     62.55      32.01       62.76      46.75
                   KET-RAG (Huang et al., 2025)         86.44     57.07     80.62     30.86     89.07      44.59       44.06      32.38
 
-
-
-
 C.3     E VIDENCE C OLLECTION
 
 Real-world reasoning complexity arises not only from the number of “hops“ but from the structural
@@ -1320,22 +1198,13 @@ evidence, we assess whether the evidence can be logically derived from the corpu
 criteria are strict: given a question, if no evidence triple can be inferred from the corpus, the
 corresponding question is discarded. Similarly, for answer correction, we check whether the provided
 
-
                                                                     21
 Published as a conference paper at ICLR 2026
 
-
-
-
     Figure 8: Example prompts used for constructing the Novel Dataset in GraphRAG-Bench.
-
-
 
                                                22
 Published as a conference paper at ICLR 2026
-
-
-
 
 Table 11: Results of Generation Evaluation using Qwen2.5-14B, covering tasks of varying complexity.
 
@@ -1361,11 +1230,8 @@ Table 11: Results of Generation Evaluation using Qwen2.5-14B, covering tasks of 
 
 *Due to time and resource constraints, we tested our benchmark on a representative set of GraphRAG models.
 
-
-
 answer can be logically inferred from the evidence. This verification and correction process is
 supported by advanced models combined with human checking for final confirmation.
-
 
 C.6     R EFINEMENT
 
@@ -1376,7 +1242,6 @@ segment from which the evidence was derived and employ GPT-4.1 to refine the ori
 by integrating this segment. This ensures that each question not only retains the necessary logical
 structure but also provides relevant background context, thereby enhancing the overall clarity and
 rationality of the question.
-
 
 D     E XTENDING G RAPH RAG-B ENCH TO N EW D OMAINS
 
@@ -1403,12 +1268,8 @@ business structures and financial metrics, to a unified schema. It is worth noti
 domain contains a large amount of numerical data, which may require further processing. The details
 statistics of Legal and Financial Corpora are in Table 12.
 
-
                                                                      23
 Published as a conference paper at ICLR 2026
-
-
-
 
                                Table 12: Statistics of Legal and Financial Corpora.
 
@@ -1418,7 +1279,6 @@ statistics of Legal and Financial Corpora are in Table 12.
       U.S. Case Law              46.1K          114.23M                        Current Report                   1427         74.21M
       Total                      72.7K          295.58M                        Total                            2207        115.86M
             (a) Statistics of Legal Corpora.                                         (b) Statistics of Financial Corpora.
-
 
 Table 13: Corpus statistics for different benchmarks. We report the average number of entities and
 relations per 1k tokens (Avg. Entities, Avg. Relations), the proportion of non-isolated entities (Prop.
@@ -1473,12 +1333,8 @@ and more structured entity-relation graphs than existing datasets. In both the m
 subsets, the corpus contains higher average degrees (1.05 and 2.27, respectively), larger proportions
 of non-isolated entities (0.48 and 0.66), and increased average component sizes (3.15 and 3.99),
 
-
                                                                      24
 Published as a conference paper at ICLR 2026
-
-
-
 
 indicating more coherent and connected graph structures. These improvements address the sparsity
 and fragmentation observed in prior benchmarks, and offer a more suitable foundation for studying
@@ -1538,12 +1394,8 @@ answers, capturing both syntactic and semantic alignment (Lin, 2004).
 • A NSWER ACCURACY provides a dual assessment of answer quality: 1) Semantic alignment:
 Embedding-based similarity scores 2) Factual precision: Fine-grained statement-level verification
 
-
                                                   25
 Published as a conference paper at ICLR 2026
-
-
-
 
 This combined approach ensures answers are both contextually appropriate and factually accurate.
                                    AC = α · F C + (1 − α) · SS                                     (5)
@@ -1555,7 +1407,6 @@ Semantic similarity, they are defined as:
                                                  TP + FP + FN                                      (6)
                                        SS = cos(fi , cj ),
                                     
-
 
 • FAITHFULNESS specifically targets hallucination risks by measuring claim-to-evidence alignment.
 The metric calculates what percentage of answer assertions are directly supported by the retrieved
@@ -1604,12 +1455,8 @@ G.3   E XPERIMENTS ON GRAPH CONSTRUCTION EFFICIENCY
 To assess the practical deployment costs of different frameworks, we evaluated the graph construction
 efficiency on the Novel dataset. We used one book (approximately 56k tokens) as the input corpus
 
-
                                                   26
 Published as a conference paper at ICLR 2026
-
-
-
 
 Table 15: Construction time and all token usage during the indexing phase across different GraphRAG.
 
@@ -1623,8 +1470,6 @@ Table 15: Construction time and all token usage during the indexing phase across
       RAPTOR (Sarthi et al., 2024)            135.21              113641                1900                 115541
       KET-RAG (Huang et al., 2025)            350.43              433191               84360                 517551
       LAZY-GraphRAG                           253.59              519394               71756                 591150
-
-
 
 and recorded the construction time, total input tokens, and completion tokens during the indexing
 phase. The quantitative results are presented in Table 15.
@@ -1649,8 +1494,6 @@ for applications with limited time or computational budgets.
           Qwen2.5-7b        57.45              53.53                   60.52                   55.65         56.79
           Qwen2.5-14b       57.56              56.01                   61.95                   60.91         59.10
 
-
-
 G.4     E XPERIMENTS ON THE IMPACT OF LLM SIZE
 
 To investigate the dependence of GraphRAG performance on the underlying LLM capability, we con-
@@ -1674,12 +1517,8 @@ To evaluate the scalability of GraphRAG compared to Standard RAG across varying 
 we conducted controlled experiments on the Novel dataset. We defined the corpus sizes based on
 token counts calculated via tiktoken: Small (∼56k tokens, representing a single book unit), Medium
 
-
                                                              27
 Published as a conference paper at ICLR 2026
-
-
-
 
         Table 17: Generation Evaluation (ACC) across Novel dataset under different corpus Sizes
 
@@ -1693,9 +1532,6 @@ token counts calculated via tiktoken: Small (∼56k tokens, representing a singl
            Medium                     603k                  58.43                          41.33                              62.06                              52.54
            Large                     1132k                  58.04                          43.20                              62.43                              47.19
 
-
-
-
 (∼603k tokens), and Large (∼1132k tokens, representing the full dataset). We utilized HippoRAG2
 as the representative GraphRAG method and compared it against Standard RAG across these scales.
 The quantitative results are presented in Table 17.
@@ -1707,7 +1543,6 @@ contrast, GraphRAG (HippoRAG2) exhibits remarkable stability, maintaining consis
 across all scales (e.g., Fact Retrieval remains steady at ∼60%). This confirms that the performance
 stability is driven by the structural constraints of the graph (i.e., explicit entity and triple matching),
 which effectively filter out the retrieval noise that tends to accumulate with increasing corpus size.
-
 
 H        I MPLEMENTATION D ETAILS
 
@@ -1730,9 +1565,6 @@ MS-GraphRAG(global) (Edge et al., 2024)     Textual Knowledge Graph             
        structRAG (Li et al., 2024)        Hierarchical Knowledge Graph        Hierarchical Node      Query Embedding                      Node, Path              Literal Text + Structural Info
      KET-RAG (Huang et al., 2025)          Knowledge-Enhanced Tree          Keyword, Entity, Chunk   Query (multi-index)           Keyword, Entity, Chunk                  Literal Text
 
-
-
-
 As discussed in previous work (Gao et al., 2023; Lewis et al., 2020; Zhou et al., 2025), RAG
 models comprise three core components: indexing, retrieval, and generation, each with its specific
 implementation details as presented in Table 18. Some explanation should be given to the content
@@ -1751,12 +1583,8 @@ on our benchmark, including:
 
             • MS-G RAPH RAG( LOCAL ): Microsoft-GraphRAG based on local retrieval granularity.
 
-
                                                                                             28
 Published as a conference paper at ICLR 2026
-
-
-
 
         • MS-G RAPH RAG( GLOBAL ): Microsoft-GraphRAG based on global retrieval granularity.
 
@@ -1797,7 +1625,6 @@ representative GraphRAG models. We will include more SOTA models, like ArchRAG (
 2025b) PIKE-RAG (Wang et al., 2025a) MedRAG (Zhao et al., 2025) PathRAG (Chen et al., 2025a)
 DBCopilot (Wang et al., 2025c) LightPROF (Ao et al., 2025) CG-RAG (Hu et al., 2025).
 
-
 H.2     C ONFIGURATION OF G RAPH RAG M ODELS
 
 In our experiments, we maintained consistent conditions for fair comparison. Specifically, all
@@ -1809,7 +1636,6 @@ and generation methods) without modification to assess their native performance.
 ensures both comparability across systems and realistic evaluation of their practical capabilities. The
 detailed configuration parameters are following:
 
-
     RAG Configuration
 
     {
@@ -1819,13 +1645,8 @@ detailed configuration parameters are following:
         "chunk_token_size": 256,
     }
 
-
-
                                                   29
 Published as a conference paper at ICLR 2026
-
-
-
 
    MS-GraphRAG(global&local) Configuration
 
@@ -1838,7 +1659,6 @@ detailed configuration parameters are following:
        "community_reports_max_length": 2000,
        "community_reports_max_input_length": 8000
    }
-
 
    LightRAG Configuration
 
@@ -1853,7 +1673,6 @@ detailed configuration parameters are following:
        "max_token_for_local_context": 4000
    }
 
-
    FastGraphRAG Configuration
 
    {
@@ -1862,7 +1681,6 @@ detailed configuration parameters are following:
        "relation_ranking_policy": 64,
        "chunk_ranking_policy": 8,
    }
-
 
    HippoRAG2 Configuration
 
@@ -1875,7 +1693,6 @@ detailed configuration parameters are following:
        "graph_type": facts_and_sim_passage_node_unidirectional,
    }
 
-
    HippoRAG Configuration
 
    {
@@ -1887,13 +1704,8 @@ detailed configuration parameters are following:
        "relationships_max_tokens": 2000,
    }
 
-
-
                                                30
 Published as a conference paper at ICLR 2026
-
-
-
 
       RAPTOR Configuration
 
@@ -1907,7 +1719,6 @@ detailed configuration parameters are following:
            ’cluster_metric’: cosine,
            ’threshold_cluster_num’: 5000
       }
-
 
 I     R ELATED W ORK
 I.1       T RADITIONAL RAG AND THEIR L IMITATIONS
@@ -1953,23 +1764,13 @@ I.2       G RAPH RAG AND ITS A DVANTAGES
 To address this, graph retrieval-augmented generation (GraphRAG) (Peng et al., 2024; Procko &
 Ochoa, 2024) has recently emerged as a powerful paradigm that leverages external structured graphs
 
-
                                                   31
 Published as a conference paper at ICLR 2026
 
-
-
-
   Figure 10: Example prompts used for constructing the Medical Dataset in GraphRAG-Bench.
-
-
-
 
                                                32
 Published as a conference paper at ICLR 2026
-
-
-
 
 to improve LLMs’ capability on contextual comprehension (Han et al., 2024; Zhang et al., 2025a).
 Early efforts, like Microsoft GraphRAG (Edge et al., 2024) and its variant LazyGraphRAG (Dar-
@@ -1998,7 +1799,6 @@ during retrieval. Combined with LLMs, this transparent architecture supports mul
 synthesis, critical for specialized domains like healthcare and finance (Procko & Ochoa, 2024; Han
 et al., 2024).
 
-
 I.3   E XISTING B ENCHMARKS AND A NALYSIS
 
 It is crucial to identify the factors that are currently limiting GraphRAG’s real-world performance.
@@ -2016,7 +1816,6 @@ fail, whether in graph construction, knowledge retrieval, or contextual synthesi
 benchmark, we systematically investigate the conditions when GraphRAG surpasses traditional RAG
 systems and the underlying reasons for its success, offering guidelines for its practical application.
 
-
 J     L IMITATION
 
 While our benchmark advances GraphRAG evaluation by systematically addressing reasoning com-
@@ -2030,12 +1829,8 @@ multimodal interplay despite its growing practical relevance. Future iterations 
 to incorporate multimodal evaluation, testing how graph-based retrieval and reasoning mechanisms
 generalize to hybrid knowledge representations while preserving contextual fidelity across data types.
 
-
                                                   33
 Published as a conference paper at ICLR 2026
-
-
-
 
 K    B ROADER I MPACT
 Our work introduces a paradigm shift in how to comprehensively evaluate GraphRAG systems,
@@ -2062,8 +1857,4 @@ clarity and style. Additionally, it was used to help set up the initial format f
 authors made all final decisions on the content, carefully checking and editing all suggestions from
 the model to ensure the scientific accuracy and integrity of this work.
 
-
-
-
                                                   34
-

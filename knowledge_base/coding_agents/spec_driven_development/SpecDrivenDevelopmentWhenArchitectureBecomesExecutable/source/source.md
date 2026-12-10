@@ -93,7 +93,6 @@ SDD provides architectural determinism, reduced systemic drift, and multi-langua
 
 Every major shift in the history of software engineering has been driven by one consistent force: the rise of abstraction. The earliest generation of software was written in raw machine code before Assembly introduced a layer of readability and control. Higher-level languages have evolved across multiple distinct paradigms, enabling the development of general-purpose languages such as C, Java, and Python, and their derivatives.
 
-
 These languages enabled advances in abstraction, in which concepts such as memory management and platform-specific quirks were masked from the day-to-day workflow and handled on the developer's behalf. This level of accessibility allowed for the growth of the broader ecosystem, as with each emergent generation of languages, complementary supporting toolchains evolved.
 
 Figure 1: Generations of Programming Language
@@ -499,7 +498,6 @@ Architecture
 									Looks Good to Me: Why Judging AI Output Takes Knowledge of Your Own
 
 ### The InfoQ Newsletter
-
 
         A round-up of last week’s content on InfoQ sent out every Tuesday. Join a community of over 250,000 senior developers.
         

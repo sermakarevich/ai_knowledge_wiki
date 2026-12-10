@@ -47,15 +47,11 @@ Most workspace AI tools flatten your complex office documents into a single, uns
 
 **DocMason** is built on a different thesis: **answers must be strictly traceable.** It compiles your private decks, spreadsheets, PDFs, and emails into a local, file-based knowledge base. Instead of chatting with anonymous text chunks, your AI agent reasons over structured, multimodal evidence bundles. It’s not a cloud service or a lightweight wrapper. It is a local repo-native work system operated through ChatGPT Work, Codex mode, or Claude Code. No hidden backends, no cloud ingestion. Just your files, and answers you can actually trust.
 
-
-
 ## How It Works: A Production-Grade Runtime
 
 DocMason is designed to enforce strict data contracts and provenance boundaries. The repo holds the truth; the agent does the reasoning.
 
 ![DocMason Architecture](./docs/architecture/architecture.svg)
-
-
 
 ## Why This Exists
 
@@ -67,8 +63,6 @@ Most document AI tools map complex corporate files into flat, unreadable text st
 - **Cross-Document Reasoning**: Multi-part proposals are disconnected, making global synthesis impossible.
 
 DocMason addresses this by forcing AI to respect original document structure and visual semantics. It produces deterministic file-based evidence, runs strong offline retrieval and trace algorithms, and validates the resulting knowledge base through strict code rules — all locally, with nothing leaving your machine. The repo holds the truth. The agent does the reasoning.
-
-
 
 ## Two Easy Ways to Start
 
@@ -89,8 +83,6 @@ Getting started requires zero developer experience. Just drop your files and let
   Once it's done, start asking complex research questions against the entire published corpus.
 
 *Inside a valid workspace, you do not need to memorize internal commands. Just speak naturally to your AI agent.*
-
-
 
 ## Getting Started on macOS
 
@@ -144,8 +136,6 @@ DocMason stages, compiles, validates, and publishes your documents into a search
 
 Your answers come with exact source identity and provenance trace — you can verify every claim against the original file and page.
 
-
-
 ## The Public Proof Case (Demo Bundle)
 
 If you want to see a rigorously traceable answer before using your own files, the fastest public proof uses the ICO + GCS demo corpus compiled from official UK public-sector releases.
@@ -160,8 +150,6 @@ If you want to see a rigorously traceable answer before using your own files, th
 - **Strict Provenance:** The answer explicitly points to the exact document origin, instead of blurring the corpus into one anonymous narrative.
 - **Inherently Traceable:** It provides the real evidence bundles so you can verify the root context.
 
-
-
 ## Why It Feels Safer
 
 DocMason is built for **deep research** over your real work files — where every answer must be **traceable** to its actual source.
@@ -172,8 +160,6 @@ DocMason is built for **deep research** over your real work files — where ever
 
 **What gets installed:** DocMason needs **[LibreOffice](https://www.libreoffice.org/)** to parse Office files (`.pptx`, `.docx`, `.xlsx`) with full fidelity — this is the most important external dependency. It also sets up a local Python environment automatically. All setup is handled through your AI agent — just approve installations when prompted.
 
-
-
 ## Supported Work File Types
 
 - **First-Class Office & PDF**: `pdf`, `pptx`, `ppt`, `docx`, `doc`, `xlsx`, `xls`
@@ -182,8 +168,6 @@ DocMason is built for **deep research** over your real work files — where ever
 
 High-fidelity Office file parsing relies on a lightweight local LibreOffice shim. PDF parsing uses the embedded stack (`PyMuPDF`, `pypdfium2`, `pypdf`, `pillow`). Together they preserve multimodal structure, layout, and sheet/page context for deeper analysis, not just plain-text extraction. Markdown, plain text, `.eml`, and the lightweight-compatible family do not require LibreOffice.
 
-
-
 ## What You Get Today
 
 - **Incremental Sync**: Add or revise files in `original_doc/`, and DocMason can quietly rebuild and republish your local `knowledge_base/current/` without forcing a full reset.
@@ -191,8 +175,6 @@ High-fidelity Office file parsing relies on a lightweight local LibreOffice shim
 - **Rich Source Parsing**: First-class handling for `.pdf`, `.pptx`, `.xlsx`, `.md`, `.eml`, and more.
 - **Deterministic Retrieval**: Exact provenance trace over published corpora.
 - **Review Surface**: Conversation-native logging and extraction for real analysis.
-
-
 
 ## Privacy and Local-First Boundary
 
@@ -314,4 +296,3 @@ warn_unused_configs = true
 - skills/ (dir, 35 files, ~2323 lines)
 - src/ (dir, 48 files, ~57771 lines)
 - tests/ (dir, 30 files, ~30092 lines)
-

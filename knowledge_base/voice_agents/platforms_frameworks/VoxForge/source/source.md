@@ -478,4 +478,3 @@ reportMissingTypeStubs = false
 - src/ (dir, 207 files, ~21820 lines)
 - tests/ (dir, 102 files, ~9944 lines)
 - uv.lock (~3792 lines)
-

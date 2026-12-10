@@ -112,7 +112,6 @@ Verbatim example (README.md:129-154):
 import asyncio
 from agents.realtime import RealtimeAgent, RealtimeRunner
 
-
 async def main() -> None:
     agent = RealtimeAgent(
         name="Assistant", instructions="You are a helpful voice assistant. Keep responses short."
@@ -131,7 +130,6 @@ async def main() -> None:
             elif event.type == "agent_end":
                 break
 
-
 if __name__ == "__main__":
     asyncio.run(main())
 ```
@@ -149,7 +147,6 @@ import numpy as np
 from agents import Agent
 from agents.voice import AudioInput, SingleAgentVoiceWorkflow, VoicePipeline
 
-
 async def main() -> None:
     agent = Agent(name="Assistant", instructions="You are a helpful voice assistant.")
     pipeline = VoicePipeline(workflow=SingleAgentVoiceWorkflow(agent))
@@ -160,7 +157,6 @@ async def main() -> None:
         if event.type == "voice_stream_event_audio":
             # Forward or play event.data.
             pass
-
 
 if __name__ == "__main__":
     asyncio.run(main())

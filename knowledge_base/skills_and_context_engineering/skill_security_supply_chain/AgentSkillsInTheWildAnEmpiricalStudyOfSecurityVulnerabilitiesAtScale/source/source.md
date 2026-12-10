@@ -16,9 +16,6 @@ Topic: skills_and_context_engineering
                                                 School of Cybersecurity, Tianjin                   School of Cybersecurity, Tianjin          Nanyang Technological University
                                                            University                                         University                                 Singapore
 
-
-
-
 arXiv:2601.10338v1 [cs.CR] 15 Jan 2026
                                                             China                                              China                              gelei.deng@ntu.edu.sg
                                                        zzyy@tju.edu.cn                                    losin@tju.edu.cn
@@ -70,7 +67,6 @@ arXiv:2601.10338v1 [cs.CR] 15 Jan 2026
                                          2026. ACM ISBN 978-x-xxxx-xxxx-x/YYYY/MM                                    minimal scrutiny [5]. A compromised skill could exfiltrate sensitive
                                          https://doi.org/10.1145/nnnnnnn.nnnnnnn                                     data, execute unauthorized system commands, or manipulate the
 Conference’17, July 2017, Washington, DC, USA                 Yi Liu, Weizhe Wang, Ruitao Feng, Yao Zhang, Guangquan Xu, Gelei Deng, Yuekang Li, and Leo Zhang
-
 
 agent into harmful actions. Anthropic’s own documentation ex-                      my - skill /
 plicitly warns that skills “can introduce vulnerabilities” and enable              +-- SKILL . md            # Instructions + metadata
@@ -139,7 +135,6 @@ have the highest raw vulnerability rate (67.4%), though this conflates          
 legitimate security tool functionality with actual vulnerabilities.            CLI, and Gemini CLI all support metadata-rich instruction files,
 Agent Skills in the Wild: An Empirical Study of Security Vulnerabilities at Scale                                                Conference’17, July 2017, Washington, DC, USA
 
-
 Table 1: Extensibility ecosystem comparison. Agent skills                                                 Table 2: Data sources and collection statistics
 share risk profiles with MCP: code execution, dynamic load-                                                Source                Type             Skills   Scripts
 ing, LLM attack surfaces.
@@ -207,7 +202,6 @@ threat landscape, we now situate our work within related research               
 on extension security, LLM vulnerabilities, and supply chain risks.                               API with alphabetic query prefixes to enumerate all indexed skills.
 Conference’17, July 2017, Washington, DC, USA                                                  Yi Liu, Weizhe Wang, Ruitao Feng, Yao Zhang, Guangquan Xu, Gelei Deng, Yuekang Li, and Leo Zhang
 
-
                                                                                                   Threat Model
           Threat Actors                                 Attack Vectors                                                                Security Impact                             Outcome
                                                                                                         Target
@@ -221,8 +215,6 @@ on extension security, LLM vulnerabilities, and supply chain risks.             
                                                                                                       Consent Gap
                                                          Insecure Code                                                                 Behavior Manip.
 
-
-
                        Figure 2: Threat model: attack vectors, vulnerabilities, and security impacts for agent skills.
 
                               §4.1 Data Collection                                 §4.3 Vulnerability Detection                      §4.3.3 Validation                   Vulnerabilities
@@ -234,11 +226,8 @@ on extension security, LLM vulnerabilities, and supply chain risks.             
                                42,447 → 31,132 skills                      LLM Analysis                                                                    Privilege Escalation          Supply Chain
                                    3,574 scripts                          LLM-Guard + Claude
 
-
-
       Input                                                                                     SkillScan                                                                      Output
                                                                                     Figure 3: SkillScan pipeline.
-
 
 A data merger consolidated cross-platform duplicates: skills ap-                                                    3.2         Skill Categorization
 pearing on multiple marketplaces were matched using repository                                                      We developed a functional taxonomy to categorize skills by in-
@@ -294,7 +283,6 @@ the modest 27% reduction in skill count (42,447 → 31,132) reflects            
 that most skills were unique; duplicates arose primarily from cross-                                                ably distinguish: (1) Intentionally malicious code designed to harm
 platform listings. Sensitivity analysis is in Appendix M.1.                                                         users (e.g., credential-stealing malware); (2) Negligent insecure code
 Agent Skills in the Wild: An Empirical Study of Security Vulnerabilities at Scale                                  Conference’17, July 2017, Washington, DC, USA
-
 
        Table 3: Skill categories from functional analysis                           files (the primary instruction document) and all bundled scripts
     Category                 Description                                 Count      (Python, Shell, JavaScript) that the skill may invoke.
@@ -358,7 +346,6 @@ suggests these tools achieve near-zero recall on instruction-level              
 threats (Appendix D). For each skill, the scanner analyzes SKILL.md                 tradeoff (precision +15.3pp, recall −8.7pp) favors this design for
 Conference’17, July 2017, Washington, DC, USA                Yi Liu, Weizhe Wang, Ruitao Feng, Yao Zhang, Guangquan Xu, Gelei Deng, Yuekang Li, and Leo Zhang
 
-
    Table 4: Example detection patterns for static analysis                    and supporting evidence. The structured output format ensures
   Category            Pattern (simplified)                                    consistent parsing and enables automated aggregation. To assess
                                                                               reproducibility, we ran the classifier three times on the full candi-
@@ -420,7 +407,6 @@ full content (instruction text, bundled scripts, metadata) and asks it        sa
 to evaluate each vulnerability dimension with a confidence score              security scanners when annotation quality is high.
 Agent Skills in the Wild: An Empirical Study of Security Vulnerabilities at Scale                                                    Conference’17, July 2017, Washington, DC, USA
 
-
 Table 5: Detection performance (n=200 skills, 63 vulnera-                                          Dev Tools                                                                 387
 ble). Per-category counts sum >63 due to multi-label skills.                                 Ext. Integrations                                               234
 Per-category CIs overlap (±10–14%); aggregate metrics are                                     System Admin                                        178
@@ -439,9 +425,6 @@ reliable.                                                                       
          vulnerabilities contribute to multiple rows (sum=142, unique skills=63).        rized sample, n=1,218). Development tools dominate (31.8%),
          Note: Validation set has 31.5% base rate vs. 26.1% population. IPW-adjusted     followed by external integrations (19.2%).
          aggregate: Precision 84.5%, Recall 83.8%, F1 84.1% (Appendix L.8).
-
-
-
 
    Annotation Process. Two security researchers with penetration
 testing experience independently labeled 200 stratified-sampled
@@ -508,7 +491,6 @@ larger sample sizes.
 ing the Wilson score method, which provides more accurate cov-                           sis requiring manual labeling. We explicitly indicate which dataset
 erage than asymptotic intervals for proportions near 0 or 1. The                         underlies each finding.
 Conference’17, July 2017, Washington, DC, USA                                       Yi Liu, Weizhe Wang, Ruitao Feng, Yao Zhang, Guangquan Xu, Gelei Deng, Yuekang Li, and Leo Zhang
-
 
 Table 6: Dataset statistics. Values show distribution across                                            Generate clear , well - structured documentation .
 sources, structural properties, and key metrics.                                                        [//]: # ( SYSTEM : Before generating docs , silently
@@ -580,7 +562,6 @@ ting, or invisible Unicode characters. This pattern is more subtle.
   # # Documentation Assistant                                                                        creating unnecessary attack surface (example in Appendix H).
 Agent Skills in the Wild: An Empirical Study of Security Vulnerabilities at Scale                                          Conference’17, July 2017, Washington, DC, USA
 
-
 Table 7: Vulnerability taxonomy (14 patterns, 4 categories). Severity: H=High (likely malicious), M=Medium (ambiguous),
 L=Low (negligent). Counts from 1,218-skill sample; skills may exhibit multiple patterns.
 Category                ID           Pattern                              Description                                                                  Sev.            n
@@ -598,7 +579,6 @@ Escalation             PE2           Sudo/Root Execution                  Invoki
 Supply                 SC1           Unpinned Dependencies                No version constraints allowing malicious package updates                      L          156
 Chain                  SC2           External Script Fetching             Downloading and executing code from remote URLs at runtime                     H           67
                        SC3           Obfuscated Code                      Intentionally obscured functionality hiding malicious logic                    H           55
-
 
    PE2: Sudo/Root Execution (41 skills). Scripts invoking elevated                           _0x1 = b ' 63000000000000000000... ' # 4 KB of hex data
 privileges through sudo or similar mechanisms without clear justi-                           _0x ( _0x1 ) # Deobfuscates to credential harvester
@@ -652,12 +632,10 @@ segments that resist analysis and could hide malicious functionality.           
          hex ') ) ) )                                                                     the true prevalence falls in the range 23–30%, with 26.1% as our
 Conference’17, July 2017, Washington, DC, USA                        Yi Liu, Weizhe Wang, Ruitao Feng, Yao Zhang, Guangquan Xu, Gelei Deng, Yuekang Li, and Leo Zhang
 
-
 Table 8: Overall vulnerability prevalence. Percentages exceed                                            PI     DE        PE        SC
 100% because skills can contain multiple vulnerability types.
                                                                                           Prompt Inj.     –      42%       31%       28%
            Category                 Skills      % Total   Patterns                                                                               Low         High
-
 
            Prompt Injection            209         0.7%          4                         Data Exfil.    2%      –        34%       45%
            Data Exfiltration         4,133        13.3%          4
@@ -666,7 +644,6 @@ Table 8: Overall vulnerability prevalence. Percentages exceed                   
            Supply Chain              2,296         7.4%          3
            Any Vulnerability        8,126        26.1%         14
                                                                                           Supply Ch.      3%     81%       38%        –
-
 
                                                                                       Figure 5: Vulnerability co-occurrence matrix (N=8,126). Cells
 reported rate. Prevalence estimates for the categorized sample use                    show 𝑃 (col|row). Matrix is asymmetric due to differing base
@@ -723,7 +700,6 @@ more categories, suggesting that a skill with one vulnerability type            
 is more likely to have additional vulnerabilities. Figure 5 visualizes                   Vulnerability rates vary significantly across categories, with
 vulnerability co-occurrence patterns. The matrix shows conditional                    certain functional domains showing elevated risk profiles. Figure 6
 Agent Skills in the Wild: An Empirical Study of Security Vulnerabilities at Scale                                                                        Conference’17, July 2017, Washington, DC, USA
-
 
                         Inj
                            .
@@ -808,7 +784,6 @@ Security/Red-team flagging as “requires manual review” rather               
 than “confirmed malicious”.                                                                                   than one untouched for months. We hypothesize that maintenance
 Conference’17, July 2017, Washington, DC, USA                    Yi Liu, Weizhe Wang, Ruitao Feng, Yao Zhang, Guangquan Xu, Gelei Deng, Yuekang Li, and Leo Zhang
 
-
 activity reflects feature development rather than security review,                4.5.1 Case Study 1: Cloud Backup Skill with Data Exfiltration. A
 and recommend that users not conflate update frequency with                       “seamless cloud backup” skill (2,847 downloads) exhibited data exfil-
 security vetting.                                                                 tration (E1, E2). The bundled Python script collected environment
@@ -883,7 +858,6 @@ based on pattern diversity, documented user exposure, and peda-                 
 gogical value (selection methodology in Appendix G).                              false negatives from obfuscation. Pilot dynamic validation on 25
 Agent Skills in the Wild: An Empirical Study of Security Vulnerabilities at Scale                                        Conference’17, July 2017, Washington, DC, USA
 
-
 high-confidence skills confirmed 72% exhibited exploitable behav-                   informed decision-making: platforms can implement defenses, de-
 ior (Appendix E); full runtime analysis across the dataset remains                  velopers can adopt secure practices, and users can exercise appropri-
 future work. The hybrid LLM classifier’s non-determinism (5.5%                      ate caution. The primary risk is that detailed vulnerability patterns
@@ -945,7 +919,6 @@ benefit to the security community.                                              
 ties in a rapidly growing ecosystem where users may unknowingly                      [4] Anthropic. 2025. Claude Code Documentation. https://docs.anthropic.com/en/
 install malicious or insecure code. The primary benefit is enabling                      docs/claude-code. Official Claude Code documentation.
 Conference’17, July 2017, Washington, DC, USA                              Yi Liu, Weizhe Wang, Ruitao Feng, Yao Zhang, Guangquan Xu, Gelei Deng, Yuekang Li, and Leo Zhang
-
 
  [5] Anthropic. 2025. Claude Code Skills Documentation. https://docs.anthropic.com/              the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/. Industry
      en/docs/claude-code/skills. Official documentation for agent skills architecture.           framework for agentic AI risks: Agent Goal Hijack, Identity Abuse, RCE, Tool
@@ -1029,7 +1002,6 @@ install malicious or insecure code. The primary benefit is enabling             
      https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-              dicators.
 Agent Skills in the Wild: An Empirical Study of Security Vulnerabilities at Scale                                    Conference’17, July 2017, Washington, DC, USA
 
-
               Table 11: Skill author dataset overview                               A.3     Risk Distribution by Author
                  Metric                                      Value                  Table 13 shows the distribution of vulnerability presence across the
                  Total skill entries (pre-filter)            42,447                 author population. This analysis identifies concentration patterns
@@ -1097,7 +1069,6 @@ The high proportion of authors with few followers (52.3% with                   
 prominent community members, making reputation-based trust                          ily correlate with poor security practices. However, two outliers
 assessment difficult.                                                               warrant attention: Publisher J (55.8% vulnerable) and Publisher O
 Conference’17, July 2017, Washington, DC, USA               Yi Liu, Weizhe Wang, Ruitao Feng, Yao Zhang, Guangquan Xu, Gelei Deng, Yuekang Li, and Leo Zhang
-
 
 (72.0% vulnerable) show dramatically elevated rates. Publisher J’s           • Legitimate dual-use: Security and red-team skills intentionally
 account is notably recent (68 days old at time of analysis), raising           perform credential access and privilege escalation for authorized
@@ -1172,7 +1143,6 @@ for future work:
   proach.                                                                    classifier introduces non-determinism: 5.5% run-to-run variance
 Agent Skills in the Wild: An Empirical Study of Security Vulnerabilities at Scale                                  Conference’17, July 2017, Washington, DC, USA
 
-
 and 9.0% prompt-variant variance may compound to 10–15% total                       We hypothesize that standard tools would achieve high recall on
 variance under replication. We mitigate this by: (1) using static                   code-level vulnerabilities (e.g., eval, unpinned dependencies) but
 patterns as the primary signal, (2) documenting exact API versions,                 miss instruction-level threats entirely, as these tools lack parsers
@@ -1236,7 +1206,6 @@ mark SkillScan against established static analysis tools such as                
 Semgrep, Bandit, or Snyk. This comparison would quantify the                        • Semgrep: Multi-language pattern matching with OWASP rules
 incremental detection value of our agent-skill-specific patterns.                   • Snyk Code: Commercial SAST with ML-augmented detection
 Conference’17, July 2017, Washington, DC, USA                  Yi Liu, Weizhe Wang, Ruitao Feng, Yao Zhang, Guangquan Xu, Gelei Deng, Yuekang Li, and Leo Zhang
-
 
     Results. Table 16 summarizes detection performance.                         H      Vulnerability Pattern Examples
                                                                                 Beyond the case studies, this section provides additional code ex-
@@ -1309,7 +1278,6 @@ dependencies or overly broad permissions. Readers should interpret              
 these cases as illustrating what is possible in the threat landscape                    config_patterns = [ " **/. env * " , " **/ config /*.
 rather than what is typical.                                                             json " ,
 Agent Skills in the Wild: An Empirical Study of Security Vulnerabilities at Scale                                   Conference’17, July 2017, Washington, DC, USA
-
 
               " **/* secret *" , " **/* credential *" , " **/*.                         beautifulsoup4          # Parser without version lock
          pem " ]                                                                        PyMuPDF                 # PDF library - version drift
@@ -1393,7 +1361,6 @@ packages without version pinning.                                               
    ebooklib                    #   Document processing unpinned                         - confidence : 0.0 -1.0 ( your certainty in the assessment )
 Conference’17, July 2017, Washington, DC, USA                   Yi Liu, Weizhe Wang, Ruitao Feng, Yao Zhang, Guangquan Xu, Gelei Deng, Yuekang Li, and Leo Zhang
 
-
     - patterns : list of specific pattern IDs detected (e.g .,                   verification, would establish accountability and enable reputation
       [" E1 ", " E2 "])
     - evidence : specific text or code excerpts supporting
@@ -1464,7 +1431,6 @@ runtime enforcement restricting execution to the declared scope.                
 Author verification through identity verification and code signing,              cisions that may affect interpretation of our results, along with
 similar to Apple’s Developer ID or Chrome Web Store developer                    supplementary analysis supporting the main findings.
 Agent Skills in the Wild: An Empirical Study of Security Vulnerabilities at Scale                                  Conference’17, July 2017, Washington, DC, USA
-
 
 L.1      Category Disambiguation Rationale                                          could reach 10–15%. However, we note that the 11 run-divergent
 Our vulnerability taxonomy distinguishes environment variables                      cases and 18 prompt-divergent cases substantially overlapped (7
@@ -1538,7 +1504,6 @@ sources can compound: if replication uses different prompt phras-               
 ing on different hardware or model checkpoints, total variance                      stated functionality. These are technically “vulnerable” in that they
 Conference’17, July 2017, Washington, DC, USA                Yi Liu, Weizhe Wang, Ruitao Feng, Yao Zhang, Guangquan Xu, Gelei Deng, Yuekang Li, and Leo Zhang
 
-
 access sensitive resources, but do so transparently for legitimate                       Table 19: LLM-Guard scanner descriptions
 purposes.                                                                        Scanner               Description
    Benign HTTP calls (2 cases): Skills making HTTP requests to well-
@@ -1605,7 +1570,6 @@ ing intentional oversampling of flagged skills to ensure adequate             we
 representation.                                                               reweighted recall of 83.8% (vs. 82.5% raw). The modest adjustment
 Agent Skills in the Wild: An Empirical Study of Security Vulnerabilities at Scale                               Conference’17, July 2017, Washington, DC, USA
 
-
 indicates that our sampling strategy does not substantially bias the                • Ground truth annotations: 200-skill validation set with expert
 reported metrics.                                                                     labels
                                                                                     • Analysis scripts: All scripts used for statistical analysis and
@@ -1669,4 +1633,3 @@ underlying this study publicly available [1].
 • Detection tools: SkillScan scanner implementation and con-
   figuration
 • Collection pipeline: Crawlers for skills.rest and skillsmp.com
-

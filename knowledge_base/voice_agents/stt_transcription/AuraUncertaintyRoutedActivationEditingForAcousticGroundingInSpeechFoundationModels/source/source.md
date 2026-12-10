@@ -12,14 +12,9 @@ Tool: pdftotext
                                                                                                        Los Angeles, USA
                                                                  {balaji1312, zilaiwang2001, zihan0312, shimohan, kaiyuanzhang}@ucla.edu, alwan@ee.ucla.edu
 
-
-
                                               Abstract—Attention encoder-decoder (AED) Speech Foundation Mod-            specific internal computations that control whether the decoder re-
                                            els achieve strong ASR performance but can generate acoustically              mains grounded in the audio. This aligns with interpretability studies
                                            unsupported text when inputs contain no speech, weak acoustic evidence,
-
-
-
 
 arXiv:2609.23979v1 [eess.AS] 21 Sep 2026
                                                                                                                          showing that attention heads often specialize into distinct functional
@@ -543,4 +538,3 @@ authors.                                                                        
      formers for children’s automatic speech recognition,” in 2024 IEEE
      International Conference on Acoustics, Speech and Signal Processing
      (ICASSP). IEEE, 2024, pp. 12747–12751.
-

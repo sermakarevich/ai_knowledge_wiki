@@ -102,8 +102,6 @@ Download the latest installer from [GitHub Releases](https://github.com/siddsach
   </tr>
 </table>
 
-
-
 ## What You Get
 
 | Area | Details |
@@ -387,4 +385,3 @@ torchaudio = { index = "pytorch-cpu" }
 - tests/ (dir, 680 files, ~186230 lines)
 - tool_guides/ (dir, 23 files, ~919 lines)
 - uv.lock (~5437 lines)
-

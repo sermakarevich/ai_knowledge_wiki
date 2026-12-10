@@ -9,16 +9,12 @@ Tool: pdftotext
                                                                                                        Bertil Braun
                                                                                                    contact@bertil-braun.de
 
-
                                                                                                            Abstract
                                                   Natural spoken interaction requires more than streaming ASR, language generation, and speech synthesis: a system must react to
                                               overlap without canceling on every acknowledgment, prepare a response before a turn is certain, and ensure canceled audio cannot
                                               enter conversation history. We present Voice-Light, a full-duplex cascaded voice agent that combines immediate acoustic onset, a
                                               causal adapter sharing a streaming ASR encoder, reversible playback control, and private speculative response generation. Structured
                                               tool calls execute concurrently with audible bridge speech, while browser acknowledgments make rendered audio authoritative for
-
-
-
 
 arXiv:2609.20995v1 [cs.SD] 17 Sep 2026
                                               durable history. Locked evaluation on 1,673 real-conversation silence candidates found that an earlier learned completion checkpoint
@@ -29,7 +25,6 @@ arXiv:2609.20995v1 [cs.SD] 17 Sep 2026
                                               synthetic data, model artifacts, evaluation code and summaries, source code, and deployment configuration supporting the result.
 
                                          Keywords: streaming voice agents, turn-taking, synthetic data, causal streaming inference, speech synthesis, tool use, deployment
-
 
                                          1 Introduction                                                               interruption, backchannel resumption, stale-generation re-
                                          A conventional voice assistant is often drawn as a serial                    jection, and audible-only history;
@@ -71,7 +66,6 @@ arXiv:2609.20995v1 [cs.SD] 17 Sep 2026
                                             its failure to replace stronger timing baselines;                      component failures. Voice-Light uses those boundaries to
                                           • a typed hybrid controller for reversible ducking, floor-taking         make overlap reversible, reject stale work, and construct history
 
-
                                                                                                                1
                                                                                                                          Tool providers
                                                                                                                            and search
@@ -92,7 +86,6 @@ arXiv:2609.20995v1 [cs.SD] 17 Sep 2026
 
 Figure 1: Production runtime. Immediate acoustic reaction and learned interaction evidence meet at a typed controller. Tool calls and results
 use a structured loop; acknowledged browser playback is authoritative for durable assistant history.
-
 
 from acknowledged audio. Its latency results are system mea-             4.1 Synthetic spoken tool use
 surements and are not directly comparable with model-internal            Spoken tool use was treated as a data and protocol
@@ -153,12 +146,9 @@ shows where the branches remain separate and where they
                                                                          a causal state curve with ramps, dips, and bounded noise. This
 meet the deployed system.
 
-
                                                                      2
             Pinned 27B teacher              3,999 canonical                Qwen3-1.7B
             and typed scenarios          tool-use conversations          LoRA experiment
-
-
 
           Typed interaction plans
                                           Dense causal frames
@@ -166,14 +156,11 @@ meet the deployed system.
                                                at 80 ms
                user speech
 
-
-
            Licensed two-speaker         ASR, VAD, alignment,             Frozen Nemotron                   Locked evaluation
            human conversations            regions, review                 causal adapter                  and deployed hybrid
 
 Figure 2: Two model-training branches feed one evaluated deployment. The turn-taking branch combines synthetic interaction timelines with
 separately prepared human evidence; the language-model branch uses synthetic typed conversations.
-
 
 prevents future assistant state or clean synthetic timing from         Table 1: Human conversational material in the locked corpus manifest.
 leaking into the adapter.                                              Source audio remains subject to its original access terms; only derived
@@ -224,7 +211,6 @@ pus manifest records 107 accepted conversations totaling 36.3          able para
 hours across conversation-disjoint train, validation, and test         0.6B encoder [16]. Nemotron is a cache-aware streaming
 splits. A manual pipeline-validation audit reviewed 12 dataset-        FastConformer-RNNT. Its activation caches allow new non-
 stratified recordings and applied targeted exclusions; broader         overlapping chunks to reuse prior work [1, 2]. This property
-
 
                                                                    3
 made it possible to share one streaming backbone between                        Table 3: Balanced synthetic holdout for Qwen3-1.7B. The same 160
@@ -302,7 +288,6 @@ Completion challenger (625)   Later experiment; V2 validation only              
 The final adapter emitted 200/210 expected calls, 198/210 exact                 the learned policy did not beat the Silero or LiveKit timing
 tool names, 200/210 schema-valid arguments, 198/210 concise                     baselines. This test evaluates historical step 3,500, not the
 bridges, 90/90 correct no-tool responses, and 180/180 valid                     deployed step-750 adapter.
-
 
                                                                             4
    The detectors do not score after identical amounts of silence.          tool completion, producing a deterministic mid-preamble stall.
@@ -393,7 +378,6 @@ Reusing one uninterrupted TTS session was implemented and
                                                                            cold readiness remains approximately 32–55 seconds. GPU
 reverted because it could strand the last bridge words until
 
-
                                                                        5
 snapshots failed for the multi-process CUDA layout, and an                p95 claims or independently quantify interruption, duck, or
 import-only CPU snapshot added about 30 seconds. Keeping                  backchannel-resume latency.
@@ -449,7 +433,6 @@ latency covers three sessions; component medians come from the
  median
  Final VAD to browser render, median                    836 ms
 
-
   The original 250–600 ms engineering target was not met
 consistently. The 800 ms line became a practical develop-
 ment reference, not a population target. The sessions were
@@ -457,12 +440,10 @@ neither scripted nor blinded, involved one operator, and omit
 users, acoustic conditions, accents, and networks outside the
 development setting. They do not justify population p50 or
 
-
                                                                       6
 Figure 4: Observable activity during a 20-second excerpt from an interactive microphone session. Green spans show detected user speech and
 gold spans show acknowledged assistant playback. The session exercised short backchannels and a floor-taking interruption, but the lanes
 intentionally do not assign semantic labels to individual overlaps.
-
 
 10 Discussion and limitations                                              The negative result is equally central: the historical learned
 The principal result is not a learned endpointer that replaces          completion policy did not beat simple deployable timing
@@ -526,7 +507,6 @@ session case study shows sub-second median server response
 while retaining scale-to-zero deployment.                               [19] H. Hu et al., “Qwen3-TTS Technical Report,” arXiv:2601.15621,
                                                                              2026.
 
-
                                                                     7
 [20] MagicHub, “Multi-stream Spontaneous Conversation Training          [26] B. Braun, “Voice-Light source code, data-generation pipelines,
      Datasets (English),” dataset description.                               evaluation records, and deployment documentation,” 2026.
@@ -536,9 +516,6 @@ while retaining scale-to-zero deployment.                               [19] H. 
 [24] Modal Labs, “Modal Documentation.”                                      point.”
 
 [25] B. Braun, “Voice-Light live demo.”                                 [30] B. Braun, “Voice-Light synthetic turn-taking audio.”
-
-
-
 
                                                                     8
 A Reproducibility snapshot
@@ -556,7 +533,6 @@ Kyutai TTS 1.6B                    f65439609986c392cb12df63938abcc550c3fb15
 Deployed adapter step 750          SHA-256 d5c8e02c61dc9c230eac57992278383b81f14e3b71935b8dc684fe5da4171011
 Release engineering checks         630 Python tests (1 skipped, 1 integration deselected), 38 browser tests, Ruff clean; not scientific evaluation
 
-
 A.1 Build and validation commands
 The release PDF is built from the committed source. From the repository root on Windows, the recorded validation sequence is:
 
@@ -570,8 +546,4 @@ tectonic --outdir output\pdf docs\technical-report\voice-light-technical-report.
   Model-dependent integration tests and the deployed microphone acceptance session require the documented external services,
 GPU environment, and uncommitted credentials; they are not implied by the local command sequence above.
 
-
-
-
                                                                           9
-

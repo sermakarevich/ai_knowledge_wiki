@@ -16,9 +16,6 @@ Topic: rag_and_retrieval
 
                                         Recent progress in Natural Language Understanding (NLU) is driv-                                                                      BoW Model with NLU Augmentation
 
-
-
-
                                                                                                                                          Query Latency (ms)
                                                                                                                                                                               Neural Matching Model                            BERT-large
                                         ing fast-paced advances in Information Retrieval (IR), largely owed                                                   104             Deep Language Model
@@ -26,9 +23,6 @@ Topic: rag_and_retrieval
                                         to fine-tuning deep language models (LMs) for document ranking.                                                                       ColBERT (ours)
 
                                         While remarkably effective, the ranking models based on these LMs                                                     103
-
-
-
 
 arXiv:2004.12832v2 [cs.IR] 4 Jun 2020
                                         increase computational cost by orders of magnitude over prior ap-                                                                                                                 ColBERT (full retrieval)
@@ -102,9 +96,6 @@ arXiv:2004.12832v2 [cs.IR] 4 Jun 2020
                                                     CNN / Match Kernels
                                                                                                                            MaxSim      MaxSim       MaxSim
 
-
-
-
                                        Document
 
    Query           Document                             Query                     Query         Document               Query                    Document
@@ -165,9 +156,6 @@ the same time, as in BERT’s transformer architecture [25].
         a full collection using vector similarity indexes (§3.6).
     (4) We evaluate ColBERT on MS MARCO and TREC CAR, two                             MaxSim          MaxSim                MaxSim
         recent passage search collections.
-
-
-
 
                                                                                                                                            Offline Indexing
                                                                              Query Encoder, fQ              Document Encoder, fD
@@ -455,7 +443,6 @@ ColBERT (over BERTbase )                      34.9                 34.9         
 Table 1: “Re-ranking” results on MS MARCO. Each neural model re-ranks the official top-1000 results produced by BM25.
 Latency is reported for re-ranking only. To obtain the end-to-end latency in Figure 1, we add the BM25 latency from Table 2.
 
-
 Method                          MRR@10 (Dev)         MRR@10 (Local Eval)    Latency (ms)         Recall@50     Recall@200        Recall@1000
 BM25 (official)                       16.7                   -                     -                  -              -               81.4
 BM25 (Anserini)                       18.7                  19.5                  62                 59.2           73.8             85.7
@@ -503,9 +490,6 @@ the baselines can pre-compute the majority of this preprocessing
 exists. We leave these directions for future work.                                                        with MS MARCO.
 
                                                                                                           4.3     End-to-end Top-k Retrieval
-
-
-
 
  Million FLOPs (log-scale)
                              109         BERT base (our training)
@@ -722,4 +706,3 @@ REFERENCES                                                                      
 [24] Tri Nguyen, Mir Rosenberg, Xia Song, Jianfeng Gao, Saurabh Tiwary, Rangan
      Majumder, and Li Deng. 2016. MS MARCO: A Human-Generated MAchine
      Reading COmprehension Dataset. (2016).
-

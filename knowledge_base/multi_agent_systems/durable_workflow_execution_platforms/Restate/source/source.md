@@ -19,8 +19,6 @@ Commit: 752283ec6600c45ed8a60c97d132508c5a45f3af
 [![Slack](https://img.shields.io/badge/Slack-4A154B?logo=slack&logoColor=fff)](https://join.slack.com/t/restatecommunity/shared_invite/zt-2v9gl005c-WBpr167o5XJZI1l7HWKImA)
 [![Twitter](https://img.shields.io/twitter/follow/restatedev.svg?style=social&label=Follow)](https://x.com/intent/follow?screen_name=restatedev)
 
-
-
 # Restate - Building resilient applications made easy!
 
 <p align="center">
@@ -42,14 +40,10 @@ Restate provides a distributed durable version of your everyday building blocks,
 * [Async Tasks](https://docs.restate.dev/use-cases/async-tasks)
 * [Agents, Stateful Actors, state machines, and much more](https://github.com/restatedev/examples)
 
-
-
 ## Get started with Restate
 
 1. 🏎 [Follow the Quickstart](https://docs.restate.dev/get_started/quickstart) to get Restate up and running within 2 minutes!
 1. 💡 [The Tour of Restate](https://docs.restate.dev/get_started/tour) walks you through the most important features of Restate.
-
-
 
 ## SDKs
 
@@ -61,15 +55,11 @@ Restate supports the following SDKs:
 * [Go](https://github.com/restatedev/sdk-go)
 * [Rust](https://github.com/restatedev/sdk-rust)
 
-
-
 ## Install
 
 We offer pre-built binaries of the CLI and the server for MacOS and Linux.
 
 Have a look at the [Quickstart](https://docs.restate.dev/get_started/quickstart) or [installation instructions in the docs](https://docs.restate.dev/develop/local_dev). 
-
-
 
 ### Install the server
 
@@ -88,8 +78,6 @@ Run via docker:
 docker run --rm -p 8080:8080 -p 9070:9070 -p 9071:9071 \
     --add-host=host.docker.internal:host-gateway docker.restate.dev/restatedev/restate:latest
 ```
-
-
 
 ### Install the CLI
 
@@ -110,8 +98,6 @@ npx @restatedev/restate
 
 You can also download the binaries from the [release page](https://github.com/restatedev/restate/releases) or our [download page](https://docs.restate.dev/installation#download-binaries).
 
-
-
 ## Community
 
 * 🤗️ Join our online community on [Discord](https://discord.gg/skW3AZ6uGd) or [Slack](https://join.slack.com/t/restatecommunity/shared_invite/zt-2v9gl005c-WBpr167o5XJZI1l7HWKImA) for help, sharing feedback and talking to the community.
@@ -119,8 +105,6 @@ You can also download the binaries from the [release page](https://github.com/re
 * 📣 [Follow us on Twitter](https://twitter.com/restatedev) for staying up to date.
 * 🙋 [Create a GitHub issue](https://github.com/restatedev/restate/issues) for requesting a new feature or reporting a problem.
 * 🏠 [Visit our GitHub org](https://github.com/restatedev) for exploring other repositories.
-
-
 
 ## Core primitives
 
@@ -132,8 +116,6 @@ The basic primitives Restate offers to simplify application development are the 
 * **Consistent State**: Implement [stateful entities](https://docs.restate.dev/concepts/services) with isolated K/V state per entity. Restate persists the K/V state updates together with the execution progress to ensure consistent state. Restate attaches the K/V state to the request on invocation, and writes it back upon completion. This is particularly efficient for FaaS deployments (stateful serverless, yay!).
 * **Suspending User Code**: long-running code suspends when awaiting on a Promise/Future and resumes when that promise is resolved. This is particularly useful in combination with serverless deployments.
 * **Observability & Introspection**: Restate includes a UI and CLI to inspect the [state of your application](https://docs.restate.dev/services/introspection) across services and invocations. Restate automatically generates Open Telemetry traces for the interactions between handlers.
-
-
 
 ## Versions
 
@@ -148,8 +130,6 @@ For SDK compatibility, refer to the supported version matrix in the respective R
 * [Restate Go SDK](https://github.com/restatedev/sdk-go#versions)
 * [Restate Python SDK](https://github.com/restatedev/sdk-python#versions)
 * [Restate Rust SDK](https://github.com/restatedev/sdk-rust#versions)
-
-
 
 ### Building Restate locally
 
@@ -406,4 +386,3 @@ object_store = { version = "0.14.2", features =
 - tools/ (dir, 132 files, ~22580 lines)
 - util/ (dir, 17 files, ~4135 lines)
 - workspace-hack/ (dir, 4 files, ~416 lines)
-

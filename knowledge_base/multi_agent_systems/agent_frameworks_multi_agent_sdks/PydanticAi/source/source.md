@@ -47,13 +47,9 @@ Commit: 4c6fc3ce0ae28d4a69533ff1aa20695210b03d97
 
 View the complete documentation at [pydantic.dev/docs/ai](https://pydantic.dev/docs/ai/).
 
-
-
 ## What are you building?
 
 From simple typed data extraction to complex, long-running multi-agent collaboration, Pydantic AI and [Pydantic AI Harness](https://pydantic.dev/docs/ai/harness/) have got you covered.
-
-
 
 ### Coding agent
 
@@ -98,8 +94,6 @@ uvx --with pydantic-ai-harness clai -a pydantic_ai_harness.coder:coder_agent -m 
 
 **Run it on GitHub →** [GitHub Agentic Workflows](https://pydantic.dev/docs/ai/harness/gh-aw/), on issues, pull requests or a schedule
 
-
-
 ### Data extraction
 
 Give the agent an [output type](https://pydantic.dev/docs/ai/core-concepts/output/) and [tools](https://pydantic.dev/docs/ai/tools-toolsets/tools/), and every run comes back validated and typed:
@@ -115,20 +109,16 @@ from pydantic import BaseModel, Field
 
 from pydantic_ai import Agent, RunContext
 
-
 class Sentiment(BaseModel):
     label: Literal['positive', 'negative', 'neutral']
     score: float = Field(ge=-1, le=1)
 
-
 agent = Agent('openai:gpt-6-sol', output_type=Sentiment)
-
 
 @agent.tool
 def recent_reviews(ctx: RunContext, product: str) -> list[str]:
     """Fetch recent review snippets for a product."""
     return ['The new release fixed everything I complained about!']
-
 
 result = agent.run_sync('How are people feeling about the Extract app?')
 print(result.output)
@@ -138,8 +128,6 @@ print(result.output)
 The [`@agent.tool`](https://pydantic.dev/docs/ai/tools-toolsets/tools/) function receives a [`RunContext`](https://pydantic.dev/docs/ai/core-concepts/dependencies/) that carries your dependencies in; the rest of its signature and its docstring become the tool schema, arguments are validated before your code runs, and the run is guaranteed to return a `Sentiment`, so your IDE, type checker, and the LLM all agree on the returned type.
 
 **Build this →** [Agents](https://pydantic.dev/docs/ai/core-concepts/agent/), [Function Tools](https://pydantic.dev/docs/ai/tools-toolsets/tools/), and [Structured Output](https://pydantic.dev/docs/ai/core-concepts/output/)
-
-
 
 ### Durable workflow
 
@@ -163,7 +151,6 @@ agent = Agent(
     capabilities=[WebSearch(), WebFetch(), TemporalDurability()],
 )
 
-
 @workflow.defn
 class ResearchWorkflow(PydanticAIWorkflow):
     __pydantic_ai_agents__ = [agent]
@@ -177,8 +164,6 @@ class ResearchWorkflow(PydanticAIWorkflow):
 [DBOS](https://pydantic.dev/docs/ai/capabilities/durable_execution/dbos/) and [Prefect](https://pydantic.dev/docs/ai/capabilities/durable_execution/prefect/) attach the same way, first-party and co-maintained, with [Restate, AWS Lambda, Kitaru, Airflow, and Absurd](https://pydantic.dev/docs/ai/capabilities/durable_execution/overview/) integrations besides.
 
 **Build this →** [Durable Execution](https://pydantic.dev/docs/ai/capabilities/durable_execution/overview/)
-
-
 
 ### Realtime voice
 
@@ -214,8 +199,6 @@ async with agent.realtime('openai:gpt-realtime-2.1').session() as session:
 The model calls your tools mid-conversation while it keeps talking, and every session is [instrumented](https://pydantic.dev/docs/ai/integrations/logfire/); voice is just another frontend, on OpenAI Realtime, Gemini Live, Azure, and xAI Grok Voice.
 
 **Build this →** [Realtime Voice](https://pydantic.dev/docs/ai/realtime/overview/)
-
-
 
 ### Image generation
 
@@ -471,4 +454,3 @@ build-constraint-dependencies = [
 - src/ (dir, 534 files, ~120282 lines)
 - tests/ (dir, 2587 files, ~1719083 lines)
 - uv.lock (~9575 lines)
-

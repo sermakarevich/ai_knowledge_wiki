@@ -357,7 +357,6 @@ Here's the full working code if you want to run it yourself:
       await session.addMessages(messages);
     }
 
-
     // Query insights about the user based on conversation history
     const response = await user.chat("What should I know about this user? 3 sentences max");
     console.log(response);

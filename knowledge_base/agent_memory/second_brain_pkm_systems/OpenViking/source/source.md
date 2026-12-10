@@ -45,8 +45,6 @@ English / [中文](README_CN.md) / [日本語](README_JA.md)
 
 ***
 
-
-
 ## What is OpenViking
 
 OpenViking is an open-source context database for AI agents — one filesystem for everything an agent knows: knowledge, memory, and skills.
@@ -61,8 +59,6 @@ Most agent memory is a black box: text goes in, embeddings come out, and nobody 
 </a>
 
 [Try OpenViking Studio](https://openviking.ai/studio) in your browser, no installation required. [Self-host Web Studio](web-studio/README.md).
-
-
 
 ## Why OpenViking
 
@@ -116,8 +112,6 @@ viking://resources/my_project/
         └── endpoints.md
 ```
 
-
-
 ## Proof it works
 
 OpenViking 0.3.22 has been evaluated on long-conversation user memory (LoCoMo) and multi-turn agent tasks (tau2-bench). Full results and setup details, including knowledge-base QA, are in the [benchmark report](https://blog.openviking.ai/post/openviking-benchmark-results/); reproduction scripts live in [./benchmark](./benchmark).
@@ -131,8 +125,6 @@ The memory evaluation used [Doubao 2.0 Pro](https://console.volcengine.com/ark/r
 
 - **User memory (LoCoMo)**: with OpenViking, all three agent integrations land at 80–83% accuracy — up from 24–57% on their native memory — while input tokens drop by 34.3–91.0% and query latency by 58.45–66.10%.
 - **Agent experience (tau2-bench)**: experience memory lifts task success by +6.87pp (retail) and +11.87pp (airline) over the same LLM without memory.
-
-
 
 ## Quick start
 
@@ -153,7 +145,6 @@ The package includes the `ov` CLI. In another terminal, import a repository and 
 ov status
 ov add-resource https://github.com/volcengine/OpenViking
 
-
 # Replace TASK_ID with the returned task_id; repeat until status is completed
 ov task status TASK_ID
 ov ls viking://resources/
@@ -165,8 +156,6 @@ ov grep "openviking" --uri viking://resources/volcengine/OpenViking/docs/en
 `ov find` returns matching context with URIs you can inspect. For client configuration (`ov config`), standalone CLI installs, and index maintenance, see [CLI setup](https://docs.openviking.ai/en/getting-started/05-cli-setup).
 
 Build your own integration with the [Python](sdk/python/README.md), [Go](sdk/go/README.md), or [TypeScript](sdk/typescript/README.md) SDK, or the [HTTP API](https://docs.openviking.ai/en/api/01-overview).
-
-
 
 ## Use it with your agent
 
@@ -303,7 +292,6 @@ dependencies = [
     "grep-ast==0.9.0",
     "tree-sitter-language-pack==1.13.3",
 ]
-
 
 [project.optional-dependencies]
 test = [
@@ -581,7 +569,6 @@ ENGINE_SOURCE_DIR = "src/"
 ENGINE_BUILD_CONFIG = get_host_engine_build_config(platform.machine())
 SKIP_CPP_BUILD = os.environ.get("OV_SKIP_CPP_BUILD") == "1"
 
-
 def _sanitize_native_build_env(env):
     """Keep Rust native builds from accidentally linking against Linuxbrew libs.
 
@@ -613,7 +600,6 @@ def _sanitize_native_build_env(env):
             sanitized_env.pop(key, None)
 
     return sanitized_env
-
 
 def _get_windows_python_sabi_library() -> Path:
     """Return the stable-ABI Python library path for Windows abi3 extensions."""
@@ -648,7 +634,6 @@ def _get_windows_python_sabi_library() -> Path:
         "Could not locate the Windows stable-ABI Python library for abi3 engine modules. "
         f"Searched: {searched}"
     )
-
 
 class OpenVikingBuildExt(build_ext):
     """Build OpenViking runtime artifacts and Python native extensions."""
@@ -805,4 +790,3 @@ class OpenVikingBuildExt(build_ext):
 - third_party/ (dir, 372 files, ~110452 lines)
 - uv.lock (~7448 lines)
 - web-studio/ (dir, 449 files, ~92823 lines)
-

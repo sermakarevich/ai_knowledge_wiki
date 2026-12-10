@@ -116,7 +116,6 @@ Rules:
 - No line limit. Be thorough -- this is the deep rung of the wiki, not a summary.
 - If this file already exists (a retry), overwrite it completely.
 
-
 ## Scope & constraints
 
 - Touch ONLY the one output file listed above. Do not edit or create any other file.

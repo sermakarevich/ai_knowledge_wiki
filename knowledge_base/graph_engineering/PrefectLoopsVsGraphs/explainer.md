@@ -75,4 +75,3 @@ A month from now, remember this: the reason to reach for a graph isn't that it s
 | MCP (Model Context Protocol) | A standard way for AI models to connect to external tools and data sources; mentioned only in passing as a topic the authors will field reader questions on. |
 | Orchestration / orchestrator | The overall system deciding which node runs next and tracking where a workflow currently is — the "conductor" of the process. |
 | Reproducibility | Running the same process twice and getting a comparably consistent path or decision, not just a similar-looking final answer — what businesses need in order to audit and trust a system. |
-

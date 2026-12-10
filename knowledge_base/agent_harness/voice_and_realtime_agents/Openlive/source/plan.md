@@ -6,4 +6,3 @@ Source: https://github.com/katipally/openlive (kind repo, fetched via git-clone 
 |---|---|---|
 | 01-overview | 01-overview.md | Repo overview: what OpenLive is, voice/vision pipeline, features, and component map |
 | 02-top-level-files | 02-top-level-files.md | Top-level files and directories: monorepo layout, apps/services/packages roles |
-

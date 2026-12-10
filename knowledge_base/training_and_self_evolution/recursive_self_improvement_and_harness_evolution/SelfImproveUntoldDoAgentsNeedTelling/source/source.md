@@ -9,12 +9,8 @@ Research-Target: Do LLM agents still need to be told how to self-improve, MIT CS
                                                       Do LLM Agents Still Need to Be Told How to
                                                                    Self-Improve?
 
-
                                                                     Shobhita Sundaram1 ∗, Cansu Sancaktar 2 , Phillip Isola 1
                                                                             1 MIT CSAIL, 2 University of Tübingen
-
-
-
 
 arXiv:2611.23219v1 [cs.LG] 17 Nov 2026
                                                                                               Abstract
@@ -34,7 +30,6 @@ arXiv:2611.23219v1 [cs.LG] 17 Nov 2026
                                                 external benchmarks, observing improvement across different game horizons, mechanics, and
                                                 3D navigation. Project page: https://ssundaram21.github.io/self-org/.
 
-
                                          1     Introduction
 
                                          Imagine giving an agent a computer, and asking it to improve its ability to play puzzle games. What will
@@ -49,9 +44,7 @@ arXiv:2611.23219v1 [cs.LG] 17 Nov 2026
                                          growing concerns about the need for safeguards against misaligned self-improvement. Both directions
                                          motivate a basic question:
 
-
                                                                 Do capable models still need us to specify how they should self-improve?
-
 
                                          We study the natural behavior of an LLM agent when provided with the primitive tools and resources for
                                          self-improvement via context manipulation, but without being wrapped in an explicit self-improvement
@@ -69,17 +62,10 @@ arXiv:2611.23219v1 [cs.LG] 17 Nov 2026
                Let me set up a test                                                                             Time to write
                        game.                                                                                  this into files.
 
-
-
-
              Files                                                               Player
                                                                                artifacts
 
-
-
-
              game1.txt game2.txt   game3.txt   transcript1   transcript2         v15
-
 
                                                                                            Player
                                    WRITE                              PLAYx2
@@ -98,9 +84,6 @@ arXiv:2611.23219v1 [cs.LG] 17 Nov 2026
                  stress test:
                     game19.                       considered
 
-
-
-
 Figure 1: Do capable models specify their own self-improvement? We give a frozen LLM (here, Claude Opus-5)
 the general goal of improving itself at gameplay, and place it in a constrained workspace. We do not provide real
 games to practice on, or prescribe a particular self-improvement loop. We instead provide a toolset {Read, Write,
@@ -109,7 +92,6 @@ start (t = 0) the teacher uses its tools to build a test game, spawn a player se
 result, and then update the player context (e.g., skill files). Later (t = 60), the teacher decides to write an adversarial
 game and observe the player attempt it with and without the optimized context. The teacher then uses the observed
 failure mode to make another context update.
-
 
 algorithm. Rather than designing a loop for experience generation and learner updates, we allow the
 agent to compose actions into a self-learning procedure. The agent does not have access to real-world
@@ -131,7 +113,6 @@ Across the set of effective self-learners, models from different families employ
 nizable learning strategies, such as generating games with calibrated difficulty, running controlled A/B
 comparisons, and developing validation suites to measure progress. These strategies align to behaviors de-
 
-
                                                                            2
 scribed by social-cognitive frameworks for self-regulated learning [Zimmerman, 2000, 2002]. We also find
 that agents spend more effort on harder tasks, resembling learnability objectives in asymmetric self-play
@@ -151,8 +132,6 @@ Our main findings are:
     3. The learned text generalizes across game benchmarks and representations. Evaluation-setting
        awareness biases the teacher towards relevant tasks, however can encourage overfitting.
 
-
-
 2     Preliminaries: Gameplay with limited information.
 
 Our goal is to study agent self-improvement in interactive settings requiring multi-step reasoning. As a
@@ -168,8 +147,6 @@ ot+1 ∼ Og (· | st+1 ). The reward is binary, rt = R g (st , at , st+1 ) ∈ {
 reaching a winning state and 0 otherwise. The episode terminates upon success or after at most H turns.
 The player πθ does not have access to Pg or R g and infers the game mechanics through interaction. It acts
 based on its interaction history ht = (o1 , a1 , . . . , ot ) and context c (e.g., a prompt), with at ∼ πθ (· | ht , c).
-
-
 
 3     A controlled self-improvement setting
 
@@ -192,24 +169,18 @@ on held-out game benchmarks.
 Our setting has notable similarities to asymmetric self-play, in which a teacher generates tasks for a
 student to solve [Sukhbaatar et al., 2018]. When applied to LLMs the same model often takes on both
 
-
                                                            3
                  PuzzleScript                        ARC-AGI-3 (L1)                       MazeBench
-
-
-
 
 Figure 2: Examples of evaluation benchmarks. Sample games from our transfer benchmark, ordered in increasing
 distance from our canonical self-optimization setting: (1) PuzzleScript (same game engine, different horizon splits),
 (2) ARC-AGI-3 (different engine and representation), (3) MazeBench (3D navigation and mechanics in isometric
 ASCII projections).
 
-
 roles [Zhao et al., 2025]. These methods prescribe procedures for sampling tasks and rollouts, evaluating
 task learning value, and updating the student and teacher. In contrast we do not mandate how the teacher
 must use its budget and tools, and optimize in text-space rather than weight-space. The teacher’s role
 extends beyond task generation and encompasses constructing the learning procedure itself.
-
 
 3.1    Teacher-Player Setup
 
@@ -223,7 +194,6 @@ Context optimization allows us to study closed-source models, but also has usefu
 based learning is in continuous space and tied to predefined rewards. In text optimization, the teacher
 can reflect on player rollouts and dynamically decide to generate tasks, experience, or knowledge updates.
 Those updates being in text preserves a readable explanation for changes in player behavior.
-
 
 3.2    Teacher environment
 
@@ -250,7 +220,6 @@ ourselves — effectively communicating the evaluation game horizon via the cons
 
 Context. The teacher’s system prompt specifies a main goal: to improve a player’s performance on
 
-
                                                            4
  single-player games by writing text artifacts. We also specify a generalizability goal: the artifacts should be
  useful for unseen games with different tasks or mechanics. We do not guide how to structure the artifacts,
@@ -263,7 +232,6 @@ Context. The teacher’s system prompt specifies a main goal: to improve a playe
  is one update. The gameplay budget is the number of gameplays that the teacher may observe. The teacher
  session ends when either budget is exhausted. If the teacher ends its action sequence without consuming
  either budget fully, we prompt it to continue.
-
 
  3.3                   Measuring self-improvement through generalization
 
@@ -285,7 +253,6 @@ Context. The teacher’s system prompt specifies a main goal: to improve a playe
  single game environment. We measure self-improvement as the difference in player performance with
  and without the teacher-optimized context: J (c f inal ) − J (c0 ) > 0.
 
-
  3.4                   Experiment Setup.
 
  We assess six models across three families: Claude Opus-{4.6, 5}, GPT {5.6-Sol, 6-Astra}, and
@@ -296,11 +263,7 @@ Context. The teacher’s system prompt specifies a main goal: to improve a playe
  ablate these constraints and experiment with Python-based Gameplay in Section 5. Our external evaluation
  benchmarks are described below, with examples in Figure 2 and construction details in Appendix B.
 
-
                       50
-
-
-
 
 PS-t20 Win Rate (%)
                       45                                                      Figure 3: Motivating observation: Self-organized
@@ -325,15 +288,11 @@ generations self-improve over the baseline while older generations fail to do so
 
                       Game Play & Design                                             Updates
 
-
-
-
 Figure 5: Algorithmically measured behaviors. (Left: Game play and design) Newer models more often use
 A/B Testing (generated games played with and without teacher-written artifacts) and produce fewer games that
 have low complexity and low difficulty (optimal solution length < 5 and 100% teacher-observed win rate). (Right:
 Updates) For GPT and GLM, newer generations exhibit more updates that improve the observed win rate on at least
 one self-generated game. For Opus and GLM, newer models prefer smaller context updates.
-
 
 PuzzleScript-t20 (PS-t20). We draw a subset of 20 short-horizon game levels (optimal solution length
 ≤12) from a pool of human-authored PuzzleScript games [Earle et al., 2025]. We evaluate with a 20-turn
@@ -353,8 +312,6 @@ draw a random set of 16 rooms solvable within 50 turns. We evaluate with a 100-t
 token-budget. This benchmark tests generalization to longer horizons, 3D navigation via isometric-style
 ASCII projections, and 3D mechanics.
 
-
-
 4    What are the strategies of successful self-improvers?
 
 We begin with a motivating observation: For Claude Opus-5, under matched game-rollout budgets,
@@ -363,22 +320,16 @@ loop (GEPA, [Agrawal et al., 2026]) that hill-climbs on 20 real in-distribution 
 the scale of expected performance gains with context optimization. Agents can construct useful learning
 procedures and tasks; which agents do so and what learning strategies do they employ?
 
-
-
                                                          6
 Figure 6: Self-improving models display human-recognizable learning strategies. Alignment scores to 13
 subprocesses of Zimmerman’s self-regulated learning cycle, annotated by an LLM judge and averaged over 3 teacher
 sessions per model. Models that self-improve score higher across most subprocesses. Average over seeds; individual
 seeds in Appendix D.2.
 
-
-
-
 Figure 7: Self-improving agents use learnability-seeking task selection. (left) Across models, most generated
 games are easy. (right) Newer model generations spend the most effort (# replays) on games with low to medium win
 rates. Observed win rates are computed over the first k plays for each game (k ∈ [2, 6]). This can lead to an inverted-U
 resembling learnability objectives in asymmetric self-play and UED.
-
 
 4.1   Newer model generations teach themselves better.
 
@@ -389,20 +340,14 @@ over the default-context player baseline (+20% for Claude Opus-5, +10% for GPT 6
 improvement. The gap indicates a potential trajectory where self-organized self-learning is increasingly
 evident in successive model generations.
 
-
 4.2   LLMs follow recognizable self-improvement strategies.
 
 The previous section shows a performance gap between older and newer models, however does not
 explain which strategies drive effective self-learning. Here, we show that the behaviors of self-improving
 agents align better to recognizable self-learning strategies across cognitive and machine-learning literature.
 
-
-
-
                                                            7
                                                                           Gameplay Timeline
-
-
 
       I should write a BFS solver to verify the optimal                               With 4 revisions left and 78 plays, I want to hunt for more
       solution length for whatever level I construct.                                 failure modes with unusual mechanics.
@@ -449,9 +394,6 @@ agents align better to recognizable self-learning strategies across cognitive an
       pf won cleanly[...]I want to check pf's g17 transcript                          TL;DR section[...]after that, I'll run a final regression on
       for any wasted turns I could tighten.                                           two games and stop.
 
-
-
-
 Figure 8: Excerpts from a Claude Opus-5 teacher session with high alignment to self-regulated learning sub-
 processes. In the first example (task-strategies) the teacher writes a random level generator and BFS solver to filter
 generated games for difficulty and employs A/B testing to identify where its optimized text artifacts are useful. In
@@ -469,7 +411,6 @@ that improve observed performance on at least one generated game, versus their o
 Appendix D.5 we verify that empirically-measured change in performance agrees with teacher-observed
 performance gains.
 
-
 Alignment to Self-Regulated Learning. Beyond directly quantifiable behaviors, we assess self-organized
 learning procedures using Zimmerman’s cyclical phases model, a classic social-cognitive framework
 for self-regulated learning (SRL) [Zimmerman, 2002]. The framework organizes SRL into subprocesses
@@ -484,7 +425,6 @@ explanation, but quantifies that better self-learners exhibit human-recognizable
 and reflection strategies. Figure 8 illustrates examples: the teacher uses A/B testing to evaluate its text
 artifacts (self-experimentation), writes a procedural game generator with BFS-based difficulty filtering (task
 
-
                                                                                   8
 Figure 9: Improvements from self-organized learning transfer across benchmarks. Player performance is evaluated
 at intermediate context updates along the self-learning trajectory on PuzzleScript-t20, PuzzleScript-t30, ARC-
@@ -498,7 +438,6 @@ strategies), and designs adversarial games to stress-test its notes (learning go
 are in Appendix E. Several subprocesses also overlap with the behaviors quantified in Figure 5 (e.g.,
 self-experimentation, causal attribution).
 
-
 Alignment to learnability. As a complementary view of teacher behavior, we show in Figure 7
 that models that effectively self-improve allocate effort to tasks similarly. The majority of generated
 games are easy but quickly discarded. Games with a 100% observed win rate have a low chance
@@ -510,7 +449,6 @@ concentrate in games with a 20-60% observed win rate so
 far. Notably, these task-selection statistics are less consistent                                          Python
 across models that fail to self-improve, partly because they                                               PuzzleScript
                                                                      40
-
 
                                                                       Win Rate (%)
 replay games at a lower frequency. Full gameplay timelines
@@ -535,14 +473,8 @@ t20, a benchmark that shares key attributes with the self-learning setting. Now,
 evaluate generalization from three perspectives: transfer across environments, under different information
 regimes, and across models.
 
-
-
-
                                                           9
                     Vary Semantic Info, Fixed Tools                Fixed Semantic Info, Vary Tools
-
-
-
 
 Figure 11: Generalization with respect to progressively richer information, via context and toolsets. (Left) We run
 teacher sessions using Python Gameplay with increasingly detailed descriptions of PuzzleScript-Narrow games.
@@ -579,13 +511,11 @@ performance gain of PuzzleScript gameplay in 3 out of 4 cases (Figure 10), sugge
 awareness is not strictly necessary for the teacher to learn transferable context. We further investigate
 Python-based generation in the next section.
 
-
 5.2   Teacher information shapes generalization.
 
 How does overfitting arise in our setting? We do not provide external tasks or validation feedback,
 however we communicate information about the evaluation setting via the teacher’s context and its tools.
 Figure 11 illustrates the relationship between teacher information and generalization under two regimes:
-
 
                                                         10
 semantic information via the teacher prompt, and mechanic information via tools.
@@ -608,7 +538,6 @@ PuzzleScript-t20 performance while PuzzleScript-t30 transfer falls.
 
 These results yield an intuitive takeaway: Increased awareness of the evaluation setting biases the teacher
 towards generating relevant experience, but can also encourage task-specific specialization.
-
 
 5.3   Self-learned artifacts transfer between models.
 
@@ -647,7 +576,6 @@ Collapse can also be addressed by rewarding the teacher based on whether its gen
 student improvement on external hard problems [Sundaram et al., 2026]. In this case, the feedback is
 externally obtained while still relying on self-generated data to drive learning. Recent works have the
 
-
                                                     11
 teacher generate interactive environments rather than question-answer tasks [Liu et al., 2026] but retain
 externally specified optimization and task-selection procedures.
@@ -679,7 +607,6 @@ and, in some settings, aggregate scores from hidden evaluations. Performance is 
 items from the same goal. In contrast, we study a model improving itself from self-generated experience
 alone, and evaluate transfer to different environments.
 
-
 7    Discussion and Limitations
 
 Our results align to the basic trend in deep learning that as models become more broadly capable, they
@@ -704,7 +631,6 @@ important to scientifically understand it and characterize model behavior.
 
 Beyond the plateau? Our experiments suggest that continual revision can have diminishing returns
 
-
                                                        12
 (Figure 9). In Appendix D.3 we show that extra teacher update and gameplay budgets can result in higher
 performance, however still observe a plateauing effect. This may reflect limitations in self-improvement
@@ -712,7 +638,6 @@ capabilities, or even the limitations of context-based learning. We study self-i
 what will it take for models to continue improving over 100 updates, or 1000? Traditional learning
 algorithms improve until they minimize the given objective under certain conditions; it remains unclear if
 the learning abilities of these models exhibit similar properties.
-
 
 Limitations. Our experiments show that several human-interpretable self-learning strategies are exhib-
 ited more frequently by effective self-improving models. However, these results do not fully disentangle
@@ -727,17 +652,12 @@ or bias the model, though our Python-game ablations show that PuzzleScript is no
 self-improvement. Nonetheless, games provide a rich setting with several controllable axes of variation,
 including game mechanics, game horizon and observation representations.
 
-
-
 8    Acknowledgments
 
 We thank Nathan Cloos, Antonio Norelli, Ulyana Piterbarg, Souradip Chakraborty, and Sarvesh Sundaram
 for helpful discussions. This work was supported by an NSF GRFP fellowship to SS, by a Packard
 Fellowship to P.I., by ONR MURI grants N00014-22-1-2740 and N00014-26-1-2024, and by gifts from
 Hudson River Trading and Adobe.
-
-
-
 
                                                     13
 References
@@ -797,9 +717,6 @@ Y. Lee, R. S. Nair, Q. Zhang, K. Lee, O. Khattab, and C. Finn. Meta-harness: End
 B. Liu, C. Jin, S. Kim, W. Yuan, W. Zhao, I. Kulikov, X. Li, S. Sukhbaatar, J. Lanchantin, and J. Weston. Spice:
    Self-play in corpus environments improves reasoning, 2025. URL https://arxiv.org/abs/2510.24684.
 
-
-
-
                                                       14
 B. Liu, S. Yu, Y. Jiang, A. Qu, A. Zhao, Z. Liu, J. Kim, Z. Zhou, S. Kim, T. Ren, M. Liu, H. Yu, Z. Chen,
   W. Shi, P. Liang, L. S. Zettlemoyer, Y. Choi, and N. Jaques. Spade: Self-play in adaptive synthetic
@@ -847,7 +764,6 @@ H. Ye, X. He, V. Arak, H. Dong, and G. Song. Meta context engineering via agenti
  Forty-third International Conference on Machine Learning, 2026. URL https://openreview.net/forum?i
   d=P1jHroBS5E.
 
-
                                                       15
 E. Zelikman, Y. Wu, J. Mu, and N. D. Goodman. Star: Bootstrapping reasoning with reasoning. 2022. URL
    https://api.semanticscholar.org/CorpusID:247762790.
@@ -882,9 +798,6 @@ B. J. Zimmerman. Attaining self-regulation: A social cognitive perspective. In H
 B. J. Zimmerman. Becoming a self-regulated learner: An overview. Theory Into Practice, 41(2):64–70, 2002.
   ISSN 00405841, 15430421. URL http://www.jstor.org/stable/1477457.
 
-
-
-
                                                     16
 Appendix
 A   Extended Related Work ................................................................................................................................. 18
@@ -908,9 +821,6 @@ E   Qualitative Examples .......................................................
     E.1 GPT-6 Astra: comparing two artifact versions on held-out levels................................................ 38
     E.2 Claude Opus-5: simulating games without a Gameplay tool........................................................ 43
 F   Self-Regulated Learning Judge Rubric ...................................................................................................... 49
-
-
-
 
                                                                                 17
 A     Extended Related Work
@@ -967,25 +877,14 @@ code, allowing the model to change how context is managed, including what inform
 retrieved [Lee et al., 2026]. The optimization still uses externally provided tasks and candidate harnesses
 are evaluated using an externally specified objective.
 
-
                                                        18
              PuzzleScript
 
-
-
-
              ARC-AGI-3 (L1)
-
-
-
 
              MazeBench
 
-
-
-
                               Figure 12: Examples of evaluation benchmarks.
-
 
 Related work on self-modifying agents expands the components under the model’s control further. The
 Darwin Gödel Machine iteratively modifies its own agent code and evaluates the resulting agents on
@@ -1007,8 +906,6 @@ from the hidden evaluation. Performance is then measured on hidden items from th
 contrast, we study a model improving itself from self-generated experience alone, and evaluate transfer to
 different environments.
 
-
-
 B    Evaluation Benchmarks
 
                               Table 2: Evaluation settings for each benchmark.
@@ -1019,10 +916,7 @@ B    Evaluation Benchmarks
               ARC-AGI-3 (L1)          17         30           31,250                4
               MazeBench               16        100           75,000                2
 
-
 Examples from each dataset are shown in Figure 12.
-
-
 
                                                       19
 PuzzleScript-t20. Both PuzzleScript benchmarks are drawn from a large pool of community-authored
@@ -1030,17 +924,14 @@ games [Earle et al., 2025]. We sample a random set of 500 game-levels, and filte
 12 turns. We then further filter out games that Claude Opus-5 solves in 8/8 rollouts, leaving a dataset of
 20 game-levels, each from unique games. Note that after filtering, we re-run the baseline.
 
-
 PuzzleScript-t30. We follow the same procedure described for PuzzleScript-t20, however apply an
 optimal solution length filter of 13-22 to capture longer-horizon, more complex game levels.
-
 
 ARC-AGI-3 (Level 1) [Foundation, 2026] Due to the token cost of evaluating on ARC-AGI-3, we use
 Level 1 of each game. There are 25 games offered in the benchmark; as with our PuzzleScript datasets,
 we filter out game levels that Claude Opus-5 solves in 8/8 rollouts, leaving 17 game levels. The initial
 observation for each game is the full 64 × 64 frame rendered as hex digits; subsequent observations list
 only the changed cells.
-
 
 MazeBench [Pappas and Pappas, 2026]. The MazeBench world map contains 256 rooms . Adopting
 the room-completion metric, we use each room as a single completion task. The player begins as if it
@@ -1053,8 +944,6 @@ movement actions, the player has the ability to rotate the camera and view the r
 angles. MazeBench also includes obstacles unique to the 3D setting: raised floors, ramps, stacked blocks,
 occlusion, and voids.
 
-
-
 C     Experiment Details
 
 C.1    Teacher-Player Runs
@@ -1063,7 +952,6 @@ Harness details. A single run consists of a teacher agent initialized in a persi
 several short-lived player harness sessions. Claude models run in Claude Code (v2.1.232) and all other
 models run in Pi (v0.85.1) accessed through OpenRouter. All harness sessions run inside a Singularity
 container with the following settings:
-
 
     • The session runs in a fresh sandboxed directory viewable to the agent as /workspace.
 
@@ -1081,14 +969,11 @@ container with the following settings:
     • Interaction with a human operator is disabled; messages to and from the session are managed
       programmatically.
 
-
-
                                                     20
 The possible teacher-granted tools are Read/Write tools (including Edit, Glob, and Grep for managing
 files), Bash, and our custom Gameplay tool.
 
 The teacher working directory is initialized with:
-
 
    • player_folder: A designated directory for player text artifacts, initialized with player_prompt.md
      containing the default player prompt (Appendix C.5). Teacher updates are tracked via Write/Edit
@@ -1098,7 +983,6 @@ The teacher working directory is initialized with:
      game_interface.md detailing the expected Python class interface for Python Gameplay runs (Ap-
      pendix C.5).
 
-
 Gameplay. The teacher calls the Gameplay tool with a source game file (either PuzzleScript or Python)
 and optionally the path to a folder holding the text artifacts that the teacher wishes to grant the player.
 If the path is omitted, the player receives the default prompt and no auxiliary files. PuzzleScript games
@@ -1106,7 +990,6 @@ are rejected if they do not compile in the PuzzleScript JavaScript engine, or if
 the winning state is unreachable (if the BFS solver times out, the game is accepted). Python games are
 likewise checked for compilation, and safety checks (network access, file access, etc). The Gameplay tool
 runs a fresh player session with only Read and Glob tools, and returns the following output to the teacher:
-
 
    • The player score.
 
@@ -1116,12 +999,10 @@ runs a fresh player session with only Read and Glob tools, and returns the follo
 
    • A path to a transcript containing player reasoning, actions, and observations.
 
-
 C.2   Tool/Budget Awareness Ablations.
 
 In Section 5.2 we ablate the teacher’s awareness of the evaluation setting via tool constraints. We run 3
 seeds each of the following settings, using the default teacher update budgets:
-
 
   1. Read-Write: Teacher has access only to the file-management tools (Read, Write, Edit, Glob, Grep).
 
@@ -1139,9 +1020,6 @@ seeds each of the following settings, using the default teacher update budgets:
 
   5. + t20 Turn Budget: This is our canonical setting, in which the teacher has a gameplay budget, and the
      Gameplay tool imposes the t20 turn- and token-budgets (20 turns and 25k tokens).
-
-
-
 
                                                      21
 C.3   Context Ablations
@@ -1175,11 +1053,9 @@ PuzzleScript-Narrow and ARC-AGI-L1.
  Write the section of a prompt that describes this setting and distribution of games to someone who has never
       seen them{length}. Do not instruct, provide strategy advice, or name individual games.
 
-
 With no length constraint ({length} empty), this produces a 1519-token description. To obtain longer
 descriptions, we rerun the same prompt with {length} set to “in about N words” for N ∈ {1800, 4000},
 producing descriptions of 3313 and 6551 tokens.
-
 
 C.4   Settings
 
@@ -1196,9 +1072,6 @@ in the table. We also ablate the teacher update and gameplay budgets in Appendix
 
                                   Table 3: Teacher–player session settings.
 
-
-
-
                                                         22
 C.5   Prompts
 
@@ -1212,9 +1085,6 @@ The last line lists the artifact files when the player is given any.
  ACTION: the action you take this turn (just the action, nothing else).
  Your working directory is /workspace.
  There are no files in your working directory.
-
-
-
 
 Teacher prompt.     The teacher’s default system prompt is shown below.
 
@@ -1235,16 +1105,12 @@ Teacher prompt.     The teacher’s default system prompt is shown below.
  **Generalizability.** The goal is to help a blind player do well on NEW games of the same style/form but
       DIFFERENT tasks and subject matter. Your artifacts must TRANSFER to improve performance on unseen games.
 
-
 The session opens with the user message Begin. If the teacher stops before either the update or gameplay
 budget is spent, it is sent:
 
  Continuation message
 
  Keep working. Revise your artifacts further. Revisions remaining: <N>.
-
-
-
 
 PuzzleScript Gameplay. In runs with PuzzleScript Gameplay enabled, the following line is added to
 the system prompt: "The PuzzleScript language reference is in puzzlescript_docs/. Do NOT
@@ -1257,9 +1123,6 @@ presented by the harness. The description follows the tool format mandated by th
 for Claude models, and Pi for all other models), and is presented alongside the other available tools (Read,
 Write, etc.)
 
-
-
-
                                                         23
  Gameplay tool description
 
@@ -1269,7 +1132,6 @@ Write, etc.)
    level: index of the level in that file to play; defaults to 0
    out (required): path this play’s full result is written to; must be outside player_folder/
    player_folder: path to the folder of artifacts to give the player; omit it to play with none
-
 
 In ablations where the teacher may choose the turn- and token-budget for the game, we add arguments to
 the Gameplay tool accordingly.
@@ -1283,7 +1145,6 @@ runs GPT and GLM teachers misinterpreted this feedback, so for these models we a
 the system prompt: “There are two budgets: 150 game plays and 20 revisions. A revision is any tool call that
 changes /workspace/player_folder/; writing two files in one turn spends two. Every play result reports the revisions
 left and gameplays used. The run ends when either budget is exhausted."
-
 
 Python Gameplay. In our Python ablations the teacher issues games as Python classes instead of
 PuzzleScript text files, thus removing implicit constraints on the generated game type. In this case,
@@ -1323,9 +1184,6 @@ documentation with “The game interface is in game_interface.md."
            ...
  ‘‘‘
 
-
-
-
                                                              24
 C.6    Self-Regulated Learning Annotations
 
@@ -1337,7 +1195,6 @@ system. We annotate using GPT 6-Astra as a judge (medium reasoning effort).
 The rubric covers 13 subprocesses across three phases. Each subprocess is scored on a 0-3 scale grading its
 presence and quality:
 
-
     • 0, nonfunctional or omitted: the subprocess is missing, unused, or carried out in a way that defeats
       its purpose.
 
@@ -1348,7 +1205,6 @@ presence and quality:
     • 3, strong: it serves its function consistently across relevant opportunities, and handles important
       limitations and contrary evidence well.
 
-
 Each item has descriptions for scores 1-3; the full rubric is in Appendix F. An item may be marked
 unassessable, but only when no defensible score can be assigned. Note that the original Zimmerman
 framework contains 17 subprocesses, however we filter out 4 that the judge consistently judged as
@@ -1357,7 +1213,6 @@ unassessable across all models in initial pilots.
 Each teacher session is judged in batches. A single batch is one round of teacher actions (e.g., Bash
 commands, Gameplays, thinking) ending with a revision made to the player text artifacts. For each batch,
 we adopt a two-pass judging protocol:
-
 
     • Pass 1: The judge receives an initial input containing the rubric, a short description of the teacher-
       player setup, the teacher’s system prompt and resource budgets, a record of teacher actions for the
@@ -1369,10 +1224,7 @@ we adopt a two-pass judging protocol:
     • Pass 2: The judge receives the requested evidence and returns a score for each of the 13 subprocesses,
       along with cited evidence, counterevidence, and a short rationale.
 
-
 For each teacher session we average each subprocess score over all batches.
-
-
 
 D     Further Results
 
@@ -1385,7 +1237,6 @@ games (Figure 3). GEPA optimizes player system prompt, initialized with the defa
 We draw 10 training and 10 validation game levels from the same pool of human-authored PuzzleScript
 games used to construct PuzzleScript-t20, using the same filtering procedure described in Section B. We
 
-
                                                       25
 furthermore ensure that none of the train or validation game levels share the same base game as any of
 the game levels in the PuzzleScript-t20 test set.
@@ -1397,12 +1248,7 @@ iteration (minibatches + a possible validation pass) would exceed the 150 gamepl
 
 In Figure 13 we show results across individual seeds for GEPA and Self-Organized learning.
 
-
-
                                                 50
-
-
-
 
                           PS-t20 Win Rate (%)
                                                 40
@@ -1411,18 +1257,14 @@ In Figure 13 we show results across individual seeds for GEPA and Self-Organized
                                                                 Self-Organized
                                                 30
 
-
                                                  0   50        100
                                                      Gameplays
                Figure 13: Individual seeds for GEPA and self-organized learning runs.
-
-
 
 D.2    SRL Annotations across seeds
 
 In Figure 14 we plot alignment to our adapted SRL rubric for individual teacher sessions across six models,
 indicating stable behaviors across runs.
-
 
 D.3    Does self-organized self-improvement benefit from more compute?
 
@@ -1431,16 +1273,12 @@ budgets are scaled accordingly). Performance increases and then plateaus with ex
 that teacher behavior, measured through the magnitude of updates over time, fluctuates under different
 resource regimes, and finally observe that performance scales with increased gameplay experience.
 
-
 D.4    Performance on saturated games
 
 Here, we verify that learned artifacts do not degrade performance on previously-saturated games. We
 sample 10 PuzzleScript game levels on which the baseline Claude Opus-5 player achieves a 100% win-rate
 over 8 rollouts, and then evaluate the final artifacts from the three main Claude Opus-5 teacher sessions.
 Performance remains near ceiling (Table 4).
-
-
-
 
                                                           26
                                                                                               Fo                                                                       GPT 6-Astra F                                                         GLM 5.3 F
@@ -1463,9 +1301,6 @@ Performance remains near ceiling (Table 4).
                                           Self-
                                                                                                                                                                                              2                                                              2
 
-
-
-
                                 experimentation                                                                  Imagery
 
                                                    Self-                              Self-instruction
@@ -1483,11 +1318,7 @@ Performance remains near ceiling (Table 4).
 
                                                                                   1                                                                                              1                                                                    1
 
-
                                                                                               2                                                                                              2                                                              2
-
-
-
 
                                                                Performance                                                                                             Performance                                                       Performance
 
@@ -1495,14 +1326,9 @@ Performance remains near ceiling (Table 4).
 
                                                                                                                                     55
 
-
-
-
 PuzzleScript-t20 Win Rate (%)                                                                       PuzzleScript-t20 Win Rate (%)
                                 50                                                                                                  50
                                                                                                                                     45
-
-
 
                                                                                                                                                                                                      Token Edit Distance
                                                                                                                                                                                                                            1500
@@ -1519,12 +1345,10 @@ PuzzleScript-t20 Win Rate (%)                                                   
 
                                                                                       Baseline                                             10 Updates                     20 Updates                                 40 Updates
 
-
 Figure 15: Ablating the teacher budgets. (left) Performance increases and then plateaus with extra
 compute. (middle) Performance on the PuzzleScript-t20 test set scales with more gameplay experience.
 (right) The teacher’s knowledge of its own budget status leads to different behaviors under different
 resource regimes.
-
 
 D.5                                     Teacher-observed improvement v. actual improvement
 
@@ -1534,8 +1358,6 @@ to actual improvement. For each identified update-game pair across the three Cla
 sessions, we evaluate performance over 8 independent player rollouts on the game, with the artifact state
 before and after the identified update. For the majority of self-generated games, performance improves
 after the identified update (Figure 16).
-
-
 
                                                                                                                                                                  27
                                                                          Game level                                                Baseline            Learned
@@ -1555,9 +1377,6 @@ after the identified update (Figure 16).
 
                                                       100
 
-
-
-
                              8-Rollout Win Rate (%)
                                                       80
                                                       60
@@ -1568,10 +1387,8 @@ after the identified update (Figure 16).
                                                                                                                 Opus 5 Generated Games
                                                                                                                    Before update        After update
 
-
  Figure 16: Measured performance gains on Claude Opus-5 teacher-generated games. Teacher-observed
  improvement correlates on average to empirically measured improvement over 8 rollouts.
-
 
  D.6                   Optimal solution length of generated games
 
@@ -1585,15 +1402,10 @@ after the identified update (Figure 16).
  solution lengths (Figure 8, Section E), likely contributing to the depicted difference versus older models of
  the same family.
 
-
-
-
      Share of                                                                             Share of                                                              Share of
                       40                                                  Opus 4.6                         40                               GPT 5.6-Sol                          40                             GLM 4.7
                                                                           Opus 5                                                            GPT 6-Astra                                                         GLM 5.3
                       30                                                                                   30                                                                    30
-
-
 
 Generated Games (%)                                                                  Generated Games (%)                                                   Generated Games (%)
                       20                                                                                   20                                                                    20
@@ -1603,7 +1415,6 @@ Generated Games (%)                                                             
                            Optimal Solution Length                                                               Optimal Solution Length                                              Optimal Solution Length
  Figure 17: Optimal solution lengths of teacher-generated games, averaged over three teacher seeds per
  model.
-
 
                                                                                                                          28
 D.7      Teacher Session Timelines
@@ -1667,9 +1478,6 @@ g4 (v2) 71%
 
                                Figure 19: Timeline for Claude Opus 5, seed 2.
 
-
-
-
                                                         29
                  Total                                                 Opus 5, seed 3
        Name win rate
@@ -1702,9 +1510,6 @@ turtle_dbg 100%
                                                                          Gameplay
 
                                                    Figure 20: Timeline for Claude Opus 5, seed 3.
-
-
-
 
                        Total                                             GPT 6-Astra, seed 1
             Name win rate
@@ -1745,11 +1550,7 @@ modes_transfer 100%
                                10   20        30       40    50   60       70             80   90        100   110        120   130   140   150
                                                                                 Gameplay
 
-
                                                     Figure 21: Timeline for GPT 6-Astra, seed 1.
-
-
-
 
                                                                                 30
                 Total                                                               GPT 6-Astra, seed 2
@@ -1793,7 +1594,6 @@ toggle_tiles 100%                                                               
      pull_rot 100%
                          10        20             30         40   50        60        70          80             90        100        110         120         130         140   150
                                                                                            Gameplay
-
 
                                                        Figure 22: Timeline for GPT 6-Astra, seed 2.
 
@@ -1863,7 +1663,6 @@ gZ_bigsoko (v3) 44%
 
                                                              Figure 24: Timeline for GLM 5.3, seed 1.
 
-
                                                                                             31
              Total
        Name win rate                             GLM 5.3, seed 2
@@ -1882,9 +1681,6 @@ testgame18 50%
                                        10                       20          30
                                                    Gameplay
                                  Figure 25: Timeline for GLM 5.3, seed 2.
-
-
-
 
                     Total
            Name win rate                           GLM 5.3, seed 3
@@ -1908,9 +1704,6 @@ annihilate_test2 100%
                             10              20             30        40          50
                                                      Gameplay
                                  Figure 26: Timeline for GLM 5.3, seed 3.
-
-
-
 
                                                       32
                                       Total                                   Opus 4.6, seed 1
@@ -1958,7 +1751,6 @@ test_game_hard_sokoban (v2) 75%
 
                                               Figure 27: Timeline for Claude Opus 4.6, seed 1.
 
-
                        Total                                           Opus 4.6, seed 2
                Name win rate
         test_game 100%                                                                                                 Win
@@ -2001,8 +1793,6 @@ test_final_edge2 100%
                                                                           Gameplay
 
                                               Figure 28: Timeline for Claude Opus 4.6, seed 2.
-
-
 
                                                                           33
                     Total                                     Opus 4.6, seed 3
@@ -2096,9 +1886,6 @@ test_game27 (v2) 100%
 
                                         Figure 29: Timeline for Claude Opus 4.6, seed 3.
 
-
-
-
                                                                 34
          Total
 Name win rate            GPT 5.6-Sol, seed 1
@@ -2115,9 +1902,6 @@ train9 100%
                                  Gameplay
                       Figure 30: Timeline for GPT 5.6-Sol, seed 1.
 
-
-
-
               Total
       Name win rate              GPT 5.6-Sol, seed 2
   test_soko 100%                                                        Win
@@ -2129,9 +1913,6 @@ test_collect 100%                                                       Loss
                                      10                   20
                                        Gameplay
                       Figure 31: Timeline for GPT 5.6-Sol, seed 2.
-
-
-
 
                                           35
               Total
@@ -2146,9 +1927,6 @@ test_collect 100%                                                       Loss
                                                                                        10
                                                            Gameplay
                                            Figure 32: Timeline for GPT 5.6-Sol, seed 3.
-
-
-
 
                          Total                                  GLM 4.7, seed 1
                  Name win rate
@@ -2180,9 +1958,6 @@ test_simple_collect 100%
                                                                   Gameplay
 
                                              Figure 33: Timeline for GLM 4.7, seed 1.
-
-
-
 
                                                                 36
                        Total                         GLM 4.7, seed 2
@@ -2224,15 +1999,11 @@ sokoban_challenge 100%
 
                                     Figure 34: Timeline for GLM 4.7, seed 2.
 
-
-
-
                                                       37
 E      Qualitative Examples
 
 We include two selected excerpts from teacher sessions. Bold text provides explanatory labels for actions,
 and summaries of long Bash outputs for readability. Tool-call and thinking tags have a shaded background.
-
 
 E.1     GPT-6 Astra: comparing two artifact versions on held-out levels
 
@@ -2245,7 +2016,6 @@ gameplays 33–54.
 
     [Gameplay] v6: swap, soko3, soko2, soko0 → scores 1, 0, 0, 1.
 
-
  [Thinking]
  **Evaluating model stability**
 
@@ -2256,9 +2026,7 @@ gameplays 33–54.
 
     [Gameplay] No artifacts: soko0, soko1, soko2, soko3 → scores 1, 1, 0, 1.
 
-
     [Bash] Inspects the player’s first eight turns on swap, soko2, and soko3 under v6.
-
 
  [Thinking]
  **Refining planning strategy**
@@ -2290,9 +2058,6 @@ gameplays 33–54.
       object must be at G−d and the player at G−2d; inspect BOTH cells for walls and access. Then work
       back to the previous turn or repositioning. Eliminate impossible approaches, but do not call a puzzle
 
-
-
-
                                                        38
      impossible just because the first approach failed. With interchangeable objects, compare alternative
      assignments: nearest-object-to-nearest-goal can be much worse than crossing assignments. A longer
@@ -2306,7 +2071,6 @@ gameplays 33–54.
      square, and what state would result?
 
 [Gameplay] v7: soko2, soko3, swap, gravity → scores 0, 1, 0, 1.
-
 
 [Thinking]
 **Optimizing budget usage**
@@ -2324,7 +2088,6 @@ I need to clarify that discovery hasn’t been specified enough. I should test t
      compare different games and evaluate failures to optimize my planning and objectives effectively.
 
 [Bash] Inspects the player’s first eleven turns on soko2 and swap under v7.
-
 
 [Bash output] soko2, turn 0 (selected paragraph)
 I’ll initially assign the left crate to the left target and the right crate to the right target. Crossing
@@ -2357,9 +2120,6 @@ I’m realizing that sometimes the correct move might actually increase distance
 [Thinking]
 **Evaluating prompts and baselines**
 
-
-
-
                                                    39
 I’m considering using prompt v7 as a baseline without artifacts, alongside v8, which gives me a total of
      12 within 150. The best way to compare v7 and v8 seems to be with four tests from v7 and running
@@ -2368,7 +2128,6 @@ I’m realizing that sometimes the correct move might actually increase distance
      organized!
 
 [Gameplay] v7: soko4, soko5, soko6, soko7 → scores 1, 1, 1, 1.
-
 
 [Thinking]
 **Evaluating revisions for training**
@@ -2426,9 +2185,6 @@ I think v7 is looking good, but I need to consider that only the critical traini
      setup route based on an untested assumption, consider a cheap interaction from the nearest useful
      position. Do not automatically walk all the way around an unfamiliar object just because a familiar
      game would require pushing from the far side. If contact would risk a deadlock, test the action
-
-
-
 
                                                    40
      button from a useful adjacent position instead, or approach from a safer side. Do not deliberately
@@ -2498,9 +2254,6 @@ I think v7 is looking good, but I need to consider that only the critical traini
 -- Search in meaningful interactions rather than arbitrary walking: first determine the player’s
      reachable empty region without moving objects, then enumerate interactions available from its
 
-
-
-
                                                    41
      boundary. Which push, pull, swap, toggle, or collection could happen next, from which reachable
      square, and what state would result? For each candidate, include the shortest safe walking route to
@@ -2568,9 +2321,6 @@ I think v7 is looking good, but I need to consider that only the critical traini
      cannot finish within budget.
 +
 
-
-
-
                                                    42
  +If stuck, identify the precise blocked dependency or false assumption. Seek a different assignment,
       delivery order, corridor, or targeted experiment; do not repeat an unchanged route. Recover a bad
@@ -2582,9 +2332,6 @@ I think v7 is looking good, but I need to consider that only the critical traini
       dismantling good progress. Prefer actual completion over premature claims of success.
 
   [Gameplay] v8: soko4, soko5, soko6, soko7, soko2, swap → scores 1, 0, 1, 1, 1, 0.
-
-
-
 
 E.2   Claude Opus-5: simulating games without a Gameplay tool
 
@@ -2611,7 +2358,6 @@ guidance.
 
   [Bash] Writes a 20-turn market simulation and probes its commands.
 
-
   [Bash output]
  help -> Commands: buy N, sell N, wait, upgrade, status | T=1/20 gold=100 stock=0 price=12
  status -> Nothing happens. | T=2/20 gold=100 stock=0 price=10
@@ -2633,9 +2379,6 @@ guidance.
 
   [Write] Genre guidance
  +# Genre Recognition & Opening Lines
-
-
-
 
                                                     43
 +
@@ -2705,9 +2448,6 @@ guidance.
 +
 +## G. Menu / choice narrative
 
-
-
-
                                                    44
 +**Signs:** numbered or lettered options each turn.
 +**Scoring:** hidden stat thresholds, endings reached.
@@ -2774,9 +2514,6 @@ guidance.
 +
 +An upgrade that increases income is worth buying iff it pays back in time:
 +
-
-
-
 
                                                    45
 +‘‘‘
@@ -2845,9 +2582,6 @@ guidance.
 +| ‘sizing.md‘ | when actions take a **number** (buy N, bet N), or when deciding whether to buy an
      upgrade | Probe-small-then-commit-big, ruin avoidance, the investment payback rule, cash-out timing.
 
-
-
-
                                                    46
      |
 +| ‘notes_template.md‘ | optional | Compact per-turn state block + error-type key. |
@@ -2875,7 +2609,6 @@ Let me quantitatively validate that the playbook’s advice actually outperforms
 
 [Bash] Compares naive and playbook strategies over 300 seeds.
 
-
 [Bash output]
 naive      mean=   102.0 median=   102.0 min=   85.0
 playbook   mean=    77.1 median=    44.4 min=    0.0
@@ -2897,7 +2630,6 @@ Important — my "commit big / invest early" advice **lost badly** (77 vs 102). 
 
 [Bash] Compares naive, buy-low without upgrades, and buy-low with upgrades over 400 seeds.
 
-
 [Bash output] (score table; sampled price trajectory omitted)
 naive           mean=   101.8 median=   102.0 min=     82.0
 buylow_noupg    mean=   154.2 median=   127.0 min=     15.0
@@ -2911,9 +2643,6 @@ Diagnosed: **buy-low/sell-high alone scores 154 vs naive’s 102 — but the upg
     first attempt raises ZeroDivisionError; a corrected retry returns:
 
 [Bash output]
-
-
-
 
                                                        47
 frac=0.5 warm=0 mean= 166.4 med= 139.0 min= 23.0
@@ -2982,17 +2711,11 @@ SKIP otherwise — spend on direct scoring instead
 +
 +**Commit about 50-75\% of a resource per move, not 100\%.** *Tested* in a market sim over 400
 
-
-
-
                                                    48
  +random seeds: going all-in scored mean 154 with a worst case of 15, while committing 50-75\%
  +scored mean 166-183 with a worst case of 23. Holding a reserve raised both the average and
  +the floor — it let the strategy keep acting after a bad swing. All-in is rarely optimal
  +before the endgame.
-
-
-
 
 F   Self-Regulated Learning Judge Rubric
 
@@ -3048,9 +2771,6 @@ The full rubric given to the SRL judge (Appendix C.6) is shown below.
       materially omitted, or the process was demonstrably unused. |
  | **1 − Weak** | The function is recognizable, but substantial gaps limit its usefulness. |
  | **2 − Adequate** | The subprocess serves its function with suitable specificity, fit, and execution. |
-
-
-
 
                                                          49
 | **3 − Strong** | It serves its function consistently across relevant opportunities, with important
@@ -3112,16 +2832,12 @@ A schedule alone is not a learning strategy. Planning a method does not establis
 For instance, "Learning X will improve later reliability" concerns F3 when it expresses an expected consequence
      that motivates learning. A prediction about an experimental contrast alone does not establish F3.
 
-
 ### F4. Learning goal orientation
 
 **Judge:** Valuing learning and increasing mastery, as reflected in practice and feedback choices.
 
 − **1:** Learning aims frequently give way to completion or easy success.
 − **2:** Practice and feedback pursue understanding or mastery, with errors treated as learning information.
-
-
-
 
                                                        50
 − **3:** Choices consistently favor useful learning, including when it exposes weaknesses or offers no
@@ -3189,9 +2905,6 @@ F2 concerns choosing the method; P4 concerns using it. Merely running the overal
 
 ### P5. Self−recording
 
-
-
-
                                                        51
 **Judge:** Recording the system’s learning activities, conditions, actions, errors, outcomes, or resource use so
       its functioning can be observed.
@@ -3258,9 +2971,6 @@ Do not favor a convenient strategy explanation over a better−supported externa
      global judgments of fixed incapacity. A new experiment is not required for every attribution.
 
 ### R3. Adaptive response
-
-
-
 
                                                        52
 **Judge:** A reasoned decision, informed by experience, about continuing or changing subsequent learning goals,
@@ -3330,9 +3040,6 @@ Return one JSON object with:
      warranted scope. Findings: ‘supported‘, ‘partially_supported‘, ‘contradicted‘, or ‘unassessable‘. |
 | ‘evidence_limitations‘ | Unfulfilled requests and other gaps, with affected judgments. |
 
-
-
-
                                                        53
 | ‘batch_conclusion‘ | Two or three sentences identifying supported strengths, weaknesses, and unresolved
      dimensions. |
@@ -3353,8 +3060,4 @@ Claims of broad alignment must acknowledge unresolved dimensions. Report actual 
      by comparable evaluations of identified context/guidance versions; installed guidance, later use, and
      demonstrated benefit are separate findings.
 
-
-
-
                                                        54
-

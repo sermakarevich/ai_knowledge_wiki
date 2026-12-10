@@ -13,9 +13,6 @@ Tool: pdftotext
 
                                                                                     Project page                § Code              Models         Data
 
-
-
-
 arXiv:2612.02432v1 [cs.CV] 1 Dec 2026
                                           (a) Post-training materials               (b) MMEB-V2 image score by model size                     (c) Image and document retrieval
                                                                                                  WeMM-Emb.∗                  Ovis-VL-Emb.                                    DOCCI ViDoRe V3
@@ -64,7 +61,6 @@ arXiv:2612.02432v1 [cs.CV] 1 Dec 2026
                                         surpasses public benchmark results for Google, Amazon,                                 (Tab. 1). Closing this gap would let the community repro-
                                         and Voyage APIs on DOCCI and ViDoRe V3. Controlled                                     duce frontier models and systematically study how data and
                                         ablations show that broader task coverage, lightweight vi-                             training choices shape their performance.
-
 
                                                                                                                          1
                                                                                     Pairs presented by the final 2B stage 1 (26.1M)     Rows ( ) vs. pairs ( )
@@ -152,7 +148,6 @@ V2, OpenEmbed outperforms public scores for Gemini Em-                          
 bedding 2, Amazon Nova, and Voyage Multimodal 3.5 on                                and target (each an image, text, or both), optional explicit
 DOCCI (2B/9B; Fig. 6b) and ViDoRe V3 (9B; Fig. 1c).                                 negatives, a task instruction, and per-record provenance.
 
-
                                                                                 2
    We train on 109 curated public datasets totaling 51M                  Image / page              Instruction + text
 
@@ -219,7 +214,6 @@ cense manifest detailing each source’s terms and distribu-             a unifi
 tion mode (Sec. L).                                                    turn ending with a dedicated <embedding> token. The
                                                                        ℓ2 -normalized final hidden state at this token yields the full-
 
-
                                                                    3
 Table 1. MMEB-V2 performance across model sizes: images (36 tasks, hit@1; CLS, VQA, RET, GRD: task groups) and VisDoc (24 tasks,
 nDCG@5). Bold: best per column within a size group, excluding stage-1 rows; ties at the shown precision are all bold.
@@ -278,7 +272,6 @@ temperature; Lnce is averaged across Matryoshka widths d                        
 in stage 2. To avoid penalizing valid in-batch matches, Di                      Distillation. In stage 2, knowledge distillation aligns the
 masks likely false negatives from the denominator: can-                         student with a teacher’s candidate similarity distribution,
 
-
                                                                             4
  Single-modality queries and targets                                                                                                            Query → Top-1 result
 (a) Text → Text                                      (b) Text → Image                           (c) Image → Text                    (d) Image → Image
@@ -307,7 +300,6 @@ GQA · answer retrieval                                        + Two dogs of the
          + What is this bird          This is a parrot.         floor.                                          the image?
                                                                                                                                                         of coconut . . .
            called?
-
 
 Figure 5. One encoder, eight retrieval formats. Representative OpenEmbed-2B queries and top-1 cosine-similarity matches (instructions
 omitted; selection rules and candidate pools: Sec. H). Document pages are encoded as images; highlights and excerpts are for display only.
@@ -355,7 +347,6 @@ Teachers. Stage 2 distills 75 of the 109 curated datasets                       
 from two open-weight teachers, Qwen3-VL-Embedding-                                          nDCG@10 (Sec. C.4). Because MMEB-V2 provides no
 8B [56] and WeMM-Embedding-9B [130] (81.8 on                                                validation split, we developed our recipe on MMEB-V2 and
 
-
                                                                                        5
   (a) Compact embeddings: the first k dimensions                                 (b) Document and image–text retrieval
                                  OpenEmbed-2B                                                     ViDoRe V2 ViDoRe V3              DOCCI
@@ -365,8 +356,6 @@ from two open-weight teachers, Qwen3-VL-Embedding-                              
                        75.2 at 64D
                                                                 OpenEmbed-9B                    67.7     68.2          59.7     96.4     95.1
                  80                                             WeMM-Embedding-2B [130]         61.7     63.3          55.3     94.1     94.4
-
-
 
    image score
                                                                 Qwen3-VL-Embedding-2B [56]      66.9     68.6          56.0     91.2     92.6
@@ -419,8 +408,6 @@ ahead at both scales (Fig. 6b). For cross-modal retrieval on                   O
 DOCCI, both OpenEmbed-2B and OpenEmbed-9B surpass                              WeMM-Embedding-2B               46.13    72.35    81.36    64.66
 the scores reported by Google for Gemini Embedding 2,                          Qwen3-VL-Embedding-2B           47.40    71.69    79.30    64.36
 Amazon Nova, and Voyage Multimodal 3.5 in both retrieval                       OpenEmbed-2B                    43.36    74.12    79.75    63.72
-
-
 
                                                                         6
 Table 3. Controlled training studies (points; paired SE in parentheses, Sec. 4.1). (a) Curated vs. 30-dataset reference mixture (Sec. D)
@@ -486,8 +473,6 @@ Each panel of Tab. 3 isolates a single design choice; because                   
 panels use different base recipes and pair budgets, deltas                          and 3.7 points (Sec. D).
 across panels are neither additive nor directly comparable.
 
-
-
                                                                               7
 5.2. How should the vision tower be adapted?                          tion can transfer class biases, motivating per-domain assign-
 Lightweight vision-tower LoRA adapters outperform both                ment (Secs. E.1 and E.2).
@@ -542,7 +527,6 @@ transfer fine-grained visual structure to out-of-distribution         9B multimo
 shifts lacking direct training supervision. However, despite          training. At 2B–9B, it matches or approaches leading
 its higher accuracy, the 9B teacher yields a 0.5-point weaker         industry models on MMEB-V2 and substantially outper-
 2B student than the 8B teacher in initial runs, and distilla-         forms prior fully open models. OpenEmbed-9B also sur-
-
 
                                                                   8
 passes public benchmark results for three commercial APIs                   https : / / huggingface . co / spaces / TIGER -
@@ -615,7 +599,6 @@ References                                                             [12] Haon
       embedding-vision; scores from the MMEB leaderboard,
                                                                             15353, 2026. 32
 
-
                                                                    9
 [18] Matt Deitke, Christopher Clark, Sangho Lee, Rohun Tri-                  on Multimedia, pages 2860–2869, 2025. 8
      pathi, Yue Yang, Jae Sung Park, Mohammadreza Salehi,               [29] Tiancheng Gu, Kaicheng Yang, Kaichen Zhang, Xiang An,
@@ -674,7 +657,6 @@ References                                                             [12] Haon
      dong Cai, and Jiankang Deng. Breaking the modality bar-                 Kanan. Dvqa: Understanding data visualizations via ques-
      rier: Universal embedding learning with multimodal llms.                tion answering. In 2018 IEEE/CVF Conference on Com-
      In Proceedings of the 33rd ACM International Conference
-
 
                                                                    10
      puter Vision and Pattern Recognition, pages 5648–5656.                   search. Transactions of the Association for Computational
@@ -735,7 +717,6 @@ References                                                             [12] Haon
      stein, Illia Polosukhin, Jacob Devlin, Kenton Lee, et al.           [62] Haotian Liu, Chunyuan Li, Yuheng Li, Bo Li, Yuanhan
      Natural questions: a benchmark for question answering re-
 
-
                                                                     11
      Zhang, Sheng Shen, and Yong Jae Lee. Llavanext: Im-                     IEEE Winter Conference on Applications of Computer Vi-
      proved reasoning, ocr, and world knowledge, 2024. 32                    sion (WACV), pages 2199–2208. IEEE, 2021. 32
@@ -793,8 +774,6 @@ References                                                             [12] Haon
      and pattern recognition, pages 11–20, 2016. 32                          accessed 2026-11-07. 8, 37
 [73] Minesh Mathew, Dimosthenis Karatzas, and CV Jawahar.               [84] Yasumasa Onoe, Sunayana Rane, Zachary Berger, Yonatan
      Docvqa: A dataset for vqa on document images. In 2021                   Bitton, Jaemin Cho, Roopal Garg, Alexander Ku, Zarana
-
-
 
                                                                    12
      Parekh, Jordi Pont-Tuset, Garrett Tanzer, et al. Docci: De-               Daniel Salz, Sonam Goenka, Chaitra Hegde, Ji Ma, et al.
@@ -854,8 +833,6 @@ References                                                             [12] Haon
 [96] Madhuri Shanbhogue, Zhe Li, Shanfeng Zhang, Gus-                          beddinggemma 2: Unified and efficient multimodal repre-
      tavo Hernández Ábrego, Shih-Cheng Huang, Aashi Jain,                    sentations. arXiv preprint arXiv:2610.37364, 2026. 4, 17,
 
-
-
                                                                     13
       21, 26                                                                       reasoning-enriched edits. In Proceedings of the IEEE/CVF
 [108] Voyage AI.       voyage-multimodal-3.5: a new multi-                         Conference on Computer Vision and Pattern Recognition,
@@ -914,8 +891,6 @@ References                                                             [12] Haon
       Shengyu Zhang. Unicedit-10m: A dataset and benchmark                         Lian. Megapairs: Massive data synthesis for universal mul-
       breaking the scale-quality barrier via unified verification for              timodal retrieval. In Proceedings of the 63rd Annual Meet-
 
-
-
                                                                         14
       ing of the Association for Computational Linguistics (Vol-
       ume 1: Long Papers), pages 19076–19095, 2025. 8
@@ -928,16 +903,12 @@ References                                                             [12] Haon
       ceedings of the IEEE conference on computer vision and
       pattern recognition, pages 4995–5004, 2016. 32
 
-
-
-
                                                                    15
                                                         Appendix
 Overview. Sections A to C detail our evaluation protocol, complete MMEB-V2 results, and additional benchmarks. Sec-
 tions D to H present training ablations, further analyses, and qualitative retrieval examples. Sections I to L document final
 training configurations, dataset composition, train–test overlap checks, and release details. Figures and tables here are pre-
 fixed with “S”; unprefixed numbers refer to the main paper.
-
 
 A. Evaluation protocol
 We build on the MMEB-V2 evaluation codebase released with Qwen3-VL-Embedding [56], retaining its native prompt path
@@ -981,9 +952,6 @@ MMLongBench-page-fixed). WeMM-Embedding-2B scores 80.42 versus its reported 80.7
 task), and OpenEmbed-2B scores 80.48 (Tab. S3). Because visual-document evaluation encodes candidate pages without
 instruction text, the 17 document datasets added for our final models likewise omit candidate-side prompts during training.
 
-
-
-
                                                               16
 Table S1. Expanded MMEB-V2 results complementing Tab. 1, including SQA-dedup image means computed on the 695 uncontaminated
 ScienceQA test items (Sec. K.1). † Reported scores (GME from leaderboard maintainers; others from model authors). ‡ Evaluated under
@@ -1020,7 +988,6 @@ Tab. 1.
  Seed1.6-Embedding [7]             Undisclosed    ✗/✗/✗             75.1     74.9    79.3     89.1    77.99           –               82.4
 
                                                                                                            −15            0            +15
-
 
   2B −14 −6 −4 −4 −3 −3 −3 −3                                                                                             3   4   4     7
 
@@ -1098,13 +1065,9 @@ Tab. 1.
               CO t-A
                    CO    grd
 
-
 Figure S1. Per-task hit@1 difference between OpenEmbed and same-size WeMM-Embedding (2B and 9B) under our protocol, sorted by
 the 2B gap. Blue: OpenEmbed ahead; red: behind (clipped at ±15; labels colored by category: classification, VQA, retrieval, grounding).
 The 36-task mean gap is −0.63 at 2B and −0.75 at 9B (−14.0 and −6.7 on ScienceQA alone).
-
-
-
 
                                                                    17
 Table S2. Per-task hit@1 on the 36 MMEB-V2 image tasks under our protocol (Sec. A). Split: ID, tasks with an MMEB-V2 training
@@ -1154,9 +1117,6 @@ GRD     MSCOCO                 ID             81.7            89.1           86.
         OOD (3)                              81.70           81.30           83.70           83.03          72.53         79.80
         Overall                              74.98           79.70           80.13           81.80          77.34         79.07
 
-
-
-
                                                                 18
 Table S3. MMEB-V2 visual-document results (nDCG@5) evaluated under our protocol.
 
@@ -1191,9 +1151,6 @@ GRD     MSCOCO                 ID             81.7            89.1           86.
                  mean                             69.2            68.6
                  VisDoc (24)                     80.42           80.48
 
-
-
-
                                         19
 B.2. Embedding width
 To evaluate shortened representations (Fig. 6a), we truncate cached test embeddings to their first k dimensions and ℓ2 -
@@ -1210,8 +1167,6 @@ Table S4. Performance of ℓ2 -renormalized k-dimensional prefixes on the 36 MME
                OpenEmbed-2B, end of stage 1     73.5    75.5   76.2   76.6    77.1     77.3     –      –       –
                WeMM-Embedding-2B                74.3    77.0   78.6   79.0    79.3     79.7    61.2   76.5    80.4
                Qwen3-VL-Embedding-2B            66.8    71.2   73.5   74.5    74.9     75.0     –      –       –
-
-
 
 C. Additional evaluations
 C.1. ViDoRe V3
@@ -1246,9 +1201,6 @@ Voyage Multimodal 3.5, we average English-query nDCG@10 across the 8 public data
 outputs [77] (2,419 queries under provider defaults; native-language queries on the same runs yield 56.0 and 57.5). For
 Amazon Nova Multimodal Embeddings, TwelveLabs [105] reports an 8-dataset mean of 51.4.
 
-
-
-
                                                                 20
 Table S5. ViDoRe V3 graded nDCG@10 across the 8 public datasets (English queries), consolidating open-weight models (1B–9B, exact
 parameter counts in parentheses where applicable), our 2B stage-1 checkpoint, and commercial APIs. p English-query scores recomputed
@@ -1269,7 +1221,6 @@ finance (fr)               320        31.1           39.3         35.8         3
 mean of 8                2,419        52.8           56.9         55.3         56.0           59.4          59.7        59.1       60.4          61.6       55.0      56.7
 English documents (5)    1,489        57.7           61.0         60.0         61.8           64.1          63.9        63.5       65.3          66.3       60.4      61.0
 French documents (3)       930        44.7           49.9         47.5         46.1           51.5          52.7        51.6       52.3          53.8       46.1      49.6
-
 
 C.2. MIEB
 We evaluate 18 held-out tasks across three MIEB [115] categories absent from MMEB-V2 using mteb 2.26.31 and its pinned
@@ -1306,7 +1257,6 @@ Language-unspecified reported scores for Amazon Nova Multimodal and Voyage Multi
 DOCCI. On DOCCI [84], we evaluate Recall@1 across the full 5,000-image test split in both directions (5,000 images
 vs. 5,000 human descriptions), using MMEB-V2’s MSCOCO t2i and MSCOCO i2t instructions within each model’s native
 prompt layout, image budget, and full-width embeddings. No DOCCI data appear in our training corpus.
-
 
                                                                                       21
 Table S6. Per-task MIEB results (main metric × 100) for OpenEmbed-2B and two 2B reference models; score differences in points with
@@ -1359,8 +1309,6 @@ Embedding [7] report MMEB-V2 results without public weights. Recomputing Seed1.6
 with its corrected ViDoSeek-page (86.97) and MMLongBench-page (60.42) leaderboard entries [103] yields 82.38:
 OpenEmbed-2B leads on images (+1.1) and OpenEmbed-9B matches its 82.4 on VisDoc (Tab. S10). Against AntEm-
 
-
-
                                                                 22
 Table S8. Document and cross-modal retrieval grouped by evaluation source. ViDoRe V2: graded nDCG@10 averaged across the four
 public datasets over all query languages (all) or English only (en); language-unspecified reported values span both columns. DOCCI test:
@@ -1403,9 +1351,6 @@ and English queries alone (en).
 bed [35], which retrieves over a reasoning-augmented candidate index, OpenEmbed outperforms direct (non-CoT) inference
 at both scales (79.1/80.5 vs. 73.3/78.0 at 2B; 81.1/82.4 vs. 76.4/79.9 at 9B vs. 8B), whereas query-time chain-of-thought
 via a 30B reasoner lifts AntEmbed to 79.3/82.1 and 83.9/82.7.
-
-
-
 
                                                                     23
 Table S10. Comparison with closed-weight API and reasoning-augmented models on MMEB-V2 (36-task Image hit@1 and 24-task
@@ -1460,7 +1405,6 @@ mean by 7.36 (2.14)—by 19.0 on those 13 tasks and 0.8 on the other 23—while 
 The 30-dataset reference mixture. Table 3a compares our stage-1 mixture against a 30-dataset reference baseline trained
 under the identical 2B backbone, recipe, and 26.1M-pair budget. The baseline comprises only standard benchmark-provided
 
-
                                                                24
 Table S11. Stage-1 studies at 2B: MMEB-V2 image scores of stage-1 checkpoints. Each block ablates the setting specified by its header
 and row labels; all runs start from Qwen3.5-2B-Base.
@@ -1502,7 +1446,6 @@ and row labels; all runs start from Qwen3.5-2B-Base.
  step 8,500 (21.5M pairs)                                                                              65.0    63.2   65.3   74.6   65.64
  end, step 10,339 (26.1M pairs)                                                                        64.9    62.9   64.9   73.5   65.29
 
-
 splits—the 20 in-distribution MMEB-V2 image sets plus 10 VisRAG and ColPali document sets (1,045,501 records total;
 Tab. S12). Because 1.05M records cannot fill 26.1M pairs under our six-pass cap, each reference record is sampled ∼25
 times on average (7–77 passes across datasets vs. ≤ 6 in our mixture); over the final third of training, this repetition lowers
@@ -1514,8 +1457,6 @@ splits (78% of the total gap) and −9.27 on the three zero-shot tasks (ImageNet
 the deficit grows from −1.95 on in-domain VisRAG tasks to −4.19 on ViDoRe V1, −6.05 on ViDoRe V2, and −3.42 on
 ViDoSeek/MMLongBench. On held-out ViDoRe V3, it scores 46.31, trailing our stage-1 checkpoint by 6.52 points (SE
 0.45; unchanged after corpus-page deduplication, Tab. S26).
-
-
 
                                                                        25
 Table S12.  The 30 datasets in the reference mixture (Tab. 3a): dataset ID, record count, and planned passes.
@@ -1545,7 +1486,6 @@ Sources: MMEB-train (TIGER-Lab/MMEB-train [38], original splits capped at 50K or
                  mmeb/WebQA                      17,165      31.3
                  mmeb/MSCOCO grd                 27,782      77.4
 
-
 E. Stage-2 studies
 E.1. Effect of distillation
 Table 3d and Fig. S3 compare stage-1 checkpoints, matched stage-2 continuations without distillation, and the final distilled
@@ -1574,15 +1514,11 @@ E.2. Teachers
 Table S13 compares three stage-2 runs of the first recipe under matched initialization, steps, and training data using the 8B
 teacher, the 9B teacher, or their averaged similarity matrices (the 9B and merged runs additionally cover five recognition sets
 
-
                                                                      26
                                                                                                                                                         ImageNet-A
                                                                        classification
                                                                        VQA
                                                            15          retrieval
-
-
-
 
                           Gain from distillation (hit@1)
                                                                        grounding
@@ -1598,9 +1534,6 @@ teacher, the 9B teacher, or their averaged similarity matrices (the 9B and merge
                                                                       Place365
                                                            0
                                                                                                                    HatefulMemes
-
-
-
 
                                                                 −10       −5           0         5           10            15        20        25       30
                                                                                     Teacher minus supervised continuation (hit@1)
@@ -1622,7 +1555,6 @@ stage-2 model.
                         WeMM-Embedding-9B                                                    1,024                 81.44             (81.80)           77.64
                         8B + 9B, similarity average                                        512 + 512               82.45             (82.74)           78.18
 
-
    The 9B-teacher student trails the 8B-teacher student by 0.5 points, with roughly three quarters of the gap on ImageNet-A
 (52.8 vs. 67.5), where the 8B teacher leads stage 1 by +28.4 (yielding +18.6) versus +18.4 for the 9B teacher (+3.9).
 Across the other 35 tasks, the two students differ by −0.1 (SE 0.19), showing that a higher aggregate teacher score does not
@@ -1640,9 +1572,6 @@ Capacity and data. Jointly adding rank-256 adapters, VisualNews, and recognition
 whereas neither wider adapters nor data suffices alone. Further adding recognition sets, the merged teacher, decoupled
 distillation, or the web pool shifts image scores by ≤ 0.2 points; we retain decoupled distillation for its document retrieval
 gains (Sec. F).
-
-
-
 
                                                                                                           27
 Table S14. Stage-2 ablations on the first recipe (top two blocks: 4,000 steps of 2,048 pairs from the frozen-tower stage-1 checkpoint), clean
@@ -1672,7 +1601,6 @@ distillation weight; Share: sampling weight. ‡ Excludes all flagged records; o
  without the 17 same-source sets of the 13 OOD tasks, in both stages 71.5         73.5     74.3      86.2                   74.61
  frozen vision tower, in both stages                                      73.2    77.8     77.7      95.0                   78.39
 
-
 Ablations of the final recipe. Running the final stage-2 recipe on the two stage-1 ablations of Tab. S11 (bottom block) only
 partially recovers their deficits: the gap from omitting same-source OOD sets narrows from 7.36 to 4.46 points (SE 1.16;
 19.0 → 11.5 on the 13 OOD tasks and 0.8 → 0.5 on the other 23), and the frozen-tower deficit narrows from 1.24 to 0.68
@@ -1693,20 +1621,14 @@ the 9B teacher to five newly distilled recognition sets and five image sets (pre
          + 9B teacher, 14 document sets                                 78.73    −0.02            80.3      +0.66    76.7             66.4
          + 9B teacher, 10 more sets, group τ b (OpenEmbed-2B)           79.07    +0.34            80.5      +0.16    77.2             66.2
 
-
-
 Progression along the ladder. Expanding document coverage (+17 public document sets across both stages, coupled with
 document distillation and 4,753 stage-2 steps) drives the largest VisDoc gain (+3.8 points) while leaving image scores
 unchanged. The next three refinements—explicit document negatives in eight sets, decoupled distillation [126], and assigning
 the 9B teacher to the 14 English question-to-page sets—each add +0.4–0.7 VisDoc points while shifting image scores by
 
-
                                                                        28
                                                                           image (36 tasks)     VisDoc (24 tasks)
                                          0.8B +2.6                       2B    +2.2                         4B    +2.5                          9B    +2.3
-
-
-
 
       points vs. stage 1
                            +3               +1.8 (78.5)                   +1.7 (80.5)                        +1.7 (81.6)                         +1.4 (82.4)
@@ -1750,7 +1672,6 @@ tasks, where evaluated) relative to the unmodified baseline or stated ladder ste
                            The 9B teacher on every set (ref.: step prior to decoupled KL)                             −0.66 (0.49)        +0.30 (0.30)
                            Document pages up to 2,048 visual tokens (same ref.)                                       −0.08 (0.11)        +0.12 (0.11)
 
-
 G.2. Swapping the vision tower
 Because the first-recipe model and WeMM-Embedding-2B share the Qwen3.5 vision architecture, their vision weights (24
 blocks plus the merger) can be exchanged without retraining (Tab. S17). Swapping WeMM-2B’s vision tower into our frozen-
@@ -1761,9 +1682,6 @@ its score by 0.67—motivating vision-tower adaptation in our final recipe.
 features. Conversely, substituting our final model’s vision weights into WeMM-2B yields 79.41 versus 79.70 natively (−0.29,
 paired standard error 0.20). Cross-model swapping thus degrades accuracy in both directions, and each model performs best
 with its co-adapted vision tower.
-
-
-
 
                                                                                        29
 Table S17. Training-free exchange of vision-tower and merger weights between OpenEmbed-2B (the first-recipe average with a frozen
@@ -1790,9 +1708,6 @@ shows a composed-retrieval failure, a fine-grained match, and a near miss from O
 
 (a) CIRR, composed image retrieval (failure)                                (b) VisualNews, text→image
 
-
-
-
                                                                             “A plane on its way to
                           “Increase the                                     Reagan National Airport
                           number of bottles                                 flies in front of a
@@ -1813,13 +1728,8 @@ the same.
 Figure S4. Qualitative MMEB-V2 predictions from OpenEmbed-2B: (a) composed-retrieval failure where the reference image outranks
 the target; (b) fine-grained news retrieval; (c) near miss ranking a visually similar lab photo ahead of the ground truth at rank 2.
 
-
-
 I. Training details of the final models
 Table S18 summarizes the hyperparameters and training configuration of our final models.
-
-
-
 
                                                                        30
             Table S18. Final training recipe at 2B (OpenEmbed-2B). Adjustments for other model sizes are detailed in Sec. I.2.
@@ -1875,7 +1785,6 @@ The 0.8B, 4B, and 9B models follow the 2B recipe with scale-specific adjustments
   across its 27 vision blocks (whose 72D heads do not match our 64D-head Pallas kernel).
 Stage 2 runs 4,753 steps of 2,048 pairs across all model sizes.
 
-
                                                                    31
 I.3. Implementation and compute
 System optimizations and Pallas attention kernel. Parallel host data loading, per-dataset fixed-shape binning, stashed-
@@ -1897,8 +1806,6 @@ latency (4 × 4,096-patch images).
                           Vision self-attention fwd+bwd, materialized dense (per chip)                15.7 ms
                           Vision self-attention fwd+bwd, custom Pallas FlashAttention-2 (per chip)     6.7 ms
 
-
-
 Compute. Table S20 reports total TPU v5p compute across model sizes alongside one-time offline teacher embedding
 extraction (∼1,420 chip-hours). Benchmark evaluations ran on eight RTX A5000 GPUs (30–50 minutes per model) or two
 RTX A6000 GPUs.
@@ -1916,8 +1823,6 @@ Table S20. Approximate compute in TPU v5p chip-hours for final model training (l
    9B           64        41             2,640      29         1,880
                                                                             All teacher embeddings                            1,420
 
-
-
 J. Training datasets
 Table S21 lists datasets added after the first recipe’s stage 1, Tab. S23 details all 122 datasets in our training collection, and
 Tab. S22 aggregates record counts and 2B stage-1 pair presentations by task family.
@@ -1928,9 +1833,6 @@ editing corpora [2, 5, 6, 9, 16, 17, 24, 34, 46, 47, 67, 87, 89, 90, 109, 110, 1
 benchmarks [4, 39, 44, 50, 54, 80, 97, 102, 113, 117], document and chart collections [21, 52, 55, 66, 73, 122], VQA
 mixtures [3, 26, 40, 42, 43, 53, 61, 62], region-grounding datasets [20, 41, 49, 72, 120], classification corpora [19, 94, 128],
 and recognition, news, and map sources [1, 8, 60, 64, 93].
-
-
-
 
                                                                        32
        Table S21. Datasets added after stage 1 of the first recipe for recognition, geolocation, news, and map tasks (‡ in Tab. S23).
@@ -1956,9 +1858,6 @@ Table S22. Record counts and 2B stage-1 pair presentations by task family (Fig. 
                     Image editing                                      25       23.0M                755K        0.03
                     Web pool (DataComp-1B)                             13        1.47B                    0      0.00
                     All                                              122         1.52B              26.1M        0.02
-
-
-
 
                                                                     33
 Table S23. All 122 datasets in our training collection: 109 curated sets used across all model sizes and 13 web-pool sets (enrich/,
@@ -2031,9 +1930,6 @@ gen/vqa                               it→t    13.49M           –   TP      v
 grd/oi crop                           it→i     1.00M     759.6K    P       visdoc/visrag plotqa†             t→i       55.4K    181.9K     NS
 grd/refexp crop                       it→i    261.0K     759.6K    TP      visdoc/visrag slidevqa†           t→i         8.2K    26.8K     NS
 
-
-
-
                                                                       34
 K. Train–test overlap analysis
 K.1. Image overlap scan and ScienceQA
@@ -2058,13 +1954,9 @@ excluded exact copies show much smaller gaps at 2B (EDIS +1.1, MSCOCO i2t +0.5, 
 −3.5, SUN397 +0.9). All primary tables report full-split scores.
                  (a) Exact test item: excluded                                      (b) Same image, different question: kept
 
-
-
-
 Figure S5. ScienceQA [69] overlap examples flagged by perceptual matching: (a) test item 650 duplicated verbatim in training (“What is
 the capital of South Carolina?”); (b) test item 104 sharing an image with a distinct training question. Of 2,598 flagged rows, 1,596 are
 exact duplicates like (a) (Tab. S24).
-
 
 Table S24. Training records matching MMEB-V2 image test items. Flagged: shares an image or text with a test item. Exact: reproduces a
 complete test item and is excluded from training. a ChartQA 18, N24News 14, CIRR 6, VizWiz 5, DocVQA 3, Visual7W 3, MSCOCO 2,
@@ -2081,11 +1973,9 @@ WebQA 1, Country211 1. b Largest: RefCOCO 7,708, RefCOCO-Matching 4,834, GQA 3,1
                                       14 tasks with no exact itemb        24,027                 0
                                       All listed tasks                    47,190             5,624
 
-
 K.2. Document overlap
 Scope and matching. We scan all 26 document training sets (2.67M records, 4.06M page images) against the 24 MMEB-
 V2 VisDoc tasks (12,590 queries) and 8 public ViDoRe V3 datasets (2,419 English queries), achieving 99% page recall
-
 
                                                                      35
 on re-encoded, resized, or grayscale copies (96% at 2% crop). Records matching any evaluation corpus page or normalized
@@ -2126,8 +2016,6 @@ Table S25. Training records matching document evaluation tasks (unlisted tasks h
                   finance (fr)                               320                   4               0                0
                   all 8 datasets                           2,419                  31               0                0
 
-
-
 Table S26. ViDoRe V3 (graded nDCG@10) rescored without retraining after excluding either the 7 queries referencing a shared page
 (queries out) or the 25 shared pages from the corpus (pages out).
 
@@ -2142,9 +2030,6 @@ Table S26. ViDoRe V3 (graded nDCG@10) rescored without retraining after excludin
                               final − stage 1, French documents (3)     +5.24      +5.19        +5.23
                               final − stage 1, energy (fr)              +4.52      +4.32        +4.46
                               final − stage 1, finance (fr)             +8.18      +8.24        +8.19
-
-
-
 
                                                                    36
 L. Release and licensing
@@ -2172,8 +2057,6 @@ representative configurations, without the post-training records or exact config
                     Seed1.6-Embedding [7]                                  ✗         ✗        –       –         ✗
                     OpenEmbed (ours)                                       ✓        ✓         ✓       ✓         ✓
 
-
-
 Source terms and data distribution. A release manifest documents upstream terms and distribution modes for every
 dataset (Tab. S23): among the 109 curated sets, 48 are permissive or our own annotations, 14 provide open annotations over
 third-party images, 21 carry non-commercial, research-only, or redistribution restrictions, and 26 state no license. Released
@@ -2188,8 +2071,4 @@ texts, recaptions, and Gemma 4 synthetic captions and questions without redistri
 is reproducible from the released records, image assets and loaders, cached teacher embeddings, and TPU configurations
 (Sec. I), subject to upstream URL availability for the 9B web pool and minor source re-encoding differences.
 
-
-
-
                                                                     37
-

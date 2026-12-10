@@ -43,7 +43,6 @@ do not append or partially edit.
 - Do not add a top-level `# Title` matching the whole paper -- this is one page of many.
 - Write ONLY the wiki page content, nothing else (no preamble, no "Here is the page").
 
-
 ## Scope & constraints
 - Touch ONLY the one output file: `~/ai/knowledge/research/TrainingAIScientistsToReplicateResearch/wiki/07-appendix-example-tasks-and-rubrics.md`.
 - No git commands at all -- this is a `.ai` knowledge-base folder that auto-syncs itself.

@@ -14,13 +14,8 @@ Topic: rag_and_retrieval
                                                    Deggendorf, Germany                        Deggendorf, Germany                        Deggendorf, Germany
                                                      kreileder@gmx.net                     johannes.reisinger@th-deg.de                 andreas.fischer@th-deg.de
 
-
-
                                            Abstract—Retrieval-Augmented Generation (RAG) systems use                               II. R ELATED W ORK
                                         the question-answering capabilities of Large Language Models
-
-
-
 
 arXiv:2607.01852v1 [cs.IR] 2 Jul 2026
                                         (LLMs) to access information outside their parameters. We                Qu et al. demonstrate that plain fixed-size chunking is
@@ -70,9 +65,6 @@ arXiv:2607.01852v1 [cs.IR] 2 Jul 2026
                                                                                              Source document
                                                            A            B           C                      D               E           F          G
 
-
-
-
                                     a) Fixed-size                                              b) Recursive                                                   c) Cluster-based
 
                           Split document into fixed segments                                   1. Split on \n\n                                           1. Embed all segments
@@ -90,7 +82,6 @@ arXiv:2607.01852v1 [cs.IR] 2 Jul 2026
                                                                                C         D      E
                           G                                                                                                                   2. Merge segments by cosine similarity
 
-
                                                                                                                                            Final chunks
                                                                                               3. Recurse on . ! ?
                                                                                                                                                       A        B                      C        F
@@ -101,12 +92,7 @@ arXiv:2607.01852v1 [cs.IR] 2 Jul 2026
 
                                                                               A     B           C                  D       E     F G
 
-
-
-
                                                                              Fig. 1. Used chunking methods.
-
-
 
   Cluster-Based Chunking: Cluster-based chunking is a                                                              Context F1
 method where we combine semantically similar sentences to                                                             Context F1 is the harmonic mean between context recall and
@@ -148,9 +134,6 @@ the corpus. Stop-words are removed before calculating the n-                    
 grams.                                                                                                             bigram similarity within the corpus.
                                                                                                                                    1.0        1.2 Research Objectives . . . . . . . . . .
                                                       1.00
-
-
-
 
 013 012 011 010 009 008 007 006 005 004 003 002 001
                                                                                                                                               . . . . . . . . . . . . . . . . . . . . . .
@@ -239,7 +222,6 @@ Fig. 3. Pipeline concerning the evaluation of chunking methods using RAGAS      
                                  Recursive             Cluster-based       Fixed-sized           Recursive        Cluster-based       Fixed-sized
                                    n=64                    n=64               n=64                 n=64               n=63               n=65
 
-
                                              Fig. 5. Boxplots displaying context F1 scores for the evaluated chunking strategies.
 
                                                      Fixed questions                                             Free questions
@@ -251,10 +233,7 @@ Fig. 3. Pipeline concerning the evaluation of chunking methods using RAGAS      
                                  Recursive             Cluster-based       Fixed-sized           Recursive        Cluster-based       Fixed-sized
                                    n=34                    n=34               n=37                 n=31               n=40               n=32
 
-
                                                Fig. 6. Boxplots displaying AQS scores for the evaluated chunking strategies.
-
-
 
 was limited, as seen in Fig. 5, while being moderate for                                 [3] M. Günther, I. Mohr, D. J. Williams, B. Wang, and H. Xiao,
 the free questions. The general answer quality was in parts                                  “Late Chunking: Contextual Chunk Embeddings Using Long-Context
@@ -299,4 +278,3 @@ own.
     and L. Wang, Eds. Albuquerque, New Mexico: Association for
     Computational Linguistics, Apr. 2025, pp. 2155–2177. [Online].
     Available: https://aclanthology.org/2025.findings-naacl.114/
-

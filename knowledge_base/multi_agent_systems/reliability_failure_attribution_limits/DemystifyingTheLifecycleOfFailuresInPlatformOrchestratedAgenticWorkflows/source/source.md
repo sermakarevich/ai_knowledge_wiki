@@ -18,9 +18,6 @@ Topic: multi_agent_systems
                                                              Junjie Wang∗†                                                       Boyu Wu∗                                     Mingyang Li∗
                                                        Institute of Software                                           Institute of Software                             Institute of Software
 
-
-
-
 arXiv:2509.23735v2 [cs.AI] 27 Feb 2026
                                                    Chinese Academy of Sciences                                     Chinese Academy of Sciences                       Chinese Academy of Sciences
                                                           Beijing, China                                                  Beijing, China                                    Beijing, China
@@ -73,14 +70,10 @@ arXiv:2509.23735v2 [cs.AI] 27 Feb 2026
                                          https://doi.org/XXXXXXX.XXXXXXX                                                                 gramming expertise. Although these low-code and template-based
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY                                                                                                                                                                                       Trovato et al.
 
-
-
-
                                                           REPLY DIRECTLY
                                                                                                               PRASING OBJECTS                   AGGREGATE RESULTS
                                                                                                                                                                                                ANALYZE RESULTS
                          BEGIN
-
 
                                                                                                                                                                                                                              REPLY DIRECTLY
                   User Input: I plan to travel to                                                            ACT/SUBTASK PROCESSING
@@ -118,10 +111,7 @@ arXiv:2509.23735v2 [cs.AI] 27 Feb 2026
                                                          Repair
                                                                        Step 2:….                                                                           3. Plan transportation and routing for feasible activities
 
-
-
                                                                            Figure 1: Example of failure lifecycle in agentic workflow.
-
 
 tools have significantly lowered the bar for building agentic work-                                                                      targeted environment optimizations for failure repair. Wang et al.
 flows, the inherent fragility of LLMs, such as their susceptibility to                                                                   [27] introduced Maestro, a framework-agnostic holistic optimizer
@@ -163,7 +153,6 @@ jection and counterfactual corrections, then trained a dedicated fail-          
 ure attributor through reinforcement learning with multi-grained                                                                         location, root cause, and repair strategy. Based on this dataset, we
 rewards. Song et al. [24] designed Aegis, which employs a set of                                                                         1Website URL: https://github.com/Jenna-Ma/JaWs-AgentFail
 Demystifying the Lifecycle of Failures in Platform-Orchestrated Agentic Workflows                            Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
-
 
 conduct detailed qualitative analysis, develop automated technique                           Ground Truth Comparison: For tasks with deterministic ground
 for repair, and evaluate the performance of different failure types                      truth or validation mechanism (e.g., code generation), we directly
@@ -222,7 +211,6 @@ come from our run or community.
                            Industry Analysis                  Parallel      Hand-crafted-Dify-Industry              100                  20 (20+0)
             Sum                                                                                                   1,387                307 (293+14)
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY                                                                                                                        Trovato et al.
-
 
 3.1     System selection                                                  4 Demystifying Failure Lifecycle
 The agentic workflows span a variety of task categories, includ-          4.1 Failure Attribution
@@ -327,7 +315,6 @@ multiple perspectives and enforcing agreement among annotators,           Figure
 this process enhances the reliability of the final annotations.           indicates the number of failure cases.
 Demystifying the Lifecycle of Failures in Platform-Orchestrated Agentic Workflows                        Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
 
-
           Step 1 Fine-grained Analysis              Step 2 Root Location Detection   abstraction level at which they originate. The middle layer specifies
                 Trajectory & Config
                                                                                      concrete failure root causes, while the rightmost layer summarizes
@@ -392,7 +379,6 @@ tured, repair-oriented failure root cause taxonomy, as shown in Fig-            
 ure 4. The leftmost layer classifies failures according to the system                ambiguity in complex agentic workflows.
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY                                                                                                           Trovato et al.
 
-
                                                 F1.1 Tool or Action Planning Error
 
                                                 F1.2 Response Format Error
@@ -400,7 +386,6 @@ ure 4. The leftmost layer classifies failures according to the system           
                                                                                                        Prompt constraint enforcement and
                                                 F1.3 Response Content Deviation
                                                                                                                              specification
-
 
    Agent-level                                  F1.4 Knowledge or Reasoning Limitation
                                                                                                            Format validation and interface
@@ -421,7 +406,6 @@ ure 4. The leftmost layer classifies failures according to the system           
                                                 F3.1 Network and Resource Fluctuation
                                                 F3.2 Service Unavailability
 
-
                                                Figure 4: Failure Root Cause and Repair Strategy Taxonomy.
 
 Table 2: Performance comparison of failure attribution, root cause identification. RLDetect represents the root location detection
@@ -430,7 +414,6 @@ in Figure 3. LO and TA respectively represent failure location and root cause ta
                          Failure Attribution                                                      Root Cause Identification
                   w/o RLDetect           with RLDetect            w/o LO, w/o TA              w/o LO, with TA         with LO, w/o TA          with LO, with TA
                         46.3%                  65.8%                       9.6%                    27.4%                      22.8%                 45.6%
-
 
    The best performance is achieved when both taxonomy and fail-                                   4.3     Failure Repair
 ure location are provided simultaneously, with accuracy reaching                                   4.3.1 Repair Strategy Taxonomy. We systematically study what
@@ -467,7 +450,6 @@ cates that identifying the root cause is a very challenging task.               
                                                                                                    pair. Accordingly, we apply two other experimental settings based
              Figure 5: Examples of failure and repair.                                             on whether to use failure attribution and root cause information to
 Demystifying the Lifecycle of Failures in Platform-Orchestrated Agentic Workflows                                    Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
-
 
                              Agentic Workflow Repair Team
                                                                                                  related to formatting (F1.2), encoding (F1.6) have a relatively low
@@ -540,32 +522,21 @@ RC respectively represent the failure location and root cause.                  
                                                                                                  (iii) Comprehensive checks or fallback mechanisms, such as
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY                                                                                                   Trovato et al.
 
-
                 with LO & with RC                         with LO & w/o RC              w/o LO & w/o RC
                                                                                                                            Repair Rate (Different Node)
 
-
                                                                                                                    60.8%                  75.9%                78.3%
-
 
                                                                                                               LLM & Agent node Logic & control Node Knowledge node
 
-
-
                                                                                                                            61.8%                        100%
-
-
 
                                                                                                                 Tool & integration node       Code & template node
 
                                                                                                                     Successful Repair             Unsuccessful Repair
 
-
-
-
 Figure 7: Repair Difficulty of Different Root Cause and the repair rate of different node. (In first three subfigures, the size of
 each point represents the number of failures labeled as that root cause.)
-
 
 secondary validation agents or alternative tool paths, help solve the        constructed Who&When dataset to study agent- and step-level
 problems at the local level before they propagate across the work-           failure attribution, while Ge et al. [9] proposed methods to estimate
@@ -611,7 +582,6 @@ challenge. Recent studies have begun to explore failure localiza-            gui
 tion, diagnosis, and repair in such systems. Some works focus on             modular prompt design, explicit validation, comprehensive check,
 failure localization and responsibility attribution. Zhang et al. [34]       and progressive design process.
 Demystifying the Lifecycle of Failures in Platform-Orchestrated Agentic Workflows                                  Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
-
 
 References                                                                                [21] Ninja-X Team. 2024. Ninja-X-DeepResearch. https://huggingface.co/datasets/
  [1] Mert Cemri, Melissa Z Pan, Shuyi Yang, Lakshya A Agrawal, Bhavya Chopra,                  ninja-x/deepresearch. Hugging Face dataset.
@@ -690,4 +660,3 @@ References                                                                      
      and Thomas Scialom. 2023. GAIA: a benchmark for General AI Assistants.
      arXiv:2311.12983 [cs.CL] https://arxiv.org/abs/2311.12983
 [20] n8n Contributors. 2019. n8n. https://n8n.io.
-

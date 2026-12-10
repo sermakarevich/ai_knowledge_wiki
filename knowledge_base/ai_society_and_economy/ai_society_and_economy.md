@@ -18,4 +18,3 @@ Research on **AI's impact on work, learning, organizational design, and economic
 - [[HowToAddNewLanguageToStack/summary]] — Picking up another language for work reuses problem-solving and design skills; what takes real effort is the ecosystem and idioms, not the syntax.
 - [[RewiringYourBrainFromPythonToJava/summary]] — Python to Java means more upfront structure and fixed types; the stricter rules catch mistakes early and make code clearer.
 - [[SyntaxIsBoring/summary]] — Learn a new language by how it works — what it tracks, when it catches mistakes, what ready-made tools it offers — not by memorizing how it looks.
-

@@ -12,9 +12,6 @@ Tool: pdftotext
                                          Zhang3 , Chang Yang3 , Wei Chen1 , Jiwei Zheng4 , Jiao Li4 , Zhihong Zhang2 , Xiao Huang3 ,
                                                                 Xin Wang1 , Qinggang Zhang1,† , Yi Chang1,†
 
-
-
-
 arXiv:2611.37168v1 [cs.AI] 27 Nov 2026
                                                     1
                                                         Jilin University 2 Xiamen University 3 The Hong Kong Polytechnic University
@@ -22,8 +19,6 @@ arXiv:2611.37168v1 [cs.AI] 27 Nov 2026
                                                               Chinese Academy of Medical Sciences and Peking Union Medical College
                                                                        ∗
                                                                            Equal Contribution, † Corresponding Authors
-
-
 
                                                                                            Abstract
                                              Recent advances in Large Language Models (LLMs) have enabled AI systems to evolve beyond
@@ -53,9 +48,6 @@ arXiv:2611.37168v1 [cs.AI] 27 Nov 2026
                                              Index Terms: Recursive Self-Improvement, Self-Evolving Agent
 
                                              Q Email: qinggangzhang@jlu.edu.cn
-
-
-
 
                                                                                                1
 Contents
@@ -112,9 +104,6 @@ arXiv:2611.37168v1 [cs.AI] 27 Nov 2026
     11.4 Web and Digital Agents. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        26
     11.5 Open-World and Embodied Agents. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .              26
 
-
-
-
                                                            2
 12 Challenges and Future Directions  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      28
    12.1 Trustworthy RSI . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       28
@@ -124,9 +113,6 @@ arXiv:2611.37168v1 [cs.AI] 27 Nov 2026
    12.5 Intelligence Explosion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      31
 
 13 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   31
-
-
-
 
                                                           3
 1   Introduction
@@ -181,12 +167,9 @@ to the expansion of improvement capabilities and their underlying mechanistic re
 in Fig. 3. These milestones cover output refinement, foundation model training, agent harness evolution, en-
 vironment synthesis, feedback automation, agent-environment co-evolution, and recursive self-improvement.
 
-
                                                       4
                                                                                                                                                             Who Drives
                                                                                                                                                              Improve?
-
-
 
                                           ECHO                                  Self-Harness                  WorldEvolver    Who Grades the Grader?
         RubSE            iRULER
@@ -223,18 +206,12 @@ vironment synthesis, feedback automation, agent-environment co-evolution, and re
          R3          HiLDe                WebGPT
                                                                                                                                                               steered
 
-
-
-
    What
  improves?              Output                       Model                        Harness                    Environment                Improver
-
-
 
 Figure 1 Two-Axis Taxonomy Towards Recursive Self-Improvement. What Improves and Who Drives Improve jointly
 characterize the scope and mechanisms of agent improvement, providing a unified view of how expanding improvement
 targets and increasingly autonomous feedback support progress toward RSI.
-
 
 Furthermore, we examine the construction, self-modification, cross-generational reuse, and capability evalu-
 ation of improvement mechanisms, and systematically review relevant benchmarks, applications, and open
@@ -260,8 +237,6 @@ recursive self-improvement (RSI).
 2.1     Definitions and Scope
 An Agent is an interactive computational system that perceives its environment, makes decisions, and per-
 forms tasks through iterative execution. It primarily consists of a Foundation Model and an Agent Harness,
-
-
 
                                                                                       5
                      Milestone I:
@@ -302,9 +277,6 @@ forms tasks through iterative execution. It primarily consists of a Foundation M
                                         Environment
                      Building                               ScaleEnv [328] AutoWebWorld [379] RLVE [438] WebRL [271] SCALER [397] CuES [237] RACES [387] DreamGym [47]
                                         Orchestration
-
-
-
 
 Overall Taxonomy
                      Environment
@@ -359,7 +331,6 @@ Overall Taxonomy
                                                             RRSI [385] RQGM [136] ModularRSI [373] RSIGym [240] RSI Control [482] ReSI [475] Who Grades the Grader? [462]
                                         Improvement
 
-
                                             Figure 2 A Taxonomy of Representative Studies Across Seven Milestones.
 
 operating through sustained interaction with its environment. At system version k, an Agent can be ab-
@@ -373,7 +344,6 @@ where the following core components are considered:
                    • Environment E (k) : The task and interaction setting in which the agent operates, encompassing task
                      instances and distributions, learning curricula, environmental states, interaction rules, operational con-
                      ditions, and environment models.
-
 
                                                                                                         6
                                                                                                                                                                          Milestone VII: Approaching
@@ -402,13 +372,9 @@ Seven Milestones of Agent Evolution                                             
                        Capabilities              v. Harness Design
                                                     Orchestration
 
-
-
-
 Figure 3 Roadmap Toward Recursive Self-Improvement. Seven interrelated milestones trace the expansion of improve-
 ment capabilities from task-local refinement to persistent system evolution and recursive improvement, highlighting
 the capabilities established by different research directions and their interrelationships.
-
 
 The Model and Harness constitute the internal agent system, whereas the Environment represents its exter-
 nal interaction setting. Agent-environment interactions generate task outcomes, execution experience, and
@@ -441,8 +407,6 @@ refinement primarily optimizes outcomes within the current execution, whereas pe
 and harnesses enable improvement capabilities to accumulate and be reused across runs. The scope of
 improvement can further extend to environments and learning conditions, and ultimately to the Improver
 
-
-
                                                                                                 7
                                                      Environment
                                                       Synthesis
@@ -459,17 +423,12 @@ improvement can further extend to environments and learning conditions, and ulti
                                                                                                                                          Agent as a Judge
                                                                                Meta optimization
 
-
                                                                                                                   Verifier
-
 
                                     World Model
 
                                                                          Recursive
                                                   AI4AI              Self-Improvement                Intelligence Explosion
-
-
-
 
                                  Memory Evolution
 
@@ -477,29 +436,20 @@ improvement can further extend to environments and learning conditions, and ulti
 
               Skill Evolution
 
-
-
                               Harness Evolution
                                                                            Verifiable
                                                                      Recursive Improvement                        Search and Selection
 
-
-
                                               Workflow Evolution
 
-
              Tool Evolution                                                                                                           Evolutionary Search
-
-
 
                               Harness Architecture                                                          Synthetic Data
                                    Evolution
 
-
 Figure 4 Representative Techniques Related to Recursive Self-Improvement.   An overview of selected techniques
 spanning environment engineering, harness evolution, feedback mechanisms, and search and selection, illustrating
 their complementary roles in supporting agent improvement and progress toward RSI.
-
 
 responsible for generating subsequent modifications. These targets represent different scopes of improvement
 and may evolve jointly within the same system.
@@ -519,7 +469,6 @@ comprising seven interrelated milestones, as illustrated in Fig. 3. The roadmap 
 improvement targets from output refinement to models, harnesses, and environments, followed by feedback
 automation and evolution, agent–environment co-evolution, and ultimately RSI. Complementing these views,
 Fig. 2 organizes representative studies across the seven milestones, while Fig. 4 summarizes the enabling
-
 
                                                                                     8
  Intrinsic Capabilities Improvement                                                                 Adaptive Capabilities Improvement
@@ -551,7 +500,6 @@ Fig. 2 organizes representative studies across the seven milestones, while Fig. 
         3. Final answer: 150km/h ❌
                                                                 4. Final answer: 60km/h ✅
 
-
                                                            •    Better reasoning                      •   Suboptimal selection        Parameter Update        •   Effective utilization
     •    Limited reasoning
     •    Weak self-correction          𝜃𝑡          𝜃𝑡+1    •
@@ -567,17 +515,13 @@ Fig. 2 organizes representative studies across the seven milestones, while Fig. 
                                                                                                                                                                   Better coordination
                                                                                                                                                                   Stronger adaptation
 
-
        Enhanced                                           Problem                    Self-               Enhanced                  Resource
                                        Reasoning                                                                                                         Coordination            Adaptation
  Intrinsic Capabilities                                    Solving                correction        Adaptive Capabilities          Utilization
 
-
-
 Figure 5 Overview of Training Foundation Model. Intrinsic Capabilities Improvement strengthens reasoning, problem
 solving and self-correction, while Adaptive Capabilities Improvement enhances the utilization and coordination of
 external resources. Both establish reusable capabilities through model parameter updates.
-
 
 techniques underlying agent improvement.
 
@@ -607,8 +551,6 @@ tion, and feedback experience through parameter updates, establishing reusable c
 executions. As shown in Fig. 5, foundation model evolution follows two complementary pathways: strength-
 ening the model’s own problem-solving and correction strategies, and improving its understanding, selection,
 utilization, and coordination of external harness resources.
-
-
 
                                                                                                 9
 4.1   Enhancing Intrinsic Capabilities
@@ -662,8 +604,6 @@ tion across changing inventories, and ToolOrchestra trains a dedicated controlle
 models and tools [315, 495]. Agent Lightning provides a complementary means of converting trajectories from
 existing harnesses into parameter-training signals [230]. Together, these approaches extend model learning
 
-
-
                                                       10
  1. Workflow Optimization (Refine execution structures and control flow)                                          2. Tool Integration (Create and revise reusable tools and interfaces)
                 Original Workflow                                          Revised Workflow                                  Tool Library (Current)                                                 Tool Library (Updated)
@@ -680,7 +620,6 @@ existing harnesses into parameter-training signals [230]. Together, these approa
                                                                   Executor        Verifier      Reviewer                 visualize(): Generate figures                     interfaces                run_simulation(): New tool
                                                                   (Execute)       (Check)        (Refine)
 
-
  3. Memory Management (Maintain and reorganize reusable experience)                                               4. Skill Evolution (Acquire, revise, and maintain reusable skills)
                                                                                              Retrieve
       Raw Experience Entries                                   Refined Memory Store                                       Skill Library (Current)                                                   Skill Library (Updated)
@@ -696,8 +635,6 @@ existing harnesses into parameter-training signals [230]. Together, these approa
                                                                                                                             (Generate structured report)
                                                                            …                                                                                                                     (improved) Reasoning (new skill)
 
-
-
  5. Harness Design Orchestration (Optimize how workflows, memory, skills, and tools are organized and coordinated)                                                    Revised Harness Architecture
                                     Original Harness Architecture                                                                                Context Manager                           Coordinator                   Memory
                                                                                                                           Design                   (Short/Long-                         (Task planning and             (Structured
@@ -709,8 +646,6 @@ existing harnesses into parameter-training signals [230]. Together, these approa
            (Task context)        (Experience storage)             (Select and invoke)           (Call external tools)      Search                          (Skill selection and                  (Tool invocation and interface)
                                                                                                                                                                invocation)
 
-
-
 Figure 6 Overview of Evolving Agent Harness. Workflow Optimization reorganizes execution structures and control
 flow to improve task processing. Tool Integration expands reusable tool libraries through tool creation, consolidation,
 and interface revision. Memory Management transforms raw execution experiences into structured and retrievable
@@ -718,7 +653,6 @@ knowledge, task experiences, and failure cases. Skill Evolution acquires new ski
 failures to improve reusable capabilities. Finally, Harness Design Orchestration optimizes the overall harness architec-
 ture and coordinates the interactions among context management, planning, memory, skills, and tools, enabling more
 effective and reusable agent systems.
-
 
 from individual resource utilization toward adaptive selection, multi-step coordination, and interaction with
 evolving external capabilities, providing complementary foundations for the harness evolution discussed in
@@ -743,7 +677,6 @@ A2 Flow abstracts reusable operators that support later workflow construction [4
 single program, maintain multiple alternatives, or discover reusable construction units; each leaves a different
 artifact for later execution. The resulting graphs, programs, and operators can persist across runs, although
 offline workflow search and sustained adaptation under deployment shifts require distinct evaluation.
-
 
                                                                                                             11
 5.2   Tool Integration
@@ -798,7 +731,6 @@ searches executable harness code using previous implementations, scores, and exe
 This broadens the scope of modification beyond workflow topology to the resource presentation, context
 handling, and cross-component settings that determine whether a given model can effectively execute a task.
 
-
                                                        12
 Environment Synthesis (Build envs and world models) Environment Orchestration (Organize envs)                                              Environment Evolution (Improve based on feedback)
 
@@ -847,14 +779,10 @@ handling, and cross-component settings that determine whether a given model can 
       Tool-use Simulated Envs                                        and Tested       Evaluation Sets                                                                       Improve Fidelity
                                                                                                                      and Research
 
-
-
-
 Figure 7 Overview of Building Environment. Environment Synthesis constructs interactive environments and exe-
 cutable world models from task requirements, interaction rules, and existing resources. Environment Orchestration
 scales, verifies, and composes individual environments into reusable environment resource systems. Environment Evo-
 lution continuously revises environments and world models through interaction trajectories and execution feedback.
-
 
 Execution-driven approaches revise deployed configurations: Self-Harness validates weakness-driven edits
 through regression tests, while Continual Harness updates prompts, memory, skills, and subagents during
@@ -885,7 +813,6 @@ tion from task requirements, environmental rules, and interaction constraints. E
 language models and programmatic generation to transform task descriptions, capability requirements, and
 interaction conditions into executable environments. EnvGen, Agent-World, Envs-FORGE, and AgentGen
 generate targeted training tasks and interaction conditions based on agent capability gaps, performance, or
-
 
                                                                                                  13
 task constraints [70, 122, 378, 432]. AutoForge further automates the construction of complex environments
@@ -941,7 +868,6 @@ task variants with diverse reasoning structures [387], while LOGIGEN generates v
 through executable logical constraints [437]. EnvScaler expands tool-interactive environments through envi-
 ronment skeletons and scenario instantiation [310], whereas ScaleEnv leverages tool dependencies and pro-
 
-
                                                        14
 grammatic structures to support the construction of diverse task scenarios [328]. These approaches ad-
 vance environment construction from independent instance generation toward the systematic organization of
@@ -995,7 +921,6 @@ supervision to answers supported by browser-collected sources, extending its use
 Iterated training of helpful and harmless assistants refreshes preference models and policies with new hu-
 man comparisons as behavior changes [11]. Together, these methods turn limited judgments into reusable
 
-
                                                       15
                                                               Increasing Feedback Automation and Adaptation
 
@@ -1026,17 +951,14 @@ Response A Response B            Response N                       Agent         
  Learn reusable supervision signals from
        diverse human judgments.                    Learn from verified outcomes.                                Learn from Al judgments.                   Improve the feedback mechanism itself.
 
-
                                                                            Feedback for Agent Improvement
              Selection: Select high-quality outputs                                     Revision: Refine outputs through                                 Training: Optimize agent policies
              based on feedback.                                                         feedback-guided correction.                                      using feedback signals.
-
 
 Figure 8 Overview of Automating Feedback. Human-Steered Feedback derives supervision from human evaluations
 and preferences, while Environment-Grounded Feedback provides verifiable signals through execution outcomes, tests,
 and rule-based checks. AI-Facilitated Feedback employs language models, agents, and decision models for evaluation
 and diagnosis. Evolving Feedback further adapts evaluation rules, judges, and feedback metrics.
-
 
 supervision, extending human guidance across updates while reducing direct annotation at each step.
 Continued preference collection makes annotation efficiency central to sustained improvement. Experience
@@ -1065,7 +987,6 @@ and capability updates for future attempts.
 Beyond outcome-based selection and rewards, execution feedback supplies finer-grained signals for learning
 from failures and guiding subsequent attempts. RLTF converts unit-test outcomes and error information into
 online reinforcement-learning signals at multiple granularities, while RLEF trains multi-step code generation
-
 
                                                                                                 16
 to exploit execution feedback during successive revisions [94, 210]. SWE-Gym extends executable supervision
@@ -1118,8 +1039,6 @@ diagnostics in IntellAgent, and decomposed task-completion requirements in Auto-
 AJ-Bench evaluates information acquisition, state verification, and process verification as distinct capabilities
 needed for agentic assessment [303]. Together, these methods connect requirements to execution evidence for
 finer-grained identification of deficiencies.
-
-
 
                                                        17
 Evidence outside the recorded response motivates active verification during judgment. Themis invokes exter-
@@ -1174,7 +1093,6 @@ EvoRS expands revision to executable reward systems integrating scoring and sign
 Beyond reward rules and rubrics, Who Grades the Grader evolves evaluation metrics by composing failure
 detectors against anchored references [462]. Its anchor-removal results further show that downstream skill
 
-
                                                       18
  Asynchronous Co-Evolution                                                                                  Synchronous Co-Evolution
  Sequential updates where changes on one side drive adaptations on the other.                               Joint updates within the same optimization step.
@@ -1192,12 +1110,10 @@ detectors against anchored references [462]. Its anchor-removal results further 
                                                                                                                          𝛻𝜃𝑎 𝐽𝐴 (𝜃𝑎 , 𝜙𝑡 )                   Shared batch 𝐷𝑡                        𝛻𝜙𝑒 𝐽𝐸 (𝜃𝑡 , 𝜙𝑡 )
     ▪    Constraints and curricula         Tasks Tools    Constraints        ▪   ...
 
-
                                      Performance feedback guides the
                                                                                                                                                    Joint update (same optimization step)
                                                                                                                                                     𝜃𝑡+1 = 𝜃𝑡 + 𝛼𝛻𝜃 𝐽𝐴 , 𝜙𝑡+1 = 𝜙𝑡 + 𝛽𝛻𝜙 𝐽𝜀
                                          next environment update
-
 
                                  World Model-Agent Alternation                                                                           Shared-Parameter Joint Optimization
 
@@ -1216,15 +1132,11 @@ detectors against anchored references [462]. Its anchor-removal results further 
                                  ▪   Policy training                                                                                          Joint objective and shared parameter update
                                  ▪   Behavior improvement                                                                                              𝜃𝑡+1 = 𝜃𝑡 + 𝛼𝛻𝜃 (𝑅𝑒𝑛𝑣 + 𝑅𝑡𝑎𝑠𝑘 )
 
-
-
-
 Figure 9 Overview of Co-Evolving Agent and Environment. Asynchronous Co-Evolution sequentially updates agents
 and environments, allowing changes on one side to drive subsequent adaptations on the other. Synchronous Co-
 Evolution jointly optimizes agents and environment-side mechanisms, using either independently parameterized or
 shared-parameter structures. Both mechanisms establish mutually reinforcing learning processes through updates on
 both sides.
-
 
 gains do not necessarily establish the validity of an evolved evaluation metric.
 Beyond explicit rules and rubrics, learned judges and critics become persistent targets of feedback-driven
@@ -1251,8 +1163,6 @@ trated in Fig. 9: Asynchronous Co-Evolution, in which Agents and environments ar
 the outcome of one update guides the subsequent update on the other side; and Synchronous Co-Evolution,
 in which both sides are jointly updated within the same training cycle through shared interaction experiences
 or coupled optimization objectives.
-
-
 
                                                                                                        19
 8.1   Asynchronous Co-Evolution
@@ -1308,7 +1218,6 @@ policies against a population of trainable user simulators. Historical simulator
 interaction partners, reducing Agent overfitting to a single fixed simulator [423]. SynCo similarly co-trains
 independently parameterized Synthesizer and Reasoner models, using task-solving outcomes to update both
 
-
                                                       20
  Meta-Improvement                                                              Successively Stronger Agents                                          Verifiable Recursive Improvement
  Optimize and modify the improvement mechanism                                 Generate capable agents and/or improved improvers, and                Rigorously evaluate whether a revised improver leads to greater
@@ -1318,7 +1227,6 @@ independently parameterized Synthesizer and Reasoner models, using task-solving 
                                                                                                                                                                             Matched initial tasks environments, and
                                                                                                                                                                                   computational budgets.
 
-
                                                                                                                                                            Original Improver 𝑰                     Revised Improver 𝑰’
 Improvement         Propose       Evaluate             Select      Candidate
                                                                                      𝑨𝟎                    𝑨𝟏                    𝑨2                                 ▪   strategy                            ▪   strategy
@@ -1327,7 +1235,6 @@ Improvement         Propose       Evaluate             Select      Candidate
                                                                                          Version 0         Version 1             Version 2
                   prompt rules effectiveness         mechanism                                                                                                      ▪   pipeline                            ▪   pipeline
                                                                                 ❖ Using the same or external improver to generate stronger agents.       Generate future agents                Generate future agents
-
 
      Modify strategies,
                                  Meta-update                  Learn from
@@ -1344,15 +1251,11 @@ Improvement         Propose       Evaluate             Select      Candidate
       Search strategies or       Test and feedback       Update methods                                                                                         settings                tracking                 evaluation
          prompt rules             on effectiveness       and mechanism           ❖ Revised improvers can be inherited to produce better agents.
 
-
-
-
 Figure 10 Overview of Approaching Recursive Self-Improvement. Meta-Improvement modifies search strategies, eval-
 uation rules, and update procedures, making improvement mechanisms themselves targets of evolution. Successively
 Stronger Agents generates and inherits improved successor systems, potentially including revised improvers. Verifiable
 Recursive Improvement further compares original and revised improvers under common initial conditions and matched
 resource budgets to determine whether their capabilities to produce future improvements have genuinely increased.
-
 
 task generation and reasoning capabilities [413].
 Another approach jointly evolves agent and environment-side capabilities through shared model parameters,
@@ -1379,9 +1282,6 @@ to these improvement mechanisms themselves, allowing revised mechanisms to be re
 sequent generations. As illustrated in Fig. 10, this section examines the construction, self-modification, and
 cross-generation evaluation of improvement mechanisms, clarifying the transition from generating stronger
 successor agents to achieving verifiable gains in recursive improvement capability.
-
-
-
 
                                                                                                                  21
 9.1   Meta-Improvement
@@ -1433,9 +1333,6 @@ agent performance do not by themselves demonstrate the self-improvement of the m
 Even when a revised improver is reused, whether it can generate greater future gains must be established
 separately.
 
-
-
-
                                                        22
 9.3    Verifiable Recursive Improvement
 Generating stronger successors does not establish that the revised improver is better at producing future
@@ -1486,7 +1383,6 @@ uses failures across heterogeneous models to optimize a shared harness; its metr
 and joint success across models [58].
 Repository, browser, desktop, and application suites supply executable task conditions [63, 72, 148, 217,
 327, 391, 483]. Paired runs with and without retained updates test persistence benefits. Component di-
-
 
                                                        23
 Table 1 Representative benchmarks and evaluation protocols categorized by What Improves and Who Drives Improve.
@@ -1550,9 +1446,6 @@ MetaRSI† [322]               Improver         F2     Later gains: original ver
 RQGM† [136]                  Improver         F4     Task gains and reliability of co-evolving judges.          G
 Double Ratchet† [462]        Improver         F4     Fixed-reference agreement and held-out gains.              C
 
-
-
-
                                                            24
 agnostics further distinguish useful revisions from regressions: SkillsBench measures paired skill-use bene-
 fits [188]; SkillScriptBench separates repair from behavior preservation [221]. EmbodiedCLBench uses offline,
@@ -1602,9 +1495,6 @@ prover evaluation (Table 1). CHASE’s counterfactual protocol tests show why fr
 protocol shortcuts [489]. Comparisons should report both the object changed and the feedback accessible
 at each revision, together with task exposure, retained state, repeated runs, and total development and
 deployment costs.
-
-
-
 
                                                      25
 11     Applications
@@ -1657,7 +1547,6 @@ frozen-skill transfer to unseen scenes [186] with ReTrace’s corrections valida
 EvolvingBrain tests frozen-experience transfer, whereas ASENA combines repeated simulated tasks with a
 robot demonstration [49, 213]. Pretrained policies support subsequent adaptation [18, 20, 162, 254]; SEES
 targets failure-specific adaptation of a pretrained VLA [195]. Coupled policy/world-model learning adds
-
 
                                                       26
 Table 2 Representative applications and improvement mechanisms of AI agents. Targets: O = Output (task artifacts);
@@ -1719,9 +1608,6 @@ ReTrace [428]             Robot skills              H            Retain validate
 VLAW [110]                Robot control             M            Use robot rollouts for world/policy learning.
 World-VLA-Loop [218]      Embodied control          M            Refine world models and VLA policies iteratively.
 
-
-
-
                                                             27
 another route [110, 218]. These protocols distinguish reuse within an adaptation setting from transfer to new
 conditions.
@@ -1775,7 +1661,6 @@ As the evolution target further extends to the Improver itself, trustworthy RSI 
 sight of the entire recursive improvement process. Modifying candidate generation, evaluation, and acceptance
 mechanisms may simultaneously change the oversight conditions on which subsequent updates rely, rendering
 
-
                                                       28
 existing verification results and control mechanisms inapplicable to new system versions. Reflections on Trust-
 ing Trust, Revisited demonstrates that poisoning evaluation benchmarks can induce self-modifying coding
@@ -1827,9 +1712,6 @@ ture research should establish a recursive process that connects research experi
 abstraction, and improvement mechanism updates, enabling scientific agents not only to leverage existing
 knowledge and experiences to accomplish research tasks, but also to continuously improve their own scientific
 research methodologies and the mechanisms through which these methodologies are developed and refined.
-
-
-
 
                                                        29
 12.3   Multi-Agent RSI
@@ -1884,8 +1766,6 @@ of accumulating verified infrastructure optimizations, successive performance ga
 not necessarily indicate that the underlying improver has become more effective. Future research should
 therefore develop unified RSI infrastructure that integrates training and inference services, experimental exe-
 
-
-
                                                       30
 cution, resource scheduling, version management, and improvement processes into a persistent system. Such
 infrastructure should enable validated optimizations to inform subsequent search strategies, experimental
@@ -1933,9 +1813,6 @@ can be retained, reused, and shown to generate greater future improvements under
 conditions. Future research should therefore advance accurate improvement diagnosis, reliable feedback
 guidance, coordinated system evolution, and cross-generational verification, enabling agent improvement to
 progress toward reliable, sustainable, and verifiable recursive self-improvement.
-
-
-
 
                                                        31
 References
@@ -1987,9 +1864,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
 [13] V. Barres, H. Dong, S. Ray, X. Si, and K. Narasimhan. τ 2 -Bench: Evaluating conversational agents in a
      dual-control environment. arXiv preprint arXiv:2506.07982, 2025. doi: 10.48550/arXiv.2506.07982. URL
      https://arxiv.org/abs/2506.07982.
-
-
-
 
                                                         32
 [14] M. Beukman, S. Coward, M. Matthews, M. Fellows, M. Jiang, M. D. Dennis, and J. N. Foerster. Refining
@@ -2043,9 +1917,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
      Linguistics: ACL 2026, pages 16803–16822. Association for Computational Linguistics, 2026. doi: 10.18653/v
      1/2026.findings-acl.829. URL https://aclanthology.org/2026.findings-acl.829/.
 
-
-
-
                                                           33
 [27] C.-M. Chan, W. Chen, Y. Su, J. Yu, W. Xue, S. Zhang, J. Fu, and Z. Liu. ChatEval: Towards better LLM-based
      evaluators through multi-agent debate. In International Conference on Learning Representations, 2024. URL
@@ -2097,7 +1968,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
      https://arxiv.org/abs/2608.29856v1.
 [43] Y. Chen, Y. Wang, S. Zhu, W. Xu, H. Yu, T. Feng, M. Zhang, M. Patwary, and J. You. Multi-agent evolve: LLM
      self-improve through co-evolution. In H.-Y. Lee, S. Dev, J. J. Li, and D. Elliott, editors, Proceedings of the 2026
-
 
                                                           34
     Conference on Empirical Methods in Natural Language Processing, pages 39563–39593, Budapest, Hungary, Oct.
@@ -2151,9 +2021,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
      2607.01531.
 [56] C. Cui, J. Huang, S. Wang, L. Zheng, Q. Kong, and Z. Zeng. Agentic reward modeling: Verifying GUI agent
 
-
-
-
                                                        35
     via progressive trajectory-grounded interaction. arXiv preprint arXiv:2602.00575, 2026. doi: 10.48550/arXiv.2
     602.00575. URL https://arxiv.org/abs/2602.00575v2.
@@ -2205,8 +2072,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
 [71] H. Dong, Y. Zhou, Z. Lin, Y. Wu, B. Peng, M. Wang, X. Fan, L. Zhang, and Z. Zhao. Mixture of self-improving
      branches for agent harness optimization. arXiv preprint arXiv:2609.37834, 2026. doi: 10.48550/arXiv.2609.37
      834. URL https://arxiv.org/abs/2609.37834.
-
-
 
                                                         36
 [72] A. Drouin, M. Gasse, M. Caccia, I. H. Laradji, M. Del Verme, T. Marty, L. Boisvert, M. Thakkar, Q. Cappart,
@@ -2260,9 +2125,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
      tion for Computational Linguistics (Volume 1: Long Papers), pages 7084–7107. Association for Computational
      Linguistics, 2025. doi: 10.18653/v1/2025.acl-long.351. URL https://aclanthology.org/2025.acl-long.351/.
 
-
-
-
                                                         37
 [85] C. Fernando, D. S. Banarse, H. Michalewski, S. Osindero, and T. Rocktäschel. Promptbreeder: Self-referential
      self-improvement via prompt evolution. In Proceedings of the 41st International Conference on Machine Learning,
@@ -2313,9 +2175,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
 [99] I. J. Good. Speculations concerning the first ultraintelligent machine. In Advances in Computers, volume 6,
      pages 31–88. Academic Press, 1966. doi: 10.1016/S0065-2458(08)60418-0. URL https://doi.org/10.1016/S0
      065-2458(08)60418-0.
-
-
-
 
                                                         38
 [100] J. Gottweis, W.-H. Weng, A. Daryin, T. Tu, P. Sirkovic, A. Myaskovsky, G. Glowaty, F. Weissenberger,
@@ -2368,9 +2227,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
       T. Gui, Q. Zhang, X. Qiu, and X. Huang. WorkRover: Scaling long-horizon cowork agent training via recursive
       environment evolution, 2026. URL https://arxiv.org/abs/2610.18067.
 
-
-
-
                                                           39
 [115] S. He, R. Wang, Z. Du, H. Bai, Z. Cao, Y. Cheng, and B. Zheng. Learning to evolve: A self-improving framework
       for multi-agent systems via textual parameter graph optimization. In M. Liakata, V. P. Moreira, J. Zhang, and
@@ -2421,9 +2277,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
 [129] J. Huang, X. Chen, S. Mishra, H. S. Zheng, A. W. Yu, X. Song, and D. Zhou. Large language models cannot
       self-correct reasoning yet. In International Conference on Learning Representations, 2024. URL https://open
       review.net/forum?id=IkmD3fKBPQ.
-
-
-
 
                                                         40
 [130] J. Huang, Y. Chen, R. Liu, K. He, X. He, R. Huang, Z. Zheng, Z. Zhang, and Y. Zhong. EmbodiedCLBench:
@@ -2477,8 +2330,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
 [145] Z. Jiang, S. Earle, A. Khalifa, and J. Togelius. Agentic PCG: Procedural content generation via tool-using LLMs.
       Available at SSRN 6499021, 2026. doi: 10.2139/ssrn.6499021. URL https://ssrn.com/abstract=6499021.
 
-
-
                                                          41
 [146] Z. Jiang, R. Wang, Y. Hu, Y. Wang, Y. Jia, and N. Z. Gong. Self-evolving coding rules for AI coding agents. arXiv
       preprint arXiv:2610.00650, 2026. doi: 10.48550/arXiv.2610.00650. URL https://arxiv.org/abs/2610.00650.
@@ -2529,8 +2380,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
       aper-Conference.pdf.
 [162] M. J. Kim, K. Pertsch, S. Karamcheti, T. Xiao, A. Balakrishna, S. Nair, R. Rafailov, E. Foster, G. Lam,
       P. Sanketi, Q. Vuong, T. Kollar, B. Burchfiel, R. Tedrake, D. Sadigh, S. Levine, P. Liang, and C. Finn. OpenVLA:
-
-
 
                                                           42
      An open-source vision-language-action model. arXiv preprint arXiv:2406.09246, 2024. doi: 10.48550/arXiv.240
@@ -2583,9 +2432,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
 [177] Y. Lei, Z. Wan, J. Zhang, S. Alam, Z. Zhong, P. Huang, X. Wang, J. Zhang, D. Zhou, Y. Hsieh, Z. Dou, H. Shen,
       Y. Xu, D. Dimitriadis, T. Zhang, and M. Zhang. SkillEvolBench: Benchmarking the evolution from episodic
 
-
-
-
                                                           43
       experience to procedural skills. arXiv preprint arXiv:2605.24117, 2026. doi: 10.48550/arXiv.2605.24117. URL
       https://arxiv.org/abs/2605.24117.
@@ -2636,9 +2482,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
 [191] Y. Li, Y. Miao, R. Krishnan, and R. Padman. JEV-as-a-Judge: Accept when confident, escalate when unsure.
       arXiv preprint arXiv:2609.26550, 2026. doi: 10.48550/arXiv.2609.26550. URL https://arxiv.org/abs/2609.2
       6550v5.
-
-
-
 
                                                           44
 [192] Z. Li, S. Xu, K. Mei, W. Hua, B. Rama, O. Raheja, H. Wang, H. Zhu, and Y. Zhang. AutoFlow: Automated
@@ -2692,8 +2535,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
       environments. arXiv preprint arXiv:2608.19197, 2026. doi: 10.48550/arXiv.2608.19197. URL https://arxiv.
       org/abs/2608.19197.
 
-
-
                                                          45
 [207] C. Liu, Y. Liu, S. Yan, V. Tresp, and Y. Ma. Mendel Gödel Machine: Recursive self-improving coding agents
       via comparative evolution. arXiv preprint arXiv:2608.07645, 2026. doi: 10.48550/arXiv.2608.07645. URL
@@ -2746,8 +2587,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
       arXiv preprint arXiv:2606.02372, 2026. doi: 10.48550/arXiv.2606.02372. URL https://arxiv.org/abs/2606.0
       2372.
 
-
-
                                                           46
 [223] Z. Liu, X. Guo, X. Wei, H. Hao, and L. Yang. Escher-Loop: Mutual evolution by closed-loop self-referential
       optimization. arXiv preprint arXiv:2604.23472, 2026. doi: 10.48550/arXiv.2604.23472. URL https://arxiv.or
@@ -2798,9 +2637,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
 [238] N. McAleese, R. M. Pokorny, J. F. C. Uribe, E. Nitishinskaya, M. Trebacz, and J. Leike. LLM critics help
       catch LLM bugs. arXiv preprint arXiv:2407.00215, 2024. doi: 10.48550/arXiv.2407.00215. URL https:
       //arxiv.org/abs/2407.00215v1.
-
-
-
 
                                                         47
 [239] F. Meng, L. Du, Q. Chen, Z. Zhao, H. Lu, M. Hu, and M. Q. Shieh. RSIBench-Data: Benchmarking data-centric
@@ -2854,8 +2690,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
       M. Balog. AlphaEvolve: A coding agent for scientific and algorithmic discovery. arXiv preprint arXiv:2506.13131,
       2025. doi: 10.48550/arXiv.2506.13131. URL https://arxiv.org/abs/2506.13131.
 
-
-
                                                           48
 [254] Octo Model Team, D. Ghosh, H. Walke, K. Pertsch, K. Black, O. Mees, S. Dasari, J. Hejna, T. Kreiman, C. Xu,
       J. Luo, Y. L. Tan, L. Y. Chen, P. Sanketi, Q. Vuong, T. Xiao, D. Sadigh, C. Finn, and S. Levine. Octo: An
@@ -2906,9 +2740,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
       for reliable reward systems. In Proceedings of the 63rd Annual Meeting of the Association for Computational
       Linguistics (Volume 1: Long Papers), pages 15934–15949, 2025. doi: 10.18653/v1/2025.acl-long.775. URL
       https://aclanthology.org/2025.acl-long.775/.
-
-
-
 
                                                           49
 [269] T. Piriyakulkij, Y. Liang, H. Tang, A. Weller, M. Kryven, and K. Ellis. PoE-World: Compositional world
@@ -2961,9 +2792,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
       agents with poisoned benchmarks. arXiv preprint arXiv:2609.17817, 2026. doi: 10.48550/arXiv.2609.17817.
       URL https://arxiv.org/abs/2609.17817.
 
-
-
-
                                                          50
 [285] B. Romera-Paredes, M. Barekatain, A. Novikov, M. Balog, M. P. Kumar, E. Dupont, F. J. R. Ruiz, J. S.
       Ellenberg, P. Wang, O. Fawzi, P. Kohli, and A. Fawzi. Mathematical discoveries from program search with
@@ -3014,9 +2842,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
 [300] Y. Shen, Y. Wang, K. Feng, Q. Ni, J. Li, M. Hsu, J. Zhang, D. Chen, Y. Bian, and Z. Wu. DuplexAgent-RSI:
       Recursive harness improvement for full-duplex voice agent collaboration. arXiv preprint arXiv:2610.11299, 2026.
       URL https://arxiv.org/abs/2610.11299.
-
-
-
 
                                                          51
 [301] H. Shi, X. Yuan, and B. Liu. Evolving programmatic skill networks. arXiv preprint arXiv:2601.03509, 2026.
@@ -3069,8 +2894,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
 [315] H. Su, S. Diao, X. Lu, M. Liu, J. Xu, X. Dong, Y. Fu, P. Belcak, H. Ye, H. Yin, Y. Dong, E. Bakhturina,
       T. Yu, Y. Choi, J. Kautz, and P. Molchanov. ToolOrchestra: Elevating intelligence via efficient model and
       tool orchestration. In Proceedings of the 43rd International Conference on Machine Learning, volume 306 of
-
-
 
                                                          52
      Proceedings of Machine Learning Research, pages 115934–115956. PMLR, 2026. URL https://proceedings.ml
@@ -3125,7 +2948,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
       13894–13908. Association for Computational Linguistics, 2024. doi: 10.18653/v1/2024.findings-acl.826. URL
       https://aclanthology.org/2024.findings-acl.826/.
 
-
                                                         53
 [330] V. Ursekar, A. Shanker, Y. Maurya, S. Yasser, V. S. Kalmath, V. Chatrath, and Y. Xue. HarnessOpt-Bench:
       Evaluating LLMs at harness optimization. arXiv preprint arXiv:2608.06301, 2026. doi: 10.48550/arXiv.2608.
@@ -3176,9 +2998,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
       //arxiv.org/abs/2607.14004.
 [345] W. Wang, P. Piękos, N. Li, F. Laakom, Y. Chen, M. Ostaszewski, M. Zhuge, and J. Schmidhuber. Huxley-Gödel
       Machine: Human-level coding agent development by an approximation of the optimal self-improving machine.
-
-
-
 
                                                          54
      In International Conference on Learning Representations (ICLR), 2026. doi: 10.48550/arXiv.2510.21614. URL
@@ -3231,9 +3050,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
 [360] Z. Z. Wang, A. Gandhi, G. Neubig, and D. Fried. Inducing programmatic skills for agentic tasks. In Conference
       on Language Modeling, 2025. URL https://openreview.net/forum?id=lsAY6fWsog.
 
-
-
-
                                                          55
 [361] T. Wei, N. Sachdeva, B. Coleman, Z. He, Y. Bei, X. Ning, M. Ai, Y. Li, J. He, E. H. Chi, C. Wang, S. Chen,
       F. Pereira, W.-C. Kang, and D. Z. Cheng. Evo-Memory: Benchmarking LLM agent test-time learning with
@@ -3284,9 +3100,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
       tics, 2025. doi: 10.18653/v1/2025.emnlp-main.583. URL https://aclanthology.org/2025.emnlp-main.583/.
 [375] W. Wu. Kepler: Auditable world models for ARC-AGI-3. arXiv preprint arXiv:2610.00834, 2026. URL
       https://arxiv.org/abs/2610.00834.
-
-
-
 
                                                          56
 [376] W. Wu, M. Fu, J. You, K. Zhou, S. Liu, A. Salvi, Y. Lin, C. Zhang, X. Lan, J. Zhu, Y. Zhong, Q. She, and
@@ -3339,8 +3152,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
       S. Savarese, C. Xiong, V. Zhong, and T. Yu. OSWorld: Benchmarking multimodal agents for open-ended tasks
       in real computer environments. arXiv preprint arXiv:2404.07972, 2024. doi: 10.48550/arXiv.2404.07972. URL
       https://arxiv.org/abs/2404.07972.
-
-
 
                                                           57
 [392] W. Xie, K. Feng, S. Fu, Y. Liu, X. Yue, and S. Zheng. ReTerm: Recovery training for self-improving terminal
@@ -3395,7 +3206,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
       1: Long Papers), pages 12805–12825. Association for Computational Linguistics, 2026. doi: 10.18653/v1/2026
       .acl-long.583. URL https://aclanthology.org/2026.acl-long.583/.
 
-
                                                            58
 [407] J. Yang, C. E. Jimenez, A. Wettig, K. Lieret, S. Yao, K. Narasimhan, and O. Press. SWE-agent: Agent-
       computer interfaces enable automated software engineering. In Advances in Neural Information Processing
@@ -3446,9 +3256,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
 [421] Z. Ying, X. Wu, H. Wu, X. Zheng, H. Cheng, X. Shi, and J. Guo. Skilljack: Persistent skill backdoors in
       self-evolving agents, 2026. URL https://arxiv.org/abs/2608.03509.
 
-
-
-
                                                          59
 [422] K. Yoshida, S. Kuroki, Y. Imajuku, T. Nakamura, R. Iwai, H. Goda, and T. Akiba. Feedback-to-Rubrics:
       Can we learn expert criteria from inline comments? arXiv preprint arXiv:2605.29857, 2026. URL https:
@@ -3498,9 +3305,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
       abilities for LLMs. In Findings of the Association for Computational Linguistics: ACL 2024, pages 3053–3077.
       Association for Computational Linguistics, 2024. doi: 10.18653/v1/2024.f indings- acl.181. URL https:
       //aclanthology.org/2024.findings-acl.181/.
-
-
-
 
                                                          60
 [437] Y. Zeng, W. Lu, L. Liu, S. Li, Z. Qu, C. Zhu, S. Li, Z. Tan, M. Liu, H. Zhao, Z. Zhou, and J. Wu. LOGIGEN:
@@ -3554,8 +3358,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
       Y. Luo, and C. Wu. AFlow: Automating agentic workflow generation. In International Conference on Learning
       Representations, 2025. doi: 10.48550/arXiv.2410.10762. URL https://arxiv.org/abs/2410.10762.
 
-
-
                                                            61
 [452] J. Zhang, Z. Fu, Z. Xi, W. Jing, M. Chai, W. He, G. Zhang, C. Fan, C. An, W. Chen, Z. Liu, H. Pan, D. Zhu,
       T. Gui, Q. Zhang, and X. Huang. AgentV-RL: Scaling reward modeling with agentic verifier. arXiv preprint
@@ -3606,9 +3408,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
       for GUI agent training. In Proceedings of the 64th Annual Meeting of the Association for Computational
       Linguistics (Volume 1: Long Papers), pages 28465–28492. Association for Computational Linguistics, 2026. doi:
       10.18653/v1/2026.acl-long.1313. URL https://aclanthology.org/2026.acl-long.1313/.
-
-
-
 
                                                           62
 [468] A. Zhao, D. Huang, Q. Xu, M. Lin, Y.-J. Liu, and G. Huang. ExpeL: LLM agents are experiential learners.
@@ -3661,9 +3460,6 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
 [482] K. Zhou and U. M. Sehwag. RSI control: Can AI models perform covert sabotage in the self-improvement
       process? arXiv preprint arXiv:2610.27735, 2026. URL https://arxiv.org/abs/2610.27735.
 
-
-
-
                                                          63
 [483] S. Zhou, F. F. Xu, H. Zhu, X. Zhou, R. Lo, A. Sridhar, X. Cheng, T. Ou, Y. Bisk, D. Fried, U. Alon, and G. Neu-
       big. WebArena: A realistic web environment for building autonomous agents. arXiv preprint arXiv:2307.13854,
@@ -3710,8 +3506,4 @@ progress toward reliable, sustainable, and verifiable recursive self-improvement
       perspective of search dynamics. arXiv preprint arXiv:2605.17373, 2026. doi: 10.48550/arXiv.2605.17373. URL
       https://arxiv.org/abs/2605.17373.
 
-
-
-
                                                          64
-

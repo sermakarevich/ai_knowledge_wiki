@@ -11,9 +11,6 @@ AI is shaped by forces far beyond the technology itself, and its effects reach j
 Mapping how the pieces interact helps us see what could influence its course and where
 hurdles and opportunities may emerge.
 
-
-
-
 September 2026
 McKinsey Global Institute
 The McKinsey Global Institute was established in 1990. Our mission is to provide a fact base to aid decision
@@ -37,8 +34,6 @@ funded by the partners of McKinsey. While we engage multiple distinguished exter
 to our work, the analyses presented in our publications are MGI’s alone, and any errors are our own.
 You can find out more about MGI and our research at www.mckinsey.com/mgi.
 
-
-
 MGI directors                                         MGI partners
 Shubham Singhal (chair)                               Arvind Govindarajan
 Chris Bradley                                         Mekala Krishnan
@@ -46,9 +41,6 @@ Tanguy Catlin                                         Jan Mischke
 Kweilin Ellingrud                                     Jeongmin Seong
 Sylvain Johansson
 Nick Leung
-
-
-
 
                                          The AI economy: Interconnected forces, feedback loops and speeds of change   2
 At a glance
@@ -70,9 +62,6 @@ In the AI era, leaders must therefore learn to manage at multiple speeds. Progre
 infrastructure or organizations cannot keep up, while risks can grow when adoption outruns safeguards,
 governance, or public acceptance. Sometimes the answer is to accelerate what is lagging; other times it may
 be to slow down. A systems view can help us navigate these choices.
-
-
-
 
                                         The AI economy: Interconnected forces, feedback loops and speeds of change   3
 Introduction
@@ -107,21 +96,14 @@ and economic growth, for example, or how infrastructure, organizational change, 
 affect adoption. A systems view can help us understand the forces shaping AI’s path and where our choices
 can make a difference.
 
-
-
-
 Chapter 1 looks at how fast different parts of the system are changing and what can happen when they fall
 out of sync. Use the map below to get oriented (Exhibit 1). Online and in the digital PDF, click on any element
 for a closer look; print readers can find the same material on pages 19–24.
-
-
-
 
                                           The AI economy: Interconnected forces, feedback loops and speeds of change   4
 Click on any    Exhibit 1
 element for a
 closer look.    In the AI system, changes in one part can ripple through the rest.
-
 
                                Feedback                                                                                                    Feedback
                                                                                    AI as an
@@ -161,19 +143,11 @@ closer look.    In the AI system, changes in one part can ripple through the res
                                                           es
                                                                                    Factor allocation
 
-
-
                                                                                            RISKS
-
-
 
                 Source: McKinsey Global Institute analysis
 
-
                 McKinsey & Company
-
-
-
 
                 1. Mismatched timelines: Bottlenecks, risks, and opportunities
                 General-purpose technologies can transform economies and improve lives, but realizing their full potential
@@ -187,9 +161,6 @@ closer look.    In the AI system, changes in one part can ripple through the res
                 that came later still.4 The internet’s path was much the same: First fiber-optic networks had to be built, then
                 new business models were needed, and finally companies had to reorganize around the technology.5
 
-
-
-
                                                                         The AI economy: Interconnected forces, feedback loops and speeds of change                5
 Exhibit 2
 
@@ -198,17 +169,13 @@ their potential.
 
 Innovations, constraints, and value creation associated with general-purpose technologies
 
-
 Technology              Steam                         Electricity                  Computers                    Internet                      AI
 Development             1770s                         1880s                        1970s                        1990s                         2020s
 time frame¹
 
-
-
 New                     Mechanical                    Distributed                  Fast calculation             Information                   Prediction,
 capability              power at scale                power                        and data                     exchange                      generation,
                                                                                    processing                   across distance               and reasoning
-
 
 Constraint              Mechanical                    Grids had                    Hardware                     Networks                      Physical
 on broader              power was                     to expand,                   remained                     had to expand,                capacity,
@@ -218,14 +185,12 @@ use                     difficult to                  and factories             
                                                       redesigned                   information                  operate online                governance
                                                                                    and workflows
 
-
 Innovations             Mechanized                    Electric                     Spreadsheets;                Search;                       Coding
 enabled                 factories;                    appliances;                  word processing;             e-commerce;                   agents; AI-
                         railways;                     radio and                    CT scanners;                 smartphones;                  driven drug
                         mass-produced                 television;                  computer-aided               streaming                     discovery;
                         goods                         redesigned                   design                                                     humanoid
                                                       factories                                                                               robots
-
 
 Peak share
 of per capita
@@ -239,7 +204,6 @@ Years                           100                         40                  
 to peak
 growth
 
-
 Note: Figures are rounded for clarity.
 ¹General-purpose technologies typically develop through many innovations over time. The development time frame approximates when each technology began to
 be commercially deployed. For example, the first public electric utilities emerged in the early 1880s.
@@ -248,11 +212,7 @@ and the United States for electricity and for information and communications tec
 Source: Nicholas Crafts, “Artificial intelligence as a general-purpose technology: an historical perspective,” Oxford Review of Economic Policy, Volume 37(3), 2021,
 pp. 521–536; McKinsey Global Institute analysis
 
-
 McKinsey & Company
-
-
-
 
 Mismatches
 AI faces a similar challenge, with many necessary parts coming together on vastly different timelines and
@@ -260,9 +220,6 @@ with different shapes of change. Model capabilities are improving exponentially,
 by some recent measures.6 Physical infrastructure builds out more linearly, often taking years. Change at
 companies may occur more unevenly and can take longer, as businesses develop new products and ways
 of working.
-
-
-
 
                                                              The AI economy: Interconnected forces, feedback loops and speeds of change                            6
 When the parts move out of step, it can cause bottlenecks that slow down technological advancement
@@ -288,9 +245,6 @@ manufactures chips for most of the world’s major technology companies, includi
 2023, demand for that packaging outpaced even TSMC’s ability to keep up.8 Buyers reportedly faced lead
 times of up to 11 months for a finished H100-based server.9 The fix was more capacity, and TSMC built faster
 than it ever had.10
-
-
-
 
 Exhibit 3
 
@@ -318,7 +272,6 @@ hours
  0                                            0                                     0                                            0
   2019                    2026                 2019                  2025            2019                   2025                                2023         2026
 
-
                360                                          35                                        15                                               –2
                                                                     Annual growth rate, %
 
@@ -327,11 +280,7 @@ duration measurements above 16 hours are less reliable due to the limits of the 
 ²The same question has been asked for 4 consecutive global panels; however, the number of countries polled has ranged from 30 to 32 across samples.
 Source: METR; Stanford HAI AI Index report (2026); McKinsey Data Center Supply Model; Ipsos AI Monitor (2023–26); McKinsey Global Institute analysis
 
-
 McKinsey & Company
-
-
-
 
                                                              The AI economy: Interconnected forces, feedback loops and speeds of change                         7
 Other hurdles emerged in a completely different part of the system: electricity. Building and connecting
@@ -389,7 +338,6 @@ reached level 3 or higher on a four-level maturity scale.23 Strategy remains und
 22 percent of operations leaders report a fully developed and implemented enterprise AI strategy, even
 though more than half name strategy as the single biggest driver of AI returns.24
 
-
                                          The AI economy: Interconnected forces, feedback loops and speeds of change   8
 The problem usually stems from fragmentation. Responsibility for AI is split across IT, legal, data, HR,
 risk, and strategy, with no single owner. Day-to-day, oversight often defaults to the teams closest to the
@@ -424,16 +372,11 @@ way the invention of the transistor simultaneously advanced computing, communica
 The benefits could flow the other way, too. AI-driven breakthroughs in fields like energy or biotechnology
 could unlock innovation and growth well beyond the AI industry itself.
 
-
-
 2. AI as a system: How the pieces fit together
 Many of today’s hardest challenges and most important developments must be understood as complex
 systems. This is the case for AI. Its effects come from the interaction of many interdependent parts, not from
 any one part alone. Capability, R&D, physical resources, institutions, and adoption each shape the others
 (see sidebar, “Why a systems view matters”).
-
-
-
 
                                          The AI economy: Interconnected forces, feedback loops and speeds of change   9
 Sidebar
@@ -455,8 +398,6 @@ General System Theory.1 The engineer                         theorist Russell Ac
 Jay Forrester, in the 1950s, studied why                     systems thinking, illustrated the idea with
 factories lurched between hiring booms                       a story about cars. 3 Take the world’s best
 
-
-
 1
     		 Ludwig von Bertalanffy, General System Theory: Foundations, Development, Applications, George Braziller, 1968.
 2
@@ -464,9 +405,6 @@ factories lurched between hiring booms                       a story about cars.
 3
     		 Russell L. Ackoff, “Towards a system of systems concepts,” Management Science, July 1971, Volume 17, Number 11. For automobile analogy, see Ackoff’s 1994 presentation
        for the W. Edwards Deming Institute.
-
-
-
 
                                 Returning to the framework introduced in Exhibit 1, we divide the system into three analytical layers
                                 (Exhibit 4). Foundations shape what AI can do and the conditions under which it develops. Transmission is
@@ -478,9 +416,6 @@ factories lurched between hiring booms                       a story about cars.
                                 and R&D; which in turn speed up development of yet better models. Conversely, shortages of power, weak
                                 governance, or public concern can slow deployment. The system is in motion, with feedback running through
                                 every part of it.
-
-
-
 
                                                                                      The AI economy: Interconnected forces, feedback loops and speeds of change           10
 The online report      Exhibit 4
@@ -529,11 +464,7 @@ elements connect.
 
                        Source: McKinsey Global Institute analysis
 
-
                        McKinsey & Company
-
-
-
 
                        Foundations
                        AI’s foundations—capabilities, R&D, physical resources, and institutional stance—determine what AI can do
@@ -555,9 +486,6 @@ elements connect.
                        research, and expectations of future profits attract investment; export controls can limit access to
                        resources and affect what researchers work on or how they innovate; breakthroughs can shift markets and
                        geopolitical advantage.
-
-
-
 
                                                                                The AI economy: Interconnected forces, feedback loops and speeds of change            11
 Physical resources
@@ -611,9 +539,6 @@ companies and industries. Growth must also be part of the equation. Without it, 
 productivity could reduce employment and, in turn, consumer spending, which accounts for more than
 half of global GDP.33 Lower spending could reduce returns on capital, discourage further investment, and
 generate backlash.
-
-
-
 
                                          The AI economy: Interconnected forces, feedback loops and speeds of change   12
 The broad benefits of new technologies can take time to materialize. This is why transformative technologies
@@ -669,9 +594,6 @@ cybersecurity analysts.40 Whether AI ultimately creates more jobs than it elimin
 innovation leads to new kinds of work and generates enough new demand fast enough to offset losses
 from automation.
 
-
-
-
                                         The AI economy: Interconnected forces, feedback loops and speeds of change   13
 Within jobs, AI is already changing how work gets done as processes are reorganized around human-
 machine collaboration.41 Unlike earlier forms of automation, which mostly affected physical labor, AI is also
@@ -724,9 +646,6 @@ data, infrastructure, or access to customers. Meanwhile, AI is lowering barriers
 and startups, allowing them to handle coding, marketing, customer service, and administration with fewer
 people or outside providers. Shifting boundaries can turn suppliers and customers into competitors.
 
-
-
-
                                          The AI economy: Interconnected forces, feedback loops and speeds of change   14
 As models improve and spread, access to the best technology may provide only a temporary edge because
 today’s leading model can be quickly overtaken or matched. AI can also commoditize capabilities, making
@@ -771,9 +690,6 @@ in a study of active Claude users. Anthropic interviewed more than 80,000 users 
 countries and found that people in Africa, South America, and much of Asia were more optimistic than
 those in Europe and the United States, with those in developing regions more often seeing AI as a source of
 economic opportunity.54
-
-
-
 
                                           The AI economy: Interconnected forces, feedback loops and speeds of change   15
 3. The value of a systems view
@@ -825,9 +741,6 @@ For business leaders
   Changes in adoption, infrastructure, investment, regulation, and economic outcomes can reinforce or
   constrain one another. The framework in this report identifies metrics for tracking these changes across
   the AI system.
-
-
-
 
                                          The AI economy: Interconnected forces, feedback loops and speeds of change   16
 For investors
@@ -882,9 +795,6 @@ For policymakers
   Policymakers need to address legitimate concerns about AI’s potential effects on jobs, privacy, and
   safety while also making the case for what AI could make possible. As noted above, responsive policy
 
-
-
-
                                         The AI economy: Interconnected forces, feedback loops and speeds of change   17
    can help build trust. Confidence also depends on whether people believe they can share in the economic
    opportunities AI creates. Proactive policies that expand access to skills, technology, and the resources
@@ -916,10 +826,7 @@ For individuals
   pursuing an idea that previously might have been out of reach. AI can allow people to think bigger about
   what they might accomplish—and give them the ability to pursue those ambitions.
 
-
                                      —————————­­­­­­­­­—————————————
-
-
 
 Conclusion
 History suggests that the economic impact of new technologies may be arriving faster with each successive
@@ -938,9 +845,6 @@ That is why the whole system matters. The task is not to predict a single AI fut
 the pieces interact, where mismatches may emerge, and how the choices people make can alter what
 happens next.
 
-
-
-
                                          The AI economy: Interconnected forces, feedback loops and speeds of change   18
 Appendix:
 The AI system in detail
@@ -958,18 +862,12 @@ ECONOMIC OUTCOMES
 
 BROADER OUTCOMES
 
-
-
-
                           The AI economy: Interconnected forces, feedback loops and speeds of change   19
          FOUNDATIONS                TRANSMISSION                        ECONOMIC OUTCOMES                           BROADER OUTCOMES
          AI capabilities            Adoption and adaptation             Productivity growth    Jobs                 Business landscape                 Risks
          R&D                                                            Innovation             Time freed           Geopolitics                        Feedback across the system
          Physical resources                                             New demand             Capital shifts       People, society, and well-being
          Insitutional stance
-
-
-
 
 FOUNDATIONS                                                   FOUNDATIONS                                            FOUNDATIONS
 
@@ -978,14 +876,11 @@ Capabilities describe what AI systems                         R&D advances AI an
 can do.                                                       and resources that support it.                         infrastructure, equipment, energy, and
                                                                                                                      materials needed to build and run AI.
 
-
-
     16+ hours                                                     $290B                                                   15 GW vs 18 GW
     The leading model succeeds half                               Global private AI investment in                         Global data center capacity grew by
     the time at tasks that take humans                            2025—almost 5 times the 2019                            15 gigawatts in 2025, lagging behind
     more than 16 hours to complete.                               level.                                                  a roughly 18-gigawatt increase in
                                                                                                                           demand.
-
 
 What to know: AI capabilities also                            What to know: R&D advancing AI
 extend into the physical world. Embodied                      extends well beyond models. Research on                What to know: The list of physical
@@ -1028,15 +923,11 @@ environments; and the cost of using AI at a
 given level of performance.
 Source: METR
 
-
-
-
 1
   “Gemini Robotics 2 brings whole-body intelligence to robots,” Google DeepMind, July 30, 2026; Jeremy Morgan et al., “Colosseum V2: Benchmarking Generalization for
   Vision-Language-Action Models,” May 26, 2026.
 2
   Epoch AI, “GPQA Diamond,” AI Benchmarking Hub, accessed August 28, 2026.
-
 
                                                                                       The AI economy: Interconnected forces, feedback loops and speeds of change       20
            FOUNDATIONS                TRANSMISSION                     ECONOMIC OUTCOMES                          BROADER OUTCOMES
@@ -1045,17 +936,12 @@ Source: METR
            Physical resources                                          New demand             Capital shifts      People, society, and well-being
            Insitutional stance
 
-
-
-
 FOUNDATIONS                                                 TRANSMISSION                                           ECONOMIC OUTCOMES
 
 Institutional stance                                        Adoption and adaptation                                Productivity growth
 Institutions are the rules, norms, and                      Adoption is the use of AI, while adaptation            AI’s productivity gains may take time to
 organizations that guide how AI is                          is the changes people and organizations                spread from individual tasks to companies
 developed and used.                                         make to integrate it into how they work.               and economies.
-
-
 
       47%                                                       89% vs 46%                                              2.5%
       Less than half of survey                                  In 2026, 89% of organizations                           Average annual US non-farm labor
@@ -1097,13 +983,9 @@ Source: Ipsos AI Monitor 2026
                                                             AI in 2026: On the road to ROI,” McKinsey, August
                                                             25, 2026
 
-
-
-
 3
     “2026 Physician Survey on Augmented Intelligence,” American Medical Association, March 2026. The survey included 1,692 US physicians and was conducted January
     15–February 2, 2026; 81% reported using AI professionally, up from 38% in 2023.
-
 
                                                                                     The AI economy: Interconnected forces, feedback loops and speeds of change        21
        FOUNDATIONS           TRANSMISSION                       ECONOMIC OUTCOMES                           BROADER OUTCOMES
@@ -1112,17 +994,12 @@ Source: Ipsos AI Monitor 2026
        Physical resources                                       New demand             Capital shifts       People, society, and well-being
        Insitutional stance
 
-
-
-
 ECONOMIC OUTCOMES                                      ECONOMIC OUTCOMES                                     ECONOMIC OUTCOMES
 
 Innovation                                             New demand                                            Jobs
 AI can accelerate discovery and help                   AI can create new economic activity in                AI will reduce the need for some jobs while
 people create things that were not                     addition to making existing work more                 creating and changing many others.
 previously possible.                                   efficient.
-
-
 
    Up to 80%                                              $30T                                                    72%
    AI has shortened drug-discovery                        Approximate value of e-commerce                         By 2035, 72% of US workers could
@@ -1158,18 +1035,12 @@ as pharmaceuticals and materials science.              Metrics to watch: Revenue
                                                        last updated May 21, 2026; World Bank, World
                                                        Development Indicators, 2026
 
-
-
-
                                                                               The AI economy: Interconnected forces, feedback loops and speeds of change        22
             FOUNDATIONS                TRANSMISSION                        ECONOMIC OUTCOMES                           BROADER OUTCOMES
             AI capabilities            Adoption and adaptation             Productivity growth    Jobs                 Business landscape                   Risks
             R&D                                                            Innovation             Time freed           Geopolitics                          Feedback across the system
             Physical resources                                             New demand             Capital shifts       People, society, and well-being
             Insitutional stance
-
-
-
 
 ECONOMIC OUTCOMES                                                ECONOMIC OUTCOMES                                      BROADER OUTCOMES
 
@@ -1178,15 +1049,12 @@ AI can free time from paid and unpaid                            Capital is shif
 work, but people decide how to use it.                           infrastructure, technology, and                        compete, and create advantage.
                                                                  businesses expected to benefit from AI.
 
-
-
        30%                                                           $756B                                                   1/3
        Nearly one-third of US workers                                Combined capital investment and                         About one-third of survey
        who used AI at work in the previous                           R&D spending by seven leading AI-                       respondents report that their
        week said it saved them three or                              related companies in 2025, twice                        organization used agentic coding
        more hours; an additional 31%                                 as much as in 2022.p                                    tools to build their own software
        reported saving one to two hours.                                                                                     instead of purchasing it.
-
 
                                                                  What to know: As AI investment has
 What to know: Time freed by AI could                             grown, so have its financing needs.                    What to know: Using the best AI models
@@ -1233,14 +1101,10 @@ growing—and saving workers time,” August 2026                    AI foundati
                                                                  going to the largest companies.
                                                                  Source: McKinsey Global Institute analysis
 
-
-
-
 4
     The McKinsey Global Institute defines the “AI foundation” as semiconductors, cloud services, and AI software and services. The seven companies included in the key-data
     calculation are Nvidia, Oracle, TSMC, Microsoft, Meta, Alphabet, and Amazon. See Kweilin Ellingrud, “The race takes off in the next big arenas of competition,” McKinsey
     Global Institute, March 26, 2026.
-
 
                                                                                          The AI economy: Interconnected forces, feedback loops and speeds of change           23
             FOUNDATIONS                 TRANSMISSION                        ECONOMIC OUTCOMES                           BROADER OUTCOMES
@@ -1248,9 +1112,6 @@ growing—and saving workers time,” August 2026                    AI foundati
             R&D                                                             Innovation             Time freed           Geopolitics                          Feedback across the system
             Physical resources                                              New demand             Capital shifts       People, society, and well-being
             Insitutional stance
-
-
-
 
 BROADER OUTCOMES                                                  BROADER OUTCOMES
 
@@ -1293,13 +1154,9 @@ AI-related technologies.                                          ChatGPT,” Na
                                                                   working paper 34255, September 2025
 Source: Epoch AI; McKinsey Global Institute analysis
 
-
-
-
 5
     People & Organization Blog, “Five principles for designing brain-powered organizations,” blog post by Jacqueline Brassey, Julie Goran, Alexis Krivkovich, and Kate Smaje,
     McKinsey, July 13, 2026.
-
 
                                                                                           The AI economy: Interconnected forces, feedback loops and speeds of change            24
 Acknowledgments
@@ -1327,9 +1184,6 @@ colleague Anu Madgavkar also helped         Mark Staples, editorial director; Ni
 shape this research.                        Beuwer, Rebeca Robboy, and Suzanne                forces shaping the global economy. Any
                                             Albert in external communications;                errors are our own.
                                             Rachel Robinson, director of publishing
-
-
-
 
                                                                The AI economy: Interconnected forces, feedback loops and speeds of change   25
 Endnotes
@@ -1420,9 +1274,6 @@ shape this research.                        Beuwer, Rebeca Robboy, and Suzanne  
        power this way by 2030, up from about 1 percent              respondents.                                                effective cost and increase overall consumption.
        today. See Perspectives, “Turbines at the fence
 
-
-
-
                                                                                         The AI economy: Interconnected forces, feedback loops and speeds of change                  26
 38   William Stanley Jevons, The Coal Question: An          46   McKinsey Global Institute analysis of data from      54   Saffron Huang et al., “What 81,000 people want
      Inquiry Concerning the Progress of the Nation,              the US Census Bureau through June 2026. For               from AI,” Anthropic, March 18, 2026.
@@ -1478,13 +1329,6 @@ shape this research.                        Beuwer, Rebeca Robboy, and Suzanne  
      for construction, and $1.5 trillion for non-AI data         market over the next three to five years, compared
      centers.                                                    with 18 percent in the United States.
 
-
-
-
 Copyright © 2026 McKinsey & Company. All rights reserved.
 
-
-
-
                                                                                      The AI economy: Interconnected forces, feedback loops and speeds of change               27
-

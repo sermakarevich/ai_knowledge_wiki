@@ -10,5 +10,4 @@ Part of [[../training_and_self_evolution|training_and_self_evolution]] — Compi
 -ModelCarving/summary]] — Start bigger than needed and let training switch off unearned parts; saved compute buys more text, leaving a smaller faster model at the end.
 -MetaChainOfThought/summary]] — Frames CoT reasoning as inference over a latent search process; trains via MCTS/A*-linearized traces + RL post-training; includes Big MATH (1M+ verifiable math problems).
 
-<!-- no overview entry yet -->
-- [[CompilingAgenticWorkflowsIntoLLMWeights/summary]]
+- [[CompilingAgenticWorkflowsIntoLLMWeights/summary]] — Compiles flowchart procedures into small-model weights via synthetic conversations, removing runtime orchestration; retains most frontier quality at orders-of-magnitude lower cost.

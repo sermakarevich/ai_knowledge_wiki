@@ -17,9 +17,6 @@ Topic: snowflake
                                                         Snowflake Inc.                                             Snowflake Inc.                                    Snowflake Inc.
                                                      Menlo Park, CA, USA                                       Menlo Park, CA, USA                               Redmond, WA, USA
 
-
-
-
 arXiv:2511.07663v3 [cs.DB] 7 Apr 2026
                                                                Zihan Li                                                 Aaron Lin                                   Kyle Schmaus
                                                      zihan.li@snowflake.com                                   aaron.lin@snowflake.com                      kyle.schmaus@snowflake.com
@@ -70,7 +67,6 @@ arXiv:2511.07663v3 [cs.DB] 7 Apr 2026
                                         ACM ISBN 979-8-4007-2450-3/2026/05                                                       Companion ’26), May 31–June 5, 2026, Bengaluru, India. ACM, New York,
                                         https://doi.org/10.1145/3788853.3803093                                                  NY, USA, 13 pages. https://doi.org/10.1145/3788853.3803093
 SIGMOD Companion ’26, May 31–June 5, 2026, Bengaluru, India.                                                                Paweł Liskowski et al.
-
 
 1    Introduction                                                       AI-based filter, or how expensive that evaluation will be, is nearly
 The growth of large language models (LLMs) [3, 28, 33, 35] has          impossible at compile time. Yet, these placement and cost estimates
@@ -130,7 +126,6 @@ cost and selectivity cannot be inferred from historical statistics         AISQL
 or column distributions. Estimating how many rows will pass an          into the SQL engine, where it powers diverse customer workloads
                                                                         across analytics, search, and content understanding.
 Cortex AISQL: A Production SQL Engine for Unstructured Data                             SIGMOD Companion ’26, May 31–June 5, 2026, Bengaluru, India.
-
 
                                                                         its Inference Engines or forward it to a partner endpoint. Requests
                                                                         for GPT models, for example, are routed to OpenAI’s endpoints.
@@ -200,7 +195,6 @@ including OpenAI, Anthropic, and Meta. For each inference request,      joining 
 the Cortex Platform determines whether to execute it using one of       techniques help reduce this growth rate in practice (see Section 5.3).
 SIGMOD Companion ’26, May 31–June 5, 2026, Bengaluru, India.                                                                                               Paweł Liskowski et al.
 
-
                       Table 1: AISQL function signatures with text columns 𝑋, 𝑌 , predicate 𝜑, and instruction 𝜚 .
 
 Operator               Function Signature                                                       Description                                                       Multimodal
@@ -212,8 +206,6 @@ AI_CLASSIFY𝜚           (𝑥 1, . . . , 𝑥𝑛 ), [𝑐 1, . . . , 𝑐𝑘
 AI_AGG𝜚                (𝑥 1, . . . , 𝑥𝑛 ) ↦→ 𝑦,      𝜚 : 𝑋𝑖:𝑗 → 𝑦𝑘                              Reduce a column to text aggregate based on the instruction
                                                                                                 𝜚 (𝑋 )
 AI_SUMMARIZE_AGG       (𝑥 1, . . . , 𝑥𝑛 ) ↦→ 𝑦                                                  Reduce a column to a text summary
-
-
 
 3.4    Classify                                                                                    Algorithm 1 AI_SUMMARIZE_AGG
 The AI_CLASSIFY𝜚 operator projects each row into a discrete cate-                                  Require: Column of text values 𝑡𝑒𝑥𝑡𝑠
@@ -269,9 +261,6 @@ and recursively combines intermediate results.
        intermediate states                                                                         identical to AI_SUMMARIZE_AGG, except that each LLM request to
 Cortex AISQL: A Production SQL Engine for Unstructured Data                              SIGMOD Companion ’26, May 31–June 5, 2026, Bengaluru, India.
 
-
-
-
                                                        SELECT (85.0%)
                                                                                                                              1 table (40.6%)
                                                        INSERT (7.7%)
@@ -282,13 +271,9 @@ and recursively combines intermediate results.
                                                                                                                              >21 tables (0.7%)
                                                        OTHER (1.2%)
 
-
-
-
 Figure 2: Percentage composition of AISQL workloads by                   Figure 3: AISQL query execution time distribution by number
 statement type. SELECT queries constitute the majority of                of tables. Multi-table queries exhibit higher execution times
 production workloads.                                                    than single-table queries.
-
 
 LLM.Extract, LLM.Combine, and LLM.Summarize supports an ad-
                                                                          maximum value from AI. We analyze AISQL workloads executed
@@ -335,18 +320,12 @@ same time, customers are adapting to the AI-centric data manage-         Section
 ment era and exploring new workloads and usage patterns to extract       into a multi-label classification problem using AI_CLASSIFY, and
 SIGMOD Companion ’26, May 31–June 5, 2026, Bengaluru, India.                                                                     Paweł Liskowski et al.
 
-
-
                                    Warehouse Credits    AI Credits                       70
                    100                                                                         61%
                                                                                          60
 
-
-
-
 Credit Usage (%)
                     75                                                                   50
-
 
                                                                            Queries (%)
                                                                                          40          38%
@@ -374,8 +353,6 @@ total credit usage by statement type, showing the relative               stored 
 contributions of model inference (AI credits) and relational             some sample data are shown in Figure 6.
 processing (Warehouse credits).
 
-
-
 Section 5.4 covers enhancements applied to aggregation operators
 such as AI_AGG and AI_SUMMARIZE_AGG. Predicate reordering and
 cost-based placement adapt well-known optimization techniques
@@ -385,7 +362,6 @@ cades introduce a streaming threshold-learning algorithm with for-
 mal precision-recall guarantees [21], and the join-to-classification
 rewrite exploits the structure of semantic join predicates to reduce
 quadratic-cost joins to linear classification.                                           Figure 6: Schema of research papers application.
-
 
 5.1                 Optimizing AI Operators                                 Now let us consider a user who is interested in identifying the
                                                                          research papers that: a) were published in a specific time period,
@@ -422,7 +398,6 @@ each paper, such as "title" and "authors", whereas the latter stores     on a "d
 information about extracted images and graphs for each paper. Both       which most database engines can reasonably estimate its selectivity.
 tables have a column of type FILE that links each row with a file        The second predicate is an AI_FILTER on a VARCHAR column,
 Cortex AISQL: A Production SQL Engine for Unstructured Data                               SIGMOD Companion ’26, May 31–June 5, 2026, Bengaluru, India.
-
 
 which is more expensive as it invokes an LLM for each row and its          more selective and change the evaluation order so that the more
 selectivity is unknown at compile time. The execution cost can be          selective AI_FILTER predicate is applied first.
@@ -481,7 +456,6 @@ ent predicate evaluation order is more effective. For instance, if an      recal
 AISQL query evaluates two AI_FILTER predicates on text columns             lower bound on precision meets the precision target. As oracle
 from the same input, we can determine at runtime which one is              samples accumulate across batches, confidence bounds tighten, the
 SIGMOD Companion ’26, May 31–June 5, 2026, Bengaluru, India.                                                                Paweł Liskowski et al.
-
 
 uncertainty region narrows, and fewer rows require oracle evalua-         classification problem. For instance, in the previous example, rather
 tion. Rows remaining in the uncertainty region are routed to the          than applying AI_FILTER for every review-category pair, we can
@@ -543,17 +517,12 @@ right tables, respectively.                                               umn. W
 that, in many cases, semantic joins are equivalent to a multi-label       1 https://www.nytimes.com/
 Cortex AISQL: A Production SQL Engine for Unstructured Data                                               SIGMOD Companion ’26, May 31–June 5, 2026, Bengaluru, India.
 
-
-
                Unoptimized Query             With AI-aware Optimization                                  Always Pull-up               With AI-aware Optimization
                                                                                                          Always Push-down
           6
 
-
-
                                                                             Execution Time [s]
                                                                                                  8
-
 
 Speedup
           4                                                                                      6
@@ -616,9 +585,6 @@ contrast, Always Push-down is better when the output/input ratio is         spee
 > 1 (i.e., explosive joins). Considering the total cost of LLM when         336.4 seconds), corresponding to a 2.9× speedup. The improvement
 SIGMOD Companion ’26, May 31–June 5, 2026, Bengaluru, India.                                                                                Paweł Liskowski et al.
 
-
-
-
        NQ                                                                  5.85×                                                                0.840
                                                                                                                                                 0.845
     IMDB                                     3.53×                                                                                                    0.929
@@ -678,9 +644,6 @@ handling predictions in the uncertainty region.                                 
    As shown in Figure 11, the impact on quality scores varies across               directly from reducing LLM invocations: the baseline requires
 datasets. NQ maintains near-identical F1 (0.845 → 0.840), while                    𝑂 (|𝐿| × |𝑅|) calls, while the rewrite needs only 𝑂 (|𝐿|) classifications.
 Cortex AISQL: A Production SQL Engine for Unstructured Data                                                   SIGMOD Companion ’26, May 31–June 5, 2026, Bengaluru, India.
-
-
-
 
       CNN                                                                           69.5×                                                                       0.887
                                                                                                                                                              0.840
@@ -743,7 +706,6 @@ respectively) despite improved precision. Recall degradation occurs             
 when the model conservatively selects matches from the full set of                          tended SQL with support for descriptive statistics and simple ML
 SIGMOD Companion ’26, May 31–June 5, 2026, Bengaluru, India.                                                                                Paweł Liskowski et al.
 
-
   Table 4: Performance comparison between the Cross Join with AI_FILTER and the AI_CLASSIFY rewrite across all datasets.
 
                                                        Cross Join (AI_FILTER)                   AI_CLASSIFY Rewrite
@@ -758,7 +720,6 @@ when the model conservatively selects matches from the full set of              
                   ARXIV         500    500    250000 646.67       0.55    0.18    0.27    1500 42.31       0.549      0.2    0.293    15.24×
                   NYT           500    500    250000 1618.58     0.034   0.775   0.065    1500 39.39       0.609     0.414   0.493    41.09×
                   CNN           500    500    250000 15955.67    0.729    0.99    0.84    1000 229.48      0.807     0.984   0.887    69.52×
-
 
 methods. Recent systems go further by integrating semantic and                   8       Conclusions
 language-model capabilities directly into query processing. LO-                  We have presented Snowflake AISQL, a production SQL engine
@@ -805,7 +766,6 @@ selectivities are unknown at compile time.                                      
                                                                                       Systems for Generating Structured Views of Heterogeneous Data Lakes. Proc.
                                                                                       VLDB Endow. 17, 2 (Oct. 2023), 92–105. doi:10.14778/3626292.3626294
 Cortex AISQL: A Production SQL Engine for Unstructured Data                                                   SIGMOD Companion ’26, May 31–June 5, 2026, Bengaluru, India.
-
 
  [3] Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan,                     https://api.semanticscholar.org/CorpusID:269626470
      Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda            [21] Paweł Liskowski and Kyle Schmaus. 2026. Streaming Model Cascades for Seman-
@@ -882,4 +842,3 @@ selectivities are unknown at compile time.                                      
 [20] Yiming Lin, Madelon Hulsebos, Ruiying Ma, Shreya Shankar, Sepanta Zeighami,                of Data (Amsterdam, Netherlands) (SIGMOD ’19). Association for Computing
      Aditya G. Parameswaran, and Eugene Wu. 2024. Towards Accurate and Efficient                Machinery, New York, NY, USA, 415–432. doi:10.1145/3299869.3300085
      Document Analytics with Large Language Models. ArXiv abs/2405.04674 (2024).
-

@@ -35,4 +35,3 @@ review_count: 0
 ### Q7. Your team runs a long-session chat product on flat pricing and cost is climbing. What would you recommend, and in what order?
 > [!tip]- Answer
 > First make context pressure observable (cost per session by length), then manage history with a tiered cascade: compress tool outputs, use a sliding window, and summarize at about 70-80% of budget, with hard caps and graceful handoff to a fresh thread. Engineering only flattens the curve, so also move to usage-aware pricing such as credit pools, length-aware tiers or base plus metered overage. The trust cost of that is smaller than unbounded power-user liability. See [[wiki/01-the-math-nobody-puts-in-the-pitch-deck|The Math Nobody Puts in the Pitch Deck]].
-

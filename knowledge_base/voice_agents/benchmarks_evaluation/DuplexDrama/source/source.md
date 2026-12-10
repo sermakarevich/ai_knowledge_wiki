@@ -11,12 +11,8 @@ Tool: pdftotext
                                                            Zhou Wang, Weixu Wang, Lin Yang, Shuran Zhou, and Yang Song
                                                                   Zuoyebang Education Technology, Beijing, China
 
-
                                                                  ABSTRACT                                     Persona & Scenario
                                                                                                             Role 1 Lisa, 29, nurse · caring but tired                Role 2 Tom, 31, teacher · supportive
-
-
-
 
 arXiv:2609.12872v1 [cs.CL] 11 Sep 2026
                                                                                                                home living · face to face · bedroom vs living room · 11:30 PM
@@ -141,9 +137,6 @@ sound event tags referencing the audio bank. In addition,                      p
 gressing events, and a segmented emotional arc.                                research purposes.
                                                                      Build Stage
 
-
-
-
                                                         Scripts w.                                                                                                                                   Long-form
  Seed Topic                                                                                                            Construct
                         Persona &                       Behavior,                   TTS & Audio                                                           Quality                                     Dialogue
@@ -152,11 +145,8 @@ gressing events, and a segmented emotional arc.                                r
                                                                                                                         channel
                                                          & Event
 
-
-
 Fig. 2. DuplexDrama pipeline generating persona, behavior/emotion/event-tagged scripts, dual-track long-form speech wave-
 forms with full-duplex behaviors surfaced as acoustic overlap, and script-aware event mixing, followed by a quality validator.
-
 
       Audio Assets                       Dialogue Script                  Output
                               Turn 4 (HM, A)
@@ -274,7 +264,6 @@ ronment background and sound-event tags (Fig. 4, Fig. 5).                       
                      ph
                                                                                                                                                   Gemini [13]   4.10         4.61      4.86      4.94        4.16
 
-
 Fig. 5. Top-10 sound-event tags across five macro-classes,
 sorted descending by share.                                                                                                                       Table 5. Comparison with prior corpora: Dur. (hr) total au-
                                                                                                                                                   dio duration in hours; Type (natural / synthesized); ① persona
@@ -301,7 +290,6 @@ speech, ✓ mixed audio.                                                        
                                SpkCons                                           ✗                 97.3%                                          scenarios. Our proposed DuplexDrama is the only corpus that
                                UTMOSv2                                          ✗/✓              2.57 / 2.52                                      jointly covers all four annotation dimensions, with the script-
                                NISQA — MOS                                      ✗/✓              3.65 / 3.18                                      aware sound event tags being unique to our work.
-
 
 3.2.2. Script Rationality Validation via Dual LLM Judges
 We employ LLM judges to evaluate three dimensions:                                                                                                                     4. CONCLUSION
@@ -375,4 +363,3 @@ proval was not required. Conflicts of Interest. None.                   shot tex
      Channel-separated english natural two-speaker conver-
      sations,” https://theagenticdatacompany.
      com/open-yap-1k, 2026.
-

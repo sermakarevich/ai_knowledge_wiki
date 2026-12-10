@@ -45,8 +45,6 @@ npm install @langchain/langgraph @langchain/core
 
 For an equivalent Python library, check out [LangGraph](https://github.com/langchain-ai/langgraph) and the [Python docs](https://docs.langchain.com/oss/python/langgraph/overview).
 
-
-
 ## Why use LangGraph?
 
 LangGraph provides low-level supporting infrastructure for *any* long-running, stateful workflow or agent:
@@ -60,8 +58,6 @@ LangGraph provides low-level supporting infrastructure for *any* long-running, s
 > [!TIP]
 > For developing, debugging, and deploying AI agents and LLM applications, see [LangSmith](https://docs.langchain.com/langsmith/home).
 
-
-
 ## LangGraph’s ecosystem
 
 While LangGraph can be used standalone, it also integrates seamlessly with any LangChain product, giving developers a full suite of tools for building agents. To improve your LLM application development, pair LangGraph with:
@@ -69,8 +65,6 @@ While LangGraph can be used standalone, it also integrates seamlessly with any L
 - [Deep Agents (JS)](https://docs.langchain.com/oss/javascript/deepagents/overview) — Build agents that can plan, use subagents, and leverage file systems for complex tasks. A higher-level package built on top of LangGraph.
 - [LangChain](https://docs.langchain.com/oss/javascript/langchain/overview) – Provides integrations and composable components to streamline LLM application development.
 - [LangSmith](http://www.langchain.com/langsmith) — Helpful for agent evals and observability. Debug poor-performing LLM app runs, evaluate agent trajectories, gain visibility in production, and improve performance over time.
-
-
 
 ## Additional resources
 
@@ -244,4 +238,3 @@ While LangGraph can be used standalone, it also integrates seamlessly with any L
 - socket.yml (~30 lines)
 - tsconfig.json (~24 lines)
 - turbo.json (~34 lines)
-

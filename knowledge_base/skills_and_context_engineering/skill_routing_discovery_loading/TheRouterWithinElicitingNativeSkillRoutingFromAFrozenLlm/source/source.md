@@ -9,16 +9,12 @@ Topic: skills_and_context_engineering
 
                                                                                                              arXiv preprint, September 2026
 
-
                                          The Router Within: Eliciting
                                          Native Skill Routing from a Frozen LLM
                                          Ruishuo Chen1 , Xun Wang1 , Yu Chen1 , Zhuoran Li1 , and Longbo Huang1 #
                                          1 Institute for Interdisciplinary Information Sciences, Tsinghua University
 
                                          # Correspondence: longbohuang@tsinghua.edu.cn
-
-
-
 
 arXiv:2609.15982v2 [cs.LG] 28 Sep 2026
                                             Abstract. Skills extend an LLM agent beyond its parametric knowledge, and the gain they
@@ -39,7 +35,6 @@ arXiv:2609.15982v2 [cs.LG] 28 Sep 2026
                                             improves as the backbone does, and in a bash-agent harness Gavel lets the 32B trigger the
                                             right skill on Skill-Use more often than models of up to 1.6T parameters in Codex.
 
-
                                          1. Introduction
                                          Skills have become the standard way to extend an LLM agent beyond its parametric knowledge
                                          (Anthropic, 2025; Xu & Yan, 2026). A skill packages instructions, scripts, and reference files in a
@@ -57,14 +52,12 @@ arXiv:2609.15982v2 [cs.LG] 28 Sep 2026
                                          still decays logarithmically with the number of skills (Chen et al., 2026a). The cost is intrinsic, since
                                          routing inside the context spreads the agent’s attention over every skill it considers and judges each
 
-
                                                                                             1
                                                      GAVEL: The Router Within
 
        (a) Progressive disclosure                       (b) Retrieve-and-rerank                                 (c) GAVEL (ours)
     context window                                   context window                                  context window
      name      description                              task       rollout                              task       rollout
-
 
        task        rollout                                   extra serving models                                      agent LLM
                                    reads the menu    embedder          reranker         agent LLM
@@ -73,8 +66,6 @@ arXiv:2609.15982v2 [cs.LG] 28 Sep 2026
                        agent LLM                                                                       glance       linear             verdict
                                                                                     skill injected
                                    picks one skill
-
-
 
                    skill library                                   skill library                                       skill library
          metadata crowds the context                          context stays clean                               context stays clean
@@ -86,7 +77,6 @@ prompt, crowding the context. (b) Retrieve-and-rerank keeps the context clean bu
 models that lack the agent LLM’s capability. (c) Gavel routes with the frozen agent LLM itself: a glance over
 the whole library, read from one mid-layer state through two trained linear maps, then a verdict in which the
 same model examines the top candidates in full.
-
 
 by a summary that omits much of what selection depends on (Zheng et al., 2026).
 To lift this burden from the context, recent skill routers, following tool learning (Qin et al., 2024a;
@@ -115,7 +105,6 @@ and task does not, but it costs one forward pass per candidate, which no library
 verdict spends it on the glance’s shortlist alone. For each it resumes the installation pass with the task
 appended, and reads from that forward both how strongly the skill primes the model for the task
 and its log-odds judgment of whether the skill serves it. Unlike a pipeline’s scores, the three signals
-
 
                                                                              2
                                     GAVEL: The Router Within
@@ -165,8 +154,6 @@ model’s predictions just as directly, scoring a document by the likelihood it 
 (Sachan et al., 2022; Zhuang et al., 2023) or by its own yes/no relevance judgment (Nogueira et al.,
 2020; Sun et al., 2023). Gavel turns these read-outs into a skill router on the frozen agent LLM
 itself.
-
-
 
                                                    3
                                        GAVEL: The Router Within
@@ -218,11 +205,8 @@ We train 𝑊𝑞 and 𝑊𝑠 once, contrastively, with the span mean 𝑚   ¯
 Each training task carries a set S of gold skills, negatives S are drawn from the rest of the library,
                                   +                           −
 
-
-
                                                          4
                                                               GAVEL: The Router Within
-
 
    1   Install a skill becomes a bank of keys                     2       Glance rank the whole library
                                                                       context window                                     decoding          agent LLM
@@ -234,7 +218,6 @@ Each training task carries a set S of gold skills, negatives S are drawn from th
        keys                        ε-cover                                                                                                        queries
                                                           𝜀
 
-
                                                                           skill library
 
    3   Verdict re-examine the shortlist                                                                                       4     Ruling product of experts
@@ -245,13 +228,11 @@ Each training task carries a set S of gold skills, negatives S are drawn from th
                                              agent LLM
                   causal forward pass                         L task likelihood               V yes no log-odds                                             load
 
-
 Figure 2 | The Gavel pipeline. Install: 𝑊𝑠 maps a new skill’s layer-ℓ∗ states in the frozen agent LLM to a bank
 of keys thinned by an 𝜀-cover. Glance: 𝑊𝑞 reads the same layer as the model decodes; each task token votes by
 max-similarity over every bank, ranking the whole library. Verdict: the model re-examines each shortlisted
 skill against the task, giving the task likelihood 𝐿 and the yes/no log-odds 𝑉 . Ruling: a product of experts over
 glance and verdict picks the skill to load.
-
 
 and the loss is the multi-positive contrastive
                                                                          Í          ¯ (𝑠)
@@ -271,7 +252,6 @@ handful by sheer number. Instead, each token votes, contributing 𝑚𝑖 ( 𝑠
                                                      𝑖 𝑤𝑖 𝑖 : 𝑠 ∈ T
                                                                       𝑖
 
-
 The normalization keeps 𝑔 on the scale of the mean the head was trained with, where 𝑤𝑖 is an
 adjustable decay that favors recent tokens, and 𝑘 = min(10, max(3, round(0.1 𝑁 ))) is 10 for any
 library of at least 100 skills. Glancing the whole library is thus one sweep of the head over the bank.
@@ -287,8 +267,6 @@ in Euclidean distance. Then for every unit vector 𝑞,
 
                                                 max ⟨𝑞, 𝑑 ⟩ − 𝜀 ≤ max ⟨𝑞, 𝑐⟩ ≤ max ⟨𝑞, 𝑑 ⟩ .
                                                  𝑑 ∈ 𝐷𝑠                              𝑐 ∈ 𝐶𝑠                 𝑑 ∈ 𝐷𝑠
-
-
 
                                                                                           5
                                       GAVEL: The Router Within
@@ -388,8 +366,6 @@ of skills in context, so we give it a retrieval front end. Qwen3-Embedding-8B (Z
 the top open embedding model on MTEB, shortlists twenty skills for the agent to pick from. Retrieve-
 and-rerank comes in the form SkillRouter ships, a 0.6B embedder and a 0.6B reranker trained for
 
-
-
                                                      7
                                                                   GAVEL: The Router Within
 
@@ -436,7 +412,6 @@ Hit@1   0.90                                                      0.6
                ET B + 0.6B                                                ET B + 0.6B Qw                                 ET B + 0.6B
                                                  E                                              E                                                         E
 
-
                                           +Q                                                                                                       +Q
                                                 V                                              V                                                         V
               R       8
@@ -446,11 +421,8 @@ Hit@1   0.90                                                      0.6
                                                                                                                         R      8
                                                                                                                                                         A
 
-
            ILL mb- Emb- -8B                                          ILL b-                                          ILL mb- Emb- -8B
                                               G                                              G                                                         G
-
-
 
         S K      -E     r-           b                             SK 3-Em ter-Em mb-8                            S K     -E     r-           b
              en3 oute           -E m                                   en ou        -E                                 en3 oute          -E m
@@ -481,36 +453,22 @@ Hit@1   0.90                                                      0.6
 
                                         SkillRet test         SRA-Bench        Eval-Core easy         Eval-Core hard
 
-
                                                                                                     GAVEL
                     Glance   !  Jina-ColBERT-v2
 
-
-
            Product of experts !   pointwise rerank
-
-
 
               Verdict   ! skill body in generation
 
-
-
                 Verdict  !   progressive disclosure
-
-
-
 
                                                              −20       −15   −10      −5        0
 
-
                                                         ¢   Hit@1 vs. the full pipeline (points)
-
-
 
 Figure 4 | Ablations. Each row replaces one design choice of Gavel and shows how far the full pipeline drops
 on each benchmark, in points against the unmodified router (red line). On Eval-Core the hollow marker is the
 easy pool and the filled one the hard pool.
-
 
 yet loses badly on every benchmark even with the verdict behind it. The glance profits from the far
 better compression of the agent LLM it reads, not from how the tokens are compared.
@@ -545,7 +503,6 @@ request, 116), revealed by a tool result (tool evidence, 106), created by the ag
 (agent plan, 105), or arising after the agent has read the wrong skill and must reroute with the
 misleading document still in context (wrong-skill recovery, 45). Each trajectory is written by GPT-5.6
 
-
                                                                    9
                                        GAVEL: The Router Within
 
@@ -559,11 +516,8 @@ misleading document still in context (wrong-skill recovery, 45). Each trajectory
 
    SkillRouter-Emb-0.6B + RR-0.6B    Qwen3-Emb-8B + Qwen3-RR-8B        Glance + prog. disclosure   GAVEL (ours)
 
-
-
 Figure 5 | Routing mid-rollout on SkillTraj, a panel per scenario. A retrieve-and-rerank pipeline has two points,
 hollow when it swallows the full trajectory, filled when it keeps only the last message.
-
 
 Sol (OpenAI, 2026c) and admitted by a Claude judge only if the need is absent before the marked
 point, present after it, and solved by the gold skill (further checks in Appendix H.4).
@@ -598,7 +552,6 @@ curated library of 79 skills, built to measure how reliably a model and harness 
 under progressive disclosure. As Table 1 shows, under the progressive-disclosure prompt (Appendix I)
 Qwen3-32B almost never reads a skill at all. With Gavel integrated, however, the same frozen model
 
-
                                                       10
                                       GAVEL: The Router Within
 
@@ -617,7 +570,6 @@ numbers from its paper.
                             SkillRouter-Emb-0.6B + Reranker-0.6B                .800
                             Ours
                             Qwen3-32B + Gavel (in mini-swe-agent)               .909
-
 
 triggers the correct skill in more than 90% of the tasks, drawing on ability it already carried (in
 another 5% the router holds its fire and loads nothing). That puts it ahead of every frontier model in
@@ -650,9 +602,6 @@ the metadata menu still trails Gavel on the same           Figure 6 | Routing ac
 backbone by 12.2 points.                                   backbone grows more capable, across Qwen3 sizes
                                                            (solid lines), across generations at a fixed 32B (hol-
                                                            low markers), and onto Qwen3.8-27B (stars).
-
-
-
 
                                                      11
                                          GAVEL: The Router Within
@@ -702,7 +651,6 @@ Jha, R., Wang, B., Günther, M., Mastrapas, G., Sturua, S., Mohr, I., Koukounas,
 Kang, R., Cho, H., and Kim, Y. Skillret: A large-scale benchmark for skill retrieval in LLM agents. arXiv
   preprint arXiv:2605.05726, 2026.
 
-
                                                          12
                                          GAVEL: The Router Within
 
@@ -750,8 +698,6 @@ Shi, Z., Wang, Y., Yan, L., Ren, P., Wang, S., Yin, D., and Ren, Z. Retrieval mo
   Benchmarking tool retrieval for large language models. In Findings of the Association for Computational
   Linguistics: ACL 2025, 2025.
 
-
-
                                                          13
                                          GAVEL: The Router Within
 
@@ -790,17 +736,10 @@ Zhuang, S., Liu, B., Koopman, B., and Zuccon, G. Open-source large language mode
   query likelihood models for document ranking. In Findings of the Association for Computational Linguistics:
   EMNLP 2023, 2023.
 
-
-
-
                                                         14
                                     GAVEL: The Router Within
 
-
-
-
 Appendix
-
 
 A Native read-outs that fail                                                                         16
 
@@ -830,9 +769,6 @@ I   Deployment walkthroughs                                                     
 J   The cost of routing                                                                              34
 
 K Discussion                                                                                         35
-
-
-
 
                                                   15
                                     GAVEL: The Router Within
@@ -881,22 +817,15 @@ Yet the router must survive contexts whose trigger sits buried mid-history. We t
 hand-crafted decay, and leave learned aggregation, trained on data that rewards selectivity, to future
 work.
 
-
-
-
                                                   16
                                                      GAVEL: The Router Within
 
                                                                              `¤                1.00
                                            4.0
 
-
-
-
                                                                                                   R@20, trained read-out
                                                                                                0.99
                                            3.5
-
 
                           matrix entropy
                                                                                                0.98
@@ -912,7 +841,6 @@ work.
 Figure 7 | Selecting ℓ∗ . Left axis: matrix-based entropy of the token states of a rendered skill, median over
 500 skills, sink token removed. Right axis: R@20 of the read-out trained at each of six candidate depths, on
 the validation queries. The trained scan peaks at the entropy floor the unsupervised criterion picks.
-
 
 B. Layer selection
 We locate ℓ∗ with a criterion measured on our own backbone and corpus. For one rendered skill, let
@@ -964,7 +892,6 @@ Cauchy–Schwarz,
 
                      ⟨𝑞, 𝑐⟩ = ⟨𝑞, 𝑑 ∗ ⟩ − ⟨𝑞, 𝑑 ∗ − 𝑐⟩ ≥ ⟨𝑞, 𝑑 ∗ ⟩ − ∥ 𝑞 ∥ ∥ 𝑑 ∗ − 𝑐 ∥ ≥ max ⟨𝑞, 𝑑 ⟩ − 𝜀.                      □
                                                                                            𝑑 ∈ 𝐷𝑠
-
 
 The bound carries through the vote of Eq. (3). Fix a task 𝑥 with weights 𝑤𝑖 and 𝑊 = 𝑖 𝑤𝑖 , and write
                                                                                                              Í
@@ -1066,7 +993,6 @@ Hit@1   0.90                                                 0.6
 
  Figure 8 shows the result. The shape survives the family change, and Gavel again posts the highest
 
-
                                                                             19
                                           GAVEL: The Router Within
 
@@ -1150,7 +1076,6 @@ Qwen3-Reranker-8B, the glance alone, and the full ruling for reference.
    Glance alone (𝑔 )         .7681 .8725 .6272 .6957 .6800 .8933 .6400           .8667   .7043 .7366
    Gavel                     .8459 .9460 .8223 .8734 .6933 .9467 .6933           .9333   .8253 .8710
 
-
 The verdict lifts the embedder’s shortlist by 9.0 adjudicated points on SkillRet, 24.4 on SRA-Bench,
 and 19.9 on SkillTraj. On that same shortlist it outscores Qwen3-Reranker-8B on the three larger
 libraries, by 5.2, 11.2, and 8.6 points, and matches it on Eval-Core. The variant nevertheless stays
@@ -1168,7 +1093,6 @@ ranking the whole library in passing while the model works on the task, with no 
 G. Prompt templates
 This appendix collects the prompts the experiments run: the three templates Gavel feeds the
 backbone, the two baseline forms that place skill text in the context instead, and the prompt of the
-
 
                                                     21
                                         GAVEL: The Router Within
@@ -1214,9 +1138,6 @@ there is no template of ours: the glance reads the live context exactly as the h
 The continuation extends 𝑟 ( 𝑠) token for token. 𝐿 is the mean log-likelihood over the task span, and
 𝑉 is read at the final position with spelling sets Y = {yes, Yes, YES} and N = {no, No, NO}, each
 spelling taken with and without a leading space, all single tokens in the backbone’s vocabulary.
-
-
-
 
                                                    22
                                       GAVEL: The Router Within
@@ -1271,11 +1192,8 @@ and the same yes/no log-odds at the final position.
    name: {name_a}
    description: {desc_a}
 
-
-
                                                      23
                                       GAVEL: The Router Within
-
 
    {body_a}
    [SKILL B]
@@ -1324,10 +1242,8 @@ router returns the other one, and the judge prefers it in both orders, calling t
    Committed skill (counted as a raw miss)
    name: mcp-builder
 
-
                                                     24
                                         GAVEL: The Router Within
-
 
    description: Create MCP (Model Context Protocol) servers that enable LLMs to interact with
    external services through well-designed tools, resources, and prompts. [. . . ]
@@ -1376,11 +1292,8 @@ essentially identical RDKit guidance”.
    Annotated gold (gt/rdkit)
    name: rdkit
 
-
-
                                                        25
                                        GAVEL: The Router Within
-
 
    description: Cheminformatics toolkit for fine-grained molecular control. SMILES/SDF parsing,
    descriptors (MW, LogP, TPSA), fingerprints, substructure search, 2D/3D generation, similarity,
@@ -1389,7 +1302,6 @@ essentially identical RDKit guidance”.
    miss)
    name: rdkit
    description: identical, word for word.
-
 
 H.2. Adjudication: raw scores and human agreement
 Tables 6–8 pair every adjudicated score plotted in Figures 3, 4 and 5 with the same system’s raw Hit@1,
@@ -1422,14 +1334,12 @@ authors’ blind verdict on the same pair.
                    Equal                     68        16         38      14        .559
                    Gold better               67         3          7      57        .851
 
-
 Where the two disagree they rarely point in opposite directions. On the 132 pairs where the judge
 picked a side, the human label lands on the opposite side 8 times. Of the 68 pairs the judge tied, the
 annotators tie 38 and give 14 to the gold. Since the crediting rule counts a tie as credit, those 14 are
 credited against the human label. In all, the annotators would withhold credit on 19 pairs the judge
 credited and grant it on 10 the judge withheld, a lean toward generosity of 9 pairs in 200. We treat
 the human labels as a check on the judge and no more. A skill document runs to thousands of tokens
-
 
                                                       26
                                        GAVEL: The Router Within
@@ -1454,7 +1364,6 @@ its top-1 alone, the light bar segments of the figure.
       Gavel (ours)                        .8459 .9460 .8223 .8734 .6933               .9467     .6933    .9333
         retrieval stage alone             .7681 .8725 .6272 .6957 .6800               .8933     .6400    .8667
 
-
 Table 7 | Raw Hit@1 beside the adjudicated scores of Figure 4. Every row is the full pipeline with one design
 choice replaced.
 
@@ -1465,7 +1374,6 @@ choice replaced.
    Product of experts → pointwise rerank     .4068 .7170 .6109 .7201 .5333              .8267     .5333    .8400
    Verdict → skill body in generation        .7835 .9081 .7108 .7782 .6800              .8400     .6800    .8400
    Verdict → progressive disclosure          .7354 .9001 .5958 .6945 .6000              .8800     .6000    .8667
-
 
 H.3. Candidate-pool recall of the retrieval stages
 Table 9 reports every retrieval front end of Figures 3 and 4 on its own: raw Hit@1 of its top-1, and
@@ -1510,7 +1418,6 @@ Table 9 | Raw Hit@1 and top-20 candidate-pool recall of the retrieval stages beh
           Qwen3-Emb-8B             .6540   .9172   .5528   .9117   .5600    .8533     .5200   .8533
           Glance (ours)            .7681 .9706 .6272 .9675 .6800            .8800     .6400   .8533
 
-
 programmatically. The sentence must appear in the message exactly, and the prefix up to the routing
 point must tokenize identically to the full rendering, so the point is a real token position of the live
 context.
@@ -1528,9 +1435,6 @@ scenarios, each with an excerpt from a real trajectory around its routing point.
 User request. The need arrives inside a user message and the routing point closes that turn. Across
 trajectories that turn ranges from the opening request to late in the dialogue. In the example below it
 lands three exchanges in, after the dialogue has built up context that has nothing to do with the skill:
-
-
-
 
                                                     28
                                    GAVEL: The Router Within
@@ -1577,9 +1481,6 @@ sub-task in one sentence, and the routing point is that sentence’s final token
 message. The truncations at the sentence’s two ends are judged as in tool evidence. In the example
 nothing the user asks calls for a skill on its own; the need appears when the agent decides its draft
 should fold in the team’s recorded lessons:
-
-
-
 
                                                  29
                                     GAVEL: The Router Within
@@ -1628,9 +1529,6 @@ serve the need:
    codebase. Use when user asks “how to implement X”, “how does this project do X”, “show me
    examples of X”, “where is X implemented”, or needs to follow existing code conventions.
 
-
-
-
                                                   30
                                     GAVEL: The Router Within
 
@@ -1671,9 +1569,6 @@ the agent reports that it has found the form and turns to filling it in:
 
 In the next transcript the gate fires as the reply is about to name the need:
   1 https://github.com/SWE-agent/mini-swe-agent
-
-
-
 
                                                   31
                                      GAVEL: The Router Within
@@ -1717,9 +1612,6 @@ evidence into edits, midway through an email address:
 The last transcript has two fires on one task. The gold loads on the first decoded word. Two commands
 later, the moment the connector’s OAuth configuration scrolls into the context, the gate fires again
 and loads a second skill the task also needs, though it is not the marked gold:
-
-
-
 
                                                     32
                                       GAVEL: The Router Within
@@ -1771,9 +1663,6 @@ altogether (Yang et al., 2025; Anthropic, 2025), so nothing in its training rewa
 to read installed documentation. Gavel supplies the trigger from outside the model’s habits, and the
 same backbone reaches .909.
 
-
-
-
                                                     33
                                           GAVEL: The Router Within
 
@@ -1799,7 +1688,6 @@ therefore written to the prompt cache once and read back at the cached rate on t
                       𝐶PD = 100𝑛 × $5 + $0.40 (𝑇 − 1) /106 ≈ $4 × 10 −5 𝑛𝑇 .
                                                            
 
-
 At realistic scales both bills are small and close. Three firings cost $0.24, and a hundred-skill menu
 over fifty calls costs $0.25. In general, Gavel is the cheaper router once 𝑛 exceeds roughly 2,000 𝑚/𝑇 .
 Latency follows the same shape. The gate reads a state the rollout has already computed, and the
@@ -1816,13 +1704,9 @@ forward never enters that window, since the nine prefills run off-path. Their sk
 query-independent, so a serving stack can cache it per skill and pay fresh input only for the live
 query.
 
-
-
-
    2 https://platform.openai.com/docs/pricing, August 2026: $4.00 per million input tokens, $0.40 per million
 
 cached reads, $5.00 per million cache writes. We ignore the long-context surcharge on requests beyond 272K input tokens.
-
 
                                                           34
                                       GAVEL: The Router Within
@@ -1849,8 +1733,4 @@ served from the prompt cache. The response carries the chosen skill, or nothing 
 abstains, and the gate runs in the same place from the same states. Nothing crosses the API beyond
 the skills at installation and the routing decision on each call.
 
-
-
-
                                                     35
-

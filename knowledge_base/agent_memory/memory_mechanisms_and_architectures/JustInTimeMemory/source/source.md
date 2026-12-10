@@ -7,9 +7,6 @@ PDF: https://arxiv.org/pdf/2609.27334 (source.pdf not copied: 3592716 bytes > 2 
 
                                          Preprint | Salesforce AI Research
 
-
-
-
                                              Just-in-Time Memory: Learning to Curate Task-Adaptive
                                              Memory for LLM Agents
                                              Yefan Zhou*, Yang Li*, Zeyu Leo Liu, Semih Yavuz, Shafiq Joty
@@ -21,9 +18,6 @@ PDF: https://arxiv.org/pdf/2609.27334 (source.pdf not copied: 3592716 bytes > 2 
                                              Agentic memory systems reuse past experience to improve future performance, yet most existing designs curate memory
                                              at write time: once a task is completed, its trajectory is distilled into a fixed artifact, such as a reflection, workflow, skill,
                                              or reasoning strategy, that is later retrieved by similarity. This forces the system to decide what is worth remembering
-
-
-
 
 arXiv:2609.27334v1 [cs.AI] 23 Sep 2026
                                              before the future query is known, irreversibly discarding information and producing a query-independent summary
@@ -38,9 +32,6 @@ arXiv:2609.27334v1 [cs.AI] 23 Sep 2026
                                              strongest baseline by 16.2, 16.3, and 3.9 absolute success-rate points, respectively. Notably, even an untrained curator
                                              is already competitive with or surpasses these baselines, showing that task-adaptive read-time curation itself is a major
                                              source of the gain; training the curator further compounds the improvement.
-
-
-
 
                                          1    Introduction
                                          Large language model (LLM) agents are increasingly expected to solve sequences of tasks that unfold over time,
@@ -63,10 +54,8 @@ arXiv:2609.27334v1 [cs.AI] 23 Sep 2026
                                          future queries, even though the same trajectory may be useful in different ways depending on the task. A household
                                          interaction, for example, might teach one task a state-transition pattern (e.g., heating or cooling an object), while
 
-
                                                                                                              1
 Preprint | Salesforce AI Research
-
 
                             Memory read
  Current Task                                                                                             Sampled tasks & traj. per step         Training bank
@@ -93,7 +82,6 @@ Put a book in sofa
   Memory bank                                                             2. Take the book…                                         GRPO update
                                                                           3. ….
                                                  (a)                                                                                       (b)
-
 
 Figure 1: Overview of J IT M EM. (a) Inference pipeline. Given the current task xt , the retriever fetches raw
 trajectories from the memory bank. The curator distills them conditioned on xt into a task-adaptive payload, which
@@ -136,8 +124,6 @@ Our contributions are as follows:
                                                                                   2
 Preprint | Salesforce AI Research
 
-
-
 • Read-time curation simplifies credit assignment. Since the curated payload is consumed on the same task it
   was produced for, the curator’s reward is immediate. This collapses credit assignment to a single step, eliminating
   the task-grouping scaffolds required by learned write-time curators.
@@ -147,7 +133,6 @@ Our contributions are as follows:
 • Empirical validation and analysis. Across ALFWorld, WebShop, and τ 2 -bench, J IT M EM outperforms all
   baselines, including RL-trained write-time curators. Our analysis suggests that task-adaptive curation at read time
   is the key driver of improvement.
-
 
 2   Related Work
 Heuristic write-time memory. The dominant approach in agentic memory stores a distilled artifact at the end of
@@ -189,11 +174,8 @@ adapts retrieved experience and executes the task; because curation and executio
 the trained policy does not transfer across executors. J IT M EM decouples the curator from the executor, enabling
 cross-executor transfer, and operates over a persistent streaming bank. See Luo et al. (2026) for a broader survey.
 
-
                                                            3
 Preprint | Salesforce AI Research
-
-
 
 3    Method
 In a streaming task setting, an agent receives a sequence of tasks {x1 , x2 , . . . , xT } one at a time. At each step t,
@@ -248,12 +230,8 @@ rt ∈ [0, 1], the benchmark’s native evaluation metric (binary success on ALF
                                                                    (i)          (j)
 score on WebShop). GRPO computes per-group advantages Âi = rt − meanj rt (we omit the standard-deviation
 
-
-
                                                              4
 Preprint | Salesforce AI Research
-
-
 
 normalization following Liu et al. (2025)) and updates πϕ via:
 
@@ -282,7 +260,6 @@ measured by the benchmark’s ground-truth verifier, while the memory update pol
 leaking ground-truth labels into the bank. Since both task ordering and batch composition affect performance, we
 report results averaged over multiple runs with different random orderings (Section 4).
 
-
 4     Experiments
 We evaluate on three agentic benchmarks: ALFWorld (Shridhar et al., 2021) (text-based embodied control, 140
 test tasks), WebShop (Yao et al., 2022) (web-based product purchase, 500 test instances), and τ 2 -bench (Barres
@@ -310,8 +287,6 @@ and 2), the read-time variants generally outperform their write-time counterpart
 
                                                             5
 Preprint | Salesforce AI Research
-
-
 
 Table 1: Results on ALFWorld and WebShop across three frozen executors. Gains in red are relative to the strongest
 baseline in each block.    denotes a prompted (untrained) curator; denotes an RL-trained curator. Mean and
@@ -368,8 +343,6 @@ same Qwen3-8B base model (Table 1, first block), J IT M EM outperforms SkillOS b
                                                            6
 Preprint | Salesforce AI Research
 
-
-
 Table 2: Results on τ 2 -bench with GPT-5.4 as executor, reporting SR per domain and macro/micro averages. Mean
 and standard deviation over 4 runs with different task orderings.
 
@@ -384,8 +357,6 @@ and standard deviation over 4 runs with different task orderings.
              SkillOS-gpt           GPT-5.4     68.0 1.4 78.5 3.5  53.3 2.7     66.6 1.3          66.4 1.9
              J IT M EM-base        Qwen3-8B    66.0 4.9 81.1 1.5  57.9 8.5     68.3 2.2          68.9 2.6
              J IT M EM-gpt         GPT-5.4     63.5 3.0 84.0 3.6  72.6 4.5     73.4 2.0 (+3.0)   75.6 2.3 (+3.9)
-
-
 
 61.2 (+16.2) on ALFWorld and 32.8 vs. 16.5 (+16.3) SR on WebShop. The gap persists with stronger executors:
 with Gemini-2.5-Pro, J IT M EM reaches 86.2 vs. 80.2 (+6.0) on ALFWorld and 50.5 vs. 41.3 (+9.2) on WebShop.
@@ -428,11 +399,8 @@ density in context correlates with more efficient task completion.
 Within the read-time curation framework, J IT M EM makes several design choices: conditioning on the current
 task, filtering the memory bank to successful trajectories, and storing raw traces rather than write-time distillations.
 
-
                                                             7
 Preprint | Salesforce AI Research
-
-
 
 We ablate each by removing or replacing one at a time, first in the training-free J IT M EM-base (Figure 2a) and
 then in the RL-trained J IT M EM (Figure 2b).
@@ -448,9 +416,6 @@ judged correctness label, the practice used in ReasoningBank and SkillOS. This d
 on ALFWorld and 2.3–3.4 on WebShop across executors. Even with access to correctness annotations, the curator
 cannot fully suppress the noise introduced by failed trajectories. This result shows that filtering at storage time
 provides a cleaner retrieval signal.
-
-
-
 
                (a) Ablation of J IT M EM-base                               (b) Ablation of J IT M EM
 
@@ -483,11 +448,8 @@ GRPO steps we discard the original training bank and rebuild it          w/ test
 by re-running the executor with the trained curator, then hold the
 refreshed bank fixed and continue training for 50 additional steps. As shown in Table 5, this improves SR by 2.8
 
-
                                                           8
 Preprint | Salesforce AI Research
-
-
 
                                    Retrieved
                              Retrieved  past task
@@ -495,15 +457,11 @@ refreshed bank fixed and continue training for 50 additional steps. As shown in 
                                                   & trajectory:
                                                     trajectory:                      Put a cool egg in microwave
 
-
-
-
                           State-change task                                                                 Placement task
                       Put a hot potato in fridge                                                       Put a newspaper in sofa
 
         Briefing:                                                                        Briefing:
         Put a hot potato in fridge                                                       Put a newspaper in sofa
-
 
         Relevant Past Experiences:                                                       Relevant Past Experiences:
         …                                                                                …
@@ -530,12 +488,8 @@ refreshed bank fixed and continue training for 50 additional steps. As shown in 
        potato inside to cool it down. Close the fridge and confirm the task            repeat the process.
        is complete.
 
-
-
-
 Figure 3: Two tasks retrieve the same past experience but receive different curated payloads. The curator foregrounds
 state-change guidance for one task and placement-specific guidance for the other.
-
 
 for Qwen3-8B and 0.9 for GPT-5.4, while Gemini-2.5-Pro sees no change. The gains are modest relative to the
 additional training cost, suggesting that the static bank already provides a sufficient training signal.
@@ -556,26 +510,17 @@ RL training induces environment-specific procedural semantics. We compare payloa
 base and J IT M EM on identical inputs (Figure 4). RL adds environment-specific procedural guidance absent from
 the untrained curator, rather than merely changing the wording. Since such environment-specific workflows are
 
-
-
                                                                                  9
 Preprint | Salesforce AI Research
 
-
-
                             Current Task: Examine the bowl with the desklamp
-
-
-
 
 Figure 4: Comparison of untrained vs. RL-trained curator payloads on the same input. The untrained curator
 produces a generic action sequence; the trained curator recovers the environment-specific workflow (move to the
 desklamp, then examine the bowl with it).
 
-
 not specified in the curation prompt, their emergence under optimization of rtask suggests that immediate task
 reward encourages task-relevant curation.
-
 
 5   Conclusion
 We introduced J IT M EM, a memory framework that separates storage from curation by preserving raw trajectories at
@@ -592,13 +537,8 @@ bank grows large and diverse. The curator adds an extra LLM call per task. The p
 hand-designed per benchmark. Future work could jointly optimize the payload format, explore stronger retrievers,
 and extend curation from once per task to turn- or step-level adaptation as new observations arrive.
 
-
-
-
                                                        10
 Preprint | Salesforce AI Research
-
-
 
 References
 Victor Barres, Honghua Dong, Soham Ray, Xujie Si, and Karthik Narasimhan. tau2 -bench: Evaluating conversa-
@@ -657,11 +597,8 @@ Joon Sung Park, Joseph O’Brien, Carrie Jun Cai, Meredith Ringel Morris, Percy 
 Stephen Robertson and Hugo Zaragoza. The probabilistic relevance framework: BM25 and beyond, volume 4. Now
   Publishers Inc, 2009.
 
-
                                                       11
 Preprint | Salesforce AI Research
-
-
 
 Daniel L. Schacter and Donna Rose Addis. The cognitive neuroscience of constructive memory: remembering the
   past and imagining the future. Philosophical Transactions of the Royal Society B: Biological Sciences, 362:773 –
@@ -711,8 +648,6 @@ Weiran Yao, Shelby Heinecke, Juan Carlos Niebles, Zhiwei Liu, Yihao Feng, Le Xue
                                                        12
 Preprint | Salesforce AI Research
 
-
-
 Yi Yu, Liuyi Yao, Yuexiang Xie, Qingquan Tan, Jiaqi Feng, Yaliang Li, and Libing Wu. Agentic memory:
   Learning unified long-term and short-term memory management for large language model agents. In Proceedings
   of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp.
@@ -740,13 +675,8 @@ Huichi Zhou, Yihang Chen, Siyuan Guo, Xue Yan, Kin Hei Lee, Zihan Wang, Ka Yiu L
   Linyi Yang, et al. Memento: Fine-tuning llm agents without fine-tuning llms. arXiv preprint arXiv:2508.16153,
   2025.
 
-
-
-
                                                       13
 Preprint | Salesforce AI Research
-
-
 
 A     Experimental Details and Hyperparameters
 
@@ -779,9 +709,6 @@ A     Experimental Details and Hyperparameters
       Trajectory:
       {memory1_trajectory}
       ...
-
-
-
 
     J IT M EM Prompt (WebShop)
 
@@ -819,13 +746,8 @@ A     Experimental Details and Hyperparameters
       {memory1_trajectory}
       ...
 
-
-
-
                                                         14
 Preprint | Salesforce AI Research
-
-
 
   J IT M EM Prompt (τ 2 -bench)
 
@@ -864,9 +786,6 @@ A     Experimental Details and Hyperparameters
      {memory1_trajectory}
      ...
 
-
-
-
   Executor Prompt (ALFWorld)
 
      You are an expert agent operating in the ALFRED Embodied Environment. Your task is to:
@@ -889,9 +808,6 @@ A     Experimental Details and Hyperparameters
      Once you’ve finished your reasoning, you should choose an admissible action for current step and
      MUST present it within <action> </action> tags.
 
-
-
-
   Executor Prompt (WebShop)
 
      You are an expert agent operating in the WebShop e-commerce environment.
@@ -901,13 +817,8 @@ A     Experimental Details and Hyperparameters
 
      {retrieved_context}
 
-
-
-
                                                     15
 Preprint | Salesforce AI Research
-
-
 
      ## Current Progress
 
@@ -933,9 +844,6 @@ A     Experimental Details and Hyperparameters
      query.
      - The goal is to inspect/select a matching product and eventually click[buy now].
 
-
-
-
   Executor Prompt (τ 2 -bench)
 
      <instructions>
@@ -957,9 +865,6 @@ A     Experimental Details and Hyperparameters
      experiences or not, and then take action.
 
      {retrieved_context}
-
-
-
 
   LLM-as-Judge Prompt (τ 2 -bench)
 
@@ -983,13 +888,8 @@ A     Experimental Details and Hyperparameters
      - If the transcript is ambiguous about whether the request was fully satisfied, output
      success=false.
 
-
-
-
                                                     16
 Preprint | Salesforce AI Research
-
-
 
      - Partial completion is failure: either the customer’s request is fully satisfied or the
      conversation is a failure.
@@ -999,9 +899,6 @@ A     Experimental Details and Hyperparameters
      Output exactly one JSON object with these fields and nothing else:
      { "success": <true|false>, "reasoning": "<one or two sentences citing the specific tool results
      that prove success or failure>" }
-
-
-
 
   ReasoningBank-style Distillation Prompt for Ablation Study (ALFWorld)
 
@@ -1029,9 +926,6 @@ A     Experimental Details and Hyperparameters
      ## Content <1-3 sentences of actionable insight>
      ‘‘‘
 
-
-
-
   ReasoningBank-style Distillation Prompt for Ablation Study (WebShop)
 
      You are an expert in online-shopping task planning. You will be given a task and a trajectory
@@ -1057,18 +951,13 @@ A     Experimental Details and Hyperparameters
      ## Content <1-3 sentences of actionable insight>
      ‘‘‘
 
-
-
 Prompts. All curator, executor, LLM-as-judge, and distillation prompts are provided in Appendix A. Our executor
 and judge prompts for ALFWorld and WebShop follow SkillOS (Ouyang et al., 2026a). For τ 2 -bench (Barres
 et al., 2025), we use the executor prompt from the official benchmark and design a separate judge prompt. The
 ReasoningBank-style distillation prompt used in the ablation study (Section 4.2) is also included.
 
-
-
                                                       17
 Preprint | Salesforce AI Research
-
 
 Table 6: No-memory baseline reproduction. “Reported” from Ouyang et al. (2026a); “Reproduced” from our
 runs. In all cases, our reproduced performance is at or below the reported results, ensuring gains are measured
@@ -1084,7 +973,6 @@ conservatively.
                                             Executor: Gemini-2.5-Pro
                          SkillOS Reported                66.4 2.0    48.6 0.3    38.4 0.5
                          Reproduced                      63.6 1.3    47.3 0.8    37.5 0.5
-
 
 Reproducing baselines. Since SkillOS (Ouyang et al., 2026a) does not fully specify its inference settings (e.g.,
 thinking vs. non-thinking mode for Qwen3-8B), we ran preliminary experiments to identify configurations that
@@ -1112,16 +1000,10 @@ Infrastructure. All experiments run on a single server with 8×NVIDIA H200 GPUs,
 8488C (96 logical cores), and 2 TB system RAM. We serve Qwen3-8B with vLLM (Kwon et al., 2023) using
 tensor parallelism TP=1, data parallelism DP=4, and a maximum model length of 40960.
 
-
-
-
   1 https://huggingface.co/datasets/zhangdw/webshop/blob/main/evaluate.py
-
-
 
                                                        18
 Preprint | Salesforce AI Research
-
 
                                    Table 7: RL (GRPO) training hyperparameters.
 
@@ -1152,7 +1034,6 @@ tensor parallelism TP=1, data parallelism DP=4, and a maximum model length of 40
                 Max env. steps per game                  30
                 Retrieved memories per task              3
 
-
 B    Additional Results
 Sensitivity to retrieval count k. Table 8 compares k=3 and k=5 retrieved trajectories on WebShop across all three
 executors. Performance is stable across both settings: SR varies by less than 2 points in all cases, and the differences
@@ -1174,7 +1055,6 @@ The J IT M EM ablations probe what RL training learns:
                                                            19
 Preprint | Salesforce AI Research
 
-
                      Table 8: Ablation of the number of retrieved trajectories k on WebShop.
 
                                         Executor               Score     SR
@@ -1187,7 +1067,6 @@ The J IT M EM ablations probe what RL training learns:
                                         GPT-5.4
                                          k=3                53.8 0.3   45.4 0.0
                                          k=5                53.4 0.7   45.3 0.8
-
 
 • w/ staged bank refresh: rebuilds the training bank with curator-augmented trajectories after 100 GRPO steps and
   continues training for 50 more.
@@ -1205,14 +1084,8 @@ Key findings from Table 9:
    at best), and test bank warm-starting has negligible effect, suggesting the static training bank and empty-start
    evaluation already work well.
 
-
-
-
                                                           20
 Preprint | Salesforce AI Research
-
-
-
 
 Table 9: Consolidated ablation and baseline results on ALFWorld and WebShop across three executors. Each
 block reports baselines, J IT M EM-base ablations (blue), and J IT M EM ablations (blue). denotes prompted curator;
@@ -1275,8 +1148,6 @@ block reports baselines, J IT M EM-base ablations (blue), and J IT M EM ablation
                                                              21
 Preprint | Salesforce AI Research
 
-
-
 Example payloads. Below we show one curated payload per benchmark, each pairing a task with the payload the
 curator synthesized for it. Across all three, the curator produces task-specific guidance from retrieved trajectories.
 On ALFWorld, it assembles a clean-and-place procedure from three partially relevant episodes. On WebShop,
@@ -1306,7 +1177,6 @@ policy that the mutating tool requires explicit user approval.
  3. Go to the sinkbasin and clean the plate if it’s dirty.
  4. Return to a countertop and place the clean plate there.
 
-
  WebShop
  Task: Find me high speed flashes with usb port with color: usb256-pink, and size: 512gb, and price lower than
  40.00 dollars.
@@ -1328,11 +1198,8 @@ policy that the mutating tool requires explicit user approval.
  price constraint. For example, "high speed flashes with usb port usb256−pink 512gb under $40".
  2. Color Selection: Click on the exact color option from the color palette to select the desired color.
 
-
                                                          22
 Preprint | Salesforce AI Research
-
-
 
  3. Size Selection: Click on the exact size option from the size options to select the desired size.
  4. Price Constraint: Ensure the final product price is within the specified budget before purchasing.
@@ -1345,12 +1212,10 @@ policy that the mutating tool requires explicit user approval.
  4. Select Size: From the size options, click on "512gb".
  5. Verify Price: Ensure the final price is within the specified budget before proceeding to purchase.
 
-
  τ 2 -bench (Domain: Telecom)
  Task: You are unable to send MMS messages using your messaging app for the past few hours. You want to fix
  it and successfully send an MMS message.
  − − − − − − − − − − − Payload generated by J IT M EM − − − − − − − − − − −
-
 
  Most relevant memories: Memory 1 and Memory 3 (same MMS issue, including travel/roaming and
  possible data−cap blockage). Memory 2 is also useful for the domestic case where app permissions/network
@@ -1386,11 +1251,8 @@ policy that the mutating tool requires explicit user approval.
    − Explain the overage and available options.
    − Confirm allowed refuel amount and total charge.
 
-
                                                          23
 Preprint | Salesforce AI Research
-
-
 
    − Obtain explicit user approval.
    − Apply with ‘refuel_data‘.
@@ -1412,7 +1274,6 @@ policy that the mutating tool requires explicit user approval.
  limit, offer a data refuel only after confirming price and receiving explicit approval before calling the
  mutating tool.
  − Do not assume the same line ID, roaming status, or data usage from memory−look up the current case.
-
 
 Training curves. Figures 5 and 6 show GRPO training progress on ALFWorld and WebShop, with validation on
 a subsampled test stream. On both benchmarks, validation success rate climbs steadily over 100 training steps
@@ -1442,14 +1303,8 @@ curation makes curator learning straightforward.
 Figure 5: GRPO training curves on ALFWorld (Qwen3-8B executor). Top row: training SR and executor turns.
 Bottom row: the same metrics on validation. SR rises and turns fall steadily over 100 steps.
 
-
-
-
                                                                  24
 Preprint | Salesforce AI Research
-
-
-
 
                Training Success Rate                               Training Avg Score                         Executor Turns per Task (Training)
 0.4                                                 0.6
@@ -1473,8 +1328,4 @@ Bottom row: the same metrics on validation. SR rises and turns fall steadily ove
 Figure 6: GRPO training curves on WebShop (Qwen3-8B executor). Top row: training SR, training score, training
 executor turns. Bottom row: the same three metrics on validation.
 
-
-
-
                                                                             25
-

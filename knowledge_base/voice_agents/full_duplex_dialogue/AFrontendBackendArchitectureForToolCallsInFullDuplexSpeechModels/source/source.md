@@ -15,9 +15,6 @@ Tool: pdftotext
 
                                                                       ABSTRACT                                        ters and context budget that text-only LLMs can devote to factual
 
-
-
-
 arXiv:2609.19334v1 [cs.CL] 16 Sep 2026
                                                                                                                       knowledge, instruction following, and tool-call capabilities [26].
                                          Full-duplex speech-to-speech (S2S) models provide natural, low-              In contrast, a delegation-style backend agent is more modular and
@@ -426,4 +423,3 @@ the airline domain than GPT realtime2 (72% vs. 54%) but under-            the pa
      runtime for AI agents,” GitHub, 2026, Accessed: 2026-09-11.
                                                                             recognition evaluation,” 2025, arXiv:2510.06961.
 [30] OpenAI, “Getting started with GPT-Live,” OpenAI documen-
-

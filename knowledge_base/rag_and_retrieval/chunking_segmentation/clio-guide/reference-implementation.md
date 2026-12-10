@@ -39,7 +39,6 @@ N_TOP_CLUSTERS = 10
 N_HIERARCHY_LEVELS = 3
 MIN_CLUSTER_SIZE = 5
 
-
 # ─── Step 1: Load and preprocess ─────────────────────────────────────────────
 
 def load_documents(input_dir: str) -> list[dict]:
@@ -56,7 +55,6 @@ def load_documents(input_dir: str) -> list[dict]:
                 "text": text,
             })
     return docs
-
 
 # ─── Step 2: Extract summaries ───────────────────────────────────────────────
 
@@ -91,7 +89,6 @@ async def extract_summaries(documents: list[dict]) -> list[dict]:
         *[extract_one(d) for d in documents], desc="Extracting"
     )
 
-
 # ─── Step 3: Embed ───────────────────────────────────────────────────────────
 
 def embed_summaries(documents: list[dict]) -> np.ndarray:
@@ -102,7 +99,6 @@ def embed_summaries(documents: list[dict]) -> np.ndarray:
         batch_size=256,
         normalize_embeddings=True,
     )
-
 
 # ─── Step 4: Cluster ─────────────────────────────────────────────────────────
 
@@ -121,16 +117,13 @@ def cluster_documents(embeddings: np.ndarray, documents: list[dict]):
 
     return labels, cls.cluster_centers_
 
-
 # ─── Step 5: Describe clusters ───────────────────────────────────────────────
 
 # (See full prompts from Step 5 section above -- omitted for brevity)
 
-
 # ─── Step 6: Build hierarchy ─────────────────────────────────────────────────
 
 # (See full implementation from Step 6 section above -- omitted for brevity)
-
 
 # ─── Step 7: Visualize ───────────────────────────────────────────────────────
 
@@ -152,7 +145,6 @@ def visualize(embeddings, documents, cluster_descriptions, output_dir):
     fig.update_layout(showlegend=False)
     fig.write_html(f"{output_dir}/map.html")
     print(f"Map saved to {output_dir}/map.html")
-
 
 # ─── Main ────────────────────────────────────────────────────────────────────
 
@@ -200,7 +192,6 @@ def main():
     # visualize(embeddings, documents, cluster_descriptions, args.output_dir)
 
     print("Done!")
-
 
 if __name__ == "__main__":
     main()

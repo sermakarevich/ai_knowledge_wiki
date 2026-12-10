@@ -27,8 +27,6 @@ models behind common Rust traits. Same pattern as
 > [!WARNING]
 > Early development. API may change between minor versions.
 
-
-
 ## Backends
 
 | Backend | Feature flag | Input | Model size | Inference | License |
@@ -42,8 +40,6 @@ shape, same tensor names) — they're language-specialized weights for the
 same architecture. Use them when you want better behavior on a specific
 language; today Mandarin (`zh`) is the only one shipped, but more will land
 in the same HF repo over time.
-
-
 
 ## Quick Start
 
@@ -93,8 +89,6 @@ assert_eq!(prediction.state, TurnState::Unfinished);
 See [`examples/controller.rs`](crates/wavekat-turn/examples/controller.rs) for a
 full walkthrough with real audio.
 
-
-
 ## Architecture
 
 Two trait families cover the two input modalities:
@@ -113,8 +107,6 @@ wavekat-turn  -->  "are they done speaking?"
 wavekat-voice -->  orchestrates VAD + turn + ASR + LLM + TTS
 ```
 
-
-
 ## Feature Flags
 
 | Flag | Default | Description |
@@ -123,21 +115,16 @@ wavekat-voice -->  orchestrates VAD + turn + ASR + LLM + TTS
 | `wavekat-smart-turn` | off | WaveKat language-specialized fine-tunes; implies `pipecat`, adds `hf-hub` runtime download |
 | `livekit` | off | LiveKit text-based backend (requires `ort`, `ndarray`) |
 
-
-
 ### Selecting a Smart Turn variant
 
 ```rust
 use wavekat_turn::audio::{PipecatSmartTurn, SmartTurnVariant};
-
 
 # #[cfg(feature = "wavekat-smart-turn")]
 use wavekat_turn::audio::SmartTurnLang;
 
 // Embedded upstream weights — works offline, no setup.
 let detector = PipecatSmartTurn::new()?;
-
-
 
 # #[cfg(feature = "wavekat-smart-turn")]
 // WaveKat Mandarin fine-tune — downloaded from HuggingFace on first call,
@@ -153,8 +140,6 @@ and caches it under `$HF_HOME/hub/` (default `~/.cache/huggingface/hub/`).
 For offline builds, set `WAVEKAT_TURN_MODEL_DIR` to a directory containing
 `<lang>/smart-turn-cpu.onnx` to skip the download.
 
-
-
 ## Important Notes
 
 - **8 kHz telephony audio must be upsampled to 16 kHz** before passing to
@@ -162,8 +147,6 @@ For offline builds, set `WAVEKAT_TURN_MODEL_DIR` to a directory containing
   at 8 kHz.
 - Text-based detectors depend on ASR transcript quality. Pair with a
   streaming ASR provider for best results.
-
-
 
 ## Accuracy
 
@@ -174,8 +157,6 @@ Tolerance: ±0.02 probability.
 <!-- benchmark-table-end -->
 
 Run locally with `make accuracy`. See [`scripts/README.md`](scripts/README.md) for how to regenerate the Python reference.
-
-
 
 ## About WaveKat
 
@@ -211,4 +192,3 @@ license = "Apache-2.0"
 - scripts/ (dir, 2 files, ~233 lines)
 - tests/ (dir, 7 files, ~47 lines)
 - training/ (dir, 43 files, ~7830 lines)
-

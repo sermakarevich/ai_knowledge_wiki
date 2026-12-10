@@ -10,5 +10,4 @@ Part of [[../training_and_self_evolution|training_and_self_evolution]] — Popul
 -AsiEvolveAiAcceleratesAi/summary]] — Closed-loop agentic framework autonomously improves neural architectures, data curation, and RL algorithms in all three domains.
 -CompoundingKernelSelfImprovingZeroToFirst/summary]] — Over a thousand agents write GPU kernels from scratch by search with automatic verification: 235/235 verified kernels, first on SOL-ExecBench L1/L2/Quant boards, ~4.4x mean speedup.
 
-<!-- no overview entry yet -->
-- [[AgenticMLExploration/summary]]
+- [[AgenticMLExploration/summary]] — Raises ads-ranking throughput with a single tool-using agent across five stages and human gates over versioned skills; cuts regression error with far higher tool use than baseline.

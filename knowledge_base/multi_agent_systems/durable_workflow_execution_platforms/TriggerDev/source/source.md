@@ -30,13 +30,9 @@ Commit: 34ec7eebd1dc416bd918bd3ed3559db2e18ba179
 
 </div>
 
-
-
 ## About Trigger.dev
 
 Trigger.dev is the open-source platform for building AI workflows in TypeScript. Long-running tasks with retries, queues, observability, and elastic scaling.
-
-
 
 ## The platform designed for building AI agents
 
@@ -53,8 +49,6 @@ Build [AI agents](https://trigger.dev/product/ai-agents) using all the framework
 - **Realtime apps & streaming**: Move your background jobs to the foreground by subscribing to runs or streaming AI responses to your app.
 
 - **Observability & monitoring**: Each run has full tracing and logs. Configure error alerts to catch bugs fast.
-
-
 
 ## Key features
 
@@ -83,8 +77,6 @@ Build [AI agents](https://trigger.dev/product/ai-agents) using all the framework
 - **[Bulk actions](https://trigger.dev/docs/bulk-actions)** - Perform actions on multiple runs simultaneously, including replaying and cancelling
 - **[Real-time alerts](https://trigger.dev/docs/troubleshooting-alerts#alerts)** - Choose your preferred notification method for run failures and deployments
 
-
-
 ## Write tasks in your codebase
 
 Create tasks where they belong: in your codebase. Version control, localhost, test and review like you're already used to.
@@ -104,19 +96,13 @@ export const helloWorld = task({
 });
 ```
 
-
-
 ## Deployment
 
 Use our SDK to write tasks in your codebase. There's no infrastructure to manage, your tasks automatically scale and connect to our cloud. Or you can always self-host.
 
-
-
 ## Environments
 
 We support `Development`, `Staging`, `Preview`, and `Production` environments, allowing you to test your tasks before deploying them to production.
-
-
 
 ## Full visibility of every job run
 
@@ -124,21 +110,15 @@ View every task in every run so you can tell exactly what happened. We provide a
 
 ![Trace view image](https://content.trigger.dev/trace-view.png)
 
-
-
 # Getting started
 
 The quickest way to get started is to create an account and project in our [web app](https://cloud.trigger.dev), and follow the instructions in the onboarding. Build and deploy your first task in minutes.
-
-
 
 ### Useful links:
 
 - [Quick start](https://trigger.dev/docs/quick-start) - get up and running in minutes
 - [How it works](https://trigger.dev/docs/how-it-works) - understand how Trigger.dev works under the hood
 - [Guides and examples](https://trigger.dev/docs/guides/introduction) - walk-through guides and code examples for popular frameworks and use cases
-
-
 
 ## Self-hosting
 
@@ -147,13 +127,9 @@ If you prefer to self-host Trigger.dev, you can follow our [self-hosting guides]
 - [Docker self-hosting guide](https://trigger.dev/docs/self-hosting/docker) - use Docker Compose to spin up a Trigger.dev instance
 - [Kubernetes self-hosting guide](https://trigger.dev/docs/self-hosting/kubernetes) - use our official Helm chart to deploy Trigger.dev to your Kubernetes cluster
 
-
-
 ## Support and community
 
 We have a large active community in our official [Discord server](https://trigger.dev/discord) for support, including a dedicated channel for self-hosting.
-
-
 
 ## Development
 
@@ -401,4 +377,3 @@ To setup and develop locally or contribute to the open source project, follow ou
 - turbo.json (~116 lines)
 - vitest.internal-reports.config.mjs (~3 lines)
 - vitest.internal.config.ts (~18 lines)
-

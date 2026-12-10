@@ -10,13 +10,7 @@ Tool: pdftotext
                                                                                         Microsoft
                                                    {t-agasingh, srgautam, priyansgupta, nmehrotra, t-tbakshi, sumitg}@microsoft.com
 
-
-
-
                                                                       Abstract                                   mains the same: iterative search driven by repeated rollouts
-
-
-
 
 arXiv:2609.26261v1 [cs.AI] 13 Aug 2026
                                                                                                                  and validation.
@@ -73,7 +67,6 @@ using environment rollouts and validation feedback. In contrast, CASD performs a
 to directly produce the optimized skill file, without iterative search or additional environment interaction. Right: Across four
 agentic benchmarks under matched data access, CASD achieves the largest average improvement while requiring substantially
 lower optimization cost.
-
 
 and unrestricted environment access that CASD never uses,          tions and demonstrations under a validation score. A parallel
 CASD remains competitive, outperforming them on two of             evolutionary line—Promptbreeder (Fernando et al. 2023),
@@ -179,7 +172,6 @@ for extracting useful behavioral rules from the rollout corpus.        words, Fi
 loaded, skill writing is terminal, and the intermediate steps alternate between corpus-statistics analysis and inspection of flagged
 episodes. (b) Corpus statistics most frequently computed by the executed analysis code. (c) The resulting prompts consistently
 cite quantitative evidence (fractions, percentages, and measured counts), reflecting the corpus-driven reasoning process.
-
 
 prompt. The next section analyzes why this offline optimiza-            where ρ proposes a prompt modification from execution
 tion regime behaves differently from iterative search-based          feedback ϕt , ⊕ applies the modification, and Π determines
@@ -360,7 +352,6 @@ the billing issue appears only as a corpus-level absence—make_payment is never
 identifies this missing behavior from corpus-level statistics and distills the required billing rule, whereas GEPA and SkillOpt
 omit it and fail the task.
 
-
 Table 4: Recovering the reasoning gap without reason-              richment, needed at most once at corpus-construction time.
 ing tokens (GPT-5.4-mini). “Rec.” = fraction of the no-            The residual gaps on telecom and SSB suggest a portion
 think→think accuracy gap recovered by the skill; tok = mean        of thinking—presumably instance-specific deduction rather
@@ -504,4 +495,3 @@ Guestrin, C.; and Zou, J. 2024. TextGrad: Automatic “Dif-
 ferentiation” via Text. arXiv preprint arXiv:2406.07496.
 Zhang, Q.; Hu, C.; Upasani, S.; Ma, B.; Hong, F.; Kamanuru,
 V.; Rainton, J.; Wu, C.; Ji, M.; Li, H.; Thakker, U.; Zou, J.;
-

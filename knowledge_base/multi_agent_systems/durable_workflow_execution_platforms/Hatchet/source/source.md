@@ -33,13 +33,9 @@ Commit: ab8427170f92084943185a81f8342d760c301092
 
 </div>
 
-
-
 ### What is Hatchet?
 
 Hatchet is a platform for orchestrating background tasks, AI agents, and durable workflows at scale. It supports applications written in Python, TypeScript, Go and Ruby, and can be used as a service through [Hatchet Cloud](https://cloud.hatchet.run?utm_source=github&utm_medium=readme) or [self-hosting](https://docs.hatchet.run/self-hosting). Hatchet provides a full platform for queuing, automatic retries, durability, real-time monitoring, alerting, and logging.
-
-
 
 ### Get started quickly
 
@@ -55,15 +51,11 @@ hatchet server start
 
 To view full documentation for self-hosting and using cloud, have a look at the [docs](https://docs.hatchet.run).
 
-
-
 ### When should I use Hatchet?
 
 You can use Hatchet for running background tasks, AI agents, or other types of long-running workflows. It is designed to be a feature-complete solution for systems where **correctness, reliability, horizontal scalability, and observability** are essential. From a technical perspective, it differs from other solutions in that it uses Postgres as a durability layer for both the task runtime and the observability system, making it particularly easy to self-host.
 
 For some end-to-end examples of workflows you can build with Hatchet, check out our [cookbooks](https://docs.hatchet.run/cookbooks).
-
-
 
 ### Hatchet Features
 
@@ -104,13 +96,9 @@ For some end-to-end examples of workflows you can build with Hatchet, check out 
 - SSO
 - Improved performance for monitoring, logging, and observability
 
-
-
 ### Documentation
 
 The most up-to-date documentation can be found at https://docs.hatchet.run.
-
-
 
 ### Community & Support
 
@@ -118,8 +106,6 @@ The most up-to-date documentation can be found at https://docs.hatchet.run.
 - [Github Issues](https://github.com/hatchet-dev/hatchet/issues) - used for filing bug reports
 - [Github Discussions](https://github.com/hatchet-dev/hatchet/discussions) - used for starting in-depth technical discussions that are suited for asynchronous communication
 - [Email](mailto:contact@hatchet.run) - best for getting Hatchet Cloud support and for help with billing, data deletion, etc.
-
-
 
 ### Hatchet vs...
 
@@ -164,13 +150,9 @@ These tools are usually built with data engineers in mind, and aren’t designed
 
 </details>
 
-
-
 ### Issues
 
 Please submit any bugs that you encounter via GitHub issues.
-
-
 
 ### I'd Like to Contribute
 
@@ -393,4 +375,3 @@ require (
 - SECURITY.md (~21 lines)
 - sql/ (dir, 5 files, ~6741 lines)
 - Taskfile.yaml (~465 lines)
-

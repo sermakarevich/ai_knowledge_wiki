@@ -7,25 +7,16 @@ Research-Target: GUARD: stabilizing recursive self-improvement with regret guida
 
                                                                                                                                                                         2026-11-19
 
-
-
-
                                          GUARD: Stabilizing Recursive
                                          Self-Improvement with Regret Guidance
                                          Minghe Zhang1,* , Xuetao Kang1,* , Yifei Ming1 , Yanfei Chen1 , Han Yu1 , Yufan Zhuang1 and Chen-Yu Lee1
                                          1 Google Cloud, * Equal contribution
-
-
-
 
                                          Autonomous AI agents pair a frozen base model with an editable harness of prompts, skills, tool rules, and
                                          memory. Recursive self-improvement (RSI) adapts this harness from experience without weight updates,
                                          yet self-editing without external graders often backfires: reflection and scalar scores conflate what an
                                          edit newly broke with what remains unsolved, causing local regressions, skill forgetting, and memory
                                          bloat. We introduce GUARD (Grader-free Unsupervised Environment Design [UED] with Adaptive Rule
-
-
-
 
 arXiv:2611.23476v1 [cs.AI] 17 Nov 2026
                                          Distillation), a closed-loop framework for reference-free continual harness evolution. Our key insight is
@@ -38,15 +29,12 @@ arXiv:2611.23476v1 [cs.AI] 17 Nov 2026
                                          and domain reasoning, GUARD consistently improves performance without catastrophic forgetting or
                                          memory pollution while substantially cutting deployment token usage.
 
-
                                          1. Introduction                                                                       Base         Meta-Harness       RRSI
                                                                                                                                GEPA         Hermes+            GUARD (Ours)
                                          Modern language model agents combine a frozen
                                                                                                                                    Prior Harnesses              GUARD (Ours)
                                          base model with a surrounding harness of                                                  Oscillate & forget          0 drops · 0 forget
                                          prompts, reusable skills, tool interfaces, memory,                                                                         73.2% (+3.3pp)
-
-
 
                                                                                                            Accuracy (%)
                                                                                                                           74
@@ -76,12 +64,9 @@ arXiv:2611.23476v1 [cs.AI] 17 Nov 2026
                                          model offers a practical, inspectable way to im-                before deployment [18, 12, 55, 58, 20]. The re-
                                          prove agents after deployment [23, 36].                         sulting static harnesses struggle when test-time
 
-
                                          Corresponding author(s): minghezhang@google.com, xuetaok@google.com
                                          © 2026 Google. All rights reserved
                                            GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
   Reference-Free Continual Adaptation (Rounds t = 1 … T)                                           Frozen LLM πθ       Evolved Playbook Wt         Test-Time Deploy
                                                                                                                                                        (pass@1)
@@ -93,8 +78,6 @@ arXiv:2611.23476v1 [cs.AI] 17 Nov 2026
                                                                                  → Playbooks W (1…M)                    + [iff] Repair       t=T
                                                                                                  t
 
-
-
       Turn-0 Checklist                      Rule Pinning                              ^                 ~                  ~                         Self-Review: OFF
       C(q) from Prompt                   Keep proven rules                   Fitness Am → ★ Winner Wt               ✓ Ship W t → Wt
                                                                                                                                                      M-Slot Pool: OFF
@@ -104,9 +87,6 @@ arXiv:2611.23476v1 [cs.AI] 17 Nov 2026
 
                                                                                                                                                    Single Rollout (1×)
                                PLAYBOOK VAULT                  ← Round t + 1 : Read Updated Wt & Rejection Ledger Lg                                 O(1) Context Cost
-
-
-
 
 Figure 2 | GUARD: regret-guided continual recursive self-improvement of agent harnesses (Grader-
 free UED with Adaptive Rule Distillation). Adaptation phase (§4): across rounds, the frozen model
@@ -153,8 +133,6 @@ its starting point (Figure 1).                                                  
 
                                                                                                                                                                           2
                         GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
 criteria that stay satisfied and ranks newly bro-            updates (Propose, §4.3). Inspired by group-
 ken criteria ahead of unsolved gaps; Propose                 relative reinforcement learning [37, 3], GUARD
@@ -243,8 +221,6 @@ tions are threefold:
                                                                                                                3
                               GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
 
-
-
 ing on it steers rollouts 𝜏 ∼ 𝜋𝜃 (· | 𝑞, 𝑊𝑡,𝑔 ), while           and environment schemas, (iii) the agent’s own
 𝜃 stays fixed during both adaptation and testing.                interaction trajectories and observable sandbox
 In reinforcement-learning terms, an action is a                  states (with no human expert demonstrations),
@@ -264,7 +240,6 @@ pre-submit checks, with specialized exceptions
 scoped by explicit [iff <condition>] precon-
                                                                  tion and context scalability.
 ditions.
-
 
 Reference-free continual evolution and non-re-                   Verbal reflection, memories, and playbooks.
 gressive RSI. Let 𝑉 ★ ( 𝑞, 𝜏) ∈ [0, 100] denote the              Reflexion [38], ExpeL [59], ReasoningBank
@@ -318,8 +293,6 @@ prompt distributions, (ii) public tool declarations
                                                                                                                  4
                          GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
 
-
-
 Unsupervised environment design and zero–                   4. GUARD: Regret-Guided Harness Evo-
 data RL. UED [7, 14, 15] prioritizes high-regret               lution
 POMDP levels via antagonist regret (PAIRED [7]),
@@ -366,13 +339,8 @@ in a reference-free loop and deploys it at 𝑂 (1)           verdict counts as 
 context in 𝑇 and single-pass (pass@1) test cost            istic trace checks), trajectory 𝜏 receives criterion
 (Appendix B.5).
 
-
-
-
                                                                                                               5
                                         GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
 score 𝑆 ( 𝜏) and strict score 𝑆strict ( 𝜏):                                   execution scoring instead takes Δhurt,𝑡 from 𝑊𝑡 −1
                               1                                               to the rejected winner 𝑊    e𝑡 −1 (or its repair 𝑊e rep ),
@@ -447,8 +415,6 @@ tory contrasts. After a rejection (𝑊𝑡 −1 = 𝑊𝑡 −2 ),             
 
                                                                                                                                                    6
                                          GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
 What the group buys is credit isolation without                                ContrastEvolve scrubs        task IDs to <TASK_ID>,
                                                                                                      ( 𝑚± )        ± |), and outputs
@@ -545,8 +511,6 @@ dex;   mirroring                   MaxMC                 spread [15]),         t
                                                                                                                                                  7
                                             GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
 
-
-
                                                                                               on repaired candidates; suite parameters in Ap-
 Algorithm 1 GUARD: reference-free regret-guided                                               pendix B). Any other candidate is rejected, so
 harness RSI during adaptation (at test time,                                                  every promoted update obeys (12).
@@ -634,11 +598,8 @@ Require: groups 𝑔 ∈ G with task sets Q𝑔 ; pool size 𝑀 ≥ 2; uni-
 35: return 𝑊𝑇,𝑔 for every group 𝑔 ∈ G                                                                     𝑞 ∈ Q𝑡−
                                                                                                                                                    (15)
 
-
                                                                                                                                                           8
                               GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
          and the left-hand side is zero whenever                   execution checklist grading where every vio-
          Q𝑡− = ∅ (in particular when ℎmax = 0).                    lated invariant is captured by a derived criterion
@@ -715,11 +676,8 @@ chor tasks (§6.3).
   variant only when a coarse task failure surfaces                 (𝛿𝑐 > 0) and 𝑐′ a non-regressed one (𝛿𝑐′ ≤ 0).
   it with probability 𝑝 𝑗 ≤ 𝜖, versus dense pre-
 
-
                                                                                                                                   9
                            GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
      (i) Dominance at equal or higher obe-                   skills), and (3) Drift Gauntlet [5] (contin-
          dience: if 𝑜𝑐′ ≥ 𝑜𝑐 , then Priority𝑡 ( 𝑐) −         ual learning without forgetting across hidden-
@@ -775,8 +733,6 @@ ing Model Context Protocol [MCP] tools and                   ate purpose: the si
 
                                                                                                                10
                           GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
 isolate strictly self-referential continual improve-        Solved, Cohort ACC 𝐴𝑉, 𝑗 , backward transfer
                                                                      Í                          Í
@@ -844,11 +800,8 @@ via execution scoring (§4.1) and evaluate on
 Dtest          , forming matrix 𝐴𝑘, 𝑗 (𝑘 ≥ 𝑗). Fol-
 lowing [17], we report final Overall ACC, strict
 
-
                                                                                                                             11
                          GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
 Table 1 | PAST-Bench results across 12 families (matched backbone, unified six-arm suite;
 metrics in §5). All columns except Poll. are higher-is-better; bold marks the best persistent arm.
@@ -864,7 +817,6 @@ differences and sign tests in Table B.4).
        GEPA [1]               0.858    0.815    0.837    0.777     0.719     0.858    0.996   0.167    0.424
        Meta-Harness [20]      0.812    0.677    0.739    0.903     0.479     0.814    0.998   0.500    0.360
        GUARD (Ours)           0.854    0.830    0.878    0.924     0.776     0.856    0.999   0.167    0.436
-
 
 6. Main Experimental Results                               overall on task score (0.870 vs. ≤ 0.866, +0.523
                                                            over 𝑊0 ), recall (0.871), and evolve score (0.458)
@@ -930,22 +882,14 @@ claude-opus-5-5 execution, GUARD ranks first
                                                                                                                 12
                                                         GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
 
-
-
                                 No-Evolve (W0)              Hermes+ / MemToolAgent                                                RRSI            GEPA           Meta-Harness                                      GUARD (Ours)
 
                              (a) Multi-Step SOP Evolution                                                   (b) Write-Path & Pillar Attribution                                                  (c) Attribution vs. Pollution
                            GUARD (Ours)                                                               100        92.4                                                                    100                        GUARD (Ours)
                                                                                                                            87.8      90.0
 
-
-
-
                                                                             Attribution Score (%) ↑                                                              Mechanism Score (%) ↑
                        100 83.0 → 90.0 → 90.1%                                                                                                                                                                      87.8% / 16.7%
-
-
-
 
 Procedural SOP (%) ↑
                                                                                                                                                  83.0
@@ -962,9 +906,6 @@ Procedural SOP (%) ↑
                                                                                                         0
                              Cold Held-Out Proc.            Update                                            Upd.   All  Proc. Proc. Write                                                         50       35       20            5
                              Start  Task   Mech.             Corr.                                            Corr. Mech. Mech. Task Prec.                                                     Memory Pollution (%, lower →) ↓
-
-
-
 
 Figure 3 | PAST-Bench procedural SOP and memory write-path attribution (12 families). (a)
 Multi-step SOP families (PC01, PC03, PC04; horizontal axis lists metrics alongside cold-start 42.7%,
@@ -988,9 +929,6 @@ GEPA [1]                               Prompt (#1 family)                       
 Meta-Harness [20]                      Agent Code (#1 family)                          74.52%               51.16%    73.42% / 81.83% / 64.29%    +5.83pp    +5.13pp                     −13.21pp        78,705            14.19        220.0s
 GUARD (Ours)                           Regret-Guided Harness RSI                      80.80% 58.14% 78.47% / 84.17%= / 89.29%                      +0.85pp   +2.56pp                      0.00pp    59,651 (−54.5%) 11.21 (−22.5%)       233.8s
 
-
-
-
 ToolAgent (−4.02 / −4.98pp) each suffer neg-                                                                                        exhaustions). Across all five local-gym domains
 ative transfer. Together with two-layer gating                                                                                      (236 test tasks; Table C.5), GUARD improves
 (§6.4) and a compact playbook (2,315 vs. 4,538–                                                                                     upon or matches 𝑊0 in final accuracy across
@@ -1012,23 +950,15 @@ tions; Appendix B) beats every external baseline                                
                                                                                                                                                                                                                                             13
                                                          GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
 
-
-
                                      No-Evolve (W0)         Hermes+ / MemToolAgent                         RRSI           GEPA             Meta-Harness                                 GUARD (Ours)
 
                                     (a) Cohort ACC (v1 → v3)                             (b) Budget-Exhausted Tasks                                                 (c) ACC vs. Token Efficiency
                                     GUARD: 80.8% ACC (#1)                                0/43 (none)
                                                                        GUARD
 
-
-
-
   Final-Harness ACC (%) ↑
                                     78.5 → 84.2 → 89.3%
                             90
-
-
-
 
                                                                                                                                         Continual ACC (%) ↑
                                                                     Meta-Harn.                                                                                80
@@ -1044,9 +974,6 @@ tions; Appendix B) beats every external baseline                                
 
                                  Cohort v1   Cohort v2      Cohort v3                0      2        4       6       8      10                                     140      110           80           50       20
                                   (n=29)      (n=10)          (n=4)                         Incomplete Tasks (/43) ↓                                                 Tokens / Task (k, fewer →) ↓
-
-
-
 
 Figure 4 | EvoHarnessBench Hosted SDK evaluation under unified Gemini 4
 (evolving_tools/calendar, v1–v3). (a) Final-harness cohort progression 𝐴3, 𝑗 . (b) Tasks
@@ -1067,9 +994,6 @@ GEPA [1]                                           72.40%    +2.48pp   +2.18pp  
 Meta-Harness [20]                                  71.21%    +1.30pp   +0.15pp   +3.28pp      −0.07pp      −2.51pp       4 / 12      63.33% (0.0)   68.89% (−5.0)                       79.29% (+1.4)   73.33% (+3.3)
 GUARD (Ours)                                      73.22%     +3.30pp +2.71pp +4.55pp            0.00pp     −0.93pp       0 / 12     70.00%= (0.0)                   70.00%= (0.0)       78.69% (0.0)    74.17% (0.0)
 
-
-
-
 nessBench shifts tool schemas within one do-                                                                Final Mean (73.22%, 0.82pp above GEPA, about
 main at a time, Drift Gauntlet [5] stress-                                                                  three task-equivalents of 360 held-out rollouts),
 tests whether self-evolving harnesses can accu-                                                             Δ 𝐾 (+3.30pp, positive on all 4/4 streams), and
@@ -1089,26 +1013,17 @@ main; 70.84 → 71.67 → 71.67 → 74.17 →                                   
 macro gain rises at every checkpoint (0.00 →                                                                +4.49pp) suffers severe post-block forgetting (𝐹 =
 +2.12 → +2.40 → +3.30pp), ranking first on                                                                  −8.11pp, −20.00pp on opposing BFCL-Miss →
 
-
                                                                                                                                                                                                                   14
                                                        GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
                                    No-Evolve (W0)           Hermes+ / MemToolAgent                              RRSI           GEPA       Meta-Harness                           GUARD (Ours)
 
                                 (a) Continual Drift Trajectory                                     (b) Continual Drift Breakdown                                    (c) Plasticity vs. Forgetting
                                  GUARD: 73.2% (#1)                                                                       +4.6                                   6               GUARD (Ours)
 
-
-
-
  Advantage vs. W0 (pp) ↑
                                  +3.30pp, 0.00pp Forget.                                       4      +3.3
                             4                                                                                  +2.7                                                          +4.55pp P, 0.00pp
-
-
-
 
                                                                         Macro Metric (pp) ↑                                               Plasticity P (pp) ↑
                                                                                                                                     0.0                         4         RRSI
@@ -1123,9 +1038,6 @@ macro gain rises at every checkpoint (0.00 →                                  
 
                                  Init   Block       Block      Final                                Term.    Mean     Plast.    Retent.                               8      6       4     2         0
                                 (W0)      1           2       (t = K)                                ΔK       Δ̄        P         F                                 Forgetting −F (pp, lower →) ↓
-
-
-
 
 Figure 5 | Drift Gauntlet [5] continual RSI under single-model Gemini 4 (four drift streams).
 (a) Stage-normalized macro gain trajectory across continual checkpoints (𝑡 =0, Block 1, Block 2, Final):
@@ -1164,11 +1076,8 @@ same pre-execution signature routing to GEPA                                    
 streams (73.22%), while a single-global-playbook                                                                    ACC by +27.92pp (73.90% vs. 45.97%; 82.6%
 GUARD ablation without signature routing still                                                                      NPV); on PAST-Bench ( 𝑁 =114), Layer 2 has
 
-
                                                                                                                                                                                                          15
                                GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
 Table 4 | Summary of offline self-reviewer cal-                   (78.85%, +2.23pp, 𝑝=0.0267; 64% fewer re-
 ibration and Soft-HURT gate fidelity (zero or-                    jected gate rounds) and single-candidate 𝑀 =1, 𝑇
@@ -1236,11 +1145,8 @@ test tasks, 𝑁rep =3; Table C.8), parallel 𝑀 =2 can-
 didate pooling (81.08% ACC; BWT +0.61%)                                Chen, Yulei Qin, Xiaoyu Tan, Gang Li, Zongyi Li, Hao-
 beats matched-budget sequential 𝑀 =1, 2𝑇 search                        jia Lin, Yong Mao, Ke Li, and Xing Sun. Training-
 
-
                                                                                                                            16
                              GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
      free group relative policy optimization. arXiv preprint         evolving harness? arXiv preprint arXiv:2609.04280,
      arXiv:2510.08191, 2025.                                         2026.
@@ -1304,11 +1210,8 @@ beats matched-budget sequential 𝑀 =1, 2𝑇 search                        jia
      Nguyen, Semih Yavuz, Mohit Bansal, and Shafiq Joty.             advancing AI research agents.           arXiv preprint
      EvoHarnessBench: Can your agents keep pace with an              arXiv:2502.14499, 2025.
 
-
                                                                                                                          17
                              GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
 [30] Siru Ouyang, Jun Yan, I-Hung Hsu, Yanfei Chen,                  agent with large language models. arXiv preprint
      Ke Jiang, Zifeng Wang, Rujun Han, Long T. Le, Samira            arXiv:2305.16291, 2023.
@@ -1372,11 +1275,8 @@ beats matched-budget sequential 𝑀 =1, 2𝑇 search                        jia
      dlekar, Chaowei Xiao, Yuke Zhu, Linxi Fan, and Anima            Boyuan Ma, Fenglu Hong, Vamsidhar Kamanuru, Jay
      Anandkumar. Voyager: An open-ended embodied                     Rainton, Chen Wu, Mengmeng Ji, Hanchen Li, Urmish
 
-
                                                                                                                         18
                              GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
      Thakker, James Zou, and Kunle Olukotun. Agentic con-
      text engineering: Evolving contexts for self-improving
@@ -1405,13 +1305,8 @@ beats matched-budget sequential 𝑀 =1, 2𝑇 search                        jia
      and Sainbayar Sukhbaatar. Self-challenging language
      model agents. In NeurIPS, 2025.
 
-
-
-
                                                                                                   19
                            GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
             Supplementary Material & Technical Appendix
 GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
@@ -1420,9 +1315,6 @@ GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
                                                    Google Cloud
        {minghezhang,xuetaok,yifeim,yanfeichen,hanyyu,yufanzhuang,chenyulee}@google.com
                                                  ∗ Equal contribution.
-
-
-
 
 A. Proofs
 
@@ -1468,11 +1360,8 @@ past. On this event,
                     𝜇 (𝑊𝑇 ) ≥ 𝑆¯(𝑊𝑇 ) − 𝜉 = 𝑆¯(𝑊0 ) +             Δ𝑡 − 𝜉 ≥ 𝜇 (𝑊0 ) +            Δ𝑡 − 2𝜉,
                                                            𝑡 =1                          𝑡 =1
 
-
                                                                                                                20
                            GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
 which is (16).
    Part (iv). With per-group gating, group 𝑔 advances in a round with probability 𝑎𝑔 , so the expected
@@ -1482,7 +1371,6 @@ fraction of advancing groups is | G1 | 𝑔 𝑎𝑔 . A single global gate adva
 passes, which under independence has probability 𝑔 𝑎𝑔 . For equal 𝑎𝑔 = 𝑎 the ratio is 𝑎/𝑎 | G | = 𝑎1− | G |
                                                         Î
 (e.g., 8× for |G| = 4 and 𝑎 = 0.5).                                                                       □
-
 
 A.2. Proof of Theorem 2 (Targeted Repair vs. Passive Discovery)
 
@@ -1519,7 +1407,6 @@ submartingale; optional stopping yields
 
                                         𝜌 𝑏min 𝔼[ 𝑡1 ] ≤ 𝐽 − 𝔼[𝑢𝑡1 ] ≤ 𝐽.
 
-
   Phase 2 (𝑢𝑡1 < 𝑏min ). Conditional on F𝑡1 , if 𝑢𝑡1 = 0 (in particular whenever 𝑏min = 1), zero further
 rounds are needed; if 1 ≤ 𝑢𝑡1 ≤ 𝑏min − 1, every remaining invariant is targeted in every subsequent
 round and resolved independently with probability at least 𝜌, so the conditional remaining time is
@@ -1531,11 +1418,8 @@ conditional expectation is at most 1 + 𝐻𝑏min −1 /𝜈′ ≤ 1 + 𝐻�
 accepted round resolves min( 𝑏min , 𝑢𝑡 −1 ) invariants, requiring at most ⌈ 𝐽 /𝑏min ⌉ accepted bundles of
 mean waiting time 1/ 𝜌bundle each.)                                                                    □
 
-
                                                                                                                           21
                            GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
 A.3. Proof of Proposition 1 (Strict Regression Dominance under Multi-Rollout Grading)
 
@@ -1546,7 +1430,6 @@ criterion 𝑐 (𝛿𝑐 > 0) and a non-regressed criterion 𝑐′ (𝛿𝑐′
                  Priority𝑡 ( 𝑐) − Priority𝑡 ( 𝑐′ ) = 1 − 𝑜𝑐 + 𝛿𝑐 − 1 − 𝑜𝑐′ = 𝛿𝑐 − ( 𝑜𝑐 − 𝑜𝑐′ ) .
                                                                          
 
-
   Part (i). If 𝑜𝑐′ ≥ 𝑜𝑐 , the right-hand side is at least 𝛿𝑐 > 0.
    Part (ii). The right-hand side is positive if and only if 𝑜𝑐 − 𝑜𝑐′ < 𝛿𝑐 . In the single-rollout binary case
 ( 𝐾gr = 1), a fresh regression has 𝑜𝑐 = 0 and 𝛿𝑐 = 1, so Priority𝑡 ( 𝑐) = 2, whereas every non-regressed
@@ -1555,7 +1438,6 @@ criterion has Priority𝑡 ( 𝑐′ ) = 1 − 𝑜𝑐′ ≤ 1.
 are non-negative, so Priority𝑡 ( 𝑐) = 0 holds if and only if obey( 𝑐; 𝑊𝑡 −1 ) = 1 and Δhurt,𝑡 ( 𝑐) = 0. Because
 each verdict 𝑟 ( 𝜏, 𝑐) is binary, obey( 𝑐; 𝑊𝑡 −1 ) = 1 holds exactly when every trajectory in T𝑐 (𝑊𝑡 −1 ) obeys
 𝑐; hence no criterion failed by 𝑊𝑡 −1 and no regressed criterion (Δhurt,𝑡 ( 𝑐) > 0) is ever pinned.            □
-
 
 B. Harness Instantiation Used in Our Experiments
 This appendix lists the concrete constants and baseline details for §2 and §4–§5.
@@ -1594,8 +1476,6 @@ This appendix lists the concrete constants and baseline details for §2 and §4�
                                                                                                               22
                         GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
 
-
-
   rubric (Table C.2).
 • Rounds and replicates: Although the reference runner supports early stopping (< 0.5-point
   macro gain with < 2 net-helped tasks, no group promoted, or 𝑇max = 5), all reported experiments
@@ -1632,13 +1512,11 @@ This appendix lists the concrete constants and baseline details for §2 and §4�
   the semantic reviewer grades structured execution, entity-grounding, policy-completeness, and
   outcome-verification predicates directly with deterministic trace fallbacks.
 
-
 B.1. Comparison with Prior RSI Frameworks and Environments
 
 Table B.1 summarizes representative recursive self-improvement (RSI) methods and environments
 discussed in §3 across their optimization targets, closed-loop stability mechanisms, and adaptation
 and active-context scalability.
-
 
 B.2. Baselines and Procedural Breakdown Across the Three Primary Benchmarks
 
@@ -1648,11 +1526,8 @@ Bench (all persistent arms on Hermes+ with gemini-3.8-flash solver and claude-op
 optimizer/judge), RRSI [45] reflects on visible trajectories and rewrites memory and skill files after
 each teach or update episode (omitting its validation-split score-band gate because families expose
 
-
                                                                                                      23
                                       GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
 Table B.1 | Optimization targets, closed-loop mechanisms, and scalability of recursive self-
 improvement (RSI) frameworks (taxonomy adapted from RSIGym [26]). Checkmarks (✓), crosses
@@ -1722,8 +1597,6 @@ targets solver uncertainty or code-verified tasks instead of per-criterion Δhur
 promotion gate. g GUARD updates zero model weights (though its abstract interface accommodates adapter/data engines); every reported run uses reference-free
 checklist self-review, paired criterion regret ranking Δhurt,𝑡 + Δgap,𝑡 , fixed un-annealed budgets, and Soft-HURT gating.
 
-
-
 single-trajectory sessions without a validation split), GEPA [1] evolves instructions via 𝐾 = 2 reflective
 candidates with per-episode Pareto tracking, and Meta-Harness [20] proposes 𝐾 = 2 candidate
 rewrites of both files from accumulated trajectories and keeps the higher self-scored state. To confirm
@@ -1731,11 +1604,8 @@ that GUARD’s gains on PAST-Bench do not rely on a stronger teacher optimizer (
 distilling for a gemini-3.8-flash solver), we also executed two complete 12-family, six-arm model-
 identical suites in which solver, distiller, critic, and grader all use the exact same model: (1) under
 
-
                                                                                                                                                             24
                           GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
 pure claude-opus-5-5, GUARD ( 𝑀 =2 prior-free) ranks first on overall Task (0.870 vs. 0.866 RRSI,
 0.861 Hermes+, 0.861 Meta-Harness, 0.858 GEPA, and 0.347 𝑊0 ; +0.523 lift over 𝑊0 ), Recall
@@ -1773,8 +1643,6 @@ GUARD (Ours)               𝑴 =2     2× (exec.) / 1×       arg max 𝑨ˆ�
                                                                                         critic), Δhurt + Δgap ,
                                                                                         pinning, 𝑚+/𝑚 − pool
 
-
-
 Table B.3 | PAST-Bench procedural SOP sub-table across the three multi-step procedural families
 (PC01, PC03, PC04; Figure 3(a)). Bold marks the best persistent arm per column.
 
@@ -1786,8 +1654,6 @@ Table B.3 | PAST-Bench procedural SOP sub-table across the three multi-step proc
                   Meta-Harness [20]          0.677           0.516              0.824            1.000
                   GUARD (Ours)               0.830           0.900              0.901            0.000
 
-
-
 B.3. Reproducibility, Hyperparameters, and Prompt Templates
 
 Model identifiers, decoding parameters, and budgets. Hosted EvoHarnessBench (8-step
@@ -1797,8 +1663,6 @@ interface signature), and the controlled dual-axis ITSM Propose-stage ablation (
 
                                                                                                                            25
                             GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
 Table B.4 | Paired per-family differences on PAST-Bench, GUARD minus each persistent baseline
 (12 families; better/tied/worse counts; mean differences computed from unrounded per-family
@@ -1812,8 +1676,6 @@ surviving Holm correction across all 18 comparisons.
   vs. RRSI               +0.045 (6/5/1)     +0.153 (7/5/0)     +0.023 (6/5/1)     +0.339 (6/6/0)    −0.333 (4/8/0)
   vs. GEPA               −0.004 (1/6/5)     +0.041 (4/6/2)     +0.148 (4/6/2)     +0.057 (3/9/0)    +0.000 (0/12/0)
   vs. Meta-Harness       +0.042 (5/5/2)     +0.139 (6/5/1)     +0.021 (5/5/2)     +0.297 (5/7/0)    −0.333 (4/8/0)
-
-
 
 primary single-model Gemini 4 configuration for every role. To evaluate GUARD as a drop-in stabilizer
 for teacher–student knowledge-distillation harnesses (§5), PAST-Bench, the five-domain local
@@ -1851,13 +1713,8 @@ reviewers, and prompt templates, subject to approval.
   [iff] boundaries avoiding episodic pollution, and (4) complete replacement of superseded rules. Return
   per-family strict and continuous scores plus helped/hurt indicators.
 
-
-
-
                                                                                                                        26
                             GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
   Box B.2: Distill request wrapper and ContrastEvolve meta-prompt
 
@@ -1877,8 +1734,6 @@ reviewers, and prompt templates, subject to approval.
   "updated_worst_prompt": "..."} so candidate 1 amplifies 𝑚+ ’s scoped structure while preserving
   pinned rules and candidate 2 repairs 𝑚 − ’s over-broad triggers into strict [iff <precondition>] guards.
 
-
-
 B.4. Shared Seed Prompt Example
 
 In Round 1, every candidate in the pool receives the same strategy prompt 𝑠0 (SHARED_SEED_PROMPT,
@@ -1894,8 +1749,6 @@ Markdown lists as lists.
   most one small script) that directly removes that failure mode. Keep the mechanism narrow and guarded with
   explicit [iff <precondition>] scope so it cannot fire on tasks the champion already solves. Validate it on a
   small fix slice plus a guard slice before emitting it.
-
-
 
 One evolution step. Box B.4 shows the output of the contrastive evolver of §4.3 after the first round
 of one of our runs ( 𝑀 = 2). In that run, each candidate is generated by a separate distiller call in
@@ -1913,13 +1766,8 @@ and a guard slice): 𝑠2+ keeps the opening instruction of 𝑠0 verbatim and a
 rules that separated 𝑚1 from 𝑚2 , while 𝑠2− narrows the edit to the single most frequently failing tool
 call and lists what to stop doing.
 
-
-
-
                                                                                                                     27
                            GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
 Box B.4: Contrastive evolver output after Round 1
 
@@ -1976,12 +1824,8 @@ the write call whose arguments most often fail or are wrong. Build ONE mechanism
 SKILL.md plus at most one small validation script that checks the call’s arguments before submission.
 Requirements:
 
-
-
                                                                                                                        28
                                     GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
   – The skill fires only [iff about to call <that exact tool>]. No global grounding rule, no
     [always] rule, and no final-response rule that triggers extra actions or ‘pending’ writes.
@@ -1999,8 +1843,6 @@ Requirements:
   – catch-all summaries.
   Validate on a fix slice where that tool failed, plus a guard slice of solved tasks. Emit only if the guard slice is
   unchanged.
-
-
 
 B.5. Time and Space Complexity Analysis
 
@@ -2040,13 +1882,8 @@ GUARD (Critic scoring)          𝑶 (𝑻𝑸 ) (1× online)     𝑶 (𝑻𝑸
           ★
               𝑂 (1) in 𝑇 when the episode window is capped; 𝑂 ( 𝑡 | Q 𝑔 | 𝐻 ) when critic scoring inspects all unwindowed episodes.
 
-
-
-
                                                                                                                                              29
                            GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
 Stage-by-stage adaptation time complexity. Decomposing Algorithm 1 across its stages isolates
 LLM rollout calls from local CPU bookkeeping:
@@ -2089,7 +1926,6 @@ LLM rollout calls from local CPU bookkeeping:
                        Í
    takes 𝑂 ( 𝑄 ) CPU arithmetic (zero LLM calls unless conditional [iff] repair triggers).
 
-
 Deployment (test-time) complexity and empirical runtime. At deployment, P𝑡,𝑔 , the two-layer
 self-reviewer, and L 𝑔 are discarded: each held-out task 𝑞test runs a single (1×) rollout conditioned on
 𝑊𝑇,𝑔 , incurring zero Best-of- 𝑀 sampling or reviewer calls and 𝑂 ( 𝐵𝑊 ) = 𝑂 (1) prompt-prefix overhead
@@ -2101,14 +1937,10 @@ Table 2), GUARD’s final playbook (2,315 characters vs. 4,538 in Meta-Harness, 
 59,651 (−54.5% vs. 𝑊0 ’s 131,032, and −24.2% to −30.0% below evolving baselines) and keeping
 43-task test evaluation wall-clock time (167.6 min, 233.8s/task) within 6% of 𝑊0 (158.8 min) and
 
-
                                                                                                                 30
                           GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
 
-
-
 2.6× faster than RRSI (439.4 min).
-
 
 Space and active-context complexity. Memory scales along three distinct tiers: (i) active de-
 ployment prompt context is 𝑂 ( 𝐵𝑊 ) = 𝑂 (1) in 𝑇 (and progressive wiki_read loads only referenced
@@ -2120,14 +1952,12 @@ and disk hold 𝑂 ( 𝑄𝐶 ) cached pre-execution predicates plus 𝑂 (|G| �
 while the deduplicated on-disk rejection log is windowed to 𝐿max = 𝑂 (1) active entries whenever read
 back into model context.
 
-
 C. Additional Experiments
 This appendix evaluates GUARD across two public rubric-dense professional suites (PRBench-Legal
 & Harvey LAB [2] and Fin-Rate & Ledger [16, 27]; §C.2), reports the complete 24-row per-
 stream continual breakdown and per-group learning dynamics on Drift Gauntlet [5] (§C.3),
 and concludes with the five-domain EvoHarnessBench breakdown, matched Analyze/Gate
 leave-one-out ablation, and nine-row calibration audit (§C.4).
-
 
 C.1. Setup and Active Mechanisms
 
@@ -2153,7 +1983,6 @@ arms (Tables C.1–C.2). Paired 𝑊0 vs. 𝑊final comparisons on the professio
 sign-flip permutation tests, task-level bootstrap confidence intervals, and pooled within-task replicate
 standard deviation 𝜎𝑤 .
 
-
 C.2. Public Professional Suites (PRBench-Legal and Fin-Rate & Ledger)
 
 Table C.3 and Figure C.1 show two main results under TRAIN-only reference-free gating. GUARD
@@ -2161,11 +1990,8 @@ eliminates the late-round regressions of unguarded RRSI: on public PRBench-Legal
 RRSI drops 2.12pp in R3 as statutory exception rules collide (63.30%, 𝜎𝑤 = 7.11) and Meta-Harness
 reaches 66.11% (𝜎𝑤 = 7.40), whereas GUARD ( 𝑀 = 4 prior-free) reaches 66.67% Official (+7.19pp
 
-
                                                                                                              31
                                              GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
 Arm                                 Experience source and optimizer
 No-Evolve (𝑊0 )                     Base agent executing without a learned playbook.
@@ -2189,7 +2015,6 @@ stages; 97 source, 236 test)
                                          GUARD (Ours)                paired Δhurt + Δgap , rule pinning, 𝑀 =2 pool, [iff] guards,            Soft-HURT                Tab. C.7
                                                                      ( 𝜏+ , 𝜏− ) contrasts               𝑚+/𝑚 − evolution
 
-
 Table C.2 | Active closed-loop stages and reference-free gate rules across Appendix C. Every
 arm adapts strictly without reference solutions, oracle skills, or held-out rubrics; TRAIN Soft-HURT
 gates on TRAIN pre-execution checklist self-reviews (𝛿noise = 15, in-round [iff] repair; §4.4).
@@ -2204,14 +2029,11 @@ Fin-Rate & Ledger Suite            No-Evolve (𝑊0 )   37.50% 37.50% 37.50%    
 claude-opus-5-5 distiller/judge)   Meta-Harness      37.50% 37.50% 40.62%    40.62%     +3.12pp [+0.00, +9.38]      73.54%        +2.96pp   0      fin_rate: 18.75% | ledger: 62.50%
                                    GUARD (Ours)      37.50% 43.75% 50.00%    50.00%    +12.50pp [+0.00, +31.25]     82.96%       +12.38pp   0      fin_rate: 12.50% | ledger: 87.50%
 
-
-
 Table C.3 | Multi-round frozen DEV results (R0 → R3) on the two professional suites (24 TRAIN
 tasks, reference-free gating; 16 frozen DEV tasks × 2 trials). ∗ Exact two-sided sign-flip 𝑝 = 0.0251
 ( 𝑀 = 4 prior-free, four helped and zero hurt tasks; 𝑀 = 2 prior-free reaches 65.76%, +6.28pp); on
 Fin-Rate & Ledger ( 𝑀 = 2, 𝑛 = 16), the 95% CI [+0.00, +31.25] touches 0 (two helped ledger
 tasks, exact sign-flip 𝑝 = 0.50).
-
 
 over 𝑊0 , 95% CI [+1.85, +12.85], exact sign-flip 𝑝 = 0.0251; 66.96% Uncapped) with zero hurt
 tasks (4 helped / 0 hurt) and the lowest replicate variance among evolving arms (𝜎𝑤 = 5.56). It
@@ -2229,20 +2051,14 @@ Table C.4 reports all 24 (stream, arm) evaluations underlying Table 3 (§6.3), a
 the 5 × 4 per-group continual advantage trajectories 𝐴 [ 𝑡, 𝑘] − 𝐵𝑘 (modeled on Figure 1 of Chen
 et al. [5]). Across every scenario, GUARD achieves 𝐹 = 0.00pp worst-case post-block forgetting and
 
-
                                                                                                                                                                                        32
                                                  GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
                                 No-Evolve (W0)        Meta-Harness                                                  No-Evolve (W0)        Meta-Harness
                                 RRSI                  GUARD (Ours)                                                  RRSI                  GUARD (Ours)
 
                                (a) PRBench-Legal Trajectory (R0 → R3)                                            (d) Fin-Rate & Ledger Trajectory (R0 → R3)
                                                                                                          56     GUARD: 50.00% (+12.50pp)
-
-
-
 
   DEV Official (%)                                                                    DEV Official (%)
                             GUARD: 66.67% (+7.19pp)
@@ -2258,8 +2074,6 @@ et al. [5]). Across every scenario, GUARD achieves 𝐹 = 0.00pp worst-case post
                      70                                                                                  55
                                                               66.67% (+7.19pp)                                                                   50.00% (+12.50pp)
 
-
-
   Official (%)                                                                        Official (%)
                      65
                                                                                                          45
@@ -2271,8 +2085,6 @@ et al. [5]). Across every scenario, GUARD achieves 𝐹 = 0.00pp worst-case post
                      70                                                                                  86                                      82.96% (+12.38pp)
                                                               66.96% (+7.19pp)
 
-
-
   Uncapped (%)                                                                        Uncapped (%)
                      65
                                                                                                          78
@@ -2281,13 +2093,11 @@ et al. [5]). Across every scenario, GUARD achieves 𝐹 = 0.00pp worst-case post
                      55
                                W0           RRSI      Meta-Harn.    GUARD                                          W0           RRSI     Meta-Harn.     GUARD
 
-
 Figure C.1 | Frozen DEV trajectories (R0 → R3, top), final Official (capped) scores (middle), and
 final Uncapped scores (bottom) on PRBench-Legal & Harvey LAB (panels (a)–(c), left) and
 Fin-Rate & Ledger (panels (d)–(f ), right). GUARD is non-decreasing with zero hurt tasks on
 both suites (66.67% Official / 66.96% Uncapped on PRBench-Legal; 50.00% Official / 82.96%
 Uncapped with 𝜎𝑤 = 0.00 on Fin-Rate & Ledger).
-
 
 zero downward block transitions in 𝐴¯𝑡 : on opposing workflow drift (BFCL-Miss → BFCL-Base),
 Block 1 lifts BFCL-Miss +16.67pp (53.33% → 70.00%) and Soft-HURT rejects Block 2’s over-broad
@@ -2309,12 +2119,8 @@ GUARD leads Final Mean (74.17%), Δ 𝐾 (+3.33pp), Δ̄ (+2.08pp), and plastici
  SQLite date extraction (STRFTIME(’%Y’, col) = ’YYYY’ or col LIKE ’YYYY%’) and enforce the year
   filter on every date column specified in the Evidence.
 
-
-
                                                                                                                                                                   33
                                          GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
 Table C.4 | Complete 24-row per-stream continual RSI results on Drift Gauntlet [5] under
 single-model Gemini 4 (30 adaptation tasks/block, 30 held-out test tasks/group; summarized
@@ -2347,16 +2153,11 @@ BIRD-Code → BIRD-F1              Hermes+ / MemToolAgent     70.00%      −0.8
                                  Meta-Harness [20]          73.33%      +2.50pp   +0.62pp   −0.84pp    −1.48pp     +3.33pp     +0.93pp   [73.33, 76.67, 63.33, 80.00]
                                  GUARD (Ours)               74.17%      +3.33pp   +2.08pp   +5.00pp    −0.74pp      0.00pp     −0.37pp   [80.00, 76.67, 70.00, 70.00]
 
-
-
-
    (b) Rejected overwrite (workflow drift, Block 2, shared signature bfcl). After BFCL-Base arrived, the pool
    winner rewrote the shared section. On the 24-task validation buffer it lifted the mean score by 6.25pp but
    regressed four tasks (three BFCL-Miss reservoir replay tasks and one BFCL-Base task) with a hurt penalty of
    6.25pp, so Soft-HURT kept 𝑊1 and logged the candidate to the rejection ledger. Held-out BFCL-Miss stayed at
    70.00%, whereas the ungated RRSI rewrite lost 20.00pp on that group.
-
-
 
 C.4. Five-Domain EvoHarnessBench Breakdown, Component Ablations (Analyze, Propose,
      Gate), and Full Calibration Audit
@@ -2384,8 +2185,6 @@ gating at 𝛿noise = 15):
                                                                                                                                                                      34
                                     GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
 
-
-
                           BIRD-F1       BIRD-Code         BIRD-TP        BFCL-Miss         BFCL-Base        ScienceWorld
 
                          Topic drift                   Workflow drift                   Domain drift               Compound drift
@@ -2397,14 +2196,12 @@ gating at 𝛿noise = 15):
                −10                                                            −10
                                            −20                                                              −20
 
-
                10                             20                              10                            20
   RRSI
   (pp)          0                             0                                0                             0
 
                −10                                                            −10
                                            −20                                                              −20
-
 
                10                             20                              10                            20
   GEPA
@@ -2413,13 +2210,11 @@ gating at 𝛿noise = 15):
                −10                                                            −10
                                            −20                                                              −20
 
-
                10                             20                              10                            20
   Meta-Harn.
                 0                             0                                0                             0
      (pp)                                                                     −10
                −10                         −20                                                              −20
-
 
                10                             20                              10                            20
   GUARD
@@ -2430,13 +2225,11 @@ gating at 𝛿noise = 15):
                      0   50     100     150        0        50          100         0    50    100     150    0     50      100 150 200
                          Stream step                    Stream step                     Stream step                  Stream step
 
-
 Figure C.2 | Per-group continual learning dynamics 𝐴 [ 𝑡, 𝑘] − 𝐵𝑘 across all five evolving methods
 and four Drift Gauntlet scenarios under single-model Gemini 4 (shaded spans mark each
 group’s active online adaptation block; layout following Figure 1 of [5]). Baselines exhibit sharp post-
 block drops once subsequent blocks arrive, whereas GUARD (bottom row) retains 100% of post-block
 gains ( 𝐹 = 0.00pp on all four streams).
-
 
   HURT gate alone cannot rescue an unscoped proposer: it still promotes four stages on visible source
   tasks whose frequency-distilled rules overfit early stages and regress both multi-stage skill domains
@@ -2452,11 +2245,8 @@ gains ( 𝐹 = 0.00pp on all four streams).
   cumulative test accuracy to 7.61%), whereas full GUARD maintains 0/5 regressed domains.
 • Controlled Propose-stage attribution under single-model Gemini 4 (parallel 𝑀 =2 pooling
 
-
                                                                                                                                             35
                                                     GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
 
        vs. equal-𝑇 𝑀 sequential search). Holding Analyze and Soft-HURT fixed across four controlled
        arms on dual-axis ITSM (Table C.8), all three GUARD configurations beat 𝑊0 (72.61% pooled task
@@ -2481,14 +2271,8 @@ CSM (Skills, Local Gym)       flash+opus   v1–v3 (36 / 14)    59.80% / 30.56% 
 HR (Skills, Local Gym)        flash+opus   v1–v3 (53 / 22)    61.67% / 32.08%      61.67% / 32.08%         Stage v1: 49.62% → 51.52% (+1.90pp); v2 / v3: 63.03%/66.80%       −0.95pp / 0.00pp     +0.63pp Mean (+1.90pp v1)
 ITSM (Skills, Local Gym)      flash+opus   v1–v4 (59 / 24)    58.65% / 30.51%      60.28% / 38.98%        Stage v2: 53.92% → 59.67%; v4: 66.54% → 71.21% (+18.19pp Pass)      0.00pp / 0.00pp     +1.44pp Mean (+5.75pp v2)
 
-
-
-
                                                                                                                                                                                                                         36
                                          GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
-
 
 Table C.6 | Full offline calibration of the reference-free two-layer self-reviewer 𝑆 ( 𝜏) and Soft-
 HURT promotion gate against hidden official benchmark graders (summarized in Table 4, §6.4).
@@ -2538,9 +2322,6 @@ Fin-Rate R1/R2/R3 +6.25/+12.50/+12.50pp, where R3 promotes the StratOps playbook
 critic-scored PAST-Bench (12 families, 24/24 round winners admitted; no gate-discrimination signal), GUARD lifts 12-family mean Task by +0.482 over 𝑊0
 (0.372 → 0.854, Table 1; all 12 families > 𝑊0 , with 0/48 W.Prec. or Poll. family losses vs. persistent baselines in Table B.4).
 
-
-
-
 Table C.7 | Matched five-domain leave-one-out ablation of Analyze and Gate across all 236 local
 EvoHarnessBench test tasks (16 continual stages, 97 visible source tasks). All arms share
 identical models (gemini-3.8-flash agent, claude-opus-5-5 self-reviewer/distiller), pool size
@@ -2553,14 +2334,8 @@ GUARD (Ours)               Full harness (Analyze + Propose + Soft-HURT Gate)    
 GUARD w/o Analyze          Ablates Analyze (1 − obey( 𝑐; 𝑊𝑡 −1 ), no pinning or contrasts)    59.13%      −7.33pp        32.92%        −7.57pp         2/5                  4 / 12
 GUARD w/o Soft-HURT Gate   Ablates Gate (promotes within-group winner unconditionally)        56.11%      −10.35pp       28.27%        −5.62pp         3/5                  16 / 0
 
-
-
-
                                                                                                                                                                                      37
                                                    GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance
-
-
-
 
 Table C.8 | Controlled single-model Gemini 4 Propose-stage and equal-budget (𝑇 𝑀 ) ablation
 on EvoHarnessBench ITSM (7 continual stages across evolving_skills [𝑇 =4, 𝑁 =59] and
@@ -2579,8 +2354,4 @@ GUARD w/o Pool ( 𝑀 =1, 𝑇 )        Single candidate (𝑇 𝑀 =𝑇 )     
 GUARD Sequential ( 𝑀 =1, 2𝑇 seq.) 2 sequential rounds/stage (𝑇 𝑀 =2𝑇 )            81.96%       76.34%      78.85% (79.15%)  +6.24pp (0.0006)       56.09%         +5.50pp / −1.28%          2 / 5 (11)
 GUARD (Ours)                      Parallel 𝑀 =2 pool + arg max𝑚 𝐴ˆ𝑚 (𝑇 𝑀 =2𝑇 )    82.93%       79.59%     81.08%† (81.26%) +8.47pp (1.2×10−5 )     56.61%         +6.69pp / +0.61%          3 / 4 (4)
 
-
-
-
                                                                                                                                                                                                          38
-

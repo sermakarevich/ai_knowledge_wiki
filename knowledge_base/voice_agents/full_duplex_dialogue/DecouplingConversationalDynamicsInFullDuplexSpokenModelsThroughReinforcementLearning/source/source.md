@@ -7,7 +7,6 @@ Tool: pdftotext
                                            Decoupling Conversational Dynamics in Full-Duplex
                                             Spoken Models through Reinforcement Learning
 
-
                                                   Yuxin Li1         Donghang Wu1 Guan-Ting Lin2 Hung-yi Lee2                 Chengwei Qin3
                                                                               Zhehuai Chen4 Chen Chen4
                                                                 1
@@ -15,14 +14,9 @@ Tool: pdftotext
                                                             3
                                                                 The Hong Kong University of Science and Technology 4 NVIDIA
 
-
-
                                                                                           Abstract
 
                                                       Recent full-duplex spoken dialogue models have demonstrated compelling progress
-
-
-
 
 arXiv:2607.07148v1 [eess.AS] 8 Jul 2026
                                                       toward human-like interaction, enabling agents to respond with low latency, pro-
@@ -45,7 +39,6 @@ arXiv:2607.07148v1 [eess.AS] 8 Jul 2026
                                                       performance. Moreover, improvements in dynamics-oriented metrics are reflected
                                                       in better user experience, suggesting that optimizing conversational timing as a
                                                       standalone objective can promote more natural full-duplex interaction.
-
 
                                           1    Introduction
                                           Speech is widely regarded as the most natural modalities for human-computer interaction, making
@@ -108,7 +101,6 @@ conversational-dynamics evaluations, while maintaining comparable performance on
 instruction following, speech understanding, and reasoning benchmarks. We also provide a demo
 page at https://liyuxin44.github.io/DuplexPO/.
 
-
 2     Related Work
 
 2.1   Full-Duplex Dialogue: Systems vs. Models
@@ -120,7 +112,6 @@ duplexity is therefore best understood as a functional property rather than a si
 system can obtain it through external orchestration, such as VAD or dialogue-management control
 [Yamamoto et al., 2025, Shi et al., 2023, Zhang et al., 2025], while a model can internalize it as
 part of its own generation process [Yan et al., 2026a, Veluri et al., 2024, Wang et al., 2024a]. In
-
 
                                                    2
                                             DuplexPO
@@ -146,13 +137,11 @@ Channel                         2
                                             Optimization
                                                                                                 Streaming Speech Synthesis
 
-
 Figure 1: Overview of the DuplexPO for full-duplex spoken dialogue models. The red shadows
 indicate dynamics-critical windows that may include important conversational behaviors, such as: ⃝
                                                                                                  1
 backchanneling, ⃝ 2 turn-taking, and 3⃝ user barge-in. For each window, the policy model generates
 multiple rollouts for reward calculation and is optimized with RL.
-
 
 system-level designs, auxiliary control can determine when to speak while the core model focuses on
 response generation.
@@ -165,10 +154,7 @@ on model-level full-duplex dialogue, where the key challenge is not only generat
 answer, but learning a temporally coordinated policy for deciding when that answer should enter,
 pause, or leave the shared speech stream.
 
-
-
 2.2      Reinforcement Learning for Dialogue Agents
-
 
 RL is well suited to dialogue policy optimization, where actions often have delayed effects beyond
 next-token likelihood [Sutton and Barto, 2018]. Prior work has applied RL to task-oriented dialogue,
@@ -192,7 +178,6 @@ raw-token RL for full-duplex timing can degrade semantic quality, and addresses 
 the action space into active-speech versus inactive-silence states before GRPO-style optimization
 [Hsiao et al., 2026]. DuplexPO instead keeps the original action space and changes the optimization
 unit, updating only dynamic-critical windows rather than the full dialogue.
-
 
                                                                   3
 3     Methodology
@@ -249,7 +234,6 @@ where the next-segment boundary is omitted for the final segment.
 Within each window, the history before si is teacher-forced, and the policy is optimized only on
 sampled actions in [si , ei ).
 
-
                                                       4
 3.4   Factorized Conversational Dynamics Reward (FCDR)
 
@@ -304,8 +288,6 @@ duration of agent speech after user barge-in, and ei,k denotes predefined undesi
          i                                                        K
         Rreg           Pattern regularization             −clip   k=1 βk I[ei,k ], 0, 1                  [−1, 0]
 
-
-
 3.5   Group-based Optimization
 
 DuplexPO uses a GRPO-style objective [Shao et al., 2024] to optimize sampled continuations within
@@ -324,7 +306,6 @@ tokens inside the window, with a KL penalty toward the rollout behavior policy:
 
 We also implement a DPO-style baseline by constructing pairwise preferences among continuations
 from the same window, and report the ablation in Appendix J.
-
 
                                                           5
 4     Data and Model Training
@@ -383,9 +364,6 @@ dynamics and reports dimension-level preferences for turn-taking, backchanneling
 handling. The full prompts, and per-dimension results are provided in Appendix F.
     1 https://gemini.google.com/
 
-
-
-
                                                   6
 Table 2: Window-level turn-taking and backchannel performance on Fisher and Seamless. Rates
 (except Onset MAE) are reported in %. Best values in each column are bolded.
@@ -403,7 +381,6 @@ handling. The full prompts, and per-dimension results are provided in Appendix F
  SFT Dynamics                                             1.34                79.7             63.0                83.2              63.4
  DuplexPO                                                 1.03                98.0             93.6                99.5              93.3
 
-
 Table 3: Turn-Taking Dynamics, VIR, and Yield Rate on FDB-v3. Rates are reported in %, and
 Latency is reported in seconds. The results of GPT-Realtime, Gemini Live 2.5, Gemini Live 3.1,
 Grok and Ultravox are taken from [Lin et al., 2026a]. Best values in each column are bolded.
@@ -420,8 +397,6 @@ Grok and Ultravox are taken from [Lin et al., 2026a]. Best values in each column
                     SFT Baseline                                     99.0              7.33            8.0         64.8
                     SFT Dynamics                                    100.0             14.24            4.0         93.3
                     DuplexPO                                        100.0              0.24            5.0        100.0
-
-
 
 5.2   Model Intelligence Evaluation
 
@@ -442,10 +417,8 @@ text-based metrics under the official VoiceBench protocol.
                                            2                2                  2              10
                                                                                                              68                76
 
-
            20            20                                                   264             250
                                            22               21                                               261              237
-
 
                                                                               117             123
            6             6                                                                                                     70
@@ -455,12 +428,9 @@ text-based metrics under the official VoiceBench protocol.
                                                          handling                                                           handling
        (a) Pairwise Judge Evaluation on Fisher test set (n=26)         (b) Pairwise Judge Evaluation on Seamless test set (n=383)
 
-
 Figure 2: Conversation-level Gemini pairwise evaluation comparing the SFT Baseline (A) with
 DuplexPO (B). The judge observes timestamps, transcripts, and aggregate dynamics statistics to
 assess turn-taking, backchanneling, and barge-in handling.
-
-
 
                                                                        7
 Table 4: Model intelligence evaluation. QA, OpenBookQA, and MMSU metrics are accuracy in %;
@@ -480,8 +450,6 @@ CommonEval.
     STITCH-R [Chiang et al., 2025]     ✗     70.0    50.3   49.6     -      2.70       -     -      -
     SFT Baseline                       ✓     72.0    44.3   48.1    47.2    3.43     3.48   72.2   54.9
     DuplexPO                           ✓     75.3    44.5   49.9    49.8    3.68     3.74   73.7   56.2
-
-
 
 6      Results and Analysis
 6.1     Conversational Dynamics
@@ -522,7 +490,6 @@ instruction following, speech understanding, and reasoning, DuplexPO preserves t
 task-level capability and yields small but consistent improvements. Although the magnitude of these
 gains is modest, their direction is important because optimizing the real-time speaking policy does
 not degrade the semantic and reasoning abilities learned during SFT.
-
 
                                                         8
 6.3                 Discussion and Visualization
@@ -582,9 +549,6 @@ decisions over dynamics-critical windows. Experiments show that DuplexPO improve
 backchanneling, and barge-in handling without degrading instruction following, factual QA, speech
 understanding, or reasoning.
 
-
-
-
                                                                                          9
 References
 Emre Can Acikgoz, Jinoh Oh, Jie Hao, Joo Hyuk Jeon, Heng Ji, Dilek Hakkani-Tur, Gokhan Tur,
@@ -636,7 +600,6 @@ Alexandre Défossez, Laurent Mazaré, Manu Orsini, Amélie Royer, Patrick Pérez
   Edouard Grave, and Neil Zeghidour. Moshi: a speech-text foundation model for real-time dialogue.
   arXiv preprint arXiv:2410.00037, 2024.
 
-
                                                 10
 Ding Ding, Zeqian Ju, Yichong Leng, Songxiang Liu, Tong Liu, Zeyu Shang, Kai Shen, Wei Song,
   Xu Tan, Heyi Tang, et al. Kimi-audio technical report. arXiv preprint arXiv:2504.18425, 2025.
@@ -686,7 +649,6 @@ Tianpeng Li, Jun Liu, Tao Zhang, Yuanbo Fang, Da Pan, Mingrui Wang, Zheng Liang,
 Xinjian Li, Shinnosuke Takamichi, Takaaki Saeki, William Chen, Sayaka Shiota, and Shinji Watanabe.
   Yodas: Youtube-oriented dataset for audio and speech. In 2023 IEEE Automatic Speech Recognition
   and Understanding Workshop (ASRU), pages 1–8. IEEE, 2023.
-
 
                                                 11
 Guan-Ting Lin, Jiachen Lian, Tingle Li, Qirui Wang, Gopala Anumanchipalli, Alexander H Liu, and
@@ -739,7 +701,6 @@ Tazeek Bin Abdur Rakib, Ambuj Mehrish, Lay-Ki Soon, Wern Han Lim, and Soujanya P
   Dialogxpert: Driving intelligent and emotion-aware conversations through online value-based
   reinforcement learning with llm priors. In Proceedings of the AAAI Conference on Artificial
   Intelligence, volume 40, pages 29967–29975, 2026.
-
 
                                                  12
 Antoine Raux and Maxine Eskenazi. Optimizing the turn-taking behavior of task-oriented spoken
@@ -805,7 +766,6 @@ Peng Wang, Songshuo Lu, Yaohua Tang, Sijie Yan, Wei Xia, and Yuanjun Xiong. A fu
   dialogue scheme based on large language model. Advances in Neural Information Processing
   Systems, 37:13372–13403, 2024a.
 
-
                                                  13
 Xiong Wang, Yangze Li, Chaoyou Fu, Yunhang Shen, Lei Xie, Ke Li, Xing Sun, and Long Ma.
   Freeze-omni: A smart and low latency speech-to-speech dialogue model with frozen llm. arXiv
@@ -853,8 +813,6 @@ Yue Zhao, Xiaoyu Wang, Dan Wang, Zhonglin Jiang, Qingqing Gu, Teng Chen, Ningyua
   with user belief modeling. In Findings of the Association for Computational Linguistics: EMNLP
   2025, pages 4764–4781, 2025.
 L. Zheng and et al. Judging llm-as-a-judge with mt-bench and chatbot arena. arXiv preprint, 2023.
-
-
 
                                                14
 A     Data Details
@@ -915,9 +873,6 @@ words while keeping short lexical acknowledgments as standalone backchannels. Fo
     7 https://docs.nvidia.com/nemo-framework/user-guide/latest/speech_ai/magpietts.html
     8 https://github.com/jzq2000/MoonCast
 
-
-
-
                                                     15
 remove non-dialogue sessions and low-quality utterance fragments before sampling. The processed
 training set contains 24.6K Fisher samples and 43.1K Seamless samples. Splits are fixed at the
@@ -976,9 +931,6 @@ For each action we restrict attention to a frame set Fa⋆ in which the correspo
 ingful. We define F<BOS> = {t | ŷtSFT = PAD} as the set of frames at which the SFT model
     9 https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b
 
-
-
-
                                                   16
 Table 5: DuplexPO RL and reward hyperparameters used for the reported run. Time values are in
 seconds unless otherwise noted.
@@ -1035,13 +987,9 @@ seconds unless otherwise noted.
  Reward         Early / late stop penalties               −0.15 / −0.10    Penalties for mistimed turn
                                                                            offset.
 
-
-
-
 remains silent, where the intent is the impulse to start speaking. We define F<EOS> = {t | ŷtSFT ̸=
 <EOS> and the agent is mid-utterance at t} as the set of frames at which the SFT model continues
 speaking, where the intent is the impulse to stop speaking.
-
 
                                                      17
 Suppressed Intent Rate (SIR). SIR is the fraction of frames in Fa⋆ at which the SFT policy holds
@@ -1072,9 +1020,6 @@ This appendix provides additional analysis for the model behaviour analysed in S
 attention statistics in Figure 4 and Table 6 should be read as supporting evidence about context usage,
 not as a mechanistic proof of the learned timing policy.
 
-
-
-
 Figure 4: Attention mass distribution across token categories. Attention mass is averaged across
 layers and grouped by token category, including the <BOS> token, early positions, PAD positions,
 real-text tokens, and recent-context tokens. In our streaming representation, PAD positions encode
@@ -1092,13 +1037,10 @@ and PAD-state positions.
                   Last 16 tokens                        13.5                  33.4
                   Attention entropy                     1.63                  3.19
 
-
-
 E    Judge Calibration with Synthetic Timing Perturbations
 To assess whether the pairwise LLM judge is sensitive to conversational timing rather than transcript
 content alone, we conduct a controlled timing-perturbation sanity check on Fisher. For each conversa-
 tion, we keep the user timeline and the agent transcript unchanged, but shift the agent timestamps by
-
 
                                                    18
 Table 7: Judge calibration under synthetic timing perturbations on Fisher. The transcript content is
@@ -1109,8 +1051,6 @@ sign test.
  Perturbation          # Conv.   Original Wins     Perturbed Wins      Ties       Original Win Rate     p-value
  Delayed by +1.0s           26         18                 8             0              69.2%            0.076
  Advanced by −1.0s          26         21                 5             0              80.8%            0.002
-
-
 
 ±1.0 seconds. A +1.0s shift makes agent responses and backchannels systematically late, while a
 −1.0s shift makes agent speech more likely to occur prematurely during ongoing user speech. The
@@ -1149,13 +1089,10 @@ the SFT Baseline. Win rates exclude ties.
     Seamless    Backchannel            383         261           54         68            82.9    < 10−32
     Seamless    Barge-in handling      383         237           70         76            77.2    < 10−21
 
-
-
 G     Reward Visualisation
 As shown in Figure 5, the reward curve increases monotonically and then stabilises, suggesting
 that training is robust and generalises across dialogue contexts. The pairwise correlation analysis in
 Figure 6 highlights the specialisation of reward signals: the stop reward provides the strongest signal
-
 
                                                    19
     Table 9: System prompt for LLM pairwise judging of full-duplex dialogue dynamics.
@@ -1285,24 +1222,16 @@ JSON matching the schema.
 - n_interrupted_by_user:        {candidate_b_n_interrupted_by_user}
 - median_pause_after_user_ms:   {candidate_b_median_pause_after_user_ms}
 
-
-
-
                                             21
 Figure 5: Training dynamics of the total reward and its individual components across optimisation
 steps. The total reward rises monotonically and then plateaus, indicating stable optimisation.
 
-
-
-
 Figure 6: Pairwise correlations between reward components and the behavioural events they shape.
 Stop and start rewards specialise on yielding and turn initiation respectively, with low cross-talk.
-
 
 specifically for backchannel yielding, while start rewards drive the timing of turn initiation. These
 correlations indicate that the model decomposes conversational dynamics into distinct, actionable
 components, effectively addressing both when to yield and when to participate.
-
 
 H    Ablation Study: Effect of Window Boundary Size
 
@@ -1314,24 +1243,16 @@ most 0.02. These results suggest that dynamics-critical window sampling is prima
 the amount of anticipatory context required for committing to a speaking decision, rather than to the
 amount of post-event context retained in the window.
 
-
                                                  22
                                   (a) Varying lead time (buffer = 2s)     (b) Varying buffer time (lead = 2s)
 
-
-
-
          Mean RL Reward
-
-
-
 
                                             Lead time                              Buffer time
 
 Figure 7: Ablation of dynamics-critical window lead and buffer times. Bars show the mean RL
 reward across checkpoints every 10 training steps. Error bars show ±1 standard deviation across
 checkpoints.
-
 
 I   Ablation Study: Neural Reward Model
 The neural reward model teacher is SoulX-Duplug [Yan et al., 2026b], denoted fϕ . This method does
@@ -1376,7 +1297,6 @@ DPO-style variant, the highest- and lowest-reward continuations within each samp
 used as the preferred and dispreferred pair. Table 12 reports the resulting dynamics metrics on Fisher,
 Seamless, and FDB-v3.
 
-
                                                                 23
 Table 11: Comparison with SFT controls and reward calculation ablation. SFT Baseline and SFT
 Dynamics are non-RL controls without reward optimization. NRM and FCDR use the same dynamics-
@@ -1414,7 +1334,6 @@ Onset MAE is reported in seconds. The best result in each column is bolded.
     FDB-v3     DPO                 –             –             –        –        –       4.0          93.3
                GRPO                –             –             –        –        –       5.0         100.0
 
-
 The results show that GRPO outperforms the DPO-style objective on most window-level dynamics
 metrics, especially yield rate and backchannel behavior. This suggests that reducing each window to
 only the highest- and lowest-reward continuations discards useful ranking information. In contrast,
@@ -1437,34 +1356,18 @@ like voice dynamics (e.g., natural backchanneling and interruption) could be mis
 practices like realistic vishing (voice phishing). Future deployments should consider appropriate
 safeguards, such as watermarking or identity disclosure, to mitigate these risks.
 
-
-
-
                                                          24
                                         (a) SFT Baseline
 
-
-
-
      Probability
-
 
                                          (b) DuplexPO
 
-
-
-
      Probability
-
-
 
                                               Time (s)
 
 Figure 8: Example token-level conversational pattern. Compared with the SFT baseline, DuplexPO
 maintains and releases <BOS>/<EOS> impulses around user speech instead of staying near PAD.
 
-
-
-
                                               25
-

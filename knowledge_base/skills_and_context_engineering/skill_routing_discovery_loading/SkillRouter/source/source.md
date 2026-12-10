@@ -14,8 +14,6 @@ Topic: skills_and_context_engineering
                                              zhengyanzhao.zyz, zhangzhentao.zzt, mc524716, yuyuanqiang.yyq, zhujihuai.zjh, wy517954,
                                              xutianze.xtz, baohua.dbh, linran.lr09, wentong, ruohai@alibaba-inc.com
 
-
-
                                                                                              Abstract
 
                                                      Reusable skills let LLM agents package task-specific procedures, tool af-
@@ -25,9 +23,6 @@ Topic: skills_and_context_engineering
                                                      a user task, the system must identify relevant skills before downstream
                                                      planning or execution. Existing agent stacks often rely on progressive dis-
                                                      closure, exposing only skill names and descriptions while hiding the full
-
-
-
 
 arXiv:2603.22455v5 [cs.LG] 20 Jul 2026
                                                      implementation body. We examine this design choice on a SkillsBench-
@@ -49,7 +44,6 @@ arXiv:2603.22455v5 [cs.LG] 20 Jul 2026
                                                      study across four coding agents, routing gains transfer to improved task
                                                      success, with larger gains for more capable agents.
 
-
                                          1      Introduction
 
                                          Skills have emerged as a practical abstraction for extending LLM agents with reusable
@@ -68,8 +62,6 @@ arXiv:2603.22455v5 [cs.LG] 20 Jul 2026
                                          Current agent frameworks implicitly treat metadata as sufficient for selection, yet this as-
                                          sumption has not been tested under open-registry scale and overlap. Existing benchmarks
                                               ∗ Corresponding author.
-
-
 
                                                                                                    1
 such as SkillsBench (Li et al., 2026b), ToolBench (Qin et al., 2023), and MetaTool (Huang
@@ -119,7 +111,6 @@ Our contributions are threefold:
    the natural pool across four coding agents, and we characterize the compact pipeline’s
    efficiency–accuracy tradeoff on a real-pool GPU serving benchmark.
 
-
 2   Problem definition and benchmark
 
 Task and metrics. We study skill routing: given a task query q and a large skill pool
@@ -129,7 +120,6 @@ routing system can inspect all skill fields, while the downstream agent initiall
 metadata. We report Hit@1 as the primary top-1 routing metric, together with MRR@10,
 Recall@K (K ∈ {10, 20, 50}; average fraction of ground-truth skills recovered), and FC@10
 (fraction of queries whose full ground-truth skill set appears in the top 10). For multi-skill
-
 
                                                   2
 Type                Name                       Description
@@ -142,7 +132,6 @@ Hard distractor     video-subtitle-sync        Synchronize subtitle timing to vi
 
 Table 1: Illustrative benchmark example. Hard distractors remain topically plausible but
 fail the required function.
-
 
 queries, Hit@1 is defined mechanically as whether any required skill is ranked first. We
 therefore report Recall@K and FC@10 to characterize shortlist and full-set coverage more
@@ -190,7 +179,6 @@ Rank-8B from 68.0% to 24.0%. This collapse is therefore not tied to a single mod
 across encoder-only retrieval and reranking, removing the body removes a critical routing
 signal and sharply degrades top-rank performance.
 
-
                                                3
                    (a) Body Removal on the Main Benchmark
                             Name+Desc only      Full skill text                          (b) Length-Controlled Attention Summary
@@ -213,7 +201,6 @@ and 44.0pp for Qwen3-Emb-8B × Qwen3-Rank-8B. Right: A length-controlled diagnos
 the body occupies 96.5% of skill tokens, yet the 3.0%-token name field peaks at 26.3%
 attention in layer 19 before the final layer returns to 98.1% body attention.
 
-
                          System                              Raw nd Oracle nd All-field
                          SkillRouter-1.2B pipeline                    .273             .527            .740
                          Qwen3 0.6B × 0.6B                            .267             .567            .640
@@ -226,7 +213,6 @@ Table 2: Stronger metadata controls on the main benchmark (Hit@1, Easy/Hard aver
 Oracle nd is a query-blind, body-informed replacement; Appendix E gives its exact con-
 struction. The fine-tuned encoders are trained separately on the same 37,979 pairs; .320
 applies the GT-only Oracle replacement to the nd-trained encoder.
-
 
 Body-distilled metadata recovers part, but not all, of the gap. Table 2 tests a stronger
 counter-hypothesis than naturally written descriptions. For each GT skill, GPT-5.4-mini
@@ -254,12 +240,10 @@ layer 19 before the final layer returns to 98.1% body attention. Final-layer bod
 exceeds body token share on 69/75 queries and is uncorrelated with absolute body length
 (r = 0.04). Separately, the nd→all-field gap remains 26.9, 50.0, 39.5, and 31.8pp across
 
-
                                                                   4
 Figure 2: S KILL R OUTER pipeline. A bi-encoder retrieves top-20 candidates from the ∼80K
 pool; a cross-encoder reranks them. Both stages use name, description, and body content,
 motivated by Section 3.
-
 
 increasing ground-truth description-length quartiles, including descriptions longer than 35
 words. These are diagnostic rather than causal results, but they argue against a pure length
@@ -270,7 +254,6 @@ analyses.
 Implication. Raw community metadata omits discriminative body information. A router
 can read it directly or partially compile it into richer metadata; direct all-field routing is
 strongest here. This motivates S KILL R OUTER in the next section.
-
 
 4   SkillRouter: a compact body-aware routing recipe
 
@@ -295,7 +278,6 @@ sampling to ensure category diversity. For each sampled skill, GPT-4o-mini gener
 realistic task description from its metadata and body while being instructed not to reveal
 the skill name, so generated queries reflect functional need rather than lexical identity.
 Benchmark-labeled skills are excluded from training supervision, ensuring the encoder
-
 
                                               5
 learns transferable routing patterns rather than memorizing benchmark skills. We optimize
@@ -346,7 +328,6 @@ the alternatives on both tiers while retaining sufficient candidate coverage. Ex
 templates and training settings appear in Appendix G, and Appendix H reports the top-K
 ablation.
 
-
 5     Experiments
 
 5.1   Setup
@@ -356,7 +337,6 @@ skill pool, evaluated on both Easy and Hard tiers and averaged unless otherwise 
 assess generalization beyond this core benchmark, we report results on a supplementary
 benchmark in Section 5.4. Our primary metric is Hit@1, with MRR@10 as a secondary
 ranking metric. For multi-skill queries, we additionally report Recall@K and FC@10 as
-
 
                                                6
   Model                     Params    E-Hit@1       H-Hit@1   A-Hit@1    A-MRR@10      A-R@20
@@ -373,7 +353,6 @@ Table 3: Encoder-only retrieval results on the 80K skill-routing benchmark. The 
 encoder (highlighted) outperforms the 13× larger base encoder, showing that task-specific
 training compensates for scale in this setting. E/H/A denote Easy/Hard/Average. R@20
 reflects candidate coverage for downstream reranking.
-
 
 coverage metrics: R@10 serves as the main shortlist-coverage metric, while FC@10 provides
 a stricter full-coverage view. All models in the main results use all-field skill inputs; metadata
@@ -416,7 +395,6 @@ average R@20, exceeding Qwen3-Emb-8B at 72.6%. This matters because reranking ca
 only help when the correct skill enters the candidate set. The encoder improvements are
 therefore not just better top-1 ranking, but also better coverage for the second stage.
 
-
                                                 7
 Encoder            Reranker             E-Hit@1      H-Hit@1     A-Hit@1     A-MRR@10      A-R@10
 Qwen3-Emb-0.6B     Qwen3-Rank-0.6B        .653        .627         .640           .684       .604
@@ -439,7 +417,6 @@ ing the 16B base pipeline at 13× fewer parameters. E/H/A denote Easy/Hard/Avera
 Table 5: Single- vs. multi-skill calibration for two base pipelines and our primary 1.2B
 pipeline. Hit@1 reflects top-1 routing, R@10 reflects shortlist coverage, and FC@10 reflects
 strict full coverage for multi-skill queries.
-
 
 The compact pipeline matches or exceeds the strongest base system at 13× fewer parame-
 ters. Table 4 shows that our primary 1.2B pipeline, SR-Emb-0.6B × SR-Rank-0.6B, reaches
@@ -476,7 +453,6 @@ reranking: the pointwise variant collapses to 43.3% Hit@1 while the listwise mod
 74.0%. Table 5 complements these ablations with single- and multi-skill coverage. Appendix
 Table 23 provides the full multi-metric loss comparison.
 
-
                                                  8
  Component                           Variant                          Hit@1    MRR@10       R@10
  Encoder training
@@ -505,7 +481,6 @@ pool. The compact 1.2B tuned pipeline (highlighted) reaches the highest Hit@1 am
 non-scaling configurations, while gray rows show 8B-component scaling variants. Bold and
 underlined values denote the best and second-best non-scaling results. Checkpoints are
 transferred without re-tuning.
-
 
 5.4   Supplementary benchmark validation
 
@@ -537,7 +512,6 @@ Sonnet/Opus 4.6 show an average +3.22pp gain, while glm-5 and Kimi-K2.5 show +0.
 consistent with a ceiling on routing utility for agents that cannot fully exploit correctly
 routed skills. Appendix M reports per-agent results and representative execution cases.
 
-
                                                 9
                                                                   Single     Multi     Overall
     Skill Condition    Router / Source                   Top-K
@@ -553,13 +527,11 @@ Table 8: End-to-end agent evaluation on the 75-task core set using skills from t
 pool (without Hard-tier distractors). Results average over 3 trials × 4 coding agents. Gold
 skills are oracle upper bounds.
 
-
 5.6     Serving efficiency
 
 On a real-pool GPU serving benchmark over 80 timed queries (274–5109 characters), the
 1.2B S KILL R OUTER pipeline serves the online query path at 495.8 ms median latency—5.8×
 faster than the 16B base pipeline while using 15.8% less GPU memory (Appendix I).
-
 
 6     Related work
 
@@ -582,7 +554,6 @@ long, overlapping, multi-field instructions in open community registries and qua
 access, false-negative contamination, and listwise competition. Unlike SkillsBench (Li et al.,
 2026b), which evaluates using a provided skill, we retrieve it from roughly 80K candidates.
 
-
 7     Conclusion
 
 At realistic registry scale, raw metadata omits critical body-resident routing signal: on our
@@ -599,7 +570,6 @@ an open question.
 Limitations. The 75-query core is small; LLM-generated SkillBench-Supp is a transfer
 check, not broader human validation. Downstream results cover four agents under one
 budget without significance testing; FC@10 and top-10 success are distinct metrics.
-
 
                                                10
 References
@@ -651,7 +621,6 @@ Majiayu000.    Claude Skill Registry Core.         https://github.com/majiayu000
  claude-skill-registry-core, 2026. GitHub repository; accessed March 30, 2026.
 Rodrigo Nogueira and Kyunghyun Cho. Passage re-ranking with bert. arXiv preprint
   arXiv:1901.04085, 2019.
-
 
                                                11
 OpenAI. Gpt-4o mini model. https://platform.openai.com/docs/models/gpt-4o-mini,
@@ -717,7 +686,6 @@ Lifan Yuan, Yangyi Chen, Xingyao Wang, Yi R. Fung, Hao Peng, and Heng Ji. Craft:
   Customizing llms by creating and retrieving from specialized toolsets. In Proceedings of
   ICLR, 2024.
 
-
                                            12
 Z.AI.    Chat completion - overview.             https://docs.z.ai/api-reference/llm/
   chat-completion, 2026.
@@ -728,9 +696,6 @@ Yanzhao Zhang, Mingxin Li, Dingkun Long, Xin Zhang, Huan Lin, Baosong Yang, Peng
 Yuanhang Zheng, Peng Li, Wei Liu, Yang Liu, Jian Luan, and Bin Wang. Toolrerank:
   Adaptive and hierarchy-aware reranking for tool retrieval. In Proceedings of LREC-COLING,
   pp. 16263–16273, 2024.
-
-
-
 
                                             13
                           Statistic                          Value
@@ -743,7 +708,6 @@ Yuanhang Zheng, Peng Li, Wei Liu, Yang Liu, Jian Luan, and Bin Wang. Toolrerank:
 
 Table 9: Metadata audit for the 78,361-skill Easy pool. Descriptions are usually present, but
 they are far more compressed than bodies.
-
 
 A    Evaluation details
 
@@ -791,7 +755,6 @@ model comparisons underlying the body-access study in Section 3. All numbers use
 same benchmark pool and the same 75 core queries as the main text. Easy and Hard are the
 two evaluation tiers reported in the main paper.
 
-
                                                14
          Dimension                      Value
          Application domains            55 (8 super-categories)
@@ -817,7 +780,6 @@ two evaluation tiers reported in the main paper.
 Table 11: Detailed nd/all-field Hit@1 on the same benchmark pool and 75 core queries
 used in the main text. The rows provide the per-tier values underlying the representative
 comparisons in Figure 1.
-
 
 B    Benchmark data
 
@@ -849,7 +811,6 @@ model input. Let pi denote the last input position, whose hidden state is used t
 next token and thus the yes/no decision. At each layer ℓ, we average attention from pi over
 heads and sum the resulting mass over the tokens in each field. We then normalize within
 
-
                                                 15
 System: You are a skill document writer for a coding agent platform. You produce
 SKILL.md-style documents that are plausible but address a DIFFERENT problem than
@@ -867,7 +828,6 @@ For EACH distractor, output a JSON object with fields:
 distractor type, name, description, body (400–1200 words).
 
           Table 12: Distractor skill generation prompt for the Hard evaluation tier.
-
 
 the three skill fields:
                                                ∑t∈Ti, f Āi,ℓ ( pi , t)
@@ -897,9 +857,6 @@ against the per-query baseline bi,body .
 Table 13: Raw attention distribution across skill fields by layer group and key individual
 layers (SR-Rank-0.6B, 28 layers × 16 heads, 75 queries).
 
-
-
-
                                                     16
                                               Field             Token Share             Overall Attn.                 Layer 19                                    Layer 27
                                               Name                    3.0%                      7.3%                       26.3%                                      1.5%
@@ -912,20 +869,15 @@ layers (SR-Rank-0.6B, 28 layers × 16 heads, 75 queries).
  fields. If attention were explained mainly by field length, per-layer attention would remain
  close to field token share.
 
-
                                                   (a) Attention Deviates From Length Baselines                                                                (b) Query-Level Final-Layer Check
                   100%                                                                                                                              100%
                              Dashed lines = field token share                                                                                              69/75 above baseline
                                                                                          Final layer body                                                  corr(body length, final attn) = 0.04
                                                                                          98.1% vs 96.5% token share                                 98%
 
-
-
-
                                                                                                                        Final-Layer Body Attention
                   80%
                                                                                                                                                     96%
-
 
 Attention Share
                   60%               Body attention
@@ -949,7 +901,6 @@ Attention Share
  against each query’s body-token baseline. Most points lie above the diagonal, meaning the
  final layer attends to body more than a pure length-based baseline would predict.
 
-
   Why this is not just “more text.” Figure 3 extends the compact summary in Figure 1 with
   the complete layer-wise trajectory and query-level comparison. Final-layer body attention
   exceeds the body’s token share on 69 of 75 queries and is effectively uncorrelated with
@@ -969,9 +920,6 @@ Attention Share
  pattern argues against explaining the observed gap solely through description length within
  the natural metadata distribution.
 
-
-
-
                                                                                                    17
               Quartile         N    All-field Hit@1    ND Hit@1     Gap (pp)
               Q1 (≤19w)        26        53.8%           26.9%        +26.9
@@ -982,7 +930,6 @@ Attention Share
 
 Table 15: nd versus all-field Hit@1 stratified by GT-description word count. The gap remains
 large in every quartile, including Q4 where descriptions are longest.
-
 
 E   Oracle-ND construction and supplementary results
 
@@ -1024,9 +971,6 @@ all-field value for that encoder and is not directly comparable to the pipeline 
 SkillBench-Supp Oracle-ND results. Table 16 reports the complete rebuttal result on the
 256-query SkillBench-Supp benchmark.
 
-
-
-
                                              18
       System                Stage      Raw nd    Oracle-ND   All-field   All-field − Oracle
                             Encoder     37.5         41.8      48.8            +7.0
@@ -1042,7 +986,6 @@ SkillBench-Supp Oracle-ND results. Table 16 reports the complete rebuttal result
 Table 16: SkillBench-Supp Oracle-ND results (Hit@1, %). Oracle-ND recovers part of the
 raw-metadata deficit, while all-field routing retains a 5.1–12.1pp pipeline advantage and a
 7.0–11.3pp encoder advantage.
-
 
 F     Training data construction
 
@@ -1073,7 +1016,6 @@ Output ONLY the task description.
 Table 17: Query generation prompt template (simplified). The LLM receives the skill’s
 metadata and produces a realistic task description without mentioning the skill name.
 
-
 F.2   Hard negative mining
 
 Effective contrastive learning requires informative negatives that are challenging but not
@@ -1086,8 +1028,6 @@ query from four complementary sources:
 • Lexical negatives (3 per query): BM25 scoring over skill text (name + description + body)
   on the same top-50 candidate set, capturing term-overlap confounders that semantic
   search may miss.
-
-
 
                                                 19
 • Taxonomy negatives (2 per query): randomly sampled from the same category as the
@@ -1143,8 +1083,6 @@ convention (Zhang et al., 2025):
          relevant and useful for completing the task
          <Query>: <query text>
          <Document>: <name> | <description> | <body>
-
-
 
                                              20
 Before prompt construction, description is truncated to 500 characters and body to 2,000
@@ -1209,7 +1147,6 @@ For the main benchmark operating point, we ablate the number of candidates (K �
 {10, 20, 50}) passed from the encoder to the reranker. Table 19 reports Hit@1 for three
 rerankers across both tiers. Figure 4 shows Recall@K candidate coverage for three encoder
 
-
                                                    21
     Setting          SR-Emb-0.6B                              SR-Rank-0.6B
     Objective        In-batch InfoNCE (τ =0.05)               Listwise CE (τ =1.0)
@@ -1236,7 +1173,6 @@ Table 19: Hit@1 as a function of top-K candidates for reranking on the main benc
 Encoder = SR-Emb-0.6B. Across the reported Easy/Hard comparisons, K =20 consistently
 matches or exceeds the alternatives.
 
-
 retrievers, with star markers at K =20 indicating the corresponding end-to-end pipeline
 Hit@1.
 Taken together, Table 19 and Figure 4 motivate our choice of K =20 for the main benchmark
@@ -1262,9 +1198,6 @@ Table 20: Real-pool GPU serving benchmark on 80 timed queries (274–5109 chars)
 only rows are encoder-bound; pipeline rows are rerank-forward-bound. GPU-sec / 1K is a
 benchmark compute-footprint measure rather than a dollar-cost estimate.
 
-
-
-
                                                  22
                                        (a) Easy                                                        (b) Hard
            0.85                                                                   Qwen3-0.6B base
@@ -1288,7 +1221,6 @@ The star marker at K =20 indicates the primary SR-Emb-0.6B × SR-Rank-0.6B pipel
 end-to-end Hit@1 at the main operating point, and is shown only as a reference against the
 Recall@K curves.
 
-
 J           Extended main-text tables
 
 Table 21 provides the full encoder retrieval grid by tier and in aggregate, while Table 22
@@ -1308,12 +1240,8 @@ Qwen3-Emb-8B               Decoder 8B              .653      .736   .627       .
 SR-Emb-0.6B                Decoder 0.6B            .667      .762   .640       .745        .653        .723       .688     .754   .814
 SR-Emb-8B                  Decoder 8B              .693      .785   .667       .769        .680        .731       .692     .777   .851
 
-
 Table 21: Full encoder retrieval results on the 80K skill pool. All models use all-field skill
 input. E/H/A denote Easy/Hard/Average.
-
-
-
 
                                                                     23
 Encoder               Reranker                 E-Hit@1       H-Hit@1       A-Hit@1       A-MRR@10       A-R@10
@@ -1347,7 +1275,6 @@ Table 22: Full encoder×reranker results (top-20 candidates). Group headings ind
 input format, so the separate rank-input column is omitted. LLM judges only provide a
 top-1 choice, so only Hit@1 is reported for those rows.
 
-
                                         Easy                        Hard                      Average
 Reranker                Loss    Hit@1        MRR@10      Hit@1         MRR@10         Hit@1   MRR@10     FC@10
 SR-Rank-0.6B (LW)       LW       .760          .809          .720       .773          .740      .791      .520
@@ -1358,9 +1285,6 @@ Encoder-only (no reranking)      .667          .735          .640       .710    
 
 Table 23: Full reranker-loss ablation. Encoder = SR-Emb-0.6B, top-20 candidates. LW =
 listwise cross-entropy; PW = pointwise binary cross-entropy; base = untuned.
-
-
-
 
                                                         24
 K    Additional pipeline diagnostics
@@ -1376,7 +1300,6 @@ listwise cross-entropy; PW = pointwise binary cross-entropy; base = untuned.
 
 Table 24: Per-query Hit@1 decomposition: SR-Emb-0.6B encoder-only vs. the full SR-Emb-
 0.6B × SR-Rank-0.6B pipeline.
-
 
 Reranker contribution decomposition. Table 24 shows that, across 150 Easy+Hard evalu-
 ations, the reranker fixes 19 cases (12.7%) where the encoder misses rank 1 but still retrieves
@@ -1418,7 +1341,6 @@ multi-format skill and promotes it to rank 1.
 Case 4: Pointwise loss degradation (api-documentation). Query: Generate REST API
 documentation from OpenAPI spec with interactive examples.
 GT Skill: openapi-doc-generator (Swagger/OpenAPI documentation tool).
-
 
                                                25
 Analysis: SR-Emb-0.6B correctly retrieves GT at rank 1. However, SR-Rank-0.6B (PW)
@@ -1479,7 +1401,6 @@ baseline top-1 retrieves video-explorer (matching the surface keyword “video�
 S KILL R OUTER retrieves speech-to-text (matching the required function: transcription).
 Result: Baseline top-1 scores 0/12; S KILL R OUTER top-1 scores 9/12 (glm-5 3/3, Kimi-K2.5
 
-
                                              26
 Model               Skill Condition    Router / Source       Top-K   Single   Multi   Overall
                     No skills          None                    –     12.50     9.15    10.22
@@ -1515,7 +1436,6 @@ Table 25: Direct end-to-end agent success rates (%) by model and skill condition
 task is evaluated three times per condition. Retrieved skills use the natural pool, i.e., the
 non-synthetic benchmark pool without Hard-tier distractors.
 
-
 2/3, Opus 3/3, Sonnet 1/3). The baseline retriever matches on the task’s surface topic
 (video) rather than its functional requirement (audio transcription), a failure mode that the
 trained router avoids.
@@ -1542,8 +1462,6 @@ Section 5.4.
 N.1     GT skill sources
 
 The 100 GT skills are drawn from three independent sources to ensure breadth:
-
-
 
                                               27
 • OpenClaw official repository (51 skills): Built-in skills from the official OpenClaw
@@ -1602,8 +1520,6 @@ Scenario sub-style (82 queries, 80–250 words): Detailed task descriptions with
         Output ONLY the user query. No preamble, no explanation.
 
 Developer sub-style (86 queries, 40–120 words): Concise, natural requests.
-
-
 
                                               28
         Given this skill specification, write a concise user query from someone
@@ -1666,7 +1582,6 @@ Several design choices ensure that SkillBench-Supp provides a credible, unbiased
    pool entries are identified and removed via BM25 + LLM-based equivalence judgment,
    preventing false-negative contamination in evaluation metrics.
 
-
                                             29
 4. GT-skill isolation: The 30 pool-selected GT skills are explicitly excluded from the training
    GT skill set, so the supplementary benchmark does not reuse training positive skills from
@@ -1689,7 +1604,6 @@ complementing the pipeline comparison in Table 7.
 
 Table 26: SkillBench-Supp encoder-only results (77K pool, 256 single-label queries). The
 corresponding retrieve-and-rerank comparison appears in Table 7.
-
 
 N.6    Difficulty breakdown
 
@@ -1716,9 +1630,6 @@ SR-Emb-8B × SR-Rank-8B                 .786      .851     .881    .923     .929
 Table 27: SkillBench-Supp: Results on Descriptive queries (168; 77K pool). R@50 is only
 defined for encoder-only retrieval, so pipeline rows are marked with ‘–’.
 
-
-
-
                                                 30
 System                               H@1     H@3    H@5    H@10   H@20     R@50   MRR@10
 Encoder-only retrieval
@@ -1738,8 +1649,4 @@ SR-Emb-8B × SR-Rank-8B                .625   .784   .818   .841    .875     –
 Table 28: SkillBench-Supp: Results on Indirect queries (88; 77K pool). R@50 is only defined
 for encoder-only retrieval, so pipeline rows are marked with ‘–’.
 
-
-
-
                                              31
-

@@ -178,7 +178,6 @@ For more synthesized audios, please refer to [PaddleSpeech Text-to-Speech sample
 
 </div>
 
-
 ### Features
 
 Via the easy-to-use, efficient, flexible and scalable implementation, our vision is to empower both industrial application and academic research, including training, inference & testing modules, and deployment process. To be more specific, this toolkit features at:
@@ -260,14 +259,12 @@ HERE = Path(os.path.abspath(os.path.dirname(__file__)))
 VERSION = '0.0.0'
 COMMITID = 'none'
 
-
 def determine_python_version():
     """
     Determine the current python version. The function return a string such as '3.7'.
     """
     python_version = f"{sys.version_info.major}.{sys.version_info.minor}"
     return python_version
-
 
 def determine_opencc_version():
     # get gcc version
@@ -287,7 +284,6 @@ def determine_opencc_version():
             return "opencc==1.1.6"  # GCC<9 need opencc==1.1.6
     return "opencc"  # default
 
-
 def determine_scipy_version():
     # get python version
     python_version = determine_python_version()
@@ -297,7 +293,6 @@ def determine_scipy_version():
         return "scipy>=1.4.0, <=1.12.0"  # Python3.8 need scipy>=1.4.0, <=1.12.0
     return "scipy"  # default
 
-
 def determine_matplotlib_version():
     # get python version
     python_version = determine_python_version()
@@ -306,7 +301,6 @@ def determine_matplotlib_version():
     if python_version == "3.8" or python_version == "3.9":
         return "matplotlib<=3.8.4"  # Python3.8/9 need matplotlib<=3.8.4
     return "matplotlib"  # default
-
 
 base = [
     "braceexpand",
@@ -381,7 +375,6 @@ requirements = {
     ]
 }
 
-
 def check_call(cmd: str, shell=False, executable=None):
     try:
         sp.check_call(
@@ -395,7 +388,6 @@ def check_call(cmd: str, shell=False, executable=None):
             file=sys.stderr)
         raise e
 
-
 def check_output(cmd: str, shell=False):
     try:
         out_bytes = sp.check_output(cmd.split())
@@ -408,7 +400,6 @@ def check_output(cmd: str, shell=False):
             file=sys.stderr)
     return out_bytes.strip().decode('utf8')
 
-
 @contextlib.contextmanager
 def pushd(new_dir):
     old_dir = os.getcwd()
@@ -418,21 +409,17 @@ def pushd(new_dir):
     os.chdir(old_dir)
     print(old_dir)
 
-
 def read(*names, **kwargs):
     with io.open(
             os.path.join(os.path.dirname(__file__), *names),
             encoding=kwargs.get("encoding", "utf8")) as fp:
         return fp.read()
 
-
 def _remove(files: str):
     for f in files:
         f.unlink()
 
-
 ################################# Install ##################################
-
 
 def _post_install(install_lib_dir):
     # tools/make
@@ -448,18 +435,15 @@ def _post_install(install_lib_dir):
         check_call("bash -e setup.sh")
     print("ctcdecoder install.")
 
-
 class DevelopCommand(develop):
     def run(self):
         develop.run(self)
         # must after develop.run, or pkg install by shell will not see
         self.execute(_post_install, (self.install_lib, ), msg="Post Install...")
 
-
 class InstallCommand(install):
     def run(self):
         install.run(self)
-
 
 class TestCommand(test):
     def finalize_options(self):
@@ -471,7 +455,6 @@ class TestCommand(test):
         # Run nose ensuring that argv simulates running nosetests directly
         import nose
         nose.run_exit(argv=['nosetests', '-w', 'tests'])
-
 
 # cmd: python setup.py upload
 class UploadCommand(Command):
@@ -496,7 +479,6 @@ class UploadCommand(Command):
         sp.check_call(["twine", "upload", "dist/*"])
         sys.exit()
 
-
 ################################# Version ##################################
 def write_version_py(filename='paddlespeech/__init__.py'):
     import paddlespeech
@@ -516,7 +498,6 @@ def write_version_py(filename='paddlespeech/__init__.py'):
 
     print(f"{inspect.currentframe().f_code.co_name} done")
 
-
 def remove_version_py(filename='paddlespeech/__init__.py'):
     with open(filename, "r") as f:
         lines = f.readlines()
@@ -526,7 +507,6 @@ def remove_version_py(filename='paddlespeech/__init__.py'):
                 continue
             f.write(line)
     print(f"{inspect.currentframe().f_code.co_name} done")
-
 
 @contextlib.contextmanager
 def version_info():
@@ -586,4 +566,3 @@ index-url=https://pypi.tuna.tsinghua.edu.cn/simple
 - third_party/ (dir, 40 files, ~3703 lines)
 - tools/ (dir, 27 files, ~1347 lines)
 - utils/ (dir, 75 files, ~11266 lines)
-

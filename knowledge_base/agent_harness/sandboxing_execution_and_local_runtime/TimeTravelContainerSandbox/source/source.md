@@ -11,12 +11,8 @@ Research-Target: TimeTravelContainer: live forking sandbox for stateful agent ex
                                                                                            NVIDIA Corporation
                                                                       {zizhengg,yanqingz,cunxiy,bkhailany}@nvidia.com
 
-
                                             Abstract—LLM agents that drive stateful tools (e.g., interac-    and quality, the sandbox that hosts the tool session must
                                          tive shells, design environments, simulation engines) frequently    support instant cloning, cheap branching, and transparent
-
-
-
 
 arXiv:2611.32255v1 [cs.OS] 24 Nov 2026
                                          need to clone, backtrack, and parallelize live sessions to          isolation.
@@ -120,8 +116,6 @@ requires a file-based checkpoint and relaunching the tool             complex ap
 from scratch, the agent either explores fewer alternatives or         ing thread, leaving all other threads terminated in the child;
 pays a large wall-clock and memory penalty. This bottleneck           it does not preserve process IDs, parent–child relationships,
 
-
-
                                                                   2
  TABLE I: Comparison of agent execution environments.                    instance (the daemon) and page pool but each owns an
     Platform                Live fork In-mem Unmodified Unprivi-         independent kernel object graph with its own process tree,
@@ -184,12 +178,9 @@ against existing platforms.                                              TTC int
 (TTC). A sandbox family groups all clones of one container               retirement cost is thus a one-time event per diverged page,
 into Git-like branches. The branches share a single platform             and the steady-state memory overhead is proportional only
 
-
-
                                                                      3
                                                                                                      node 1       node 2
                                                         fork                                 remote fork
-
 
            Branch A (src)                           Branch B                     Branch C                                       Branch D
                     running                            paused                      running                                        running
@@ -221,7 +212,6 @@ independent kernel (processes, VFS, network). Pages marked S are shared via CoW;
 branch-private. Operations shown: fork (instantaneous in-memory clone), pause (CPU release, memory resident), dehydrate
 (private pages to disk), and remote fork (cross-node clone with on-demand page fetch).
 
-
 to the pages that actually differ between branches, not to the                    D. Resource Management for Idle Branches
 total resident size.
                                                                                      Container branches frequently become idle. A subagent
@@ -251,8 +241,6 @@ host filesystem reflinks where available, or whole-file copy                    
 otherwise) and redirects subsequent accesses to the local                            Second, dehydration preserves CoW relationships. Only
 copy. This requires no FUSE module or kernel filesystem                           pages that are private to the dehydrated branch, i.e. pages
 driver, because TTC already mediates all guest I/O.                               that have already diverged from other live branches, are
-
-
 
                                                                             4
 saved. Shared pages remain in the page pool, referenced              memory image and fetches pages on demand: each 1 MiB
@@ -317,9 +305,6 @@ without interrupting the running processes. The target node            1 https:/
 
 starts the new branch immediately with an initially empty              2 https://github.com/ASU-VDA-Lab/EvoDRC
 
-
-
-
                                                                  5
                 TABLE II: Benchmark designs.                           TABLE IV: MAGE/Innovus: total resident memory (GB)
     Flow           Design          Tech.       Cells        Nets       across concurrent branches. “Saved” is the fraction of mem-
@@ -382,8 +367,6 @@ data) remains shared. With 6 branches the savings are more             designs h
 pronounced: 70% at fork time, and 56% after divergence.                relaunching extremely expensive; TTC’s live fork bypasses
 The same trend holds on the larger BlackParrot design, where           this cost entirely. The 10-call speedups (9.7× and 9.4×) are
 6 branches would require 62.4 GB under checkpoint/restore              lower in ratio because they include the one-time initialization
-
-
 
                                                                    6
 TABLE V: EvoDRC/KLayout: end-to-end tool-call runtime                here: large read-mostly memory footprints, expensive tool
@@ -472,9 +455,6 @@ immediate feedback.                                                   [1] J. Yan
    Generalizability beyond EDA. While our evaluation uses                 tomated software engineering,” in Advances in Neural Information
 EDA tools, the properties that make live forking effective                Processing Systems (NeurIPS), 2024.
 
-
-
-
                                                                  7
  [2] X. Wang, B. Li, Y. Song, F. F. Xu, X. Tang, M. Zhuge, J. Pan, Y. Song,       [25] C.-C. Chang, C.-T. Ho, Y. Li, Y. Chen, and H. Ren, “DRC-Coder:
      B. Li, J. Singh, H. H. Tran, F. Li, R. Ma, M. Zheng, B. Qian, Y. Shao,            Automated DRC checker code generation using LLM autonomous
@@ -547,8 +527,4 @@ EDA tools, the properties that make live forking effective                Proces
      one goal: LLM-based multi-agent collaboration system for electronic
      design automation,” arXiv preprint arXiv:2502.10857, 2025.
 
-
-
-
                                                                               8
-

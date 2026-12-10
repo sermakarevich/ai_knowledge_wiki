@@ -14,9 +14,6 @@ Tool: pdftotext
                                             rewards (RLVR), but its heavy memory use, and hence high cost, is an important bottleneck for
                                             RLVR research and a major expense in training frontier models. We introduce PocketRL, a low-
 
-
-
-
 arXiv:2611.37942v1 [cs.LG] 27 Nov 2026
                                             cost, memory-efficient RLVR code base that trains a 7B model on a single RTX 5090 and a 27B
                                             model on only four, without CPU offloading. PocketRL combines two ideas. First, we project each
@@ -34,16 +31,10 @@ arXiv:2611.37942v1 [cs.LG] 27 Nov 2026
                                             Correspondence: info@dualverse.ai
                                             Code: https://github.com/dualverse-ai/pocketrl
 
-
-
-
                                                                           90                                                                            ExGRPO
                                                                                PocketRL                                                                  8xH100
                                                                           85    1x5090                                                                    $944
                                                                                  $4.71
-
-
-
 
                                                   MATH-500 accuracy (%)
                                                                           80                                                                  SimpleRL-Zoo
@@ -65,19 +56,14 @@ arXiv:2611.37942v1 [cs.LG] 27 Nov 2026
                                                                                 $5        $10              $30               $100          $300          $1,000
                                                                                                                     Training cost (USD)
 
-
                                          Figure 1: Training cost against accuracy of released 7B models. MATH-500 accuracy and estimated cost of the
                                          training run for PocketRL-7B and six released models trained from the same base model. The base model
                                          uses greedy decoding (50.0%) because its accuracy is lower with sampling (30.2%). All seven trained models
                                          use avg@8 at temperature 1. Table 3 gives the scores on all six test sets.
 
-
                                               This work extends a human-verified finding made by an rStation agent as part of our Autonomous Research Program. See
                                          Section 6 for a discussion of AI use.
                PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
                    (a) Qwen2.5­Math­1.5B               (b) Qwen2.5­Math­7B               (c) Qwen3.8­27B
  PocketRL (ours)              $1.17 (1×)                     $1.40 (1×)                    $23.59 (4×)
@@ -95,7 +81,6 @@ Figure 2: Cost of 100 RL steps in common RLVR code bases.  Each bar is the cheap
 RTX 5090 and H100 configurations, with GPUs selected according to optimized budget available (GPU
 count in parentheses; Table 2). Each RL step uses the same workload: 16 prompts with eight sampled
 answers each, of up to 3,000 tokens.
-
 
 1   Introduction
 
@@ -132,12 +117,8 @@ We combine all of the above into PocketRL, a low-cost RLVR code base. PocketRL t
 single RTX 5090 and a 27B model on only four. PocketRL saves 47% to 88% of the cost of a training step
 compared with the average cost across other code bases at each model size (Figure 2). PocketRL-7B achieves
 
-
                                                                 2
                      PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
     (a)                                                               (b)
 
@@ -159,7 +140,6 @@ compared with the average cost across other code bases at each model size (Figur
 Figure 3: Overview of PocketRL. (a) ActGRA projects each layer’s gradient onto a basis Q fitted to its
 activations and lifts the update back into the full weight matrix. (b) Generation and training share the
 16-bit inference weights. Training keeps a rounding remainder for each weight.
-
 
 similar performance to other released 7B models for $4.71, or 8.7% of the training cost of the next-cheapest
 model ($54, Figure 1). Our contributions are as follows.
@@ -199,12 +179,8 @@ usage.
 To reduce memory usage, gradient compression stores the gradient in a lower-dimensional space by projecting
 it along r ≪ k directions. Let Q ∈ Rk×r be the projection basis whose columns are these r orthonormal
 
-
                                                                   3
                PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
 directions. The coordinates of the projected gradient in the span of Q are
                                                 X
@@ -262,12 +238,8 @@ Q that tends to capture those directions. ActGRA can therefore retain most of th
 on average, provided the output gradients give little weight to the activation directions that Q misses.
 Appendix A provides the proofs, and Section 3.3 reports measurements across layers.
 
-
                                                         4
                 PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
 Optimizer and weight update. Given the projected gradient S = GQ ∈ Rd×r , our Adam variant updates the
 moments in the compressed space before applying a full-weight step. For the first moment M , we replace
@@ -324,14 +296,8 @@ We combine ActGRA and this quantized rounding remainder in the PocketRL code bas
 inference share the same weights to save further memory. Together, they lower the persistent memory cost
 of training a 7B model by 84%, from 113 GiB to 18 GiB (Table 1).
 
-
-
-
                                                         5
                PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
                                 Table 1: Memory budget for RLVR on Qwen2.5-Math-7B.
 
@@ -342,7 +308,6 @@ of training a 7B model by 84%, from 113 GiB to 18 GiB (Table 1).
                                Rounding remainder                               -     3.04 GiB
                                Optimizer state                         56.74 GiB      0.61 GiB
                                Total                                     113 GiB        18 GiB
-
 
 3     Experiments
 
@@ -380,7 +345,6 @@ OpenRLHF                1        34.2†    2.1 5.99          1        46.3†  
 LoGRA                   2        69.2     2.8 16.01         2        69.4     9.3   52.30         8    71.9   3.9   102.82
 TRL                     1        41.2     1.8 4.96          1        78.6     4.6   12.94         8    38.8†  6.6   174.09
 
-
 3.2   Performance
 
 We train Qwen2.5-Math-1.5B and Qwen2.5-Math-7B [18] from their public weights, and Qwen3.8-27B [19]
@@ -388,12 +352,8 @@ as a scaling test. We train on 8,552 level 3–5 problems from MATH [20] after e
 problems. We use our PocketRL codebase with Dr. GRPO [3] as the base RL algorithm for all main runs,
 each with three seeds. We compare how gradients are compressed and the respective optimizers, including
 
-
                                                                 6
                  PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
 ActGRA (with the optimizer in Section 2.1), LoGRA (with its proposed RowAdam optimizer), and Dense
 (uncompressed gradients with standard Adam). For LoGRA, we also use the authors’ predicted-KL controller
@@ -443,25 +403,13 @@ master weights (Figure 5c). Removing the four-bit remainder reduces MATH-500 avg
 four-bit remainder, BF16 weights with an eight-bit remainder, and FP32 master weights all perform similarly,
 suggesting that a four-bit remainder is sufficient to compensate for the lost precision.
 
-
-
-
                                                          7
                                                                      PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
 
-
-
-
                                                             (a) Qwen2.5­Math­1.5B on Math500                                                                                 (b) Qwen2.5­Math­1.5B on 6 test sets
-
-
-
 
                                                                                                                                             Six­set mean accuracy (%)
                                                                                                                                                                         35
-
-
-
 
                                MATH­500 accuracy (%)
                                                        72
@@ -479,9 +427,6 @@ suggesting that a four-bit remainder is sufficient to compensate for the lost pr
                                                             (c) Qwen2.5­Math­7B on Math500                                                                                   (d) Qwen2.5­Math­7B on 6 test sets
                                                        85
 
-
-
-
                                MATH­500 accuracy (%)                                                                                        Six­set mean accuracy (%)
                                                                                                                                                                         45
                                                        80
@@ -498,25 +443,15 @@ suggesting that a four-bit remainder is sufficient to compensate for the lost pr
 
                                                                                                                         ActGRA              LoGRA                                   Dense
 
-
 Figure 4: Learning curves. Avg@8 accuracy on (a, c) MATH-500 and (b, d) the mean of all six mathematics
 test sets for Qwen2.5-Math-1.5B (top) and Qwen2.5-Math-7B (bottom). Lines show the mean over three
 seeds; shaded regions show one standard error.
 
-
-
-
                                                        (a) Gradient retention                                               (b) Projection basis                                                                     (c) Weight format
                                                                                                                        75                                                                                       75
 
-
-
-
 Gradient retention ratio (%)
                                                                 Gradient SVD (upper bound)
-
-
-
 
                                                                                                   MATH-500 avg@8 (%)                                                                       MATH-500 avg@8 (%)
                                                                 Activation SVD (reference)
@@ -533,20 +468,13 @@ Gradient retention ratio (%)
                                                        16       32    64 128 256 512                                          100 200 300 400 500                                                                     100   200 300 400           500
                                                                       Rank r                                                      Update step                                                                               Update step
 
-
 Figure 5: Analysis and ablation studies of ActGRA and the quantized rounding remainder on Qwen2.5-Math-1.5B.
 (a) Gradient retention by different gradient compression methods. (b) MATH-500 avg@8 accuracy during
 training with different gradient compression methods. (c) MATH-500 avg@8 accuracy during training with
 different weight formats.
 
-
-
-
                                                                                                                                         8
                 PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
 Table 3: Accuracy on test sets. We report avg@8 accuracy (%) as the mean (standard error) over three
 training seeds at the last step. The Dense, LoGRA and ActGRA rows are trained in PocketRL. We also
@@ -581,14 +509,8 @@ Qwen3.8-27B
 Base model               80.8       25.8       25.4       66.6       41.2       47.4       47.9       –      –      –
 ActGRA             94.3 (0.4) 51.1 (1.9) 44.3 (0.4) 86.4 (1.9) 49.8 (0.7) 62.5 (0.4) 64.7 (0.3)   23.53   31.1    9.1
 
-
-
-
                                                              9
                PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
 4   Related work
 
@@ -641,13 +563,8 @@ References
      in Open Language Models. arXiv preprint arXiv:2402.03300, 2024. URL https://arxiv.org/abs/
      2402.03300.
 
-
-
                                                        10
               PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
  [3] Zichen Liu, Changyu Chen, Wenjun Li, Penghui Qi, Tianyu Pang, Chao Du, Wee Sun Lee, and Min Lin.
      Understanding R1-Zero-Like Training: A Critical Perspective. In Conference on Language Modeling,
@@ -696,13 +613,8 @@ References
      Moral, and Sergio Paniego Blanco. TRL: Transformers Reinforcement Learning. https://github.com/
      huggingface/trl, 2020.
 
-
-
                                                      11
                PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
 [18] An Yang, Beichen Zhang, Binyuan Hui, Bofei Gao, Bowen Yu, Chengpeng Li, Dayiheng Liu, Jianhong
      Tu, Jingren Zhou, Junyang Lin, Keming Lu, Mingfeng Xue, Runji Lin, Tianyu Liu, Xingzhang Ren,
@@ -756,12 +668,8 @@ References
 [30] Yanyi Li, Yimu Zhang, and Cong Fang. PRAC: Principal-random subspace for LLM activation com-
      pression and memory-efficient training. In Proceedings of the 43rd International Conference on Machine
 
-
                                                       12
                PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
       Learning, volume 306, pages 72331–72349, 2026. URL https://proceedings.mlr.press/v306/li26je.
       html.
@@ -789,7 +697,6 @@ References
      Gonzalez, Hao Zhang, and Ion Stoica. Efficient memory management for large language model serving
      with PagedAttention. In ACM Symposium on Operating Systems Principles, 2023.
 
-
 A     Theoretical Analysis
 
 Throughout this appendix, let N denote the total number of tokens in a batch. Stacking the layer activations
@@ -814,12 +721,8 @@ expected projector is again (r/k)Ik .
 Proof of Proposition 2. Let P = QQ⊤ . Because P and Ik − P are complementary orthogonal projectors and
 Q has orthonormal columns, Frobenius orthogonality gives ∥G∥2F = ∥GP ∥2F + ∥G(Ik − P )∥2F = ∥GQ∥2F +
 
-
                                                       13
                PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
 ∥G(Ik − P )∥2F . Writing G(Ik − P ) = Γ⊤ X(Ik − P ) and applying the submultiplicative inequality ∥AB∥F ≤
 ∥A∥op ∥B∥F , we obtain
@@ -851,7 +754,6 @@ Conditioning on Ω1 , the entries of Ω2 remain independent standard normal ra
 
                                        E ∥Σ2 Ω2 Ω†1 ∥2F | Ω1 = ∥Σ2 ∥2F ∥Ω†1 ∥2F .
                                                            
-
 
 Moreover, ∥Ω†1 ∥2F = tr (Ω1 Ω⊤  −1
                                      , where Ω1 Ω⊤
@@ -890,12 +792,8 @@ gradient and that of the full gradient are then proportional to the correspondin
 activations. This explains why ActGRA fits Q to the layer activations: if Q captures 80% of their squared
 norm, it retains 80% of the expected squared gradient norm.
 
-
                                                        14
                PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
 Proof of Proposition 3. By definition, ∥G∥2F ρ(Q) = ∥GQ∥2F , taking the product to be zero when G = 0.
 Conditioning on X and Q, linearity of expectation and trace together with the isotropic second-moment
@@ -920,7 +818,6 @@ Hence, even after a refit, any orthonormal basis for the same fitted subspace gi
 
 B     Pseudocode
 
-
 Algorithm 1   ActGRA update for a linear layer W ∈ Rd×k
  1 Init: BF16 W ∈ Rd×k , M ← 0 ∈ Rd×r , v ← 0 ∈ Rd , 4-bit remainders n ← 0
  2 for step s = 1, 2, . . . do
@@ -937,22 +834,14 @@ Algorithm 1   ActGRA update for a linear layer W ∈ Rd×k
  9    Update BF16 W and 4-bit remainders n with ∆W                                                        Eq. (7)
 10 end for
 
-
-
 C     Experiment Details
 
 C.1   Training Setup and Implementation
 
 The hyperparameters and detailed training settings for the main runs can be found in Table 4.
 
-
-
-
                                                        15
                 PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
                                     Table 4: Training settings for the main runs.
 
@@ -972,7 +861,6 @@ The hyperparameters and detailed training settings for the main runs can be foun
       ActGRA perturbation to Z before QR              Random signs scaled by 10−3 times the mean row norm
       LoGRA optimizer and controller                  RowAdam and predicted-KL control
       Dense optimizer                                 Adam with FP32 master weights
-
 
 One-byte rounding remainder at 1.5B.    Because the 1.5B model fits on a single RTX 5090, our main ActGRA
 runs at this size allocate an 8-bit (one-byte) rounding remainder per weight instead of the 4-bit remainder
@@ -1012,12 +900,8 @@ RTX 5090s (up to eight of each type) that can complete an RL update with 16 prom
 per prompt. We exclude one warm-up update and use the mean time of the next ten to estimate the cost of
 100 updates.
 
-
                                                          16
                PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
 Table 5: GPU rental prices used for cost estimation. Prices are USD per GPU-hour. The final column is the
 equal-weight mean of the available provider quotes.
@@ -1029,7 +913,6 @@ equal-weight mean of the available provider quotes.
          A100 SXM 80 GB          1.031            1.390               –               3.190         1.870
          A100 PCIe 80 GB         0.867            1.190               –                 –           1.028
          A100 PCIe 40 GB           –                –               0.518               –           0.518
-
 
 Released models.    We use author-disclosed dollar totals when available; otherwise, we multiply disclosed
 GPU counts and runtimes by the rates in Table 5. For PRIME-Zero, we use the authors’ three-day runtime
@@ -1054,14 +937,8 @@ a single RTX 5090 at 28.0 and 21.5 GiB, respectively. Switching to an RTX 5090 i
 44%, from 7.6 to 10.9 h. However, the lower price of the RTX 5090 cuts the estimated cost by 72%, from
 $24.79 to $7.01, making it the cheapest 7B option.
 
-
-
-
                                                       17
                  PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
                                                                   Qwen2.5-Math-1.5B
 
@@ -1097,11 +974,9 @@ $24.79 to $7.01, making it the cheapest 7B option.
                                  Peak memory on one GPU (GiB)                        Projected training hours
                               1 H100 (80 GB)      1 RTX 5090 (32 GB)           Usable GPU capacity
 
-
 Figure 6: Peak GPU memory and projected training hours on a single GPU. At 7B, LoRA runs out of memory
 on one RTX 5090 in both codebases. * This profile uses BF16 optimizer moments for the weight matrices to
 fit on one H100.
-
 
 E     Additional Analysis
 
@@ -1120,13 +995,8 @@ a Pearson correlation of 0.94 between the activation and gradient retention rati
 each averaged over six measurements. This relationship supports using activations alone to choose directions
 that also retain the gradient.
 
-
-
                                                              18
                                                    PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
 Finally, Figure 7c plots the 252 individual gradient retention ratio measurements per method for ActGRA and
 a random basis across weight matrices. ActGRA exhibits a larger standard deviation in gradient retention
@@ -1135,9 +1005,6 @@ varies across weight matrices. Nonetheless, ActGRA retains a much larger portion
 than the random basis (45.5% vs. 7.3%).
 
                                        (a) Activation concentration                                            (b) Per­matrix means                                                        (c) Individual measurements
-
-
-
 
 Activation retention ratio (%)                                            Gradient retention ratio (%)                                                Gradient retention ratio (%)
                                  100        Leading directions                                           100                                                                         100     SD 18.6 pp      SD 2.4 pp
@@ -1156,7 +1023,6 @@ Activation retention ratio (%)                                            Gradie
 Figure 7: Activation concentration and gradient retention on Qwen2.5-Math-1.5B. (a) Activation retention across
 ranks. (b) Activation and gradient retention at rank 128, averaged within each weight matrix. (c) Individual
 gradient retention ratios for ActGRA and a random basis at rank 128. Black bars mark the means.
-
 
 E.2                                Gradient Retention Measurement
 
@@ -1184,14 +1050,8 @@ LoRA uses substantially more memory. LoGRA also reports higher peak training mem
 for LoGRA [5]. LoRA runs out of memory on a single RTX 5090, while ActGRA uses 21.5 GiB (Figure 6).
 We therefore exclude LoRA from the main runs.
 
-
-
-
                                                                                                                             19
                                     PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
-
-
-
 
       Table 6: Hyperparameter sensitivity on Qwen2.5-Math-1.5B. MATH-500 avg@8 accuracy at update 500.
 
@@ -1208,8 +1068,6 @@ We therefore exclude LoRA from the main runs.
                                                  LoRA           Learning rate 5 × 10−5                                64.8
                                                  LoRA           Learning rate 2 × 10−4                             Crashed
 
-
-
 E.4    Answer Length
 
 Figure 8 tracks the mean response length during training and at each evaluated checkpoint. ActGRA,
@@ -1221,13 +1079,11 @@ on MATH-500, mean answer lengths are 648, 672, and 673 tokens at 1.5B, and 593, 
                                          (a) Training answers                                   (b) MATH­500 evaluation
                                   1100
 
-
            1.5B Response length
                                                                                          1100
                                   1000
                                                                                          1000
                                   900                                                    900
-
 
                  (tokens)
                                   800                                                    800
@@ -1237,14 +1093,11 @@ on MATH-500, mean answer lengths are 648, 672, and 673 tokens at 1.5B, and 593, 
                                           0       100     200      300       400   500           0      100     200       300    400   500
                                   1000                                                   1100
 
-
-
            7B Response length
                                                                                          1000
                                   900
                                                                                          900
                                   800
-
 
                 (tokens)
                                                                                          800
@@ -1256,11 +1109,9 @@ on MATH-500, mean answer lengths are 648, 672, and 673 tokens at 1.5B, and 593, 
 
                                                                           ActGRA    LoGRA             Dense
 
-
 Figure 8: Response length during training and evaluation. Mean response length in tokens for training rollouts
 (left) and MATH-500 evaluations (right). Lines show the mean across three seeds and shading shows one
 standard error.
-
 
 F     Limitations
 
@@ -1269,6 +1120,4 @@ and 27B scales. Evaluating even larger models would be valuable, but it was beyo
 The cost savings also depend on GPU rental prices and availability, both of which fluctuate and are outside
 our control.
 
-
                                                                                    20
-

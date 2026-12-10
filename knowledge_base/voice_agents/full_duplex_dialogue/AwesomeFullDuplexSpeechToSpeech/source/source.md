@@ -10,17 +10,12 @@ Tool: raw-github
 # awesome full duplex speech-to-speech    
 A curated, categorized guide to Full-Duplex Speech-to-Speech (S2S) Conversational models, architectures, datasets, evaluation benchmarks and open-source projects.    
 
-
-
 This survey comprehensively maps the landscape:    
-
-
 
 ## Overview
 
 Full-duplex speech-to-speech AI models process audio continuously, allowing the system to listen and speak simultaneously without waiting for the user to finish. 
 Unlike traditional cascade pipelines (Speech-to-Text -> LLM -> Text-to-Speech), these end-to-end models enable active listening, natural interruptions, and instantaneous, human-like back-channeling.
-
 
 > True Full-Duplex (TFD) Voice Communication - enabling simultaneous listening and speaking with natural turn-taking, overlapping speech, backchanneling, and interruptions - represents a critical milestone toward human-like interaction.    
 > Unlike half-duplex (turn-based) systems constrained by sequential listen-think-speak cycles, full-duplex spoken language models (FD-SLMs / FD-SpeechLLMs) enable parallel encoding and generation within unified processing cycles.    
@@ -39,14 +34,12 @@ Unlike traditional cascade pipelines (Speech-to-Text -> LLM -> Text-to-Speech), 
 - [Commercial Product](#audio-and-speech-representations)
 - [Citation](#citation)
 
-
 ---
 
  
 ## Models
 
 Table with models listed historically.
-
 
 ## Audio and Speech Representations
 
@@ -56,33 +49,26 @@ Table with representations listed historically.
 
 Table with representations listed.
 
-
 ## Benchmarks
 
 Table with benchmarks listed historically.
-
 
 ## Challenges
 
 Table with challenges listed historically.
 
-
 ## Workshops, Special Sessions
 
 Table with events listed historically.
 
-
 ---
 ## Publications
-
 
 ---
 ## Other learning materials
 
-
 ---
 ## Open Source Projects
-
 
 ---
 ## Commercial Product
@@ -104,6 +90,5 @@ If you use this work, please cite the paper:
   url          = {https://github.com/cyrta/awesome-full-duplex-speech-to-speech}
 }
 ```
-
 
 ---

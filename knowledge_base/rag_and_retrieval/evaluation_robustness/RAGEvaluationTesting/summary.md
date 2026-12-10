@@ -160,4 +160,3 @@ The playbook aligns with what interviewers assess:
 2. **For implementation:** Follow the Python reference snapshots; adapt templates to your schema
 3. **For production rollout:** Use the case studies to preempt common regressions; follow the canary policy
 4. **For team onboarding:** Start with Mini-Labs; pair them with chapters for hands-on learning
-

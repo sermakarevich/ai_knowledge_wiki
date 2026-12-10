@@ -11,7 +11,6 @@ Research on the **harness** — the deterministic scaffolding around an LLM that
 - [[self_improving_and_meta_harnesses/self_improving_and_meta_harnesses]] — Harnesses that build and improve harnesses: meta-loops, auto-synthesis, and test-time harness adaptation. (12 papers)
 - [[voice_and_realtime_agents/voice_and_realtime_agents]] — Harnesses for the real-time world: voice and live media agent pipelines. (6 papers)
 
-
 ## Research
 
 - [[../../media/2026-10-31-agent-harnesses/article|Agent harnesses: what forty products do between the prompt and the model]] — 44 coding-agent harnesses in six families compared on the loop and first request, edit tool, context and memory, subagents, structured output and headless use, permissions and hooks, cost and observability; one failing test measured under Claude Code, OpenCode, Hermes and pi (first request 1,641 to 23,539 tokens, delegation 1.9x and 5.5x), Terminal-Bench with the model held fixed (18.4 points between harnesses), 44 product bullets and a decision guide.

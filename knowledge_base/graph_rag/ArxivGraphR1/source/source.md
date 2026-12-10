@@ -9,10 +9,8 @@ Topic: graph_rag
                                                  Graph-R1: Towards Agentic GraphRAG Framework via End-to-end
                                                                     Reinforcement Learning
 
-
                                                Haoran Luo 1 2 Haihong E 1 Guanting Chen 1 Qika Lin 3 Yikai Guo 4 Fangzhi Xu 5 Zemin Kuang 6
                                                                   Meina Song 1 Xiaobao Wu 7 Yifan Zhu 1 Luu Anh Tuan 2 8
-
 
                                                                   Abstract                                                      Ask me anything — I’ll reason
                                                                                                                              through the Knowledge HyperGraph
@@ -22,12 +20,8 @@ Topic: graph_rag
                                                                                                                                                                                     To answer this question, I need to find out
                                              Retrieval-Augmented Generation (RAG) miti-                                                                                     Think   who directed the film "In Memory Of Sergo Ordzhonikidze"
 
-
-
-
 arXiv:2507.21892v2 [cs.CL] 2 Jun 2026
                                                                                                                                     Graph-R1                                        and then find out who that director's spouse is.
-
 
                                              gates hallucination in LLMs by incorporating ex-                                        Agent                                                                                          Dziga Vertov       Nika Agiashvili
                                                                                                                                                                            Director of film         Knowledge
@@ -36,21 +30,15 @@ arXiv:2507.21892v2 [cs.CL] 2 Jun 2026
                                                                                                                                                                                                                                               Hyper
                                                                                                                                                                                                                                              edge_2
 
-
-
-
                                                                                                                            Interaction
                                                                                                                                                                                                                                         <coherence>: 1.0          2009
                                                                                                                                                                                                        In Memory of            Hyper
                                                                                                                                                                                                                               edge_1
 
-
                                              trieval that lacks structural semantics. GraphRAG                                                                  Knowledge HyperGraph                Sergo Ordzhonikidze
                                                                                                                                                                                                                           <coherence>: 1.5
                                                                                                                                                                                                                                                    The Harsh Lige
                                                                                                                                                                                                                                                      of Veronica
-
-
 
                                                                                                                                                                                     From the knowledge base, I found that
                                              methods improve RAG by modeling knowledge                                                                                     Think
@@ -70,7 +58,6 @@ arXiv:2507.21892v2 [cs.CL] 2 Jun 2026
 
                                                                                                                                                                                                                                                              Yelizaveta
 
-
                                              retrieval, and reliance on long-context reason-                                                                    Knowledge HyperGraph
                                                                                                                                                                                                              Hyper
                                                                                                                                                                                                             edge_1
@@ -81,10 +68,7 @@ arXiv:2507.21892v2 [cs.CL] 2 Jun 2026
                                                                                                                                                                                                                      Sergo Ordzhonikidze
                                                                                                                                                                                                                                                               Svilova
 
-
                                                                                                                                                                                                                                                    Boris Kaufman
-
-
 
                                              ing and prompt design. To address these chal-                                                                                 Think
                                                                                                                                                                                     Dziga Vertov's spouse was Yelizaveta Svilova.
@@ -144,9 +128,6 @@ arXiv:2507.21892v2 [cs.CL] 2 Jun 2026
                                                                                   62.7
                                                                                                                                                                                                                      57.8
 
-
-
-
   Performance - F1 Score (%)
                                60
                                                                             50.9                                                        49.9               50.8 51.2
@@ -167,7 +148,6 @@ arXiv:2507.21892v2 [cs.CL] 2 Jun 2026
                                     2WikiMultiHopQA                  HotpotQA                   Musique                          NQ                   PopQA                   TriviaQA                     Avg.
 Figure 2. Comparison of F1 scores across RAG benchmarks. Using a graph as the knowledge environment enables RL to achieve a higher
 performance ceiling compared to chunk-based knowledge. Graph-structured knowledge boosts accuracy by richer representation.
-
 
 with only one-time interaction in graph retrieval process.                                                                        for building the next generation of knowledge-driven and
 Although existing GraphRAG methods design various re-                                                                             strategy-optimized agent-based generation systems.
@@ -239,9 +219,6 @@ tion and language generation. This work lays a foundation
                                                                                     Diastolic BP
                                                                                      ≥90 mmHg
 
-
-
-
                                                Extractor                                 Hyperedge_2
                                                                          Hypertension
                                                            Systolic BP
@@ -264,7 +241,6 @@ tion and language generation. This work lays a foundation
 
 Figure 3. Overview of the Graph-R1 framework: an RL-enhanced reasoning trajectory over knowledge hypergraph, where the agent
 iteratively decides to think, query from graph environment, retrieve n-ary facts as candidate knowledge, and answer the user question.
-
 
 3. Preliminaries                                                                   4. Methodology: Graph-R1
 We formalize the GraphRAG pipeline into three stages:                              In this section, as illustrated in Figure 3, we introduce Graph-
@@ -328,7 +304,6 @@ within <knowledge>...</knowledge> after <query>...</query>.
  need to query knowledge, you can set a query statement between <query>...</query> to query from knowledge base after
  <think>...</think>. When you have the final answer, you can output the answer inside <answer>...</answer>. Question:
  question. Assistant:
-
 
 The agent action at has two compositional forms, and the                                athink
                                                                                          t     that assess knowledge sufficiency, selecting αt to bal-
@@ -428,7 +403,6 @@ where πθ denotes the LLM-parameterized policy, which                          
 encourages three aligned behaviors: generating reflections                              number of retrieved facts aret
                                                                                                                    t returned to the agent.
 
-
                                                                                     4
                                Graph-R1: Towards Agentic GraphRAG Framework via End-to-end Reinforcement Learning
                  0.9     R1 (1.5B)                     NaiveGeneration (GPT-4o-mini)
@@ -450,7 +424,6 @@ encourages three aligned behaviors: generating reflections                      
                                     Step                                                                                      Step                                                                                   Step
                         (a) Qwen2.5-1.5B-Instruct                                                                  (b) Qwen2.5-3B-Instruct                                                                (c) Qwen2.5-7B-Instruct
   Figure 4. Step-wise F1 score based on Qwen2.5 (1.5B, 3B, 7B), where Graph-R1 outperforms baselines and GPT-4o-mini variants.
-
 
 Optimization Objective for Agent Trajectories. The agent                                                                                       Here, πθ is the current policy, and πθold is the behavior policy
 aims to learn a reasoning trajectory τ ∈ Tq that yields a                                                                                                                                          (i)
@@ -577,8 +550,6 @@ chunk-based knowledge, and        means graph-based knowledge.
        R1-Searcher       33.96   69.61   46.36   74.56   16.63   59.05 44.93 68.54       47.12   66.74    64.76   75.95   34.51   42.29    51.26     69.08
        Graph-R1 (ours)   65.04   82.42   62.69   80.03   46.17   71.42 49.87 70.97       51.22   73.43    71.93   79.11   48.57   57.82    60.40     76.23
 
-
-
 5. Experiments                                                                three Qwen2.5 (Qwen et al., 2025) scales: 1.5 B, 3
                                                                               B, and 7 B. We also compare GraphRAG (Edge et al.,
 This section presents the experimental setup, main results,                   2025), LightRAG (Guo et al., 2025b), PathRAG (Chen
@@ -646,7 +617,6 @@ et al., 2025a), and R1-Searcher (Song et al., 2025) at
                             (c) Datasets                                                     (d) Parameters                                                              (e) Qwen3                                                             (f) Algorithms
 Figure 5. (a) Ablation study of Graph-R1. (b–f) Performance comparison across different kinds of knowledge representations, RAG
 datasets, model parameters, Qwen versions, and RL algorithms.
-
 
 5.2. Main Results (RQ1)                                                                                                                                 knowledge (green) perform the worst. Chunk-based knowl-
                                                                                                                                                         edge with RL (blue) performs better, but is still inferior to
@@ -734,9 +704,6 @@ As shown in Figures 4 and 5b, models without external                           
                                                                                                 4.0                                                                        50
                                                                                                                                                                                                                                              Search-R1 (7B)
 
-
-
-
   Response Length
                                                                                                                                                                                                                       StandardRAG             R1-Searcher (7B)
                                                                                                                                                                                                                                            Search-R1 (3B)
@@ -762,7 +729,6 @@ As shown in Figures 4 and 5b, models without external                           
                                          Step                                                                      Step                                                                   Average Content Length
                                (a) Response Length                                                     (b) Turns of Interaction                                                     (c) Efficiency Comparison
                                         Figure 7. Step-wise response length & turns of interaction, and efficiency comparison on HotpotQA.
-
 
 and $2.81 per 1K tokens for knowledge construction, lower                                                                 5.6. Analysis of Graph-R1’s Generation Quality (RQ5)
 than GraphRAG (8.04s, $3.35) and HyperGraphRAG (6.76s,
@@ -1092,10 +1058,7 @@ semantic-retrieval method, reducing construction costs while maintaining equival
        Text: {input_text}
        ######################
 
-
-
                                                                   Figure 8. Prompt for n-ary relation extraction πext in Equation 4.
-
 
 A.2. Agentic Knowledge Reasoning Prompt
 The initial knowledge-reasoning prompt has been shown in Table 1. Through several rounds of interaction with the
@@ -1168,10 +1131,7 @@ Figure 9, we present a case of the final prompt produced by the full agentic kno
        Yelizaveta Svilova
        </answer><|im_end|>
 
-
-
                                                              Figure 9. Prompt for agentic knowledge reasoning πθ in Equation 6.
-
 
                                                                                                                                       13
                 Graph-R1: Towards Agentic GraphRAG Framework via End-to-end Reinforcement Learning
@@ -1367,9 +1327,6 @@ Ensure: Final answer yq
                        πθ (at |st−1 )
                          old
 
-
-
-
 Complexity Analysis. Graph-R1 involves three computational components corresponding to phases. First, hypergraph
 construction scales with the total token count TK of the knowledge corpus and the number of extracted relational facts F ,
 yielding complexity O(TK )+O(F ). Second, during multi-turn reasoning, the agent performs T steps of action sampling and
@@ -1459,8 +1416,6 @@ recall:                                                                         
                   F1 =                                                                                 .             (32)                                                    N i=1                       7
                               N i=1 |tokens(yi )| + |tokens(yi⋆ )|                                                                                                                                           d=1
 
-
-
   "comprehensiveness": (              "knowledgeability": (                "correctness": (                        "relevance": (                      "diversity": (                       "logical_coherence": (                   "factuality": (
           "comprehensiveness",                  "knowledgeability",                  "correctness",                         "relevance",                        "diversity",                           "logical coherence",                    "factuality",
           "whether the thinking                 "whether the thinking is             "whether the reasoning                 "whether the reasoning              "whether the reasoning                 "whether the reasoning                  "whether the reasoning
@@ -1488,9 +1443,7 @@ recall:                                                                         
  irrelevant."""                              )
         )
 
-
                                                                            Figure 10. Seven Dimensions for Generation Evaluation.
-
 
 G. Implementation Details
 As shown in Table 3, we summarize the detailed hyperparameter configurations used throughout our experiments, including
@@ -1512,8 +1465,6 @@ model backbone, input limits, training configuration, and retrieval setup.
                              R1-Searcher                         Qwen2.5 (1.5B, 3B, 7B)                              128                       4096                  5 Chunks / Turn                  GRPO                      1
                              Graph-R1 (ours)                     Qwen2.5 (1.5B, 3B, 7B)                              128                       4096                      5 / Turn                     GRPO                      1
 
-
-
                                                                                                                                18
                               Graph-R1: Towards Agentic GraphRAG Framework via End-to-end Reinforcement Learning
 
@@ -1523,7 +1474,6 @@ GPT-4o-mini, with R1 (7B), Search-R1 (7B), and Graph-R1 (7B).
             Query                                                                                                                       When was the director of film Ingmar'S Inheritance born?
        Golden Answers                                                                                                                                    ['18 November 1888']
         GPT-4o-mini                                        NaiveGeneration                                                                 StandardRAG                                                                                          HyperGraphRAG
-
 
                                  <think> \nTo answer this question, I first need to identify
                                                                                              <think> \nThe question asks for the birth year of the director
@@ -1550,7 +1500,6 @@ GPT-4o-mini, with R1 (7B), Search-R1 (7B), and Graph-R1 (7B).
                                  information.\n </think> \n<answer> \nIngmar Bergman                                                                                                        the question. \n</answer>
                                                                                                       with "Ingmar\'s Inheritance." \n</answer>
                                           was born on July 14, 1918. \n</answer>
-
 
                                          F1                      R-S                        G-E                       F1                          R-S                              G-E                           F1                                    R-S                                   G-E
        Evaluation Score
@@ -1585,13 +1534,9 @@ GPT-4o-mini, with R1 (7B), Search-R1 (7B), and Graph-R1 (7B).
                                                                                                                                                            Inheritance".\n </think> \n<answer> \nThe director of the film "Ingmar\'s Inheritance",
                                                                                                                                                                          Gustaf Molander, was born on November 18, 1888. \n</answer>
 
-
                                          F1                      R-S                        G-E                       F1                          R-S                              G-E                         F1                                        R-S                                 G-E
        Evaluation Score
                                         0.00                      -                        41.43                     0.00                        40.02                            64.29                       37.50                                     45.83                               88.57
-
-
-
 
 As shown in Table 4, NaiveGeneration and R1 fail to provide the correct answer, and both StandardRAG and Hyper-
 GraphRAG also fall short despite using structured prompts. Search-R1, though RL-enhanced, shows limited improvement
@@ -1637,9 +1582,6 @@ Robust Generalization Ability. Figures 11c and 11d show that Graph-R1 achieves h
 than Search-R1, often above 85% and exceeding 90% in some cases, reflecting its strong robustness and cross-domain
 generalizability via end-to-end RL over knowledge hypergraph.
 
-
-
-
                                                                                                                                                       19
                  Graph-R1: Towards Agentic GraphRAG Framework via End-to-end Reinforcement Learning
 
@@ -1681,11 +1623,7 @@ J. Details of Knowledge HyperGraph Construction
 
     Documents   a small marginal overlap   Chunks with Documents                                                       HyperGraph                            Chunk_2
 
-
-
-
                                            Figure 12. Knowledge HyperGraph Construction in Graph-R1.
-
 
 As shown in Figure 12, Graph-R1 constructs the Knowledge HyperGraph through a streamlined yet expressive three-stage
 pipeline.
@@ -1748,7 +1686,6 @@ regimes. Best results are in bold and second in underline.
              Search-R1 (3B)    25.00       29.68    36.72 41.59 10.16 15.48 21.09 34.78 35.16 39.07 42.97                                 50.92     28.52          35.25
              Graph-R1 (3B)     42.97       51.07    46.88 54.97 32.03 38.29 27.34 41.00 38.28 45.32 50.00                                 58.49     39.58          48.19
 
-
 Table 5 reports the performance of Search-R1 and Graph-R1 under three training regimes (I.I.D., single O.O.D., and
 combined), covering six multi-hop and open-domain datasets.
 First, Graph-R1 achieves consistent and clear improvements over Search-R1 across all datasets and all training settings.
@@ -1779,7 +1716,6 @@ paper (Luo et al., 2025a). Best results are in bold and second in underline.
              Search-R1 (3B)         12.70        21.84   11.33    17.65     17.97    25.39     14.65   24.84     23.83                  31.90      16.10       24.32
              Graph-R1 (3B)          24.22        37.18   25.98    37.39     27.54    37.45     21.48   33.66     38.48                  50.60      27.54       39.26
 
-
 To further assess zero-shot generalization, Table 6 evaluates the model, trained only under the combined setting, on five
 specialized domain datasets introduced in HyperGraphRAG. For GPT-4o-mini baselines, we report the original results from
 the HyperGraphRAG paper.
@@ -1792,7 +1728,4 @@ Collectively, these experiments demonstrate that Graph-R1 offers superior cross-
 to unseen fields, and stable zero-shot performance, significantly outperforming chunk-based RAG baselines across both
 horizontal (general) and vertical (specialized) domains.
 
-
-
                                                                                     21
-

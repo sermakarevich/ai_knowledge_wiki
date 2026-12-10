@@ -13,5 +13,4 @@ Part of [[../rag_and_retrieval|rag_and_retrieval]] — Closing the question-to-i
 - [[QuoteQuestionOrientedTextEmbeddings/summary]] — Pre-generate likely questions per chunk and match queries to those questions, improving retrieval accuracy while keeping search fast.
 - [[TexttronHyde/summary]] — Generate hypothetical documents with LLM, average their Contriever embeddings with query for zero-shot dense retrieval without relevance labels.
 
-<!-- no overview entry yet -->
-- [[DocumentExpansionByQueryPrediction/summary]]
+- [[DocumentExpansionByQueryPrediction/summary]] — Trains a transformer to predict queries per document and appends sampled queries before indexing, reaching strong results on TREC CAR with reranking.

@@ -11,7 +11,6 @@ Tool: pdftotext
                                                          Dublin, California, USA
                                                           amg.kang@email.com
 
-
     Abstract—The proliferation of large language models and              reasoning depth, and the inherent serialization of single-
 autonomous reasoning agents has catalyzed a paradigm shift               agent execution motivate the transition toward multi-agent
 from monolithic AI systems toward distributed, multi-agent               configurations in which several agents operate concurrently
@@ -380,4 +379,3 @@ the on-demand consensus subsystem. The novel components             [11] M. Wool
 requiring implementation are the coordination layer and the              ester, U.K.: Wiley, 2009.
 [12] P. R. Cohen and H. J. Levesque, “Intention is choice with commitment,”
      Artif. Intell., vol. 42, no. 2–3, pp. 213–261, 1990.
-

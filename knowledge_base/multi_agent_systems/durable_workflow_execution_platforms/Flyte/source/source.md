@@ -25,10 +25,7 @@ Commit: 5986692d3c31d2f2a8a48593219ae6b73644a179
 >
 > Looking for Flyte 1? Go to the [master](https://github.com/flyteorg/flyte/tree/master) branch, where Flyte 1 is now maintained.
 
-
 ---
-
-
 
 # Flyte 2
 
@@ -47,15 +44,11 @@ Flyte is a Graduated project of the [LF AI & Data Foundation](https://lfaidata.f
   <img src="https://raw.githubusercontent.com/flyteorg/static-resources/main/flyte/readme/flyte_and_lf.png" alt="Flyte and LF AI & Data Logo" width="250">
 </a>
 
-
-
 ## 10 minutes to Flyte 2
 
 The quickest way to get a feel for Flyte 2 is in this notebook:
 
 [![Try In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/unionai/unionai-examples/blob/main/v2/user-guide/getting-started/ten_minutes_to_flyte.ipynb)
-
-
 
 ## Install
 
@@ -64,8 +57,6 @@ uv pip install flyte
 ```
 
 For the full SDK and development tools, see the [flyte-sdk](https://github.com/flyteorg/flyte-sdk) repository.
-
-
 
 ## Example
 
@@ -115,12 +106,9 @@ flyte run hello.py main --numbers '[1,2,3]'
 </tr>
 </table>
 
-
-
 ## Serve a Model
 
 ```python
-
 
 # serving.py
 from fastapi import FastAPI
@@ -165,8 +153,6 @@ flyte serve serving.py env
 </tr>
 </table>
 
-
-
 ## Local Development Experience
 
 Install the TUI for a rich local development experience:
@@ -177,15 +163,11 @@ uv pip install flyte[tui]
 
 [![Watch the local development experience](https://img.youtube.com/vi/lsfy-7DbbRM/maxresdefault.jpg)](https://www.youtube.com/watch?v=lsfy-7DbbRM)
 
-
-
 ## Open Source Backend
 
 The open source backend for Flyte 2 is **coming soon**. This repository will contain the Kubernetes-native backend infrastructure for deploying Flyte 2 as a distributed, multi-node service. See the [Backend README](docs/BACKEND_README.md) for the current state of the backend, protocol buffer definitions, and contribution guide.
 
 If you need an enterprise-ready, production-grade backend for Flyte 2 today, it is available on [Union.ai](https://www.union.ai/try-flyte-2).
-
-
 
 ## Learn More
 
@@ -415,4 +397,3 @@ require (
 - runs/ (dir, 128 files, ~27843 lines)
 - scripts/ (dir, 3 files, ~126 lines)
 - secret/ (dir, 7 files, ~1413 lines)
-

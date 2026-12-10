@@ -60,8 +60,6 @@ Start from intent, generate a graph design, preview and refine it in a visual en
 - Demonstration Video: https://www.youtube.com/watch?v=ANynzVfY32k
 - Vibe Graphing explainer (Discover AI): https://www.youtube.com/watch?v=QFlQuX_cddk
 
-
-
 ## ✨ Key Features
 
 - 🪄 **Vibe Graphing (intent → graph)**  
@@ -72,8 +70,6 @@ Start from intent, generate a graph design, preview and refine it in a visual en
   **MASFactory Visualizer** provides topology preview, runtime tracing, and human-in-the-loop interaction.
 - 🧠 **Context protocol (`ContextBlock`)**  
   Organize Memory / RAG / MCP context sources in a structured way, with automatic injection and on-demand retrieval.
-
-
 
 ## 🧭 Why Choose MASFactory
 
@@ -96,8 +92,6 @@ Viewed more directly, today's multi-agent development frameworks roughly fall in
 | **Code frameworks** | `MASFactory`, ChatDev2(DevAll), LangGraph, AutoGen | Build complex multi-agent systems | Offer extremely high flexibility and extensibility, but have a higher entry barrier, require learning a DSL, and usually involve substantial development cost |
 | **Low-code workflow platforms** | `MASFactory`, ChatDev2(DevAll), Coze, Dify | Lower the barrier to building multi-agent systems with low-code workflows | Lower the development barrier, but still rely heavily on manual human orchestration |
 | **Vibe Graphing orchestration frameworks** | `MASFactory` | Rapidly design and iterate multi-agent systems with lower human cost | Humans do not need to spend much effort on coding or dragging nodes, only on clearly describing needs and refining the design through dialogue |
-
-
 
 ## 🏗️ System Architecture
 
@@ -136,13 +130,9 @@ MASFactory adopts the widely used graph-centric approach to multi-agent orchestr
 
 MASFactory's advantage is not that it offers yet another way to build workflows, but that it unifies code authoring, visual editing, and natural-language-driven orchestration inside the same system. Developers can write workflows by hand, assemble them visually, or let AI draft the structure first and then compile it into an executable multi-agent workflow. These three modes are not isolated from one another; they can coexist inside the same project.
 
-
-
 ## 🎬 Flexible Combination of Three Development Modes with Unified Runtime Tracing
 
 Whether you start from code, drag-and-drop editing, or Vibe Graphing, the resulting graph structure can enter the same Visualizer for preview, tracing, and human intervention.
-
-
 
 ### 1) Install MASFactory (PyPI)
 
@@ -159,8 +149,6 @@ python -c "from importlib.metadata import version; print('masfactory version:', 
 python -c "from masfactory import RootGraph, Graph, Loop, Agent, CustomNode; print('import ok')"
 ```
 
-
-
 ### 2) Install MASFactory Visualizer (VS Code Extension)
 
 MASFactory Visualizer is used for graph preview, runtime tracing, and human-in-the-loop interaction.
@@ -176,8 +164,6 @@ Open it via:
 - Command Palette:
   - `MASFactory Visualizer: Start Graph Preview`
   - `MASFactory Visualizer: Open Graph in Editor Tab`
-
-
 
 ## 🧩 Simple Example (from "First Code")
 
@@ -226,21 +212,15 @@ To reach 100+ providers (Anthropic, Gemini, Vertex AI, Bedrock, Azure, Mistral, 
 ```python
 from masfactory import LiteLLMModel
 
-
-
 # Provider keys are read from their usual env vars (ANTHROPIC_API_KEY, GEMINI_API_KEY, AWS_*, ...)
 model = LiteLLMModel(model_name="anthropic/claude-sonnet-4-5")
 model = LiteLLMModel(model_name="bedrock/us.anthropic.claude-sonnet-4-5-20250929-v1:0")
-
-
 
 # Routes that need an endpoint take it as base_url
 model = LiteLLMModel(model_name="azure/my-gpt-4o-deployment", base_url="https://my-resource.openai.azure.com")
 ```
 
 Dify workflows whose LLM nodes use Anthropic, Gemini, Bedrock, etc. can be imported with `DifyCompileOptions(model_factory=litellm_model_from_dify)` (from `masfactory.compatibility`).
-
-
 
 ## 🛠️ Reusable Skill Example
 
@@ -337,4 +317,3 @@ markers = [
 - README.zh.md (~388 lines)
 - requirements.txt (~100 lines)
 - uv.lock (~4913 lines)
-

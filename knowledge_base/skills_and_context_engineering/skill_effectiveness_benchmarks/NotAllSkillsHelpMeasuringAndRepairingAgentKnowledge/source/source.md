@@ -9,14 +9,10 @@ Topic: skills_and_context_engineering
                                           Not All Skills Help: Measuring and Repairing Agent
                                                                Knowledge
 
-
                                                Yixuan Wang1*         Yiyang Zhou1* Yiming Liang2 Congyu Zhang1                    Fuxiao Liu3
                                                                              Jiawei Zhou1 Huaxiu Yao1
                                                                          1                      2            3
                                                                              UNC Chapel Hill        Purdue       NVIDIA
-
-
-
 
 arXiv:2606.15390v1 [cs.CL] 13 Jun 2026
                                                                                           Abstract
@@ -43,7 +39,6 @@ arXiv:2606.15390v1 [cs.CL] 13 Jun 2026
                                                      skills to tasks at inference time, not removing bad skills globally. Code is available
                                                      at https://github.com/aiming-lab/assay.
 
-
                                          1    Introduction
                                          The past two years have seen rapid progress in LLM agents that improve without weight updates.
                                          The recipe is simple: let the agent attempt tasks, distill successful trajectories into natural-language
@@ -58,9 +53,6 @@ arXiv:2606.15390v1 [cs.CL] 13 Jun 2026
                                          on tasks where they do not apply. On AppWorld, rules for multi-step purchases exhaust the step
                                          budget on simple single-action tasks; on τ -bench retail [18], rules from complex exchanges derail
                                              ∗ Equal contribution.
-
-
-
 
                                          Preprint.
 Figure 1: Skills designed for one domain can harm tasks in another; per-task masking fixes this.
@@ -99,14 +91,12 @@ this separation in a framework we call A SSAY. The entire framework flows from a
 per-skill, per-task causal attribution matrix C ∈ RN ×M , computed once on a small held-out set, from
 which all curation decisions derive. We describe how C is measured (§2.1), how it guides offline
 
-
                                                      2
 Figure 2: Framework overview. Stage 1: randomized masking produces a causal attribution
 matrix C ∈ RN ×M ; each cell records whether a skill helps (green) or hurts (red) on a given task.
 Stage 2: three operations driven by C (split, retire, merge) restructure the library offline, subject to
 a development gate. Stage 3: at inference time, per-task masking suppresses skills with negative
 predicted causal effect, with a fallback to the full library.
-
 
 library restructuring (§2.2), and how it personalises the library for each test task at inference time
 (§2.3). Figure 2 gives an overview.
@@ -122,7 +112,6 @@ resolution. These templates are derived from each benchmark’s public documenta
 split failure analysis, and are marked as protected: they are exempt from all subsequent modification
 and masking (full text in Appendix B).
 
-
 2.1   Measuring Causal Effects
 
 A skill library is a collection of natural-language instructions that jointly shape the agent’s behaviour.
@@ -136,7 +125,6 @@ mk ⊆ S by including each skill independently with probability f (Bernoulli sam
 binary outcome on development task di when the agent operates under mask mk . Define the sets
                                                                                    −
 of masks that include and exclude skill sj as M+    j = {k : sj ∈ mk } and Mj = {k : sj ∈        / mk },
-
 
                                                     3
 respectively. The causal score of skill sj on task di is the difference-in-means estimator:
@@ -201,7 +189,6 @@ C̄(j) ≈ 0 (positive and negative effects cancel) and would be incorrectly ret
 first. At most τmax_split candidates are processed; this is the one point where LLM judgment re-enters
 curation, bounded in scope and empirically validated.
 
-
                                                     4
 Step 2: Retire. Once heterogeneous skills have been resolved, retirement targets the remaining
 low-signal skills. Any skill with |C̄(j)| < τretire is removed.
@@ -262,7 +249,6 @@ following questions: (1) Does measurement-driven curation generalise across mode
 marks? (2) Where do the gains concentrate, and where does uncurated skill injection cause harm?
 (3) Which stages of the pipeline matter most?
 
-
                                                      5
 Algorithm 1 P ER -TASK C AUSAL M ASKING (inference time)
 Require: Test task t, restructured library S ′ , attribution matrix C ∈ RN ×M ,
@@ -282,8 +268,6 @@ Ensure: Task-specific skill library St ⊆ S ′
 12:     St ← S ′                                                                 ▷ Revert to full library
 13: end if
 14: return St
-
-
 
 3.1   Experimental Setup
 
@@ -321,7 +305,6 @@ to σ ≈ 0.10. Bootstrap analysis confirms that 97.2% of masking decisions are 
     Alibaba Cloud ApsaraLab, AppWorld leaderboard submission (February 2026, Qwen3-14B, weight-tuned). No accompa-
 nying publication is available as of this writing.
 
-
                                                         6
 Table 1: AppWorld results (TGC, %). ∆ is computed relative to bare ReAct. Bold: best prompt-
 based method per column. Red: degrades over ReAct. SGC is reported in Appendix J.
@@ -348,7 +331,6 @@ based method per column. Red: degrades over ReAct. SGC is reported in Appendix J
                               ∗
            Leaderboard best (Qwen3-14B, wt-tuned)               86.9                67.6
            ∗ No accompanying publication; see footnote in §3.
-
 
 under mask resampling (Appendix K). The full attribution requires 180 agent rollouts per model
 (K=12 masks × M =15 development tasks). All remaining hyperparameters are listed in Appendix
@@ -385,7 +367,6 @@ relative improvement), confirming that         test_challenge (GPT-5.1, 417 task
 the method’s value is greatest where un-
                                                method (green) recovers at every level.
 curated libraries do the most damage. A
-
 
                                                         7
 reverse-masking control (suppressing the most positively-scoring skills instead) degrades performance,
@@ -439,15 +420,12 @@ the phenomenon.
   Helps (+0.50): shared-expense reconciliation tasks, where the validation catches real name ambiguities.
   Hurts (−0.67): single-app tasks, where it forces the agent to cross-reference contacts irrelevant to the task.
 
-
   Example 2: Response Checking Rule (vc-00021a)
 
   Skill. “For repeated side-effecting API calls, capture and check each response.”
   Global score. C̄ = +0.05 (near zero, invisible to global curation).
   Helps (+0.71): mutation-heavy tasks, where unchecked API calls cause silent failures.
   Hurts (−0.23): read-only tasks, where the checks are pure overhead.
-
-
 
                                                         8
 Both skills would survive any global curation threshold. Only per-task measurement reveals their
@@ -506,7 +484,6 @@ competence strengthens, prompt-time skill injection yields diminishing returns. 
 framework to online settings where skills are continuously added is a promising direction for future
 work.
 
-
                                                   9
 References
  [1] Baian Chen, Chang Shu, Ehsan Shareghi, Nigel Collier, Karthik Narasimhan, and Shunyu Yao.
@@ -557,7 +534,6 @@ work.
      GraSP: Graph-structured skill compositions for LLM agents. arXiv preprint arXiv:2604.17870,
      2026.
 
-
                                                10
 [17] Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik R Narasimhan, and Yuan
      Cao. React: Synergizing reasoning and acting in language models. In The eleventh international
@@ -588,7 +564,6 @@ work.
      Llm agents are experiential learners. In Proceedings of the AAAI Conference on Artificial
      Intelligence, volume 38, pages 19632–19642, 2024.
 
-
 A     Extended Analysis and Discussion
 A.1   The Landscape of Skill Effects
 
@@ -617,7 +592,6 @@ precisely why outcome-level validation provides a more rigorous foundation:
    mere context reduction, drives the gain.
 6. Bootstrap sign stability. Sign stability averages 71%/70% for positive/negative cells among the
    top-26 heterogeneous skills, well above the 50% chance baseline.
-
 
                                                    11
 The remaining ∼9% of skills have global scores near zero; skills with uniformly positive or uniformly
@@ -679,7 +653,6 @@ of test_normal, supported by the structural fallback which activates on 21.1% of
 invokes LLM judgment to produce conditional skill variants, reintroducing the subjectivity we aim to
 reduce; we bound this by limiting candidates and validating through the development gate, but a fully
 
-
                                                     12
 measurement-driven splitting procedure remains open. Finally, our framework assumes a fixed skill
 library; extending it to online settings where skills are continuously added would require incremental
@@ -734,7 +707,6 @@ most heterogeneous skills and the 7 most informative development tasks. Each cel
 difference-in-means causal score C[j, i] (Eq. 1): green indicates that including the skill improves task
 performance, red indicates harm. The pervasive coexistence of green and red within nearly every row
 
-
                                                     13
 Figure 4: Causal attribution matrix for GPT-5.1 on AppWorld (top 40 skills by heterogeneity,
 7 informative development tasks). Each cell shows the causal score C[j, i]: green indicates the
@@ -746,14 +718,11 @@ noise. Centre: the heterogeneity score H(sj ); the dashed orange line marks the 
 ranges are the most dangerous, as they are invisible to any curation method that evaluates skills
 globally.
 
-
-
 confirms the central empirical finding of this paper (over 90% of skills are causally heterogeneous,
 validated through six outcome-level tests in §A.1 and Appendix K) and motivates per-task masking
 as the primary curation mechanism. The right-hand panels display the heterogeneity score H(sj )
 and the global causal score C̄(j); skills with high heterogeneity but near-zero global scores are the
 most dangerous, as they evade any curation method that evaluates skills only in aggregate.
-
 
 D    Sign-Reversing Skill Examples
 
@@ -769,16 +738,11 @@ Example 2: vc-00021a. “For repeated side-effecting API calls, capture and chec
 Global causal score: C̄ = +0.05 (near zero). Per-task range: +0.71 on mutation-heavy tasks (catches
 silent API failures) to −0.23 on read-only tasks (adds pure overhead). Both examples share the
 
-
                                                    14
 signature of causal heterogeneity: near-zero global score, large per-task range, and invisible to any
 curation method that does not disaggregate by task.
 
-
-
-
 E    Per-Difficulty Breakdown
-
 
 Table 3 disaggregates Task Goal Completion by difficulty level (L1–L3) for six base models on both
 AppWorld test splits. Level 1 tasks are largely saturated across methods, while the most substantial
@@ -787,9 +751,6 @@ scenarios where uncurated skill libraries cause the most interference. For GPT-5
 the upstream ACE library degrades L2 and L3 performance relative to bare ReAct (50.0→44.0 and
 48.2→43.1), while our method recovers and substantially exceeds baseline performance at every
 difficulty level.
-
-
-
 
 Table 3: Per-difficulty breakdown (TGC). Gains concentrate on Level 2 and Level 3 tasks. GPT-4o
 per-level breakdown is not available at single-attempt granularity.
@@ -814,11 +775,7 @@ per-level breakdown is not available at single-attempt granularity.
                 Gemini 2.5
                            Ours       80.4   80.4   82.1   81.0   56.1   54.0   54.7    54.9
 
-
-
-
 F    Per-Action Breakdown (τ -bench)
-
 
 Table 4 reports per-action accuracy on τ -bench retail for all seven models under our method. The five
 action categories—exchange, return, modify, cancel, and read-only—differ substantially in procedural
@@ -827,7 +784,6 @@ resolution, price comparison, and confirmation. All models achieve near-perfect 
 only queries (except GPT-4o), and the largest gains from skill-based curation concentrate on the more
 complex action types (return and cancel), where procedural templates and curated skills provide the
 strongest marginal value over unaugmented baselines.
-
 
                                                     15
 Table 4: τ -bench per-action breakdown (our method). Task counts in parentheses. Models sorted
@@ -843,20 +799,12 @@ by overall score.
                GPT-5.1            56.7        64.5        55.9       63.6       100       62.6
                GPT-4o             66.7        77.4        61.8       27.3       44.4      62.6
 
-
-
-
 G    Reproducibility Details
-
-
 
 This section provides the complete set of hyperparameters, model identifiers, and software versions
 needed to reproduce all experiments. Table 5 lists every hyperparameter used across the pipeline; all
 values are fixed across every (model, benchmark) configuration with no per-cell tuning. Table 6 lists
 the exact API identifiers for all models.
-
-
-
 
       Table 5: Hyperparameters. All values are fixed across every (model, benchmark) cell.
                Stage                     Parameter                                Value
@@ -878,12 +826,8 @@ the exact API identifiers for all models.
                                          Min retained skills                       30
                Shared                    Embedding model                     Qwen3-Emb-0.6B
 
-
-
-
 Model identifiers. All models are accessed via API; Table 6 lists the exact identifiers returned by
 each provider.
-
 
                                                      16
                                          Table 6: Model API identifiers.
@@ -900,7 +844,6 @@ each provider.
 † Our agent and the Gupta et al. [3] baseline use this version. The ReAct baseline (48.8%) is from the AppWorld leaderboard
 
                                             entry using gpt-4o-2024-05-13.
-
 
 Benchmark versions. AppWorld: appworld==0.1.4.dev0 (pip, aligned with the ACE codebase).
 τ -bench: commit 4754e6b of sierra-research/tau-bench.
@@ -926,7 +869,6 @@ ones. The results confirm that per-task masking contributes the largest single i
 consistent with the finding that the dominant challenge is not removing globally harmful skills but
 selecting the right skill subset for each individual task.
 
-
 Table 7: Sequential ablation (GPT-5.1, AppWorld test_normal, 168 tasks). Each row adds one
 component to the preceding configuration. Per-task masking contributes the largest single increment
 (+7.5 pp), consistent with the finding that over 90% of skills are causally heterogeneous (§A.1).
@@ -936,12 +878,9 @@ component to the preceding configuration. Per-task masking contributes the large
                                 (c) + Offline Restructuring              69.9       +2.0
                                 (d) + Per-Task Masking (full)            77.4       +7.5
 
-
-
 I    Offline Restructuring: Split Example
 To illustrate what offline restructuring produces in practice, we show one of the 13 splits performed
 on the GPT-5.1 AppWorld library (bifurcation score H = 1.56).
-
 
                                                            17
 Before (single skill). [psw-00007] “Many APIs return items in pages. Make sure to run through all
@@ -959,7 +898,6 @@ Both variants pass the development gate (no regression on any of the M =15 attri
 The trigger conditions are generated by the base LLM from the per-task causal score vector; the
 development gate ensures they do not introduce regressions.
 
-
 J   Sub-Goal Completion (SGC)
 
 Table 8 reports Sub-Goal Completion on AppWorld, a finer-grained metric that awards partial
@@ -968,7 +906,6 @@ complements the primary TGC metric by revealing whether improvements reflect mor
 fully solved or deeper progress on partially solved ones. The pattern mirrors the TGC results: our
 method achieves the highest SGC for six of seven models on both splits, with the largest gains on
 test_challenge where uncurated libraries cause the most interference.
-
 
 Table 8: AppWorld SGC results (%). Bold: best prompt-based method per column. Red: degrades
 over ReAct.
@@ -995,15 +932,11 @@ over ReAct.
          Leaderboard best∗ (Qwen3-14B, wt-tuned)                    80.4                 50.4
          ∗ No accompanying publication; see footnote in §3.
 
-
-
-
                                                         18
 K     Statistical Validation
 
 Statistical validation is conducted on GPT-5.1; the same attribution protocol (K=12, M =15, f =0.4)
 applies to all seven models.
-
 
 K.1   Power Analysis
 
@@ -1016,7 +949,6 @@ through six independent outcome-level tests (§A.1) that are robust to the per-c
 table also shows that increasing M to 30–50 masks would bring per-cell power to 80–98%, providing
 a clear path for future work to strengthen the per-skill analysis.
 
-
 Table 9: Power analysis for per-skill heterogeneity detection. Power is computed for a true ±0.30
 effect via 1000-trial permutation simulation.
                    Masks M        Per-cell σ          Power (±0.30)     Null H≥0.40 FPR
@@ -1024,8 +956,6 @@ effect via 1000-trial permutation simulation.
                        20              0.225             59.5%                    —
                        30              0.183             80.0%                    —
                        50              0.142             98.0%                    —
-
-
 
 K.2   Bootstrap Decision Stability
 
@@ -1040,14 +970,11 @@ CI level, 4.2% of cells are confirmed, reflecting the inherent conservatism of c
 intervals at M =12; the directional stability rate is the operationally relevant metric since the fallback
 mechanism (§2.3) ensures graceful degradation for borderline cases.
 
-
                       Table 10: Bootstrap decision stability (1000 resamples).
                 Decision type              Total         Directionally stable    Strictly stable
                                                               (median)             (95% CI)
                 Mask (Ĉ < −0.10)        287 cells            97.2%                  4.2%
                 Retire (|C̄| < 0.10)     100 skills     88.0% (≥80% boots)            —
-
-
 
 K.3   Outcome-Level Heterogeneity Evidence
 
@@ -1055,7 +982,6 @@ Since per-cell significance testing lacks power at M =12 (§K.1), we validate th
 through six independent lines of outcome-level evidence, summarised in Table 11. Each line tests a
 different prediction of the causal heterogeneity hypothesis; together they provide convergent support
 that the attribution matrix captures genuine task-dependent structure.
-
 
                                                          19
                   Table 11: Outcome-level evidence for causal heterogeneity.
@@ -1067,7 +993,6 @@ that the attribution matrix captures genuine task-dependent structure.
                   Reverse masking             −4.7 pp (causal direction confirmed)
                   Sign stability              71%/70% pos/neg (vs. 50% null)
 
-
 K.4   Development Set Coverage
 
 Figure 5 shows the cumulative distribution of mean cosine similarity between each test task and
@@ -1076,13 +1001,8 @@ test_challenge, only 30.9% do. Table 12 stratifies performance by coverage quart
 (GPT-5.1). The method improves over ReAct even in the lowest-coverage quartile (+4.8 pp), though
 gains are largest in the mid-range where the attribution signal is strongest.
 
-
-
-
 Figure 5: Coverage of test tasks by the attribution development set. CDF of mean cosine similarity
 to the top-8 nearest development tasks. The dashed line marks similarity = 0.50.
-
-
 
         Table 12: Performance by coverage quartile (GPT-5.1, test_normal, 168 tasks).
                          Quartile     Sim range     ReAct    Ours      ∆
@@ -1091,8 +1011,4 @@ to the top-8 nearest development tasks. The dashed line marks similarity = 0.50.
                          Q3           0.58–0.62      69.0%   85.7%   +16.7
                          Q4 (high)    0.62–0.83      71.4%   78.6%   +7.1
 
-
-
-
                                                   20
-

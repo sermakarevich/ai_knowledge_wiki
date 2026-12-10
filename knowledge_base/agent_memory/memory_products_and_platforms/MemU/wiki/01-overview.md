@@ -127,7 +127,6 @@ With memU Cloud, the user signs in at memu.so to view memory files; with local i
 ```bash
 memu-codex retrieve "What should I remember about this project?"
 
-
 # or: memu-claude-code / memu-cursor / memu-openclaw / memu-hermes / memu-workbuddy / memu-cola / memu-pi / memu-agent
 ```
 

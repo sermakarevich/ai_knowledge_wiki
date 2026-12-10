@@ -22,8 +22,6 @@ Commit: d1d9dc0cff1dcb06a4f38d635f33b8f6cfeb3b4d
 
 **FlashTTS** is an open-source, low-latency streaming TTS framework that addresses these limitations. It introduces a **lagged multi-track architecture** that natively processes streaming text and speech inputs, eliminating sentence-level buffering. Acoustic generation is accelerated by integrating **parallel Multi-Token Prediction (MTP)** with an **X-pred mean flow matching** decoder, achieving high-fidelity token-to-mel in exactly **two function evaluations (2-NFE)**. By jointly optimizing input processing and decoding efficiency, FlashTTS offers a practical foundation for real-time speech dialogue systems. Experiments show substantially reduced **First-Packet Latency (325ms)** compared to robust streaming baselines, while preserving **zero-shot voice cloning** and **multi-lingual intelligibility**. Model code and checkpoints are released as open source.
 
-
-
 ## 🎯 Key Features
 
 - **Native Streaming**: Lagged multi-track architecture for streaming text and speech I/O without sentence-level buffering
@@ -303,7 +301,6 @@ FlashTTS builds upon:
 - **HiFi-GAN**: High-fidelity neural vocoder architecture
 - **CAMPPlus**: Speaker embedding extraction via contrastive learning
 
-
 ## Top-level layout
 
 - .gitignore (~57 lines)
@@ -315,4 +312,3 @@ FlashTTS builds upon:
 - README.md (~291 lines)
 - requirements.txt (~40 lines)
 - third_party/ (dir, 55 files, ~6970 lines)
-

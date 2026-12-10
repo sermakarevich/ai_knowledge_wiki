@@ -11,14 +11,10 @@ Topic: coding_agents
                                                        Productivity at Zoominfo
                                                 Gal Bakal, Ali Dasdan, Yaniv Katz, Michael Kaufman, Guy Levin∗
 
-
-
-
 arXiv:2501.13282v1 [cs.SE] 23 Jan 2025
                                                                               Zoominfo
                                           {gal.bakal, ali.dasdan, yaniv.katz, michael.kaufman, guy.levin}@zoominfo.com
                                                                             January 24, 2025
-
 
                                                                                   Abstract
                                                     This paper presents a comprehensive evaluation of GitHub Copilot’s
@@ -36,7 +32,6 @@ arXiv:2501.13282v1 [cs.SE] 23 Jan 2025
                                                 the growing body of knowledge about AI-assisted software development
                                                 in enterprise settings.
 
-
                                          1      Introduction
                                          Developer productivity is a strategic priority at Zoominfo, driven by our funda-
                                          mental belief that the speed at which a company transforms ideas into customer
@@ -49,9 +44,6 @@ arXiv:2501.13282v1 [cs.SE] 23 Jan 2025
                                          a major advancement in this space, promising to accelerate software develop-
                                          ment through AI-generated code suggestions. However, while initial studies
                                              ∗ The author names are in last name alphabetical order.
-
-
-
 
                                                                                        1
 have shown promise, there remains limited empirical evidence of its evaluation,
@@ -98,8 +90,6 @@ tributed to the productivity of our developers. In addition the improvements in
 time savings and developer satisfaction, the number of lines of production code
 contributed is on the order of 100s of 1000s of lines of code.
 
-
-
                                          2
     The rest of the paper is organized as follows. § 2 and § 3 provide the necessary
 background for Zoominfo and developer productivity. § 4 presents the projected
@@ -110,7 +100,6 @@ results due to GitHub Copilot usage in production are discussed in § 7, § 8,
 § 9, and § 10. The observed and potential limitations of GitHub Copilot are
 presented in § 11. A fairly comprehensive presentation of related work is in § 12.
 We conclude with § 13.
-
 
 2    Background: Zoominfo
 Zoominfo[36] is the leading “Go-To-Market (GTM) Intelligence Platform”; it
@@ -141,12 +130,9 @@ for the most frequent user experience journeys (which means stability objectives
 more stringent than 99.9% for the backend systems), and delivering very high
 security and privacy requirements.
 
-
 3    Productivity Refresher
 At Zoominfo, the productivity principle we follow is this: How fast a company
 moves in transforming ideas into customer outcomes is the primary advantage
-
-
 
                                          3
 of the company. We assert that companies prioritizing rapid execution will
@@ -166,7 +152,6 @@ tative [6]. The quantitative metrics include objective metrics like the DORA
 metrics [7, 25] measured via software development and deployment pipelines
 while the qualitative metrics include subjective metrics like developer satisfac-
 tion measured via developer surveys. Refer to [6, 8, 17] for more information.
-
 
 4     Projected Benefits of GitHub Copilot
 A few months after GitHub Copilot was released, the excitement it generated
@@ -193,7 +178,6 @@ GitHub Copilot for a formal assessment.
     • Learning New Technologies: When working with new languages, libraries,
       or frameworks, GitHub Copilot can be a great companion. It can pro-
 
-
                                         4
       vide code suggestions that adhere to the latest syntax and best practices,
       reducing the learning curve for developers.
@@ -212,7 +196,6 @@ GitHub Copilot for a formal assessment.
     • Accelerated Development Cycles: By reducing the time spent on routine
       tasks, improving code quality, and facilitating faster onboarding, GitHub
       Copilot can significantly accelerate our development cycles.
-
 
 5     Methodology: From Evaluation to Rollout
 After the initial ad hoc assessment in early July of 2023, we implemented a
@@ -235,7 +218,6 @@ including:
     • Productivity improvement rating: 8.6 out of 10; and
     • Code standards alignment: All five participants reported good to excellent
       alignment with existing coding standards.
-
 
                                        5
    Qualitative feedback highlighted several key observations:
@@ -275,9 +257,6 @@ tegrity, participants were required to fulfill several prerequisite conditions:
         • Data classification standards.
   3. Commitment to provide structured feedback through a follow up survey.
 
-
-
-
                                         6
 The public versions of some of these compliance documents can be found at
 [37].
@@ -315,7 +294,6 @@ Developers reported time savings for generating boilerplate and repetitive code,
 unit tests, meaningful variable names, documentation, and comments.
    Regarding code quality and standards alignment, the majority of partici-
 pants were satisfied:
-
 
                                         7
    • Majority of participants reported good to excellent alignment with existing
@@ -360,11 +338,9 @@ Fig. 1. This streamlined the process of GitHub Copilot provisioning and enabled
 tracking for compliance and utilization metrics. This also enabled ZoomInfo
 engineers to promptly get access to the tool.
 
-
                                         8
 Figure 1: Adoption of GitHub Copilot during the first 8 months at Zoominfo.
 We released licenses at a controlled pace to ensure daily usage and success.
-
 
 6    Success Measure
 The impact of GitHub Copilot on developer productivity seems difficult to mea-
@@ -387,9 +363,6 @@ oper satisfaction scores. Once we establish a reliable causality between these
 metrics and the GitHub Copilot usage, we are planning to report the results in
 a subsequent paper.
 
-
-
-
                                       9
 Figure 2: Daily data from Nov. 14th to Dec. 9th in 2024. For each day,
 this table shows the total number of suggestions, acceptances, lines suggested,
@@ -398,7 +371,6 @@ lines per acceptance. The rows at the bottom show the averages (Average),
 standard deviations (Stdev), and medians (Median) for each relevant column.
 The conditional formatting of two columns in tones of green and red colors are
 to highlight larger values (green) and smaller values (red).
-
 
 7    Quantitative Results: Overall Acceptance Rates
 Fig. 2 shows the table of data for 26 days in 2024, from from Nov. 11th to Dec.
@@ -420,12 +392,8 @@ while for the developers in the US and India, the weekend is from Saturday to
 Sunday.
     Each suggestion has a few lines of code or comments; the average is 2.8 lines
 
-
                                        10
                                 (a) Suggestions.
-
-
-
 
                                    (b) Lines.
 
@@ -436,9 +404,6 @@ the suggested unit to the accepted unit. The trend lines are for the acceptance
 rates, showing a slight upward trend in each case. The wavy pattern is due to
 weekdays (high) and weekends (low).
 
-
-
-
                                       11
 though the number of lines ranges from one to ten. The median is also close to
 the average.
@@ -447,9 +412,6 @@ line plots for ease of understanding. As the acceptance rate plots show, the
 acceptance rates during weekends usually increase rather than decrease. We do
 not know the reason for this behavior. Also, as the acceptance rate trend lines
 show, there is a slight upward trend in acceptance rates.
-
-
-
 
 Figure 4: Acceptance rates for suggestions and lines. The former is about 1.5
 times larger than the latter. The trend lines for each also show slight upward
@@ -469,16 +431,12 @@ erated lines in our codebase has reached 100s of 1000s of lines. During the time
 period shown in Fig. 2 alone, the total number of lines accepted is about 75,000.
 This shows the impact of the tool when used by a large number of developers.
 
-
-
-
                                        12
 Figure 5: Data for the top dozen languages (collected on Jan. 9th, 2025. For
 each language, this table shows the total number of suggestions, acceptances,
 lines suggested, lines accepted, acceptance rate, and lines acceptance rate. The
 conditional formatting of two columns in tones of green and red colors are to
 highlight larger values (green) and smaller values (red).
-
 
 8    Quantitative Results: Per Language Accep-
      tance Rates
@@ -508,12 +466,8 @@ previous section. The acceptance rates for HTML, CSS, JSON, and SQL are
 interestingly smaller compare to those of the general-purpose languages. We do
 not know the reason for this difference.
 
-
                                        13
                            (a) Suggestions per language.
-
-
-
 
                               (b) Lines per language.
 
@@ -524,21 +478,14 @@ is the ratio of the suggested unit to the accepted unit. The trend lines are for
 the acceptance rates, showing a slight upward trend in each case. The wavy
 pattern is due to weekdays (high) and weekends (low).
 
-
-
-
                                         14
 Figure 7: Acceptance rates for suggestions and lines per language. The former
 is 1.5 to over 2 times larger than the latter. The trend lines for each also show
 slight upward trends.
 
-
-
-
 Figure 8: Data for the top two IDEs (“editors”) used by our developers, Jet-
 Brains and VS Code, in the order of usage. For each editor, we show the
 acceptance rates and share of each editor across multiple measures.
-
 
 9    Quantitative Results: Per Editor Acceptance
      Rates
@@ -552,11 +499,9 @@ acceptance rates differ with VS Code having about 50% higher value. We do
 not know the reason for this difference but it is interesting to note the lower
 number of lines per suggestion for VS Code.
 
-
 10     Qualitative Results: Developer Satisfaction
 In our pursuit of creating the best environment for engineering talent to thrive,
 we are committed to employing both quantitative and qualitative approaches
-
 
                                        15
 Figure 9: Developer satisfaction statistics. The red boxes indicate the relevant
@@ -564,7 +509,6 @@ parts. The table also shows the data for some other tools such as Jenkins, Sonar
 Qube, ArgoCD, and Backstage that developers love to use. GitHub Copilot has
 the highest positive sentiment. The dark black box hides an internal tool that
 is not relevant to this paper.
-
 
 to understand the drivers of developer productivity.
     We collect qualitative data through quarterly pulse surveys. Our aim for
@@ -596,7 +540,6 @@ rate, showing consistent results with 72% total satisfaction among all surveyed
 tools.
     In addition to the favorable sentiment, we have the following observations:
 
-
                                         16
    • 90% respondents stated that GitHub Copilot reduces the amount of time
      it takes to complete their tasks with a median reduction of 20%.
@@ -619,7 +562,6 @@ feedback.
    • (Negative) “Copilot sometimes use copilot, usually not giving me good
      results.”
 
-
 11     Limitations: Observed and Potential
 These are the limitations of GitHub Copilot that we were able to observe so far:
    • Contextual Understanding: Struggles with understanding domain-specific
@@ -640,8 +582,6 @@ limitations with GitHub Copilot, as follows.
      resembling copyrighted or proprietary code, leading to potential intellec-
      tual property infringement.
 
-
-
                                         17
    • Code Quality and Vulnerabilities: The generated code could contain se-
      curity vulnerabilities, requiring thorough review before being integrated.
@@ -660,7 +600,6 @@ limitations with GitHub Copilot, as follows.
      creative and even less productive eventually. It is important to think
      about how developers should use it and not rely on it too much. Developers
      should try to balance working fast with coming up with their own ideas.
-
 
 12     Related Work
 There are many factors that affect developer productivity. A high-level summary
@@ -686,7 +625,6 @@ The paper also touches upon some risk mitigation.
 GitHub Copilot on developer productivity.
     A comprehensive, somewhat “official”, report on the productivity impact of
 the tool is presented in [34] by researchers from GitHub, the company that had
-
 
                                         18
 created the tool. The researchers use survey responses from developers using the
@@ -736,7 +674,6 @@ limitations of the tool. The paper reports somewhat negative results on Copi-
 lot’s capabilities compared to Davinci; it also emphasizes that students using
 the tool need to be aware of its limitations; the onus is on them to correct the
 
-
                                        19
 generated code for the final solutions.
     [19] is similar to [24] in that both study GitHub Copilot in tasks for intro-
@@ -785,7 +722,6 @@ generated code by these tools also goes through fewer modifications compared
 to human generated code.
     There are a couple of studies about aspects of GitHub Copilot beyond code
 
-
                                         20
 correctness alone.
     [12] experiments with three human languages used for prompting GitHub
@@ -805,7 +741,6 @@ limitations of GitHub Copilot are mostly in alignment with those of the relevant
 related work but the exact figures naturally differ due to such reasons as types
 of tasks, interview questions vs. production work, programming languages,
 students vs. developers, etc.
-
 
 13     Conclusions and Future Work
 In addition to sharing our comprehensive evaluation methodology, our study
@@ -829,9 +764,6 @@ Copilot for developers:
 garding DORA metrics, code quality, and maintenance implications. Addition-
 ally, investigating the tool’s effect on developer learning and skill development
 would provide valuable insights for enterprise adoption strategies.
-
-
-
 
                                        21
 References
@@ -875,8 +807,6 @@ would provide valuable insights for enterprise adoption strategies.
     introducing-github-copilot-ai-pair-programmer/, Jun 2021. Ac-
     cessed: 2024-12-04.
 
-
-
                                      22
 [10] GitHub.      Glossary:  Measuring the impact of GitHub Copi-
      lot.      https://resources.github.com/artificial-intelligence/
@@ -918,8 +848,6 @@ would provide valuable insights for enterprise adoption strategies.
 [20] F. Song, A. Agarwal, and W. Wen. The impact of generative AI on collab-
      orative open-source software development: Evidence from GitHub Copilot.
      Arxiv at https://arxiv.org/abs/2410.02091, Oct 2024.
-
-
 
                                       23
 [21] L. Tacho. DORA, SPACE, and DevEx: Which framework should you use.
@@ -965,8 +893,6 @@ would provide valuable insights for enterprise adoption strategies.
      challenges of using GitHub Copilot: An empirical study. Arxiv at https:
      //arxiv.org/abs/2303.08733, Mar 2023.
 
-
-
                                      24
 [34] A. Ziegler, E. Kalliamvakou, X.A. Li, A. Rice, D. Rifkin, S. Simister, G. Sit-
      tampalam, and E. Aftandilian. Measuring github copilot’s impact on pro-
@@ -979,8 +905,4 @@ would provide valuable insights for enterprise adoption strategies.
 [37] Zoominfo.   Zoominfo trust center.            https://www.zoominfo.com/
      trust-center. Accessed: 2024-12-08.
 
-
-
-
                                         25
-

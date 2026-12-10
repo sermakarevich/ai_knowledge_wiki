@@ -13,9 +13,6 @@ Topic: coding_agents
 
                                                                                       August 2025
 
-
-
-
 arXiv:2508.08322v1 [cs.SE] 9 Aug 2025
                                                                                          Abstract
                                                   Large Language Models (LLMs) have shown promise in automating code generation and
@@ -36,7 +33,6 @@ arXiv:2508.08322v1 [cs.SE] 9 Aug 2025
                                               discuss the implications for deploying LLM-based coding assistants in production, along with
                                               lessons learned on context management and future research directions.
 
-
                                         1    Introduction
                                         Recent advances in large language models (LLMs) have led to powerful code assistant tools capable
                                         of generating code, fixing bugs, and even synthesizing simple programs from natural language
@@ -53,7 +49,6 @@ arXiv:2508.08322v1 [cs.SE] 9 Aug 2025
                                         and context, but a single prompt cannot capture all relevant details for every possible task. In our
                                         early experiments, a default Claude Code agent with a basic CLAUDE.md prompt often produced
                                         incomplete or incorrect solutions for non-trivial features. It might miss necessary edits in distant
-
 
                                                                                              1
 files or misuse an unfamiliar library, reflecting insufficient context comprehension. This aligns with
@@ -111,7 +106,6 @@ experimental results and case studies on applying the system to a real codebase.
 ysis and discussion of the key improvements and remaining challenges in Section 6, and conclude
 with future directions in Section 7.
 
-
 2    Related Work
 LLM-based Coding Agents. A number of recent systems have extended LLMs to operate as
 autonomous coding agents tackling complex software engineering tasks. Notably, HyperAgent
@@ -152,52 +146,28 @@ gains, whereas blindly retrieving similar code examples can sometimes hurt perfo
 lianceCoder uses chain-of-thought prompting to break a query into sub-tasks and retrieve pertinent
 API descriptions for each. In our system, we similarly retrieve two kinds of context: (1) external
 
-
                                                  3
                                   Intent Translator                Semantic Retrieval
                   User Request
                                       (GPT-5)                          (Elicit)
 
-
-
-
                                  Knowledge Synthesis
                                    (NotebookLM)                     Claude Orchestrator
 
-
-
-
                                                        backend                             frontend
-
-
-
 
                                                         devops                             reviewer
 
-
-
                                                                           SubAgents
-
-
-
 
                                                        VectorDB                           MCP Tools
 
-
-
-
                                                       Repository                           CI/CD
-
-
 
                                                                             Tools
 
-
-
-
 Figure 1: End-to-end pipeline: intent translation, retrieval and synthesis, orchestrated multi-agent
 coding with tools and memory.
-
 
 knowledge (papers, guides) related to the task via Elicit, and (2) internal codebase knowledge via
 a vector database and search tools. Retrieval-Augmented Generation (RAG) approaches have also
@@ -220,7 +190,6 @@ mainly rely on logs and intermediate results for analysis, but incorporating a v
 SeaView to trace agent decision-making could greatly aid future development and evaluation of
 context-engineered assistants.
 
-
 3    Methodology: Context Engineering Workflow
 Intent Translation with GPT-5. The process begins when a user submits a natural language
 query describing a desired code change or feature. This query may be ambiguous or underspecified.
@@ -233,16 +202,10 @@ query describing a desired code change or feature. This query may be ambiguous o
            Code    Chunker                                                                  Gen
                                               Zilliz
 
-
-
                                           Vector Index
                                          Unified adapter
 
-
-
-
 Figure 2: Retrieval pipeline: code-aware chunking and dual-index backend with a unified adapter.
-
 
 To ensure the system accurately grasps the requirements, we employ a high-end LLM (GPT-5,
 in our case) to act as an Intent Translator. This agent reformulates the query into a structured
@@ -288,26 +251,13 @@ search index using a vector database (we experimented with both ChromaDB and Zil
                         requirements
       Developer/PO                     Claude Orchestrator                       backend   frontend     devops   reviewer
 
-
-
-
                                                                                                 SubAgents
-
-
-
 
                      Liveblocks        Supabase       API Routes      Frontend
 
-
-
-
                            CI/CD          Vector DB       MCP Tools
 
-
-
-
                                          Runtime & Tooling
-
 
 Figure 3: System architecture: orchestrator delegates to sub-agents; agents act via tools and
 runtime stack.
@@ -322,7 +272,6 @@ identifiers. The combination of semantic and lexical search ensures that if the 
 the SchedulerPage component or a CalendarService class, the pertinent parts of those files will be
 retrieved. These code context snippets (with file names and relevant lines) are then available to
 the coding agents as supplementary context.
-
 
 4     System Architecture and Agent Orchestration
 4.1    Claude Multi-Agent Design
@@ -364,48 +313,27 @@ augments it with specific instructions and data for the current step.
 
                                     L1: Task Specification (Intent Translator)
 
-
-
                                  L2: External Knowledge (Elicit & NotebookLM)
-
-
 
                                 L3: Project Memory (CLAUDE.md, internal docs)
 
-
-
                                   L4: Retrieved Code Context (Vector DB, grep)
-
-
 
                                  L5: Execution Artifacts (diffs, logs, test results)
 
-
-
-
                                                Agent Prompt/Input
 
-
             Figure 4: Context layering: structured inputs flow into each agent’s prompt.
-
-
-
 
                                                          7
 4.2   Agent Orchestration Flow
 
-
                   Plan          Retrieve Context          Delegate           Edit/Implement
-
-
 
                                                              failures
                          Done          Integrate/PR           Review              Run Tests
 
                                                                         changes
-
-
-
 
       Figure 5: Claude orchestrator state machine with feedback from tests and code review.
 
@@ -468,7 +396,6 @@ Anthropic’s experiments with multi-agent research systems [7]. In our case stu
 was less a priority because many steps had inherent dependencies (you can’t test before code is
 written, etc.), but as AI agents become more adept at coordination, parallel execution could speed
 up complex multi-component feature implementations.
-
 
 5     Results
 We evaluated our context-engineered assistant on several non-trivial development tasks in the
@@ -534,7 +461,6 @@ solution outweighs the additional compute cost. We also note that the modular de
 to parallelize certain steps (though in our tests we ran sequentially); in future, this could further
 improve wall-clock efficiency.
 
-
 6    Discussion
 Effect of Context Engineering. The case studies and results illustrate how each element of our
 context engineering approach contributes to the overall performance. The intent translation step
@@ -544,7 +470,6 @@ focused on the wrong sub-problem or skipped a requirement. Having a clarified sp
 more relevant searches and a more coherent plan. Similarly, the use of Elicit and NotebookLM to
 inject external knowledge was validated in scenarios where the code change required understanding
 concepts outside the codebase. For instance, in one bug fix, the Planner agent suggested using
-
 
                                                  10
 a debounce mechanism for an API call; the knowledge summary included a brief explanation of
@@ -595,7 +520,6 @@ in relevant retrieval sources and agent specializations. The modular design allo
 additional agent (for example, we introduced a database-migrator agent to handle SQL schema
 changes in one case) without altering the core orchestrator logic. This suggests that as long as
 
-
                                                   11
 tasks can be clearly partitioned, the multi-agent approach can scale to very complex projects by
 simply growing the team of AI agents.
@@ -608,7 +532,6 @@ analysis). Finally, with the rapid progress in LLM capabilities, we anticipate t
 (like the Intent Translator) could eventually be subsumed by more powerful code-focused models,
 but the need to orchestrate multiple steps and use tools will persist. Our work provides a blueprint
 for how such orchestration can be done in a robust, context-rich way.
-
 
 7    Conclusion
 We presented a novel context engineering methodology for multi-agent LLM-based code assistants,
@@ -632,7 +555,6 @@ we can unlock capabilities that single monolithic prompts alone cannot achieve. 
 provides a foundation and inspiration for building the next generation of AI-assisted development
 tools.
 
-
 References
  [1] Bui, N. D. Q., Phan, H. N., and Nguyen, P. X. (2024). HyperAgent: Generalist Software
      Engineering Agents to Solve Coding Tasks at Scale. arXiv:2409.16299.
@@ -644,8 +566,6 @@ References
  [3] Wen, J., Guan, J., Wang, H., Wu, W., and Huang, M. (2025). CodePlan: Unlocking Reasoning
      Potential in Large Language Models by Scaling Code-form Planning. In Proceedings of ICLR
      2025.
-
-
 
                                                 12
 [4] Aggarwal, V., Kamal, O., Japesh, A., Jin, Z., and Schölkopf, B. (2025). DARS: Dynamic
@@ -662,8 +582,4 @@ References
 [7] Anthropic. (2025). How we built our multi-agent research system. Engineering Blog, published
     June 13, 2025.
 
-
-
-
                                                13
-

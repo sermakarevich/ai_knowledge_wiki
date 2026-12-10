@@ -28,8 +28,6 @@ Commit: beb36b58874c689be6fb907ebdc3d9844330160f
 4. Sync your application's functions with the [**Inngest Platform**](https://www.inngest.com/?ref=github-inngest-readme) or a [self-hosted Inngest server](#self-hosting).
 5. Inngest invokes your functions securely via HTTPS whenever triggering events are received.
 
-
-
 ### An example durable function
 
 Inngest Functions enable developers to run reliable background logic, from background jobs to complex workflows. An Inngest Function is composed of three key parts that provide robust support for retrying, scheduling, and coordinating complex sequences of operations:
@@ -76,8 +74,6 @@ await inngest.send({
 });
 ```
 
-
-
 ## Getting started
 
 Run the Inngest Dev Server using our CLI:
@@ -91,8 +87,6 @@ Open the Inngest Dev Server dashboard at http://localhost:8288:
 ![Screenshot of the Inngest dashboard served by the Inngest Dev Server](.github/assets/dashboard-screenshot-2024-09-23.png)
 
 Follow our [Next.js](https://www.inngest.com/docs/getting-started/nextjs-quick-start?ref=github-inngest-readme), [Node.js](https://www.inngest.com/docs/getting-started/nodejs-quick-start?ref=github-inngest-readme) or [Python](https://www.inngest.com/docs/getting-started/python-quick-start?ref=github-inngest-readme) quick start guides.
-
-
 
 ### Cloud sandboxes in local development (experimental)
 
@@ -133,16 +127,12 @@ remote dev server, use a local port forward; there is no public tunnel or sandbo
 access to your app's localhost. After an ambiguous connection failure, inspect
 the operation's state before repeating a command; the bridge does not retry it.
 
-
-
 ## SDKs
 
 - **TypeScript / JavaScript** ([inngest-js](https://github.com/inngest/inngest-js)) - [Reference](https://www.inngest.com/docs/reference/typescript?ref=github-inngest-readme)
 - **Python** ([inngest-py](https://github.com/inngest/inngest-py)) - [Reference](https://www.inngest.com/docs/reference/python?ref=github-inngest-readme)
 - **Go** ([inngestgo](https://github.com/inngest/inngestgo)) - [Reference](https://pkg.go.dev/github.com/inngest/inngestgo)
 - **Kotlin / Java** ([inngest-kt](https://github.com/inngest/inngest-kt))
-
-
 
 ## Project Architecture
 
@@ -170,8 +160,6 @@ To understand how self-hosting works, it's valuable to understand the architectu
 
 <br />
 
-
-
 ## Community
 
 - [**Join our Discord community for support, to give us feedback, or chat with us**](https://www.inngest.com/discord).
@@ -180,8 +168,6 @@ To understand how self-hosting works, it's valuable to understand the architectu
 - [Explore our public roadmap](http://roadmap.inngest.com/)
 - [Follow us on Twitter](https://twitter.com/inngest)
 - [Join our mailing list](https://www.inngest.com/mailing-list) for release notes and project updates
-
-
 
 ## Self-hosting
 
@@ -435,4 +421,3 @@ require (
 - tygo.yaml (~35 lines)
 - ui/ (dir, 1540 files, ~185428 lines)
 - vendor/ (dir, 5001 files, ~1565248 lines)
-

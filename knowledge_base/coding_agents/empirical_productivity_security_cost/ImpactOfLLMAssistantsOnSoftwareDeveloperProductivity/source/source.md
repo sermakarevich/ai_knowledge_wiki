@@ -22,9 +22,6 @@ Topic: coding_agents
                                          reveals that whether LLM-based assistants improve or degrade code quality remains unresolved, as existing studies report contradictory
                                          outcomes contingent on context and evaluation criteria. While the majority of studies (90%) adopt a multi-dimensional perspective
 
-
-
-
 arXiv:2507.03156v3 [cs.SE] 31 Jul 2026
                                          by examining at least two SPACE dimensions, reflecting increased awareness of the complexity of developer productivity, only 15%
                                          extend beyond three dimensions, indicating substantial room for more integrated evaluations. Satisfaction, Performance, and Efficiency
@@ -41,7 +38,6 @@ arXiv:2507.03156v3 [cs.SE] 31 Jul 2026
                                          Amr Mohamed, Maram Assi, and Mariam Guizani. 2026. The Impact of LLM-Assistants on Software Developer Productivity: A
                                          Systematic Review and Mapping Study. ACM Trans. Softw. Eng. Methodol. 1, 1 (January 2026), 42 pages. https://doi.org/10.1145/3809494
 
-
                                          1   Introduction
                                          Large Language Models (LLMs) are increasingly being integrated into the software engineering (SE) domain [1]. In
                                          particular, the emergence of LLM-assistants, the term we use to refer to generative AI tools powered by LLMs that
@@ -52,17 +48,12 @@ arXiv:2507.03156v3 [cs.SE] 31 Jul 2026
                                          Authors’ Contact Information: Amr Mohamed, amr.m@queensu.ca, Queen’s University, Kingston, ON, Canada; Maram Assi, assi.maram@uqam.ca,
                                          Université du Québec à Montréal, Montréal, QC, Canada; Mariam Guizani, mariam.guizani@queensu.ca, Queen’s University, Kingston, ON, Canada.
 
-
-
-
                                          This work is licensed under a Creative Commons Attribution 4.0 International License.
                                          © 2026 Copyright held by the owner/author(s).
                                          Manuscript submitted to ACM
 
-
                                          Manuscript submitted to ACM                                                                                                              1
 2                                                                       Amr Mohamed, Maram Assi, and Mariam Guizani
-
 
 programming, in which developers interactively engage with LLM-assistants throughout the software development
 process [16]. Since the public release of ChatGPT1 in late 2022, an expanding ecosystem of LLM-powered coding
@@ -111,7 +102,6 @@ neering. Notably, Frederick J Brooks noted in his 1975 book The Mythical Man Mon
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                     3
 
-
 for improving productivity, underscoring that software development is a complex, human-centric activity not easily
 optimized by simply adding more resources.
    This foundational perspective was further cemented by Tom DeMarco and Timothy Lister’s seminal work, Peopleware:
@@ -151,12 +141,8 @@ to offer a more nuanced lens on productivity, especially in collaborative settin
 and instead encourage the use of composite measures that reflect the complex and varied nature of software development
 work, including human-centric metrics.
 
-
-
-
                                                                                                   Manuscript submitted to ACM
 4                                                                     Amr Mohamed, Maram Assi, and Mariam Guizani
-
 
 3    Systematic Literature Review Methodology
 We aim to establish the current state of evidence on the effects of LLM-assistants on software developer productivity.
@@ -169,14 +155,12 @@ and their instrumentation, and identify critical gaps to guide future research i
 evidence-based practices in medical research and have been adapted for use in SE.
     In particular, this review is guided by the following research questions:
 
-
 RQ0: What are the characteristics of peer-reviewed studies that investigate the impact of LLM-assistants on
 software developer productivity?
        In RQ0, we contextualize the emerging research landscape surrounding LLM-assisted software development.
        Specifically, we examine this landscape from three angles: (1) an overview of the temporal distribution of pub-
        lications, (2) the publication venues and their disciplinary focus, and (3) the patterns of authorship across the
        research community.
-
 
 RQ1: What are the methodological strategies, procedures, and instruments used by peer-reviewed studies
 that investigate the impact of LLM-assistants on software developer productivity?
@@ -185,13 +169,11 @@ that investigate the impact of LLM-assistants on software developer productivity
        impact of LLM-assistants, (2) the procedures and study designs used to carry out these investigations, and (3) the
        instruments and metrics employed to evaluate software developer productivity.
 
-
 RQ2: What is the impact of LLM-assistants on software developer productivity?
        In RQ2, we explore the effects of LLM-assistants on software development practices. First, we summarize the
        overall findings from the identified primary studies. We supplement these findings by analyzing the reported
        benefits and risks of using LLM-assistants across diverse study settings. This question aims to provide a structured
        understanding of how these tools affect developers in practice and what trade-offs they introduce.
-
 
 RQ3: Which dimensions of developer productivity are investigated and how do these dimensions map onto
 the SPACE framework?
@@ -201,12 +183,8 @@ the SPACE framework?
        ciency and flow. This analysis offers a clear understanding of how the concept of productivity is operationalized
        across the existing body of work and highlights underexplored dimensions to guide future research.
 
-
-
-
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                                  5
-
 
 3.1    Pre-review mapping
 We adhere to the guidelines proposed by Kitchenham and Charters [40] for piloting the research protocol through
@@ -252,7 +230,6 @@ papers that met our criteria. These control papers, whose selection details are 
                     "AI") AND "Productivity" Title : (Software Engineer* OR Software Develop* OR Developer* OR
                     Coder* OR Programmer*)
 
-
   Inclusion and Exclusion Criteria. We select papers for our study based on the following inclusion (IC) and
 exclusion (EC) criteria. The supplemental material [20] includes the exclusion decision for each study based on specific
 IC & EC criteria.
@@ -261,7 +238,6 @@ IC & EC criteria.
       • (+) IC2: The paper is in English.
                                                                                                            Manuscript submitted to ACM
 6                                                                         Amr Mohamed, Maram Assi, and Mariam Guizani
-
 
       • (+) IC3: The paper has an accessible full text and was published in 2014 or later.
 
@@ -301,7 +277,6 @@ Scopus respectively, to improve the contextual relevance of matched terms [46]. 
 where the specified terms appear within five words of each other. This refinement is only applied in IEEE Xplore, Web
 of Science and Scopus, as the ACM Digital Library, Springer and ScienceDirect do not support it.
 
-
 5 https://dl.acm.org/
 6 https://ieeexplore.ieee.org/
 7 https://www.sciencedirect.com/
@@ -312,12 +287,8 @@ of Science and Scopus, as the ACM Digital Library, Springer and ScienceDirect do
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                                                7
 
-
                                           Records identified from
                                           Databases (n = 9,756):
-
-
-
 
                          Identification
                                               ACM (n = 4,044)
@@ -328,17 +299,11 @@ Manuscript submitted to ACM
                                                                                Duplicate records removed (n = 803)
                                               Springer (n = 380)
 
-
-
-
                                           Records screened by title and     Records excluded
                                           abstract                          (n = 8,725)
                                           (n = 8,953)
 
-
                                                                             Records excluded (n = 189):
-
-
 
                         Screening
                                                                                     EC1 (Out of Scope): n = 15
@@ -348,13 +313,10 @@ Manuscript submitted to ACM
                                                                                     EC5 (Accessibility): n = 3
                                                                                     ~IC1 (Investigate AI/LLM on Productivity): n = 5
 
-
                                           Records included (n = 39)
 
                                                                             Additional records from forward and
                                                                             backward snowballing (n = 5)
-
-
 
                                           Reports evaluated for quality
                                                                             Records excluded
@@ -364,12 +326,7 @@ Manuscript submitted to ACM
                         Included
                                           Total records included (n = 39)
 
-
-
-
           Fig. 1. Overview of the selection process for primary studies included in the review using PRISMA flow chart [47].
-
-
 
 3.2    Primary Study Selection Process
 We execute the search protocol as illustrated in Figure 1. First, we apply the finalized search strings on the selected
@@ -387,7 +344,6 @@ approach whereby records with insufficient information in the title and abstract
 
                                                                                                                              Manuscript submitted to ACM
 8                                                                            Amr Mohamed, Maram Assi, and Mariam Guizani
-
 
 decision were included in full-text review. The title and abstract screening process resulted in 228 papers (see Figure 1)
 with a total of 8,725 excluded papers.
@@ -427,7 +383,6 @@ specific criteria used.
                  QA10         Is there a clear statement of findings?
                  QA11         Is the study of value for research or practice?
 
-
     Following the scoring procedure proposed in [48], each criterion was graded on a five-point Likert scale: Excellent
 (4), Very Good (3), Good (2), Fair (1), and Poor (0). The detailed quality scores for each primary study are provided in
 the supplemental appendix [20]. Studies that failed to meet a minimum quality threshold of 50% average score [49]
@@ -436,7 +391,6 @@ studies. The majority of the studies were rated above 3. Detailed results of the
 replication package material [20].
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                                 9
-
 
                  34
                                                                                                        30
@@ -458,8 +412,6 @@ Manuscript submitted to ACM
                                                                      Year
 
                                                  Fig. 2. Publication frequency per year.
-
-
 
 3.4    Data Extraction and Synthesis
 In the final stage of the review process, the synthesis of findings for RQs across these studies were conducted over a
@@ -537,9 +489,6 @@ software developer is a relatively new topic that is just starting to build mome
  Software Engineering Education
                                   ICSE Software Engineering Education and Training (ICSE-SEET)                     [88]               5%
 
-
-
-
 4.3   Publication venues
 We extract the publication venue for each primary study. Table 3 shows the venues categorized by research focus. The
 majority (46%) of primary studies fall under“Software Engineering and Computer Science” published in venues including
@@ -553,7 +502,6 @@ design, and developer behavior.
 
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                                    11
-
 
 4.4     Most frequently used LLM tools
 Table 4 summarizes all LLM-assistants used across the primary studies. The most frequently evaluated tools are ChatGPT
@@ -586,14 +534,12 @@ studies) and GPT-3.5 (2 studies). All Other tools were used only once, such as C
             OpenAI API                     1       [85]
             Midjourney                     1       [85]
 
-
     RQ0- Summary
     The majority of studies (35 out of 39) were published after the release of ChatGPT in November 2022. Only four
     earlier studies (2014–2022) precede this period and rely on pre-LLM paradigms. Most authors (147 out of 154)
     contributed a single publication, while seven authors published two or more papers. Most studies were published in
     Software Engineering and Computer Science venues (18 studies), followed by Human-Computer Interaction venues
     (7 studies).
-
 
 5     RQ1: What are the methodological strategies, procedures, and instruments used by peer-reviewed
       studies that investigate the impact of LLM-assistants on software developer productivity?
@@ -616,9 +562,6 @@ strategy, used by 38% of the primary studies (15 out of 39). Laboratory experime
         Sample Study                                 [53, 58, 60, 65, 75, 81]                                                          15%
         Judgment Study                               [80, 83]                                                                          5%
 
-
-
-
               14
                                                                                                14                                         Procedure
                                                                                       13                                              Interview
@@ -628,12 +571,10 @@ strategy, used by 38% of the primary studies (15 out of 39). Laboratory experime
                                                                                                                                       Concept Implementation
               10
 
-
                         8
 
 Study Count
               8
-
 
               6
                                                                                                               5
@@ -648,11 +589,7 @@ Study Count
                                  Experiment           Simulation                  Experiment                             Study
                                                                        Strategy
 
-
                                   Fig. 3. The distribution of empirical procedures across methodological strategies.
-
-
-
 
  isolate the effects of LLM-assistants on specific development tasks. Field studies are the second most common strategy,
  representing 23% (9 out of 39) of the primary studies. Field studies prioritize ecological validity by observing developer
@@ -679,12 +616,9 @@ Study Count
   Interview                             [52, 64, 70, 74, 75, 78, 80, 82, 83, 86]                                                               26%
   Case Study                            [51, 52, 53, 63, 65, 70, 75, 76, 77, 83, 85, 86]                                                       31%
 
-
                                                                    10                                               10
 
                                                                     8                   8
-
-
 
                                                Intersection size
                                                                     6
@@ -704,8 +638,6 @@ Fig. 4. Classification of methodological procedures classification and their ove
 studies that use a specific research method, while the bars along the top indicate how many studies employ a given combination of
 methods. For example, the most common pairing is a user experiment combined with a survey, used in 10 unique studies.
 
-
-
 5.2   Distribution of the research procedures
 We adapt a fine-grained taxonomy identified from prior literature Glass, Vessey, and Ramesh [90] to assign one or
 more methodology procedures to each primary study, such as interviews, surveys, or user experiments (i.e., controlled
@@ -722,7 +654,6 @@ on their objectives, adopting a taxonomy from Hartson et al. [91] to classify th
 two approaches: formative and summative (see supplemental material [20] for detailed classification). A study with a
                                                                                                                               Manuscript submitted to ACM
 14                                                                        Amr Mohamed, Maram Assi, and Mariam Guizani
-
 
 formative objective primarily focuses on exploring, refining, or improving a process, tool, or methodology. In contrast,
 a study with a summative objective focuses on drawing conclusions about the effectiveness, outcomes, or impact of a
@@ -758,9 +689,6 @@ out of 39) of the studies rely only on quantitative analysis.
                          Validated Frameworks       Time Cost Quality (TCQ) Framework [81]
                                                     Resource-Based View (RBV) Framework [75, 81]
 
-
-
-
 5.3    Evaluation instruments
 Researchers employ various instruments, from self-reported surveys and interviews including validated questionnaires
 to behavioral & performance metrics as shown in Table 7. Self-reported methods remain predominant, often designed by
@@ -775,16 +703,10 @@ example, metrics such as time to completion or code quality metrics are mainly a
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                       15
 
-
 In contrast, field studies and sample studies, while still employing diverse sets of instruments, primarily rely on
 self-reported methods, such as surveys, interviews, and users’ open-ended feedback.
 
-
-
-
                        Fig. 5. Mapping between empirical strategies and instruments in primary studies.
-
-
 
 5.3.1 Time to completion. Measuring the time required to complete tasks is the most frequently used performance
 metric. 31% (12 out of 39) of the empirical primary studies employ this measure. The majority of studies that measured
@@ -803,7 +725,6 @@ by developers and the proportion of code authored by the LLM-assistants. These m
 reported acceptance rates from competing LLM-assistants to evaluate relative effectiveness.
                                                                                                      Manuscript submitted to ACM
 16                                                                        Amr Mohamed, Maram Assi, and Mariam Guizani
-
 
      One reason the acceptance rate metric is widely adopted is a study conducted by GitHub [65], which statistically
 analyzes the relationship between several interaction metrics related to code completion and developers’ self-reported
@@ -850,7 +771,6 @@ study finds that coding exhibits the highest reported gains, with an average 24%
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                                                                   17
 
-
 quality. A complementary study by the same author [75] investigates the use of LLM-based pair programming through
 a survey of 70 large global companies. While the findings confirm that LLM-assistants can enhance development
 throughput, the study also identifies a critical trade-off: increased throughput is negatively correlated with code quality
@@ -863,7 +783,6 @@ on organizational readiness and the ability to balance speed with software quali
     surveys. Time to completion is the most frequently used performance metric (31%, 12 out of 39). Acceptance rate is
     a frequently used behavioral metric, though some studies caution against its overuse. Cognitive load findings are
     mixed: 6 studies use NASA-TLX, but results vary from reduced effort to increased frustration.
-
 
 6     RQ2: What is the impact of LLM-assistants on software developer productivity?
 We conduct a thematic analysis of the findings reported in each primary study. Our analysis reveals several recurring
@@ -890,14 +809,8 @@ studies.
                                              Support
                                        knowledge acquisition
 
-
-
-
 Fig. 6. Radar plots summarizing how frequently each theme appears as benefit (left) and risk (right) across primary studies on
 LLM-assisted development.
-
-
-
 
 6.1    Benefits
 6.1.1 Accelerate software development. Time remains a central consideration in many definitions of developer produc-
@@ -911,7 +824,6 @@ coding” to be the second most frequent theme, mentioned in 14 responses (20%).
 18                                                                            Amr Mohamed, Maram Assi, and Mariam Guizani
 
                                 Table 8. Summary of LLM-assistants benefits on developer productivity
-
 
  Theme                        Summary
  Accelerate software          Studies highlight through self-reported methods that LLM-assistants accelerate software develop-
@@ -943,9 +855,6 @@ coding” to be the second most frequent theme, mentioned in 14 responses (20%).
  troubleshooting              fixes [68] without the need to consult extensive documentation [58]. LLM-assistants enable faster
                               bug identification and early defect detection [70].
 
-
-
-
 with 90 developers at a large firm reports that 52% of respondents perceived productivity boosts from using GitHub
 Copilot, with ratings progressively increasing week-over-week [79].
      Complementing these self-reports, studies using quantitative measures demonstrate that LLM-assistants can reduce
@@ -959,7 +868,6 @@ and human-bot teams based on repository activity metrics, finds that human-bot t
 productivity across all team sizes [53].
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                      19
-
 
 6.1.2 Minimize online code search. Minimizing online code search is the most frequently discovered finding that
 highlights LLMs benefit (see Figure 6). Indeed, multiple studies highlight the potential of LLM-assistants to reduce the
@@ -1006,7 +914,6 @@ Python) [51].
                                                                                                     Manuscript submitted to ACM
 20                                                                      Amr Mohamed, Maram Assi, and Mariam Guizani
 
-
      Further evidence is provided by Khojah et al. [56], who analyze developer interactions with ChatGPT. Their findings
 show that expert consultation is the most common use case, accounting for 62% of the analyzed conversations [56].
 Participants from the same study further highlight such benefits, where 75% of survey respondents report ChatGPT as
@@ -1052,7 +959,6 @@ evaluates code translation quality with and without LLM-assistant (i.e., TransCo
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                         21
 
-
 using several translation-related metrics (e.g., Translation Error, Language Error, Spurious Error) and find that the
 group supported with LLM-assistants exhibits fewer translation errors compared to the control group, resulting in a
 51% reduction in error rate.
@@ -1064,12 +970,9 @@ developers report that LLM-assistants accelerate the debugging process, by enabl
 defect detection by recognizing patterns and errors that developers may miss at manual check [70], and eliminating the
 need to consult extensive documentation [58].
 
-
 6.2   Risks
 
-
                   Table 9. Summary of reported risks associated with LLM-assistants in developer productivity
-
 
   Theme                 Summary
   Fail to meet require- LLM-assistants often do not meet functional or non-functional requirements [60, 63]. Developers
@@ -1096,15 +999,11 @@ need to consult extensive documentation [58].
                       impact of LLM-assistance for both human-human and human-agent collaboration and communication
                       [52].
 
-
-
-
   Table 9 shows several risk themes identified across the primary studies that may affect developer productivity. In
 this section, we describe the five risks categories: limit code quality, fail to meet requirements, promote over-reliance
 and cognitive offloading, reduce team collaboration, and disrupt the flow.
                                                                                                        Manuscript submitted to ACM
 22                                                                   Amr Mohamed, Maram Assi, and Mariam Guizani
-
 
 6.2.1 Fail to meet requirements. Developers acknowledge that not all the suggestions of LLM-assistants are accurate
 [82]. Many survey participants in [60, 63] mention that LLM-assistants often fail to meet both functional and non-
@@ -1151,7 +1050,6 @@ of such tools, which can introduce vulnerabilities and bugs. LLM-assistants ofte
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                 23
 
-
 refactoring tasks, especially when lacking semantic context. Moreover, in [68], 38% of the surveyed participants point
 to erroneous code as one of the limitations of ChatGPT, while 29% report limitations due to inefficient code. User
 experiments conducted by the authors of [57] reveal no significant improvements in code quality or correctness with
@@ -1171,7 +1069,6 @@ researchers use diverse metrics (e.g., such as cyclomatic complexity, defect den
 different dimensions of code quality. These contextual and methodological differences make direct comparison difficult
 and help explain why LLM-assisted code quality appears both improved and degraded across the literature.
 
-
 6.2.5 Reduce team collaboration. Relying on LLM-assistants can negatively impact productivity by reducing team
 collaboration and communication [56]. For instance, a field study [56] observes that excessive use of LLM-assistants
 may lead developers to favor consulting a chatbot over a colleague. In fact, the overconfidence of LLM-assistants’
@@ -1184,7 +1081,6 @@ to colleagues [64]. Teams report losing the organic conversations and synergy th
 each other [64]. These findings highlight the need for future studies to further investigate how LLM-assistants affect
 human-human collaboration and how they can be designed to foster team collaboration [52].
 
-
  RQ 2 - Summary
  Studies report mixed findings on the use of LLM-assistants, revealing both notable benefits and critical risks. The
  most frequently reported benefits include accelerated development, minimizing code search, and automating trivial
@@ -1196,7 +1092,6 @@ human-human collaboration and how they can be designed to foster team collaborat
 
                                                                                                Manuscript submitted to ACM
 24                                                                      Amr Mohamed, Maram Assi, and Mariam Guizani
-
 
 7 RQ3: Which dimensions of developer productivity are investigated, and how do these dimensions map
      onto the SPACE framework?
@@ -1241,7 +1136,6 @@ cited from prior work.
  Efficiency            Interruptions and flow [19, 104]   [52, 60, 65, 71, 80, 82, 84]                                       59%
                        Automation                         [58, 60, 66, 71, 78, 83]
 
-
      To synthesize and compare findings from our primary studies, we leverage thematic analysis, employing an adapted
 version of the SPACE framework. We use the five dimensions of the SPACE framework. To provide more granularity, we
 further refine these dimensions by including sub-dimensions. Specifically, we adapt some sub-dimensions from relevant
@@ -1270,12 +1164,9 @@ Manuscript submitted to ACM
 
                          Fig. 7. Distribution of sub-dimensions across each dimension of the SPACE framework.
 
-
                                                              5                                                              5
 
                                                              4                      4       4            4                                  4
-
-
 
                                          Intersection size
                                                              3             3                    3                                 3
@@ -1294,7 +1185,6 @@ Manuscript submitted to ACM
 
                                Fig. 8. The distribution of investigated SPACE dimensions and their overlap.
 
-
 related work [104]. When a specific concept was not captured by an existing sub-dimension, we ensure comprehensive
 coverage by including emerging sub-dimensions derived from our data. A structured taxonomy for our analysis is
 provided in Table 10. Figure 7 illustrates the distribution of the sub-dimensions across each dimension of the SPACE
@@ -1305,7 +1195,6 @@ dimension perspectives toward a more holistic understanding of the complex natur
 engineering (See figure 8). However, only 44% of the studies (17 out of 39) examine three or more of the SPACE
                                                                                                                                 Manuscript submitted to ACM
 26                                                                     Amr Mohamed, Maram Assi, and Mariam Guizani
-
 
 dimensions, with just 15% (6 out of 39) addressing four or more dimensions. This highlights the need for future work to
 capture the full breadth of how LLM-assistants impact productivity. We find that the most co-occurring combinations
@@ -1351,7 +1240,6 @@ communication or coordination, which is also highlighted by prior studies [105, 
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                    27
 
-
 regarding reduced team collaboration due to over-reliance on LLM-assistants (see Section 6.2.5), future studies should
 incorporate more investigation on team dynamics to better understand their impact in the LLM-assisted workflows.
 
@@ -1372,15 +1260,12 @@ incorporate more investigation on team dynamics to better understand their impac
                          Technical Debt                              [86]
                          Code Coverage                               [86]
 
-
-
     RQ3 - Summary
     Our analysis, framed by the SPACE framework, reveals that the majority of studies (90%, 35 out of 39) adopt a
     multidimensional view of productivity in SE, mostly combining two or more SPACE dimensions. However, only 15%
     (6 out of 39) of the studies examine four or more SPACE dimensions. Satisfaction (77%, 30 out of 39) is the most
     frequently investigated, followed by Performance (64%, 25 out of 39) and Efficiency (59%, 23 out of 39). In contrast,
     Activity (31%, 12 out of 39) and Communication (26%, 10 out of 39) is the least explored dimensions.
-
 
 8     Discussion
 This discussion synthesizes findings from 39 primary studies to derive cross-cutting insights, actionable guidance,
@@ -1400,8 +1285,6 @@ software life cycle [56, 76, 77]. As discussed in Section 6.1, LLM-assistants br
                                                                                                   Manuscript submitted to ACM
 28                                                                            Amr Mohamed, Maram Assi, and Mariam Guizani
 
-
-
                        Automation and faster development
                                                                                               Trust
                          Prototyping and brainstorming
@@ -1410,13 +1293,9 @@ software life cycle [56, 76, 77]. As discussed in Section 6.1, LLM-assistants br
                                                                                     Communication and teamwork
                                 Troubleshooting
 
-
-
                                                            Enhances    Reverses
 
                                                            Retrieves   Obsolesces
-
-
 
                                Code documentation
                                                                                       Traditional online search
@@ -1424,15 +1303,10 @@ software life cycle [56, 76, 77]. As discussed in Section 6.1, LLM-assistants br
                                                                                           Q&A platforms
                                    Legacy code
 
-
-
-
 Fig. 9. McLuhan’s Tetrad diagram illustrates the implications of LLM assistants on the productivity of software developers. The
 diagram captures four dimensions. Enhancement: how LLM-assistants amplify development speed; Obsolescence: which traditional
 practices are being displaced; Retrieval: which previously diminished practices are being revived; and Reversal: what adverse effects
 may emerge when LLM-assistants are pushed to the extreme.
-
-
 
 improved code quality and accelerated development, yet also introduce risks related to over-reliance, erosion of critical
 judgment, and reduced collaboration (Section 6.2).
@@ -1461,7 +1335,6 @@ code quality (Section 6.2.4) particularly when LLM-generated code is accepted wi
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                     29
 
-
 reliance on LLM-assistants may weaken collaboration and peer communication (Section 6.2.5), as developers turn to
 the LLM-assistant instead of teammates for feedback. Taken together, these findings suggest that productivity gains
 can diminish when LLM-assistants are used without adequate oversight. Uncritical reliance can undermine reflective
@@ -1470,7 +1343,6 @@ software quality. Practitioners should therefore use LLM-assistants critically: 
 preliminary drafts requiring thorough review, maintain active engagement in coding decisions, and balance
 tool use with collaborative practices to preserve reflective judgment, team communication, and long-term
 code quality.
-
 
 8.1.3 Obsolesce. The Obsolesce dimension of McLuhan’s Tetrad refers to the tools, practices, or roles that are diminished
 or displaced as a result of adopting new technologies. For LLM-assistants, traditional online search techniques for
@@ -1481,7 +1353,6 @@ competing solutions, and cultivate the search and validation that remain essenti
 incomplete. Practitioners should therefore treat LLM-assistants as a complement rather than a replacement
 for traditional information-seeking. They should continue maintaining proficiency in search and validation
 practices, cross-check suggestions against reliable sources.
-
 
 8.1.4 Retrieve. In McLuhan’s Tetrad, the Retrieve dimension reflects the resurgence or reintegration of practices that
 had diminished in relevance prior to the adoption of new technology. For LLM-assistants, previously neglected activities
@@ -1497,8 +1368,6 @@ assisted documentation, requirements elicitation, and legacy system support into
 enhance maintainability, preserve institutional knowledge, and improve long-term software quality, while
 still combining AI assistance with human expertise.
 
-
-
   Lessons learned. Across enhancement, reversal, obsolescence, and retrieval, three overarching lessons emerge:
   (1) Productivity gains are task-contingent, strongest for well-scoped and repetitive activities.
   (2) Uncritical reliance introduces diminishing returns through validation overhead and erosion of reflective practice.
@@ -1507,7 +1376,6 @@ still combining AI assistance with human expertise.
 
                                                                                                  Manuscript submitted to ACM
 30                                                                      Amr Mohamed, Maram Assi, and Mariam Guizani
-
 
 8.2     Implications and recommendations for software developers
 The integration of LLM-assistants into the software development workflow has profound implications, transforming
@@ -1533,7 +1401,6 @@ are not uniform across user groups. For instance, the study in [72] finds that n
 automation complacency, often accepting LLM-assistants suggestions uncritically and with minimal validation. While
 this may temporarily boost productivity, it also raises concerns about long-term skill development and critical thinking.
 
-
      Recommendation 1. Developers should cultivate calibrated trust by understanding the capabilities and limitations
      of LLM-assistants. Operationally, this recommends: (i) treating all LLM-generated code as preliminary output
      requiring validation through testing and review; (ii) cross-referencing suggestions against official documentation
@@ -1541,7 +1408,6 @@ this may temporarily boost productivity, it also raises concerns about long-term
      outputs; and (iv) periodically engaging in unassisted coding to preserve fundamental competencies. Cultivating
      such informed, critical trust is essential for maximizing benefits while safeguarding code quality, developer
      autonomy, and long-term skill development.
-
 
      Redefining the developer’s role from coder to reviewer. LLM-assistants often lack awareness of the broader
 context and intricacies of a complex software project [60, 63]. Developers often mitigate this issue by breaking down
@@ -1553,7 +1419,6 @@ LLM-assistants for code translation transforms the developer’s responsibility 
 code. Time saved in code generation can be lost in the evaluation and refinement phases, especially for complex tasks.
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                    31
-
 
 This can lead to diminishing returns on productivity if not managed effectively. [75]. These findings align with related
 work regarding “ironies of automation” [109], where the introduction of automation often shifts users’ roles from
@@ -1574,7 +1439,6 @@ implementation.
   rather than treating it as ancillary, and to adopt systematic approaches for assessing LLM outputs with respect to
   correctness, security, and adherence to project standards.
 
-
    Adapting the development workflow. The integration of LLM-assistants may disrupt established software
 development workflow, which can affect team collaboration and individual tasks. At the team level, we describe in
 section 6.2.5 how LLM-assistants may reduce collaboration among software teams. It remains unclear to what extent the
@@ -1592,7 +1456,6 @@ especially when suggestions are too frequent or conflict with other tools, can d
   assistants, particularly for decisions affecting shared codebases, and to document LLM-assisted decisions in commit
   messages or design records to preserve collective awareness.
 
-
    Organizational factors and adoption strategy. The effectiveness of LLM-assistants depends on organizational
 context. Studies examining productivity at the organizational level (Section 5.3.4) analyze how firm-level or team-level
 practices shape the adoption and outcomes of LLM-assisted development. Evidence from industry-level econometric
@@ -1601,14 +1464,12 @@ These findings highlight the importance of organizational readiness and governan
                                                                                                   Manuscript submitted to ACM
 32                                                                       Amr Mohamed, Maram Assi, and Mariam Guizani
 
-
 with quality through clear accountability and quality-assurance processes. Moreover, as shown in 6.2.5, reliance on
 LLM-assistants can alter communication patterns and reduce collaboration among developers. To sustain long-term
 benefits, organizations should embed LLM-assistants into workflows through well-defined policies and structured
 review procedures that ensure AI-generated artifacts receive rigorous oversight. As LLMs continue to advance in
 capability and autonomy, organizations should periodically revisit their adoption strategies and governance frameworks
 to ensure that new generations of tools strengthen, rather than disrupt, team collaboration, trust, and code quality.
-
 
      Recommendation 4. Organizations should assess their readiness for LLM-assisted development and adopt
      strategies that align productivity gains with code quality. This includes investing in training to cultivate calibrated
@@ -1618,14 +1479,12 @@ to ensure that new generations of tools strengthen, rather than disrupt, team co
      appropriate for LLM assistance, mandate enhanced review processes for LLM-generated code in high-risk modules,
      and monitor team collaboration patterns to detect and mitigate any erosion of knowledge sharing.
 
-
      Professional and Ethical Considerations. The integration of LLMs into software engineering introduces complex
 professional and ethical challenges related to accountability, transparency, and fairness. The black-box nature of
 proprietary LLM systems presents a transparency deficit. These tools frequently do not provide sources or references for
 their generated code, which hinders developers’ ability to conduct rigorous validation and understand the code’s lineage
 or security implications [58, 63]. This lack of transparency contributes to accountability gaps when LLM-generated
 code introduces defects, vulnerabilities, or potentially copyrighted material.
-
 
      Recommendation 5. Organizations should mandate explicit disclosure of AI-assisted contributions and establish
      clear accountability frameworks that define ownership, review requirements, and traceability of AI-generated
@@ -1634,8 +1493,6 @@ code introduces defects, vulnerabilities, or potentially copyrighted material.
      standard software quality assurance processes, treating AI output as both a technical and socio-technical artifact.
      Finally, where feasible, practitioners should favor tools and workflows that improve transparency and traceability,
      enabling informed validation and responsible professional judgment.
-
-
 
 8.3     Implications and recommendations for researchers
 Open issues and research gaps. Our synthesis identifies several gaps that require attention from the research
@@ -1648,7 +1505,6 @@ short-term laboratory designs that cannot capture cumulative technical debt, sus
 gains, or skill erosion over extended periods. Fourth, the field lacks standardized metrics and validated instruments,
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                      33
-
 
 which impedes cross-study comparison and cumulative knowledge building. Fifth, the conditions under which LLM-
 assistants improve versus degrade code quality remain unresolved, as this outcome is reported as both a benefit and a
@@ -1664,9 +1520,6 @@ time. Short-term studies alone cannot determine whether initial gains are sustai
 risks such as skill erosion, automation complacency, cumulative technical debt in evolving systems, or whether observed
 throughput translates into lasting organizational benefits.
 
-
-
-
   Recommendation 1. Researchers should adopt shared evaluation frameworks and validated instruments that
   allow comparability. Future work should include longitudinal, field, and team-based studies that capture long-term
   outcomes. Specifically, future investigations should: (i) employ standardized cognitive load measures to reconcile
@@ -1674,9 +1527,6 @@ throughput translates into lasting organizational benefits.
   periods rather than single sessions; (iii) conduct organizational case studies that capture real-world complexity;
   and (iv) triangulate quantitative metrics with qualitative insights to elucidate the mechanisms underlying observed
   effects.
-
-
-
 
   On the dimensions of productivity. Existing work agrees that developer productivity is a multi-dimensional
 and context-sensitive construct [27]. This complexity is magnified in the context of LLM-assisted development. Our
@@ -1692,10 +1542,8 @@ continue to advance, particularly in reasoning, and multimodal understanding, th
 studies should therefore examine how improvements in model capability reshape the balance between productivity,
 collaboration, and quality.
 
-
                                                                                                     Manuscript submitted to ACM
 34                                                                      Amr Mohamed, Maram Assi, and Mariam Guizani
-
 
      Recommendation 2. Researchers should continue advancing multidimensional evaluations of developer productiv-
      ity by systematically addressing underexplored SPACE dimensions, particularly Communication and Collaboration.
@@ -1706,7 +1554,6 @@ collaboration, and quality.
      developer well-being, occupational stress, and sustainable work practices; (iii) shifts in the allocation of developer
      time across tasks following LLM adoption; and (iv) the development and validation of instruments specifically
      designed for LLM-assisted development contexts.
-
 
      Accounting for confounding variables. The variations in reported productivity outcomes across studies can
 often be attributed to confounding variables such as developer experience, task complexity, and domain context. These
@@ -1727,7 +1574,6 @@ report these contextual variables to enhance fairer comparisons and more cumulat
      organizational context to facilitate meta-analytic synthesis; and (iv) conducting replication studies across diverse
      populations, tools, and contexts to establish boundary conditions for reported findings.
 
-
 9     Threats to Validity
 This systematic review acknowledges several threats to the validity of its findings, which arise both from the methodology
 employed and the evolving nature of the primary evidence base.
@@ -1741,7 +1587,6 @@ findings. Another threat relates to the challenge of identifying the human-cente
 LLM research. Our initial search strings include terms such as “performance” or “efficiency”, which yielded results
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                     35
-
 
 focused on the technical applications of LLMs rather than their impact on developer productivity. This issue stems
 from the broad scope of LLM4SE research [1], where such keywords frequently describe model behavior or algorithmic
@@ -1764,9 +1609,6 @@ assigning findings to specific sub-dimensions required interpretive decisions. T
 during data coding. To mitigate this, we adapted definitions from prior literature [19, 104] to better fit the context of
 our review, and discussed coding decisions collaboratively in team meetings.
 
-
-
-
 9.2   Limitations of the Primary Evidence Base
 Formative and controlled studies. A notable limitation inherited from the primary literature is the high proportion
 of formative (59%) and laboratory experiment (38%) studies (see section 5). While this emphasis provides strong internal
@@ -1787,7 +1629,6 @@ this fast-evolving field.
 
                                                                                                    Manuscript submitted to ACM
 36                                                                     Amr Mohamed, Maram Assi, and Mariam Guizani
-
 
 10      Conclusion
 In this paper, we investigate LLM-assistants’ impact on developer productivity. To achieve this, we systematically
@@ -1833,7 +1674,6 @@ References
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                  37
 
-
  [10]   Shubhang Shekhar Dvivedi et al. “A comparative analysis of large language models for code documentation
         generation”. In: Proceedings of the 1st ACM International Conference on AI-Powered Software. 2024, pp. 65–73.
  [11]   Maram Assi, Safwat Hassan, and Ying Zou. “LLM-Cure: LLM-based Competitor User Review Analysis for
@@ -1877,7 +1717,6 @@ Manuscript submitted to ACM
         Conference on software engineering companion. 2016, pp. 21–30.
                                                                                                 Manuscript submitted to ACM
 38                                                                      Amr Mohamed, Maram Assi, and Mariam Guizani
-
 
  [29]   Minghui Zhou and Audris Mockus. “Developer fluency: Achieving true mastery in software projects”. In:
         Proceedings of the eighteenth ACM SIGSOFT international symposium on Foundations of software engineering.
@@ -1923,7 +1762,6 @@ Manuscript submitted to ACM
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                    39
 
-
  [47]   Matthew J Page et al. “The PRISMA 2020 statement: an updated guideline for reporting systematic reviews”.
         In: BMJ 372 (2021). doi: 10.1136/bmj.n71. eprint: https://www.bmj.com/content/372/bmj.n71.full.pdf. url:
         https://www.bmj.com/content/372/bmj.n71.
@@ -1964,11 +1802,8 @@ Manuscript submitted to ACM
  [63]   Nicole Davila et al. “An industry case study on adoption of ai-based programming assistants”. In: Proceedings of
         the 46th International Conference on Software Engineering: Software Engineering in Practice. 2024, pp. 92–102.
 
-
-
                                                                                                   Manuscript submitted to ACM
 40                                                                      Amr Mohamed, Maram Assi, and Mariam Guizani
-
 
  [64]   Ebtesam Al Haque et al. “The Evolution of Information Seeking in Software Development: Understanding the
         Role and Impact of AI Assistants”. In: Proceedings of the 33rd ACM International Conference on the Foundations
@@ -2014,7 +1849,6 @@ Manuscript submitted to ACM
 Manuscript submitted to ACM
 The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study                   41
 
-
  [82]   Wendy Mendes, Samara Souza, and Cleidson De Souza. “" You’re on a bicycle with a little motor": Benefits and
         Challenges of Using AI Code Assistants”. In: Proceedings of the 2024 IEEE/ACM 17th International Conference on
         Cooperative and Human Aspects of Software Engineering. 2024, pp. 144–152.
@@ -2059,7 +1893,6 @@ Manuscript submitted to ACM
                                                                                                  Manuscript submitted to ACM
 42                                                                  Amr Mohamed, Maram Assi, and Mariam Guizani
 
-
 [100]   Prem Devanbu et al. “Analytical and empirical evaluation of software reuse metrics”. In: Proceedings of IEEE
         18th International Conference on Software Engineering. IEEE. 1996, pp. 189–199.
 [101]   Shraddha Barke, Michael B James, and Nadia Polikarpova. “Grounded copilot: How programmers interact with
@@ -2083,8 +1916,4 @@ Manuscript submitted to ACM
 
 Received 2 July 2025; revised 4 Feb 2026; accepted 17 March 2026
 
-
-
-
 Manuscript submitted to ACM
-

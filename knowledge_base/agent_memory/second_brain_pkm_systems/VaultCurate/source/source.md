@@ -15,8 +15,6 @@ Commit: 3eeb21c7fa2f7ceaa1200650ef0f7875d5c59fd9
 
 <div align="center">
 
-
-
 # Vault Curate
 
 [![Website](https://img.shields.io/badge/website-notoriouslab.github.io-7C3AED?style=flat-square)](https://notoriouslab.github.io/vault-curate/)
@@ -40,8 +38,6 @@ Semantic search and connection-finding for your Obsidian notes, strong on Chines
 
 ---
 
-
-
 ## Why I built Vault Curate
 
 As my notes piled up, I kept running into the same problems:
@@ -53,8 +49,6 @@ As my notes piled up, I kept running into the same problems:
 
 Vault Curate is built for exactly these.
 
-
-
 ### A few things I insist on
 
 - **Nothing leaves your machine by default.** Everything runs on your own computer: the model is about 110 MB and downloads once, no API key needed. AI curation only sends data out if you point it at a cloud service, and that choice is yours.
@@ -63,8 +57,6 @@ Vault Curate is built for exactly these.
 - **Works on your phone too.** Build the index on desktop, let iCloud, Obsidian Sync or Syncthing carry it over, and search on your phone directly: no re-indexing, no model download.
 
 ---
-
-
 
 ## What it does
 
@@ -78,8 +70,6 @@ Three things work out of the box with zero setup; the fourth (AI curation) is of
 **Every connection waits for your call.** Like one? Turn it into a real wikilink in one click. Don't? Hit **✕** and that pair is never suggested again, even after renames or index rebuilds. Hot/Cold follows what you do, too: *editing* a note counts as using it again, merely opening it doesn't.
 
 ![Semantic relation overview](./docs/concept-graph.png)
-
-
 
 ### 🔍 Find: semantic search
 
@@ -101,8 +91,6 @@ Search by meaning, not just literal characters. Three searches run at once and m
 - **Export the results to a Canvas**: the **Export results to Canvas** button on the Search tab lays your current results out on an editable Canvas: the query in the middle, the top 12 results around it, each edge labeled with that result's relevance score. This is the *result space of one search*, where the relation graph below is the *neighborhood of one note*. Past 12 results a notice tells you how many were left out; nothing is cut silently.
 
 ![Search results + Canvas drag](./docs/search-canvas.png)
-
-
 
 ### 🕸 See connections: relation graph / semantic path / expand in place
 
@@ -128,8 +116,6 @@ Entry points: the command palette, right-click **VC: Generate relation graph**, 
 - **Yes → Apply purple edges as wikilinks.** Right-click a generated `.canvas` (or run the command) → a checkbox dialog lists every purple edge grouped by source note; Cmd/Ctrl+hover any name for a native page preview. Checked pairs are written into the notes' **Related** section as real wikilinks (both notes by default, source-only via **Advanced → Bidirectional promotion**), and the edges turn gray with direction arrows on the spot. Nothing is written unchecked, and accepted pairs never come back as suggestions: they're real links now.
 - **No → Don't suggest this again.** The same dialog carries a per-pair *Don't suggest* button, and every suggestion row in the sidebar (Find Similar, Discover) has a hover **✕**. A dismissed pair vanishes from all suggestion surfaces, its slot refilled by the next candidate, so rejecting never shrinks your results. Changed your mind? Everything is reviewable and restorable under **Settings → Advanced → Hidden suggestions**, each entry with an open-note link and a copy-path button.
 
-
-
 ### ♻️ Rediscover: Hot/Cold tiering + Discover
 
 A good note shouldn't cease to exist just because you forgot it. Notes are auto-tiered by **internal links + recency**: **Hot** (linked, or created/edited recently; any edit counts as a deliberate touch; merely opening a note does not), **Cold** (orphan and untouched for a while). The cutoff is tunable under Advanced → Hot window (days) and applies instantly: tiers are derived live at query time.
@@ -143,8 +129,6 @@ Discover works on **notes**, not query strings: it actively surfaces semanticall
 - Also on a Canvas: the Search tab's **Export results to Canvas** button does the same for a query's results, so a search's result space and a note's neighborhood can sit side by side
 
 ![Discover sidebar: current note](./docs/discover-current-note.png)
-
-
 
 ### ✨ Curate (optional, off by default)
 
@@ -214,4 +198,3 @@ Turn it on under **Settings → AI Curation → Enable AI curation** to unlock t
 - test/ (dir, 82 files, ~8692 lines)
 - tsconfig.json (~19 lines)
 - vitest.config.ts (~18 lines)
-

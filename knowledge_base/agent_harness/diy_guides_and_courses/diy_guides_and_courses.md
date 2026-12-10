@@ -16,6 +16,5 @@ Part of [[../agent_harness|agent_harness]] — Learn by building: practical guid
 - [[NaturalLanguageHarnesses/summary]] — Harness as portable natural-language doc run by a shared runtime; matches coded harnesses on benchmarks.
 - [[AGENTIC_ENGINEERING_PATTERS/summary]] — Practitioner guide: harness quality, review discipline, and reusable knowledge as the engineer's new core responsibilities.
 
-<!-- no overview entry yet -->
-- [[OpenAIHarnessEngineering/summary]]
-- [[SydneyRunkle20260918/summary]]
+- [[OpenAIHarnessEngineering/summary]] — Ships a real product with zero hand-written code over five months via coding agents, formalizing harness engineering around repo maps, legibility, enforced architecture, and agent review.
+- [[SydneyRunkle20260918/summary]] — Archived social post whose record preserves no readable text beyond its link, timestamp, and engagement counts, so no substantive claim can be summarized.

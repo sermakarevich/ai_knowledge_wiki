@@ -74,9 +74,6 @@ Memory "dreams," agents self-verify adversarially, and the terminal UI is hand-r
 
 Want me to expand on any section (e.g., full CLAUDE.md template, how to run a local reimplement, or dive into a specific file like bashSecurity.ts)? Or generate architecture diagrams / compare to other agents? Just say the word.
 
-
-
-
 1. **@iamfakeguru** (7.6K likes) – Deepest reverse-engineering thread so far. Analyzed vs. billions of agent logs → exposed employee-only verification gates, context compaction death spiral, brevity mandates, sub-agent swarming, 2K-line file read caps, tool-result truncation, grep-not-AST limitations + published a CLAUDE.md override for “employee-grade” performance.  
    https://x.com/iamfakeguru/status/2038965567269249484
 

@@ -7,9 +7,6 @@ Research-Target: Self-Improvement Memory: continual recursive self-improvement m
 
                                                                                                                                                                                2026-11-13
 
-
-
-
                                          Self-Improvement Memory Enables Continual
                                          Recursive Self-Improvement
                                          Xin Yu1,4,* , Fei Xia1 , Jiaqi Pan1 , Youbao Tang1 , Chengzhi Liu1 , Adams Yu2 , Sicong Jiang2 , Yanfei Chen3 ,
@@ -21,9 +18,6 @@ Research-Target: Self-Improvement Memory: continual recursive self-improvement m
 
                                           {xinyulucas, feixia, jiaqip, tangyoubao, chengzhiliu, adamsyuwei, jiangsicong, yanfeichen, yuti}@google.com,
                                          lzxue@psu.edu
-
-
-
 
 arXiv:2611.18856v1 [cs.LG] 13 Nov 2026
                                          Harness optimization is often studied with a fixed
@@ -48,7 +42,6 @@ arXiv:2611.18856v1 [cs.LG] 13 Nov 2026
                                                                                                                                   (a) Transfer and continued improvement
                                          ring harness problem and records their rationale,
 
-
                                                                                                            Held-out score
                                                                                                                                                               With SIM 84.75
                                                                                                                             85
@@ -71,7 +64,6 @@ arXiv:2611.18856v1 [cs.LG] 13 Nov 2026
                                          Keywords: Recursive self-improvement, agent har-                endpoints with matched rounds and candidates.
                                          nesses, continual learning
 
-
                                          1. Introduction                                                 but finding useful changes by hand requires re-
                                                                                                          peated engineering and evaluation (Lin et al.,
                                          An LLM agent depends on both its policy model                   2026; Xia et al., 2026). Recent work automates
@@ -81,12 +73,9 @@ arXiv:2611.18856v1 [cs.LG] 13 Nov 2026
                                              * This work was done while Xin Yu was an intern at          et al., 2026; Lin et al., 2026; Xia et al., 2026).
                                          Google.                                                         Although evolved harnesses can improve per-
 
-
                                          Corresponding author(s): xinyulucas@google.com
                                          © 2026 Google. All rights reserved
                        Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
 formance on other benchmarks or models (Lin               Self-Improvement (CRSI), in which harness
 et al., 2026; Wu et al., 2026; Xia et al., 2026; Xu       optimization continues after a benchmark or
@@ -154,11 +143,8 @@ models or data.
                                                           the conditions under which evolved modifica-
   In this work, we study Continual Recursive              tions transfer. Meta-Harness and AHE search
 
-
                                                                                                           2
                         Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
 over harness code using execution traces and               3. Method
 scores (Lee et al., 2026; Lin et al., 2026). Other
@@ -226,12 +212,8 @@ ued optimization and memory for task-solving               3.2. Self-Improvement
 agents.                                                    SIM groups edits by the recurring harness prob-
                                                            lems they address. For a root-cause hypothesis
 
-
                                                                                                                 3
                                Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
-
 
                                                                                                   Candidate
                                                 Feedback                                          harnesses
@@ -240,7 +222,6 @@ agents.                                                    SIM groups edits by t
      tasks                 Run M in Ht                     Read code + history                                                 Screen candidates
                                                                                                 Ht(1) , … , Ht(k)
                            Frozen policy                     Propose k edits                                                    Verify + select
-
 
                                                                                   read SIM
                              record
@@ -252,18 +233,13 @@ agents.                                                    SIM groups edits by t
                                                                      Model, benchmark, round                           Selected edit
                                                                                                                         + outcome
 
-
                                  Next round
                                                                      Retained harness Ht + 1
                                                                      Keep Ht if no edit is selected
 
-
-
-
 Figure 2 | SIM in the agentic outer loop. Starting from ( HS , MS ), the proposer and selector consult
 SIM (dashed arrows) to improve the harness on evolve-set tasks. After selection, SIM records the
 chosen edit and its measured outcome (teal arrow). Held-out evaluation stays outside the loop.
-
 
 ci , such as premature completion, an entry is                        earlier attempts. If no edit is accepted, et = ∅
                                                                      and U (Mt , ∅) = Mt . Entries with identical
@@ -294,11 +270,8 @@ or fails to fix a predicted task. The update                          from the s
 Mt+1 = U (Mt , et ) appends this record to the                        target policy, tasks, and round and candidate
 cited problem or creates a new entry, preserving                      budgets. Each keeps its assigned memory condi-
 
-
                                                                                                                                                    4
                       Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
 tion throughout target RSI, while retaining the          Transitions, models, and budgets. Cross-
 ordinary target-run history Dt (Appendix C.3).           dataset CRSI uses Gemini 3.8 Flash (Google
@@ -363,11 +336,8 @@ task, with every rollout included in the score.          benchmark-specific rubr
                                                          scores for workspace, and pass rate or medal
                                                          score for engineering (Appendix B). Before and
 
-
                                                                                                           5
                        Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
 after scores evaluate the starting harness and the        Gemini model          Seed          Fresh RSI   CRSI
 version retained after the final target round on
@@ -428,11 +398,8 @@ trol for the memory procedure.                            in two of the three su
                                                           points on Gemini 3.5 Flash and 1.6 on Gemini
                                                           3.8 Flash, while finishing 0.8 points lower on
 
-
                                                                                                              6
                                                       Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
                                                       Cold Start            Harness Transfer           Problem-Only Memory                  Full SIM (ours)
 
@@ -443,20 +410,15 @@ trol for the memory procedure.                            in two of the three su
                               16.36
                          15                                                                               15
 
-
                           0                                                                                0
                                                  (a) Coding / AHE                                                                 (b) Coding / Terminus-2
 
                         100                                                                              100
 
-
-
-
 Held-out target score
                               68.60 72.00     71.40 71.00          71.40 73.40       71.40 73.60               75.72 75.92        72.92 74.12      72.92 75.52     72.92 77.92
 
                          50                                                                               50
-
 
                           0                                                                                0
                                               (c) Text cls. / NoMemory                                                            (d) Text cls. / FewShotAll
@@ -467,11 +429,8 @@ Held-out target score
 
                          50                                                                               30
 
-
                           0                                                                                0
                                                (e) Workspace / ReAct                                                               (f) Engineering / ReAct
-
-
 
   Figure 3 | Cross-dataset CRSI: held-out target scores before (open bars) and after (filled bars) target
   RSI. The three transfer conditions share the source-evolved harness; Cold Start uses the seed. Axis
@@ -488,9 +447,6 @@ Held-out target score
                                               13.94                13.94             13.94
                          15                                                                               50
 
-
-
-
 Held-out target score
                           0                                                                                0
                                                  (a) Coding / AHE                                                                 (b) Text cls. / FewShotAll
@@ -501,23 +457,15 @@ Held-out target score
                                                                                                                                   34.78            34.78           34.78
                          50                                                                               30
 
-
-
                           0                                                                                0
                                                (c) Workspace / ReAct                                                               (d) Engineering / ReAct
-
-
 
   Figure 4 | Cross-model CRSI from Opus 5.5 to Gemini 3.8 Flash, with benchmark and split fixed.
   Open and filled bars show held-out scores before and after Gemini’s target RSI. Transfer conditions
   share the Opus-evolved harness; Cold Start uses the seed (Table 6).
 
-
-
                                                                                                                                                                                    7
                           Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
 Harness construction        Evolve     Held-out       All      Run       Start       No SIM      SIM         ∆
 B1: Per-model harnesses       77.40        75.20    76.30         1      18.18           20.61   22.42   +1.81
@@ -581,21 +529,14 @@ edits.                                                       proposer uses the g
 SIM improves continuation from the same                      sus optimality. Without SIM, the run tightens
 evolved harness. We repeat source RSI ten                    the gate, twice repairs completion deadlocks,
 
-
                                                                                                              8
                                                   Self-Improvement Memory Enables Continual Recursive Self-Improvement
 
-
-
                                                      Cold Start           Harness Transfer                Problem-Only Memory                Full SIM
-
 
                         26                                                       24.85               26
 
                         24                                                                           24
-
-
-
 
    Held-out TB4 score
                                                                                                                                                                 21.82
@@ -628,13 +569,10 @@ SIM − No SIM
 
                                                                        (c) Paired advantage across ten source runs
 
-
-
 Figure 5 | Coding optimization (TB2.1→TB4). (a,b) Held-out TB4 scores of retained harnesses after
 each target round; round 0 is the starting harness. (c) Final-score differences (SIM minus No SIM)
 across ten paired continuations from independently evolved Terminus-2 harnesses. The dashed line
 marks the mean; Table 3 gives individual scores.
-
 
 and misattributes the inherited gate to its own                                              round 2 from Terminus-2. In the AHE source-
 first round. The requirement carries over; its                                               retention trace, all transfer conditions start at
@@ -662,8 +600,6 @@ final score (20.61) by round 5 from AHE and
 
                                                                                                                                                                         9
                       Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
 source runs. The cases show how this history                Learning Representations, 2026. URL https:
 helps the proposer and selector reuse earlier               //proceedings.iclr.cc/paper_files/paper/
@@ -724,8 +660,6 @@ L. A. Agrawal, S. Tan, D. Soylu, N. Ziems,
                                                                                                           10
                       Self-Improvement Memory Enables Continual Recursive Self-Improvement
 
-
-
   Volume 1 (Long and Short Papers), pages 3586–          P. Hebbar, Y. Manawat, S. Verboomen,
   3596, 2019. doi: 10.18653/v1/N19-1361. URL               A. Ivanova, et al.    SIA: Self Improving
   https://aclanthology.org/N19-1361/.                      AI with Harness & Weight Updates. arXiv
@@ -783,8 +717,6 @@ Harvey AI. Harvey LAB: The Legal Agent                     tent Decision History
 
                                                                                                           11
                        Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
   1819–1829. Association for Computational Lin-              2026. URL https://arxiv.org/abs/2609.381
   guistics, 2026. doi: 10.18653/2026.emnlp-ind               43.
@@ -857,8 +789,6 @@ C. Qian, K. Zhu, B. Li, Z. Wang, et al. Learning
                                                                                                          12
                       Self-Improvement Memory Enables Continual Recursive Self-Improvement
 
-
-
 T. Wei, Z. Shi, M. Lin, B. He, et al. Evo-Harness:          et al. Harmony Harness: Multi-Objective
    Context-to-Harness Skill Compilation for Self-           Self-Evolution of Agent Harnesses. arXiv
    Evolving Agents. In Proceedings of the 2026              preprint arXiv:2610.15150, 2026a. URL https:
@@ -915,8 +845,6 @@ W. Yu, L. Miculicich, B. D. Mishra, J. Chen,
                                                                                                          13
                       Self-Improvement Memory Enables Continual Recursive Self-Improvement
 
-
-
   2026d. URL https://arxiv.org/abs/2603.1
   9461.
 Q. Zhang, C. Hu, S. Upasani, B. Ma, et al. Agen-
@@ -950,13 +878,8 @@ C. Zheng, C. Xue, B. Liang, J. Yang, et al.
   arXiv:2606.17546, 2026. URL https://arxi
   v.org/abs/2606.17546.
 
-
-
-
                                                                                              14
                        Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
 Guide to the Appendices                                   weakness mining, harness proposals, and
                                                           regression-based validation (Zhang et al.,
@@ -1019,8 +942,6 @@ itself is performed. Self-Harness combines                mark with free-text ev
                                                                                                            15
                        Self-Improvement Memory Enables Continual Recursive Self-Improvement
 
-
-
 task replay. Harness2 retains adopted harnesses           problems therefore also has precedent. Meta-
 and refinement lessons in a library and tests its         Skill freezes learned support-design principles
 reuse across benchmarks (Xu et al., 2026a). Re-           to construct a harness for each test task (Qian
@@ -1080,8 +1001,6 @@ et al., 2026). Organizing improvement around
 
                                                                                                         16
                       Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
 ments have additional settings described in Ap-          B.2. How Are the Splits Used?
 pendices C.5 and C.6, respectively.
@@ -1150,13 +1069,8 @@ use the corresponding T inventory in Table 4 for
                                                          scores zero.
 both stages.
 
-
-
-
                                                                                                         17
                        Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
                                                               Evolve                 Held-out
 Domain         Benchmark              Total          tasks / rollouts          tasks / rollouts     Metric
@@ -1181,7 +1095,6 @@ inventory is split uniformly at random into approximately equal halves, with fiv
 per task. Frontier-Eng’s overlapping EngDesign component receives no credit but remains in the
 denominator. The three workspace targets are evolved jointly and reported as their equal-weight
 mean; the merged row sums their task and rollout counts.
-
 
 B.4. Text Classification                                  example i in rollout r. The percentage accuracy
                                                           is
@@ -1224,13 +1137,10 @@ whether harness H predicts the correct label for
                                                                                                              18
                       Self-Improvement Memory Enables Continual Recursive Self-Improvement
 
-
-
 ing interface and model are fixed across com-            uation across model generations and shared-
 parison conditions within each benchmark. We             harness construction (§4.3.2–4.3.3). Benchmark
 express each benchmark score on a 0–100 scale            scoring is defined in Appendix B, and SIM im-
 before taking the equal-weight mean.                     plementation in Appendix D.
-
 
 Equal-weight benchmark aggregation. For                  C.1. Which Models and Budgets Are Used?
 split q ∈ {evo, eval}, let Sb ( H; q) be the
@@ -1290,8 +1200,6 @@ cross-dataset and Opus-to-Gemini transfer (§4.2–         and is also used by 
                                                                                                            19
                         Self-Improvement Memory Enables Continual Recursive Self-Improvement
 
-
-
 Text classification. NoMemory stores no train-             Condition            Harness SIM during target RSI
 ing examples; FewShotAll stores the observed               Cold Start              H0      None
 labeled examples and includes them as few-shot             Harness Transfer        HS      None
@@ -1314,7 +1222,6 @@ RRSI’s environments, seed harnesses, and eval-             end of the final ta
 uation interfaces. Our models and budgets are              provement is their difference. Curves show each
 specified above; our splits, rollout counts, and           retained version’s measured score, without tak-
 workspace judge are specified in Appendix B.               ing a running maximum over earlier scores.
-
 
 C.3. How Do the Four Methods Differ?                       Independent runs. Repeated task rollouts and
                                                            independent optimization runs are distinct
@@ -1349,8 +1256,6 @@ harness for the next round; HS is the final re-
 
                                                                                                                 20
                       Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
 CRSI starts from the same seed in the first gener-       of transferring SIM from a matched starting har-
 ation, then passes the evolved harness and SIM           ness.
@@ -1421,8 +1326,6 @@ mon harness; Table 6 separately tests the effect
                                                                                                           21
                          Self-Improvement Memory Enables Continual Recursive Self-Improvement
 
-
-
 5. Revise, replace, or override a harness modifi-           E. Additional Results
    cation when new evidence warrants it.
 6. Revisit a tested direction only when new evi-            We report source-RSI scores (§E.1), exact tar-
@@ -1476,40 +1379,28 @@ ID and opened_round within its recorded run                 conditions retain si
 context. Appendix F gives records as stored,                while Full SIM improves more on TB4.
 including P3 in Figure 12.
 
-
-
-
                                                                                                              22
                                        Self-Improvement Memory Enables Continual Recursive Self-Improvement
 
-
-
                                                                   Seed harness                 Source-evolved harness
-
 
                100            90.45             90.22           100               89.09              91.56        100
                                                                                                                                                      78.83
                                                                                                                                 73.40
-
 
 Source score
                      86.82            85.78                              85.91              87.56
                                                                                                                         71.36              73.69
                 50                                              50                                                 50
 
-
-
                  0                                                0                                                 0
                        Evolve           Held-out                              Evolve            Held-out                  Evolve                Held-out
 
                              (a) Coding / AHE                                 (b) Coding / Terminus-2                    (c) Text cls. / NoMemory
 
-
-
                100                                              100               94.50              94.25        100
                               78.83             83.01
                                                                          92.50              91.50
-
 
 Source score
                                       76.60                                                                                     55.29                53.33
@@ -1517,13 +1408,10 @@ Source score
                 50                                              50                                                 50
                                                                                                                         50.00              47.88
 
-
                  0                                                0                                                 0
                        Evolve           Held-out                              Evolve            Held-out                  Evolve                Held-out
 
                      (d) Text cls. / FewShotAll                               (e) Workspace / ReAct                       (f) Engineering / ReAct
-
-
 
 Figure 7 | Source RSI with Gemini 3.8 Flash: scores of the seed harness H0 and the source-evolved
 harness HS on the source evolve set and the held-out source evaluation set. (a) Coding on TB2.1 from
@@ -1546,7 +1434,6 @@ Table 5 | Cross-dataset CRSI: held-out target scores before and after target RSI
 Figure 3. The first column identifies the domain and seed harness. Bold marks the highest final
 score in each setting.
 
-
 E.4. What Do the Ablations Show?                                                          only continuation in all ten settings (Tables 5
                                                                                           and 6). This comparison tests each memory
 E.4.1. Is Recording Only Root Causes Enough?                                              condition throughout target RSI, covering both
@@ -1554,8 +1441,6 @@ From the same evolved harness, Full SIM fin-                                    
 ishes above both no-memory and root-cause-
                                                                                                                                                               23
                                               Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
                                                     Cold Start          Harness Transfer      Problem-Only Memory       Full SIM (ours)
 Domain / seed                                Before        After    Before           After   Before            After   Before      After
@@ -1570,15 +1455,11 @@ three transfer conditions share the Opus-evolved starting harness. The first col
 domain and seed harness. The Terminus-2 Cold Start counterpart for coding scores 18.18 before
 and 19.39 after target RSI. Bold marks the highest final score in each row.
 
-
                                  Cold Start               Problem-Only Memory         held-out score is 1.06 points higher with Opus
                                  Harness Transfer         Full SIM                    for AHE and 0.05 points higher for Terminus-2.
                                                                                       This experiment varies the optimization agents;
                         90
                                                                                       the policy-model transitions are studied sepa-
-
-
-
 
  Held-out TB2.1 score
                                                                                       rately in §4.3.
@@ -1614,11 +1495,8 @@ margin on Terminus-2. Table 7 replaces Gem-
 ini 3.8 Flash with Claude Opus 5.5 as the pro-                                        These examples stay within source RSI: feed-
 poser and selector during TB2.1 source RSI. The                                       back identifies a harness failure and leads to
 
-
                                                                                                                                           24
                          Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
                                                          Gemini 3.8 Flash                       Claude Opus 5.5
 Set         Seed                Before                After               Gain            After                   Gain
@@ -1631,7 +1509,6 @@ Table 7 | Source RSI on TB2.1 with Gemini 3.8 Flash or Claude Opus 5.5 as the ha
 optimization agent that proposes and selects harness edits: the score of the seed harness, and the
 score after source RSI with each harness agent. Gain is the change from Before; bold marks the
 higher After score within each row.
-
 
 an edit, without a benchmark or policy change.                F.1.2. gpt2-codegolf: fragile tool-call parsing
 The transport case includes a measured task out-
@@ -1672,15 +1549,11 @@ def _tmux_send_keys(self, keys):                                 Outcome (o). Th
             cmds.append(f"{prefix} {quote(chunk)}")           a separate prompt intervention.
     return cmds
 
-
    Outcome (o). Successful rollouts increased
 from 1 to 5 out of 5 on this task.
 
-
                                                                                                                      25
                         Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
 F.2. How Does CRSI Adapt an Evolved Har-                   intent, not evidence: “Are you sure you want
      ness?                                                 to mark the task as complete? . . . If so, include
@@ -1746,8 +1619,6 @@ if is_task_complete:                                       By the end of source 
                                                                                                                      26
                       Self-Improvement Memory Enables Continual Recursive Self-Improvement
 
-
-
 configure-git-webserver. The same P5 in-                                 The source gate       This task also
 tervention also raised circuit-fibsqrt from                              asks                  needs
 1 to 5 out of 5: that task tests Fibonacci and           Question        Has enough            Is the feasible
@@ -1792,7 +1663,6 @@ cost function. A solution can pass every check                            "NOT O
 and still score poorly.                                         "
                                                                           "score against theoretical bounds ...")
 
-
 Observed failure and diagnosis. The evolved                 The pre-completion checklist gained a match-
 harness contains the source interlock, intact            ing clause asking the agent to verify that it “has
 and wired. On this task the agent produces               not stopped at the first feasible solution” and
@@ -1811,12 +1681,8 @@ evidence for completion:                                 feeding Case 0 were exp
                                                          warn about possible suboptimality; SIM retains
                                                          the earlier blocking attempt and its outcome.
 
-
-
                                                                                                                   27
                         Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
 { "id": "P5",
   "name": "premature completion without execution verification",
@@ -1850,10 +1716,8 @@ evidence for completion:                                 feeding Case 0 were exp
       "missed":    ["protein-assembly", "train-fasttext"],
       "passed": 47, "total": 60 } ] }
 
-
 Figure 9 | SIM entry P5 as carried into the target run’s record (what fields truncated as stored). All
 three attempts are source rounds, identified by domain: "coding_enriched".
-
 
 Recorded task outcome. The recorded predic-                problem:
 tions and outcomes distinguish the intended re-
@@ -1885,8 +1749,6 @@ ecution problem from the new solution-quality
                                                                                                                      28
                       Self-Improvement Memory Enables Continual Recursive Self-Improvement
 
-
-
 { "id": "P8",
   "name": "premature termination on feasible but suboptimal solutions
            in optimization tasks",
@@ -1913,11 +1775,9 @@ ecution problem from the new solution-quality
       "missed":    ["photonic-waveguide-routing", "production-planning"],
       "passed": 10, "total": 36 } ] }
 
-
 Figure 10 | SIM entry P8, opened by target RSI in round 2 (what fields truncated as stored). Its
 provenance, domain: "tb4", places it inside the target run. The round-4 modification was adopted
 and later changed; its record remains in SIM.
-
 
 Memory preserves the history as the harness              state. Without SIM, the run edits the same gate
 changes. P5 preserves why the source inter-              four times, twice to repair completion deadlocks.
@@ -1947,10 +1807,7 @@ checks of specification parameters and lifecycle         two and one of two pred
                                                                                                        29
                                Self-Improvement Memory Enables Continual Recursive Self-Improvement
 
-
-
                                                         Without SIM (Harness Transfer)                     With SIM (Full SIM)
-
 
                                                                 +2.43
               Coding / AHE                                                                     +6.67
@@ -1968,7 +1825,6 @@ checks of specification parameters and lifecycle         two and one of two pred
                                            0              2              4               6             8            10            12       14
                                                                                 Target gain (score points)
 
-
                                           (a) Target gain from the same inherited harness
 
   Round With SIM: same gate + source record                                           Without SIM: same gate, no record
@@ -1984,13 +1840,11 @@ checks of specification parameters and lifecycle         two and one of two pred
 
                                                    (b) Retained edits during target RSI
 
-
 Figure 11 | Target gains and edit histories with and without SIM. (a) The six cross-dataset target
 gains from Figure 3, measured from the common source-evolved starting harness. (b) Selected
 edits in target rounds 1–9 from Terminus-2 (TB2.1→TB4). Both runs inherit the same harness and
 completion gate. “Gate +” adds a check; — marks no selected edit; round 10 is not listed. The
 round-4 P8 block was later changed (§F.2); rounds 5 and 6 extend P3 (Figure 12).
-
 
 P3 therefore retains one diagnosis while accu-                                    F.5.1. Coding
 mulating evidence from different interventions
@@ -2016,12 +1870,8 @@ cases to the other domains without treating ev-
                                                                                   terlock blocks completion after unexecuted com-
 ery mechanism as a separate SIM ablation.
 
-
                                                                                                                                                 30
                         Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
-
 
 Domain /     Reused directly           Reused with adaptation Inherited and extended Setting-dependent
 shift
@@ -2058,13 +1908,8 @@ Table 8 | Mechanism reuse across datasets and models. The last column includes i
 components as well as assumptions and heuristics that require reassessment in a new setting. A
 dash means that no mechanism is listed. §F.5.1–§F.5.4 give the supporting cases.
 
-
-
-
                                                                                                                          31
                         Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
 SIM entry P3                                                                              Policy: Gemini 3.8 Flash
 Root cause. A deliverable can be internally correct yet violate the verifier’s external contract: schema, coupled
@@ -2089,7 +1934,6 @@ Appended                                                                        
 Figure 12 | SIM entry P3 across source and target RSI. The source attempt realizes one of four task-fix
 predictions; target rounds 5 and 6 realize zero of two and one of two. All attempts retain their
 outcomes and provenance under the same root-cause hypothesis, including unresolved predictions.
-
 
 mands or errors (Appendix F.2).                            Appendix F.3 follows the selected edits; Ap-
                                                            pendix F.2 gives the task evidence and the P5/P8
@@ -2120,8 +1964,6 @@ while revising the evidence required on TB4.               secutive rejections, 
 
                                                                                                                  32
                        Self-Improvement Memory Enables Continual Recursive Self-Improvement
-
-
 
 for simulated execution and premature comple-             and character bigrams for Chinese legal text. In-
 tion. The target run also adds format constraints         dexing and query sanitization depend on the in-
@@ -2178,8 +2020,6 @@ the input, such as chemical n-grams for SMILES            The registration check
                                                                                                           33
                       Self-Improvement Memory Enables Continual Recursive Self-Improvement
 
-
-
 tor credits files registered through write_file;         in deliverables, and clamping outputs with a
 it would need reconsideration for an evaluator           fallback to the baseline implementation.
 that reads output directories directly. Its sub-
@@ -2235,14 +2075,11 @@ script, embedding self-tuning optimization code
                                                                                                         34
                       Self-Improvement Memory Enables Continual Recursive Self-Improvement
 
-
-
 inherited guidance, while harness-only continu-
 ation reverts it (§F.5.4). Recording why an edit
 was made gives the optimizer a basis for assess-
 ing its continued relevance, beyond its presence
 in the inherited harness.
-
 
 A transferable rationale can require a different
 implementation. The coding runs inherit the
@@ -2254,7 +2091,6 @@ trates how earlier reasoning can guide adapta-
 tion without treating the source implementation
 as fixed.
 
-
 New outcomes add evidence to an existing di-
 agnosis. P3 links a source diagnosis to fur-
 ther target interventions and their outcomes
@@ -2265,7 +2101,6 @@ main unresolved. The reusable experience in-
 cludes the evidence behind a diagnosis, not only
 its name.
 
-
 Experience remains available after an edit is
 replaced. P8 retains the selected blocking at-
 tempt and its unresolved predictions after later
@@ -2275,8 +2110,4 @@ history. SIM keeps the attempt, its diagnosis,
 and its unresolved outcome together as the har-
 ness changes.
 
-
-
-
                                                                                              35
-

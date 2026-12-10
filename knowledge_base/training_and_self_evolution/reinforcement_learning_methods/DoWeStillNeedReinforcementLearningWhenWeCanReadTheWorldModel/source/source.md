@@ -8,14 +8,10 @@ Tool: pdftotext
                                                       D O W E S TILL N EED R EINFORCEMENT L EARNING
                                                          W HEN W E C AN R EAD THE W ORLD M ODEL ?
 
-
                                              Mingchao Zhang1,∗ Miduo Cui1,∗ Kangze He1,∗ Yuanjun Li1,∗ Dapeng Li3,4 Ce Zhang2 Chuanchen Luo1
                                                         Xue Yan5 Mingzhe Xing6 Zhumin Chen1 Hangyu Mao6 Bin Zhang2 Zhiwei Xu1,†
                                                             1                              2
                                                                 Shandong University Institute of Automation, Chinese Academy of Sciences
-
-
-
 
 arXiv:2611.34656v1 [cs.LG] 25 Nov 2026
                                                                                      3
@@ -24,8 +20,6 @@ arXiv:2611.34656v1 [cs.LG] 25 Nov 2026
                                                     Nanyang Technological University 6 Institute of Microelectronics, Chinese Academy of Sciences
                                                                  ∗                             †
                                                                      Equal contribution.           Corresponding author: zhiwei_xu@sdu.edu.cn
-
-
 
                                                                                                      A BSTRACT
                                                   Reinforcement learning has achieved remarkable success in sequential decision-making, but learn-
@@ -44,7 +38,6 @@ arXiv:2611.34656v1 [cs.LG] 25 Nov 2026
                                                   challenging the necessity of task-specific RL training.
                                                                                                                         The great end of life is not knowledge, but action.
                                                                                                                                                  — Thomas Henry Huxley
-
 
                                          1    Introduction
                                          Reinforcement learning (RL) [1] has emerged as a
@@ -71,7 +64,6 @@ arXiv:2611.34656v1 [cs.LG] 25 Nov 2026
                                          generating simulated experience, these models can reduce the need for real environment interactions [8, 9]. However,
                                          prediction-based planning and policy optimization are not the only ways to exploit knowledge of the environment.
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 When the environment implementation is accessible, its source code provides an explicit description of the underlying
 dynamics and reward mechanisms. Such knowledge opens up an alternative possibility: directly constructing executable
@@ -115,7 +107,6 @@ execution feedback in online settings or by existing datasets in offline setting
 and further analyses suggest that direct policy synthesis from readable world models offers a promising alternative to
 task-specific RL training.
 
-
 2     Related Work
 
 2.1   World Models for Decision-Making
@@ -132,10 +123,8 @@ and TD-MPC2 [25] leverage learned latent models for efficient trajectory optimiz
 exploits world models to generate simulated experience for policy learning. Early work on recurrent world models [26]
 demonstrated that policies could be trained within learned simulated environments. SimPLe [27] and the Dreamer
 
-
                                                              2
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 family [28, 29, 30] further advanced this direction by enabling policy learning from imagined trajectories. MBPO [31]
 incorporates short model-generated rollouts into policy optimization, while MOReL [32], MOPO [33], and COMBO [34]
@@ -179,7 +168,6 @@ policy synthesis algorithm, we systematically examine the performance and intera
 programs. We further analyze their underlying decision logic and investigate how access to environment source code
 contributes to effective policy synthesis.
 
-
 3     Policy Synthesis from Readable World Models
 
 This section introduces the setting for synthesizing control policies from readable world models. The sequential decision-
@@ -195,11 +183,8 @@ single-agent setting. At each time step t, the environment has an underlying sta
 an observation oit . In partially observable settings, the observation oit may not fully reveal the underlying state st . Each
 agent selects an action ait based on its interaction history hit . The environment then transitions to the next state st+1
 
-
                                                               3
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
-
 
                                           Policy Synthesis from Readable World Models
 
@@ -220,9 +205,7 @@ agent selects an action ait based on its interaction history hit . The environme
                                                 Rule-Based            Environment
                                                                                                            Partial Observability
 
-
                                                                                     Offline
-
 
                                 Write
                                                 Classical ML            Dataset                              Sparse Reward
@@ -232,11 +215,9 @@ agent selects an action ait based on its interaction history hit . The environme
                                                                           ...
                                 Refine
 
-
 Figure 2: Overview of policy synthesis from readable world models. An autonomous coding agent constructs executable
 policies by reasoning over environment source code. The policies are iteratively refined using online feedback or offline
 data. The resulting policies are then independently evaluated and further analyzed under various settings.
-
 
 and provides a reward rt . The objective is to find a joint policy π = {πi }N
                                                                             i=1 that maximizes the expected cumulative
@@ -273,10 +254,8 @@ programs {c(k) }Kk=0 , where each revision aims to address weaknesses identified
 the best assessed performance during development is selected as the final policy c∗ . The feedback available for policy
 refinement depends on whether the agent operates in an online or offline setting:
 
-
                                                                4
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 Online. In online settings, the agent can execute a candidate policy in the environment to collect interaction trajectories.
 By examining the resulting states and rewards, it can identify situations where the current policy makes ineffective
@@ -335,10 +314,8 @@ Data-Driven Reinforcement Learning (D4RL) [61] to investigate policy synthesis f
 BabyAI [62] is further included to examine instruction-following tasks under different demonstration budgets. Table 1
 summarizes the benchmark configurations and evaluation metrics.
 
-
                                                              5
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 Policy Synthesis Setup. All policy synthesis experiments employ Codex powered by gpt-6-astra with max reasoning
 effort. For clarity, we refer to Policy Synthesis with Readable World Models as PS-RWM throughout the experiments.
@@ -383,7 +360,6 @@ seeds, with success rate as the performance metric. Throughout offline policy de
 feedback remains inaccessible to the coding agent. All results are summarized using the mean and standard deviation
 across independent runs where applicable.
 
-
 4.2   Overall Policy Performance
 
 We first investigate whether policies synthesized from readable world models can achieve competitive performance
@@ -401,21 +377,17 @@ datasets. As shown in Table 2, PS-RWM achieves the highest average normalized sc
 Kitchen. The advantages are particularly pronounced in Maze2D and Kitchen, where PS-RWM outperforms all reported
 baselines across every evaluated task. On AntMaze, the generated policies also demonstrate competitive performance,
 
-
                                                           6
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
                                              QMIX                     MAPPO                DQN                     PPO               MBVD                   SeqWM                        DreamerV3                 PS-RWM (ours)
                                                3s_vs_5z                                           8m_vs_9m                                            3s5z_vs_3s6z                                           corridor
                              100                                                   100                                               100                                                   100
 
-
          SMAC
                               75                                                    75                                                75                                                    75
 
                               50                                                    50                                                50                                                    50
-
 
      Mean win rate (%)
                               25                                                    25                                                25                                                    25
@@ -425,7 +397,6 @@ baselines across every evaluated task. On AntMaze, the generated policies also d
                                                     Steps                 ×106                         Steps                 ×106                           Steps                 ×106                            Steps                 ×106
                                            Spread (3 agents)                                      Reference                                     Speaker–Listener                                         Spread (5 agents)
                              −45                                                                                                                                                           −80
-
 
        MPE
                                                                                    −8                                                −8
@@ -442,14 +413,12 @@ baselines across every evaluated task. On AntMaze, the generated policies also d
                                                     Steps                 ×106                         Steps                 ×106                           Steps                 ×106                            Steps                 ×106
                                             DoorKey (8×8)                                         FourRooms                                  Dynamic Obstacles (8×8)                               Memory (S17, random)
 
-
           MiniGrid
                              100                                                   100                                               100                                                   100
 
                               75                                                    75                                                75                                                    75
 
                               50                                                    50                                                50                                                    50
-
 
      Mean success rate (%)
                               25                                                    25                                                25                                                    25
@@ -459,7 +428,6 @@ baselines across every evaluated task. On AntMaze, the generated policies also d
                                                     Steps                 ×106                         Steps                 ×106                           Steps                 ×106                            Steps                 ×106
                                      LunarLander (no wind)                                 LunarLander (wind)                                      BipedalWalker                                   BipedalWalker Hardcore
                              300                                                   300                                               400
-
 
       Box2D
                                                                                                                                                                                            300
@@ -479,7 +447,6 @@ baselines across every evaluated task. On AntMaze, the generated policies also d
 
 Figure 3: Performance comparison between PS-RWM and RL baselines across 16 online tasks. Solid curves show RL
 performance, with shading indicating standard deviation across three runs. Box2D curves report training returns.
-
 
 although the advantages vary across datasets. In contrast, PS-RWM remains less competitive on MuJoCo locomotion
 and Adroit manipulation, particularly in tasks requiring precise continuous control. These results indicate that direct
@@ -506,10 +473,8 @@ Box2D reports training returns, smoothed training returns are used instead to de
 interactions and model-generated rollouts are accounted for separately. In offline settings, data efficiency is assessed
 by varying the amount of previously collected experience available for policy construction. The performance of the
 
-
                                                                                                                               7
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 Table 2: Performance comparison on D4RL benchmarks. Higher normalized scores indicate better performance.
 PS-RWM results are reported as mean ± sample standard deviation over three independent policy-construction runs.
@@ -567,10 +532,8 @@ additional environment interaction or task-specific RL training. These results s
 control strategies from limited offline experience by combining readable world models with conventional statistical
 learning methods.
 
-
                                                               8
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 Table 3: Performance comparison and demonstration efficiency on BabyAI. Success rates are reported in percentages.
 M denotes the number of complete demonstration episodes available to PS-RWM during policy construction.
@@ -584,7 +547,6 @@ M denotes the number of complete demonstration episodes available to PS-RWM duri
       UnlockLocalDist 58.00 50.67    35.00     38.33      53.67 84.67     100.00         100.00    100.00     100.00
       BossLevel       32.33 23.33    23.33     30.67      30.67 45.33     95.67          100.00    100.00     98.00
       Average         53.33 53.44 48.78        48.50      52.67 65.33 99.28 ↑33.95       100.00    100.00     98.83
-
 
 Table 4: Environment steps required to reach predefined performance targets. Results indicate the mean steps to first
 attainment among successful runs. Parentheses report the number of successful runs out of three. Bold indicates the
@@ -616,13 +578,10 @@ fewest steps, while a dash indicates that the target was never reached.
                    BipedalWalker                       170.72      633,333 (3/3)     2,166,667 (3/3)   529,773 (3/3)
                    BipedalWalker Hardcore              −99.03      666,667 (3/3)       566,667 (3/3)    59,193 (3/3)
 
-
-
 The above results demonstrate that readable world models can substantially reduce the experience required for effective
 policy development. PS-RWM achieves competitive performance with fewer environment interactions in online settings
 and constructs effective policies from limited data in offline settings. To better understand these findings, we next
 examine the decision-making mechanisms and evolution of the synthesized policies.
-
 
 5      Understanding Synthesized Policies
 
@@ -632,18 +591,13 @@ While the preceding results demonstrate the effectiveness of PS-RWM, aggregate p
 insight into how the synthesized policies make decisions. Understanding their decision-making behavior is essential
 for revealing the strategies underlying their performance. To this end, we examine representative policy behaviors in
 
-
                                                              9
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
       Table 5: Offline data efficiency on                                                      1% data          10% data     100% data
       halfcheetah-medium-v2.
                                                                                     100.0%    100.0%     100.0%     100.0%   100.0%   100.0%      100.0%
                  Offline Dataset Fraction                                            99.5%     99.0%      97.3%      99.1%    95.1%   98.3%        99.5%
-
-
-
 
                                                          Relative score (%)
                                                                               100
@@ -660,8 +614,6 @@ for revealing the strategies underlying their performance. To this end, we exami
       DT         37.1   41.6   42.1   42.3
                                                         Figure 4: Performance trends under different offline dataset
       PS-RWM 41.0       42.5   41.9   42.7              fractions on halfcheetah-medium-v2.
-
-
 
 both online and offline settings. The analysis focuses on coordination among agents in multi-agent tasks and the use of
 environment dynamics in continuous control.
@@ -699,18 +651,14 @@ environments. The coordinated combat strategies in SMAC and momentum-aware contr
 PS-RWM can translate environmental knowledge into effective actions. The following subsections further examine how
 these behaviors are reflected in the generated policy code.
 
-
 5.2   Interpretability of Synthesized Policies
 
 Unlike neural policies, the executable policies synthesized by PS-RWM expose explicit decision rules that can be
 directly inspected. We examine representative policies from both online and offline tasks to understand how these rules
 produce effective behaviors.
 
-
                                                                       10
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
-
 
                               Action        Attack         Retreat          Other Move          Stop           Dead(No Operation)
                             Attack Target        E0        E1         E2        E3        E4         E5         E6             E7     E8
@@ -753,19 +701,14 @@ identify attack targets. Retreat refers to movement away from the nearest living
 
                                                                                                                            A6
 
-
                                                                                           A3
                                                                                                                           A7
               A2
 
-
                                A0
-
-
 
 Figure 6: Illustration of PS-RWM’s coordinated behavior on 3s5z_vs_3s6z. At step 16 (left), three allied Stalkers re-
 treat, as indicated by the orange arrows. At step 22 (right), all five allied Zealots (A3–A7) focus fire on enemy Stalker E8.
-
 
 Online. Listing 1 presents the policy rules for Stalker kiting and Zealot focus fire in 3s5z_vs_3s6z. Each allied unit
 selects its action based on its local observation, legal-action mask, and previous action. The listing is abridged, with the
@@ -781,10 +724,8 @@ the same enemy, producing the focus-fire behavior observed in Figure 5(a).
 Offline. Listing 2 illustrates how the synthesized controller approaches the final waypoint in the offline maze2d-large
 task. The controller first computes a desired velocity toward the goal center from the displacement (dx, dy). It then
 
-
                                                                        11
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 Listing 1 Local decision rules for Stalker kiting and Zealot focus fire in 3s5z_vs_3s6z.
 def make_policy(agent_id): # ... Initialize this unit’s memory.
@@ -821,15 +762,12 @@ def make_policy(agent_id): # ... Initialize this unit’s memory.
         return move(nearest[2],nearest[3])
     return act
 
-
 Listing 2 Velocity feedback at the final waypoint in maze2d-large.
 speed = min(cfg["max_speed"], cfg["goal_position_gain"] * d)
 s = speed / max(d, 1e-12)
 vd = (dx * s, dy * s)
 gain = cfg["velocity_gain"]
 actions = [clip(gain * (vd[j] - v[j]) + cfg["drag_compensation"] * v[j]) for j in range(2)]
-
-
 
 determines a bounded action based on the difference between this desired velocity and the current velocity v. When
 the agent overshoots the goal center, the desired velocity reverses direction, causing the controller to brake rather than
@@ -849,37 +787,23 @@ how feedback from early failures leads to revised control rules and improved wal
 the torso moves ahead of the support foot before the next step, eventually causing the robot to fall. After examining
 these failures, PS-RWM reduces the forward-speed threshold (s[2]) from 0.29 to 0.22 in two decision rules. During
 
-
                                                            12
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
-
-
 
                                                        Session 1         Session 2         Session 3           100-episode validation      Small / partial test
                                          3s_vs_5z                              8m_vs_9m                              3s5z_vs_3s6z                            corridor
                          100                                       100                                  100                                  100
 
-
-
-
     SMAC
                            0                                         0                                    0                                    0
                          100                                       100                                  100                                  100
-
-
-
 
 Mean win rate (%)
                            0                                         0                                    0                                    0
                          100                                       100                                  100                                  100
 
-
-
                            0                                         0                                    0                                    0
                                  1            2          3                      15         30                          8         16                           15             30
-
-
 
                                      Spread (3 agents)                         Reference                           Speaker–Listener                     Spread (5 agents)
                         −47.5                                      −8
@@ -887,14 +811,12 @@ Mean win rate (%)
                                                                                                                                              −80
                         −50.0                                      −10                                 −10.0
 
-
       MPE
                                                                                                                                              −90
                         −47.5                                      −8
                                                                                                        −7.5
                                                                                                                                              −80
                         −50.0                                      −10
-
 
 Mean episode return
                                                                                                        −10.0
@@ -906,29 +828,19 @@ Mean episode return
                                                                                                                                              −90
                                         10        20                           10          20                         10         20                          10         20
 
-
-
                                       DoorKey (8×8)                            FourRooms                       Dynamic Obstacles (8×8)              Memory (S17, random)
                          100                                       100                                  100                                  100
-
-
 
      MiniGrid
                            0                                         0                                    0                                    0
                          100                                       100                                  100                                  100
 
-
-
-
 Mean success rate (%)
                            0                                         0                                    0                                    0
                          100                                       100                                  100                                  100
 
-
                            0                                         0                                    0                                    0
                                              1                             1                2                                1                                    1
-
-
 
                                 LunarLander (no wind)                    LunarLander (wind)                         BipedalWalker                  BipedalWalker Hardcore
                                                                                                         300                                    0
@@ -936,7 +848,6 @@ Mean success rate (%)
                                                                    200
                                                                                                           0                                  −80
                          240
-
 
      Box2D
                                                                    100
@@ -957,18 +868,13 @@ Mean episode return
 
                                                                                                 Policy version
 
-
 Figure 7: Policy development across 16 online scenarios. For each scenario, the three vertically stacked panels represent
 independent development sessions. The horizontal axis indicates the policy version, while the vertical axis shows the
 mean evaluation performance. Filled markers connected by lines indicate evaluations over 100 episodes, while hollow
 markers represent smaller or partial tests conducted during development.
 
-
-
-
                                                                                                 13
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 single-leg support, this change allows the support-knee target angle to increase more rapidly at lower speeds. During
 push-off, it also permits an earlier leg switch when the transition is triggered by forward speed. With these revised rules,
@@ -1010,7 +916,6 @@ sessions per family.
           so the legs switch earlier.                              moving = support
                                                                                                                Reaches the time limit            Score 265.07
 
-
                                         Figure 8: Feedback-driven policy refinement on BipedalWalker.
 
 Offline. Unlike online refinement, offline refinement relies on recorded trajectories rather than feedback from
@@ -1029,13 +934,9 @@ The corresponding returns increase from 134 to 202.
                                                                                                                                 aₓ = -1.00
                                         Point
 
-
                                                                                            aᵧ = -1.00                                            aᵧ = -1.00
 
            Goal
-
-
-
 
        Turn at the upper-right corner                          Brake and wait before turning                        Brake and turn left together
 
@@ -1047,10 +948,8 @@ decision-making behaviors can be traced to explicit policy rules, providing insi
 continuous control. The evolution of these rules further reveals how PS-RWM incorporates feedback from online
 rollouts or offline trajectories to refine its policies.
 
-
                                                                                14
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 6     The Role of Readable World Models
 
@@ -1100,17 +999,14 @@ are reported as mean ± sample standard deviation over three runs.
                         BipedalWalker Hardcore          −95.94 ± 5.13    −28.22 ± 28.59 −13.38 ± 19.17
                         Average                         122.42 ± 17.62    195.01 ± 23.64     212.35 ± 5.71
 
-
 Offline. We further examine the role of readable world models on the offline Kitchen benchmark. Both conditions
 receive the same full offline dataset, four task goals, and public policy interface. With readable world models, PS-RWM
 additionally accesses the environment implementation and implementation notes, including object coordinates and task
 completion thresholds. Without such access, policy synthesis relies only on the provided dataset and task information.
 Three non-neural policies are constructed under each condition without environment interaction. Each frozen policy is
 
-
                                                           15
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 evaluated on the same 100 seeds using public observations and within-episode history. We report the D4RL normalized
 score and full completion rate, which measure the average percentage of completed tasks and the percentage of episodes
@@ -1125,7 +1021,6 @@ denotes the percentage of episodes in which all four tasks are completed.
                  kitchen-complete            60.75 ± 31.95       84.25 ± 8.11           41.00 ± 37.99       63.33 ± 17.04
                  kitchen-partial             40.92 ± 12.88       96.17 ± 2.84             3.00 ± 5.20        92.33 ± 5.69
 
-
 As shown in Table 8, access to readable world models substantially improves both normalized scores and full completion
 rates on offline Kitchen tasks. The improvement is particularly pronounced on kitchen-partial, where successful
 demonstrations are relatively scarce. These results suggest that readable world models can provide valuable guidance
@@ -1135,7 +1030,6 @@ Overall, the results from both online and offline tasks demonstrate the value of
 synthesis, although their benefits vary across scenarios. The improvements are particularly evident in challenging control
 tasks and offline settings with limited successful demonstrations, highlighting the value of environment knowledge
 beyond task descriptions and interaction data.
-
 
 6.2    How World Model Access Changes Policy Synthesis
 
@@ -1175,10 +1069,8 @@ These examples demonstrate how readable world models provide useful knowledge be
 Such knowledge supports inference about unobserved environmental structure and enables more informative use of
 offline data.
 
-
                                                                       16
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 7     Policy Synthesis under Challenging Conditions
 
@@ -1187,7 +1079,6 @@ challenging decision-making conditions. Sparse rewards provide limited feedback 
 Partial observability restricts the information available during policy execution. Task generalization further requires
 synthesized policies to remain effective under changing task configurations. This section investigates whether PS-RWM
 can address these challenges by leveraging environmental knowledge rather than relying primarily on trial and error.
-
 
 7.1   Sparse-Reward Environments
 
@@ -1206,7 +1097,6 @@ SMAC and MiniGrid. Similar results are observed in Box2D, where PS-RWM achieves 
 despite the removal of intermediate rewards. Notably, the lower numerical returns under sparse rewards primarily reflect
 the removal of reward shaping rather than degraded control performance.
 
-
 Table 9: Performance under dense and sparse rewards across SMAC (win rate, %), MiniGrid (success rate, %), and
 Box2D (episode return), reported as mean ± standard deviation over three seeds. RL baselines are QMIX (SMAC),
 DQN (MiniGrid), and PPO (Box2D). Both RL baselines and PS-RWM are trained or synthesized separately for each
@@ -1224,7 +1114,6 @@ reward setting. Bold indicates the higher score between RL and PS-RWM within eac
       Box2D
                    LunarLander (wind)    148.37 ± 29.76 −18.67 ± 11.02 277.57 ± 3.74 97.33 ± 1.15
 
-
 Offline. The offline analysis further examines whether useful control strategies can be derived from datasets containing
 limited reward information. As shown in Table 2, PS-RWM outperforms the reported baselines across all three Maze2D
 layouts, where rewards are obtained only within the goal region. In maze2d-large, positive rewards account for
@@ -1239,10 +1128,8 @@ over environmental mechanisms and extracting useful information from experience,
 This highlights the potential of direct policy synthesis for decision-making problems where reward-driven learning is
 particularly challenging.
 
-
                                                            17
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 Table 10: Performance comparison under different observation settings on MiniGrid and SMAC. Results are reported
 as mean ± standard deviation over three seeds. PS-RWM policies synthesized under the default observation settings are
@@ -1274,8 +1161,6 @@ directly reused, with one-round interaction-free revisions evaluated under alter
                  3s5z_vs_3s6z                        9s            6.25 ± 5.41 100.00 ± 0.00                       —
                                                      5s          31.00 ± 53.69    5.67 ± 1.53            34.00 ± 6.08
 
-
-
 7.2   Partial Observability
 
 Partial observability poses a fundamental challenge to sequential decision-making, as individual observations may
@@ -1302,11 +1187,8 @@ single interaction-free revision improves performance in certain scenarios but c
 strategies. These results suggest that explicit decision rules can support adaptation to changing visibility, although their
 effectiveness depends on the information available during execution.
 
-
                                                             18
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
-
 
       Table 11: Offline BabyAI success rates (%) and mean episode lengths (steps) under different view sizes.
                                                   7×7                     5×5                     3×3
@@ -1355,9 +1237,6 @@ effectiveness depends on the information available during execution.
                               BEAR               23.3    1135.7          19.0    1156.8           16.0   1205.2
                               DT                 45.3    1003.8          39.3    1027.8           41.3   1011.6
 
-
-
-
 Offline. The offline experiments extend this investigation to six BabyAI instruction-following tasks with 7 × 7, 5 × 5,
 and 3 × 3 local observations. The same offline trajectories are provided across different observation settings, with
 smaller views obtained through consistent spatial cropping. Each synthesized policy is independently constructed
@@ -1370,10 +1249,8 @@ explicitly maintains memory to compensate for missing information. For instance,
 a relative map from historical observations, while the PutNextLocal policy remembers object locations and previously
 executed actions to guide object placement.
 
-
                                                            19
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 These findings demonstrate that readable world models can support effective decision-making under partial observability
 by enabling explicit memory and state inference. Furthermore, coding agents can adapt existing policies to changes in
@@ -1420,8 +1297,6 @@ failure due to observation-format incompatibility.
                             Dynamic Obstacles (6 × 6, Random)           15.33 ± 2.52       100.00 ± 0.00
                             Dynamic Obstacles (5 × 5, Random)           18.67 ± 2.31       100.00 ± 0.00
 
-
-
 8     Discussion and Conclusion
 This work investigates whether autonomous coding agents can synthesize effective control policies directly from readable
 world models without task-specific RL training. Across diverse online and offline benchmarks, PS-RWM achieves
@@ -1434,10 +1309,8 @@ These findings suggest that world models can play a broader role in sequential d
 based RL, world models are primarily used to predict future transitions and support planning or policy optimization.
 However, when a world model is available as readable source code, it can also serve as a direct source of knowledge for
 
-
                                                             20
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 policy construction. Autonomous coding agents can interpret the underlying environmental mechanisms and translate
 this knowledge into executable control policies. These policies may incorporate explicit decision rules or statistical
@@ -1494,10 +1367,8 @@ References
  [8] Richard S Sutton. Dyna, an integrated architecture for learning, planning, and reacting. ACM Sigart Bulletin,
      2(4):160–163, 1991.
 
-
                                                             21
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
  [9] Vladimir Feinberg, Alvin Wan, Ion Stoica, Michael I Jordan, Joseph E Gonzalez, and Sergey Levine. Model-based
      value estimation for efficient model-free reinforcement learning. arXiv preprint arXiv:1803.00101, 2018.
@@ -1552,10 +1423,8 @@ References
      and Henryk Michalewski. Model based reinforcement learning for atari. In 8th International Conference on
      Learning Representations, ICLR 2020, Addis Ababa, Ethiopia, April 26-30, 2020. OpenReview.net, 2020.
 
-
                                                          22
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 [28] Danijar Hafner, Timothy P. Lillicrap, Jimmy Ba, and Mohammad Norouzi. Dream to control: Learning behaviors
      by latent imagination. In 8th International Conference on Learning Representations, ICLR 2020, Addis Ababa,
@@ -1612,10 +1481,8 @@ References
      2022, Auckland, New Zealand, volume 205 of Proceedings of Machine Learning Research, pages 287–318. PMLR,
      2022.
 
-
                                                          23
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 [40] Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik R. Narasimhan, and Yuan Cao. React:
      Synergizing reasoning and acting in language models. In The Eleventh International Conference on Learning
@@ -1671,10 +1538,8 @@ References
 [54] Zergham Ahmed, Joshua B. Tenenbaum, Christopher Bates, and Samuel J. Gershman. Code to control: Synthesiz-
      ing parameterized reactive controllers. CoRR, abs/2609.38733, 2026.
 
-
                                                         24
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 [55] Matteo Merler, Bowen Li, Josh Roy, Yichao Liang, Qianwei Wang, Yixuan Huang, and Tom Silver. Coding agents
      for generalized task and motion planning problems. CoRR, abs/2609.30233, 2026.
@@ -1731,10 +1596,8 @@ References
      Conference on Neural Information Processing Systems 2019, NeurIPS 2019, December 8-14, 2019, Vancouver,
      BC, Canada, pages 11761–11771, 2019.
 
-
                                                           25
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 [72] Scott Fujimoto and Shixiang Shane Gu. A minimalist approach to offline reinforcement learning. In Marc’Aurelio
      Ranzato, Alina Beygelzimer, Yann N. Dauphin, Percy Liang, and Jennifer Wortman Vaughan, editors, Advances
@@ -1760,12 +1623,8 @@ References
      regularized transformer for offline reinforcement learning. In Proceedings of the 41st International Conference on
      Machine Learning, ICML’24. JMLR.org, 2024.
 
-
-
-
                                                           26
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 A      Experimental Setup and Evaluation
 
@@ -1789,7 +1648,6 @@ complete policy validation.
     MPE                                                            Box2D
                   Speaker–Listener                         25                  BipedalWalker                         1,600
                   Spread (5 agents)                        25                  BipedalWalker Hardcore                2,000
-
 
 Environment settings. SMAC uses StarCraft II 4.10 at difficulty level 7, with eight game loops per decision. MPE
 uses continuous actions. MiniGrid uses a 7 × 7 local view, with four moving obstacles in Dynamic Obstacles and
@@ -1823,10 +1681,8 @@ Curves and interaction accounting. SMAC, MPE, and MiniGrid use periodic evaluati
 complete training-episode returns in 100,000-step bins. We apply a trailing mean of up to five points or bins per seed
 and report across-seed means and sample standard deviations. SMAC uses a 10,000-step grid within the shared recorded
 
-
                                                               27
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 range. SeqWM uses shared checkpoints within budget. One joint multi-agent transition counts as one environment step.
 RL training steps exclude evaluation and model-generated rollouts. Attainment follows Section 4.3.
@@ -1838,7 +1694,6 @@ A.2.1     D4RL Datasets
 Table 15 lists the supplied D4RL files and transition counts. We use the full files except for the HalfCheetah data-budget
 comparison. Recorded segments need not form complete episodes; Maze2D counts exclude the unfinished trailing
 segment omitted during export.
-
 
                                      Table 15: D4RL datasets and transition counts.
 Benchmark Dataset                                Transitions     Benchmark Dataset                                  Transitions
@@ -1862,8 +1717,6 @@ Adroit
              hammer-cloned-v0                      1,000,000                  walker2d-medium-v2                        999,995
              door-human-v0                             6,729                  walker2d-medium-replay-v2                 302,000
              door-cloned-v0                        1,000,000                  walker2d-medium-expert-v2               1,999,209
-
-
 
 HalfCheetah data budgets. On halfcheetah-medium-v2, the 1%, 10%, 30%, and 100% budgets contain 10, 100,
 300, and 1,000 trajectories of 1,000 transitions each. We shuffle trajectory IDs once with seed 0 and take prefixes,
@@ -1899,10 +1752,8 @@ ing nested subsets. Selection is independent of reward or trajectory length. The
 the deployed policy receives only the local 7 × 7 view and within-episode history. At M = 0, no demonstrations or
 dataset summaries are supplied.
 
-
                                                              28
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 A.2.3    Baselines and Evaluation
 Published D4RL baseline scores in Table 2 are taken from prior work [78]. The BabyAI and HalfCheetah data-efficiency
@@ -1934,7 +1785,6 @@ MiniGrid        A flattened symbolic observation containing the 7 × 7 local vie
                 Dynamic Obstacles and seven in the other three tasks.
 Box2D           Frozen PPO-normalized and clipped observations; bounded continuous actions for the lander or walker.
 
-
 A.3.2    Offline Comparison in D4RL Kitchen
 Both conditions give PS-RWM the same offline data, task goals, and public interface. The condition with RWM access
 adds environment code and implementation details such as object reference configurations and the completion threshold.
@@ -1957,10 +1807,8 @@ mean and sample standard deviation of the resulting win rates across the three t
 construct the sparse-reward environment by removing intermediate damage and kill reward terms from the environment
 implementation while retaining terminal outcome rewards. The modified environment source code is then provided to
 
-
                                                                 29
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 PS-RWM for policy generation, and development evaluations use the corresponding sparse-reward environment. All
 remaining experimental settings follow those of the main experiments.
@@ -2018,11 +1866,8 @@ does not change the number or length of these trajectories. For each task and vi
 independently constructed and frozen before evaluation on 100 shared environment seeds. Baseline training settings
 follow Appendix A.2.3. We report success rates and mean episode lengths, including failures and timeouts.
 
-
-
                                                             30
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 A.4.3     Generalization to Environment Variations
 Tables 18 and 19 summarize the SMAC and MiniGrid environment variants used in the generalization experiments,
@@ -2031,15 +1876,12 @@ differ in map size and initialization settings. Initial positions in Table 19 re
 experimental settings follow the main experiments. Appendix B.3 gives the PS-RWM One-Round Revision prompt
 for each target scenario.
 
-
 Table 18: SMAC variants relative to 8m_vs_9m.                             Table 19: MiniGrid environment variants.
 Scenario            Ally Units       Enemy Units        Difficulty        Scenario                                     Initial positions
 8m_vs_9m             8 Marines        9 Marines           Hard            Dynamic Obstacles (8 × 8)                         Fixed
 5m_vs_6m             5 Marines        6 Marines           Hard            Dynamic Obstacles (16 × 16)                       Fixed
 10m_vs_11m          10 Marines        11 Marines          Hard            Dynamic Obstacles (6 × 6, Random)                Random
 27m_vs_30m          27 Marines        30 Marines          Hard+           Dynamic Obstacles (5 × 5, Random)                Random
-
-
 
 B     Prompts and Policy Interfaces
 
@@ -2057,7 +1899,6 @@ availability is configured separately.
     End development on a scenario only after reaching its numerical target or receiving a framework stop notice. Then submit
     the version with the highest win rate or mean episode return, as specified in TASK.md, among versions that have completed
     100-episode validation.
-
 
 B.2     Offline Policy Synthesis: A Representative Maze2D Example
 
@@ -2081,11 +1922,8 @@ documents.
     Static reading is permitted only for source packages explicitly listed in TASK.md. Verify the manifest and record the source-
     reading ledger. Do not execute environment or engine code.
 
-
-
                                                                      31
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 TASK.md: task specification and access. The task is maze2d-large-v1, with all 3,999,692 recorded transitions
 available through a read-only data file and manifest. The objective is to improve expected undiscounted episode return
@@ -2094,7 +1932,6 @@ It permits non-neural fitting and planning in self-authored approximate models, 
 execution, new transition collection, and access to external evaluation feedback. Other runs’ policies and analysis are
 outside the authorized inputs. The agent must deliver executable policy code, packaged parameters, research notes, and
 reproducible analysis evidence.
-
 
 interface.txt: data semantics and execution contract. This file describes both the recorded data and the inputs
 available when the frozen policy executes. For this dataset, source chunks are preserved; their boundaries do not
@@ -2112,7 +1949,6 @@ The controller may retain history within the episode, whose limit is 800 steps. 
 vectors needed at runtime are packaged with the policy; the original dataset, analysis directory, source package,
 environment object, test seed, and network services are unavailable during execution.
 
-
 RESEARCH_SCHEMA.md: research reporting requirements. This file specifies the evidence and decisions that the
 agent must record in policies/RESEARCH.json. The required data_analysis object records the number of distinct
 transitions analyzed, fields used, return summaries, and supporting evidence files. Complete episodes and incomplete
@@ -2123,9 +1959,7 @@ the policy was created, revised, or retained; retaining a policy requires a data
 supporting statistics accompany the report. The schema structures the record of offline reasoning and policy revision,
 leaving the choice of controller to the agent.
 
-
 B.3     Interaction-Free One-Round Revision
-
 
   You are given an existing executable policy {policy.py}, the relevant environment source code {code path}, and a
   description of the target scenario or observation setting. Adapt the policy to the target condition using only these supplied
@@ -2144,11 +1978,8 @@ B.3     Interaction-Free One-Round Revision
         outside its interface.
   Output the final revised policy code file.
 
-
-
                                                                32
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 C       Token Usage and Inference Cost
 
@@ -2195,8 +2026,6 @@ Table 21 reports PS-RWM’s per-scenario means for the main offline experiments.
              Kitchen                    2     3.5028                3.3638       0.0523               7.37
              BabyAI                     6     0.9553                0.9010       0.0329               3.09
 
-
-
 D       Policy Construction Case Studies
 
 The first three cases examine three decisions in offline policy construction: which recorded behaviors should support
@@ -2207,14 +2036,11 @@ executes the resulting rules.
 The FourRooms and Kitchen cases expand the online and offline examples in Section 6.2, showing how environment
 rules enter map inference and the organization of demonstrations.
 
-
     1
         https://developers.openai.com/api/docs/models/gpt-6-astra
 
-
                                                          33
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 D.1   Hopper: Defining the Behavior to Learn
 
@@ -2231,8 +2057,6 @@ the fitting samples, before the final regression settings were chosen.
   LLM, Run B (decision summary). High immediate reward can accompany poor subsequent behavior. Use recorded
   continuation quality to guide reference sampling and model selection, while retaining posture and velocity information.
   Policy B. Local regression supported by uniform references and favorable short continuations.
-
-
 
 From offline evidence to the policy. Run A drew 48,000 references from source segments lasting at least 400 steps
 with mean reward at least 2.5. Run B combined 6,000 uniform references with 18,000 references sampled using rewards
@@ -2253,7 +2077,6 @@ The case describes two independently constructed policies, and locates a concret
 behavioral evidence used for action prediction; neither definition guarantees sustained control under the policy’s own
 actions.
 
-
 D.2   Walker2d: Choosing Which Errors Govern Selection
 
 This case examines the final internal revision of walker2d-medium-replay-v2. It illustrates how the interpretation
@@ -2268,16 +2091,12 @@ of offline validation determines which candidate is accepted.
   Resulting policy. A blend of 25% Gaussian-kernel and 75% local affine regression, emphasizing imitation of actions followed
   by favorable continuations.
 
-
-
 Selection criterion and implementation. High-return states were defined using a recorded 100-step continuation
 score at or above the fitting set’s 75th percentile. The selection score was the action MSE on these development states
 plus 0.1 times overall MSE and 0.1 times near-rest MSE.
 
-
                                                                34
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 Relative to an unweighted kernel baseline, the se-         Table 23: Action prediction errors for Walker2d.
 lected blend reduced action-prediction error on
@@ -2323,7 +2142,6 @@ support development-time predictions and parameter selection.
   Resulting policy. Graph-based navigation with initial braking, turn-speed feedback, and goal holding; the selected program
   executes these rules without running model rollouts at deployment.
 
-
 Offline evidence and its interpretation. The scripts scanned 3,999,692 records, while the construction dialogue
 displayed 52 distinct records. The 16,726 fragments shared boundary observations and were conservatively treated
 as one continuous source, not independent episodes. Stored rewards matched the position on the same row, whereas
@@ -2341,10 +2159,8 @@ waiting until the waypoint was reached. Model failures from high-speed initial s
 phase. The controller then follows geometric waypoints and uses position and velocity feedback to settle near the goal
 center, where each remaining step can earn reward.
 
-
                                                                35
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 Selection criterion. For the final selection, the agent compared nine existing candidates from 2,970 historical starting
 observations at the nominal model action gain and at gains 10% below and above it. For each candidate, it used the
@@ -2406,10 +2222,8 @@ bottom burner’s reference configuration identifiable even though the task awar
 the two archived fitting routines, inspect_families.py and fit_policy.py. Each first completion closes the
 preceding interval. A target completion contributes the recorded observation–action pairs in that interval to its reference
 
-
                                                             36
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 Listing 3 Condensed D4RL Kitchen v0 action and task rules; object indices refer to public observations.
 import numpy as np
@@ -2438,8 +2252,6 @@ def score_step(next_obs, pending):       # initially set(targets)
     remaining = pending - reached
     return len(reached), remaining, not remaining
 
-
-
 set. A burner or hinge-cabinet completion also closes the interval, so its actions cannot enter the following target’s set.
 Actions after the last observed completion receive no label.
 
@@ -2457,7 +2269,6 @@ def reference_intervals(observations):
               yield name, slice(start, stop)    # actions before the hit
           start = stop                         # advance for every object
 
-
 In Partial segment 22 the microwave first reaches its goal at step 51 and the bottom burner at step 120. In segment 109
 the corresponding events are the microwave at step 45 and the kettle at step 87. Applying Listing 4 gives action rows
 5,453–5,521 and 24,548–24,589, respectively, in the original Partial file (inclusive, zero-based). The archived kettle
@@ -2465,7 +2276,6 @@ reference set contains only the latter of these two intervals. The label describ
 actions. Judging the necessity of any individual action would require evidence about alternative actions at the same state.
 At execution, the policy has only the current public observation and its episode history. It remembers which targets have
 reached tolerance, then retrieves nearby examples for the next unfinished target to predict its nine action components.
-
 
 E     Policy Implementations and Reproducibility Materials
 
@@ -2475,10 +2285,8 @@ Complete SMAC implementations are given in Appendix E.2.        The source-acces
 panded in Appendices D.4 and D.5. Figures 8 and 10 illustrate online policy revision and the FourRooms
 source-access example, respectively.
 
-
                                                             37
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
 E.2     SMAC Policy Functions
 
@@ -2490,7 +2298,6 @@ Listing 5 Complete synthesized per-unit policy function for 3s5z_vs_3s6z.
 import math
 
 DIRECTIONS = {2: (0., 1.), 3: (0., -1.), 4: (1., 0.), 5: (-1., 0.)}
-
 
 def make_policy(agent_id):
     tick = 0
@@ -2544,10 +2351,8 @@ def make_policy(agent_id):
           old_hp = hp
           stalker = size == 48 or (size == 136 and obs[-2] > .5)
 
-
                                                          38
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
         marine = size == 85
         targets = [(i, r) for i, r in enemies if avail[6+i]]
@@ -2615,10 +2420,8 @@ def make_policy(agent_id):
             return 4 if avail[4] else 1
         if not enemies:
 
-
                                                   39
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
             if missing >= 8 and tick > 25:
                 if lane_steps:
@@ -2686,10 +2489,8 @@ def make_policy(agent_id):
                 i, r = item
                 health = r[4] + (.5*r[5] if ew in (6,8) else 0.)
 
-
                                                   40
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
                  if stalker or marine:
                      support = sum(math.hypot(r[2]-a[2],r[3]-a[3]) < .65 for a in allies)
@@ -2703,11 +2504,9 @@ def make_policy(agent_id):
 
     return act
 
-
 E.2.2   3s_vs_5z
 Listing 6 Complete synthesized per-unit policy for 3s_vs_5z.
 import math
-
 
 def make_policy(agent_id):
     tick = 0
@@ -2750,17 +2549,13 @@ def make_policy(agent_id):
         return 4 if avail[4] else 1
     return act
 
-
 E.2.3   8m_vs_9m
 Listing 7 Complete synthesized per-unit policy for 8m_vs_9m.
-
 
                                                        41
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
 
-
 import math
-
 
 def make_policy(agent_id):
     tick=0
@@ -2825,10 +2620,8 @@ def make_policy(agent_id):
     fresh else None
             if agent_id==leader:
 
-
                                                   42
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
                 r=min(enemies,key=lambda ir:ir[1][1])[1]
                 def reinforce(a):
@@ -2873,7 +2666,6 @@ def make_policy(agent_id):
         return 4 if av[4] else 1
     return act
 
-
 E.2.4   corridor
 Listing 8 Complete synthesized per-unit policy for corridor.
 def make_policy(agent_id):
@@ -2895,17 +2687,11 @@ def make_policy(agent_id):
         if targets:
             return 6+min(targets,key=lambda e:max(0,e[1][1]*9-1)*10+e[1][4])[0]
 
-
                                                        43
 Do We Still Need Reinforcement Learning When We Can Read the World Model?
-
 
         if tick<30:return 1
         return 2 if av[2] else 4 if av[4] else 1
     return act
 
-
-
-
                                                    44
-

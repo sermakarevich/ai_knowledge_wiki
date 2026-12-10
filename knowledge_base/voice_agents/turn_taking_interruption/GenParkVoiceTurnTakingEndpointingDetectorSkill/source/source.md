@@ -35,7 +35,6 @@ graph TD
 - **Dynamic Endpointing**: Automatically balances conversational fluidity against premature turn cutoff.
 - **Zero External Dependencies**: Pure Python standard library implementation.
 
-
 ## Top-level layout
 
 - .gitignore (~7 lines)
@@ -45,4 +44,3 @@ graph TD
 - README.md (~23 lines)
 - requirements.txt (~1 lines)
 - skill.json (~12 lines)
-

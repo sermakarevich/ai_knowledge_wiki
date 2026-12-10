@@ -39,8 +39,6 @@ Commit: 0e675dd2aa482a76993ab51cc2e4a0ae59044434
   <a href="https://openwiki.pages.dev">🌐 Website</a> · <a href="README.zh-CN.md">中文文档</a>
 </p>
 
-
-
 ### 📋 Capture Popup
 - A popup appears on your desktop when you copy something (auto-dismisses after 10 seconds)
 - **Only content you actively choose to keep gets saved** — no silent hoarding
@@ -48,14 +46,10 @@ Commit: 0e675dd2aa482a76993ab51cc2e4a0ae59044434
 - Fetches full article content from WeChat, X/Twitter, and other URLs
 - `⌘⇧C` on macOS or `Ctrl+Shift+C` on Windows to manually trigger the capture window
 
-
-
 ### 📂 Content Management
 - Filter by type (text / image / link) and time range
 - Global search across content and knowledge base
 - One-click export to Markdown
-
-
 
 ### 🧠 AI Knowledge Base
 - AI automatically compiles captured content into Wiki pages (concepts, entities, topics)
@@ -63,30 +57,22 @@ Commit: 0e675dd2aa482a76993ab51cc2e4a0ae59044434
 - **Ask sidebar** — ask questions about your knowledge base, AI answers based on your content
 - Auto-detect orphaned pages, broken links, and structural issues
 
-
-
 ### 📊 Insight Reports
 - One-click AI weekly report summarizing captured content
 - **Attention analysis** — 7-dimension insights into your information habits:
     - At a Glance / Subconscious / Graveyard / Blind Spots / Hot Topics / Heatmap / Action Items
 - Like or dismiss report items — AI learns your preferences
 
-
-
 ### ⚙️ AI Providers
 - Supports **Anthropic (Claude)** / **OpenAI** / **Google Gemini**
 - API Key or OAuth login — two ways to connect
 - Choose different models for each provider
-
-
 
 ### 🖥 Desktop Experience
 - System tray — closing the window keeps the app running
 - `⌘⇧Y` on macOS or `Ctrl+Shift+Y` on Windows to show the main window
 - Dark / Light / System theme
 - MCP protocol integration — connect to Claude Desktop
-
-
 
 ## Download
 
@@ -95,8 +81,6 @@ Commit: 0e675dd2aa482a76993ab51cc2e4a0ae59044434
 - Windows (x64): download `OpenWiki_X.Y.Z_x64-setup.exe` (recommended) or `OpenWiki_X.Y.Z_x64_en-US.msi`
 
 👉 [Go to Releases](https://github.com/kdsz001/OpenWiki/releases)
-
-
 
 ### ⚠️ First Launch Guide (Important)
 
@@ -119,8 +103,6 @@ The Windows build is unsigned, so Microsoft Defender SmartScreen may warn on fir
 3. Launch OpenWiki from the Start menu or desktop shortcut
 4. Go to Settings → AI to configure your AI provider
 
-
-
 ### Prerequisites
 - Node.js 18+
 - Rust (latest stable)
@@ -128,28 +110,19 @@ The Windows build is unsigned, so Microsoft Defender SmartScreen may warn on fir
 - macOS: Xcode Command Line Tools (`xcode-select --install`)
 - Windows: Microsoft C++ Build Tools / Visual Studio Build Tools and WebView2 Runtime
 
-
-
 ### Getting Started
 
 ```bash
-
 
 # Clone the repo
 git clone https://github.com/kdsz001/OpenWiki.git
 cd OpenWiki
 
-
-
 # Install dependencies
 npm install
 
-
-
 # Development mode
 npm run tauri dev
-
-
 
 # Build the app
 npm run tauri build
@@ -159,25 +132,18 @@ Before creating release bundles, prepare the bundled document converter:
 
 ```bash
 
-
 # macOS / Linux
 ./src-tauri/scripts/setup_markitdown.sh
-
-
 
 # Windows PowerShell
 ./src-tauri/scripts/setup_markitdown.ps1
 ```
-
-
 
 ## Special Thanks
 
 Thanks to everyone who helped spread the word:
 
 - [@NFTCPS](https://x.com/NFTCPS)
-
-
 
 ## Author
 
@@ -280,4 +246,3 @@ Thanks to everyone who helped spread the word:
 - tsconfig.json (~7 lines)
 - tsconfig.node.json (~26 lines)
 - vite.config.ts (~19 lines)
-

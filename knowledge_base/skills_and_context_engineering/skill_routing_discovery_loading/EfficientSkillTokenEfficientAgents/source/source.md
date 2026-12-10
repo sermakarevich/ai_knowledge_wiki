@@ -7,19 +7,12 @@ Research-Target: EfficientSkill: Google/Purdue token-efficient skills for multi-
 
                                          E FFICIENT S KILL: Learning Skills for Token-Efficient Multi-Turn Agents
 
-
                                                         Deep Shah1 , Sanket Badhe1 , Nehal Kathrotia1 , Priyanka Tiwari2
                                                                               1
                                                                                   Google LLC, 2 Purdue University
 
-
-
-
                                                                Abstract                                • High Output Cost and Quadratic History
                                                                                                          Growth: Output and reasoning tokens cost
-
-
-
 
 arXiv:2611.19823v1 [cs.CL] 15 Nov 2026
                                              Reflective skill optimizers improve multi-turn              up to 5× input rates and drive up per-turn
@@ -221,13 +214,9 @@ Notes: Bold marks strictly better values per pair (∆out from unrounded totals;
 costs in Tables 2 and 6). Under a 5%-pt slack floor, Gemma reaches 47.9% on S PREADSHEET B ENCH (−57.9% OutTok). § On ALFW ORLD, Gemma emits 0
 reasoning tokens (95.2 → 99.4 action tokens), while fewer turns cut billed input tokens by 36.9% and serving cost by 36.7% (Table 2).
 
-
 tions (SKILL.md; Appendix D.1) and a Python                                                                             EvoSkill (Acc. Only)       EfficientSkill (Ours)
 module (tools.py), using Claude Opus 5.5 as
                                                                                                           100
-
-
-
 
                                                                                      Test Pass Rate (%)
                                                                                                                                           87.9   89.0
@@ -264,14 +253,10 @@ accuracy:                                                                       
    (App. E.3).                                                                          multi-turn editing loops and moving recurring
  • ALFW ORLD: On Opus and Gemini, where                                                 code into workspace utilities.
 
-
                                                                                4
                              Prune S0     EvoSkill (A* )     Ours (from A* )        the 0.90 A∗ gate until patience reverts to S0 (3.6%
                                                                                     and 43.2% test pass, even at B = 24, vs. 72.5%
                      100
-
-
-
 
 Test Pass Rate (%)
                                                                   81.4   81.1       and 81.1% warm-started).
@@ -372,7 +357,6 @@ S PREADSHEET B ENCH (Reusable helper functions + fewer editing turns)
 Notes: Full-prefix provider KV-caching costs (31–75% savings on 10/12 pairs), tools.py word counts, and Phase 2 optimization payback appear in Appen-
 dices B.2–B.4 (Tables 5, 8, and 9).
 
-
     piecemeal probing, E FFICIENT S KILL converges                           Yet penalizing token use too early backfires, be-
     on S PREADSHEET B ENCH to an inspect →                                   cause learning an unfamiliar task initially requires
     compute-and-verify → submit loop (93.2% of                               both success and failure trajectories to see what
@@ -472,7 +456,6 @@ Lakshya A. Agrawal, Shangyin Tan, Dilara Soylu,                Dongdong Chen, Xi
 Salaheddin Alzubi, Noah Provenzano, Jaydon Bingham,            Empirical Methods in Natural Language Processing
   Christian A. Calvo, Weiyuan Chen, and Tu Vu. 2026.           (EMNLP), pages 13358–13376.
 
-
                                                          7
 Aaditya Khanal, Yangyang Tao, and Junxiu Zhou.                Zhuoshi Pan, Qianhui Wu, Huiqiang Jiang, Menglin Xia,
   2026. Beyond pass@1: A reliability science frame-             Xufang Luo, Jue Zhang, Qingwei Lin, Victor Rühle,
@@ -543,7 +526,6 @@ Linyue Pan, Lexiao Zou, Shuo Guo, Jingchen Ni, and              Evaluating LLMs 
   Hai-Tao Zheng. 2026. Natural-language agent har-              and language feedback. In International Conference
   nesses. arXiv preprint arXiv:2603.25723.                      on Learning Representations (ICLR).
 
-
                                                           8
 Zhiruo Wang, Graham Neubig, and Daniel Fried. 2024c.
   TroVE: Inducing verifiable and efficient toolboxes for
@@ -586,9 +568,6 @@ Guang Zhao, Byung-Jun Yoon, Gilchan Park, Shantenu
   prompt optimization. In International Conference on
   Learning Representations (ICLR), pages 6770–6785.
 
-
-
-
                                                            9
 A     Evaluation Environments, Verifiers & Hyperparameters
 A.1    Benchmarks, Execution Environment & Grading
@@ -608,7 +587,6 @@ S PREADSHEET B ENCH       80 / 40 / 280      Python script (openpyxl) editing   
                                              signal (up to 20 turns)               (|va − vg | < 10−4 for floats;
                                                                                    case-insensitive trimmed match for
                                                                                    strings).
-
 
  • Stateless Evaluation Environment: Table 3 summarizes all three benchmarks (10, 25, and 20
    maximum turns per episode on MATH-500, ALFW ORLD, and S PREADSHEET B ENCH). Rather than
@@ -690,8 +668,6 @@ across Ntest = 280 tasks, with the per-episode mean in parentheses.
     Highest validation pass rate across rejected checkpoint candidates before early-stopping rollback to S0 . Seed skill S0 scores 43.6% on ALFW ORLD validation
                                  (84.0k test OutTok, or 300.0 tok/ep at T̄ = 18.83) and 2.5% on S PREADSHEET B ENCH validation.
 
-
-
 B.2        Search Progression, Helper Functions & Accuracy-Floor Sensitivity
     • Running E VO S KILL Longer Does Not Help (Table 5): On S PREADSHEET B ENCH, running uncon-
       strained E VO S KILL for 6 extra validation checkpoints past A∗ (15 training batches, one full patience
@@ -735,9 +711,6 @@ the 10% allowance (round(0.10 × 17) = 2 tasks) sets the discrete validation flo
                          E VO S KILL (A∗ )      1,198           0    42.5%        156.4k   32.5–40.0% (144k–204k)   47.14%            1,309.5k
                          E FFICIENT S KILL        698         407    37.5%         92.6k             –              45.71%              608.6k
 
-
-
-
 Table 6: Validation progression (S0 → A∗ ) and held-out test accuracy and cumulative output tokens (Ntest = 280)
 under unconstrained E VO S KILL (A∗ ), the default 10% relative floor (≥ 0.90 A∗ ), and the 5%-point absolute slack
 floor (≥ A∗ − 5%).
@@ -757,8 +730,6 @@ S PREADSHEET B ENCH Claude Opus 5.5 17.5 → 82.5                           88.5
                     Gemini 3.8 Flash 2.5 → 50.0                           58.21 3,745.1k          72.50     2,342.0k          69.29      2,285.8k
                     Grok 4.1 Fast    15.0 → 67.5                          57.50 2,815.8k          75.00     1,195.8k          74.64      1,239.6k
                     Gemma 4 26B      17.5 → 42.5                          47.14 1,309.5k          45.71       608.6k          47.86        551.0k
-
-
 
 B.3      Turn Reduction vs. Per-Turn Output Compression
 Define mean output tokens per turn as n = Eout /T̄ , so mean output tokens per episode factor as
@@ -786,8 +757,6 @@ from exact unrounded trajectory averages prior to display rounding.
 §
     On ALFW ORLD, Gemma emits 0 reasoning tokens (95.2 → 99.4 action tok/ep), while 15.1% fewer turns and a shorter SKILL.md cut billed input tokens by
                                                  36.9% and serving cost by 36.7% (Tables 2 and 8).
-
-
 
 B.4       Multi-Turn Input Billing, Prefix Caching & Optimization Payback
     • Input-Token Billing With and Without Prefix Caching (Table 8): Table 8 provides the per-episode
@@ -817,9 +786,6 @@ B.4       Multi-Turn Input Billing, Prefix Caching & Optimization Payback
       MATH-500 at 1,251). The three non-Opus MATH-500 runs save under $0.001 per episode and
       therefore need 5.1k–23.9k episodes to amortize Opus reflection calls, while Grok on ALFW ORLD
       (−3.2% output tokens) requires 8.4k standard or 20.9k KV-Prov episodes.
-
-
-
 
                                                                                13
 Table 8: Held-out test token usage and per-episode serving cost under unconstrained E VO S KILL vs. E FFICIENT S KILL
@@ -863,9 +829,6 @@ Pricing (per 1M uncached in / cached in / out tokens): Claude Opus 5.5 ($15.00 /
   changes ∆ use exact unrounded API costs. Under a uniform 90% prefix-cache discount across all four models, savings remain 31.0–74.5% on 10/12 pairs
      (−12.0%, −6.7%, −52.6% on Grok and −38.0%, −31.7%, −49.6% on Gemma across MATH-500, ALFW ORLD, and S PREADSHEET B ENCH).
 
-
-
-
 Table 9: Phase 2 optimization spend and deployment break-even episodes (NBE ). Columns report Phase 2 target-
 model evaluation spend (Cprune ), reflection batch count (Kbatch ), estimated Claude Opus 5.5 meta-optimizer spend
 (Ĉmeta ≈ $0.12 Kbatch ), per-episode serving savings (∆Cost = Costevo − Costours ) under standard uncached billing
@@ -892,9 +855,6 @@ vs. provider prefix caching (“KV-Prov”), and NBE for target-model spend alon
 
 Notes: Both “Savings / Ep” (∆Cost) and break-even episode counts (NBE ) are computed from exact unrounded per-episode API totals prior to 5-decimal display
                   rounding in Table 8. Onboarding from S0 additionally incurs Phase 1 discovery cost (shared identically with E VO S KILL).
-
-
-
 
                                                                                     14
 C     Optimizer Meta-Prompts
@@ -951,12 +911,10 @@ Every optimization run initializes from an empty tools.py (0 words) and a minima
 stub containing only YAML metadata and the benchmark submission line (zero task heuristics):
     SKILL.md                                                                                   Seed | 20 words | tools.py: 0 words
 
-
     ---
     name: spreadsheet-bench_model
     description: Evolved skill for spreadsheet-bench.
     ---
-
 
                                                                15
   # Active Skill: spreadsheet-bench_model
@@ -981,7 +939,6 @@ Gemini test tasks (2.9%), passing at 62.5% (5/8) vs. 58.1% (158/272) on the othe
 (Opus), 1/280 (Gemma), and 17/280 (6.1%, 52.9% vs. 57.8% pass) on Grok (≤ 1.1 points impact across
 models). E VO S KILL’s losses instead come from no-code loops and unsaved submissions (Appendix E).
   SKILL.md (Excerpt: lines 1–29 & recipe headers)       Gemini 3.8 Flash | E VO S KILL | 1,271 words | tools.py: 0 words
-
 
   ---
   name: spreadsheet-bench_gemini_3.8_accuracy
@@ -1021,15 +978,12 @@ models). E VO S KILL’s losses instead come from no-code loops and unsaved subm
   - **Recreate sheet / formatting task:** Copy values, formulas and styles with `copy_cell_style`
       ,→ ...
 
-
                                                   16
 - **Lookup (INDEX/MATCH, 2-D)** | **Durations** | **Modify an array formula** | **Transpose
     ,→ blocks** | **Delete columns/rows** | **Sorting** | **Suffix numbering** ... [540 words
     ,→ of prose recipes]
 
-
 SKILL.md (Complete Verbatim)                                   Gemini 3.8 Flash | E FFICIENT S KILL | 521 words
-
 
 ---
 name: spreadsheet-bench_gemini_3.8_pareto
@@ -1092,8 +1046,6 @@ print(f"Successfully saved to {out_file}")
    - Map header text (row 1 or header row) to column indices using `norm(cell.value)`.
    - Perform exact string or numerical match in Python dictionary/lists rather than relying on
 
-
-
                                               17
     ,→ un-evaluated Excel lookup formulas.
 2. **Min/Max/Conditional Filtering Across Columns**:
@@ -1109,7 +1061,6 @@ print(f"Successfully saved to {out_file}")
    - Read non-empty data into a list of tuples/dicts.
    - Group by category/person/block, compute relative ranks or max values in Python, and assign
     ,→ target outputs directly to corresponding cells.
-
 
 tools.py (Complete Verbatim)                                               Gemini 3.8 Flash | E FFICIENT S KILL | 241 words | 7 helpers
 
@@ -1176,9 +1127,6 @@ tools.py (Complete Verbatim)                                               Gemin
 61       return f"Saved updates to {out_path}"
 62
 
-
-
-
                                                                 18
   63   def copy_cell_style(src_cell, dst_cell):
   64       if src_cell.has_style:
@@ -1192,14 +1140,11 @@ tools.py (Complete Verbatim)                                               Gemin
              ,→ wrap_text=src_cell.alignment.wrap_text)
   69           dst_cell.number_format = src_cell.number_format
 
-
-
 D.3     Claude Opus 5.5 E FFICIENT S KILL Package on S PREADSHEET B ENCH
 For Claude Opus 5.5, E FFICIENT S KILL (785-word SKILL.md, 554-word tools.py) learns a 3-turn loop
 (dump() → compute, write, and verify() → SUBMIT: DONE), finishing 93.2% (261/280) of test tasks
 in 3 turns at 88.6% accuracy (−48.1% output tokens).
   SKILL.md (Complete Verbatim)                                                       Claude Opus 5.5 | E FFICIENT S KILL | 785 words
-
 
   ---
   name: spreadsheet-bench_claude_opus_pareto
@@ -1248,9 +1193,6 @@ in 3 turns at 88.6% accuracy (−48.1% output tokens).
   3. Write only the target cells.
   4. Save.
   5. Reload and print the target range compactly with `verify`.
-
-
-
 
                                                                19
 Do not run a separate re-check turn.
@@ -1314,9 +1256,6 @@ in 3 turns at 88.6% accuracy (−48.1% output tokens).
 - No exploratory turns.
 - Keep prints short.
 - Nothing after the save except `SUBMIT: DONE`.
-
-
-
 
                                               20
 tools.py (Complete Verbatim)                                            Claude Opus 5.5 | E FFICIENT S KILL | 554 words | 10 helpers
@@ -1404,9 +1343,6 @@ in 3 turns at 88.6% accuracy (−48.1% output tokens).
 81           if cur is None or (isinstance(cur, str) and cur.startswith('=')):
 82               continue
 
-
-
-
                                                              21
   83           ok = (abs(float(cur) - float(v)) <= tol) if isinstance(cur, (int, float)) and isinstance(v, (int, float)) else
              ,→ norm_key(cur) == norm_key(v)
@@ -1459,13 +1395,11 @@ in 3 turns at 88.6% accuracy (−48.1% output tokens).
  130       for row in ws.iter_rows(min_row=min_row, max_row=max_row, min_col=min_col, max_col=max_col, values_only=True):
  131           print(row)
 
-
 D.4     Gemini 3.8 Flash E FFICIENT S KILL Package on ALFW ORLD
 On ALFW ORLD, agents issue short text commands rather than Python code, so E FFICIENT S KILL keeps
 tools.py empty (0 words) and compresses SKILL.md to 656 words covering search order and object
 aliases, cutting output tokens by 79.7% (5,704 → 1,155) at 93.6% test accuracy.
   SKILL.md (Complete Verbatim)                             Gemini 3.8 Flash | ALFWorld E FFICIENT S KILL | 656 words | tools.py: 0 words
-
 
   ---
   name: alfworld_gemini_3.8_pareto
@@ -1484,9 +1418,6 @@ aliases, cutting output tokens by 79.7% (5,704 → 1,155) at 93.6% test accuracy
   - `take O from X`
   - `put O in/on X` (always the literal "in/on")
   - `heat O with microwave N`, `cool O with fridge N`, `clean O with sinkbasin N`
-
-
-
 
                                                                   22
 Nothing else works: no slice, use, toggle, examine or look.
@@ -1556,9 +1487,6 @@ If nothing matches, use countertop, then diningtable.
 - **Lamp/light tasks:** take X, then put it on diningtable. Never search for a lamp.
 - **Two X:** put the first one. Fetch a second only if the goal did not complete.
 
-
-
-
                                               23
     ## Failure handling (strict, no loops)
     - **"You can't see any X":** X does not exist. Never retry it or guess other numbers.
@@ -1572,7 +1500,6 @@ If nothing matches, use countertop, then diningtable.
     - **Never repeat** a put at the same receptacle more than twice.
     - **Never cycle** close/open, re-heat, or revisit an already-checked location.
     - **Budget:** about 12 turns. After that, or once every location has been checked, stop.
-
 
 E     Side-by-Side Trajectory Comparisons Across Benchmarks
 We compare held-out test trajectories under E VO S KILL (A∗ ) and E FFICIENT S KILL (S ∗ ) on the same
@@ -1649,9 +1576,6 @@ T20          Script prints nothing, never saves →                        2,982
              Timeout.
 Total        32,027 reasoning + 4,642 visible (9 unexecuted turns)      36,669     10,070 reasoning + 1,638 visible (0 unexecuted turns)    11,708
 
-
-
-
                   Table 11: Paired trajectory on S PREADSHEET B ENCH Task 36191 for Grok 4.1 Fast.
 
         E VO S KILL (Unconstrained, A∗ )                                         E FFICIENT S KILL (Ours, S ∗ )
@@ -1665,9 +1589,6 @@ T2                   (Ended without saving at Turn 1)                           
                                                                                  and "Sam Landon" to C2:C3, saves, verifies,
                                                                                  completes → Pass.
 Total   497 reasoning + 14,152 visible completion                     14,649     2,429 reasoning + 168 visible completion                    2,597
-
-
-
 
                                                                         25
    Ordered fallback locations also lift Claude Opus 5.5 accuracy from 88.9% to 93.2% (12 failed test
@@ -1708,8 +1629,6 @@ T20–T21    Travels to diningtable 1; places ladle 1           220
            → Goal completed!
 Total      5,083 reasoning + 123 action tokens              5,206     156 reasoning + 39 action tokens                     195
 
-
-
 E.3     MATH-500: Direct Symbolic Solution vs. Repeated Code Retries
 Across 10,304 evaluated MATH-500 runs (2,240 in the 4 × 2 × 280 test matrix plus validation and
 ablation runs), single-turn symbolic solutions pass 78.7% at 3,363 total tokens per solve, whereas multi-
@@ -1731,9 +1650,6 @@ error loops on open-weight models: on test_intermediate_algebra_1354 ( 1997     
 input tokens) versus a 1-turn symbolic solve under E FFICIENT S KILL (544 output, 1,643 input tokens).
 On single-turn Claude Opus 5.5, E FFICIENT S KILL strips extra prose (792 → 100 output tokens on
 test_precalculus_190; 522 → 33 on test_intermediate_algebra_1247).
-
-
-
 
                                                             26
 Table 13: Paired trajectory on MATH-500 problem test_precalculus_190 (sin 20◦ sin 40◦ . . . sin 160◦ , Gemini
@@ -1758,8 +1674,4 @@ T4      Writes full multi-paragraph prose proof and     1,064
         final answer 256  → Pass.
 Total   1,527 reasoning + 969 visible completion        2,496   325 reasoning + 146 visible completion             471
 
-
-
-
                                                          27
-

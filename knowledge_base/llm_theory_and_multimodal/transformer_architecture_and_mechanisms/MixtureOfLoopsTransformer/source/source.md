@@ -10,9 +10,6 @@ Tool: pdftotext
                                                    1
                                                             Huazhong University of Science & Technology, 2 ByteDance Seed, 3 University of Toronto
 
-
-
-
 arXiv:2611.34923v1 [cs.LG] 25 Nov 2026
                                                                Within the current loop                                      Feedback from loop r − 1 to r                                              Local KV at t                            Decoder KV
 
@@ -20,14 +17,8 @@ arXiv:2611.34923v1 [cs.LG] 25 Nov 2026
 
                                                                  LM head                                        LM head                                      LM head                                     Embedding                               LM head
 
-
-
-
                                                                                   loop residual & KV: j = t
                                                                 Attn Layer                                     MoLA Layer                                  MoLA Layer                                    MoLA Layer                             Cross Layer
-
-
-
 
                                             loop residual
                                                                                                                                                                                                                                   Decoder KV
@@ -35,9 +26,7 @@ arXiv:2611.34923v1 [cs.LG] 25 Nov 2026
                                                                     ⋮                                              ⋮                                              ⋮                                           ⋮                                     ⋮
                                                                 Attn Layer                                     MoLA Layer     Local KV                     MoLA Layer      Local KV                      MoLA Layer    Local KV                 Cross Layer
 
-
                                                                 Attn Layer                                     MoLA Layer                                  MoLA Layer                                    MoLA Layer                             Cross Layer
-
 
                                                                Embedding                                       Embedding                                   Embedding
                                                                                                                                                                                                        MoLT Encoder                            MoLT Decoder
@@ -72,9 +61,6 @@ arXiv:2611.34923v1 [cs.LG] 25 Nov 2026
                                            †
                                                Project Lead                    Correspondence: xgwang@hust.edu.cn                                                      Code: https://github.com/hustvl/MoLT
 
-
-
-
                                                                                                                                                               1
              (a) Validation perplexity and downstream accuracy                                                           (b) Inference time ↓
 
@@ -93,7 +79,6 @@ arXiv:2611.34923v1 [cs.LG] 25 Nov 2026
                                                                                                                 MoLT-R · Fixed 2-loop
            Pile                                                                                    ARC-E
                   8.08                                                                      73.9                                                   1,976.8
-
 
                                                         18.68
                                                                     33.9
@@ -127,7 +112,6 @@ arXiv:2611.34923v1 [cs.LG] 25 Nov 2026
                                         Stack                       PIQA
                                                                                                                 0             1,000             2,000
 
-
 Figure 2 Model quality and inference efficiency. (a) Validation perplexity across 10 domains on the left and
 downstream accuracy across 10 tasks on the right, comparing OLMo3 and U-MoLT at 700M dense and 3B MoE scales
 after 400B tokens. U-MoLT consistently outperforms OLMo3 at both scales. Each axis is linearly scaled between its
@@ -135,7 +119,6 @@ observed extrema, labeled at the inner (worst) and outer (best) rings, so that o
 (b) Inference latency in milliseconds of S-size (∼113M) models for 4,096-token prefill and 64 single-token decoding
 steps. Using 1- and 2-loop parallel prefill followed by single-traversal MoL decoding, MoL-Hybrid-1 and MoL-Hybrid-2
 reduce fixed 2-loop latency to a level comparable to single-loop OLMo3.
-
 
 1     Introduction
 Model architecture design is fundamentally a tradeoff between expressivity and efficiency. Recent frontier
@@ -156,7 +139,6 @@ We introduce Mixture-of-Loops Transformer (MoLT), whose Mixture-of-Loops Attenti
 layer jointly attend to KV from different depths and loops (Fig. 1). Under loop residual, MoLT-R keeps the
 residual stream across loops for maximum expressivity. MoLA directly reads current-loop and preceding-loop
 local KV at the same token position, mitigating information dilution through selective reuse. When decoding
-
 
                                                                                             2
 efficiency is the priority, keeping the residual stream still requires sequential loop execution. To remove this
@@ -208,8 +190,6 @@ The contributions of this paper are summarized as follows:
      MoE. In addition, in 100B-token continued pretraining of Qwen3.5-0.8B-Base, our U-MoLT adaptation
      reduces validation cross-entropy on all 11 domains over the matched baseline with 1.4× mean token
      efficiency.
-
-
 
                                                        3
 2   Related Work
@@ -265,7 +245,6 @@ Decoder with encoder-sourced KV Separating memory construction from prediction r
 KV storage and prefill computation. YOCO builds a shared global KV cache in a self-decoder and reuses
 it across a cross-decoder [55], and Universal YOCO loops the self-decoder that constructs this cache [56].
 
-
                                                       4
 Table 1 Architectural comparison with related methods. Each row lists the loop input, sequence KV, same-token
 depth KV, decoder design, and decoding traversals per generated token. A dash indicates an absent component or a
@@ -302,8 +281,6 @@ MoLT-KV                     Embedding restart Loop-output         Current-loop l
 U-MoLT                      Embedding restart Loop-output         Current-loop local KV Cross-only         1 enc. + 1 dec.
                                               memory KV           (incl. own)             (per-layer KV)   (MoL)
 
-
-
 DeepSeek-V4.1-Flash (CED) applies per-layer projections from the encoder output for global attention while
 retaining decoder-local sliding-window attention [14]. LooM repeats decoder layers after the first over a fixed
 global memory [64], whereas Looped CED repeats the encoder while still evaluating all encoder rounds per
@@ -326,7 +303,6 @@ residual state forward and exposes retained local KV, while MoLT-KV restarts fro
 earlier-loop context through strict-prefix memory KV. Both are plain MoLT models: their shared loop stack
 has MoLA at every layer and feeds directly into the prediction head. U-shaped MoLT (U-MoLT) separates
 
-
                                                              5
 memory construction from prediction readout. Its MoLT Encoder uses loop KV to build feedback memory
 across loops, while its separate MoLT Decoder reads the encoder output to predict the next token. MoLT-R
@@ -342,9 +318,6 @@ and 3.5).
 
                           zr                                          zr                                           zr                                    zr
 
-
-
-
 Current loop r
                            3                                           3                                           3                                      3
                            2                    Q                      2                     Q                     2                  Q                   2                   Q
@@ -355,9 +328,6 @@ Current loop r
 
                                   Residual                                   Residual                                       Input: ej = e(xj)                      Input: ej = e(xj)
                                  feedback                                   feedback
-
-
-
 
 Preceding loop r − 1
                        zr − 1                                      zr − 1                                      zr − 1                 ×               zr − 1                  ×
@@ -373,7 +343,6 @@ Preceding loop r − 1
                                 Current-loop sequence KV                                   Current-loop local KV                                Preceding-loop local / memory KV
                                 Decoder KV                                                 KV not directly visible to the shown queries
 
-
 Figure 3 Visible attention relationships across loops and depths. Columns index tokens and numbered
 rows index layers within each loop. The highlighted query Q lies at layer ℓ = 2 and token t = 3 in loop r > 2, with
 full-history local KV shown. (a) The Loop Model reads current-loop sequence KV at j ≤ t. (b) MoLT-R additionally
@@ -382,7 +351,6 @@ projected from z r−1 only at j < t, with the cross marking the excluded diagon
 including the layer’s own KV at t. (d) U-MoLT keeps this visibility in the MoLT Encoder and adds a decoder query
 QD , whose stack starts from the raw encoder output X r,LE and reads decoder KV projected from z r at j ≤ t (blue
 arrow). See Section 5 for a detailed comparison.
-
 
 3.1                      Loop Residual and Loop KV
 A feedback interface determines what a loop retains and how the next loop receives it. Each loop initializes
@@ -395,7 +363,6 @@ jointly reads the KV supplied by S and D. These collections contain the selected
 with key normalization and RoPE already applied. We omit the query indices (r, ℓ, t) on the source collections
 below, and ⊔ concatenates their KV pairs. MoLA returns the attention update after head concatenation and
 output projection. FFN denotes the feed-forward sublayer. For clarity, the layer updates and projections
-
 
                                                                                                                6
 below omit standard block normalization. The two feedback forms differ in how the retained computation
@@ -466,8 +433,6 @@ current-loop sequence KV from the reading layer at j ≤ t, projected from its i
                                                                                        ℓ
                                                                                              .                    (3)
 
-
-
                                                           7
 Head indices are suppressed throughout. Each query or key projection uses a separate Norm, applied per
 head, followed by positional rotation RoPEj .
@@ -512,7 +477,6 @@ and Dtr,ℓ with one attention distribution:
                                                                                                         .      (5)
                                                                       (k,v)∈Str,ℓ ⊔Dtr,ℓ exp(s(qt , k))
 
-
 Here s(q, k) = h−1/2 q ⊤ k, where h is the head width. The query therefore determines how much each source
 contributes, with no separate learned gate over loops. Concatenating the head outputs and applying the
 output projection gives the MoLA term in Eqs. (1) and (2). Local KV remain available until all their readers
@@ -533,7 +497,6 @@ in plain MoLT and the decoder followed by the prediction head in U-MoLT.
 The decoder starts from the raw encoder output Y r,0 = X r,LE . Its attention reads decoder KV projected
 from the normalized encoder output z r = Norm(X r,LE ). For layers d ∈ {0, . . . , LD − 1} with residual input
 
-
                                                              8
                  (a) U-MoLT Architecture (loop r > 1)                                                                                                               (b) MoLT Encoder Block                                   (c) MoLT Decoder Block
 
@@ -549,19 +512,12 @@ from the normalized encoder output z r = Norm(X r,LE ). For layers d ∈ {0, . .
 
                                                   FFN                                                                           Cross-Attn
 
-
-
-
                       Memory KV ⋅ j < t                                      Local KV ⋅ token t
                                                      ⋮                                                                                      ⋮
-
-
 
                                                                                                   Decoder KV ⋅ j ≤ t
                                                                                                                                                           Mixture-of-Loops Attn Kernel + Output proj.                         Causal Cross-Attn + Output proj.
                                           (b)                  ℓ                                                              (c)                  d
-
-
 
  next loop
                                                  MoLA                                                                                   FFN
@@ -586,17 +542,11 @@ from the normalized encoder output z r = Norm(X r,LE ). For layers d ∈ {0, . .
                                                                                                                                                                                                                                                            enc , WV, enc
                                                   FFN                                                                           Cross-Attn               Norm, RoPEt         key: Norm, RoPEt       key: Norm, RoPEj          Norm, RoPEt             key: Norm, RoPEj
 
-
-
-
                                            X r, LE                  Norm → z r
                                                                                                                                                                      Input Xtr, ℓ                          z r<−t 1           Input Ytr, d               Shared z r≤ t
 
                                                          Decoder initialization: Y                                     r, 0
                                                                                                                               =X    r, LE                    In loop 1, current-loop sequence KV replace mem .                    Per-layer projections from z r .
-
-
-
 
 Figure 4 U-MoLT separates memory construction from prediction readout. (a) U-MoLT architecture
 expanding Fig. 1(d) for feedback loop r > 1 with all-layer MoLA and full-history local KV. The downward MoLT
@@ -610,7 +560,6 @@ Smem projected from z<t    for j < t via ⊔ in the Mixture-of-Loops Attention k
 KV replace Smem . (c) MoLT Decoder block at layer d. It attends causally to per-layer decoder KV (kj,enc   , vj,enc ) for
                                                        r
 j ≤ t, projected from the normalized encoder output z≤t . Block normalization is omitted.
-
 
 Y r,d , the projections are
                                         
@@ -643,7 +592,6 @@ separation also keeps decoder updates from altering the normalized encoder outpu
 We train the MoLT family by supervising next-token predictions at successive loops of the shared network.
 Under loop KV, this multi-loop supervision trains the cross-token feedback recurrence in parallel across token
 positions via loop forcing.
-
 
                                                                                                                                                                        9
 Multi-loop objective All loops share the same ground-truth token sequence and next-token targets. For a
@@ -701,7 +649,6 @@ MoL-Hybrid decoding MoL-Hybrid decoding combines fixed-loop parallel prefill wit
 update. MoL-Hybrid-1 and MoL-Hybrid-2 use 1-loop and 2-loop prefill, respectively, initializing prompt
 memory KV by projecting z 1 and z 2 . In U-MoLT, decoder KV come from the final prefill loop. The prediction
 
-
                                                          10
 at the final prefill position supplies the distribution for the first continuation token. Each decoding step uses
 one traversal and extends the retained caches, including memory KV projected from each new output. The
@@ -754,8 +701,6 @@ OLMo-mix-0625-official mixture, Dolma2 tokenization, and 4,096-token contexts. T
 from Qwen3.5-0.8B-Base [46] and continues pretraining each compared architecture on 100B input tokens
 using the same Qwen tokenizer and 4,096-token context.
 
-
-
                                                        11
 Table 2 Architecture component ablations on S-size models. Here cur. abbreviates current and X abbreviates
 cross. Depth source × disables depth KV, while cur. layer reads only own KV. X layer adds earlier current-loop local
@@ -802,7 +747,6 @@ U-MoLT (6+6 layers)
 (31)     2          KV             X loop          sparse      shared      −0.589        −0.76      3.285      947
 (32)     2          KV             X loop          sparse     re-proj.     +0.886        +0.36      3.276      968
 
-
 Evaluation metrics We evaluate downstream accuracy on 10 benchmarks: PIQA [4], HellaSwag [66], Wino-
 Grande [51], OpenBookQA [37], BoolQ [10], SciQ [60], ARC-Easy (ARC-E) and ARC-Challenge (ARC-C) [11],
 COPA [50], and MMLU [21]. We report final-checkpoint accuracy for each task and the arithmetic mean
@@ -812,7 +756,6 @@ scaling experiments evaluate PPL on C4 [48], ICE [20], M2D2-S2ORC [34, 49], the 
 and 5 Dolma domains [52]: Books, Common Crawl, peS2o, Reddit, and Stack. We report per-domain PPL
 and the arithmetic mean across these 10 domains. For Qwen continued pretraining, we evaluate CE on fixed
 validation blocks across 11 domains, adding Dolma Wiki to the 10 domains above, and report their mean.
-
 
                                                          12
 4.2   Component Ablations
@@ -867,7 +810,6 @@ projections to be chosen separately from encoder feedback. With ordinary decoder
 from full-stack MoLT-KV to a 6+6 split improves all 3 dense source conditions but raises CE in their
 sparse counterparts. This split changes the feedback boundary from layer 11 to layer 5 and assigns the
 
-
                                                       13
 Table 3 Effect of loop-loss weights on per-loop validation CE. All runs use S-size U-MoLT with sparse MoLA
 placement, full-history current-loop local KV, and 3B training tokens. Loss weight gives the ratio of loop 1 to loop 2
@@ -877,7 +819,6 @@ loss weights. Bold marks the lowest CE for each loop.
               Loss weight
                                Loop 1         Loop 2     Loop 1         Loop 2     Loop 1         Loop 2
               CE loss ↓         3.306         3.279       3.315         3.276       3.322         3.272
-
 
 remaining 6 layers to prediction. We therefore compare decoder KV sources within each fixed U-MoLT encoder
 configuration.
@@ -921,8 +862,6 @@ domains, respectively, with averaged scores across tasks or domains. For MMLU, w
 the MMLU Var protocol. All results are evaluated at the final checkpoint using final-loop predictions for the
 looped models, while single-traversal MoL decoding is evaluated separately in Section 4.4.
 
-
-
                                                          14
 Table 4 Final-checkpoint downstream accuracy. Values are percentages, where higher is better. Avg. is the
 mean across the 10 tasks. MMLU accuracy is evaluated under the MMLU Var protocol. Bold marks the highest score
@@ -942,7 +881,6 @@ U-MoLT    74.8  61.8        59.0        39.0        65.7     93.0     74.2      
 OLMo3   72.9    59.3  59.5      35.4                63.1     89.8     70.1      36.7     77.0     36.7    60.1
 U-MoLT  73.2   62.0   59.9      37.6                64.4     90.5     73.9      41.8     80.0     38.2    62.2
 
-
 Table 5 Final-checkpoint validation perplexity across 10 domains. Lower is better, and bold marks the
 lowest perplexity in each model block. Books, CC, peS2o, Reddit, and Stack are 5 Dolma domains, where CC denotes
 Common Crawl. Avg. is the mean across the 10 domains.
@@ -960,7 +898,6 @@ U-MoLT    15.81  15.52        17.77    8.11        9.92       13.50     18.16   
 3B MoE models, 660M active parameters
 OLMo3   16.61   17.67   18.42   8.48              10.91       14.32     19.11    7.98    22.93     3.44   13.99
 U-MoLT  15.76   16.47   17.59   8.08              10.05       13.53     18.16    7.64    21.82     3.31   13.24
-
 
 Quality gains extend across model scales U-MoLT improves mean accuracy and lowers perplexity at all three
 scales. Relative to OLMo3, average accuracy increases by 2.5, 1.4, and 2.1 percentage points at 700M dense,
@@ -980,7 +917,6 @@ OLMo-mix-0625-official with periodic 11-domain evaluation (adding Dolma Wiki), U
 400B-token mean validation CE at 232.8B tokens (1.7× token efficiency) and achieves a 1.5× gain on smoothed
 final-loop training CE. At 400B tokens, U-MoLT lowers CE across all 11 domains, reducing the equal-domain
 mean from 2.598 to 2.553 (Section A, Figs. 6 and 7).
-
 
                                                        15
 4.4   MoL Decoding: Quality and Efficiency
@@ -1024,7 +960,6 @@ U-MoLT            Mixture-of-Loops           3.280           26.58        +0.000
 U-MoLT            MoL-Hybrid-1               3.280           26.57        −0.0002         −0.004            16.053
 U-MoLT            MoL-Hybrid-2               3.280           26.56        −0.0005         −0.012            16.873
 
-
 MoL-Hybrid decoding reduces latency with small perplexity changes MoL-Hybrid decoding reduces total
 latency, with ∆CE between −0.0005 and +0.0014 and ∆PPL between −0.012 and +0.039. For MoLT-KV,
 MoL-Hybrid-1 and MoL-Hybrid-2 reduce total time by 46.7% and 46.5% relative to fixed 2-loop decoding,
@@ -1036,7 +971,6 @@ MoL-Hybrid variant because it processes the prompt sequentially.
 Fewer traversals reduce decoding time A separate timing study isolates prefill and decoding costs for 128-token
 and 4,096-token prompts (Table 7). Each request runs a full prompt prefill followed by 64 single-token decoding
 steps, producing 65 continuation predictions. The 128-token entries and both 4,096-token Mixture-of-Loops
-
 
                                                         16
 Table 7 Prefill and decoding latency for short and long prompts. Times are reported in seconds for prompt
@@ -1073,7 +1007,6 @@ Qwen3.5-CT 2.759 2.967             2.995   2.057      2.401    2.710 2.939 2.039
 U-MoLT-CT1 2.741 2.945             2.983   2.042      2.380    2.690 2.920 2.025       3.154   1.036 2.359       2.480
 U-MoLT-CT2 2.745 2.946             2.985   2.045      2.383    2.694 2.923 2.028       3.157   1.040 2.363       2.483
 
-
 entries are measured on one H20 GPU in BF16 at batch size 1. The 9 fixed-loop and MoL-Hybrid entries at
 4,096 tokens report the summary timings plotted in Fig. 2(b).
 MoL and MoL-Hybrid decoding approximately halve MoLT-KV’s decoding time by reducing block traversals
@@ -1093,7 +1026,6 @@ for U-MoLT on H20, whereas MoL-Hybrid totals remain near one second in the Fig. 
 0.9895–1.0066 s and 0.9895–0.9966 s. Within that 4,096-token summary, MoL-Hybrid totals are 49.2–50.0%
 lower than fixed 2-loop decoding for MoLT-KV and 32.1–32.6% lower for U-MoLT. Under MoL-Hybrid-2,
 U-MoLT also achieves shorter 4,096-token prefill than MoLT-KV by omitting decoder blocks at non-final
-
 
                                                           17
                         C4                                   Books                                 Common Crawl                                 peS2o
@@ -1121,7 +1053,6 @@ U-MoLT also achieves shorter 4,096-token prefill than MoLT-KV by omitting decode
                                                                                        2.40
       3.18                                    1.050                                                                               2.97
 
-
       3.15                                    1.035                                    2.36                                       2.94
              25    50        75    100                25   50          75   100               25     50          75   100                25   50         75   100
                    CT tokens (B)                           CT tokens (B)                             CT tokens (B)                            CT tokens (B)
@@ -1139,13 +1070,10 @@ CE   3.025                               CE                                     
              25    50        75    100                25   50          75   100               25     50          75   100
                    CT tokens (B)                           CT tokens (B)                             CT tokens (B)
 
-
-
 Figure 5 Validation CE trajectories during 100B-token Qwen continued pretraining. Each panel shows
 validation CE from 25B tokens onward. Teal arrows mark where U-MoLT-CT1 reaches Qwen3.5-CT’s final CE via
 linear interpolation, and annotated factors report the corresponding input-token speedup. Both U-MoLT adaptations
 are evaluated from their second-loop predictions.
-
 
 prompt positions.
 
@@ -1170,7 +1098,6 @@ layers retain dependence on earlier decoder states, U-MoLT-CT1 is not strictly c
 U-MoLT. U-MoLT-CT2 instead projects decoder GDN KV, decay gates, and update strengths from the
 normalized encoder output, while keeping queries and output gates dependent on the decoder state. Because
 
-
                                                                              18
 each Qwen3.5 GDN layer applies a length-4 causal convolution to its queries, U-MoLT-CT2 still retains
 short-range cross-position decoder dependence across its 9 decoder GDN layers (a 28-token trailing window)
@@ -1191,8 +1118,6 @@ measured along the full 100B-token learning-rate schedule.
 The adaptations add only 3.15M parameters, increasing the language backbone from 752.39M to 755.54M, or
 0.42%. With this small parameter overhead, loop reuse consistently improves the pretrained model across all
 11 domains.
-
-
 
 5   Discussion
 Choosing among MoLT family architectures MoLT-R, MoLT-KV, and U-MoLT target distinct regimes across
@@ -1224,7 +1149,6 @@ block depth, quadratic prefill attention, decoding traversals, and persistent KV
 decoder KV projections, U-MoLT also lowers validation CE relative to MoLT-KV across all matched settings
 in Table 2. U-MoLT is therefore our default choice for general-purpose pure-attention language models.
 
-
                                                       19
 Table 9 Quick-reference comparison of the three MoLT variants. Costs compare an L-layer stack with N
 loops, with LE + LD = L in U-MoLT, against a non-looped L-layer backbone. Inference profile lists the schedule,
@@ -1243,8 +1167,6 @@ MoLT-KV      Plain-stack         Plain L-layer stack,             MoL-Hybrid, k�
 U-MoLT       Balanced efficiency LE +LD split, loop KV            MoL-Hybrid, k∈{1, 2}      General-purpose pure-attention
              & quality           encoder, cross-only decoder      kLE prefill, L decode     LLMs needing matched prefill
                                  with per-layer KV                1× persistent KV          and decode cost
-
-
 
 Representational decoupling in U-MoLT A natural question is why U-MoLT outperforms MoLT-KV in
 validation CE even though it loops only half the layers. We attribute this gain to decoupling two conflicting
@@ -1281,8 +1203,6 @@ experiments extending U-MoLT to this three-stage layout, looping the middle neck
 validation results. This points toward an even cleaner separation among input encoding, iterative refinement,
 and prediction readout. We leave a systematic study of this “giraffe” architecture, including stage partitioning
 and inference schedules, to future work.
-
-
 
                                                              20
 Scaling to larger models Computational constraints have limited our scaling experiments to 700M and 1.5B
@@ -1336,9 +1256,6 @@ References
 [11] Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa Schoenick, and Oyvind Tafjord.
      Think you have solved question answering? Try ARC, the AI2 reasoning challenge. arXiv:1803.05457, 2018.
 
-
-
-
                                                         21
 [12] Victor Conchello Vendrell, Arnau Padrés Masdemont, Niccolò Grillo, Jordi Ros-Giralt, Arash Behboodi, and
      Fabio Valerio Massoli. Memory-efficient looped transformer: Decoupling compute from memory in looped language
@@ -1391,8 +1308,6 @@ References
      arXiv:2610.00673, 2026.
 [36] Stephen Merity, Caiming Xiong, James Bradbury, and Richard Socher. Pointer sentinel mixture models. In ICLR,
      2017.
-
-
 
                                                          22
 [37] Todor Mihaylov, Peter Clark, Tushar Khot, and Ashish Sabharwal. Can a suit of armor conduct electricity? A
@@ -1448,8 +1363,6 @@ References
 [59] Yuxiang Wang, Kunyu Feng, Yingda Shen, Haoning Xu, Junyu Wang, and Zhizheng Wu. RecurTrace: Adaptive
      latent reasoning with loop-time memory. arXiv:2609.03379, 2026.
 
-
-
                                                          23
 [60] Johannes Welbl, Nelson F. Liu, and Matt Gardner. Crowdsourcing multiple choice science questions. In WNUT,
      2017.
@@ -1481,9 +1394,6 @@ References
      Lin, Enduo Zhao, Tianle Cai, Ge Zhang, Wenhao Huang, Yoshua Bengio, and Jason Eshraghian. Scaling latent
      reasoning via looped language models. arXiv:2510.25741, 2025.
 
-
-
-
                                                          24
                            Smoothed Final-Loop Training CE                                               Validation Loss (11-Domain Mean)
 
@@ -1491,34 +1401,23 @@ References
                                                                                                   2.75
                                                           U-MoLT-700M                                                                       U-MoLT-700M
 
-
                    2.40
-
-
-
 
                                                                              Validation CE Loss
                                                                                                   2.70
-
-
-
 
 Training CE Loss
                    2.35
                                                                                                   2.65
 
-
-
                    2.30
                                                                                                   2.60
-
 
                    2.25
                                                                                                   2.55
 
                           100       200            300           400                                     100            200          300           400
                                     Tokens (Billions)                                                                   Tokens (Billions)
-
 
 Figure 6 Training and validation token efficiency at 700M scale from 80B to 400B tokens. The left panel
 plots smoothed final-loop training CE, sampled every 100 steps through step 95,300 with a 20-point moving average.
@@ -1546,16 +1445,12 @@ Pile                                       2.225               2.186    −0.039
 WikiText-103                               2.491               2.417    −0.074                                 −7.15%                  201.6         2.0×
 Equal-domain mean                          2.598              2.553     −0.045                                 −4.40%                  232.8        1.7×
 
-
 .1                 Per-Domain Validation Trajectories
 A                   700M/400B Convergence and Scaling Study
 This appendix details the paired 700M/400B convergence and compute study in Section 4.3 across 11 periodic-
 evaluation domains (including Dolma Wiki). Because it uses a separate 400B data split from Tables 4 and 5,
 absolute CE values differ slightly from ln(PPL) in Table 5, with consistent relative gains across shared
 domains.
-
-
-
 
                                                                         25
                          C4                                  Books                                     Common Crawl                             peS2o
@@ -1603,11 +1498,8 @@ CE                                        CE   2.28                             
                                                2.22
      3.00
 
-
             100    200        300   400               100   200          300   400               100     200     300   400
                     Tokens (B)                               Tokens (B)                                   Tokens (B)
-
-
 
 Figure 7 Per-domain validation CE trajectories at 700M scale from 80B to 400B tokens. Each panel
 shows validation CE for OLMo3-700M and U-MoLT-700M, where lower is better. Teal arrows mark where U-MoLT
@@ -1627,7 +1519,6 @@ Total compute (H20 GPU-hours, 64 GPUs)                                          
 Peak active GPU memory (GiB)                                                           43.6                                   58.4                       1.34×
 Tokens to match 400B baseline CE                                                    400.0B                         232.8B (1.7×)                        −41.8%
 
-
 A.1         Training Convergence and Compute Cost
 Both models are trained from scratch on a deterministic 400B-token split of OLMo-mix-0625-official with
 4,096-token contexts and a 4.19M-token global batch over 95,368 steps. They use the Dolma2 tokenizer
@@ -1637,7 +1528,6 @@ over 2,000 steps to 3 × 10−4 and follows cosine decay to 3 × 10−5 . The OL
 Transformer with width 1,024, 16 query heads, 8 KV heads [1], QK normalization, and 700.53M unique
 parameters. U-MoLT partitions the 38 blocks into a 19-layer encoder and a 19-layer decoder, totaling 711.02M
 parameters, or +1.50%. It runs N = 2 shared-weight loops with sparse MoLA placement at even encoder
-
 
                                                                                  26
                         SciQ                                 SQuAD (5-shot)                           MultiPL-E MBPP (3-shot)                            SciRIFF (5-shot)
@@ -1684,14 +1574,11 @@ BPB                                       BPB   0.63                            
              100     200     300    400                100     200     300    400                      100      200     300     400
                       Tokens (B)                                Tokens (B)                                       Tokens (B)
 
-
-
 Figure 8 Downstream answer BPB trajectories at 700M scale from 80B to 400B tokens. Each panel
 shows gold-answer BPB for OLMo3-700M and U-MoLT-700M across 11 representative benchmarks, where lower is
 better. Teal arrows mark where U-MoLT reaches OLMo3’s final 400B BPB via linear interpolation, with input-token
 speedups from 1.4× to 2.6×, and gray arrows show the final BPB gap. Across all 55 answer-BPB evaluations in the
 suite, U-MoLT improves 44 evaluations, reducing mean BPB from 1.094 to 1.075 with a 1.6× token speedup.
-
 
 layers and full-history current-loop depth KV. Because validation only uses the final-loop predictions, U-MoLT
 omits the first-loop decoder during evaluation and executes 57 blocks per token versus 38 in the baseline.
@@ -1713,7 +1600,6 @@ A.2          Downstream Answer-Likelihood Trajectories
 On these paired 700M/400B runs, Fig. 8 tracks gold-answer bits per byte (BPB), where lower is better, across
 11 representative science QA, reading-comprehension, math, and code benchmarks, complementing Table 4.
 Across all 55 answer-BPB evaluations in the OLMo3 suite, U-MoLT improves 44 evaluations and reduces
-
 
                                                                                     27
 the overall mean from 1.094 to 1.075, matching OLMo3’s 400B endpoint at 243.3B tokens for a 1.6× token
@@ -1772,14 +1658,12 @@ states z , position t equals zt for every r ≥ t + 2.
 Proof. The solution is constructed uniquely in token order. At t = 0, F0 has no memory argument, so
 z0r = F0 (x0 ) = z0⋆ for all r ≥ 2, regardless of z01 . Suppose the claim holds for positions j < t. For r ≥ t + 2,
 
-
                                                         28
 the preceding loop satisfies r − 1 ≥ j + 2 for every j < t. Hence z<t
                                                                    r−1    ⋆
                                                                        = z<t , and substitution into Eq. (9)
 gives zt = zt . No contraction assumption is needed because the dependency graph is strictly triangular.
        r    ⋆
-
 
 MoL decoding implements this token-ordered recurrence directly from empty caches.
 Corollary 1 (Token-ordered recurrence). Assume the conditions of Proposition 1, together with the determin-
@@ -1861,8 +1745,6 @@ Induction over layers therefore preserves all current-loop depth KV and the raw 
 next-token distributions agree. In U-MoLT, prompt decoder KV at j < P come from the same frozen z<P            k
                                                                                                                   ,
 
-
-
                                                             29
 and every continuation position P ≤ j ≤ t satisfies s ≥ (j − P ) + 2. Hence z̃js = zjhyb for P ≤ j ≤ t. The
 decoder therefore starts from the same raw encoder output and reads the same decoder KV, giving identical
@@ -1880,8 +1762,6 @@ prediction at P − 1 and retains 2-loop prompt depth through z<P      2
                                                                        . It projects prompt memory KV, and
 prompt decoder KV in U-MoLT, from z<P for all continuation tokens.
                                            2
-
-
 
 Extension to sparse feedback placement The stabilization results in Proposition 1 and Corollaries 1 and 2
 also extend to sparse feedback placement, such as the alternating-layer MoLT-KV checkpoint evaluated in
@@ -1923,9 +1803,6 @@ The preceding results identify the unroll computed by single-traversal decoding,
 First, how can we train Ft without running a sequential recurrence across all T token positions? Second, how
 does training on 2 loops prepare the model to use recursively generated prefix memory KV, and how does this
 change in memory source affect continuation quality?
-
-
-
 
                                                        30
 Parallelizing feedback training with loop forcing Under loop residual, training and fixed-loop inference execute
@@ -1989,7 +1866,6 @@ gains over longer chains. Together with the three mechanisms above, these proper
 evaluation in Section 4.4. In Table 6, MoL and MoL-Hybrid decoding achieve similar mean continuation CE
 to fixed 2-loop decoding on the evaluated windows. Across 8 windows totaling 7,168 teacher-forced targets,
 
-
                                                         31
 ∆CE relative to fixed 2-loop decoding stays between −0.0005 and +0.0014.
 
@@ -2045,9 +1921,6 @@ KV storage MoL decoding also reduces persistent KV storage by retaining one pref
 stack instead of one per loop. Let D denote the hidden width, Hkv the number of KV heads, and h the
 dimension of each head. For U-MoLT with MoLA at every encoder layer and one decoder KV history for
 
-
-
-
                                                       32
 Table 12 Prefill and decoding block traversals in U-MoLT. Prefill blocks counts block traversals over a length-P
 prompt. Parallel schedules run each block across all P prompt tokens at once, whereas Mixture-of-Loops runs P
@@ -2065,7 +1938,6 @@ Fixed-loop, full decoder    Parallel, N (LE + LD )      N LE      N LD    Final 
 Fixed-loop, omitted decoder Parallel, N LE              N LE       LD     Same final prediction as above
 Mixture-of-Loops            Sequential, P × LE           LE        LD     Stabilized solution, r ≥ t + 2
 MoL-Hybrid-1/2              Parallel, kLE                LE        LD     Prompt-conditioned continuation, s ≥ m + 2
-
 
 final-loop predictions, per-layer KV projections give the following payloads for a length-T cached sequence:
                          CNloop = 2T Hkv h(N LE + LD ),         CMoL = 2T Hkv h(LE + LD ).                          (11)
@@ -2101,10 +1973,8 @@ Depth KV, full history        ≤ 2T LE Hkv h or ≤ 2LE Hkv h      Transient lo
                                                                 length-T loop or decoding step
 Depth KV, own only            2T Hkv h or 2Hkv h                Own KV at the active layer, released after attention
 
-
 Projection and attention work Let Hq denote the number of query heads and Kℓ = |Dtr,ℓ | the number of
 local KV pairs read at layer ℓ. Separate memory projections add 2DHkv h dense projection parameters per
-
 
                                                            33
 MoLA layer, or 2LE DHkv h for the encoder, shared across loops. In U-MoLT, decoder KV projections replace
@@ -2166,15 +2036,10 @@ extra memory KV projections.
 Sparse feedback placement keeps the same persistent KV storage by retaining one current-loop sequence KV
 cache per non-feedback layer. Despite the remaining projection, depth-attention, and prompt handoff costs
 
-
                                                       34
 above, MoL-Hybrid decoding lowers total latency relative to fixed 2-loop decoding in the S-size evaluations
 of Section 4.4. It cuts total time by 28.0–46.7% for 128-token prompts with 895 steps in Table 6, and
 by 32.1–50.0% for 4,096-token prompts with 64 steps in Table 7. On 4,096-token prompts, U-MoLT with
 MoL-Hybrid-2 runs in 0.9966 s versus 1.0006 s for non-looped OLMo3.
 
-
-
-
                                                     35
-

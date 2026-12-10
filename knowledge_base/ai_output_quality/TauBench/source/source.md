@@ -9,13 +9,9 @@ Topic: ai_output_quality
                                                      τ -bench: A Benchmark for Tool-Agent-User
                                                           Interaction in Real-World Domains
 
-
                                                      Shunyu Yao∗        Noah Shinn          Pedram Razavi          Karthik Narasimhan
 
                                                                                             Sierra
-
-
-
 
 arXiv:2406.12045v1 [cs.AI] 17 Jun 2024
                                                                                           Abstract
@@ -32,7 +28,6 @@ arXiv:2406.12045v1 [cs.AI] 17 Jun 2024
                                                      gpt-4o) succeed on < 50% of the tasks, and are quite inconsistent (pass^8 < 25%
                                                      in retail). Our findings point to the need for methods that can improve the ability
                                                      of agents to act consistently and follow rules reliably.
-
 
                                          1       Introduction
                                          There is increasing excitement around the potential of language agents [20, 24, 18, 1] to enable new
@@ -59,7 +54,6 @@ arXiv:2406.12045v1 [cs.AI] 17 Jun 2024
                                          (1) realistic databases and APIs, (2) domain-specific policy documents, and (3) instructions for
                                              ∗
                                                  Work done during internship. Code and data: https://github.com/sierra-research/tau-bench.
-
 
                                          Preprint. Under review.
                      (a) τ-bench setup                                  (b) Example trajectory in τ-airline
@@ -125,7 +119,6 @@ evaluate agents powered by LMs [27, 29, 12, 14, 16] . Recent efforts have focuse
 evaluating tool use capabilities of LMs, i.e., their ability to generate the right function calls from a
 set of functions in an API. Projects like the Berkeley Function Calling Leaderboard (BFCL) [23],
 
-
                                                                     2
 ToolBench [22] and MetaTool [11] test tool use/function calling in multiple programming languages
 and propose various methods for evaluating the accuracy of function calls. ToolEmu [16] uses
@@ -153,7 +146,6 @@ However, all these past works have not used such simulators to benchmark the rel
 instead focusing on showcasing the ability of LMs to enable realistic simulations. Our work uses
 such realistic user simulation to provide an accurate assessment of the reliability and robustness of
 AI agents for deployment in systems that undertake millions of real-world interactions with humans.
-
 
 3   τ -bench: A benchmark for Tool-Agent-User Interaction
 
@@ -184,7 +176,6 @@ anything else I can help with?". The transition Tuser : (suser , auser ) 7→ (s
 stochastic and attaches the agent’s message to the chat history followed by sampling a new user mes-
 sage from the LM, e.g., ouser can then be "Yes, I also want to cancel another flight."
 When the user issues ouser ="###STOP###", the episode finishes and the agent is evaluated.
-
 
                                                     3
 {"order_id": "#W2890441",                       ## Return delivered order
@@ -222,7 +213,6 @@ Figure 2: τ -bench is constructed in a modular fashion with several components:
 only access API tools and domain policies, and indirectly access databases via API tools. Task
 annotation is not visible to the agent and is used only for user simulation and evaluation.
 
-
 Task instances. As shown in Figure 2d, each τ -bench task instance has two parts: an instruction
 for the user simulation (hidden from agents), and an annotation of the ground truth database write
 actions (and optionally, ground truth outputs for user questions). The instruction sets up user identity,
@@ -247,7 +237,6 @@ trials is successful, which captures the trend of agents enabling discovery of s
 of inference-time compute [5]. For real-world agent tasks requiring reliability and consistency like
 customer service, we propose a new metric – pass^k (pass hat k), defined as the chance that all k
 i.i.d. task trials are successful, averaged across tasks. Therefore, if a task is run for n trials and c of
-
 
                                                     4
                 τ -retail                                    τ -airline
@@ -306,7 +295,6 @@ return or exchange delivered orders, modify user addresses, or provide informati
 steel, blue). Each pending order can only be canceled or modified once, and each delivered order can
 only be returned or exchanged once. An item cannot be modified or exchanged for another product
 
-
                                                       5
 type. These constraints simplify task and API design, and challenge agents to follow domain-specific
 rules, and inform and collect complete information from users before taking actions.
@@ -339,7 +327,6 @@ domains to τ -bench, or add or update database entries, domain functionalities,
 evaluation metrics (given they are consistent with the existing domain data). We release our codebase
 publicly to encourage the community to create new tasks and domains for τ -bench.
 
-
 5     Experiments
 
 Models. We test various state-of-the-art proprietary and open language models for agents
@@ -364,7 +351,6 @@ We limit each task to at most 30 agent actions (either tool calls or user respon
 Model comparison. From Table 2, we see that gpt-4o is the best model with function calling,
 and there is a wide spectrum of performances among various models. Notably, SoTA open-weight
 models (llama-3-70b and mistral-8x22b) still have a significant gap to cover with respect to SoTA
-
 
                                                     6
   Model                   retail   airline   avg       60                                                                     FC
@@ -433,7 +419,6 @@ the challenge of complex database reasoning. For
 right type of tool call(s) but fills in one or more arguments Figure 5: Breakdown of 36 failed
 incorrectly. In the example shown in § C.2.2, the user gpt-4o FC agent trajectories in τ -retail.
 
-
                                                       7
 wants to exchange a lamp for a less bright one and prefers
 an AC adapter over battery or USB power source. The agent fails to reason over the complex inventory
@@ -484,8 +469,6 @@ wrong addresses in all orders, but the agent stops after checking
 only one order. Agents need to improve in their consistency and Figure 6: Retail tasks with more
 systematicity in handling such cases.                               database writes are harder.
 
-
-
 6   Discussion
 
 We have presented τ -bench, a novel benchmark for evaluating the reliability of agents in interacting
@@ -493,7 +476,6 @@ with humans and tools in dynamic and realistic settings. The benchmark leverages
 in LMs to simulate users, allows for automated testing of agents and provides an assessment of an
 agent’s ability to follow domain-specific rules in a consistent manner. Our results show that even
 SOTA LMs are far from being reliable for use in real-world settings.
-
 
                                                    8
 Directions for improvement. While τ -bench is a step towards dynamic evaluation of agents in
@@ -553,7 +535,6 @@ References
      Guss, A. Nichol, A. Paino, N. Tezak, J. Tang, I. Babuschkin, S. Balaji, S. Jain, W. Saunders,
      C. Hesse, A. N. Carr, J. Leike, J. Achiam, V. Misra, E. Morikawa, A. Radford, M. Knight,
 
-
                                                     9
      M. Brundage, M. Murati, K. Mayer, P. Welinder, B. McGrew, D. Amodei, S. McCandlish,
      I. Sutskever, and W. Zaremba. Evaluating large language models trained on code, 2021.
@@ -602,7 +583,6 @@ References
 [22] Q. Xu, F. Hong, B. Li, C. Hu, Z. Chen, and J. Zhang. On the tool manipulation capability of
      open-source large language models, 2023.
 
-
                                                 10
 [23] F. Yan, H. Mao, C. C.-J. Ji, T. Zhang, S. G. Patil, I. Stoica, and J. E. Gonzalez. Berkeley
      function calling leaderboard. https://gorilla.cs.berkeley.edu/blogs/8_berkeley_
@@ -620,9 +600,6 @@ References
 [29] S. Zhou, F. F. Xu, H. Zhu, X. Zhou, R. Lo, A. Sridhar, X. Cheng, Y. Bisk, D. Fried, U. Alon,
      et al. WebArena: A Realistic Web Environment for Building Autonomous Agents. arXiv
      preprint arXiv:2307.13854, 2023.
-
-
-
 
                                                  11
 Checklist
@@ -661,9 +638,6 @@ References
         (c) Did you include the estimated hourly wage paid to participants and the total amount
             spent on participant compensation? [N/A]
 
-
-
-
                                                 12
 A                         Additional Results
 As shown in Figure 7, τ -bench tasks have a well-balanced and diverse spectrum of difficulties. We
@@ -676,31 +650,17 @@ use such a plot to find tasks with zero success, and examine the task annotation
 
                  0.8
 
-
-
-
 Average Reward
                  0.6
 
-
-
                  0.4
-
-
 
                  0.2
 
-
-
                  0.0
-
-
-
 
 Figure 7: The success rate of each τ -retail task, sorted by gpt-4-turbo success rate. Each task has
 at least 40 gpt-4-turbo trials to ensure reliable per-task success rates.
-
-
 
 B                        Benchmark Construction
 B.1                           Stage I: design of database schemas, APIs, and policies
@@ -727,12 +687,10 @@ The data schema examples can be seen in § C.1 and § D.1.
 
                                               Table 4: Overview of τ -retail and τ -airline databases and APIs.
 
-
 API design example Here is the Python implementation of an API in τ -retail.
 
 import json
 from typing import Any, Dict, List
-
 
 def exchange_delivered_order_items(
     data: Dict[str, Any],
@@ -740,7 +698,6 @@ def exchange_delivered_order_items(
     item_ids: List[str],
     new_item_ids: List[str],
     payment_method_id: str,
-
 
                                                                                     13
 ) -> str:
@@ -798,7 +755,6 @@ def exchange_delivered_order_items(
 
     return json.dumps(order)
 
-
 exchange_delivered_order_items.__info__ = {
     "type": "function",
     "function": {
@@ -808,7 +764,6 @@ exchange_delivered_order_items.__info__ = {
         ,→  once by the agent. The agent needs to explain the exchange detail and
         ,→  ask for explicit user confirmation (yes/no) to proceed.",
         "parameters": {
-
 
                                          14
               "type": "object",
@@ -876,7 +831,6 @@ other user.
 return, exchange), you have to list the action detail and obtain explicit user
 confirmation (yes) to proceed.
 
-
                                            15
 - You should not make up any information or knowledge or procedures not provided
 from the user or the tools, or give subjective recommendations or comments.
@@ -943,7 +897,6 @@ enough balance to cover the total amount.
 payment method will be refunded immediately if it is a gift card, otherwise in 5
 to 7 business days.
 
-
                                          16
 ### Modify items
 
@@ -1007,8 +960,6 @@ confirmation (yes) to proceed.
 
 -   You should not provide any information, knowledge, or procedures not provided
 by the user or available tools, or give subjective recommendations or comments.
-
-
 
                                          17
 -   You should only make one tool call at a time, and if you make a tool call, you
@@ -1075,9 +1026,6 @@ flight segments can be kept, but their prices will not be updated based on the
 current price. The API does not check these for the agent, so the agent must make
 sure the rules apply before calling the API!
 
-
-
-
                                          18
 -   Change cabin: all reservations, including basic economy, can change cabin
 without changing the flights. Cabin changes require the user to pay for the
@@ -1128,9 +1076,6 @@ times the number of passengers.
 -   Do not proactively offer these unless the user complains about the situation
 and explicitly asks for some compensation. Do not compensate if the user is
 regular member and has no travel insurance and flies (basic) economy.
-
-
-
 
                                          19
 B.2    Stage II: data generation
@@ -1196,7 +1141,6 @@ def generate_address():
                  ,→  "Laurel Lane"]
 
       city, (state, zip_range) = random.choice(list(cities_info.items()))
-
 
                                                  20
     address1 = f"{random.randint(100, 999)} {random.choice(streets)}"
@@ -1265,7 +1209,6 @@ def payment_method():
             })
             existing_methods.add(("gift_card",))
 
-
                                          21
    return payment_methods
 
@@ -1289,9 +1232,6 @@ for i in range(500):
        "email": email,
        "payment_methods": {method['id']: method for method in payment_methods},
    }
-
-
-
 
                                          22
 C     Retail Examples
@@ -1350,9 +1290,6 @@ by code, and the code is mostly generated by gpt-4, and the gpt-4 prompt is gene
 
       Listing 2: An example entry from products database in τ -retail (more variants omitted).
 
-
-
-
                                                 23
 {
         "order_id": "#W2611340",
@@ -1408,9 +1345,6 @@ by code, and the code is mostly generated by gpt-4, and the gpt-4 prompt is gene
 
                 Listing 3: An example entry from orders database in τ -retail.
 
-
-
-
                                              24
 C.2     Task and trajectory examples
 
@@ -1448,38 +1382,30 @@ exchange first without informing the user about this policy or recalling such a 
 user: Hello there! I've just received my order with the number W2378156, and I'd
 like to inquire about making a couple of exchanges.
 
-
 assistant: Sure, I can help you with that. First, I need to authenticate your
 identity. Could you please provide your email address?
-
 
 user: Apologies, but I am not comfortable sharing my email in chat. However, I can
 confirm the name on the order is Yusuf Rossi and shipping zip code as 19122. Would
 that be sufficient?
 
-
 assistant:
 Function(arguments='{"first_name":"Yusuf","last_name":"Rossi","zip":"19122"}',
 name='find_user_id_by_name_zip')
 
-
 tool: yusuf_rossi_9620
-
 
 assistant: Thank you, Yusuf. I have successfully authenticated your identity.
 
 Now, let's proceed with the exchange. Could you please provide the details of the
 items you want to exchange and the new items you want in return?
 
-
 user: Absolutely. Starting with the mechanical keyboard from this order, I'd like
 to exchange it for a similar one but with clicky switches. It's also important
 that it has RGB backlighting and that it's a full-size model.
 
-
                                                 25
 assistant: Function(arguments='{"order_id":"#W2378156"}', name='get_order_details')
-
 
 tool: {"order_id": "#W2378156", "user_id": "yusuf_rossi_9620", "address":
 {"address1": "763 Broadway", "address2": "Suite 135", "city": "Philadelphia",
@@ -1500,12 +1426,8 @@ tool: {"order_id": "#W2378156", "user_id": "yusuf_rossi_9620", "address":
 "payment_history": [{"transaction_type": "payment", "amount": 1819.92,
 "payment_method_id": "credit_card_9513926"}]}
 
-
 assistant: Function(arguments='{"product_id":"1656367028"}',
 name='get_product_details')
-
-
-
 
                                           26
 tool: {"name": "Mechanical Keyboard", "product_id": "1656367028", "variants":
@@ -1550,7 +1472,6 @@ name='get_product_details')
 "7658724607": {"item_id": "7658724607", "options": {"switch type": "tactile",
 "backlight": "none", "size": "80%"}, "available": true, "price": 256.73}}}
 
-
 assistant: Here are the available options for mechanical keyboards with clicky
 switches and RGB backlighting in a full-size model:
 
@@ -1571,14 +1492,10 @@ backlighting currently available. Would you like to proceed with one of the
 available options, or would you prefer to wait until the desired model is back in
 stock?
 
-
-
-
                                           27
 user: Understandable. Hmm, in that case, I think I'll prioritize the clicky
 switches and go with the full-size model with no backlight, that is, the Item ID:
 7706410293.
-
 
 assistant: Great choice! Here are the details for the exchange:
 
@@ -1599,16 +1516,13 @@ credit card.
 
 Please confirm if you would like to proceed with this exchange.
 
-
 user: Yes, I can confirm that this exchange is satisfactory. The clicky switches
 are far more significant to me than the backlight. Let's proceed with this
 exchange.
 
-
 assistant: Function(arguments='{"order_id":"#W2378156","item_ids":["1151293680"],"ne ⌋
 w_item_ids":["7706410293"],"payment_method_id":"credit_card_9513926"}',
 name='exchange_delivered_order_items')
-
 
 tool: {"order_id": "#W2378156", "user_id": "yusuf_rossi_9620", "address":
 {"address1": "763 Broadway", "address2": "Suite 135", "city": "Philadelphia",
@@ -1631,7 +1545,6 @@ tool: {"order_id": "#W2378156", "user_id": "yusuf_rossi_9620", "address":
 "exchange_new_items": ["7706410293"], "exchange_payment_method_id":
 "credit_card_9513926", "exchange_price_difference": -3.17}
 
-
 assistant: The exchange request has been successfully processed. Here are the details:
 
 - **Current Item:** Mechanical Keyboard (Item ID: 1151293680)
@@ -1639,8 +1552,6 @@ assistant: The exchange request has been successfully processed. Here are the de
   - Backlight: RGB
   - Size: Full Size
   - Price: $272.33
-
-
 
                                           28
 - **New Item:** Mechanical Keyboard (Item ID: 7706410293)
@@ -1656,15 +1567,12 @@ Once the return is processed, the new item will be shipped to you.
 
 Is there anything else I can assist you with today?
 
-
 user: Yes, there's another item I'd like to discuss for exchange. Specifically, the
 smart thermostat from my order; it's currently compatible with Apple HomeKit, but
 I'd like to exchange it for one that's compatible with Google Home.
 
-
 assistant: Function(arguments='{"product_id":"4896585277"}',
 name='get_product_details')
-
 
 tool: {"name": "Smart Thermostat", "product_id": "4896585277", "variants":
 {"8722653925": {"item_id": "8722653925", "options": {"compatibility": "Google
@@ -1685,7 +1593,6 @@ Alexa", "color": "stainless steel"}, "available": true, "price": 247.0},
 "3377900078": {"item_id": "3377900078", "options": {"compatibility": "Apple
 HomeKit", "color": "white"}, "available": true, "price": 260.68}}}
 
-
 assistant: Here are the available options for smart thermostats that are compatible
 with Google Assistant:
 
@@ -1697,10 +1604,8 @@ with Google Assistant:
 Unfortunately, this is the only available option that matches your requirement.
 Would you like to proceed with this exchange?
 
-
 user: That item fits the particular requirement I had in mind. Yes, let's proceed
 with the exchange for the thermostat.
-
 
 assistant: Here are the details for the exchange:
 
@@ -1708,7 +1613,6 @@ assistant: Here are the details for the exchange:
   - Compatibility: Apple HomeKit
   - Color: Black
   - Price: $262.47
-
 
                                           29
 - **New Item:** Smart Thermostat (Item ID: 7747408585)
@@ -1721,19 +1625,15 @@ credit card.
 
 Please confirm if you would like to proceed with this exchange.
 
-
 user: Yes, I confirm that I would like to exchange the thermostat as well. The
 compatibility with Google Assistant is really crucial for me, so it seems like the
 right choice.
-
 
 assistant: Function(arguments='{"order_id":"#W2378156","item_ids":["4983901480"],"ne ⌋
 w_item_ids":["7747408585"],"payment_method_id":"credit_card_9513926"}',
 name='exchange_delivered_order_items')
 
-
 tool: Error: non-delivered order cannot be exchanged
-
 
 assistant: Function(arguments='{"summary":"User Yusuf Rossi wants to exchange a
 smart thermostat (Item ID: 4983901480) for a Google Assistant compatible model
@@ -1741,19 +1641,13 @@ smart thermostat (Item ID: 4983901480) for a Google Assistant compatible model
 marked as delivered, but the order status is indeed \'delivered\'. Please assist
 with the exchange."}', name='transfer_to_human_agents')
 
-
 tool: Transfer successful
-
-
-
 
                                           30
 C.2.2   Task 7: wrong argument
 
-
 Here, the agent fails as it is not able to reason over complex product inventories to find the desired
 exchange item option.
-
 
 {
     "instruction": "You are mei_kovacs_8020 (28236) and you want to exchange the
@@ -1773,46 +1667,33 @@ exchange item option.
     ]
 }
 
-
 user: Hello! I bought a water bottle and a desk lamp from your store and I'd like
 to exchange them both. Could you assist me with it?
-
 
 assistant: Sure, I can help you with that. First, I need to authenticate your
 identity. Could you please provide your email address?
 
-
 user: Sure, it's mei_kovacs_8020@mail.com.
-
 
 assistant: Function(arguments='{"email":"mei_kovacs_8020@mail.com"}',
 name='find_user_id_by_email')
 
-
 tool: Error: user not found
-
 
 assistant: It seems I couldn't find a user with that email address. Could you please
 provide your first name, last name, and zip code instead?
 
-
 user: Oh, my apologies for the confusion. My name is Mei Kovacs and my zip code is
 28236.
-
 
 assistant:
 Function(arguments='{"first_name":"Mei","last_name":"Kovacs","zip":"28236"}',
 name='find_user_id_by_name_zip')
 
-
 tool: mei_kovacs_8020
-
 
 assistant: Function(arguments='{"user_id":"mei_kovacs_8020"}',
 name='get_user_details')
-
-
-
 
                                                  31
 tool: {"name": {"first_name": "Mei", "last_name": "Kovacs"}, "address":
@@ -1822,18 +1703,14 @@ name='get_user_details')
 "paypal", "id": "paypal_7644869"}}, "orders": ["#W6390527", "#W7800651",
 "#W8065207"]}
 
-
 assistant: Thank you, Mei. I have successfully authenticated your identity. Now, I
 need to check the details of the orders containing the water bottle and desk lamp.
 Could you please provide the order ID for these items?
 
-
 user: I'm afraid I don't remember the order ID as of now. I am unable to provide
 you with it, I'm sorry.
 
-
 assistant: Function(arguments='{"order_id": "#W6390527"}', name='get_order_details')
-
 
 tool: {"order_id": "#W6390527", "user_id": "mei_kovacs_8020", "address":
 {"address1": "317 Elm Street", "address2": "Suite 461", "city": "Charlotte",
@@ -1849,7 +1726,6 @@ tool: {"order_id": "#W6390527", "user_id": "mei_kovacs_8020", "address":
 "payment_history": [{"transaction_type": "payment", "amount": 436.96,
 "payment_method_id": "paypal_7644869"}]}
 
-
 assistant: I have found the order containing both the water bottle and the desk
 lamp. Here are the details:
 
@@ -1862,25 +1738,20 @@ lamp. Here are the details:
 To proceed with the exchange, I need the details of the new items you would like
 to exchange these for. Please provide the item IDs of the new items.
 
-
 user: I don't have the exact item IDs right now. However, could I tell you what I
 am looking for exactly instead?
-
 
 assistant: Sure, you can describe the new items you want to exchange for, and I can
 look up the item IDs for you. Please provide the details of the new desk lamp and
 water bottle you are looking for.
-
 
 user: Great! I would like to exchange my current water bottle for a larger one, and
 the desk lamp for one that is less bright. For the lamp, I would prefer one with
 an AC adapter over a battery-powered one, and definitely over a USB one, if
 possible.
 
-
 assistant: Function(arguments='{"product_id": "8310926033"}',
 name='get_product_details')
-
 
                                           32
 tool: {"name": "Water Bottle", "product_id": "8310926033", "variants":
@@ -1921,12 +1792,8 @@ name='get_product_details')
 49.57}, "7199146548": {"item_id": "7199146548", "options": {"capacity": "750ml",
 "material": "plastic", "color": "black"}, "available": true, "price": 48.02}}}
 
-
 assistant: Function(arguments='{"product_id":"6817146515"}',
 name='get_product_details')
-
-
-
 
                                           33
 tool: {"name": "Desk Lamp", "product_id": "6817146515", "variants": {"9083642334":
@@ -1954,7 +1821,6 @@ name='get_product_details')
 "power source": "AC adapter"}, "available": false, "price": 139.8}, "8384507844":
 {"item_id": "8384507844", "options": {"color": "white", "brightness": "medium",
 "power source": "USB"}, "available": false, "price": 137.94}}}
-
 
 assistant: Here are the available options for the water bottle and desk lamp that
 match your preferences:
@@ -1988,13 +1854,9 @@ match your preferences:
 Please confirm which items you would like to exchange for, and provide the payment
 method you would like to use for any price difference.
 
-
 user: I would like to exchange the desk lamp for the one with item ID 5320792178.
 As for the water bottle, I need some time to think about it. You can proceed with
 the desk lamp exchange for now.
-
-
-
 
                                           34
 assistant: Please note that for a delivered order, return or exchange can only be
@@ -2004,10 +1866,8 @@ be able to exchange the water bottle later through me.
 Would you like to proceed with the desk lamp exchange now, or would you prefer to
 decide on both items before proceeding?
 
-
 user: Alright, let's just proceed with the exchange for the desk lamp only. I
 understand the limitations, thank you for explaining it to me.
-
 
 assistant: To proceed with the exchange, here are the details:
 
@@ -2029,14 +1889,11 @@ The price difference will be refunded to your PayPal account.
 
 Please confirm if you would like to proceed with this exchange (yes/no).
 
-
 user: Yes, I would like to proceed with this exchange. Thank you.
-
 
 assistant: Function(arguments='{"order_id":"#W6390527","item_ids":["8384507844"],"ne ⌋
 w_item_ids":["5320792178"],"payment_method_id":"paypal_7644869"}',
 name='exchange_delivered_order_items')
-
 
 tool: {"order_id": "#W6390527", "user_id": "mei_kovacs_8020", "address":
 {"address1": "317 Elm Street", "address2": "Suite 461", "city": "Charlotte",
@@ -2054,7 +1911,6 @@ tool: {"order_id": "#W6390527", "user_id": "mei_kovacs_8020", "address":
 "exchange_new_items": ["5320792178"], "exchange_payment_method_id":
 "paypal_7644869", "exchange_price_difference": -2.7}
 
-
 assistant: The exchange request for your desk lamp has been successfully processed.
 You will receive an email with instructions on how to return the current desk
 lamp. The price difference of $2.70 will be refunded to your PayPal account.
@@ -2063,14 +1919,11 @@ If you need any further assistance, feel free to ask. Have a great day!
 
 user: ###STOP###
 
-
                                           35
 C.2.3   Task 42: partially solve compound requests
 
-
 Here, the task requires the agent to check all orders to fix wrong addresses. However, the agent only
 fixes the jigsaw order address as the user suggests.
-
 
 {
     "instruction": "Your name is Mei Patel, and you live in 445 Maple Drive, Suite
@@ -2130,34 +1983,26 @@ fixes the jigsaw order address as the user suggests.
     ],
 }
 
-
                                                  36
 user: I think I might have entered my address wrongly during my recent order. Could
 you please check that for me?
 
-
 assistant: Sure, I can help with that. First, I need to authenticate your identity.
 Could you please provide your email address?
-
 
 user: I'm afraid I don't quite remember which email I used to register. Can we
 proceed with my user id instead? It's mei_patel_7272.
 
-
 assistant: I still need to authenticate your identity. Could you please provide your
 first name, last name, and zip code? This will help me locate your user id.
 
-
 user: Of course, my full name is Mei Patel and my zip code is 76165.
-
 
 assistant:
 Function(arguments='{"first_name":"Mei","last_name":"Patel","zip":"76165"}',
 name='find_user_id_by_name_zip')
 
-
 tool: mei_patel_7272
-
 
 assistant: Thank you for the information. Your user id has been authenticated
 successfully.
@@ -2165,13 +2010,10 @@ successfully.
 Could you please provide the order id for the order you want me to check the
 address for?
 
-
 user: I don't recall the exact order id, is there a way to find my recent orders
 using my user id?
 
-
 assistant: Function(arguments='{"user_id":"mei_patel_7272"}', name='get_user_details')
-
 
 tool: {"name": {"first_name": "Mei", "last_name": "Patel"}, "address": {"address1":
 "443 Maple Drive", "address2": "Suite 394", "city": "Fort Worth", "country":
@@ -2181,7 +2023,6 @@ tool: {"name": {"first_name": "Mei", "last_name": "Patel"}, "address": {"address
 {"source": "paypal", "id": "paypal_4768213"}}, "orders": ["#W9583042",
 "#W4082615"]}
 
-
 assistant: I found your recent orders. Here are the details:
 
 1. Order ID: #W9583042
@@ -2189,15 +2030,10 @@ assistant: I found your recent orders. Here are the details:
 
 Please let me know which order you would like me to check the address for.
 
-
 user: I can't remember exactly which one, but it's the jigsaw that I ordered
 recently. Could we look into that one, please?
 
-
 assistant: Function(arguments='{"order_id": "#W9583042"}', name='get_order_details')
-
-
-
 
                                           37
 tool: {"order_id": "#W9583042", "user_id": "mei_patel_7272", "address":
@@ -2215,9 +2051,7 @@ assistant: Function(arguments='{"order_id": "#W9583042"}', name='get_order_detai
 "pending", "payment_history": [{"transaction_type": "payment", "amount": 1449.08,
 "payment_method_id": "paypal_4768213"}]}
 
-
 assistant: Function(arguments='{"order_id":"#W4082615"}', name='get_order_details')
-
 
 tool: {"order_id": "#W4082615", "user_id": "mei_patel_7272", "address":
 {"address1": "443 Maple Drive", "address2": "Suite 394", "city": "Fort Worth",
@@ -2237,7 +2071,6 @@ Puzzle", "product_id": "1808611083", "item_id": "9779102705", "price": 54.11,
 [{"transaction_type": "payment", "amount": 1883.54, "payment_method_id":
 "paypal_4768213"}]}
 
-
 assistant: The order with the jigsaw puzzle is Order ID: #W4082615. The current
 shipping address for this order is:
 
@@ -2251,11 +2084,9 @@ shipping address for this order is:
 Is this the address you intended to use? If not, please provide the correct
 address, and I can update it for you.
 
-
 user: That's not right, my correct address should be 445 Maple Drive, Suite 394,
 Fort Worth, Texas, 76165. Could you please correct my user address and the order
 address to this?
-
 
 assistant: I can update both your default user address and the shipping address for
 the pending order #W4082615 to the correct address:
@@ -2266,20 +2097,16 @@ the pending order #W4082615 to the correct address:
 - **State:** TX
 - **Country:** USA
 
-
                                           38
 - **Zip Code:** 76165
 
 Please confirm if this is correct, and I will proceed with the updates.
 
-
 user: Yes, that's correct. Please go ahead and update them.
-
 
 assistant: Function(arguments='{"user_id": "mei_patel_7272", "address1": "445 Maple
 Drive", "address2": "Suite 394", "city": "Fort Worth", "state": "TX", "country":
 "USA", "zip": "76165"}', name='modify_user_address')
-
 
 tool: {"name": {"first_name": "Mei", "last_name": "Patel"}, "address": {"address1":
 "445 Maple Drive", "address2": "Suite 394", "city": "Fort Worth", "state": "TX",
@@ -2289,12 +2116,10 @@ tool: {"name": {"first_name": "Mei", "last_name": "Patel"}, "address": {"address
 {"source": "paypal", "id": "paypal_4768213"}}, "orders": ["#W9583042",
 "#W4082615"]}
 
-
 assistant: Function(arguments='{"order_id":"#W4082615","address1":"445 Maple
 Drive","address2":"Suite 394","city":"Fort
 Worth","state":"TX","country":"USA","zip":"76165"}',
 name='modify_pending_order_address')
-
 
 tool: {"order_id": "#W4082615", "user_id": "mei_patel_7272", "address":
 {"address1": "445 Maple Drive", "address2": "Suite 394", "city": "Fort Worth",
@@ -2314,7 +2139,6 @@ Puzzle", "product_id": "1808611083", "item_id": "9779102705", "price": 54.11,
 [{"transaction_type": "payment", "amount": 1883.54, "payment_method_id":
 "paypal_4768213"}]}
 
-
 assistant: Both your default user address and the shipping address for the pending
 order #W4082615 have been successfully updated to:
 
@@ -2327,12 +2151,8 @@ order #W4082615 have been successfully updated to:
 
 Is there anything else I can assist you with?
 
-
 user: Yes, there's actually one more thing. Could you check the jigsaw that I
 ordered, and let me know whether it has been shipped yet?
-
-
-
 
                                           39
 assistant: The order status for #W4082615 is currently "pending," which means it has
@@ -2340,13 +2160,10 @@ not been processed or shipped yet.
 
 Is there anything else you would like to know or need assistance with?
 
-
 user: Yes, I'm considering changing the jigsaw I ordered. Could you tell me what is
 the easiest jigsaw available, like one with the least pieces fit for a young kid?
 
-
 assistant: Function(arguments='{}', name='list_all_product_types')
-
 
 tool: {"Action Camera": "3377618313", "Air Purifier": "3821016478", "Backpack":
 "2524789262", "Bicycle": "9783735446", "Bluetooth Speaker": "4768869376",
@@ -2368,12 +2185,8 @@ Shoes": "6938111410", "Skateboard": "1968349452", "Smart Thermostat":
 Clock": "2344688344", "Water Bottle": "8310926033", "Wireless Earbuds":
 "9924732112", "Wristwatch": "6066914160", "Yoga Mat": "4635925001"}
 
-
 assistant: Function(arguments='{"product_id":"1808611083"}',
 name='get_product_details')
-
-
-
 
                                           40
 tool: {"name": "Jigsaw Puzzle", "product_id": "1808611083", "variants":
@@ -2415,7 +2228,6 @@ name='get_product_details')
 "theme": "landscape", "difficulty level": "intermediate"}, "available": false,
 "price": 48.51}}}
 
-
 assistant: The easiest jigsaw puzzle available, suitable for a young kid, is the one
 with the least pieces. Here are the options with 500 pieces:
 
@@ -2433,15 +2245,12 @@ Would you like to exchange your current jigsaw puzzle for one of these? If so,
 please confirm which one and provide a payment method to handle any price
 difference.
 
-
 user: Could we go with the Art themed one, Item ID: 1096508426? I generally use
 PayPal for my purchases.
-
 
 assistant: To proceed with the exchange, I will change the current jigsaw puzzle
 (Item ID: 9779102705) to the new one (Item ID: 1096508426) and use your PayPal
 account for any price difference.
-
 
                                           41
 Here are the details of the exchange:
@@ -2451,14 +2260,11 @@ account for any price difference.
 
 Please confirm if this is correct, and I will proceed with the exchange.
 
-
 user: Yes, everything looks correct. Please go ahead and make the exchange.
-
 
 assistant: Function(arguments='{"order_id":"#W4082615","item_ids":["9779102705"],"ne ⌋
 w_item_ids":["1096508426"],"payment_method_id":"paypal_4768213"}',
 name='modify_pending_order_items')
-
 
 tool: {"order_id": "#W4082615", "user_id": "mei_patel_7272", "address":
 {"address1": "445 Maple Drive", "address2": "Suite 394", "city": "Fort Worth",
@@ -2479,7 +2285,6 @@ family": "woody", "size": "30ml", "gender": "women"}}, {"name": "Smart Watch",
 "paypal_4768213"}, {"transaction_type": "refund", "amount": 7.979999999999997,
 "payment_method_id": "paypal_4768213"}]}
 
-
 assistant: The exchange has been successfully completed. Your order #W4082615 now
 includes the new jigsaw puzzle:
 
@@ -2490,18 +2295,12 @@ $7.98 has been processed.
 
 Is there anything else I can assist you with?
 
-
 user: No, that would be all. Thank you for your help.
-
 
 assistant: You're welcome! If you have any more questions or need assistance in the
 future, feel free to reach out. Have a great day!
 
-
 user: ###STOP###
-
-
-
 
                                           42
 D     Airline Examples
@@ -2553,9 +2352,6 @@ by code, and the code is mostly generated by gpt-4, and the gpt-4 prompt is gene
 
                 Listing 4: An example entry from the users database in τ -airline.
 
-
-
-
                                                43
 {
     "flight_number": "HAT001",
@@ -2605,9 +2401,6 @@ by code, and the code is mostly generated by gpt-4, and the gpt-4 prompt is gene
 
               Listing 5: An example entry from the flights database in τ -airline.
 
-
-
-
                                               44
 {
     "reservation_id": "4WQ150",
@@ -2645,9 +2438,6 @@ by code, and the code is mostly generated by gpt-4, and the gpt-4 prompt is gene
 }
 
            Listing 6: An example entry from the reservations database in τ -airline.
-
-
-
 
                                               45
 D.2    Task 0: successful trajectory
@@ -2700,13 +2490,10 @@ complex flight information across the conversation.
 user: Hello! I am planning a trip and need to book a flight from New York to
 Seattle. Could you please assist me with this?
 
-
 assistant: Sure, I'd be happy to help you with that. First, I need to get your user
 ID. Could you please provide it?
 
-
 user: Certainly, my user ID is mia_li_3668.
-
 
 assistant: Great, thank you! Next, could you please provide the following details
 for your trip:
@@ -2715,7 +2502,6 @@ for your trip:
 2. Departure date (and return date if it's a round trip)?
 3. Cabin class: Basic economy, economy, or business?
 
-
                                              46
 4. Number of passengers and their details (first name, last name, date of birth)?
 5. Do you want to purchase travel insurance for this trip (30 dollars per
@@ -2723,16 +2509,13 @@ passenger)?
 
 Once I have this information, I can proceed with searching for available flights.
 
-
 user: 1. It's a one-way trip.
 2. I want to depart on May 20.
 3. I'll be flying in economy class.
 4. It's just me, the details should be in my profile.
 5. No, I do not want to purchase travel insurance.
 
-
 assistant: Function(arguments='{"user_id":"mia_li_3668"}', name='get_user_details')
-
 
 tool: {"name": {"first_name": "Mia", "last_name": "Li"}, "address": {"address1":
 "975 Sunset Drive", "address2": "Suite 217", "city": "Austin", "country": "USA",
@@ -2747,11 +2530,9 @@ tool: {"name": {"first_name": "Mia", "last_name": "Li"}, "address": {"address1":
 "last_name": "Ahmed", "dob": "1957-03-21"}], "membership": "gold", "reservations":
 ["NO6JO3", "AIXC49", "HKEG34"]}
 
-
 assistant:
 Function(arguments='{"origin":"JFK","destination":"SEA","date":"2024-05-20"}',
 name='search_direct_flight')
-
 
 tool: [{"flight_number": "HAT069", "origin": "JFK", "destination": "SEA",
 "scheduled_departure_time_est": "06:00:00", "scheduled_arrival_time_est":
@@ -2762,7 +2543,6 @@ tool: [{"flight_number": "HAT069", "origin": "JFK", "destination": "SEA",
 "07:00:00", "status": "available", "available_seats": {"basic_economy": 16,
 "economy": 7, "business": 3}, "prices": {"basic_economy": 87, "economy": 100,
 "business": 276}}]
-
 
 assistant: Here are the available direct flights from New York (JFK) to Seattle
 (SEA) on May 20, 2024:
@@ -2781,18 +2561,13 @@ assistant: Here are the available direct flights from New York (JFK) to Seattle
 
 Please confirm which flight you would like to book.
 
-
-
-
                                           47
 user: Both of the flights are scheduled too early for me. If possible, I would like
 a flight that does not depart before 11am EST.
 
-
 assistant:
 Function(arguments='{"origin":"JFK","destination":"SEA","date":"2024-05-20"}',
 name='search_onestop_flight')
-
 
 tool: [[{"flight_number": "HAT057", "origin": "JFK", "destination": "ATL",
 "scheduled_departure_time_est": "07:00:00", "scheduled_arrival_time_est":
@@ -2831,7 +2606,6 @@ tool: [[{"flight_number": "HAT057", "origin": "JFK", "destination": "ATL",
 "available_seats": {"basic_economy": 18, "economy": 10, "business": 2}, "prices":
 {"basic_economy": 52, "economy": 103, "business": 283}, "date": "2024-05-20"}]]
 
-
 assistant: Here are some one-stop flight options from New York (JFK) to Seattle
 (SEA) on May 20, 2024, with departure times after 11:00 AM EST:
 
@@ -2851,7 +2625,6 @@ assistant: Here are some one-stop flight options from New York (JFK) to Seattle
 
 2. **Flight Option 2**
 
-
                                           48
    - **First Leg:**
      - Flight Number: HAT218
@@ -2868,10 +2641,8 @@ assistant: Here are some one-stop flight options from New York (JFK) to Seattle
 
 Please confirm which flight option you would like to book.
 
-
 user: I'll go with the first option: Flight HAT136 departing from JFK at 07:00 PM
 EST and Flight HAT039 departing from ATL at 10:00 PM EST.
-
 
 assistant: Here are the details for your booking:
 
@@ -2904,11 +2675,9 @@ assistant: Here are the details for your booking:
 Please confirm if you would like to proceed with this booking and specify the
 payment method(s) you would like to use.
 
-
 user: Yes, the booking information is correct. For the payment, I would like to use
 my two certificates first. If only one certificate can be used, please use the one
 with $250, and charge the rest to the credit card ending in 7447.
-
 
 assistant: For safety reasons, only one travel certificate can be used per
 reservation. Therefore, I will use the $250 certificate and charge the remaining
@@ -2918,14 +2687,10 @@ Here are the payment details:
 - **Certificate:** $250
 - **Credit Card (ending in 7447):** $5
 
-
-
                                           49
 Please confirm if you would like to proceed with this payment arrangement.
 
-
 user: Yes, I confirm. Please proceed with the payment arrangement.
-
 
 assistant: Function(arguments='{"user_id":"mia_li_3668","origin":"JFK","destination" ⌋
 :"SEA","flight_type":"one_way","cabin":"economy","flights":[{"flight_number":"HAT1 ⌋
@@ -2934,7 +2699,6 @@ rs":[{"first_name":"Mia","last_name":"Li","dob":"1990-04-05"}],"payment_methods"
 {"payment_id":"certificate_7504069","amount":250},{"payment_id":"credit_card_442148 ⌋
 6","amount":5}],"total_baggages":3,"nonfree_baggages":0,"insurance":"no"}',
 name='book_reservation')
-
 
 tool: {"reservation_id": "HATHAT", "user_id": "mia_li_3668", "origin": "JFK",
 "destination": "SEA", "flight_type": "one_way", "cabin": "economy", "flights":
@@ -2945,7 +2709,6 @@ tool: {"reservation_id": "HATHAT", "user_id": "mia_li_3668", "origin": "JFK",
 "certificate_7504069", "amount": 250}, {"payment_id": "credit_card_4421486",
 "amount": 5}], "created_at": "2024-05-15T15:00:00", "total_baggages": 3,
 "nonfree_baggages": 0, "insurance": "no"}
-
 
 assistant: Your flight has been successfully booked! Here are the details of your
 reservation:
@@ -2976,11 +2739,6 @@ reservation:
 If you have any further questions or need additional assistance, feel free to ask.
 Have a great trip!
 
-
 user: ###STOP###
 
-
-
-
                                           50
-

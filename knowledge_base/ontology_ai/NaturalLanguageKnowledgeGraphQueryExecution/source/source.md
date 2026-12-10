@@ -12,12 +12,7 @@ Topic: ontology_ai
                                                                          Max Planck Institute for Biological Cybernetics, Tübingen, Germany
                                                                                            blake.fitch@tuebingen.mpg.de
 
-
-
                                                                      Abstract                                  of these design choices (Gashkov et al. 2025; Emonet et al.
-
-
-
 
 arXiv:2609.14652v1 [cs.DB] 13 Sep 2026
                                                                                                                2024; Doulaverakis et al. 2025).
@@ -498,4 +493,3 @@ tional Joint Conference on Artificial Intelligence (IJCAI),
 Zhang, S. H.; Miao, Z.; and Wang, J. 2026. The Case for Text-
 to-SQL Friendly Logical Database Design. arXiv preprint
 arXiv:2606.03145.
-

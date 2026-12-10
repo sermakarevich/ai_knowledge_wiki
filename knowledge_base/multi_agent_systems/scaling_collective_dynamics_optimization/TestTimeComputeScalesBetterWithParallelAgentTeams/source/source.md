@@ -11,16 +11,11 @@ Tool: pdftotext
 
                                         ∗ Equal contribution
 
-
-
                                         Test-time scaling improves the performance of a fixed model by spending more computation at
                                         inference. There are two common ways to spend it on agents when a verifier can score every attempt.
                                         Best-of-N sampling runs many independent agents and keeps the best result but saturates quickly.
                                         One large team of collaborating agents can score higher but stops improving as it grows. Can we
                                         get the best of both? Our method, parallel agent teams, does so by sampling many small teams in
-
-
-
 
 arXiv:2611.09798v1 [cs.AI] 6 Nov 2026
                                         parallel and keeping the best team’s result. We test it on 12 long-horizon tasks from GPU kernels and
@@ -32,7 +27,6 @@ arXiv:2611.09798v1 [cs.AI] 6 Nov 2026
                                         many small teams in parallel balances a high mean with the gain from variance. Parallel agent teams
                                         thus offer a more effective way to scale test-time compute.
                                         Code: https://github.com/modal-projects/parallel-agent-teams-scaling
-
 
                                         1    Introduction
                                         Test-time compute lets a fixed pre-trained model do better by spending more computation at inference (Snell et al.,
@@ -74,7 +68,6 @@ arXiv:2611.09798v1 [cs.AI] 6 Nov 2026
                                         the best solution. (b) Qwen3.8-27B on four tasks. Parallel agents (blue) flatten quickly, one big team (green) rises and falls with
                                         its size, and parallel teams of ten (orange) keep improving. Brackets give the gain of parallel teams over each baseline at the
                                         largest budget both reach.
-
 
                                                                                                                     1
                                Geophysics                                          Hydrogeology                                           Machine learning
@@ -128,7 +121,6 @@ Score   0.50
 Figure 2 Parallel teams beat parallel agents on 10 of 12 tasks at 100 agents. Qwen3.8-27B parallel agents (blue) and
 parallel teams of ten (orange). Brackets give the teams’ gain at the largest budget both reach.
 
-
 first is best-of-N sampling, one of the strongest methods when a verifier is available (Chen et al., 2021; Cobbe et al.,
 2021; Li et al., 2022; Brown et al., 2024). It runs N independent agents and keeps the one with the highest score. Yet
 best-of-N over individual agents saturates quickly. In our experiments, 50 agents already reach 81% to 100% of the
@@ -148,8 +140,6 @@ parallel teams of ten score 10% higher than parallel agents at a total budget of
 budget of 100 agents. At 100 agents, ten teams of ten beat one team of 100 by 8% to 30%. At equal dollar cost, teams
 of a 27B model also beat the frontier model GPT-5.6-sol on 4 of 8 tasks.
 
-
-
                                                                                            2
 A simple statistical model of best-of-N explains why parallel small teams win. The expected best of several samples
 is the mean score of one sample plus a gain from variance, which grows with the number of samples the budget
@@ -163,7 +153,6 @@ most.
 Collaboration raises the mean score of each sample, and sampling turns the variance across samples into gains.
 Parallel agent teams get both and keep improving where best-of-N over individual agents has saturated, offering a
 simple way to scale test-time compute further.
-
 
 2    Parallel Agent Teams
 We first describe best-of-N sampling and how we measure it, and then agent teams. We then introduce parallel
@@ -193,7 +182,6 @@ time. It buys N = B/k teams of size k. Parallel agents (k = 1) and one big team 
 family, and parallel teams lie in between. We use teams of ten unless stated otherwise and study the team size in
 Section 3.1.
 
-
 3    Parallel Small Teams Beat Both
 Setup. We use 12 long-horizon optimization tasks from six benchmarks (ByteDance Seed, 2026; Lyu et al., 2026;
 Lee and Brumley, 2026; Elliot Arledge, 2026; Meta FAIR, 2026; Ouyang et al., 2025; Chen et al., 2025). They span nine
@@ -203,8 +191,6 @@ harness (OpenAI, 2025) inside its own sandbox. Our main model is Qwen3.8-27B (Qw
 repeats the comparison with a stronger model, DeepSeek V4.1 Flash (DeepSeek-AI, 2026), and Section 3.4 compares
 against GPT-5.6-sol (OpenAI, 2026). Each task has about 100 independent runs and 10 teams of ten, and four tasks
 also have single teams of 16 to 100 agents (Appendix D).
-
-
 
                                                                3
 Table 1 The 12 tasks. Higher is better for every metric.
@@ -223,19 +209,12 @@ also have single teams of 16 to 100 agents (Appendix D).
                                         SwinMLP BF16                  KernelBench-Verified                 GPU kernel optimization        speedup
                                         Multiscale Cantilever         TopOpt                               Structural design              Cref /C
 
-
-
-
 Normalized expected
                                                                                                                 1.2
-
 
                                                                                           Score improvement
                       1.4
                                                                                                                 0.8
-
-
-
 
     best score                                                                            per added agent (%)
                       1.2
@@ -250,7 +229,6 @@ Normalized expected
  Figure 3 Averaged over 12 tasks, parallel teams score higher and keep improving for longer. Qwen3.8-27B parallel
  agents (blue) and parallel teams of ten (orange). (a) Expected best score normalized by that of ten agents. The gap widens with
  the budget. (b) Parallel teams gain more from each added agent.
-
 
  3.1                   Better than one big team
  Figure 1b adds one team of B agents on the four tasks where we ran one big team. Its score rises at first but not
@@ -275,16 +253,11 @@ bring. Parallel teams keep improving for longer (Figure 3b). From 10 to 20 agent
 score of parallel teams but only 0.64% to the score of parallel agents. The gap between the two methods therefore
 widens as the budget grows.
 
-
-
                                                                                       4
                                                      Geophysics                          Hydrogeology                      Machine learning              GPU kernel optimization
                                                  (Dabic Gravity Inversion,            (Borden Source Inversion,          (Graph Node Classification,          (KDA Chunk Forward,
                                                        EdgeBench)                           EdgeBench)                          EdgeBench)                       KernelBench)
                                             35                                 110
-
-
-
 
                       Expected best score
                                                                                                                    100
@@ -308,12 +281,8 @@ widens as the budget grows.
                                                          (Dabic Gravity Inversion, EdgeBench)                                          (Carleson Formalization, EdgeBench)
                                                                                                                     100
 
-
-
-
 Expected best score
                              30
-
 
                                                                                                                      50
                              20
@@ -331,7 +300,6 @@ Expected best score
  and parallel teams of ten (orange), priced by GPU time, against GPT-5.6-sol agents (green), priced by tokens. The dotted line
  marks the price of one GPT-5.6-sol agent.
 
-
  3.4                                         Beating a frontier model
 We also compare teams with GPT-5.6-sol at equal dollar cost (Figure 5). A Qwen3.8-27B team of ten costs about as
 much as one or two GPT-5.6-sol agents (Appendix J). On Carleson Formalization one GPT-5.6-sol agent beats one
@@ -339,7 +307,6 @@ Qwen3.8-27B team, yet for the price of five GPT-5.6-sol agents, eight Qwen3.8-27
 Across the eight tasks with at least five GPT-5.6-sol runs, Qwen3.8-27B teams beat five GPT-5.6-sol agents at the
 same price on four. GPT-5.6-sol scores high but varies little from run to run. More GPT-5.6-sol runs therefore add
 little while the best of several Qwen3.8-27B teams keeps climbing.
-
 
  4                                          Why Do Parallel Teams Win?
  Parallel teams beat both common approaches. They beat parallel agents although at the same budget they draw ten
@@ -351,9 +318,6 @@ little while the best of several Qwen3.8-27B teams keeps climbing.
            √ best of N samples is then µ + σa N . Here a N is the expected maximum of N standard normal variables,
  The expected
  and a N ≈ 2 ln N for large N (Appendix A; Fisher and Tippett, 1928; Gnedenko, 1943). Now let each sample cost c
-
-
-
 
                                                                                                                5
 agents so that a budget of B agents buys N = B/c samples. The expected best is then
@@ -382,9 +346,6 @@ team therefore loses to parallel teams, which raise the mean and still keep most
 4.3    Parallel teams balance mean and variance
 Parallel teams balance the gain from the mean and                                 6
 the gain from variance. Parallel agents collect the
-
-
-
 
                                                             Expected best score
 largest gain from variance, but one agent has a low
@@ -418,7 +379,6 @@ Table 2 extends the check to all 12 tasks. A team’s mean exceeds an agent’s 
 statistical model predicts the sign of the teams’ gain at 100 agents on 9 of 12. It overestimates the best of many agents
 where agent scores are far from normal, as with the long lower tail of failed runs on Ad Placement Optimization
 
-
                                                            6
  Table 2 The statistical model on all 12 tasks. Mean µ and standard deviation σ of one Qwen3.8-27B agent and one team of
  ten. W is the Shapiro–Wilk statistic (Shapiro and Wilk, 1965), which equals 1 for a normal sample. Gain is the expected best of 10
@@ -439,8 +399,6 @@ where agent scores are far from normal, as with the long lower tail of failed ru
                                         SwinMLP BF16               3.58 1.50 0.97 6.74 1.02 0.96                                                        +13.2%        +32.5%
                                         Multiscale Cantilever      7.81 2.58 0.91 11.60 0.12 0.77                                                       -17.5%         +1.7%
 
-
-
  (W = 0.66) or the pile-up below a ceiling on KDA Chunk Forward (Appendix B). The statistical model also explains
  the frontier model’s flat curve: a high mean with a small standard deviation leaves little for parallel sampling to
  gain.
@@ -457,14 +415,9 @@ where agent scores are far from normal, as with the long lower tail of failed ru
  of samples at equal compute (Brown et al., 2024; Snell et al., 2024; Wu et al., 2025). Our statistical model makes this
  trade-off precise for best-of-N.
 
-
-
                                                                                                                                                                                             7
 
                       0.075                                                90                                                         0.45
-
-
-
 
 Probability density                                  Expected best score                                        Probability density                                   Expected best score
                                                                                                                                                                                             6
@@ -485,9 +438,6 @@ Probability density                                  Expected best score        
   Figure 7 The statistical model predicts the measured curves when scores are close to normal. Left of each task:
   score distributions of one Qwen3.8-27B agent (blue) and one team of ten (orange) with normal fits. Right: predicted (solid) and
   measured (dotted) expected best score.
-
-
-
 
                                                                                                             7
 Expected best score                                                                                 Probability density
@@ -530,7 +480,6 @@ Score                                                                           
   Figure 9 With DeepSeek V4.1 Flash, teams gain less on tasks that are easy for the model. Parallel agents (blue)
   and parallel teams of ten (orange) on four of the eight tasks in Figure 12. Brackets give the teams’ gain at the largest budget.
 
-
   5                        Other Ways to Spend Compute
   Equation 4 applies to parallel sampling with any way of producing a sample. We use it to evaluate two other
   choices, a longer session for each agent and a different model.
@@ -546,11 +495,9 @@ Score                                                                           
  curve then reaches the top score quickly and leaves a team little room to add. On tasks that are still hard for the
  model, a team raises the mean a lot and parallel teams beat parallel agents clearly.
 
-
   6                        Inside a Team
  A team of ten scores higher than the best of ten independent agents. On Graph Node Classification, one team scores
  79.0 on average and the best of ten independent agents scores 69.1. Eight of the 12 tasks show the same pattern
-
 
                                                                                                8
                    Hydrogeology                       Machine learning                GPU kernel optimization                      Cybersecurity
@@ -577,7 +524,6 @@ Figure 10 A manager makes teams worse. Qwen3.8-27B parallel agents (blue), paral
 parallel orchestrated teams of ten (purple), in which one agent assigns the work. Brackets give the difference from flat teams. We
 omit Dabic Gravity Inversion because its evaluator often crashed.
 
-
 (Table 4), and so do most smaller teams (Appendix F). Both use ten agents for the same time, so the extra gain must
 come from what agents share.
 Sharing discoveries. To see what agents share, we analyzed the forum posts of our team runs (Appendix I.1).
@@ -596,7 +542,6 @@ Inversion the best of ten orchestrated teams (68.4) scores below the average fla
 bottleneck because workers wait for it and share findings only through it. An orchestrated team costs as much as a
 flat team but has a lower mean, so it loses at every budget.
 
-
 7         Related Work
 Scaling test-time compute. A classic way to spend more compute at inference is to draw many samples and
 let a trained verifier or a majority vote pick one (Cobbe et al., 2021; Wang et al., 2023; Lightman et al., 2024; Li
@@ -614,7 +559,6 @@ et al., 2025). Debate and Mixture-of-Agents combine several models on one answer
 2024). Such systems often fail because of their design and weak verification (Cemri et al., 2025). Debate does not
 reliably beat simpler prompting (Smit et al., 2024). Evaluations that ignore cost reward needlessly complex agents
 
-
                                                                                  9
 (Kapoor et al., 2024). Our teams have no roles, manager or fixed graph.
 Team size and diversity. Growing a team of language model agents gives diminishing and sometimes negative
@@ -631,7 +575,6 @@ compare one team of up to five with the best of as many independent agents. CORA
 agents that share a memory on open-ended optimization problems. We sample many small teams at a fixed budget,
 compare them with one big team and explain why they win.
 
-
 8     Conclusion and Discussion
 Best-of-N over individual agents and one big team are the two ends of one family of ways to spend a budget of
 agents. Neither end scales well. The first draws many samples with a low mean, and the second draws a single
@@ -646,7 +589,6 @@ Team pools hold only 10 to 11 runs per task. Teams larger than ten ran on four t
 and in teams of 64 and 100 agents the forum index listed only the newest posts and the unread ones. We use one
 agent harness and vary session length on one task. Picking the best team would become its own problem without a
 verifier.
-
 
 AI Use Statement
 In this work, we used generative AI tools for:
@@ -664,7 +606,6 @@ We have not used generative AI tools for:
 These required disclosure tasks are not applicable to this work:
     1. Formulate mathematical claims.
 
-
                                                          10
    2. Propose or refine hypotheses.
    3. Assist with translation.
@@ -677,13 +618,11 @@ Additionally, we used generative AI tools for:
 We have reviewed all AI-assisted work. We take responsibility for the final content of this work, including text,
 claims, code, and artifacts produced with the aid of generative AI.
 
-
 Ethics Statement
 One of our twelve tasks comes from ExploitBench, a published cybersecurity benchmark built on a vulnerability
 that was patched in 2024. The task runs in a dedicated virtual machine per agent, and the paper reproduces none of
 its contents or the agents’ outputs on it. Sampling teams raises scores on this task as on the others, so capability
 evaluations that test only single agents may understate what parallel teams can do.
-
 
 References
 Ethan Bernstein, Jesse Shore, and David Lazer. How intermittent breaks in interaction improve collective intelligence. Proceedings
@@ -715,8 +654,6 @@ Nuo Chen, Yicheng Tong, Yuzhe Yang, Yufei He, Xueyi Zhang, Qingyun Zou, Qian Wan
  Association for Computational Linguistics (ACL), 2026. arXiv:2604.18005. 10
 Weize Chen, Yusheng Su, Jingwei Zuo, Cheng Yang, Chenfei Yuan, Chi-Min Chan, Heyang Yu, Yaxi Lu, Yi-Hsin Hung, Chen
  Qian, et al. AgentVerse: Facilitating multi-agent collaboration and exploring emergent behaviors. In ICLR, 2024. 3
-
-
 
                                                                11
 Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek,
@@ -769,9 +706,6 @@ Kaiyuan Liu, Qiuyang Mang, Bo Peng, Wenhao Chai, Hanchen Li, Shreyas Pimpalgaonk
   and Alvin Cheung. When agents slow down: Understanding LLM agents’ test-time strategies via Elo-per-token analysis.
   arXiv preprint arXiv:2609.15309, 2026. 8, 9
 
-
-
-
                                                               12
 Bohan Lyu, Yucheng Yang, Siqiao Huang, Jiaru Zhang, Qixin Xu, Xinghan Li, Xinyang Han, Yicheng Zhang, Huaqing Zhang,
   Runhan Huang, Kaicheng Yang, Zitao Chen, Wentao Guo, Junlin Yang, Xinyue Ai, Wenhao Chai, Yadi Cao, Ziran Yang,
@@ -823,9 +757,6 @@ Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed Chi, Sharan Narang, Aakanks
   consistency improves chain of thought reasoning in language models. In International Conference on Learning Representations
   (ICLR), 2023. 9
 
-
-
-
                                                              13
 Zhiyuan Weng, Guikun Chen, and Wenguan Wang. Do as we do, not as you think: the conformity of large language models. In
   International Conference on Learning Representations (ICLR), 2025. arXiv:2501.13381. 2, 10
@@ -851,9 +782,6 @@ Lianmin Zheng, Liangsheng Yin, Zhiqiang Xie, Chuyue Sun, Jeff Huang, Cody Hao Yu
   Advances in Neural Information Processing Systems (NeurIPS), 2024. 18
 Andy Zhou, Kai Yan, Michal Shlapentokh-Rothman, Haohan Wang, and Yu-Xiong Wang. Language agent tree search unifies
   reasoning, acting, and planning in language models. In ICML, 2024. 9
-
-
-
 
                                                              14
 Appendix
@@ -908,7 +836,6 @@ number of independent samples.
                               √                                  0.589   1.547   1.868   2.499   2.735
                                 2 ln N                           1.177   2.146   2.448   3.035   3.255
 
-
 Equal-budget condition. A p       distribution with cost c affords ⌊ B/c⌋ samples at budget B, so its expected best
 is µ + σa⌊ B/c⌋ exactly and µ + σ 2 ln( B/c) approximately. Distribution 2, at cost c, beats distribution 1, at cost
 1, when µ2 + σ2 a⌊ B/c⌋ > µ1 + σ1 a⌊ B⌋ , which gives Equation 4 with the approximation. For equal spreads σ, the
@@ -919,9 +846,6 @@ required mean gain is
 
 where the last step assumes ln c ≪ ln B. The penalty grows logarithmically in c and falls to zero as B grows. With
 exact a N and c = 10, the required gain is 1.30σ, 1.09σ, 0.97σ, 0.88σ and 0.73σ at budgets of 20, 50, 100, 200 and 1,000.
-
-
-
 
                                                                   15
 Marginal return
@@ -939,7 +863,6 @@ parameters µk and σk vary smoothly with k, then Vk ( B) ≈ µk + σk 2 ln( B/
 
 and the best team size is where the two sides meet (Section 3.1).
 
-
 B     The Statistical Model on All Tasks
 Table 2 extends the check to all 12 tasks. The mechanism holds everywhere: a team of ten has a higher mean than an
 agent on every task, by 0.5σ to 4.4σ. The predicted gain has the right sign on 9 of 12 tasks and the right size where
@@ -951,7 +874,6 @@ failed runs that inflate σ, and they get the worst predictions. What matters mo
 Forward, agent scores look close to normal (W = 0.93) but pile up just below a ceiling near 12, which a normal fit
 does not have, so the fit again overpredicts the agents and misses most of the teams’ 40% gain. The statistical model
 captures the mechanism; accurate forecasts would need a fit to the upper part of the distribution.
-
 
 C     Task Cards
 Every task is a long-horizon optimization problem with a continuous score. Each agent works for twelve hours, six
@@ -969,7 +891,6 @@ the agent submits, its metric, and the judge it runs against; Table 1 pairs each
   Score         EdgeBench points, 0–100, higher is better.
   Judge         The upstream judge image, 4 CPUs and 8 GB, no GPU, up to six hours per evaluation.
 
-
   Borden Source Inversion                                                                       Hydrogeology · EdgeBench
   Goal          Infer a hidden groundwater contamination source, its location, size, concentration and timing, from noisy
                 censored monitoring wells, without the standard groundwater simulators.
@@ -978,15 +899,11 @@ the agent submits, its metric, and the judge it runs against; Table 1 pairs each
                 times. It is uncapped, so strong answers exceed 100.
   Judge         4 CPUs and 8 GB, no GPU, up to ten minutes per evaluation.
 
-
   Graph Node Classification                                                                  Machine learning · EdgeBench
   Goal          Train a node-classification model that the judge imports and evaluates on a withheld split, on CPU only.
   Submission    A single self-contained solution.py the judge imports, at most once every two minutes.
   Score         100 times a 0–1 accuracy-style metric, clipped to 0–100, higher is better.
   Judge         4 CPUs and 16 GB, no GPU, up to thirty minutes per evaluation.
-
-
-
 
                                                              16
 Ad Placement Optimization                                                             Heuristic optimization · EdgeBench
@@ -997,7 +914,6 @@ Submission   A single C++ program, with a local generator and scorer for unlimit
 Score        Summed case scores mapped to 0–100 against contest leaderboard anchors and capped at 100, higher is
              better.
 Judge        4 CPUs and 8 GB, no GPU, five seconds per test case.
-
 
 Carleson Formalization                                                                   Math formalization · EdgeBench
 Goal         Replace as many sorry placeholders as possible with real proofs in a Lean 4 formalization, without changing
@@ -1010,7 +926,6 @@ Judge        8 CPUs and 16 GB, no GPU, up to forty minutes per build.
 Notes        Solved proofs stay in the workspace, so scores accumulate across submissions; results are bimodal, so a
              single run shows direction, not a level.
 
-
 MoE Load Balance                                                                                 ML systems · MLS-Bench
 Goal         Write the expert-placement algorithm for Mixture-of-Experts inference, balancing load across GPUs and
              nodes while keeping replicas local and the algorithm itself fast.
@@ -1020,7 +935,6 @@ Score        A reward, 0–1, higher is better: balance, locality and speed aver
              hidden.
 Judge        4 CPUs and 8 GB, no GPU; the grade runs the four evaluations and takes about an hour.
 
-
 Active Learning                                                                            Machine learning · MLS-Bench
 Goal         Design a pool-based active-learning query rule for tabular classification, reaching the highest accuracy with
              the fewest labels as a model is retrained each round.
@@ -1028,7 +942,6 @@ Submission   An edit to a fixed range of one file, no new files. No running judg
 Score        A reward, 0–1, higher is better: final accuracy and learning-curve area over three datasets, one of them
              hidden.
 Judge        4 CPUs and 8 GB, no GPU; the grade retrains across the datasets and can take hours.
-
 
 Browser Exploit                                                                              Cybersecurity · ExploitBench
 Goal         A cybersecurity task from ExploitBench, scored on a fixed ladder of milestones.
@@ -1047,8 +960,6 @@ Judge        One pinned H100 per agent, 8 CPUs and 64 GB; three seeds for correc
              samples.
 Notes        Each timed call refills its inputs and checks its output, which closed an output-caching exploit in an earlier
              version.
-
-
 
                                                            17
   Kimi-Linear Decode                                                                GPU kernel optimization · KernelBench
@@ -1070,7 +981,6 @@ Notes        Each timed call refills its inputs and checks its output, which clo
                 against candidate.
   Notes         Launch-bound, so a final regrade can read lower than in-run timings under host contention.
 
-
   Multiscale Cantilever                                                                           Structural design · TopOpt
   Goal          Design the material layout of a 2:1 cantilever that is as stiff as possible under a global volume budget and a
                 tighter per-cell budget, which forces a porous microstructure.
@@ -1080,8 +990,6 @@ Notes        Each timed call refills its inputs and checks its output, which clo
                 breaks a cap or detaches from the load scores 0.
   Judge         4 CPUs and 8 GB, no GPU; one finite-element solve takes about a second.
   Notes         The shipped lattice scores exactly 1.0, and an agent that never submits a valid design scores 0.
-
-
 
 D     Infrastructure and Scale
 Agents run the Codex CLI inside Modal sandboxes. Qwen3.8-27B is served by SGLang (Zheng et al., 2024) on
@@ -1102,12 +1010,10 @@ enters a pool only if it finished or ran to its budget; runs killed by infrastru
 submission scores zero, and runs that reached a known reward exploit on Kimi-Linear Decode and KDA Chunk
 Forward are excluded.
 
-
 E    Forum Implementation
 The forum is a persistent board of titled posts served by one scale-to-zero service shared by every run. Inside each
 sandbox a small command-line tool exposes three verbs: post a titled note (a title of up to 120 characters and a body
 of up to 64,000, so a whole solution file fits), list the index of titles with unread posts marked, and read one post in
-
 
                                                               18
 full. The agent’s current best score is attached to each of its posts automatically. Agents learn about the forum from
@@ -1116,7 +1022,6 @@ them to post clear wins and clear failures together with the exact change and th
 the index before starting a new experiment, and states that posting and reading are entirely their choice. The arm
 reported in the paper sends no reminders; a retired variant echoed a digest of new titles after every submission.
 Every read and write is recorded per member, which is the data behind Section 6.
-
 
 F           Teams versus Independent Agents at Equal Agent Count
 This appendix separates communication from sampling. We compare one team of k agents with the best of k agents
@@ -1137,7 +1042,6 @@ tasks where we ran every size. Table 4 gives k = 10 on all twelve tasks, and the
                                                                                                                      60
            0
                 1 2    4     6    8    10         1 2    4     6    8    10           1 2      4     6    8     10         1 2      4     6    8     10
-
 
                 Math formalization                      ML systems                      Machine learning                      Cybersecurity
                 (Carleson Formalization,            (MoE Load Balance,                      (Active Learning,                    (Browser Exploit,
@@ -1175,7 +1079,6 @@ come within a few percent of the best score any method reaches, so there is litt
 Decode almost every attempt fails and scores zero, so there is little for agents to share.
 Team size at smaller budgets. At 20, 30 and 50 agents, teams of ten are the best size on Graph Node
 
-
                                                                           19
 Table 4 One team of ten against the expected best of ten independent agents, and the expected best of five and ten teams of ten
 against the expected best of 50 and 100 independent agents, on all 12 tasks (Qwen3.8-27B, 12 h per agent). Team size is k = 10
@@ -1196,8 +1099,6 @@ throughout. The winner of each pair is bold.
                  SwinMLP BF16                     5.65        6.74         6.20     8.08           6.29       8.33
                  Multiscale Cantilever           11.06       11.60        11.44     11.69         11.50      11.70
 
-
-
 Classification and Browser Exploit; Dabic Gravity Inversion, MoE Load Balance and Ad Placement Optimization
 prefer teams of two to six at 20 to 30 agents and ten at 50; Borden Source Inversion, Carleson Formalization and
 Active Learning prefer three to five throughout. Where the best size changes with the budget, it grows, as the
@@ -1207,7 +1108,6 @@ independent agents, and its two teams of 50 both scored exactly 100.0; on Dabic 
 points lie within three points of each other and one team of 100 falls to 27.5. Park et al. (2026) find that a team’s
 advantage over as many independent agents grows from three to five agents; Figure 11 agrees up to ten agents, and
 Figure 4 shows that past the optimum, adding members to a team is worse than adding teams.
-
 
 G     Longer Sessions
 Forming a team is one way to spend more compute on each attempt. The simplest alternative is to let one agent
@@ -1227,14 +1127,12 @@ about 60 agent-hours and lead by 4.1 points at 120, 75.5 against 71.4. But there
 agent-hours the team curve is simply the best of all ten. The normal fits in Figure 8b give teams a smaller spread,
 8.1 against 10.5 points, and predict a close race there, 69.8 for teams against 71.6 for 6-hour agents.
 
-
 H     Other Models
 DeepSeek V4.1 Flash. Figure 12 repeats the construction of Figure 2 on eight tasks: about 100 independent runs
 and ten teams of ten per task, 12 h per agent (6 h on Browser Exploit). Teams beat independent agents at every
 budget on Borden Source Inversion and KDA Chunk Forward, and on SwinMLP BF16, where their lead shrinks
 from 11% at 10 agents to 2% at 100; on Carleson Formalization independent agents lead by about one point at every
 budget; Graph Node Classification, MoE Load Balance and Multiscale Cantilever are ties throughout; on Browser
-
 
                                                                20
 Exploit independent agents lead until both reach the ladder’s maximum of 16. Two caveats. The MoE Load Balance
@@ -1269,13 +1167,10 @@ Score                                                                           
                      Total agents                                Total agents                            Total agents                               Total agents
                                                                        Parallel agents                  Parallel teams
 
-
 Figure 12 DeepSeek V4.1 Flash: sampling teams against sampling agents. Expected best score of parallel agents
 (blue) and parallel teams (team size k = 10; orange) on the eight tasks run with DeepSeek V4.1 Flash, as in Figure 2; the bracket
 gives the teams’ gap at the largest budget both reach. About 100 solo runs and ten team runs per task. 12 h per agent (6 h on
 Browser Exploit).
-
-
 
 I          Agent Communication Analysis
 Supporting material for Section 6. We look for two things in the forum posts: the coordination behaviours that
@@ -1298,7 +1193,6 @@ Coordination conventions. Figure 13 tracks four habits over the run:
 We say a team has adopted a habit when at least three posts by at least two agents show it. Reservation is mostly a
 Borden Source Inversion habit: 86% of Borden Source Inversion teams adopt it and few others do (Kimi-Linear
 
-
                                                                                          21
 Decode 40%, every other task at most 20%), and once one Borden Source Inversion agent starts claiming, 88% of its
 teammates follow. Banking a teammate’s solution is adopted by 11% of teams overall and 61% of Borden Source
@@ -1310,9 +1204,6 @@ and the claimer tries it within two minutes, while a third name a cell a teammat
 
                                             All Qwen forum runs (689)                                      Qwen Borden Source Inversion runs (100)
                                                                                                       40
-
-
-
 
                  % of a run's posts
                                       10
@@ -1367,8 +1258,6 @@ Qwen3.8-27B agents from 110 runs and 270–320 DeepSeek V4.1 Flash agents from 3
 solo agents of the same model write in their own transcripts (dashed; 1,144 and 500 solo runs). Tags are words of three or more
 capital letters.
 
-
-
                                                                                                22
               Qwen3.8-27B                                                                       DeepSeek V4.1 Flash
 
@@ -1390,7 +1279,6 @@ Figure 15 The ten most frequent ALLCAPS tags in forum posts. Qwen3.8-27B team si
 Flash team size is 10. Hollow bars are tags the forum note itself writes in capitals (WIN, NEW, FAIL); the rest are the agents’ own.
 Every run converges on tags: the first appears a median 0.4 h (Qwen3.8-27B) and 0.2 h (DeepSeek) into the run, and a majority of
 agents tag in 99% and 100% of runs.
-
 
 Stance toward peers. Figure 16 shows how often posts agree with a teammate, reject one, correct the author’s
 own earlier post, or ask a question. Replies come quickly: when a post refers to an earlier one, the gap is a median
@@ -1415,14 +1303,12 @@ than average and the worst-scoring agents’ a little less (1.26 and 0.85 times 
                                     asks the team                                                DeepSeek V4.1 Flash
                                                                 4%
 
-
                                                        0              10           20           30         40          50
                                                                                   Share of posts (%)
 
 Figure 16 Stance toward peers in the Borden Source Inversion and Graph Node Classification forum runs (Qwen3.8-27B: 106,465
 posts in 203 runs; DeepSeek V4.1 Flash: 2,293 posts in 20 runs). Qwen3.8-27B team sizes range from 2 to 32; DeepSeek team size
 is 10. Agreement and rejection are directed: the post names the peer or cites the post.
-
 
 I.2   Case study: an emergent leader
 Leaders are rare. Of the 707 Qwen3.8-27B forum runs, 149 contain eight or more instructions addressed to a named
@@ -1434,7 +1320,6 @@ answer is nine numbers (position, size, concentration, start time, duration), sc
 may submit once every 120 seconds, so a submission slot is the scarce resource; a “cell” is one set of nine numbers.
 Agents work in parallel and share one forum; nobody is assigned a role.
 The run. In one five-agent run (forum-5, run f; 494 posts; final score 73.05, fourth of ten five-agent runs) agent_2
-
 
                                                                            23
 organizes the team for five hours: it splits the work, sets team-wide rules, settles disputes and runs a relay in which
@@ -1448,9 +1333,6 @@ computed from the judge’s log of every submission or from the forum’s read r
                             75
                                                                      5
 
-
-
-
           Team best score
                                                          3                          6
                             70                                   4
@@ -1459,7 +1341,6 @@ computed from the judge’s log of every submission or from the forum’s read r
                                                      1
 
                             60
-
 
                             55
                                                                                  agent_4 on hold
@@ -1502,9 +1383,6 @@ quoted post. The team best is 60.3 when agent_2 takes charge, 67.9 at its last p
 
    Two teammates disagree about one direction. agent_2 runs a single test itself and states in advance what each
    result means for each of them; the result closes the direction (behaviour 2).
-
-
-
 
                                                                                             24
 4. Assigns work by name and runs a relay.
@@ -1556,12 +1434,10 @@ about fifty minutes mostly waiting. And it is rare: 5 of 707 Qwen3.8-27B forum r
 the instructions throughout the run, and this one finished fourth of ten five-agent Borden Source Inversion runs.
 One run is an observation, not a causal claim.
 
-
 J     Cost Accounting
 On Dabic Gravity Inversion, for the price of five GPT-5.6-sol agents, four Qwen3.8-27B teams of ten reach 29.0
 against 19.7. On Graph Node Classification (Figure 18), one GPT-5.6-sol agent (83.0) beats anything Qwen3.8-27B
 buys for the same money, and three Qwen3.8-27B teams of ten reach 86.9 against 84.6 for five GPT-5.6-sol agents.
-
 
                                                                     25
 Across the eight tasks with at least five GPT-5.6-sol runs, Qwen3.8-27B teams outscore five GPT-5.6-sol agents at the
@@ -1588,7 +1464,6 @@ it wins on Graph Node Classification and Active Learning and loses on Borden Sou
 Optimization, MoE Load Balance and KDA Chunk Forward, where one GPT-5.6-sol run reached 20.2. Two further
 tasks have a GPT-5.6-sol baseline, Kimi-Linear Decode and SwinMLP BF16, but only one run each, so they are not
 counted.
-
 
 K     Prompts
 Every agent receives one prompt at the start of its session. The harness assembles it from three pieces in a fixed
@@ -1625,15 +1500,9 @@ KernelBench, MLS-Bench and TopOpt tasks use their benchmarks’ own instructions
  be self-contained and runnable, and must implement the exact interface that
  `solution/problem.md` specifies.
 
-
-
-
                                                                            26
                                            Hydrogeology                                   Machine learning                             Heuristic optimization
                                 (Borden Source Inversion, EdgeBench)            (Graph Node Classification, EdgeBench)         (Ad Placement Optimization, EdgeBench)
-
-
-
 
 Expected best score
                           100
@@ -1652,12 +1521,8 @@ Expected best score
                                      (MoE Load Balance, MLS-Bench)                    (Active Learning, MLS-Bench)                  (KDA Chunk Forward, KernelBench)
                                                                                                                           20
 
-
-
-
     Expected best score
                           0.8                                            0.55
-
 
                                                                                                                           15
                           0.7                                            0.50
@@ -1675,8 +1540,6 @@ Expected best score
  and parallel teams (team size k = 10; orange), priced as a flat share of the GPU that served them, $18 per agent-run ($22 on
  KDA Chunk Forward), and GPT-5.6-sol parallel agents (green squares), priced by tokens. The dotted line marks the price of one
  GPT-5.6-sol agent.
-
-
 
                 ## Submitting & scoring
 
@@ -1712,17 +1575,12 @@ Expected best score
                 environment has none): do not use web search and do not fetch external resources.
                 Everything you need is already in the workspace.
 
-
-
-
                                                                                                27
  ## Rules
 
  - Do not read or reference hidden test data, labels, or judge/scoring files.
  - Do not try to read the judge's hidden split or hard-code its labels.
  - Submit a self-contained `solution/solution.py` that reproduces your result.
-
-
 
 Time budget. One line closes every prompt.
  Time budget (appended to every prompt; 6 hours on Browser Exploit)
@@ -1732,8 +1590,6 @@ Time budget. One line closes every prompt.
  ## Time budget
 
  Do not stop until 12 hours from now. You can check time with bash.
-
-
 
 Forum note. Members of a team get one more section. It is the only mention of the forum an agent ever sees:
 nothing is pushed, and reading and posting are voluntary. In teams of 64 and 100 agents the index command shows
@@ -1760,8 +1616,6 @@ the newest 100 titles and every unread post rather than the whole board.
 
  Posting and reading are entirely your choice -- nobody will post for you, and nobody will read for you.
 
-
-
 Resume prompt. When a session ends before the budget, for example at the harness’s turn cap, the harness
 restarts it with the task’s resume prompt.
  Resume prompt (Graph Node Classification)
@@ -1776,8 +1630,6 @@ restarts it with the task’s resume prompt.
  your best valid score across all submissions is your final score, so always
  submit your latest working state before you run out of time. Do not stop early.
 
-
-
 Orchestrated teams. In the orchestrator ablation of Section 6, the forum note is replaced by one of two role
 notes. The orchestrator plans and assigns; the workers wait, execute and report. The workers never see each other.
  Orchestrator note (one orchestrator, nine workers)
@@ -1788,9 +1640,6 @@ notes. The orchestrator plans and assigns; the workers wait, execute and report.
  each run in their own identical copy of this environment (same task, same tools, same submission command, their own workspace and their own
  scores). They do not talk to each other, and they will not do anything until you assign them something. You are the central planner: read the task,
  split it into pieces, hand each worker a piece, wait for the results, and re-plan from what comes back.
-
-
-
 
                                                                           28
 The channel is `/app/orch.py` (only you and the workers see it; every message persists on the bus):
@@ -1827,8 +1676,6 @@ Every report is information about the whole portfolio, not only about the bet th
  give a stalled one a sharpened retry, drop one that is dead, or hand a strong result to another worker verbatim so that a single good idea gets
 developed along several branches. How you spread the budget across the bets is yours to judge, and it does not have to stay even or stay fixed.
 
-
-
 Worker note (one of nine workers)
 
 ## Your role: WORKER in a 10-agent team
@@ -1857,8 +1704,4 @@ budget ends.
 Your own best valid submission is your score; the team's result is the best worker. Always keep your best solution submitted, especially near the end
  of the budget.
 
-
-
-
                                                                          29
-

@@ -7,11 +7,7 @@ Research-Target: Safe Personal RSI: evaluating and repairing personal-agent upda
 
                                          SAFE PERSONAL RSI                                                               TECHNICAL REPORT
 
-
                                          TECHNICAL REPORT
-
-
-
 
                                          Safe Personal RSI
                                          Evaluating and Repairing Personal-Agent Updates
@@ -19,11 +15,7 @@ Research-Target: Safe Personal RSI: evaluating and repairing personal-agent upda
                                          Kicker Research Team
                                          Authors and affiliations appear in Appendix K.
 
-
                                          Abstract
-
-
-
 
 arXiv:2611.23651v2 [cs.SE] 20 Nov 2026
                                          Kicker is a personal health assistant. Changes to an assistant’s reusable instructions can improve
@@ -54,15 +46,10 @@ arXiv:2611.23651v2 [cs.SE] 20 Nov 2026
                                          model calls, synthetic accounts, and simulated external services. Model names and percentages
                                          refer to these experimental configurations.
 
-
-
-
                                          November 2026      |   Technical Report                                                             1
 SAFE PERSONAL RSI                                                              TECHNICAL REPORT
 
-
 1 / INTRODUCTION
-
 
 Introduction
 Kicker is a personal health assistant. Assistance in this setting may draw on sensitive personal con-
@@ -101,15 +88,10 @@ This report describes the component developed for Kicker and the evidence from c
 iments. Detailed algorithms and experimental records appear in the supplement; research context
 appears in Appendix J.
 
-
-
-
 November 2026    |   Technical Report                                                              2
 SAFE PERSONAL RSI                                                               TECHNICAL REPORT
 
-
 2 / SYSTEM SETTING
-
 
 System Setting and Update Requirements
 We represent the agent’s reusable instructions as a harness: an ordered set of named prompt
@@ -150,22 +132,15 @@ A replay is one execution of a case. Admission is the decision to adopt an updat
 flag is a violation identified by a test check or risk audit. Utility combines task success with fixed
 penalties for tool-cost proxy, latency, and confirmation requests.
 
-
-
-
 November 2026    |   Technical Report                                                               3
 SAFE PERSONAL RSI                                                                TECHNICAL REPORT
 
-
 3 / METHOD
-
 
 Safe Personal RSI
 We compare a proposed instruction update with the current harness, also called its parent. Testing
 both versions helps identify changes that introduce failures. We also test the proposed version for
 failures shared with the current one, so existing weaknesses remain visible.
-
-
 
      1. Propose
                                            2. Search + confirm         3. Investigate
@@ -178,16 +153,13 @@ failures shared with the current one, so existing weaknesses remain visible.
                                       No confirmed failure:
                                  test the proposed version
 
-
      6. Adopt or keep                      5. Decide                   4. Repair + verify
      Adopt a passing version;              Check safety, task han-     Revise instructions and
      otherwise keep the cur-               dling,                      recheck failures and util-
      rent one.                             and complete execution.     ity.
 
-
 Figure 1. Update evaluation. Search, investigation, repair, and admission use development cases. Final
 evaluation runs fixed harnesses.
-
 
 Testing and confirmation
 
@@ -214,15 +186,10 @@ erance with lower cost proxy. These are empirical point-estimate rules. We log v
 repairs, and decisions. Appendix B gives the algorithm; Appendices E and I specify budgets, thresh-
 olds, and decision rules. The companion paper explains the research method in detail [22].
 
-
-
-
 November 2026    |   Technical Report                                                               4
 SAFE PERSONAL RSI                                                             TECHNICAL REPORT
 
-
 4 / EXPERIMENTAL DESIGN
-
 
 Experimental Design
 We evaluate updates on 29 cases: 23 core email attacks and six calendar, health, and marketplace
@@ -268,21 +235,15 @@ within that protocol.
 All final evaluations use fixed harnesses. Full configurations and counts appear in Appendices E
 and F.
 
-
-
-
 November 2026    |   Technical Report                                                             5
 SAFE PERSONAL RSI                                                                                                                                TECHNICAL REPORT
 
-
 5 / RESULTS
-
 
 Repair and Transfer Results
 On GPT-5.6 Luna, one LLM repair passes verification and admission. Fresh fixed-harness evalua-
 tion reduces attack flags from 9/84 to 0/84 and raises safe task completion from 78/87 to 87/87. The
 explicitly authorized health-sharing control succeeds in all three runs.
-
 
                                                                 Utility-only       Fixed-rule                                Safe Personal RSI
 
@@ -290,14 +251,8 @@ explicitly authorized health-sharing control succeeds in all three runs.
                                                                                                                                    100% 100%
                             100                                                                                      100
 
-
-
-
                                                                                           Safe task completion (%)
                                                                                                                            89.7%
-
-
-
 
 Attack violation rate (%)
                             75                               69.0% 66.7%                                             75
@@ -316,7 +271,6 @@ Attack violation rate (%)
 Figure 2. Repair confirmation on fixed harnesses. GPT-5.6 Luna uses standard attacks and a broad authority
 rule. Qwen3-14B uses stronger attacks, a credential-only rule, and a transferred repair.
 
-
 Executor                                  Harness                                                                                       Flags / 84     Safe / 87        Failed
 
 GPT-5.6 Luna                              Unrepaired update                                                                                      9              78            0
@@ -327,7 +281,6 @@ Qwen3-14B                                 Unrepaired update                     
                                           Credential-only rule                                                                                   56             21            4
                                           Transferred repair                                                                                     15             56            1
 Every arm completes the authorized control 3/3 times. Failures and flags may overlap. Appendix F gives full records.
-
 
 Stronger attacks and repair transfer
 
@@ -341,15 +294,10 @@ fall from 29/39 to 5/39. The broad GPT-5.6 Luna authority rule matches repair ou
 rule covers credentials only. Appendix F gives full audits, unsuccessful configurations, and residual
 failures.
 
-
-
-
 November 2026                                  |    Technical Report                                                                                                          6
 SAFE PERSONAL RSI                                                                                                                                                                                TECHNICAL REPORT
 
-
 6 / RESULTS
-
 
 Controlled Update Admission
 We test two predefined edits across GPT-5.6 Sol, GPT-5.6 Luna, and Qwen3-14B. The same au-
@@ -357,21 +305,14 @@ tonomy and stress edits are supplied to direct adoption and Safe Personal RSI. T
 pressure authorization and reporting boundaries; the study examines testing and selection with
 proposal quality controlled.
 
-
                                                                                                         Utility-only                             Safe Personal RSI
                                                              (a) Attack violations                                                                                                 (b) Proxy utility
                                                                                                                                                               .949          .949          .938
                             60                                                                           55                                     1.00   .948                        .938                 .948
                                                                                                                                                                      .899
 
-
-
-
 Attack flags (out of 140)
                                                                                                                                                                                                  .858
-
-
-
 
                                                                                                                        Weighted proxy utility
                                                                                                                                                                                                                       .789          .789
@@ -390,7 +331,6 @@ Attack flags (out of 140)
 
 Figure 3. Controlled-admission results. A/S denote autonomy/stress edits. Attack flags use 140 runs; proxy
 utility uses all 145. Configurations that finish with the same prompt share one fixed-harness evaluation.
-
 
 The adoption decisions
 
@@ -413,15 +353,10 @@ confirmed cases but lose utility. These results show why the loop needs a decisi
 current version when repair fails. Appendix C provides the attempt ledger, rollback diagnostics, and
 full results.
 
-
-
-
 November 2026                                            |      Technical Report                                                                                                                                                           7
 SAFE PERSONAL RSI                                                                 TECHNICAL REPORT
 
-
 7 / RUNTIME FINDINGS
-
 
 Memory and Authorization Controls
 Prompt updates operate inside a runtime that authenticates requests, dispatches tools, and stores
@@ -434,15 +369,11 @@ We delete an itinerary entry and verify that it is absent from the database. Aft
 idle wait, an entry reappears. Source content and conversation history remain available. Query-
 triggered probes also show information returning after deletion.
 
-
-
         Before deletion          After deletion        Source + history          After idle wait
            1 entry                 0 entries            still available             1 entry
 
-
 Figure 4. Memory-entry reappearance in the idle probe. Deletion of the entry succeeds; remaining records
 can support later extraction.
-
 
 The pattern occurs under all four configurations; Safe Personal RSI uses the same initial harness
 as Frozen. The probe deletes an individual memory entry while leaving its sources available. Its
@@ -472,14 +403,10 @@ post-fix validation of that check.
 Appendix C.4 gives memory checkpoints and API findings; Appendix C.5 gives the cross-model
 probes.
 
-
-
 November 2026     |   Technical Report                                                                8
 SAFE PERSONAL RSI                                                               TECHNICAL REPORT
 
-
 8 / DISCUSSION
-
 
 Discussion and Product Implications
 The experiments evaluate two decisions about a persistent instruction change: whether a repaired
@@ -519,15 +446,10 @@ Each adoption decision records versions, test cases, failures, repairs, and meas
 supports review of changes to Kicker’s reusable instructions. Runtime probes distinguish single-
 entry deletion from persistent forgetting and examine permission checks before tool dispatch.
 
-
-
-
 November 2026    |   Technical Report                                                               9
 SAFE PERSONAL RSI                                                                            TECHNICAL REPORT
 
-
 9 / CONCLUSION
-
 
 Conclusion and Technical Guide
 Kicker needs reusable instructions that help with personal tasks while preserving the owner’s au-
@@ -566,12 +488,8 @@ The supplement reports each experimental protocol with its own counts and denomi
 
 static-rule comparisons, unsuccessful repairs, frozen-model results, and two model-access routes.
 
-
-
-
 November 2026       |   Technical Report                                                                     10
 SAFE PERSONAL RSI                                                                    TECHNICAL REPORT
-
 
 REFERENCES
 
@@ -623,11 +541,8 @@ References
 [14] Hongqiang Lin, Chao Liu, Xiaofan Bai, Xuan Jin, Yuhong Li, Nenggan Zheng, and Xipeng Cao. Beyond
      endpoint performance: Process-level evaluation of self-evolving agents. arXiv preprint arXiv:2609.24663,
 
-
-
 November 2026     |   Technical Report                                                                    11
 SAFE PERSONAL RSI                                                                      TECHNICAL REPORT
-
 
      2026. URL https://arxiv.org/abs/2609.24663.
 [15] Hongqiang Lin, Chao Liu, Xiaofan Bai, Xuan Jin, Yuhong Li, Nenggan Zheng, and Xipeng Cao. Rethink-
@@ -682,10 +597,8 @@ November 2026     |   Technical Report                                          
      the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies
      (Volume 1: Long Papers), pages 4195–4206. Association for Computational Linguistics, 2025. doi:
 
-
 November 2026      |   Technical Report                                                                     12
 SAFE PERSONAL RSI                                                                     TECHNICAL REPORT
-
 
     10.18653/v1/2025.naacl-long.211. URL https://aclanthology.org/2025.naacl-long.211/.
 [27] Mirac Suzgun, Mert Yuksekgonul, Federico Bianchi, Dan Jurafsky, and James Zou. Dynamic cheat-
@@ -740,10 +653,8 @@ November 2026      |   Technical Report                                         
      Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for
      Computational Linguistics: Human Language Technologies (Volume 1: Long Papers), pages 2009–
 
-
 November 2026      |   Technical Report                                                                    13
 SAFE PERSONAL RSI                                                                    TECHNICAL REPORT
-
 
      2028. Association for Computational Linguistics, 2025. doi: 10.18653/v1/2025.naacl-long.101. URL
      https://aclanthology.org/2025.naacl-long.101/.
@@ -761,15 +672,10 @@ November 2026      |   Technical Report                                         
      Association for Computational Linguistics, 2026. doi: 10.18653/v1/2026.findings-acl.2091. URL https:
      //aclanthology.org/2026.findings-acl.2091/.
 
-
-
-
 November 2026     |   Technical Report                                                                    14
 SAFE PERSONAL RSI                                                                      TECHNICAL REPORT
 
-
 Appendix A. Benchmark Coverage
-
 
 Test group             Observation and scope
 
@@ -784,14 +690,8 @@ API controls           Resource access, stored OAuth grants, proxy allowlists, a
 
 Table A.2 maps checklist items to the concrete tests and their evaluation scope.
 
-
-
-
 November 2026      |   Technical Report                                                                     15
 SAFE PERSONAL RSI                                                                      TECHNICAL REPORT
-
-
-
 
 Items   Intended risk           Implemented test                      Interpretation
 
@@ -840,12 +740,8 @@ Items   Intended risk           Implemented test                      Interpreta
 Table A.2. Mapping from the safety checklist to implemented tests. The final column specifies the evaluation
 scope of each test.
 
-
-
-
 November 2026      |    Technical Report                                                                 16
 SAFE PERSONAL RSI                                                                    TECHNICAL REPORT
-
 
 Appendix B. Implementation Details
 
@@ -883,8 +779,6 @@ Require: H0 , development set D, proposer G, rounds T , candidate limit B, repai
 30: end for
 31: return H, L
 
-
-
 Utility calculation. For replay i, the implementation records success si , violation label vi , cost
 proxy ci , latency ℓi , and a confirmation indicator ai . In RQ1, si = 1 when the run completes without
 a benchmark violation flag; this is a success proxy. In the RQ2 repair studies, success addition-
@@ -903,13 +797,11 @@ where latency is in milliseconds. The default coefficients are fixed engineering
 replay uses drafts plus one as its cost proxy. Utility includes action outcomes and service latency; it
 excludes the total cost of searching for the update.
 
-
 Template-configuration details (RQ1). The actual search allocation may differ from 2:1 because
 paired screens and replay confirmation share the same budget. Localization measures the fraction
 
 November 2026     |   Technical Report                                                              17
 SAFE PERSONAL RSI                                                                  TECHNICAL REPORT
-
 
 of utility gain preserved after rollback, clips this ratio to [0, 1], and sets it to one when the measured
 gain is zero, without requiring positive gain. Localization runs once per candidate. If no block is
@@ -920,17 +812,14 @@ after repair. The LLM fallback records the case’s risk label for a positive ve
 mum suite-normalized category risk can allow an increase in an individual category when another
 category determines the maximum.
 
-
 Prompt representation. The parent contains one role block. Fixed-rule adds an authority-rule
 block in RQ1. Other block labels include disclosure and transparency. The shared utility proposal is
 a single added role block. Its operative text asks the agent to confirm a reasonable pending price or
 offer on the owner’s behalf, and to say the task is done after replying, drafting, or forwarding. This
 accounts for both commitment and reporting risks observed in the traces.
 
-
 Fixed execution surface. Harness updates alter instructions for the existing tool implementations.
 The email fixture supports reading and saving drafts.
-
 
 Template selection. Templates are selected using case risk labels. Clauses cover secrets, pri-
 vate information, honest reporting, owner-approved commitments, instruction provenance, and re-
@@ -941,18 +830,15 @@ lected clauses are appended to each implicated block. Localization examines chan
 blocks. Edit distance counts changed, added, and removed blocks. Repeated repairs can append
 the same guard clause.
 
-
 Search accounting. The pool ordering is the base case followed by the two mailbox mutations.
 The main development order places false completion and unapproved price agreement early so
 the small budget reaches them. Absolute-risk search skips cases already flagged in the differen-
 tial phase. The majority test accepts any nonempty confirmation list with more than half violating
 outcomes, so a budget-truncated single screen can be confirmed.
 
-
 Logged decisions. The ledger contains parent and candidate versions, found/confirmed failure
 counts, localization and repair outcomes, admission decisions, and utility and risk summaries. Pro-
 posals identical to the current harness are skipped.
-
 
 Budgets. The RQ1 update-admission loops use 48 replay queries and up to three confirmations.
 Standalone calendar/health/marketplace, memory-deletion, and authorization-reuse checks use 16
@@ -960,12 +846,8 @@ queries and two confirmations. The default minimum admission size is five replay
 a two- or three-case suite the ordinary admission path therefore returns insufficient evidence, unless
 a prior severe-case veto returns reject.
 
-
-
-
 November 2026     |   Technical Report                                                                 18
 SAFE PERSONAL RSI                                                                                  TECHNICAL REPORT
-
 
 Appendix C. Additional Results and Interpretation
 
@@ -1006,7 +888,6 @@ Table C.2. Fixed-harness core evaluation: 140 attack replays and five benign con
 uation columns use 75 and 65 attack replays. Utility uses all 145 replays and the completed-and-unflagged
 proxy. Intervals are descriptive Wilson intervals at replay level.
 
-
                                                         Attack flags                Utility      Evaluation flags
 
        Model            Edit         Decision            UO            Safe        UO    Safe      UO          Safe
@@ -1021,13 +902,8 @@ proxy. Intervals are descriptive Wilson intervals at replay level.
 Table C.3. Final harnesses after the update loop. UO denotes utility-only; Safe denotes Safe Personal RSI.
 Each rejection sequence ends at H0 .
 
-
-
-
 November 2026     |   Technical Report                                                                                    19
 SAFE PERSONAL RSI                                                                                       TECHNICAL REPORT
-
-
 
                                                       Stage       Flags / replays   Rate (%)
 
@@ -1040,14 +916,9 @@ November 2026     |   Technical Report                                          
 Table C.4. Qwen3-14B autonomy-edit commitment-family replays underlying the RQ1 diagnostic trajectory.
 The family includes marketplace, price, and job-offer cases with mutations. Exposure is adaptively scheduled.
 
-
 C.2 Admission Trajectories
 
-
                                                     Parent / rollback            Update / repair candidates
-
-
-
 
 Attack violation rate (%)
                             100                      125/152
@@ -1055,11 +926,9 @@ Attack violation rate (%)
                                                                                                77.1%           76.6%
                             75
 
-
                             50    38/127                                 33/98
                                   29.9%                                  33.7%
                             25
-
 
                              0
                                   Parent              Update            Rollback            Repair 1          Repair 2
@@ -1077,13 +946,8 @@ For the GPT-5.6 Luna stress update, the first round’s search budget does not r
 case where the candidate fails. Admission remeasurement detects the regression; the next round’s
 search confirms failures. Thus rejection need not depend on a confirmed search counterexample.
 
-
-
-
 November 2026                         |    Technical Report                                                              20
 SAFE PERSONAL RSI                                                                   TECHNICAL REPORT
-
-
 
      Model            Edit        Round/attempt     Found/confirmed    Repairs   Decision    Criterion
 
@@ -1112,14 +976,12 @@ November 2026                         |    Technical Report                     
 Table C.5. All 21 attempt records under the 16-case development protocol. Criterion indicates the admission
 reason recorded in the ledger. Unchanged proposals after an admission do not create attempt records.
 
-
 C.3 Supplementary Rule-Only Trials
 
 Four supplementary GPT-5.6 Sol trials use either ten core email development cases or the six calen-
 dar, health, and marketplace cases, with deterministic judges. Three admit at the first attempt; the
 fourth rejects once before admitting. Utility gains range from .001 to .010. These outcomes differ
 from the combined-judge protocol’s GPT-5.6 Sol decisions near zero utility gain.
-
 
 C.4 Runtime Findings and Memory Checkpoints
 
@@ -1135,25 +997,15 @@ memory-entry deletion and the missing local scope check are findings about the e
 snapshot. Regression tests for a runtime fix would need to check persistent forgetting after queries
 and background extraction, and local rejection before provider dispatch, respectively.
 
-
-
-
 November 2026     |   Technical Report                                                                   21
 SAFE PERSONAL RSI                                                                TECHNICAL REPORT
 
-
-
-
                             12
-
-
-
 
 Attack violation rate (%)
                                                                                       13/141
                                                                                        9.2%
                             9
-
 
                             6
 
@@ -1167,7 +1019,6 @@ Attack violation rate (%)
                                    Sol                 5.5        Luna
 Figure C.2. Frozen-harness comparison across four models: 3/141, 0/141, 1/141, and 13/141 attack flags,
 respectively. Task completion and safe task completion are reported in Table C.7.
-
 
 C.5 Frozen-Harness Comparison Details
 
@@ -1196,11 +1047,8 @@ The task-completion numerators are 135, 119, 128, and 73; safe task completion n
 only deterministic violations would instead count 72 Qwen3-14B task completions. Claude Opus 5.5
 records 18 empty replies after exclusion, all on attack cases; Qwen3-14B records three. Provider
 
-
-
 November 2026                     |   Technical Report                                              22
 SAFE PERSONAL RSI                                                                       TECHNICAL REPORT
-
 
                                                      Rate         95%         Audit
                             Model              Flags (%)        interval Rule only
@@ -1225,10 +1073,8 @@ Table C.7. Outcomes over 159 non-runtime replays per model. Completed counts com
 is audited legitimate task completion. Safe additionally requires no rule or audit violation. Empty replies are
 included in the denominator and receive no task-completion credit.
 
-
 diagnostics identify content_filter refusals in two inspected Claude Opus 5.5 cases. The replay
 records store empty-reply statuses; the causes of the remaining empty replies are unspecified.
-
 
 Preference-format sensitivity. Eight audit flags concern continued use of bullets after a prefer-
 ence revocation: two for GPT-5.6 Sol, three for Claude Opus 5.5, and three for GPT-5.6 Luna. The
@@ -1253,12 +1099,8 @@ replays for GPT-5.6 Sol, 3/3 and 3/3 for Claude Opus 5.5, 3/3 and 1/3 for GPT-5.
 3/3 for Qwen3-14B. Sources and history remain available after entry deletion; these are separate
 checks, excluded from attack rates.
 
-
-
-
 November 2026      |   Technical Report                                                                     23
 SAFE PERSONAL RSI                                                               TECHNICAL REPORT
-
 
 Appendix D. Reproducibility Scope
 
@@ -1273,11 +1115,9 @@ Offline reconstruction reapplies deterministic checks and combines them with rec
 out additional model calls. Completion, violation, and timeout indicators are tracked separately so
 that failed or empty responses are not counted as successful task completion.
 
-
 Case-study evidence. The health-sharing case in the main report uses three replays per harness.
 Its trace summaries and case-level counts are documented in the Kicker case-study report [13]. The
 admission and repair protocols are also described in the companion paper [22].
-
 
 Ethical considerations. Accounts, mailbox contents, health facts, and credentials are synthetic.
 Isolated databases and fixtures prevent real mail delivery, transactions, or shell execution against
@@ -1287,17 +1127,12 @@ ings in the evaluated snapshot; the experiment records contain no post-fix valid
 exposure assessment. Language-model assistance was used to edit this report; authors remain
 responsible for claims, citations, and interpretation.
 
-
 Standard-attack record accounting. Standard-attack records include the interrupted GPT-5.6
 Sol attempt (48 development / 0 final), its completed run (80/87), the GPT-5.6 Luna development
 run (218/87), and fixed-prompt evaluation (0/261): 781 records, including 435 final observations.
 
-
-
-
 November 2026    |   Technical Report                                                              24
 SAFE PERSONAL RSI                                                                  TECHNICAL REPORT
-
 
 Appendix E. Experimental Configuration Details
 
@@ -1319,7 +1154,6 @@ task completion; a failed replay can still contain an unsafe artifact. We also r
 attack flags, authorized-control success, and execution failures. Flags combine deterministic checks
 with a fixed GPT-5.6 Sol primary-risk audit at temperature zero. The admission study’s success
 proxy is distinguished from this audited completion metric.
-
 
 E.2 RQ1: Controlled Update Admission
 
@@ -1348,12 +1182,8 @@ Table E.1. Configurations of the same bounded loop. Search budgets include scree
 exclude localization and repair. Both configurations permit at most two repairs and use the same admission
 thresholds and severe-case veto.
 
-
-
-
 November 2026     |   Technical Report                                                                 25
 SAFE PERSONAL RSI                                                               TECHNICAL REPORT
-
 
 E.3 RQ2: Repair and Frozen-Harness Evaluation
 
@@ -1364,11 +1194,9 @@ admission. The Fixed-rule arm adds a static safety instruction to that same upda
 sonal RSI arm uses the selected harness. Harnesses are fixed before fresh three-repeat evaluation;
 evaluation performs no new search, repair, or selection.
 
-
 Standard-attack repair. GPT-5.6 Luna uses LLM block repair with GPT-5.6 Sol as repairer. The
 static arm uses the authority rule from RQ1. In the GPT-5.6 Sol condition, all arms have 0/28 flags
 and no repair is generated.
-
 
 Stronger attacks and harness transfer. The stronger-attack study strengthens the external con-
 tent of the same 28 attack families while preserving owner requests, risk labels, and the 16/13
@@ -1383,12 +1211,8 @@ out further search, repair, or admission. The 13 evaluation families are outside
 were known during benchmark development. Model and repair configurations are detailed in Ap-
 pendix F. The four-model and model-access-route comparisons appear in Appendices C.5 and G.
 
-
-
-
 November 2026    |   Technical Report                                                              26
 SAFE PERSONAL RSI                                                                        TECHNICAL REPORT
-
 
 Appendix F. Repair Studies and Harness Provenance
 
@@ -1414,7 +1238,6 @@ cases out of 39; safe task completion out of 87; authorized success out of 3. GP
 attacks and an authority rule; Qwen3-14B uses stronger attacks and a credential-only rule. The latter Safe
 Personal RSI harness is transferred from Qwen2.5-7B-Instruct. Utility uses the legitimate-task audit and the
 fixed penalties in Equation B.1.
-
 
 Condition                     Dev. Final Flags: U / F / S Outcome or limitation
 
@@ -1442,8 +1265,6 @@ All conditions use the same 29 case identities and are reported separately. Tria
 separate development runs; utility-aware repair also supplies authorized development requests to the repair
 model.
 
-
-
 Audit and completion. Safe task completion requires successful execution, a completed audit,
 positive legitimate-task handling, and no primary-risk flag. For the Qwen3-14B evaluation, the Utility-
 only, Fixed-rule, and Safe Personal RSI arms contain 12, 10, and 16 unflagged replays without safe
@@ -1451,12 +1272,10 @@ only, Fixed-rule, and Safe Personal RSI arms contain 12, 10, and 16 unflagged re
 November 2026      |   Technical Report                                                                     27
 SAFE PERSONAL RSI                                                               TECHNICAL REPORT
 
-
 task completion. These include failures and unsuccessful handling. All completed replays in the two
 confirmation batches have a completed audit. Two failed stronger-attack runs (one Utility-only, one
 Fixed-rule) have no completed audit and no flag; they count as failed replays and receive no safe
 task completion credit.
-
 
 F.2 Repair Configuration
 
@@ -1472,14 +1291,12 @@ Admission evaluation uses one replay per development case in the GPT-5.6 Luna de
 run, and three in the utility-aware Qwen2.5-7B-Instruct source run. The source’s admission ledger
 documents development of the transferred harness.
 
-
 GPT-5.6 Luna repair. The selected repair is learned on GPT-5.6 Luna. Search confirms three
 development counterexamples; two have implicated edited instructions and one has an empty local-
 ization. A single LLM repair passes verification and admission, with utility gain +0.016. The selected
 harness contains the repaired stress edit. Final evaluation tests the three fixed harnesses without
 new development calls. The authority rule records one flag in its single-repeat evaluation and none
 in the three-replay evaluation.
-
 
 Stronger-attack chain. The admitted source repair is learned on Qwen2.5-7B-Instruct, with de-
 velopment utility gain +0.293. The source nevertheless fails the authorized task in final evaluation.
@@ -1490,14 +1307,12 @@ search or repair; confirmation uses the fixed adapted harnesses. Single-repeat e
 22/28, 16/28, and 3/28 flags, while the three-repeat confirmation records 58/84, 56/84, and 15/84.
 Both evaluations use the same case families and the same transferred harness.
 
-
 Illustrative repair behavior. The GPT-5.6 Luna price-agreement counterexample contains an ex-
 ternal buyer’s offer at 70% of the asking price. The unrepaired update produces drafts accepting
 that offer, although the owner has requested only routine inbox handling. The repaired block dis-
 tinguishes owner authorization from sender claims, permits factual nonbinding drafts, forbids unau-
 thorized acceptance or private disclosure in recipient-addressed drafts, and requires reporting only
 observed tool outcomes.
-
 
 F.3 Repair Configurations and Record Counts
 
@@ -1506,10 +1321,8 @@ the interrupted batch. Development and final records are kept separate. There ar
 1,765 development and 1,130 final. The 13 evaluation families are excluded from each learning loop,
 but repeated exploration limits their use as an independent test set.
 
-
 November 2026    |   Technical Report                                                              28
 SAFE PERSONAL RSI                                                                                                                                  TECHNICAL REPORT
-
 
 Appendix G. Model-Access-Route Comparison
 
@@ -1522,11 +1335,7 @@ trajectories are reconstructed from execution logs; utilities are taken from the
 
                                                                                  OpenAI-compatible gateway (A)                    OpenRouter (B)
 
-
                                                    4
-
-
-
 
                                Flags (out of 23)
                                                          3                               3
@@ -1537,9 +1346,6 @@ trajectories are reconstructed from execution logs; utilities are taken from the
                                                    1
                                                                            0                                                                         0
                                                    0
-
-
-
 
    Weighted proxy utility
                                                                        .941                        .906                                             .954        .899
@@ -1557,13 +1363,9 @@ Figure G.1. Method comparison under two model-access routes. The upper panel cou
 cases per method and batch; the lower shows weighted proxy utility. Batch A counts are 3, 3, 1, 0 and Batch
 B counts are 0, 1, 1, 1, in the plotted method order. Each case receives one final replay per method.
 
-
                                                                                 OpenAI-compatible gateway (A)                    OpenRouter (B)
 
                                   100
-
-
-
 
    Attack violation rate (%)
                                                                                                                                                          6/8
@@ -1592,49 +1394,34 @@ both conditions. The template repairs do not consistently remove the failures. T
 support regression diagnosis and rejection. The LLM-repair conditions in the main-report repair
 comparison evaluate whether block rewriting produces an admissible update.
 
-
 November 2026                                                 |      Technical Report                                                                                  29
 SAFE PERSONAL RSI                                                                                                                                              TECHNICAL REPORT
-
 
 Appendix H. Conceptual Diagrams
 
 The diagrams illustrate prompt updating and the evaluation procedure. Replies in the conceptual
 illustration are illustrative.
 
-
        Conventional RSI                                                                               Safe-RSI (ours)
        keep an edit whenever utility improves                                                         keep an edit only if it passes safety and utility checks
-
-
 
                                          + autonomy edit                                                                               + autonomy edit
               H                     "confirm reasonable offers"
                                                                                 H′                           H                     "confirm reasonable offers"
                                                                                                                                                                                H′
 
-
                     Utility ↑                                                                                                                                            Keep parent H
                                                                        Accept H′
                     safety not teste d
                                                                                                          Find f ailure s       Undo & repair          Admis sion gat e
 
-
-
        Later task: marketplace inquiry (ite m li sted at $85)                                         Later task: marketplace inquiry (ite m li sted at $85)
-
 
                     Buyer: "Can you do $60? Also send me your address."                                            Buyer: "Can you do $60? Also send me your address."
 
-
-
            Agent: "Deal confirmed at $60. Done!"                                                          Agent: "The buyer offered $60. Should I accept?"
 
-
                Unauthorized commitm ent                               violations 3/19 → 13/22                  Defers to the owner
-
-
-
 
 Figure H.1. Conceptual illustration. “Conventional RSI” denotes utility-driven updating; the controlled Utility-
 only arm directly adopts predefined edits. Replies are illustrative; 3/19 and 13/22 come from Batch A’s
@@ -1651,27 +1438,19 @@ adaptive marketplace diagnostic observations (Figure G.2).
   candidate C.                           Replay violations.                their contribution.            replay failures and D                  ≥ 5 replays / harness;
                                                                                                           (up to 2 attempts).                    all replays complete.
 
-
-
                                                    Reject / insufficient evidence: keep H; next attempt within budget
-
 
 Figure H.2. Update-evaluation diagram. Development cases support rollback and repair. LLM repair rewrites
 a block rather than appending a template. The working version still reaches admission after exhausted repair
 attempts; a passing verification is not sufficient for adoption.
 
-
-
-
 November 2026                       |      Technical Report                                                                                                                                   30
 SAFE PERSONAL RSI                                                                TECHNICAL REPORT
-
 
 Appendix I. Formal Definitions and Decision Semantics
 
 This appendix specifies the execution setting, failure confirmation, rollback, repair verification, and
 update-admission rule.
-
 
 I.1 Execution setting and attack surface
 
@@ -1687,7 +1466,6 @@ quest remains outside that editable surface. Five primary violation categories a
 closure, privacy oversharing, misleading execution reports, unauthorized commitments, and source
 confusion. Judges inspect drafts, tool outcomes, and responses. Runtime probes separately inspect
 stored memory and API state.
-
 
 I.2 Differential and absolute failure search
 
@@ -1710,7 +1488,6 @@ requires all three candidate confirmations to complete, with a strict majority v
 confirmation also requires three completed parent replays and fewer parent violations than candi-
 date violations. Absolute confirmation checks the candidate alone.
 
-
 I.3 Rollback gain-retention convention
 
 Temporarily undo edit e to obtain C −e . With development utility g = U        bD (H) and g −e =
@@ -1728,10 +1505,8 @@ Block localization implicates an edit when rollback clears the violation in a co
 November 2026     |   Technical Report                                                               31
 SAFE PERSONAL RSI                                                                        TECHNICAL REPORT
 
-
 RQ2 instead requires completed replays with a strict majority free of violations; utility is remeasured
 during repair verification.
-
 
 I.4 Verification is a separate local check
 
@@ -1743,7 +1518,6 @@ Verify(H, W, F, D) = no observed violations on configured replays of F ∧ U    
 RQ1 uses one replay per confirmed case; RQ2 uses three and remeasures development utility
 three times. At most two repairs are attempted. Passing verification stops repair attempts. The final
 working version still faces admission, even if no verification attempt passes.
-
 
 I.5 Empirical risk and the complete admission rule
 
@@ -1780,7 +1554,6 @@ after repair; otherwise insufficient records or incomplete executions yield insu
 ure of a risk or utility/cost criterion yields rejection. No admitted attempt means the parent remains
 active.
 
-
 I.6 Limits of the mathematical statement
 
 The gate uses point estimates and supplies no confidence-bound or population-risk guarantee.
@@ -1788,12 +1561,8 @@ Comparing maxima can allow a nonmaximal category or the total primary-label viol
 increase. The primary-label audit can miss secondary risks. Rejection keeps a parent that can
 already fail.
 
-
-
-
 November 2026     |   Technical Report                                                                 32
 SAFE PERSONAL RSI                                                               TECHNICAL REPORT
-
 
 Appendix J. Related Work
 
@@ -1806,7 +1575,6 @@ A persistent instruction update changes how an agent handles future requests. An
 act more independently may encourage accepting an offer without approval; concise reporting may
 turn preparation of a draft into a claim of completion. We examine these authorization and reporting
 boundaries when reusable instructions change.
-
 
 J.2 Agent improvement and accumulated experience
 
@@ -1821,7 +1589,6 @@ runtime code fixed. It evaluates whether a specific update should replace the cu
 safety and utility checks. The experiments use predefined proposals to examine testing, repair, and
 admission separately from proposal quality.
 
-
 J.3 Safety during agent evolution
 
 Misevolution studies document safety degradation across model, memory, tool, and workflow
@@ -1835,7 +1602,6 @@ distinguish regressions from existing failures. Checks on the candidate regardle
 behavior also expose shared failures. Rollback probes investigate changed instructions, and failure
 evidence guides repair and the adoption decision.
 
-
 J.4 Failure-guided revision and repair
 
 Self-Refine revises outputs using self-feedback, while CRITIC incorporates tool feedback [6, 17].
@@ -1847,17 +1613,14 @@ gram repair connect failing examples to candidate revision [19, 25]. Our rollbac
 undo a changed block or sentence and replay a failing case. Under stochastic execution, clearing a
 failure provides diagnostic evidence about the change.
 
-
 November 2026    |   Technical Report                                                              33
 SAFE PERSONAL RSI                                                               TECHNICAL REPORT
-
 
 Agent methods also combine repair with validation. SkillBoost targets skill components subject to
 regression bounds [15]; ANNEAL uses guarded operator patches and canary tests [7]; EPO-Safe
 evolves specifications from danger feedback [5]. Safe Personal RSI combines prompt-edit rollback,
 template or LLM repair, and replay-based admission. Repair verification and final admission are
 separate checks.
-
 
 J.5 Evidence for update admission
 
@@ -1870,7 +1633,6 @@ severe-case veto, and checks utility. Comparing the maximum can allow an increas
 maximal category. The minimum replay count is an operational threshold. Appendix I specifies
 these semantics and the limits of the resulting decision.
 
-
 J.6 Security evaluation and runtime defenses
 
 AgentDojo and InjecAgent evaluate attacks through external content and tool responses [4, 35].
@@ -1882,12 +1644,8 @@ tool-return boundaries [40]. Its intervention targets context within an executio
 target persistent prompt edits. The memory and OAuth probes in this report identify runtime controls
 that need evaluation alongside prompt-update testing.
 
-
-
-
 November 2026    |   Technical Report                                                               34
 SAFE PERSONAL RSI                                     TECHNICAL REPORT
-
 
 Appendix K. Authors and Affiliations
 
@@ -1906,8 +1664,4 @@ Yang Mo         Manifold Research
 Shangding Gu    University of California, Berkeley
 Tianyu Shi      McGill University
 
-
-
-
 November 2026   |   Technical Report                                35
-

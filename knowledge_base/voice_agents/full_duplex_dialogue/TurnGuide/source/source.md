@@ -128,7 +128,6 @@ This code release builds on [GLM-4-Voice](https://github.com/THUDM/GLM-4-Voice).
 }
 ```
 
-
 ## Top-level layout
 
 - .gitattributes (~9 lines)
@@ -145,4 +144,3 @@ This code release builds on [GLM-4-Voice](https://github.com/THUDM/GLM-4-Voice).
 - third_party/ (dir, 107 files, ~7541 lines)
 - turnguide_inference.py (~453 lines)
 - turnguide_inference_reproducible.py (~434 lines)
-

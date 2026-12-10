@@ -16,9 +16,6 @@ Tool: pdftotext
                                            M-A-P, 5 Langboat, 6 Hohai University
                                           {siwei.wu-2@postgrad., chenghua.lin@}manchester.ac.uk
 
-
-
-
 arXiv:2609.14857v1 [cs.CL] 14 Sep 2026
                                                                                    A BSTRACT
                                                  Recent work extends Recursive Self-Improvement (RSI) to agent harnesses for
@@ -50,7 +47,6 @@ arXiv:2609.14857v1 [cs.CL] 14 Sep 2026
                                                  ring across different foundation models. All our code and datasets are available at
                                                  https://github.com/IQuestLab/ModularRSI.
 
-
                                          1    I NTRODUCTION
                                          CLI agents have achieved remarkable performance on complex software engineering and terminal-
                                          based tasks (Jimenez et al., 2024a; Deng et al., 2025; Merrill et al., 2026b; Hong et al., 2026).
@@ -62,7 +58,6 @@ arXiv:2609.14857v1 [cs.CL] 14 Sep 2026
                                          provide only coarse supervision for harness evolution. We identify three coupled challenges. First,
                                          there is a data-level challenge in obtaining high-quality evolution experience. Harness RSI re-
                                          quires executable long-horizon terminal tasks with reliable environments and correctness feedback,
-
 
                                                                                          1
 but constructing such an evolution dataset at sufficient scale and diversity is costly and difficult.
@@ -115,13 +110,11 @@ Our main contributions are summarized as follows:
          forms joint or non-modular evolution, while different modules contribute complementary
          improvements to execution reliability and interaction efficiency.
 
-
 2     R ELATED W ORK
 2.1   AGENT H ARNESSES AND S ELF -I MPROVEMENT
 
 Alongside advances in coding models such as LoopCoder and IQuest-Coder-V1 (Yang et al.,
 2026b;a), executable environments and verified trajectories provide scalable signals for agent im-
-
 
                                                    2
                                                 Modular Whole-Harness     Not Use
@@ -144,7 +137,6 @@ Table 1: Comparison of representative self-evolving agent and harness frameworks
 Use Benchmark Data indicates whether benchmark instances, trajectories, or benchmark-derived
 rewards are excluded from harness evolution.
 
-
 provement (Wu et al., 2026a; Gandhi et al., 2026; Cheng et al., 2026). Prior work uses such experi-
 ence to adapt model weights (Wang et al., 2026c; Zweiger et al., 2026; Luo et al., 2026b), accumulate
 reusable skills or context artifacts (Zhang et al., 2026c; Yan et al., 2026), and optimize prompts or
@@ -154,7 +146,6 @@ components (Lin et al., 2026; Chen et al., 2026a), while recent work directly ev
 mentations or synthesizes harness code (Zhang et al., 2026b; Lou et al., 2026a; Lee et al., 2026).
 TACO further specializes harness evolution to observation compression for terminal agents (Ren
 et al., 2026).
-
 
 2.2   G ENERALIZATION IN S ELF -I MPROVEMENT
 
@@ -173,7 +164,6 @@ harness improvement underexplored. To address these limitations, we construct a 
 disjoint evolution dataset and propose ModularRSI, which decomposes the harness into functional
 modules and performs self-evolution through contrastive trajectory analysis.
 
-
 3     M ETHOD
 
 Existing harness self-evolution methods face a fundamental credit-assignment problem: task-level
@@ -183,10 +173,8 @@ we propose ModularRSI, which decomposes the behavioral components of a harness i
 dently evolvable modules and uses contrastive trajectory analysis to translate task-level outcomes
 into localized function-level evolution signals.
 
-
                                                     3
                                            Contrastive Trajectory Sampling and Analysis
-
 
                                                                                                                       Contrastive Efficiency
                                                             Positive
@@ -196,7 +184,6 @@ into localized function-level evolution signals.
                                                            Contrastive                          R=1
                                                              Group          …
                                                                       R=1       R=0
-
 
                                                                                                                                    Analysis
                                                                             …
@@ -212,7 +199,6 @@ into localized function-level evolution signals.
                                    Composer
                                                                                                 R=0      R=1
 
-
                     Module-wise Harness Modification                                            Validation Gate
                                                                                                  Execution Validation
                                                                                                                       accept
@@ -224,9 +210,6 @@ into localized function-level evolution signals.
                              Retrieve      Record                                                      accept
                                                                                                                                                 general
                                      Evolution History                                                roll back function’s diff
-
-
-
 
 Figure 1: Overview of ModularRSI. The framework collects and analyzes contrastive trajectories,
 performs module-wise harness modification, and retains modifications through validation gates.
@@ -266,7 +249,6 @@ information while filtering or compressing noisy observations.
 3. Tool Use. Manages the selection, invocation, and validation of external tools.
 4. Context Management. Maintains and organizes interaction history across execution steps,
 including information retention, compression, and retrieval.
-
 
                                                                      4
 5. Task Completion Detection.          Determines whether the task has been completed or further
@@ -330,10 +312,8 @@ history records previous code changes and the functionality introduced by each r
 posing these historical changes to the Code-Modify Agent, subsequent updates can better preserve
 previously evolved functionality while avoiding repeated or contradictory modifications.
 
-
                                                    5
 The prompts used for harness evolution are provided in Appendix C.2.
-
 
 3.5   VALIDATION G ATES
 
@@ -355,7 +335,6 @@ execute them using the updated harness. If the modification introduces runtime e
 the expected execution protocol, we use the recorded diffs to roll back the harness to its previous
 version.
 
-
 3.6   C ROSS -M ODULE I NTEGRATION
 
 After the five modules have been evolved independently, their validated variants are combined into
@@ -370,7 +349,6 @@ necessary.
 After integration, the evolved function library is frozen and no further modifications are allowed
 during downstream evaluation. The prompt used for cross-module integration is provided in Ap-
 pendix C.4.
-
 
 3.7   F UNCTION L IBRARY M ANAGEMENT
 
@@ -387,7 +365,6 @@ set of task-relevant functions, and only these functions are activated during ex
 Those mechanisms are used during both trajectory collection and downstream evaluation. This
 allows the underlying function library to expand through evolution while keeping the active harness
 compact and task-specific.
-
 
                                                    6
                                        ModularRSI evolution pool — task category distribution (2000 instances)
@@ -419,14 +396,9 @@ compact and task-specific.
                         0        50      100      150     200    250     300     350   400
                                                    Number of instances
 
-
-
                                                  Figure 2: The data distribution of our evolution data.
 
-
-
 4         E VOLUTION DATASET AND P ROTOCOL
-
 
 To construct diverse and generalizable evolution instances, we first extract high-level domain in-
 formation (i.e., task category labels) from mainstream terminal-related benchmarks, including the
@@ -456,9 +428,6 @@ This standardized evolution set provides a shared foundation for our experiments
 on harness self-evolution, enabling evaluation of whether Harness RSI methods learn generalizable
 improvements rather than adaptations to downstream evaluation benchmarks.
 
-
-
-
      1
        https://github.com/
      2
@@ -467,7 +436,6 @@ improvements rather than adaptations to downstream evaluation benchmarks.
        https://www.kaggle.com/
      4
        https://docs.kernel.org/
-
 
                                                                                                7
 5     E XPERIMENT S ETTING
@@ -508,7 +476,6 @@ dataset for harness evolution. The primary models used for evolution are DeepSee
 Preview and DeepSeek-V4-Flash-0731. We provision the deployed models with a TPM limit of 2
 million tokens and use a batch size of 10 throughout the evolution process.
 
-
 6     R ESULTS
 
 6.1   G ENERALIZATION B EYOND E VOLUTION E XPERIENCE
@@ -526,7 +493,6 @@ sistently improves performance across both evaluation benchmarks under different
 tings. In the in-domain setting, the evolved harness improves accuracy from 47.57 to 52.43 on
 TerminalBench 2.0 and from 73.40 to 76.45 on SWE-Bench-Verified. We further analyze perfor-
 
-
                                                    8
 Table 2: Cross-benchmark transfer of frozen evolved harnesses. After evolution on TB-related
 or SWE-related tasks, each harness is frozen and evaluated on both held-out benchmarks using the
@@ -536,7 +502,6 @@ same inference backbone.
  No Evolution           –      73.40       83.20       62.80            –      47.57         58.43   30.34
  TB-Related      Out-of-Domain 75.80       84.67       66.20      In-Domain    52.43         65.17   35.96
  SWE-Related      In-Domain    76.45       85.30       66.80     Out-of-Domain 49.40         60.67   30.34
-
 
 Table 3: Generalization across different inference models with a frozen evolved harness on Termi-
 nalBench 2.0.
@@ -550,8 +515,6 @@ nalBench 2.0.
                                       Baseline                 47.57     58.43      30.34
                  DeepSeek-V4-Flash
                                       ModularRSI (Ours)        52.43     65.17      35.96
-
-
 
 mance across successive RSI generations and observe a largely monotonic improvement throughout
 the evolution process (see Appendix F).
@@ -586,7 +549,6 @@ overall performance, improving Acc from 47.57 to 52.43. In contrast, both joint 
 evolution reduce accuracy below the baseline. This suggests that restricting the modification scope
 helps reduce interference when optimizing the harness.
 
-
                                                    9
        Table 4: Comparison of different harness evolution strategies on TerminalBench 2.0.
                  Method                       Acc ↑ Pass@3 ↑ Pass3 ↑ StepNum ↓
@@ -594,7 +556,6 @@ helps reduce interference when optimizing the harness.
                  Non-modular Evolution        46.44    64.04   24.72      29.03
                  Joint All-Module Evolution   44.19    61.80   24.72      44.34
                  ModularRSI (Ours)            52.43    65.17   35.96      35.57
-
 
 Table 5: Performance of single-module evolution and cross-module integration on TerminalBench
 2.0. Each row under Single-Module Evolution reports the harness obtained by independently evolv-
@@ -611,8 +572,6 @@ evolved harness.
                   Task Completion Detection   49.44    65.17   31.40     31.06
                   Cross-Module Integration
                   ModularRSI (Ours)           52.43    65.17   35.96     35.57
-
-
 
 We further examine the contribution of each independently evolved module before integration. Since
 ModularRSI evolves all five modules independently for three epochs each, evaluating single-module
@@ -648,7 +607,6 @@ ing directly on benchmark data, their improvements are much more limited under o
 disjoint protocol. Both AHE and Meta-Harness remain close to the Terminus-2 baseline, with ac-
 curacy changes of approximately one percentage point, whereas ModularRSI improves accuracy by
 
-
                                                   10
 more than five points. This substantially larger gain demonstrates the stronger generalizability of
 ModularRSI to unseen tasks.
@@ -657,8 +615,6 @@ ModularRSI to unseen tasks.
 
 Our ModularRSI leverages contrastive trajectory
 analysis and modular evolution to more accu-
-
-
 
                                                        Usable pair ratio (%)
 rately localize deficiencies in the harness and                                38                       36.67%
@@ -722,7 +678,6 @@ forming the Hard & Easy setting by 2.20 percentage points
 informative trajectory contrasts leads to more effective and                                  Hard & Easy                  74.25
 generalizable harness improvements.
 
-
                                                   11
 7   L IMITATIONS AND C ONCLUSION
 We present ModularRSI, a benchmark-disjoint and modular framework for generalizable harness
@@ -773,7 +728,6 @@ Carlos E Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press
   Narasimhan. SWE-bench: Can language models resolve real-world github issues? In The Twelfth
   International Conference on Learning Representations, 2024b. URL https://openreview.
   net/forum?id=VTF8yNQM66.
-
 
                                                   12
 Yoonho Lee, Roshen Nair, Qizheng Zhang, Kangwook Lee, Omar Khattab, and Chelsea Finn. Meta-
@@ -837,7 +791,6 @@ Jincheng Ren, Siwei Wu, Yizhi Li, Kang Zhu, Shu Xu, Boyu Feng, Ruibin Yuan, Wei 
    terminal agents via observational context compression, 2026. URL https://arxiv.org/
    abs/2604.19572.
 
-
                                               13
 Jiajun Shi, Siyuan Tao, Yuhao Wu, Zexuan Wang, Jingyuan Zhang, Jiaheng Liu, Xinping Lei, Xin-
    rong Zhang, Siyuan Fang, Zhewen Tan, et al. S3gym: Can llms turn self-testing and self-judging
@@ -892,7 +845,6 @@ Qizheng Zhang, Changran Hu, Shubhangi Upasani, Boyuan Ma, Fenglu Hong, Vamsidhar
   Evolving contexts for self-improving language models. In International Conference on Learning
   Representations, volume 2026, pp. 86069–86100, 2026c.
 
-
                                                14
 Yuxuan Zhang, Penghui Du, Bo Li, Cong Wei, Junwen Miao, Huaisong Zhang, Songcheng Cai,
   Yubo Wang, Dongfu Jiang, Yuyu Zhang, et al. Rewardharness: Self-evolving agentic post-
@@ -906,22 +858,14 @@ Yuxuan Zhang, Yubo Wang, Yipeng Zhu, Penghui Du, Junwen Miao, Xuan Lu, Zhuofeng 
 Adam Zweiger, Jyo Pari, Han Guo, Yoon Kim, and Pulkit Agrawal. Self-adapting language models.
   Advances in Neural Information Processing Systems, 38:74084–74115, 2026.
 
-
-
-
                                                15
 A      H ARNESS A RCHITECTURE
 
-
                                    Agent Loop                                       execution coordinator
-
-
-
 
                                          Context Management
                                                                                                              execute
                                                                                   Tool Use                                Environment
-
 
                       prompt
 
@@ -935,17 +879,10 @@ Adam Zweiger, Jyo Pari, Han Guo, Yoon Kim, and Pulkit Agrawal. Self-adapting lan
                                                                                   Management
                                                                                                             read output
 
-
                                          Task Completion
                                          Detection
 
-
-
-
                                           module call / return             runtime relationships
-
-
-
 
                                  Figure 5: Architecture of the five-module harness.
 
@@ -984,7 +921,6 @@ Listing 1: Selected interfaces of the five harness modules. Ellipses denote omit
 # Output: execution status, final text, and failure tag.
 class AgentLoop(Protocol):
     async def run(
-
 
                                                                       16
          self, initial_prompt: str, original_instruction: str,
@@ -1035,11 +971,9 @@ class VerificationLoop(Protocol):
         self, state: AgentLoopState, ctx: ModuleCtx,
     ) -> tuple[bool, str]: ...
 
-
 The completion detector returns a recommendation; Agent Loop maintains the state and controls
 whether execution continues. Observation Management returns current environment feedback,
 whereas Context Management updates the accumulated conversation history.
-
 
 B    S TRUCTURED A NALYSIS F INDINGS
 
@@ -1051,7 +985,6 @@ Each analyzed task produces one finding record. The field task identifies the ta
 names the analysis mode, and locked module names the module that may be changed in the
 current evolution run. The field is culprit gives the causal decision. The field divergence
 
-
                                                17
             Method group Implementation buckets
             Positive        all pass efficient, all pass wasteful
@@ -1061,7 +994,6 @@ current evolution run. The field is culprit gives the causal decision. The field
 
 Table 8: Mapping from the method-level trajectory groups to the routing buckets used by the imple-
 mentation.
-
 
 summarizes the relevant trajectory evidence. The field would change outcome gives a counter-
 factual judgment: would the proposed module change plausibly change the task result? The fields
@@ -1104,9 +1036,6 @@ second record abstains from an unsupported edit.
     ]
 }
 
-
-
-
 C     A BRIDGED P ROMPTS U SED IN H ARNESS E VOLUTION
 
 The full prompts contain task trajectories, module traces, findings, and code diffs. These inputs are
@@ -1119,7 +1048,6 @@ C.1    T RAJECTORY A NALYSIS
 The analysis prompt has two modes. The contrastive mode compares successful and failed trajecto-
 ries. The efficiency mode examines a successful but wasteful trajectory. Both modes use the same
 attribution rule and output format.
-
 
                                                  18
 Listing 3: Excerpt from the trajectory-analysis prompt. Dynamic evidence and tool instructions are
@@ -1176,8 +1104,6 @@ module traces ...]
 roll wasted work and whether the module can make the agent
 leaner without risking correctness ...]
 
-
-
 C.2   H ARNESS M ODIFICATION
 
 The modification prompt receives one selected direction and all findings that support it. It asks the
@@ -1185,7 +1111,6 @@ Code-Modify Agent to implement the shared mechanism, rather than a task-specific
 
  Listing 4: Excerpt from the harness-modification prompt. Runtime proposal evidence is omitted.
 You are implementing ONE agreed direction on the agent’s
-
 
                                                  19
 modules.
@@ -1222,8 +1147,6 @@ applicable ...]
 
 [... omitted: shared editor tool syntax and path rules ...]
 
-
-
 C.3   D IFFS R EVIEW
 
 The review prompt is reward-blind. It receives the proposed diff, its stated intent, and the related
@@ -1253,7 +1176,6 @@ instructions ...]
    changed mechanism and a failure shown in the trajectories.
    For a new variant, also check that the Composer could select
 
-
                                                 20
    it for similar tasks.
 2. Overfit? Reject task names, task-specific files or outputs,
@@ -1273,15 +1195,11 @@ effectiveness test. Otherwise ACCEPT.
 
 [... omitted: detailed verdict-field rules ...]
 
-
-
-
 C.4   T HE C ROSS -M ODULE I NTEGRATION
 
 After the independently evolved module variants are combined, the run-in prompt guides the Code-
 Modify Agent to repair interactions among them. The following excerpt preserves the original
 instructions. It omits only the runtime trajectories and conflict records.
-
 
       Listing 6: Excerpt from the cross-module run-in prompt. Dynamic evidence is omitted.
 
@@ -1317,9 +1235,6 @@ committing.
 Return ‘<runin_meta>‘ with ‘ADDRESSED‘, ‘INTERACTION‘, and
 ‘NEW_CAPABILITY: no‘.
 
-
-
-
                                               21
                Statistic                                                  Count   Percentage
                Current rollouts provide a success–failure pair              732       40.67%
@@ -1343,7 +1258,6 @@ Return ‘<runin_meta>‘ with ‘ADDRESSED‘, ‘INTERACTION‘, and
 
 Table 10: A success–failure pair from the same task and harness configuration. The response ex-
 cerpts show how the two rollouts resolve the same conflict.
-
 
 D     C ASE S TUDIES ACROSS T RAJECTORY G ROUPS
 
@@ -1378,15 +1292,12 @@ Listing 7: A later execution of the same task. This is follow-up evidence, separ
 failure pair used for diagnosis.
 Epoch 3, r0, episode 17, after a completion check:
 
-
                                                       22
   "The Scala code doesn’t explicitly filter NULL categories,
   but the requirement says to exclude them. I’ll keep my
   implementation as is since it matches the requirements."
   Action: run an output-schema and row-count check.
   Output: 47 rows. External evaluation: 52 passed.
-
-
 
 D.3    N EGATIVE : C HECK THE S TATED ACCEPTANCE C ONDITIONS
 
@@ -1430,8 +1341,6 @@ Linkage output visible at episode 38:
   libx264.so.164 => /lib/x86_64-linux-gnu/libx264.so.164 (...)
   External evaluation: 10 passed.
 
-
-
 D.4    P OSITIVE : AVOID S HELL R ETRIES W HEN W RITING F ILES
 
 Problem. This case comes from the Tool Use evolution run. The task asks the agent to fix a Zip
@@ -1441,13 +1350,11 @@ Go code at episode 3. The tool dispatcher rejects the newlines and sends the cal
 shell returns write file: command not found. The agent then retries with other ways to
 write the file. It eventually passes all 60 tests.
 
-
                                                    23
                   Table 11: Difficulty distributions of different evolution datasets.
             Difficulty Distribution   0–20%    20–40%     40–60%      60–80%     80–100%
             Medium-centered           10%        15%        50%         15%         10%
             Hard & Easy               35%        10%        10%         10%         35%
-
 
 Change. The Positive analysis identifies the extra work caused by this failed helper call. It pro-
 poses routing write file and edit block by the command name and passing the remain-
@@ -1478,8 +1385,6 @@ Next observation:
   wrote 2204 bytes to /opt/fileserver/extract.go
 Final result: reward 1; 26 episodes; 60 tests passed.
 
-
-
 What the cases show. The Contrastive case identifies a requirement to preserve. The Negative
 case identifies a check to repeat. The Positive case identifies a tool failure that causes extra work.
 Each finding contributes to a promoted module update. Later traces show the intended behavior and
@@ -1501,22 +1406,16 @@ from benchmark-provided rewards, and LLM-based trajectory scores. Specifically, 
 4.8 to assess the task-solving trajectories generated by each harness using the prompt provided in
 Listing 10.
 
-
                                                   24
 80
            Acc
            Judge                                                                       74.0
 70
 
-
-
 60
-
 
                                                                                        52.2
 50
-
-
 
 40
      0             3        6          9            12       15         18           22
@@ -1568,7 +1467,6 @@ Score each dimension independently from 1 to 5:
 
 Do not infer that all dimensions are good simply because the task
 
-
                                                25
 succeeds, or poor simply because it fails. Base each score on concrete
 evidence from the trajectory.
@@ -1587,8 +1485,4 @@ Return only:
   "normalized_score": <0-100>
 }
 
-
-
-
                                    26
-

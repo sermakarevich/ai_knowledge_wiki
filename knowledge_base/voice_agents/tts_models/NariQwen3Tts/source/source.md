@@ -163,7 +163,6 @@ high-performance multimodal and speech serving:
 - [VoxServe](https://github.com/vox-serve/vox-serve)
 - [M*](https://github.com/mstar-project/mstar)
 
-
 ## pyproject.toml
 
 ```
@@ -262,4 +261,3 @@ required-version = "==0.12.2"
 - src/ (dir, 76 files, ~17861 lines)
 - tests/ (dir, 88 files, ~16539 lines)
 - uv.lock (~1895 lines)
-

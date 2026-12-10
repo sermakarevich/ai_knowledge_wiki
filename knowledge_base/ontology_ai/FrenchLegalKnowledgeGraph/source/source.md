@@ -15,7 +15,6 @@ and Pierre Monnin1
 2
     Berger-Levrault, Labège, France
 
-
                Abstract
                Maintenance regulations are complex legal texts that are difficult to exploit when addressing a specific case
                and challenging to integrate into operational systems. This paper presents a two-stage LLM-assisted workflow
@@ -32,9 +31,6 @@ and Pierre Monnin1
 
                 Keywords
                 knowledge graph construction, ontology engineering, language models, legal texts, maintenance regulation
-
-
-
 
 1. Introduction
 Regulatory compliance in industrial maintenance requires the interpretation of complex and evolving
@@ -130,13 +126,11 @@ Comparison of the constructed SemLegM ontology variants.
                                   # Maintenance-specific properties            75        44
                                   # Maintenance-specific signatures           105        59
 
-
    Qualitatively, OpenaAI tends to induce more fine-grained and expressive predicates, including rela-
 tions for purpose, sequencing, and interaction (e.g., aimsToAction, precededBy, transmittedTo).
 Mistral tends to produce a more conservative vocabulary oriented toward normative and compliance
 relations (e.g., hasModality, verifiedBy, performedUnderCondition). We keep the variants
 separate to compare how different ontologies affect downstream Knowledge Graph construction.
-
 
 3. Automatic Construction of a French Legal Knowledge Graph
 The constructed ontology variants are used for guiding closed large-scale triple extraction over the full
@@ -164,7 +158,6 @@ Statistics of the knowledge graph variants with (F) or without (NF) fusion.
                     # Signatures                         4,694        1,636             4,374        3,398
                     # rdf:Statement instances           75,870       75,870            51,657       51,657
                     # Annotations                      119,063       39,055            83,879       70,930
-
 
   Table 2 summarizes the size and variability of the generated graphs. The fusion clearly preserves the
 extracted relation statements while substantially reducing duplicated entities, predicates, signatures,
@@ -199,8 +192,6 @@ Evaluation of legal relation statements with (F) or without (NF) fusion.
                              𝑅sig           49.86%      72.61%        56.94%       61.03%
                              𝑅prop          82.51%      96.42%        81.52%       85.11%
 
-
-
 Qualitative Analysis We further inspect fused graphs by checking inconsistent relation signatures
 whose predicate suggests an expected target class (e.g., hasTime should point to Time). Mistral fusion
 yields 39 inconsistent signatures, while OpenAI fusion yields 52. Most true errors come from entity
@@ -213,7 +204,6 @@ predicates may improve compactness, but can hide distinctions that are critical 
 where legal obligations, prohibitions, responsibilities, and conditions may imply operational risks.
 Competency-question tests, implemented as SPARQL queries, additionally confirm that the graph can
 retrieve actor roles and legal justifications for maintenance actions.
-
 
 5. Conclusion and Future Work
 We presented an LLM-assisted pipeline for constructing an ontology-grounded French legal knowledge
@@ -236,12 +226,10 @@ reference number ANR-23-IACL-0001, and through the France 2030 investment plan m
 National Research Agency (ANR), as part of the Initiative of Excellence Université Côte d’Azur under
 reference number ANR- 15-IDEX-01.
 
-
 Declaration on Generative AI
 During the preparation of this paper the authors used GPT-5.3 and Codex-5.5 for grammar and spelling
 check, paraphrase and reword, and formatting assistance. After using this tool, the authors reviewed
 and edited the content as needed and takes full responsibility for the publication’s content.
-
 
 References
  [1] D. Premasiri, T. Ranasinghe, R. Mitkov, M. El-Haj, I. Frommholz, Survey on legal information
@@ -277,4 +265,3 @@ References
 [10] Y. Lairgi, L. Moncla, K. Benabdeslem, R. Cazabet, P. Cléau, ATOM: Adaptive and optimized dynamic
      temporal knowledge graph construction using LLMs, 2025. URL: http://arxiv.org/abs/2510.22590.
      doi:10.48550/arXiv.2510.22590.
-

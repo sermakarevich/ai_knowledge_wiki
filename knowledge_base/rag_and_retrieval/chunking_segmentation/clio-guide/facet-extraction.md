@@ -137,7 +137,6 @@ import numpy as np
 
 embed_model = SentenceTransformer("all-mpnet-base-v2")
 
-
 def build_canonical_taxonomy(
     raw_values: list[str],
     max_categories: int = 30,
@@ -203,7 +202,6 @@ def build_canonical_taxonomy(
         print(f"  {name}: {count} ({count/len(raw_values)*100:.1f}%)")
     
     return raw_to_canonical
-
 
 # Build taxonomy for each facet independently
 doc_type_taxonomy = build_canonical_taxonomy(
@@ -281,7 +279,6 @@ Respond in this exact format, one value per line:
 <domain>[pick exactly one from the list above]</domain>
 <formality>[formal | semi-formal | informal]</formality>
 <complexity>[1 | 2 | 3 | 4 | 5]</complexity>"""
-
 
 ENFORCEMENT_PROMPT = build_enforcement_prompt(
     doc_type_categories=list(set(doc_type_taxonomy.values())),

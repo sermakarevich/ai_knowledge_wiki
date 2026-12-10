@@ -79,4 +79,3 @@ review_count: 0
 ### Q18. Evaluation: a team wants to cite Raven-Research's BrowseComp score as proof it beats other systems. Based on the grading and cost appendix, what would you recommend?
 > [!tip]- Answer
 > Treat it as suggestive, not conclusive. The comparison is observational (different turn and time limits, context policies), each system answered once, the questions were used during development, benchmark copies were not blocked, and cost bases differ across systems. LLM-judge regrading moved accuracy about 1.3 points, so small gaps are fragile. See [[wiki/17-grading-tokens-and-cost-an-llm|Grading caveats]].
-

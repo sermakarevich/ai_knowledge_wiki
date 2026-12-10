@@ -11,14 +11,10 @@ Tool: pdftotext
                                                                                       R&D Team, Recho Inc., Tokyo, Japan
                                                                      {g.yang, m.huzaifah, y.pan, j.sakurai, n.haku}@recho-ai.com
 
-
                                               Abstract—Voice activity detection (VAD) fronts most voice-          a foreground speaker would seem to need much longer-range
                                            agent pipelines, yet production detectors treat all human speech,      modeling. In this paper, we test this directly: is the inability
                                            background talkers included, as valid activity; in crowded             to separate foreground from background speech caused by the
                                            settings this floods recognition, stalls turn-taking, and triggers
-
-
-
 
 arXiv:2609.19856v1 [eess.AS] 17 Sep 2026
                                            false barge-in. We formalize Foreground VAD (FVAD): a frame-           limited context of recurrent architectures, or by training data
@@ -217,9 +213,6 @@ distinct ways an FVAD model can fail, either by missing the                     
                                                                                                                                                                       LSTM-FVAD (IA)
 target, or firing on a competitor.                                                                                                                                    Mamba VAD (libriVAD)
 
-
-
-
                                                                      BG-FAR ( rejects background)
                                                                                                     0.8                                                               LSTM VAD (libriVAD)
    Foreground F1 measures how well the model tracks the                                                                                                               Silero v6
@@ -238,9 +231,6 @@ hence F1.                                                                       
    Background False-Alarm Rate (BG-FAR) isolates the                                                         Distractor
                                                                                                                Music
 behavior that defines the task, that is, firing on a competing                                                 Babble
-
-
-
 
                                                                      BG-FAR ( rejects background)
                                                                                                     0.8        Telephone
@@ -309,9 +299,6 @@ MarbleNet [18]      0.994 / 0.947 0.962 / 0.966 0.920 / 0.912   0.973 / 0.616   
 Silero-v5 [1]       0.992 / 0.926 0.947 / 0.946 0.925 / 0.903   0.966 / 0.728   0.979 / 0.952    0.846 / 0.809 0.909 / 0.905      0.943 / 0.922    0.963 / 0.932    0.971 / 0.941     0.975 / 0.949
 Silero-v6 [1]       0.992 / 0.947 0.952 / 0.952 0.957 / 0.939   0.966 / 0.862   0.981 / 0.960    0.846 / 0.831 0.918 / 0.914      0.946 / 0.930    0.963 / 0.937    0.972 / 0.944     0.976 / 0.953
 Mamba-FVAD (IA)     0.986 / 0.910 0.933 / 0.929 0.910 / 0.890   0.982 / 0.884   0.979 / 0.960    0.830 / 0.712 0.916 / 0.884      0.958 / 0.933    0.970 / 0.947    0.974 / 0.953     0.976 / 0.956
-
-
-
 
 interference-aware training, not architectural inductive bias.                                  Section IV-A: it leads on the real-world in-house benchmark,
                                                                                                 leads from 5 dB SNR upward on LibriVAD-concat, and stays
@@ -529,10 +516,8 @@ Mamba-FVAD’s frame-level predictions on the input wave-
 
   return n/d;
 
-
             G ENERATIVE AI U SE D ISCLOSURE
    Generative AI tools (ChatGPT, Claude) were used for
 grammar checking and polishing the English writing of this
 manuscript. All technical content, experimental design, and
 scientific conclusions were produced entirely by the authors.
-

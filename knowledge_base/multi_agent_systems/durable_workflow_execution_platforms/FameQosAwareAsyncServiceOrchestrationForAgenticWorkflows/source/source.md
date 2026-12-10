@@ -17,13 +17,9 @@ Topic: multi_agent_systems
                                                               2
                                                                 IBM Research Lab, Bangalore, India
 
-
-
-
 arXiv:2601.14735v3 [cs.DC] 10 Aug 2026
                                              haseebabdul1@iisc.ac.in, vaibhavjha@iisc.ac.in
                                                  varadk@iisc.ac.in, simmhan@iisc.ac.in
-
 
                                                                                Abstract
 
@@ -50,9 +46,6 @@ arXiv:2601.14735v3 [cs.DC] 10 Aug 2026
                                           Durable Functions at the agent level and 2.67–8.23× cheaper at the orchestrator
                                           level.
 
-
-
-
                                                                                     1
                                                                         LLMs
 
@@ -71,10 +64,8 @@ arXiv:2601.14735v3 [cs.DC] 10 Aug 2026
                                          Task Not Completed. Replan
                                  Task Completed. Return Task Response.
 
-
 Figure 1: Agentic workflow using the ReAct pattern. The agent uses memory and LLM
 reasoning to select MCP tools, observes tool outputs, and iterates until task completion.
-
 
 1    Introduction
 Agentic workflows built on Large Language Models (LLMs) combine reasoning, plan-
@@ -194,12 +185,9 @@ Agentic services often see bursty request arrivals across users and tenants. Fig
 compares FAME with EC2 VM-based and AWS AgentCore managed agentic runtimes,
 for a representative Research Paper Summarization workflow using ReAct. The workload
 
-
                                             4
                                                           Total Cost     Infra Cost   LLM Cost
                                800                                                                                   200
-
-
 
                E2E Times (secs.)                                                                                      Total cost (¢)
                                600                                                                                   150
@@ -232,7 +220,6 @@ Figure 2: Cost–time trade-offs motivating FaaS for agentic workflows. FAME and
 keep infra cost low during long tool waits; SFN times out on 3/10 coder iterations
 (DNF).
 
-
 issues bursts of 8, 24, and 48 requests/s, followed by 180 s idle periods, repeated five
 times.
     FAME lowers platform cost by 8–12× relative to different VM sizes and 43–106×
@@ -252,7 +239,6 @@ runtime.
    Fig. 2b shows this for the Tabular-2022 MLZero workload. VM and AC runtimes
 complete the run, but retain billable resources while the sandbox executes, leading to
 
-
                                                                            5
 35–81× higher cost than FAME. A synchronous AWS Step Function deployment is
 cheaper than always-on runtimes, but it blocks inside the constituent Lambda function
@@ -263,7 +249,6 @@ callbacks, avoiding both idle billing and function timeouts.
 turn state and MCP service I/O reduction to control prompt cost and latency, while
 long-running External MCP services need timeout-safe async invocation across both the
 agent-service and orchestrator-agent bridges.
-
 
 3     FAME Architecture
 FaaS Agentic Workflow Middleware for MCP and Async Execution (FAME) is our
@@ -296,8 +281,6 @@ for long-running ones [31, 14, 20]. This separation avoids hosting the complete 
 workflow as a monolithic service, while allowing the tool runtime to pick the layer best
 suited for its execution needs.
 
-
-
                                             6
                                                                                                              Restore Previous Turn's
                                               Orchestrators                                                  Agent Memory
@@ -320,7 +303,6 @@ suited for its execution needs.
              "invoc_id":uuid,
               "user_prompt":"This
               ..."}
-
 
                         #4 : S3 List+Read from FO'            ASYNC                                Fmcp
                                                                                                                       Emcp
@@ -357,9 +339,6 @@ suited for its execution needs.
                                                                                                            Persisting this Turn's
                                                                                                            Agent Memory
 
-
-
-
 Figure 3: Architecture of FAME for long-running External MCP (EMCP) workflows.
 The orchestrator and agent roles run as FaaS components, while long-running tools
 remain external. FAME checkpoints state and suspends execution across both the
@@ -391,11 +370,8 @@ Compiler          Joiner (256);
 MLZero [15] Coder (512); MCTS, expands tree; Coder generates and tree grown per iteration (code,
             SyncS3 (128)       executes code in sandbox          stdout/err, evals)
 
-
-
    The orchestrator workflow is itself a FaaS function in Fig. 3: it invokes agent roles,
 routes workflow state and either waits synchronously for short-running roles or uses the
-
 
                                                                              7
 async path in §4 for long-running roles.
@@ -440,7 +416,6 @@ FAME distinguishes between FaaS MCP services and External MCP services. FaaS
 MCP services are used for short-running service invocations that can execute within the
 function lifetime and benefit from elastic scaling, fine-grained billing, S3 handle passing,
 
-
                                              8
 caching and consolidation. EMCP services are used for long-running or resource-heavy
 service endpoints, such as code-execution sandboxes or scientific services, whose execu-
@@ -465,7 +440,6 @@ tion and resource sizing. Consolidated deployments combine frequently co-invoked
 into one function service, amortizing cold starts and reducing steady-state invocation
 overhead.
 
-
 4    Timeout-safe Async Service Invocation for Long-running
      Workflows
 Long-running agentic workflows expose a mismatch between FaaS execution limits and
@@ -481,9 +455,6 @@ tool, checkpoints the agent FaaS’s state and suspends the agent. The orchestra
 agent bridge dispatches the long-running agent role, checkpoints orchestration FaaS’s
 state and suspends the orchestrator. Both bridges resume from callbacks, so neither the
 Coder agent nor the orchestrator are billed during the external tool wait.
-
-
-
 
                                            9
                                           FaaS Agent
@@ -510,7 +481,6 @@ Coder agent nor the orchestrator are billed during the external tool wait.
                                                               Dispatch request to EMCP
                       5
 
-
                                                          Acknowledge Task received                                                   6
 
              Agent function suspends
@@ -532,20 +502,14 @@ Coder agent nor the orchestrator are billed during the external tool wait.
                                                     Return checkpoint state
                                                11
 
-
                            Pass restored state Fused with response)
                                                                                    12
 
-
       Agent restores state and resumes next steps
-
-
-
 
 Figure 4: FAME checkpoints state and suspends execution across agent-tool bridges,
 then resumes from callbacks when the downstream execution completes. The pattern is
 similar for the orch-agent bridge
-
 
 4.1    Agent–Tool Service Async Bridge
 The lower path in Fig. 3 and Fig. 4 detail how an agent invokes a long-running Exter-
@@ -565,8 +529,6 @@ resume-mode path in the Lambda handler, uses the returned TaskId/ThreadId to lo-
 cate the latest S3 checkpoint, deserializes the LangGraph state, attaches the tool result
 or S3 result handle, and resumes execution from the stored NextNode. Thus, the agent
 consumes FaaS time only for dispatch, checkpoint, callback, restore and resume.
-
-
 
                                                                                10
 4.2   Orchestrator–Agent Async Bridge
@@ -610,8 +572,6 @@ duration through repeated billed checks. FAME instead uses callbacks: EMCP invok
 the agent FunctionUrl, and the agent invokes the orchestrator callback, so cost is
 independent of tool runtime after dispatch.
 
-
-
                                            11
     A FAME checkpoint set uses (cheaper) S3 Put, List and Get: storing the serialized
 LangGraph checkpoint, finding the latest checkpoint for the ThreadId, and restoring
@@ -622,7 +582,6 @@ durable operations, and avoids replaying intermediate graph steps.
 chronous waits, DF and FAME avoid the timeout, and FAME is cheaper because it
 checkpoints only at service suspension boundaries using the LangGraph state and S3-
 backed checkpoint store.
-
 
 5     Service Workloads and Experimental Setup
 We evaluate FAME along two service-execution dimensions. First, we study short-
@@ -655,7 +614,6 @@ tools are invoked by the evaluated tasks.
 This is a three-turn session that summarizes a paper from its title [32]. The Q1–
 Q3 prompts ask for the introduction and contributions, methods and analysis, and
 conclusions and implications. The expected Q1 execution downloads the paper PDF
-
 
                                             12
 using an ArXiv MCP service [1] and summarizes sections using a RAG MCP service [4].
@@ -746,7 +704,6 @@ we use the M variant for FAME.
 For short-running service workloads, we report end-to-end (E2E) latency per session,
 per-turn latency, LLM input and output tokens, monetary cost, Actor-level latency
 
-
                                            14
 splits, MCP service invocations and cache hits. Monetary cost includes LLM tokens and
 FaaS components such as Lambda, Step Functions, DynamoDB and S3. Deterministic
@@ -770,7 +727,6 @@ by provider, but the relative trends are driven by service runtime semantics: al
 runtimes bill idle waits, synchronous FaaS can hit function lifetime limits, and async
 FaaS shifts cost to dispatch, checkpoint, callback, restore and resume.
 
-
 6     Experimental Results
 We first evaluate how service runtime choice affects cost and latency for bursty short-
 running MCP service workflows (§6.1), then quantify how agent memory and MCP
@@ -791,13 +747,9 @@ AC and has a modest 1.4–2.2× overhead relative to the largest VM configuratio
 is the expected trade-off: the largest VM keeps capacity warm and can reduce latency,
 but it pays higher for that capacity even during idle periods.
 
-
                                            15
                   225                                                          6                                      200                                                 10
                                Plan (Light)     Evaluate (Dark)
-
-
-
 
  Avg. Time (seconds)                                                          Avg. MCP Tool Calls    Avg. Time (seconds)                                                  Avg. MCP Tool Calls
                                Act (Medium)     MCP Tool Calls                                                        160                                                 8
@@ -813,9 +765,6 @@ but it pays higher for that capacity even during idle periods.
                              (a) Research Summary (RS/P1)                                                                          (b) Log Analytics (LA/F1)
 
                   125                                                          5                                      250                                                 15
-
-
-
 
  Avg. Time (seconds)                                                          Avg. MCP Tool Calls    Avg. Time (seconds)                                                  Avg. MCP Tool Calls
                   100                                                          4                                      200                                                 12
@@ -833,7 +782,6 @@ but it pays higher for that capacity even during idle periods.
 Figure 5: Average per-turn latency for ReAct on Research Summarization and Log An-
 alytics. Memory and MCP optimizations reduce later-turn latency by avoiding repeated
 tool calls and large prompt payloads.
-
 
     These results support using FaaS as the default service runtime for bursty short-
 running agentic service workflows. The benefit is strongest when request arrivals are
@@ -856,7 +804,6 @@ C/M/MC (Fig. 5a). The later-turn effect is larger: RS/P1 Q3 is DNF under E, abou
 200 s under N, and about 20–35 s under C/M/MC. LA shows the same pattern: LA/F2
 Q3 falls from about 190 s under N to about 40–55 s under C/M/MC (Fig. 5d). This
 
-
                                                                                                     16
                 8K                                              2.00                                                                                          2.50
                                                                                                                    Planner input        Evaluator output
@@ -866,17 +813,13 @@ Q3 falls from about 190 s under N to about 40–55 s under C/M/MC (Fig. 5d). Thi
  Avg. Input (10×)
                 6K                                              1.50                                               Actor input          Infra cost
 
-
                                                                                        Avg. Input (10×)
                                                                   Avg. Cost (¢)
                                                                                                                    Actor output         LLM cost
 
-
-
                                                                                                                                                                 Avg. Cost (¢)
                                                                                                       7.5K         Evaluator input
                                                                                                                                                               1.50
-
 
  and Output Tok.                                                                       and Output Tok.
                 4K                                              1.00
@@ -898,12 +841,9 @@ Q3 falls from about 190 s under N to about 40–55 s under C/M/MC (Fig. 5d). Thi
                                                                                        Avg. Input (10×)
                                                                                                       7.5K
 
-
-
                                                                   Avg. Cost (¢)                                                                                 Avg. Cost (¢)
                 4K
                                                                                                                                                               1.50
-
 
  and Output Tok.                                                                       and Output Tok.
                                                                 1.00                                      5K
@@ -943,12 +883,8 @@ Reducing MCP service payloads is the dominant cost lever. Fig. 6 shows that inpu
 dominate output tokens for the evaluated ReAct workloads. On RS/P1, the Q3 N
 input bar is the largest in the panel, while C/M/MC reduce it by roughly an order
 
-
                                                                                   17
                      200                                                      140
-
-
-
 
  Total E2E Time (secs.)                                   Total E2E Time (secs.)
                      175     N                                                120
@@ -964,7 +900,6 @@ input bar is the largest in the panel, while C/M/MC reduce it by roughly an orde
 
 Figure 7: Per-task latency on LiveMCPBench and TauBench under ReAct, comparing
 client-native memory N against agent memory with caching MC.
-
 
 of magnitude (Fig. 6a). Aggregated over the session, E and N consume 35,646 and
 33,277 input tokens, while M/C/MC reduce this to 4,536–6,013 input tokens. This is
@@ -992,9 +927,6 @@ prevent large artifacts from re-entering prompts. This is why MC gives the stron
 savings on payload-heavy workloads: up to 88% input-token reduction and up to 66%
 total-cost reduction for the evaluated short-tool workloads.
 
-
-
-
                                                           18
 Table 2: ReAct task success and cache behavior under memory/cache configurations.
 Hits are cache hits over MCP lookups under C and MC.
@@ -1003,7 +935,6 @@ Hits are cache hits over MCP lookups under C and MC.
            LA (3 runs)                 3/3         11/54 (20%)   10/55 (18%)
            TauBench (10 tasks)        10/10         0/46 (0%)      0/9 (0%)
            LiveMCPBench (10 tasks)    10/10             -         0/24 (0%)
-
 
 6.4   Applicability Across Agentic Service Benchmarks
 
@@ -1047,8 +978,6 @@ time trade-off for the Coder agent and orchestrator on the two MLZero workloads.
 
                        0.48                   48 0.24                       48                                                 0.24                  24 0.12                    24
 
-
-
                                                                                   Orch Latency (s)                                                                                 Orch Latency (s)
                        0.40                   40 0.20                       40
 
@@ -1062,10 +991,8 @@ time trade-off for the Coder agent and orchestrator on the two MLZero workloads.
 
                        0.32                   32 0.16                       32                                                 0.16                  16 0.08                    16
 
-
                                                                                                              Coder Cost (¢) (3×)                                                 Coder Latency (s) (3×)
                        0.24                   24 0.12                       24
-
 
                                                                                 Coder Latency (s) (4×)
                                                                                                                                0.12                  12 0.06                    12
@@ -1082,15 +1009,12 @@ Figure 8: MLZero orchestrator and Coder-agent cost-time trade-offs across AgentC
 service runtimes either retain billable resources during EMCP waits or time out, while
 async service runtimes suspend during EMCP execution.
 
-
                     Orch Cost                DF Data     FAME Data                                                       Orch Cost           DF Invoke       DF Step          FAME Ops
                     Coder Cost               DF Data     FAME Data                                                       Coder Cost          DF Callback     DF Overhead      FAME Ops
                     Invoke/Callback          DF Step     Total Ops       Data Size                                    0.07                   70            0.07                 2800
            0.21                      210               0.21                 7000
                                                                                                                       0.06                   60            0.06                 2400
            0.18                      180               0.18                 6000
-
-
 
                                                                                           Data Size (KB)                                                                                Data Size (KB)
            0.15                      150               0.15                 5000                                      0.05                   50            0.05                 2000
@@ -1110,7 +1034,6 @@ Figure 9: MLZero checkpoint operation and storage breakdown for DF and FAME.
 FAME reduces operation cost through selective checkpointing and reduces storage cost
 despite storing larger checkpoint objects.
 
-
 Synchronous Step Functions times out when the Coder Lambda waits beyond the FaaS
 lifetime, failing on 3 of 10 Coder iterations for Tabular-2022 (Fig. 8a) and 2 of 3 itera-
 tions for Dog-Breed (Fig. 8b). Appendix Fig. 12 shows the per-iteration Tabular-2022
@@ -1124,7 +1047,6 @@ reduces Coder-agent infrastructure cost relative to DF. On Tabular-2022, FAME co
 lower at 52.3 s compared to 136.7 s for DF (Fig. 8a). On Dog-Breed, FAME costs 0.022¢
 compared to DF’s 0.094¢, making FAME 4.24× cheaper, with 12.5 s latency compared
 to 43.3 s for DF (Fig. 8b). This gain comes from checkpointing only at suspension points
-
 
                                                                                                            20
 rather than using log-based replay for the full durable execution. E.g., in Tabular-2022,
@@ -1169,13 +1091,11 @@ costs depend on provider pricing and implementation choices, but the main trends
 from service runtime semantics: VM and managed runtimes bill idle and background
 task waits, synchronous FaaS can hit function lifetime limits, and async FaaS shifts
 
-
                                             21
 cost to checkpoint, callback and resume operations. FAME provides timeout-safe async
 service invocation, not exhaustive fault tolerance: callbacks are keyed to suspended
 executions for idempotent resume, but recovery from lost callbacks, storage outages,
 checkpoint corruption and adversarial MCP outputs remains future work.
-
 
 7    Related Work
 7.0.1   Agentic workflows on FaaS
@@ -1215,7 +1135,6 @@ distinguishes client-visible history from internal agent memory, persists execut
 outside the FaaS runtime, injects only the state needed by subsequent roles, and replaces
 large tool outputs with S3 handles. This makes memory both a correctness mechanism
 
-
                                            22
 for later turns and a cost mechanism for reducing prompt and tool call bloat.
 
@@ -1253,14 +1172,12 @@ Graph checkpointing at both the agent-tool and orchestrator-agent bridges. This 
 durable operation and replay overhead while preserving timeout-safe suspend/resume
 for External MCP workflows.
 
-
 8    Conclusions and Future Work
 This article presents FAME, a FaaS middleware for MCP-enabled agentic workflows.
 FAME decomposes agentic patterns into modular serverless roles, externalizes workflow
 state through agent memory, and reduces MCP input/output overhead using S3 handle
 passing and tool-output caching. Across 26 short-tool tasks over 10 MCP servers, FAME
 reduces latency by up to 17×, input tokens by up to 88%, and total cost by up to 66%.
-
 
                                            23
     For long-running External MCP workflows, FAME provides timeout-safe async exe-
@@ -1274,13 +1191,11 @@ memory summarization with provenance and TTL policies, and broader evaluation on
 write-heavy MCP tools, long-running scientific services, and multi-cloud FaaS deploy-
 ments.
 
-
 Acknowledgment
 This work was supported by the IBM-IISc Hybrid Cloud lab.
     The authors used AI-assisted tools only for language refinement and clarity. All
 ideas, methods, experiments, results and conclusions are the authors’ own, and the final
 manuscript was reviewed and approved by the authors.
-
 
 References
  [1] arxiv-mcp-server: An mcp server that enables interacting with the arxiv api us-
@@ -1355,9 +1270,6 @@ References
 [18] Sehoon Kim, Suhong Moon, Ryan Tabrizi, Nicholas Lee, Michael W. Mahoney,
      Kurt Keutzer, and Amir Gholami. An llm compiler for parallel function calling. In
      ICML, 2024.
-
-
-
 
                                           25
 [19] Varad Kulkarni, Vaibhav Jha, Nikhil Reddy, Haseeb Abdullah Kollorath, Anand
@@ -1456,9 +1368,6 @@ References
      Bernales, and Alan Aspuru-Guzik. El agente forjador: Task-driven agent gener-
      ation for quantum simulation. In AI4X – Accelerate Conference 2026, 2026.
 
-
-
-
                                         27
 [42] Alexander Zhao, Achuth Chandrasekhar, and Amir Barati Farimani. Polyjarvis: An
      llm-orchestrated agent for automated all-atom molecular dynamics of amorphous
@@ -1471,9 +1380,6 @@ References
 [44] Guobing Zou, Qiang Lu, Yixin Chen, Ruoyun Huang, You Xu, and Yang Xiang.
      QoS-aware dynamic composition of web services using numerical temporal planning.
      IEEE Transactions on Services Computing, 2014.
-
-
-
 
                                            28
 Appendix
@@ -1495,7 +1401,6 @@ bined with the actor-memory prompt, is the mechanism used by FAME to avoid missi
 context and redundant MCP calls in later turns.
     FAME runs under at-least-once Lambda execution semantics. Step Functions pro-
 vide workflow-level execution management, while AM persistence occurs inside role
-
 
                                         {"session_id":uuid,
                                          "invoc_id":uuid,
@@ -1537,10 +1442,8 @@ vide workflow-level execution management, while AM persistence occurs inside rol
                                       Persist Accumulated Agent
                                                        Memory
 
-
 Figure 10: Architecture of FAME for ReAct Workflow with short tool-call MCP services
 orchestated by AWS Step Functions.
-
 
                                                                 29
          Client & Agent Memory              Empty        Client Native   Agent Memory
@@ -1561,10 +1464,8 @@ orchestated by AWS Step Functions.
          [User] Response 2
                    …
 
-
 Figure 11: Client Memory (CM) and Agent Memory (AM) injection into a ReAct work-
 flow, together with the current User Request (UR).
-
 
 Lambdas using idempotent upserts keyed by session id:invocation id. Tran-
 sient FaaS faults are retried with exponential backoff. Agentic failures are handled by
@@ -1590,7 +1491,6 @@ the optimized intra-session history, drops unnecessary system messages, replaces
 tool payloads with S3 URIs, and enforces a size cap of 350 KB before injection. Thus,
 ReAct, Reflexion, and LLM Compiler share the same external memory substrate, while
 Reflexion adds trajectory and reflection state to improve retry behavior.
-
 
 B     Agentic Pattern Implementation details
 B.1    ReAct Workflow (RT)
@@ -1640,9 +1540,6 @@ graph did not produce a valid final answer; our implementation allows up to 3 re
 Per-batch concurrency limits, task timeouts, and idempotent task identifiers are used to
 keep execution compatible with serverless workflow constraints.
 
-
-
-
                                             31
                                                  Per-iteration median (10 iterations)
                                                                     Median latency / iter           LLM cost (median, min max)
@@ -1652,7 +1549,6 @@ keep execution compatible with serverless workflow constraints.
                              1400
                              1200
                                                                                                                                      4.5
-
 
                Latency (s)
                              1000
@@ -1695,9 +1591,6 @@ cost gap is not caused by one outlier iteration; rather, the same pattern repeat
 the MCTS search, with always-active or synchronous runtimes retaining resources across
 the sandbox wait while async runtimes resume only after the sandbox returns.
 
-
-
-
                                                                32
               Table 3: Short-running Workflow Experiment Configurations
  Param.              Values
@@ -1715,7 +1608,6 @@ the sandbox wait while async runtimes resume only after the sandbox returns.
                      Bench (LM), 10×
                                                         MC
  Memory Configs.     E, N, C, M, MC
-
 
 C     Workflow Configurations and MCP Deployment
 C.1    Memory and Cache Configurations
@@ -1750,7 +1642,6 @@ LOG ANALYTICS PROMPT:
 Q1: Count the occurrences of error states ⟨STATE⟩ in the log file ⟨FILE⟩; Q2:
 Find the mean and standard deviation of timestamps for the most frequent
 
-
                                              33
 error; Q3: Find the min/max/mean/median timestamps with visualization and
 comparison between error states.
@@ -1783,8 +1674,6 @@ smaller models for transfer learning(e.g MobileNetV3-Small). 3. Filter the
 training data first (using ‘os.path.exists‘) as some image IDs in ‘labels.csv
 ‘ are missing. 4. Limit training time to under 1800 secs and predict class
 probabilities.
-
-
 
 C.4    Automated FaaS Wrappers for MCP Services
 The elasticity and cost benefits of exposing agentic patterns as FaaS workflows are fully
@@ -1843,19 +1732,15 @@ hosted tools. Combined with agent memory injection, S3 handle passing, and tool-
 output caching, it reduces repeated payload movement, redundant tool invocations, and
 LLM prompt growth for short-running service workflows.
 
-
 D     Additional Short-running Results
 This appendix provides supporting results for the short-running service workloads dis-
 cussed in §6.2–§6.4. It includes additional ReAct inputs, detailed Reflexion and LLM
 Compiler plots, benchmark extensions, the AgentCore comparison, and MCP deployment-
 strategy measurements.
 
-
                                            35
                   350                                              7                                      200                                                 10
                   300                                              6
-
-
 
  Avg. Time (seconds)                                              Avg. MCP Tool Calls    Avg. Time (seconds)                                                  Avg. MCP Tool Calls
                                                                                                           160                                                 8
@@ -1874,7 +1759,6 @@ strategy measurements.
 
 Figure 13: Average per-turn latency for ReAct on the third inputs, RS/P3 and LA/F3.
 The trends match the main-text ReAct results in Fig. 5.
-
 
 D.1                        ReAct Detailed Per-Turn Analysis: RS/P3 and LA/F3
 Fig. 13 complements the main-text ReAct latency results by showing the third RS and
@@ -1905,15 +1789,11 @@ lower token use and lower cost under memory and MCP I/O optimizations (Fig. 15b)
 LLM Compiler. For LLM Compiler on RS/P1, M reduces token use by ≈ 74%
 and cost by 3.16×, while C/MC reduce token use by ≈ 66–67% with 2.4–2.7× cost
 
-
-
                                                                                         36
               500                 Evaluator (Light)   Self-Reflection (Dark)
                                                                                   25                              150                                                 15
                                   Actor (Medium)      MCP Tool Calls
               400                                                                 20
-
-
 
  Time (seconds)                                                                    MCP Tool Calls    Time (seconds)                                                    MCP Tool Calls
                                                                                                                   100                                                 10
@@ -1935,8 +1815,6 @@ and cost by 3.16×, while C/MC reduce token use by ≈ 66–67% with 2.4–2.7×
                   80                                                                                                  80                                              20
                                                                                   15
 
-
-
  Time (seconds)                                                                   MCP Tool Calls     Time (seconds)                                                   MCP Tool Calls
                   60                                                                                                  60                                              15
                                                                                   10
@@ -1950,7 +1828,6 @@ and cost by 3.16×, while C/MC reduce token use by ≈ 66–67% with 2.4–2.7×
                            (c) LLM Compiler (RS/P1)                                                                            (d) LLM Compiler (LA/F1)
 
  Figure 14: Per-turn latency for Reflexion and LLM Compiler on RS/P1 and LA/F1.
-
 
 reductions (Fig. 15c). On LA/F1, the plan-quality failures discussed above increase
 token use and weaken cost gains (Fig. 15d).
@@ -1973,23 +1850,18 @@ We compare singleton deployments, with one Lambda per MCP server or tool, agains
 consolidated deployments that fuse frequently co-invoked tools. The experiment replays
 each application’s tool-call trace at 1 RPS for 120 s. Consolidation amortizes cold starts
 
-
                                                                                                     37
                 45K                                                        2.50                              30K                                                             2.50
                                                                                                                             Evaluator input         Self-reflection output
                                                                                                                             Evaluator output        Total cost
                                                                            2.00                              25K            Actor input             Infra cost               2.00
 
-
  Avg. Input (10×)                                                                             Avg. Input (10×)
                                                                                                                             Actor output            LLM cost
-
-
 
                                                                              Avg. Cost (¢)                                                                                     Avg. Cost (¢)
                 30K                                                                                          20K            Self-reflection input
                                                                            1.50                                                                                              1.50
-
 
  and Output Tok.                                                                              and Output Tok.
                                                                                                              15K
@@ -2007,15 +1879,12 @@ each application’s tool-call trace at 1 RPS for 120 s. Consolidation amortizes
                 6K             Planner output              Joiner output                                     6K
                                Task fetching unit input    Total cost
 
-
  Avg. Input (10×)                                                                             Avg. Input (10×)
                 5K             Task fetching unit output   Infra cost                                        5K
-
 
                                                                              Avg. Cost (¢)                                                                                     Avg. Cost (¢)
                                Executor input              LLM cost        1.00                                                                                              1.00
                 4K             Executor output                                                               4K
-
 
  and Output Tok.                                                                              and Output Tok.
                 3K                                                                                           3K
@@ -2031,11 +1900,9 @@ each application’s tool-call trace at 1 RPS for 120 s. Consolidation amortizes
 Figure 15: Token use and cost for Reflexion and LLM Compiler. Bars show input/output
 tokens and markers show monetary cost.
 
-
 and improves steady-state latency (Fig. 18b). For RS, total MCP latency drops from
 10.2 s to 7.9 s and per-call cost falls from ¢2.0 to ¢1.6. Singleton deployments remain
 useful for rare tools, heterogeneous resource needs, and tighter fault isolation.
-
 
 E               Long-running Checkpoint Operation and Storage Break-
                 down
@@ -2053,19 +1920,12 @@ but becomes ≈ 2.5× cheaper after DF step overheads are included.
 explicit LangGraph checkpoints, but the S3-backed checkpoint store yields lower storage
 cost for this workload. Thus, the main advantage is not smaller checkpoint size, but
 
-
                                                                                              38
                  140
                                                                                                    70
 
-
-
-
                                                                                Total E2E Time (secs.)
                  120
-
-
-
 
  Total E2E Time (s)
                                                                                                    60
@@ -2083,11 +1943,8 @@ N and MC.
                                                           Total Cost          Infra Cost                   LLM Cost
                                                                                                                              4
 
-
-
                             E2E Times (secs.)
                                             200
-
 
                                                                                                                              Total cost (¢)
                                             150                                                                              3
@@ -2097,15 +1954,11 @@ N and MC.
                                                                                                                              0
                                                   RP 1    RP 2         RP 3                         LA 1   LA 2       LA 3
 
-
 Figure 17: Comparison of FAME and AgentCore on RS (P1–P3) and LA (F1–F3) under
 MC.
 
 fewer durable operations, lower storage cost, and no replay of intermediate LangGraph
 steps.
-
-
-
 
                                                                               39
 Table 4: Operations cost (¢) breakdown for Tabular workload between FAME (F) and
@@ -2126,31 +1979,20 @@ Bridge                            DFstorage [Min–Max]                        F
 A-T                            922.18 [640.50–922.18] 3138.90 [3138.90–4101.19]                                                                                               3.40×                    0.0105× (≈ 95.2× cheaper)
 O-A                          1263.97 [1016.62–1263.97] 2881.08 [2881.08–4017.41]                                                                                              2.28×                   0.0070× (≈ 142.1× cheaper)
 
-
-
-
        Function Time                   LLM Time            Cache Read Latency     Avg Cache Hits                                              30
        MCP Time                        S3 Upload Latency   Cache Write Latency                                                                                                                           Consolidated
-
-
-
 
                                                                                                                 Total Tool Invocation Time (seconds)
                         300                                                         15            3                                           20                                                         Singular
 
-
-
                                                                                      Avg. MCP Time (seconds)
                                    Query1           Query2            Query3
-
-
 
        Avg. Time (Seconds)
                                                                                                                                               10
                         200                                                         10            2                                            0
                                                                                                                                               30
                                                                                                                                                                                                          Consolidated
-
 
                                                                                           Avg. Cache Hits
                                                                                                                                               20                                                         Singular
@@ -2164,9 +2006,6 @@ O-A                          1263.97 [1016.62–1263.97] 2881.08 [2881.08–4017
 
 Figure 18: Benefits of MCP optimizations for ReAct on Research Paper Summarization
 (P1).
-
-
-
 
                                                                                                                40
                      Table 5: Comparison of service runtimes used.
@@ -2254,4 +2093,3 @@ limitation     explicit async            workload and            replay overhead
                                                                                             tool calls.
                classification for EMCP   implementation pattern. evaluated workloads.
                services.                        41
-

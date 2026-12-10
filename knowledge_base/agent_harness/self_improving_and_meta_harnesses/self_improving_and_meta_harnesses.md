@@ -16,5 +16,4 @@ Part of [[../agent_harness|agent_harness]] — Harnesses that build and improve 
 - [[AgenticHarnessEngineering/summary]] — AHE auto-evolves coding-agent harnesses using component, trajectory, and decision observability; +7.3pp on Terminal-Bench 2 in ten iterations with cross-model and cross-benchmark transfer.
 - [[NativeEvolution/summary]] — Agents spontaneously explore and distill "World Knowledge" docs with no reward; ~20% accuracy gains with cross-model transfer.
 
-<!-- no overview entry yet -->
-- [[LangSmithEngine/summary]]
+- [[LangSmithEngine/summary]] — Scans production traces on a six-hour schedule to cluster failures, diagnose root causes, propose PR fixes, and generate eval datasets and custom evaluators.

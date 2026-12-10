@@ -17,9 +17,6 @@ Topic: rag_and_retrieval
                                         Abstract
                                         Understanding the semantics of columns in relational tables is an
 
-
-
-
 arXiv:2503.02718v1 [cs.CL] 4 Mar 2025
                                         important pre-processing step for indexing data lakes in order to
                                         provide rich data search. An approach to establishing such under-
@@ -83,7 +80,6 @@ arXiv:2503.02718v1 [cs.CL] 4 Mar 2025
                                         of CTA is shown in Figure 1. In the table, the first column can be        the self-correction abilities of LLMs, we experiment with a two-step
                                                                                                                                 Korini and Bizer
 
-
 pipeline, where in the first step an LLM annotates the columns of             we have a high token usage when fine-tuning the models,
 the test set, while in the second step we initialize an LLM with the          the tokens used in inference are 6-10 times less for the fine-
 role of a reviewer to review and correct the annotations of the first         tuning scenario than that of the self-refinement scenario
@@ -142,7 +138,6 @@ and gpt-4o-2024-03-15. The main findings of the paper are:
       task of CTA. Fine-tuning brings an increase of at least 6.3%         Column Type Annotation. Early CTA systems that use deep
       in F1 score in 7 out of 8 cases tested. While we find out that    learning frameworks, like Sherlock [19] and Sato [51], use feature
 Evaluating Knowledge Generation and Self-Refinement Strategies for LLM-based Column Type Annotation
-
 
 engineering to construct features from statistical and character-                   Table 1: Datasets’ statistics: number of tables in the training,
 level column values information. With the evolution of the Trans-                   validation and test splits as well as the average number of
@@ -208,7 +203,6 @@ answers, while the task of math reasoning is not improved. Paul et              
                                                                                      2 https://webdatacommons.org/structureddata/sotab/v2/
                                                                                                                                     Korini and Bizer
 
-
     Models. To test our methods, we select four models: two open-
 source Llama-3.1 models, Llama-3.1-8B-4-bit 3 and Llama-3.1-70B-4-
 bit 4 and two OpenAI models, gpt-4o-mini-2024-07-18 and gpt-4o-
@@ -271,7 +265,6 @@ demonstrations for each test table based on the similarity between        majori
 6 https://github.com/huggingface/transformers                                Results. The results of the baseline experiments are shown in
 7 https://www.langchain.com/                                              Table 2. Observing the WikiTURL label set, we notice that the labels
 Evaluating Knowledge Generation and Self-Refinement Strategies for LLM-based Column Type Annotation
-
 
 follow a hierarchy, therefore we manually construct a label hierar-                 Table 3: Number of inference tokens (Inference) and costs
 chy without using the ground truth, and experiment by including                     (Infer. Cost), and annotation cost per column (Cost/Column)
@@ -345,7 +338,6 @@ self-consistency consists of running the LLMs 3 times, the inference            
 8 https://openai.com/api/pricing/                                                   test augmenting our prompts with generated label definitions.
                                                                                                                                     Korini and Bizer
 
-
 5.1    Definition Generation and Refinement
 We generate three types of label definitions using three different
 setups which we refer to as initial definitions, demonstration defini-
@@ -405,7 +397,6 @@ tion definition for the label, and we ask the model to update the             ex
                                                                               for the Llama models damaged the performance of CTA.
 Evaluating Knowledge Generation and Self-Refinement Strategies for LLM-based Column Type Annotation
 
-
                                                                                     Table 5: SOTAB V2 and Limaye Micro-F1 results testing four
                                                                                     types of definitions and the difference of 0 and 5-shot sce-
                                                                                     nario to the best method marked with bold (Δ0-shot/Δ5-shot).
@@ -426,7 +417,6 @@ tion definition for the label, and we ask the model to update the             ex
                                                                                                         compar.    77.3           76.6       80.5           85.0
                                                                                                         Δ0-shot    +13.1          +8.2       +4.0           +5.8
                                                                                                         Δ5-shot    -11.1          +3.4       -10.7          -1.0
-
 
                                                                                     Table 6: Micro F1 (F1) and Hamming Score (HS) results on
                                                                                     WikiTURL testing four types of definitions and the difference
@@ -463,7 +453,6 @@ see that the inclusion of the definitions generated only from the               
 background knowledge of the model harms the performance of all                       between the different labels, comparative definitions do not reach a
 the tested models in three datasets when compared to the zero-shot                   higher F1 score than refined definitions in 11 out of 12 cases.
                                                                                                                                      Korini and Bizer
-
 
 Table 7: SOTAB V2 labels with more than 5 errors for 0-shot               Table 8: Number of generation and inference tokens and their
 and knowledge prompting with refined definitions for gpt-                 costs, and annotation cost per column for knowledge prompt-
@@ -534,7 +523,6 @@ tokens, where the former includes the tokens used to generate the         model 
 definitions as well as the classification of the validation set, and      tion]}, where explanation contains the review of the model for each
 Evaluating Knowledge Generation and Self-Refinement Strategies for LLM-based Column Type Annotation
 
-
                                                                                     Table 9: Micro-F1 results of the self-correction pipeline for
                                                                                     SOTAB and Limaye and Hamming Score for WikiTURL.
 
@@ -557,9 +545,6 @@ definitions as well as the classification of the validation set, and      tion]}
                                                                                                       Δ0-shot    -1.2      -0.8         +1.6        -0.2
                                                                                                       Δdemos.    +2.1      +0.2         +1.9        -1.1
                                                                                                       Δcomp.     -2.1      +6.5         -1.8        -5.5
-
-
-
 
                                                                                     the whole set of comparative definitions. We provide selected defini-
                                                                                     tions based on the first model’s classification response. For example,
@@ -592,7 +577,6 @@ comparative definitions: similar to the last scenario, we provide               
 comparative definitions in the prompt. However we do not provide                    methods are less efficient than one-step 0-shot prompting.
                                                                                                                                 Korini and Bizer
 
-
 Table 10: Number of generation and inference tokens and
 their costs, and annotation cost per column for 3 setups of
 the self-correction pipeline for gpt-4o.
@@ -616,7 +600,6 @@ the self-correction pipeline for gpt-4o.
                       Gener. Cost          -      $0.01     $0.10
                        Infer. Cost     $0.18      $1.09     $0.23
                      Cost/Column      $0.001     $0.009    $0.001
-
 
 7    Fine-tuning
 In this section, we experiment with fine-tuning the four LLMs tested
@@ -653,7 +636,6 @@ is enough to adapt the model to the datasets’ vocabularies.                 (3
         the explanation why this label is the correct annotation is       prompting, we use the zero-shot prompt in Figure 2. In knowledge
 Evaluating Knowledge Generation and Self-Refinement Strategies for LLM-based Column Type Annotation
 
-
 Table 11: Fine-tuning results on SOTAB V2 and WikiTURL using zero and knowledge prompting. Numbers in bold represent
 the method with the highest score for each prompting technique. We report the differences of the best zero-shot prompting
 result of fine-tuned models to the best prompting with definitions results of fine-tuned models (Δ 0-shot fine-tuned).
@@ -673,7 +655,6 @@ result of fine-tuned models to the best prompting with definitions results of fi
   fine-tuned + demonstration defs           80.3       85.6         87.0         89.1       65.0      60.8    65.0   62.1    66.4   63.1    72.3   68.7
   fine-tuned + refined defs                 81.3       86.1         87.2         91.8       65.1      61.0    64.4   61.4    63.3   60.2    74.0   70.3
   Δ 0-shot fine-tuned                       +0.6       -1.7         +2.1         +4.0       +6.0      +6.1    -0.8   -0.3    -0.9    -1     +3.0   +3.6
-
 
 generation prompting, we use the methods described in Section 5.1                   to the simple set. This set is also the most expensive token-wise, as
 to generate demonstration, comparative and refined definitions. For                 the label definitions are repeated as many times as the number of
@@ -710,7 +691,6 @@ simple sets, on average a 2% F1 increase on both datasets. On the               
 other hand, using the definitions as explanations in the fine-tuning-               labels: in the zero-shot scenario we have 21 labels with no errors,
 with-definitions set hurts the model performance when compared                      and this number improves to 30 labels when refined definitions are
                                                                                                                                        Korini and Bizer
-
 
 Table 12: SOTAB V2 labels with more than 5 errors for the                  Fine-tuning or knowledge prompting without fine-tuning? Com-
 fine-tuned models tested with 0-shot and knowledge prompt-              paring the previous methods from Table 8 to the 0-shot fine-tuning
@@ -779,7 +759,6 @@ $25/1M training tokens and the usage of the fine-tuned gpt-4o
 model is $3.75/1M tokens (as of January 2025). The Cost/Column          9 Calculated using the Cost/Column of both methods and fine-tuning costs of the
 denotes the inference cost per annotation.                              SOTAB V2 dataset
 Evaluating Knowledge Generation and Self-Refinement Strategies for LLM-based Column Type Annotation
-
 
 9     Artifacts                                                                            [21] Xiaoqi Jiao, Yichun Yin, Lifeng Shang, Xin Jiang, Xiao Chen, Linlin Li, et al. 2020.
                                                                                                 TinyBERT: Distilling BERT for Natural Language Understanding. In Findings of
@@ -861,7 +840,6 @@ References                                                                      
 10 https://github.com/wbsg-uni-mannheim/TabAnnGPT                                               ering Semantics of Tables on the Web. Proceedings of the VLDB Endowment 4, 9
                                                                                                                                                             Korini and Bizer
 
-
      (2011).                                                                             [51] Dan Zhang, Yoshihiko Suhara, Jinfeng Li, Madelon Hulsebos, Çağatay Demiralp,
 [47] Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc V Le, et al. 2023. Self-                   and Wang-Chiew Tan. 2020. Sato: Contextual Semantic Type Detection in Tables.
      Consistency Improves Chain of Thought Reasoning in Language Models. In                   13, 12 (jul 2020), 1835–1848.
@@ -877,4 +855,3 @@ References                                                                      
 [50] Junjie Xing, Yeye He, Mengyu Zhou, Haoyu Dong, Shi Han, et al. 2024. Table-              Human Language Technologies. 6024–6044.
      LLM-Specialist: Language Model Specialists for Tables using Iterative Generator-
      Validator Fine-tuning. arXiv preprint arXiv:2410.12164 (2024).
-

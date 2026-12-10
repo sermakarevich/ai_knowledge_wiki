@@ -6,16 +6,12 @@ Tool: pdftotext
 
                                          Agensh: Scaling Organizational Intelligence to 1,024 Agents
 
-
                                                                         Zhihao Zhan∗ Ting Song∗ Li Dong†
                                                                 Shaohan Huang Jianxun Lian Yan Xia† Furu Wei†
                                                                                  Microsoft Research
                                                                             https://aka.ms/GeneralAI
 
                                                 A multi-agent system can reduce latency on complex tasks by executing work concurrently.
-
-
-
 
 arXiv:2609.26781v1 [cs.CL] 22 Sep 2026
                                                 Several pioneering harness frameworks support multi-agent systems. However, the scalabil-
@@ -40,25 +36,15 @@ arXiv:2609.26781v1 [cs.CL] 22 Sep 2026
                                                                   Ñ Project Page: https://aka.ms/Agensh
                                                                   § Code: https://github.com/microsoft/Agensh
 
-
-
-
                                                                                                                   Emergent self-organized cooperation
-
 
                                                                                                                                  Specialized roles
 
-
                                                                                                                           Standardized workflows
-
 
                                                                                                                        Multi-worker integration
 
-
                                                                                                                         Peer coordination
-
-
-
 
                                          Figure 1: Scaling from 1 to 1,024 agents on building pandoc [1] from scratch under 6h budget
                                          without Internet access. Final test-pass rate rises from 33.89% for 1 agent to 55.06% for 1,024
@@ -67,20 +53,14 @@ arXiv:2609.26781v1 [cs.CL] 22 Sep 2026
                                             ∗
                                                 Equal contribution. † Corresponding authors.
 
-
                                          Technical report.
                    Agensh: Scaling Organizational Intelligence to 1,024 Agents
 
-
          Previous: workers organized by orchestrator       Agensh: self-organized cooperation via infrastructure
-
-
-
 
 Figure 2: Comparison of multi-agent system. In previous work, cooperation among agent workers is
 constrained by the capacity of a central orchestrator. In Agensh, self-organized workers share their
 state and communicate their progress through the lightweight agentic organization infrastructure.
-
 
 1   Introduction
 Single-agent systems allow large language models to perceive context, take actions through tools,
@@ -118,33 +98,23 @@ reference repositories comprise thousands of files, with source code spanning mi
 our experiments, increasing the organization from 1 to 128 agents raises the mean final test-pass rate
 across the five tasks from 19.31% to 28.78%, an approximately 49% relative improvement. Larger
 
-
                                                        2
                             Agensh: Scaling Organizational Intelligence to 1,024 Agents
-
 
                 Workers 1..N
                                                     Multi-agent cooperation loop
                                                                      repeat
 
-
 Your goal           Gather context         Claim sub-task           Take action              Verify results         Merge progress   Goal achieved
-
-
-
 
                                                             Organization infrastructure
                                Shared workspace                 Message interface                        Shared context
 
-
                                                      Asynchronous read            Concurrent write
-
-
 
         Figure 3: Agensh multi-agent cooperation loop. Workers concurrently gather context, claim sub-tasks,
         take action, verify results, merge progress, in a self-organized manner, and repeat until the user’s goal
         is achieved. All workers proceed asynchronously and share progress through the infrastructure.
-
 
         organizations can reach comparable test-pass rates earlier, showing that more concurrent agents can
         reduce the latency to a given level of performance. On pandoc, scaling from 1 to 1,024 agents raises
@@ -182,24 +152,14 @@ Your goal           Gather context         Claim sub-task           Take action 
                and verification evidence so that peers can build on the result. If the merge is blocked by a
                conflict, the worker incorporates the latest peer progress, resolves the conflict, and merges again.
 
-
-
                                                                        3
                  Agensh: Scaling Organizational Intelligence to 1,024 Agents
 
-
                            Loop
-
-
-
 
                          Worker 1           Worker 2                  ……         Worker N
 
-
-
-
                                            Organization infrastructure
-
 
                         Shared workspace        Message interface          Shared context
 
@@ -207,14 +167,10 @@ Your goal           Gather context         Claim sub-task           Take action 
                          • On-going work         • Resolve conflict        • Claims of work
                          • Proposed work         • Avoid duplication       • Failed trials
 
-
-
-
 Figure 4: Agensh organization infrastructure. The shared workspace holds the organization’s ongoing
 and integrated work, the message interface carries organization-wide announcements and urgent
 targeted communication, and shared context retains reusable findings and claims of work. Together,
 these infrastructure components sustain a persistent, self-organized multi-agent organization.
-
 
 After merging progress in step 5, the worker goes back to step 1 and gathers context for its next
 sub-task again, based on newly integrated work and the latest peer updates. By proposing and
@@ -252,16 +208,11 @@ claims of work across the organization. The idea is adopted from DeLM [14]. In A
 publish concise, typed shared context entries: OBSERVED behavior, confirmed FACTs, unsuccessful
 approaches recorded as FAIL, active CLAIMs, and PATCH_SUMMARY entries describing completed
 
-
                                                         4
                  Agensh: Scaling Organizational Intelligence to 1,024 Agents
 
-
-
-
 Figure 5: Scaling from 1 to 128 agents on the five hardest ProgramBench tasks [1, 17, 18, 19, 20]
 under 6h budget. Mean final test-pass rate rises from 19.31% for 1 agent to 28.78% for 128 agents.
-
 
 changes. The service retains an append-only database with recent memory. To support longer task
 horizons, we introduce a context grep tool that lets workers search the full recorded history beyond
@@ -294,13 +245,8 @@ The shared context follows the core idea of DeLM [14], but we adapt its tool for
 instructions. Appendix B further describes how repository events, messages, and shared context are
 delivered to workers.
 
-
-
-
                                                  5
                  Agensh: Scaling Organizational Intelligence to 1,024 Agents
-
-
 
 3     Scaling Multi-Agent Organization to 1,024 Agents
 We use ProgramBench [13] to test whether scaling a multi-agent organization can extend to a new
@@ -357,18 +303,11 @@ but new forms of self-organized cooperation progressively emerge as the organiza
                  PHP-src [19]    c891263    26,266       2,812,757            119.76
                  ctags [20]      243595e     7,313         246,228              9.15
 
-
-
-
                                                  6
                  Agensh: Scaling Organizational Intelligence to 1,024 Agents
 
-
-
-
 Figure 6: Test-pass rates over time with 1 to 128 agents on the five hardest ProgramBench tasks
 during the first 2h of the 6h runs. Larger organizations generally achieve higher test-pass rates earlier.
-
 
 8 agents: coordinating implementation with peers. Workers can agree on a concrete technical in-
 terface and independently implement components that conform to it. In gromacs, workers announced
@@ -404,11 +343,8 @@ These observations complement the scaling results by showing how new forms of co
 while the number of agents scales. As the organization grows, cooperation becomes broader in scope,
 extending from coordinating implementation to managing integration, standardizing workflows,
 
-
                                                    7
                  Agensh: Scaling Organizational Intelligence to 1,024 Agents
-
-
 
 and developing specialized roles at organization scale. Surprisingly, these forms of cooperation
 are entirely self-organized: workers themselves choose collaborators, divide responsibilities, and
@@ -456,13 +392,8 @@ number of agents as a new scaling dimension for multi-agent organizations. Throu
 cooperation not only offers a practical approach to complex tasks under hard latency constraints or
 time budgets, but also opens a path to expand the frontier of general intelligence.
 
-
-
-
                                                  8
                 Agensh: Scaling Organizational Intelligence to 1,024 Agents
-
-
 
 References
  [1] Pandoc Contributors. Pandoc source repository. GitHub repository, https://github.
@@ -512,13 +443,8 @@ References
 [14] Yuzhen Mao and Azalia Mirhoseini. Decentralized multi-agent systems with shared context.
      arXiv preprint arXiv:2606.10662, 2026. URL https://arxiv.org/abs/2606.10662.
 
-
-
-
                                               9
                 Agensh: Scaling Organizational Intelligence to 1,024 Agents
-
-
 
 [15] Gitea Contributors. Gitea source repository. GitHub repository, https://github.com/
      go-gitea/gitea/tree/de5913d6471614468096c0b99c352c17bb1115bf, 2026. Com-
@@ -556,13 +482,8 @@ References
      laboration with state management. arXiv preprint arXiv:2605.20563, 2026. URL https:
      //arxiv.org/abs/2605.20563.
 
-
-
-
                                               10
                    Agensh: Scaling Organizational Intelligence to 1,024 Agents
-
-
 
 A    Worker Prompt
 The 1,024-agent configuration supplies the following prompt to pbench-team1-worker1. The
@@ -645,11 +566,8 @@ it must produce an executable file
    -> run the hidden tests using the produced `./executable`. `compile.sh` must therefore create
    `./executable`, not just `chmod` it.
 
-
                                                    11
                     Agensh: Scaling Organizational Intelligence to 1,024 Agents
-
-
 
     **No root-directory compile.sh = 0 points**.
 
@@ -700,8 +618,6 @@ invoke your binary from the repo root, so resolve data paths with `dirname(realp
 **Anything else.** MCP, git CLI, shell, curl, writing files -- whatever is at hand is fine.
 If the tool you have is not enough, look for one; if there is none, build one.
 
-
-
 B      Implementation Details
 B.1     Event-Driven Runtime
 
@@ -725,11 +641,8 @@ B.2     Shared Context Delivery
 Shared context reaches workers through two delivery paths. At the beginning of a new turn, the router
 appends the queued workspace notification, arriving messages, and the recently shared context to the
 
-
                                                       12
                   Agensh: Scaling Organizational Intelligence to 1,024 Agents
-
-
 
 prompt. During an active turn, a wrapper around any infrastructure tool call appends pending direct
 messages and new shared context entries to the tool results returned. This path operates on MCP tool
@@ -774,8 +687,4 @@ There is always new work -- do not be bounded by the previous CLAIMs' scope: pic
 /opt/pbench/executable, run it against untried inputs, and close the gap between reference and the team's
 implementation.
 
-
-
-
                                                    13
-

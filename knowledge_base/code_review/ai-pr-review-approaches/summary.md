@@ -871,9 +871,6 @@ Where the literature stops and the engineering opportunity begins. Picking three
 - [PromptHub: Persona prompting empirical results](https://www.prompthub.us/blog/role-prompting-does-adding-personas-to-your-prompts-really-make-a-difference)
 - [Crashoverride: Prompting LLMs for security review](https://crashoverride.com/blog/prompting-llm-security-reviews)
 
-
-
-
 Books — Top 12 for PR Review Encoding
 
 Tier 1 — Highest yield (concrete, directly encodable rules)

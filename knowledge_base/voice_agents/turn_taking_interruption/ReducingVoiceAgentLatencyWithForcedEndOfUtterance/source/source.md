@@ -40,4 +40,3 @@ and want natural responsiveness and lightning fast transcription
 under 250 milliseconds. Speechmatics force end of 
 utterance has you covered. Follow us for more updates. Or check out the Speechmatics docs
 to learn more. Thanks for watching.
-

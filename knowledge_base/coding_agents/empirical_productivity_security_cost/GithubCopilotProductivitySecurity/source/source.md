@@ -25,9 +25,6 @@ Corresponding authors: Shanthi Karpurapu (shanthi.karpurapu@gmail.com), Suresh B
 *
     Shanthi Karpurapu and Suresh Babu Nettur are co-first authors
 
-
-
-
 ABSTRACT GitHub Copilot is transforming software development by automating tasks and boosting
 productivity through AI driven code generation. In this paper, we conduct a literature survey to synthesize
 insights on Copilot's impact on productivity and security. We review academic journal databases, industry
@@ -44,7 +41,6 @@ refactoring, code completion, programming, Java, Python, software development, A
 software testing, unit testing, debugging, developer tools, Continuous Integration and Delivery (CI/CD),
 software quality assurance, Ethical AI, software engineering, risk mitigation, secure software development,
 data privacy.
-
 
 I. INTRODUCTION                                                                 years, GitHub Copilot has become a leading AI powered code
 The evolution of code generation tools has significantly                        generation tool, integrating seamlessly into developer
@@ -145,7 +141,6 @@ in Table 1.                                                               develo
     the CLI       provides command suggestions or                         use cases that enhance productivity in the software
                   explanations.                                           development process, as summarized in Table 2.
 
-
 2
 .                                                                 productivity improvements associated with Copilot. These
     Use case        Description                                   studies consider a range of factors such as number of
@@ -211,7 +206,6 @@ To understand the productivity implications of GitHub             generate test 
 Copilot, we have reviewed relevant research papers. Our           ones. Their analysis highlighted that AI generated test cases
 analysis reveals that several studies indicate significant        demonstrated comparable quality and effectiveness.
 
-
 3
 However, their study was limited to Python and a small set        developers. The study found consistent acceptance rates
 of files.                                                         (33% for suggestions, 20% for lines of code) and high
@@ -271,7 +265,6 @@ beginners showed a 52.27% improvement, intermediates              generation is 
 that Copilot notably enhanced efficiency in software              debugging and validation. This highlights an ongoing need
 engineering tasks. Bakal et al. [21] evaluated GitHub             to refine AI tools to better balance speed and code quality.
 Copilot’s impact on productivity at ZoomInfo with over 400
-
 
 4
 Context Dependent Effectiveness: The tool’s impact varies           detecting vulnerabilities in smart contracts. While Copilot
@@ -391,7 +384,6 @@ sufficient scrutiny, which could negatively impact overall          addressing c
 code quality and security standards. While Copilot can              broadcasting important Copilot enhancements can help keep
 expedite the coding process, it remains an AI model that may        the team informed about new features and improvements,
 occasionally produce insecure or ineffective code patterns.
-
 
 6
 ensuring they are well equipped to fully utilize the tool’s       training data available for that particular language. Expanding
@@ -606,7 +598,6 @@ can consider a breadth of programming languages, including
           https://doi.org/10.1145/3610721
                                                                            testing pipelines. With significant experience in cross-functional team
 
-
 9
 leadership and managing onsite-offshore collaboration models, he has
 successfully delivered AI-powered applications across cloud platforms like
@@ -672,8 +663,4 @@ staying at the forefront of technological advancements. His research
 interests focus on artificial intelligence, IoT, and secure system design,
 with a vision to drive impactful innovations.
 
-
-
-
 10
-

@@ -78,8 +78,6 @@ Commit: 593f05170b0e34ff4db0b8a1cd3eecd2d7cc43a9
 
 Dify is an open-source LLM app development platform. Its intuitive interface combines AI workflow, RAG pipeline, agent capabilities, model management, observability features (including [Opik](https://www.comet.com/docs/opik/integrations/dify), [Langfuse](https://docs.langfuse.com), and [Arize Phoenix](https://docs.arize.com/phoenix)) and more, letting you quickly go from prototype to production. Here's a list of the core features:
 
-
-
 ## Quick start
 
 > Before installing Dify, make sure your machine meets the following minimum system requirements:
@@ -100,15 +98,11 @@ docker compose up -d
 
 After running, you can access the Dify dashboard in your browser at [http://localhost/install](http://localhost/install) and start the initialization process.
 
-
-
 ### Seeking help
 
 Please refer to our [FAQ](https://docs.dify.ai/getting-started/install-self-hosted/faqs) if you encounter problems setting up Dify. Reach out to [the community and us](#community--contact) if you are still having issues.
 
 > If you'd like to contribute to Dify or do additional development, refer to our [guide to deploying from source code](https://docs.dify.ai/getting-started/install-self-hosted/local-source-code)
-
-
 
 ## Key features
 
@@ -134,8 +128,6 @@ Monitor and analyze application logs and performance over time. You could contin
 **7. Backend-as-a-Service**:
 All of Dify's offerings come with corresponding APIs, so you could effortlessly integrate Dify into your own business logic.
 
-
-
 ## Using Dify
 
 - **Cloud <br/>**
@@ -148,13 +140,9 @@ All of Dify's offerings come with corresponding APIs, so you could effortlessly 
 - **[Dify Enterprise](https://dify.ai/dify-enterprise)<br/>**
   For organizations requiring self-hosting, SSO, RBAC Security and Enterprise Support SLAs, please fill out [this form](https://share-na2.hsforms.com/14-09ff5HS92Sh4m3f4yrcw40s9fk) to speak to a solution representative. <br/>
 
-
-
 ## Advanced Setup
 
 For custom configuration, observability, and deployment options, see [Advanced Setup](docs/ADVANCED_SETUP.md).
-
-
 
 ## Community & contact
 
@@ -165,13 +153,9 @@ Choose the channel that best fits your question:
 - [Discord](https://discord.gg/FngNHpbcY7): Chat in real time, share your apps, and connect with other Dify users.
 - [X](https://x.com/dify_ai): Follow Dify for release news and project updates.
 
-
-
 ## Security disclosure
 
 Report vulnerabilities privately through GitHub Security Advisories, following our [security policy](SECURITY.md). Do not disclose them in public issues, discussions, or pull requests.
-
-
 
 ## L
 
@@ -296,4 +280,3 @@ Report vulnerabilities privately through GitHub Security Advisories, following o
 - tsconfig.json (~4 lines)
 - vite.config.ts (~104 lines)
 - web/ (dir, 5001 files, ~849042 lines)
-

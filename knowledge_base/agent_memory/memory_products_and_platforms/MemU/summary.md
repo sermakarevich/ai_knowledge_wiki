@@ -59,7 +59,6 @@ Key queries. Manual retrieval runs the host adapter binary (README:174-181):
 ```bash
 memu-codex retrieve "What should I remember about this project?"
 
-
 # or: memu-claude-code / memu-cursor / memu-openclaw / memu-hermes / memu-workbuddy / memu-cola / memu-pi / memu-agent
 ```
 

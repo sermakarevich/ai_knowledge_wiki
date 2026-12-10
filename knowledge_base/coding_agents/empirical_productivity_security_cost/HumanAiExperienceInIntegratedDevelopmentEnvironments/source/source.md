@@ -9,22 +9,13 @@ Topic: coding_agents
                                          Noname manuscript No.
                                          (will be inserted by the editor)
 
-
-
-
                                          Human-AI Experience in Integrated Development
                                          Environments: A Systematic Literature Review
 
                                          Agnia Sergeyuk · Ilya Zakharov · Ekaterina
                                          Koshchenko · Maliheh Izadi ·
 
-
-
-
                                          Received: date / Accepted: date
-
-
-
 
 arXiv:2503.06195v3 [cs.SE] 15 Jan 2026
                                          Abstract The integration of Artificial Intelligence (AI) into Integrated Development
@@ -62,13 +53,10 @@ arXiv:2503.06195v3 [cs.SE] 15 Jan 2026
                                          E-mail: m.izadi@tudelft.nl
 2                                                                   Agnia Sergeyuk et al.
 
-
 Keywords Human-Computer Interaction · Artificial Intelligence · Integrated
 Development Environment · Programming · User Studies · User Experience
 
 Mathematics Subject Classification (2020) 68N01 · 68T01 · 68U35
-
-
 
 1 INTRODUCTION
 
@@ -113,7 +101,6 @@ and Quality. It also provides a detailed analysis of the study context, empirica
 methods, and proposed future directions. These contributions position this study not
     1   Cursor: The AI Code Editor https://www.cursor.com/
 in-IDE HAX: Literature Review                                                        3
-
 
 as a follow-up review, but as a foundational reference for cumulative and reproducible
 progress in the research field of in-IDE HAX.
@@ -165,7 +152,6 @@ term impact and its role across diverse user groups.
    and trends in HAX research.
 4                                                                    Agnia Sergeyuk et al.
 
-
     – Characterization of HAX research dimensions. We classify research efforts
       into three core aspects: (a) Impact, examining how AI affects developers’ work-
       flows, productivity, and experience; (b) Design, focusing on how AI assistance is
@@ -178,8 +164,6 @@ term impact and its role across diverse user groups.
     By addressing these aspects, we provide a structured overview of in-IDE HAX
 research, informing both academic and industry efforts to design and evaluate AI-
 powered development tools.
-
-
 
 2 METHOD
 
@@ -216,7 +200,6 @@ distinct dimensions: Impact (effects on developers, tasks, and workflows), Desig
 (how AI is integrated into and interacted with in the IDE), and Quality (properties
 of AI outputs such as correctness, security, and readability).
 in-IDE HAX: Literature Review                                                          5
-
 
 2.1 Planning
 
@@ -267,7 +250,6 @@ research questions, key findings, future work, scope (based on the taxonomy defi
 in previous work (Sergeyuk et al., 2024)), and SDLC stage.
 6                                                                   Agnia Sergeyuk et al.
 
-
     To ensure coverage of a diverse range of scholarly sources, we selected several
 well-known digital libraries for our initial search. These included ACM Digital Library,
 DBLP, IEEE Digital Library, ISI Web of Science, ScienceDirect, Scopus, Springer
@@ -276,7 +258,6 @@ ognizing that valuable information can often be found in non-peer-reviewed paper
 Additionally, given the prevalence of positive results in published literature, we in-
 cluded preprints and unpublished dissertations to reduce the risk of excluding studies
 with negative or null findings.
-
 
 2.2 Identifying and Screening
 
@@ -318,10 +299,8 @@ entered the screening phase of the systematic literature review. We identified a
 excluded 30 duplicates appearing across multiple databases. Next, we conducted an
 in-IDE HAX: Literature Review                                                           7
 
-
 initial screening, applying the exclusion criteria and identifying 114 papers out of the
 scope of the current SLR.
-
 
 2.3 Assessing Eligibility
 
@@ -337,7 +316,6 @@ due to insufficient quality scores lower or equal to 2, dictated by insufficient
 and rigor. Excluded papers were accessed by authors as only partially or not sufficient
 in terms of clarity of the statement of the aims of the research, its design, findings
 related to the aims of the research, and value for research or practice.
-
 
 2.4 Backward Snowballing
 
@@ -362,14 +340,12 @@ cite the archival version with its DOI and venue year. As a result, some entries
 2025 in the reference list while remaining within the time window of our review based
 on the preprint date.
 
-
 2.5 Data Extraction
 
 As mentioned in Subsection 2.1, from all 90 eligible papers, we extracted data
 about Authors, Authors’ Affiliation, DOI, Publication Date, Venue, Goal of the Study,
 Research Questions, Key Findings, Future Work with its topic and methodology, Scope,
 8                                                                           Agnia Sergeyuk et al.
-
 
 SDLC Stage. In the later stages of data analysis, we added a Context column to
 indicate whether HAX was studied in a professional or educational setting. Moreover,
@@ -424,7 +400,6 @@ ID Title                                                                 Authors
 
     2   Elicit: The AI Research Assistant https://elicit.com/
 in-IDE HAX: Literature Review                                                                 9
-
 
 ID Title                                                             Authors
 16   Taking Flight with Copilot: Early insights and opportunities    Bird et al. (2022)
@@ -483,7 +458,6 @@ ID Title                                                             Authors
                                                                     Continued on next page
 10                                                                      Agnia Sergeyuk et al.
 
-
 ID Title                                                             Authors
 42   Towards More Effective AI-Assisted Programming: A               Vaithilingam et al.
      Systematic Design Exploration to Improve Visual Studio          (2023)
@@ -540,7 +514,6 @@ ID Title                                                             Authors
                                                                     Continued on next page
 in-IDE HAX: Literature Review                                                                11
 
-
 ID Title                                                             Authors
 67   Identifying the Factors That Influence Trust in AI Code         Brown et al. (2024)
      Completion
@@ -594,16 +567,10 @@ ID Title                                                             Authors
      Highlighting in AI Code Completions                             (2025)
 12                                                                                                   Agnia Sergeyuk et al.
 
-
-
-
   Identification
                       Records identified from:                 Records identified from:            Records identified from
                         Databases (n = 141)               Familiarity with the field (n = 30)   Backward snowballing (n = 30)
                          Registers (n = 17)               Previous version of review (n = 35)       Revision phase (n=3)
-
-
-
 
   Screening
                                                                   Records excluded                   Records excluded
@@ -612,9 +579,6 @@ ID Title                                                             Authors
                              (n = 223)
                                                                 Out of scope (n = 114)              Out of scope (n = 10)
 
-
-
-
   Eligibility
                           Full-​text articles                                                          Full-​text articles
                                                               Full-​text articles excluded
@@ -622,18 +586,11 @@ ID Title                                                             Authors
                                                                          (n = 8)
                               (n = 79)                                                                     (n = 21)
 
-
-
-
   Included
                    Total studies included in review                                               Full-​text articles excluded
                                (n = 90)                                                                      (n = 2)
 
-
-
-
                                                   Fig. 1: Flow diagram of the study.
-
 
 3 RESULTS
 
@@ -646,7 +603,6 @@ top-level dimensions. We also examine future work directions proposed in the rev
 literature and methodological patterns of the studies. As described in Figure 1 and
 Section 2, we screened a total of 256 papers, 100 of which were assessed for eligibility,
 with 90 included in the final review stage.
-
 
 3.1 Context of studies
 
@@ -666,14 +622,11 @@ specify a target SDLC stage, instead evaluating AI tooling for general programmi
 use without stage-level framing, indicating a gap in contextual precision.
 in-IDE HAX: Literature Review                                                                                                      13
 
-
-
                           5, 9, 10, 11
                          17, 20, 22, 25
  Educational             27, 29, 32, 39
                          52, 53, 74, 75
                            80, 84, 88
-
 
                                                1, 2, 3, 4, 6, 7, 8, 12, 13, 14, 15, 16, 18, 19, 21
                                           23, 24, 26, 28, 30, 31, 33, 34, 35, 36, 37, 38, 40, 41, 42
@@ -686,14 +639,9 @@ use without stage-level framing, indicating a gap in contextual precision.
 
                                           Fig. 2: Paper IDs by Context.
 
-
-
-
                              IDs:                   IDs:                                                Total N:
  Educational                  25               10, 32, 39, 88                                             13          40
                                                    11, 25
-
-
 
                                                                                                                           Number of Papers
                                                                                                                       30
@@ -715,7 +663,6 @@ use without stage-level framing, indicating a gap in contextual precision.
 
                              Fig. 3: Paper IDs by Context and SDLC stage.
 
-
     Educational studies primarily focus on pedagogical insights. These studies often
 investigate how students use AI tools to learn programming or solve computational
 problems. While a few studies address coding (6/16) and requirements formulation
@@ -732,10 +679,8 @@ exploratory nature of educational research.
    research to contextualize AI tool usage across all stages of the SDLC.
 14                                                                                                 Agnia Sergeyuk et al.
 
-
                                                                       Number of Papers
                                                       0       2      4     6        8   10   12     14
-
 
             Algorithmic coding    10, 3, 16, 9, 6, 12, 1, 5       34, 32, 17, 39, 29, 43, 23, 31 58, 90, 77, 79, 54, 80, 86, 74
                                            8, 13                    25, 28, 40, 41, 18, 38, 26           75, 50, 76, 72
@@ -764,7 +709,6 @@ exploratory nature of educational research.
 
                           Fig. 4: Paper IDs by Types of tasks and Year.
 
-
     Analysis of tasks assigned to the participants of studies reveals that they change
 over the three years. Early studies rely on smaller algorithmic exercises similar to
 LeetCode3 -type programming tasks. Later studies introduce tasks that require data
@@ -783,16 +727,9 @@ task descriptions to support comparison across studies.
 //leetcode.com/
 in-IDE HAX: Literature Review                                                                           15
 
-
-
-
                         70
 
-
                         60
-
-
-
 
      Number of Papers
                                  4, 5, 6, 7, 8, 9
@@ -817,9 +754,7 @@ task descriptions to support comparison across studies.
                         0
                                    Impact                   Design                   Quality
 
-
                                      Fig. 5: Paper Counts and IDs by Scope.
-
 
     A subset of studies conceptualizes programming with AI as a form of pair pro-
 gramming, where AI acts as a collaborative partner (Zhou et al., 2025b; Imai, 2022;
@@ -827,8 +762,6 @@ Zhou and Li, 2023; Bird et al., 2022; Kazemitabaar et al., 2023a). This perspect
 highlights the evolving view of AI as not just a tool but a collaborator, representing a
 growing trend in co-creative programming workflows and suggesting new opportunities
 and challenges for both practitioners and educators.
-
-
 
 3.2 Impact
 
@@ -850,7 +783,6 @@ implementation of an HTTP server in JavaScript up to 55.8% faster than control
 groups (Peng et al., 2023), while other investigators observed productivity gains
 ranging from 26% to 35% for complex tasks, across many files, and in proprietary
 16                                                                 Agnia Sergeyuk et al.
-
 
 contexts (Pandey et al., 2024). These improvements are partially attributed to fewer
 context switches and reduced boilerplate coding, enabling developers to offload repet-
@@ -886,7 +818,6 @@ modification is associated with better results in self-paced CS1 tasks, and prom
 is a learnable activity that raises solve rates when taught explicitly (Kazemitabaar
 et al., 2023b; Denny et al., 2023).
 
-
 3.2.1 Attitude
 
 A subset of studies (11/74) examines user attitude toward AI assistance in IDEs,
@@ -902,7 +833,6 @@ In addition, developers treat suggestions in test files more cautiously than tho
 production files, and they are less likely to accept code completion suggestions when
 writing tests (Brown et al., 2024).
 in-IDE HAX: Literature Review                                                        17
-
 
     Attitude relates to reliance. Over-reliance appears when users accept AI output
 without sufficient checking, and under-reliance appears when they dismiss correct
@@ -920,7 +850,6 @@ et al., 2022). Professional developers sometimes under-rely and reject correct o
 that lack a clear rationale (Sun et al., 2022). Tooling can mediate both patterns. Live
 programming environments that surface runtime values reduce the effort of review
 and support more calibrated acceptance decisions (Ferdowsi et al., 2024).
-
 
 3.3 Design
 
@@ -954,7 +883,6 @@ rationales before revealing solutions, and reusable prompt solution pairs delive
 step-by-step dialogues (Kazemitabaar et al., 2025). A central challenge in AI-assisted
 development is ensuring that AI-generated code aligns with user intent (Fagadau et al.,
 18                                                                   Agnia Sergeyuk et al.
-
 
 2024; Denny et al., 2023; OBrien et al., 2024). Therefore, studies investigating prompt
 formulation demonstrate that structured and well-contextualized prompts lead to
@@ -1006,10 +934,8 @@ Domain-specific solutions, such as Slide4N (Wang et al., 2023b) for human-AI col
 oration in computational notebooks and RealHumanEval (Mozannar et al., 2024c)
 in-IDE HAX: Literature Review                                                        19
 
-
 for LLM performance evaluation in software engineering, illustrate the diversity of
 AI integrations in development workflows.
-
 
 3.4 Quality
 
@@ -1058,11 +984,9 @@ generated code, how they prompt AI models, and whether they develop strategies f
 AI-assisted debugging (Weber et al., 2024; Mozannar et al., 2024c; Sandoval et al.,
 20                                                                Agnia Sergeyuk et al.
 
-
 2023; Al Madi, 2022; de Moor et al., 2024). Best practices for improving AI-assisted
 development quality extend beyond tool design and include education, training, and
 overall workflow adaptation.
-
 
 3.5 Methodologies
 
@@ -1093,7 +1017,6 @@ with the exception of two A/B studies, one with 535 participants (Mozannar et al
 participants. As expected, survey-based studies had the largest sample sizes, ranging
 from 68 to 2,047 participants (median = 507).
 
-
 3.6 Future Work Suggested by Existing Literature
 
 To address RQ3, we analyzed 250 future work statements extracted from the reviewed
@@ -1109,8 +1032,6 @@ other studies, but these connections are not always explicit, reflecting a fragm
 research landscape. Common topics like productivity, audit of AI-generated code,
 and usability of designed AI tools appear across studies but are addressed in isolated
 in-IDE HAX: Literature Review                                                                               21
-
-
 
                                                    11, 15, 16, 17, 21, 30, 34, 35, 38, 40, 41, 45, 48, 49
                        Productivity                50, 52, 70, 72, 73, 74, 75, 77, 78, 82, 83, 84, 88, 89
@@ -1163,17 +1084,10 @@ and usability of designed AI tools appear across studies but are addressed in is
                                           24, 59
                       User control         69
 
-
-
-
                                       0                5           10          15          20          25
                                                                    Number of Papers
 
-
-
                Fig. 6: Paper IDs for Topics of suggested future work.
-
-
 
 contexts without direct cross-referencing. This lack of continuity limits the field’s
 ability to build cumulative knowledge effectively.
@@ -1195,7 +1109,6 @@ et al., 2024; Kazemitabaar et al., 2025). Authors also recommend evaluations tha
 
                                                                                                       Count
                                                                    0       1          2     3        4     5         6       7        8       9
-
 
                                              40, 45, 50 11, 17, 38 15, 21, 35 30, 50, 78
         Productivity                         70, 74, 75 50, 52 40, 48, 50         89     77, 82, 84 74,83,75,8977 34, 41, 72          49, 52
@@ -1260,8 +1173,6 @@ Context enrichment 18, 37
 Fig. 7: Paper IDs for co-occurrence between Topic on the y-axis and Method on
 the x-axis for suggested future work.
 
-
-
 account for project and environment factors Peng et al. (2023); Feldman and Anderson
 (2024); Zhou et al. (2025b). Several papers connect productivity to interface and
 workflow choices and propose concrete design changes and controls (Ziegler et al.,
@@ -1276,7 +1187,6 @@ stiren et al., 2022; Liu et al., 2024). Some papers extend audits to SDLC touchp
 and to interfaces that surface risk at decision time (Liang et al., 2024; Asare et al.,
 2024; Liu et al., 2024; Kruse et al., 2024; Pearce et al., 2022; Vasconcelos et al., 2025).
 in-IDE HAX: Literature Review                                                         23
-
 
      Prompting support centers on guided interactions and safe practice. Sugges-
 tions include structured conversational prompting and refinement aids (Jiang et al.,
@@ -1329,7 +1239,6 @@ ments. Suggestions include non-linear input and new interaction media (McNutt et
 et al., 2023), chat or dialogue interfaces for automation control (Shlomov et al., 2024),
 24                                                                  Agnia Sergeyuk et al.
 
-
 and consistent propagation of edits and assumptions (Kazemitabaar et al., 2024a).
 For context, papers recommend memory management, dynamic prompts that reflect
 project artifacts, and search-based integrations (Ross et al., 2023b; Wang et al., 2023b;
@@ -1349,7 +1258,6 @@ groups (Ross et al., 2023a; Feldman and Anderson, 2024; Peng et al., 2023).
     Taken together, these directions indicate the need for larger and longer evaluations,
 stronger audit and verification assets, broader life cycle coverage, and adaptive
 assistance that is explainable and under user control.
-
 
 4 Discussion
 
@@ -1380,7 +1288,6 @@ move from isolated completions to co-creative workflows. It also raises concrete
 in both contexts, namely training in model interaction and oversight in professional
 teams, and scaffolds that keep learners in control in educational settings. In summary,
 in-IDE HAX: Literature Review                                                           25
-
 
 the evidence is richest for professional coding and maintenance, with a growing variety
 in task types and a notable reporting gap on the SDLC stage. The next step is to
@@ -1433,7 +1340,6 @@ et al., 2025). In educational settings, structured prompts, brief rationales, st
 contribution, and quick checks inside the IDE help learners stay in control (Robe
 26                                                                  Agnia Sergeyuk et al.
 
-
 and Kuttal, 2022; Kazemitabaar et al., 2024b, 2023a; Prather et al., 2024; Zhou and
 Li, 2023). Embodied or mixed reality agents are useful when the goal is to practice
 collaboration routines with feedback tied to the editor context (Manfredi et al., 2023).
@@ -1485,7 +1391,6 @@ Gardella et al., 2024; Ferdowsi et al., 2024). Personalization is equally freque
 and should aim at policies that adapt timing, modality, scope, and context to user
 in-IDE HAX: Literature Review                                                           27
 
-
 profile and task state, with simple controls for frequency and snooze (Vaithilingam
 et al., 2023; Ross et al., 2023a; de Moor et al., 2024; Chopra et al., 2024; Koohestani
 and Izadi, 2025). Explainability and transparency are requested by fifteen papers
@@ -1527,7 +1432,6 @@ methodological rigor through justified sample sizes, preregistration where appro
 transparent reporting, and collaboration with industry for larger, ecologically valid,
 and longitudinal evaluations.
 
-
 4.1 Threats to the Validity
 
 While gathered findings provide valuable insights, in any scientific study, it is essential
@@ -1536,7 +1440,6 @@ and generalizability of the research findings.
     Sampling Bias: Despite efforts to include well-known libraries and refine the
 search string, the possibility of sampling bias remains. Our recall-oriented query
 28                                                                  Agnia Sergeyuk et al.
-
 
 design can bias the pool toward professional contexts, since educational deployments
 do not always occur inside full IDEs or are indexed under alternative platforms. We
@@ -1574,7 +1477,6 @@ to assess the performance of their projects, teams, or technologies. By fosterin
 collaborative environment, we can develop strategies that balance the demands of
 industrial collaboration with the standards of academic research.
 
-
 5 CONCLUSION
 
 This review offers a structured synthesis of current research on AI-powered assistance
@@ -1588,7 +1490,6 @@ AI assistance during code writing and modification, it leaves other critical sta
 such as requirements analysis, testing, and deployment underexplored. To make
 progress, the field must broaden its lens. Future research should investigate diverse
 in-IDE HAX: Literature Review                                                            29
-
 
 AI assistants across varied development environments, extend coverage to earlier and
 later lifecycle stages, and prioritize longitudinal and comparative designs that capture
@@ -1610,24 +1511,19 @@ Acknowledgements This work was conducted as part of the AI for Software Engineer
 gratefully acknowledge the financial support provided by JetBrains, which made this research
 possible.
 
-
-
 Declarations
 
 Funding
 
 This research was supported by JetBrains Research.
 
-
 Ethical approval
 
 Not applicable.
 
-
 Informed consent
 
 Not applicable.
-
 
 Author Contributions
 
@@ -1635,22 +1531,18 @@ Agnia Sergeyuk, Ilya Zakharov, Ekaterina Koshchenko: Conceptualization, methodol
 ogy, literature survey, writing, original draft, and editing.
 Maliheh Izadi: Conceptualization, methodology, writing, original draft, and review.
 
-
 Data availability
 
 All data are available in our supplementary materials (Sergeyuk et al., 2025).
 30                                                               Agnia Sergeyuk et al.
 
-
 Conflict of interest
 
 The authors declare that they have no conflict of interest.
 
-
 Clinical Trial Number
 
 Not applicable.
-
 
 References
 
@@ -1692,7 +1584,6 @@ Brown A, D’Angelo S, Murillo A, Jaspan C, Green C (2024) Identifying the facto
   influence trust in ai code completion. In: Proceedings of the 1st ACM International
   Conference on AI-Powered Software, pp 1–9
 in-IDE HAX: Literature Review                                                      31
-
 
 Caine K (2016) Local standards for sample size at chi. In: Proceedings of the 2016
   CHI conference on human factors in computing systems, pp 981–992
@@ -1745,7 +1636,6 @@ Gu K, Grunde-McLaughlin M, McNutt A, Heer J, Althoff T (2024) How do data
   analysts respond to ai assistance? a wizard-of-oz study. In: Proceedings of the 2024
 32                                                               Agnia Sergeyuk et al.
 
-
   CHI Conference on Human Factors in Computing Systems, pp 1–22
 Guo J, Mohanty V, Piazentin Ono JH, Hao H, Gou L, Ren L (2024) Investigating
   interaction modes and user agency in human-llm collaboration for domain-specific
@@ -1796,7 +1686,6 @@ Kazemitabaar M, Ye R, Wang X, Henley AZ, Denny P, Craig M, Grossman T
 Kazemitabaar M, Huang O, Suh S, Henley AZ, Grossman T (2025) Exploring the de-
   sign space of cognitive engagement techniques with ai-generated code for enhanced
 in-IDE HAX: Literature Review                                                       33
-
 
   learning. In: Proceedings of the 30th International Conference on Intelligent User
   Interfaces, pp 695–714
@@ -1849,7 +1738,6 @@ Mastropaolo A, Pascarella L, Guglielmi E, Ciniselli M, Scalabrino S, Oliveto R,
   Software Engineering (ICSE), IEEE, pp 2149–2160
 34                                                               Agnia Sergeyuk et al.
 
-
 McNutt AM, Wang C, Deline RA, Drucker SM (2023) On the design of ai-powered
   code assistants for notebooks. In: Proceedings of the 2023 CHI conference on
   human factors in computing systems, pp 1–16
@@ -1900,7 +1788,6 @@ Prather J, Reeves BN, Leinonen J, MacNeil S, Randrianasolo AS, Becker BA, Kimmel
   generative ai for novice programmers. In: Proceedings of the 2024 ACM Conference
   on International Computing Education Research-Volume 1, pp 469–486
 in-IDE HAX: Literature Review                                                       35
-
 
 Puryear B, Sprint G (2022) Github copilot in the classroom: learning to code with ai
   assistance. Journal of Computing Sciences in Colleges 38(1):37–47
@@ -1953,7 +1840,6 @@ Süße T, Kobert M, Grapenthin S, Voigt BF (2023) Ai-powered chatbots and the
   689–705
 36                                                              Agnia Sergeyuk et al.
 
-
 Tan CW, Guo S, Wong MF, Hang CN (2023) Copilot for xcode: exploring ai-assisted
   programming by prompting cloud-based large language models. arXiv preprint
   arXiv:230714349
@@ -2005,7 +1891,6 @@ Wang Z, Zhou Z, Song D, Huang Y, Chen S, Ma L, Zhang T (2025) Towards
   Engineering (ICSE), IEEE Computer Society, pp 717–717
 in-IDE HAX: Literature Review                                                      37
 
-
 Weber T, Brandmaier M, Schmidt A, Mayer S (2024) Significant productivity gains
   through programming with large language models. Proceedings of the ACM on
   Human-Computer Interaction 8(EICS):1–29
@@ -2052,4 +1937,3 @@ Ziegler A, Kalliamvakou E, Li XA, Rice A, Rifkin D, Simister S, Sittampalam
   G, Aftandilian E (2022) Productivity assessment of neural code completion. In:
   Proceedings of the 6th ACM SIGPLAN International Symposium on Machine
   Programming, pp 21–29
-

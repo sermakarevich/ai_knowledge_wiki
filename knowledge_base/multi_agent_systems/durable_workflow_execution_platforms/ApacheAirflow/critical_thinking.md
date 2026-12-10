@@ -58,4 +58,3 @@
 - Risk if skipped: reinventing retryable scheduling, backfill semantics, and audit UI; risk if adopted fully: forcing interactive agents through daily-DAG-shaped holes.
 - Next step: pilot one eval/retraining DAG on KubernetesExecutor with `airflowctl`-driven deploys before committing platform-wide.
 - Call: **trial**
-

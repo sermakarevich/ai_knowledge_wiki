@@ -15,9 +15,6 @@ Topic: coding_agents
                                          KAINAN LI, Shandong University, China
                                          ZHONGHANG LU, Fudan University, China
 
-
-
-
 arXiv:2604.19305v1 [cs.SE] 21 Apr 2026
                                          HAO TAN, Shandong University, China
                                          XIRAN LYU, Shandong University, China
@@ -44,7 +41,6 @@ arXiv:2604.19305v1 [cs.SE] 21 Apr 2026
                                          ∗ Both authors contributed equally to this research.
                                          † Corresponding author.
 
-
                                          Authors’ Contact Information: Linhao Wu, wulinhao@mail.sdu.edu.cn, Shandong University, China; Yifei Pei, peiyifei@
                                          mail.sdu.edu.cn, Shandong University, China; Zhen Yang, zhenyang@sdu.edu.cn, Shandong University, China; Kainan Li,
                                          likainan@mail.sdu.edu.cn, Shandong University, China; Zhonghang Lu, 25213050288@m.fudan.edu.cn, Fudan University,
@@ -63,10 +59,8 @@ arXiv:2604.19305v1 [cs.SE] 21 Apr 2026
                                          ACM 1557-735X/2018/8-ART111
                                          https://doi.org/XXXXXXX.XXXXXXX
 
-
                                                                                                    J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 111:2                                                                                                 Wu et al.
-
 
 generation into a hierarchical, iterative process, in which the LLM progressively refines candidate patches
 using both prior repair attempts and newly observed runtime states.
@@ -119,7 +113,6 @@ thereby exposing intermediate runtime states and progressively localizing bug ca
 
 J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 DebugRepair: Enhancing LLM-Based Automated Program Repair via Self-Directed Debugging                          111:3
-
 
 is imperative to augment LLM-based APR tools with such a debugging-oriented cognitive process,
 thereby alleviating their reasoning burden when handling complex bugs.
@@ -208,10 +201,7 @@ and repair complex bugs. In summary, the main contributions of this paper are as
                   7: }                                                                                                        6: }
                                                     Incorrect Patch                            wrong variable.                                                 Correct Patch
 
-
-
                                                      Fig. 1. Motivation Example of DebugRepair.
-
 
   models. We further perform comprehensive ablation studies to validate the effectiveness of each
   component in the framework.
@@ -248,7 +238,6 @@ the LLM to proactively insert print statements and analyze the resulting debuggi
 
 J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 DebugRepair: Enhancing LLM-Based Automated Program Repair via Self-Directed Debugging                            111:5
-
 
 than passively consuming outcome-level failure symptoms, we can empower the model to precisely
 resolve the underlying logic errors.
@@ -311,11 +300,9 @@ definition or usage, denoted as 𝑉𝑖 ) are merged into 𝑉𝑟𝑒𝑞 to e
                                                                                                                                                          …
                                                                                                                                                         System.out.
 
-
                   Test Class
                                                                                                                                                         print(x);
                                                                                                                      Insert Print                       System.out.
-
 
                                                                                                                       Statement
                                                                                                                                                         print(y);
@@ -337,7 +324,6 @@ definition or usage, denoted as 𝑉𝑖 ) are merged into 𝑉𝑟𝑒𝑞 to e
                                                                                                                                                                                         System.out.
 
            s1.add(new Year(2009), 100.0);                                                                             Statement                          print(y);                      print(y);
-
 
            s1.add(new Year(2010), 101.0);
            s1.add(new Year(2011), 102.0);                                                                                                          Rule-based                       Verified
@@ -386,8 +372,6 @@ definition or usage, denoted as 𝑉𝑖 ) are merged into 𝑉𝑟𝑒𝑞 to e
            assertEquals(101.0, s2.getMaxY(), EPSILON);                              System.out.println("// DEBUG before return: copy.size=" + copy.data.size()            // DEBUG before return: copy.size=2,
        }                                                                                    + ", copy.maxY=" + copy.maxY);                                                copy.maxY=102.0
                                                               Purified Test                                                Instrumented Function                                                  Runtime Trace
-
-
 
                                                                                                               Fig. 2. Overview of DebugRepair.
 
@@ -438,7 +422,6 @@ locate each method definition according to D𝑚 and 𝑇𝑚𝑖𝑛 , extracti
 J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 DebugRepair: Enhancing LLM-Based Automated Program Repair via Self-Directed Debugging                            111:7
 
-
  Algorithm 1: Test Semantic Purification
   Input: 𝑇 : the failing test method, 𝑠 𝑓 𝑎𝑖𝑙 : the failure-triggering statement, C: the AST of the test class
   Output: 𝑇𝑚𝑖𝑛 : the purified test method, D: the set of external dependencies
@@ -480,9 +463,6 @@ J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 34 D := FetchDefinitions(D𝑚 , D𝑣 , C);                 // Form the complete external dependencies
 35 return ⟨𝑇𝑚𝑖𝑛 , D⟩;                                              // return the purified context
 
-
-
-
 objects. Whereafter, we make an intersection with fields declared in 𝐶 to fetch directly or indirectly
 dependent fields of 𝑇𝑚𝑖𝑛 , denoting as D𝑣 . Finally, we fetch those required field declarations and
 method definitions according to D𝑚 and D𝑣 from 𝐶, forming the complete external dependencies
@@ -492,7 +472,6 @@ while reducing the length of irrelevant logs.
 
                                                     J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 111:8                                                                                                                                                      Wu et al.
-
 
 3.3     Simulated Instrumentation
 Existing LLM-based APR approaches often rely on outcome-level failure symptoms (e.g., stack
@@ -534,8 +513,6 @@ The detailed insertion instructions are shown in Figure 4.
 
                                                                                   Error Information
 
-
-
                                              Fig. 4. Instrumentation Prompt Template.
 
    However, LLM-generated instrumentation may introduce unintended edits beyond print state-
@@ -561,7 +538,6 @@ logging statement before it to record both the condition and its specific value 
 
 J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 DebugRepair: Enhancing LLM-Based Automated Program Repair via Self-Directed Debugging                          111:9
-
 
  Algorithm 2: Rule-based Instrumentation
    Input: 𝐹𝑏𝑢𝑔𝑔𝑦 : buggy function
@@ -607,9 +583,6 @@ J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 38      return 𝑠 1, 𝑠 2, 𝑡
 39 return
 
-
-
-
 the unexpected changing of certain variables in 𝑐 owing to the repeated execution, we assign the
 value of 𝑐 to a temporal variable 𝑡 for logging, simultaneously replacing 𝑐 with 𝑡 as the condition
 expression of the if statement as well. For While and For statements, we still have to resolve the
@@ -617,7 +590,6 @@ repeated computation issue during the instrumentation, but we cannot simply repl
 
                                                   J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 111:10                                                                                        Wu et al.
-
 
 condition with a temporal variable as If statements, because it will be repeatedly computed to
 examine the reachability of loop boundary. Therefore, we first replace the loop condition with True,
@@ -673,9 +645,6 @@ J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
                                                                                        public final void translate(CharSequence input, Writer out) throws IOException {
                                   Repair Prompt Template                                    if (out == null) {
 
-
-
-
                                                                                                                                                                                      Buggy Function
                                                                                                 throw new IllegalArgumentException("The Writer must not be null");
                  You are a helpful assistant that fixes Java code.                          }
@@ -687,7 +656,6 @@ J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 
                                                                                         // Failing Test #1: testEscapeSurrogatePairs
                  Buggy lines are marked with '// Buggy Line' as hints. The actual
-
 
                                                                                                                                                                                      Test Context
                                                                                        @Test
@@ -709,9 +677,6 @@ J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
                                                                                        [Failure message] java.lang.StringIndexOutOfBoundsException: String index out of range: 2
                                          Error Information
                                                                                        public final void translate(CharSequence input, Writer out) throws IOException {
-
-
-
 
                                                                                                                                                                                      Instrumented Function and Runtime Trace
                                                                                            System.out.println("// START_DEBUG");
@@ -735,12 +700,7 @@ J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
                  ``` block.                                                            // 1) testEscapeSurrogatePairs(org.apache.commons.lang3.StringUtilsTest)
                                                                                        // java.lang.StringIndexOutOfBoundsException: String index out of range: 2
 
-
-
                                                 Fig. 5. Illustration of the Prompt Construction.
-
-
-
 
   𝐹𝑏𝑢𝑔𝑔𝑦 , its instrumented version 𝐹𝑖𝑛𝑠𝑡 , the purified test context ⟨𝑇𝑚𝑖𝑛 , D⟩, the serialized dynamic
   trace 𝜏𝑟𝑢𝑛𝑡𝑖𝑚𝑒 , as well as the initial failed patch 𝑃0 and its corresponding error message 𝐸 0 . The
@@ -773,7 +733,6 @@ outputs a set of plausible patches.
 
                                                                                        J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 111:12                                                                                            Wu et al.
-
 
 4     Experimental Setup
 4.1      Research Questions
@@ -821,12 +780,8 @@ into these correct Java programs.
                             QuixBugs-Python         40           40          40          40
                             HumanEval-Java          163          163         163         74
 
-
-
-
 J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 DebugRepair: Enhancing LLM-Based Automated Program Repair via Self-Directed Debugging                         111:13
-
 
 4.3    Baselines
 To make a comprehensive evaluation on Defects4J and QuixBugs, we compare DebugRepair against
@@ -841,7 +796,6 @@ uses a basic prompt without providing additional feedback, serving as a foundati
 Following the common practice in the APR community [19, 35, 37, 38, 47, 50], we report the results
 provided by their original papers.
 
-
 4.4    Evaluation Metrics
 Following previous work [11, 15, 16, 19, 47, 48], we consider two widely used metrics to evaluate
 the effectiveness of both DebugRepair and baselines:
@@ -850,7 +804,6 @@ the effectiveness of both DebugRepair and baselines:
   test cases after fixing, without further verification.
 • Number of Correct Fixes (# Correct): Measures the number of programs that are successfully
   fixed based on a manual review of the generated plausible patches.
-
 
 4.5    Implementation
 For our experiments, we primarily adopt gpt-3.5-turbo (referred to as GPT-3.5) [1] as the backbone
@@ -870,7 +823,6 @@ server running Ubuntu 20.04 with two Intel Xeon Gold 6138 CPUs and 251 GB of RAM
 parsing and code manipulation for both Java and Python programs are implemented using the
 tree-sitter [3].
 
-
 5     Experimental Results
 In this section, we present the experimental results to answer the research questions formulated
 in Section 4.1. We systematically evaluate the effectiveness, robustness, and generalizability of
@@ -878,7 +830,6 @@ DebugRepair on widely used benchmarks (Defects4J, QuixBugs, and HumanEval-Java).
 
                                                   J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 111:14                                                                                                             Wu et al.
-
 
 5.1      RQ1: Comparison with SOTA Approaches
 To answer RQ1, we evaluate the overall repair effectiveness of DebugRepair by comparing it against
@@ -940,7 +891,6 @@ results show that DebugRepair is capable of correctly fixing all 40 bugs in both
 J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 DebugRepair: Enhancing LLM-Based Automated Program Repair via Self-Directed Debugging                                                                                                                   111:15
 
-
                               Table 3. Number of correct fixes across different projects on Defects4J.
 
   Approach       Chart    Closure         Lang     Math          Mockito          Time        Cli   Codec   Collect   Compress    Csv     Gson          Core   Databind             Xml   Jsoup   JxPath   Total
@@ -993,21 +943,15 @@ making it a strong complement to existing work.
                                                                                   11                                          22                         20
                                                                                                                                                                                      4
 
-
                                     14                                   2                                                               14                                 1
                                               14             2                                                                                     23          4
                                                    4                                                                                                     5
 
-
-
                           (a) Venn on Defects4J-V1.2                                                                             (b) Venn on Defects4J-V2.0
      Fig. 6. Bug Fix Venn Diagram on Defects4J (DebugRepair, RepairAgent, ThinkRepair, BaseChatGPT)
 
-
-
                                                                                                       J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 111:16                                                                                                                                                                     Wu et al.
-
 
                        ChatRepair                         ContrastRepair                               ChatRepair                        ContrastRepair
                                         8                           3                                                   1                         1
@@ -1020,16 +964,12 @@ making it a strong complement to existing work.
                                                                                 10                         39                       24
                                                                                                                                                               21
 
-
                                     3                                   4                                           1                                 1
                                                  3         6                                                                    1         7
                                                      10                                                                             35
 
-
-
                        (a) Venn on Defects4J-V1.2                                                      (b) Venn on Defects4J-V2.0
          Fig. 7. Bug Fix Venn Diagram on Defects4J (DebugRepair, ChatRepair, ContrastRepair, TSAPR)
-
 
    Case Study. To further illustrate the effectiveness of DebugRepair, we present a case study on the
 Lang-6 bug from Defects4J, as shown in Figure 8. DebugRepair successfully generates a correct patch
@@ -1119,9 +1059,6 @@ J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
               + System.out.println("// END_DEBUG");                                                 1                 }
              }                                                                                                    }                                                            Correct Patch
 
-
-
-
               Fig. 8. An illustration of the self-directed debugging process on the Lang-6 bug.
 Table 4. Repair results of different repair scenarios for DebugRepair and baselines on Defects4J and QuixBugs
 (# Correct/# Plausible).
@@ -1144,7 +1081,6 @@ Feedback-based
 
   are highlighted in bold, while the second-ranked ones are highlighted in underlines.
 
-
 GPT-3.5 backbone, DebugRepair frequently outperforms the top-performing LLM-based approaches,
 such as ReinFix and TSAPR. For example, on Defects4J-V1.2, DebugRepair achieves the highest
 number of SF fixes (111), directly outperforming TSAPR (108) and ReinFix (104). On Defects4J-V2.0,
@@ -1161,7 +1097,6 @@ the iterative refinement of a given candidate patch. Hence, the latter category 
 
                                                                                                        J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 111:18                                                                                              Wu et al.
-
 
 to TSAPR and can be integrated into it for further improvement during the patch refinement.
 Under this refinement-oriented philosophy, DebugRepair significantly outperforms ChatRepair and
@@ -1202,7 +1137,6 @@ simpler, line-level fixes.
  x Answer to RQ2: DebugRepair achieves SOTA performance on complex repairs while maintaining
  competitive performance on simpler bugs, demonstrating its effectiveness across different repair scenarios.
 
-
 5.3      RQ3: Generalizability Across Different LLMs
 To evaluate the model-agnostic nature of DebugRepair, we implement DebugRepair across five
 distinct LLMs, encompassing general models, code models, and commercial models. Table 5 summa-
@@ -1214,7 +1148,6 @@ ments, increasing the number of correct fixes for Qwen2.5-7B and Qwen2.5-32B by 
 
 J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 DebugRepair: Enhancing LLM-Based Automated Program Repair via Self-Directed Debugging                                         111:19
-
 
 Table 5. Comparison results between vanilla LLMs and DebugRepair on Defects4J (# Correct/# Plausible).
 
@@ -1235,9 +1168,6 @@ Table 5. Comparison results between vanilla LLMs and DebugRepair on Defects4J (#
                  GPT-3.5                            75/104     56/74       36/45    67/100       49/73       31/44   142/204
                  GPT-3.5 (DebugRepair)             111/146    82/102       55/61   113/137      83/100       50/55   224/283
   Φ Note that the highest numbers of plausible and correct fixes are highlighted in bold.
-
-
-
 
 respectively. Similarly, for code models, Qwen2.5-Coder-7B achieves an increase of 30 correct fixes.
 The improvements are most pronounced in commercial models, where DebugRepair increases
@@ -1271,10 +1201,8 @@ leverage the runtime evidence provided by DebugRepair more effectively.
  of their size, type, or architecture. On average, it improves the number of correct fixes by 51.3% across the
  evaluated models.
 
-
                                                        J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 111:20                                                                                                        Wu et al.
-
 
 5.4      RQ4: Ablation Study
 To understand the contribution of each component in DebugRepair, we conduct an ablation study
@@ -1299,7 +1227,6 @@ dataset using GPT-3.5 as the backbone LLM.
               w/o-Rule-based Instrumentation        227               ↓ 19.4%       181           ↓ 19.2%
               DebugRepair                           283                 –           224             –
                  Φ Note that the highest numbers of plausible and correct fixes are highlighted in bold.
-
 
    Effectiveness of test purification. Removing test semantic purification leads to a substantial
 performance decline, with the number of correct fixes dropping from 224 to 164, corresponding
@@ -1330,7 +1257,6 @@ based instrumentation is removed, and only the rule-based strategy is retained, 
 J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 DebugRepair: Enhancing LLM-Based Automated Program Repair via Self-Directed Debugging                               111:21
 
-
 fixes drops from 224 to 189. When the rule-based fallback is removed and failed LLM instrumentation
 cases are skipped, the number further drops to 181. Similar performance drops are also shown in
 plausible fixes. The above results suggest that the two strategies are complementary. LLM-based
@@ -1343,7 +1269,6 @@ invalid or fails the consistency check.
  in correct fixes (19.9%–26.8%), proving that all components are jointly essential. Further ablation within the
  simulated debugging stage shows that both LLM-based instrumentation and the rule-based fallback are
  necessary.
-
 
 5.5   RQ5: Generality to Unseen Bugs
 In light of prevailing concerns regarding potential data leakage from established benchmarks,
@@ -1368,7 +1293,6 @@ results while utilizing a significantly smaller patch size compared to the basel
 results confirm that the effectiveness of DebugRepair stems from its unique debugging design
 rather than mere memorization, highlighting its generalization capability to unseen bugs.
 
-
                 Table 7. Repair results for DebugRepair and baselines on HumanEval-Java.
 
              Approach                      Patch Size                  # Plausible                # Correct
@@ -1377,16 +1301,11 @@ rather than mere memorization, highlighting its generalization capability to uns
              DebugRepair                       32                         153                        153
                 Φ Note that the highest numbers of plausible and correct fixes are highlighted in bold.
 
-
-
-
  x Answer to RQ5: DebugRepair maintains high effectiveness on unseen bugs, confirming that its perfor-
  mance stems from the debugging-driven reasoning process rather than data memorization.
 
-
                                                         J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 111:22                                                                                        Wu et al.
-
 
 6     Discussion
 6.1      Impact of Hyper-parameters
@@ -1414,7 +1333,6 @@ Considering both repair effectiveness and computational overhead, we set 𝑁�
 yields the default configuration of 6×4+8, which provides a favorable trade-off between effectiveness
 and cost under a limited budget.
 
-
 6.2      Cost Analysis
 To comprehensively evaluate the practicality of the proposed framework, we analyze the cost
 differences between DebugRepair and existing APR tools in terms of patch size, token consumption,
@@ -1436,15 +1354,10 @@ pared to the recent SOTA baselines TSAPR and ReinFix (both costing $0.06 per bug
 achieves a substantial cost reduction of 35.0%. Moreover, this cost is only 27.9% of the $0.14 ex-
 penditure reported by both ChatRepair (today’s pricing) and RepairAgent. Crucially, DebugRepair
 
-
 J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 DebugRepair: Enhancing LLM-Based Automated Program Repair via Self-Directed Debugging                                                                                111:23
 
-
                                               200
-
-
-
 
                     Number of Correct Fixes
                                               180
@@ -1465,18 +1378,12 @@ J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 
                                               240
 
-
-
-
                     Number of Correct Fixes
                                               220
 
-
                                               200
 
-
                                               180
-
 
                                               160
                                                     0    1     2    3   4       5   6     7    8  9 10 11 12 13          14     15       16   17   18   19   20
@@ -1485,7 +1392,6 @@ J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
                                                              (b) Repair performance under different augmentation budgets.
 
              Fig. 9. Impact of hyper-parameter settings on the repair performance of DebugRepair.
-
 
 achieves this superior cost-efficiency while simultaneously delivering a higher number of cor-
 rect fixes, demonstrating the ability of the proposed framework to yield SOTA performance at a
@@ -1503,7 +1409,6 @@ DebugRepair (Ours)                                                              
 
     bug is highlighted in bold.                                                                    1
 
-
 7    Threats to Validity
 Threats to construct validity. The primary concern lies in the subjectivity of evaluating the
 correctness of generated patches. While automated testing can easily identify plausible patches that
@@ -1516,7 +1421,6 @@ is semantically consistent with the developer patch. When disagreements arise, a
                                                                                               J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
                                                                                                    1
 111:24                                                                                       Wu et al.
-
 
 researcher serves as an arbitrator to conduct an additional review and moderate the discussion
 until consensus is reached. This mechanism ensures the reliability and objectivity of the evaluation
@@ -1569,7 +1473,6 @@ signals to improve LLM-based patch generation. For example, ThinkRepair [47] ado
 
 J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 DebugRepair: Enhancing LLM-Based Automated Program Repair via Self-Directed Debugging                                    111:25
-
 
 framework that first collects chains of thought and verified fixes to build a knowledge pool, and
 then selects few-shot examples from this pool to guide repairs, optionally incorporating test-failure
@@ -1625,7 +1528,6 @@ References
 
                                                           J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 111:26                                                                                                            Wu et al.
-
 
 [10] Haichuan Hu, Congqing He, Hao Zhang, Xiaochen Xie, and Quanjun Zhang. 2025. APRMCTS: Improving LLM-based
      Automated Program Repair with Iterative Tree Search. arXiv preprint arXiv:2507.01827 (2025).
@@ -1684,11 +1586,8 @@ References
      codet5 for automatic program repair. In Proceedings of the 31st ACM Joint European Software Engineering Conference
      and Symposium on the Foundations of Software Engineering. 146–158.
 
-
-
 J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 DebugRepair: Enhancing LLM-Based Automated Program Repair via Self-Directed Debugging                               111:27
-
 
 [33] Yunkun Wang, Yue Zhang, Guochang Li, Chen Zhi, Binhua Li, Fei Huang, Yongbin Li, and Shuiguang Deng. 2026.
      InspectCoder: Dynamic Analysis-Driven Self Repair through Interactive LLM-Debugger Collaboration. Proceedings of
@@ -1742,8 +1641,4 @@ J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
 
 Received 20 February 2007; revised 12 March 2009; accepted 5 June 2009
 
-
-
-
                                                         J. ACM, Vol. 37, No. 4, Article 111. Publication date: August 2018.
-

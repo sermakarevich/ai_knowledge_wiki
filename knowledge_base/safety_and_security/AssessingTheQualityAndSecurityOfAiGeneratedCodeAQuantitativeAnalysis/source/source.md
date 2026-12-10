@@ -12,9 +12,6 @@ Topic: research
 
                                                                                        Sonar
 
-
-
-
 arXiv:2508.14727v1 [cs.SE] 20 Aug 2025
                                                                                  August 21, 2025
 
@@ -38,9 +35,6 @@ arXiv:2508.14727v1 [cs.SE] 20 Aug 2025
                                           light that all evaluated models appear to share certain weaknesses. Consequently, these findings
                                           support the view that static analysis can be a valuable instrument for detecting latent defects
                                           and an important safeguard for organizations that deploy AI in software development.
-
-
-
 
                                                                                           1
 Contents
@@ -85,9 +79,6 @@ Appendix                                                                        
   A.2 Code smells categories . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
   A.3 Vulnerability categories . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
 
-
-
-
                                                    2
 1    Introduction
 State of the art LLMs from providers such as Anthropic [7], OpenAI [8], and Meta [9] are increasingly
@@ -108,9 +99,6 @@ of developers overlooking necessary verification, as studies have found that pro
 AI assistants can produce less secure code while simultaneously showing greater confidence in its
 security [12].
 
-
-
-
                                                   3
 2    Research Objectives
 This investigation seeks to address the aforementioned quality gap. The study is guided by the
@@ -128,9 +116,6 @@ production-ready software. We posit that LLM-generated code is not immediately f
 tion and requires rigorous verification, making functional metrics alone insufficient for evaluation.
 This study argues that the common error patterns in LLM-generated code make static analysis an
 essential tool for ensuring its quality and security.
-
-
-
 
                                                  4
 3     Experiment Setup
@@ -181,9 +166,6 @@ Our methodology involved a three-phase process:
 This design enabled a detailed examination of not only whether LLMs could solve coding problems
 but also how well they did so from a quality and security perspective.
 
-
-
-
                                                6
 4      Quality Overview of LLM-Generated Code
 This section addresses the characteristic quality profile of LLM-generated Java (RQ1) by providing a
@@ -195,7 +177,6 @@ The five LLMs exhibited notable differences in the volume and complexity of the 
 generated. These metrics, detailed in Table 1, provide context for the subsequent analysis of code
 quality.
 
-
                     Table 1: Comparative code generation metrics across LLMs (4,442 Tasks)
 LLM Model           LOC       Statements   Functions   Classes   Files   Comment Lines   Comments (%)   Cyclomatic Complexity   Cognitive Complexity
 Claude Sonnet 4     370,816     148,932     46,235     12,832    4,442       20,051          5.10%              81,667                 47,649
@@ -203,9 +184,6 @@ Claude 3.7 Sonnet   288,126     116,433     27,496     10,649    4,442       56,
 GPT-4o              209,994     83,466      24,309     10,475    4,442        9,692         4.40%               44,387                 26,450
 Llama 3.2 90B       196,927      75,368     22,694      8,996    4,442       15,514          7.30%              37,948                 20,811
 OpenCoder-8B        120,288      41,510      8,338     5,530     4,442       13,165          9.90%              18,850                 13,965
-
-
-
 
 These metrics reveal distinct generative tendencies. Claude Sonnet 4 produced the most code
 (370,816 LOC) with the highest cumulative Cyclomatic Complexity (81,667) [18] and Cognitive
@@ -229,9 +207,6 @@ the test pass rates from the MultiPL-E benchmarks, while static analysis was con
 code generated for all 4,442 tasks. Table 2 summarizes these metrics to provide an initial overview
 of code quality.
 
-
-
-
                                                                               7
       Table 2: LLM Performance: Test Pass Rates and SonarQube Issue Rates (4,442 Tasks)
       LLM Model           Passing tests %   SonarQube Discovered Issues   Issues per passing task
@@ -240,8 +215,6 @@ of code quality.
       GPT-4o                   69.67                   5,476                       1.77
       Llama 3.2 90B            61.47                   5,159                       1.89
       OpenCoder-8B             60.43                   3,903                       1.45
-
-
 
 Claude Sonnet 4 demonstrated the highest test pass rate at 77.04%, while OpenCoder-8B exhibited
 the lowest at 60.43%. The "Issues per Passing Task" metric, which normalizes total issues against
@@ -265,7 +238,6 @@ more closely in the following sections.
 This section examines the types and severities of issues identified in the Java code generated by the
 LLMs across the 4,442 tasks. Table 3 provides an overview of the resulting defect metrics.
 
-
                  Table 3: Overall code quality defect metrics per LLM (4,442 Tasks)
  LLM Model           SonarQube Discovered Issues    LOC      Issues per KLOC   Issues per Passing Task
  Claude Sonnet 4                7,225              370,816        19.48                   2.11
@@ -274,15 +246,11 @@ LLMs across the 4,442 tasks. Table 3 provides an overview of the resulting defec
  Llama 3.2 90B                  5,159              196,927        26.20                   1.89
  OpenCoder-8B                   3,903              120,288        32.45                   1.45
 
-
-
 Issue density, measured as issues per thousand lines of code (KLOC), ranged from 19.48 for Claude
 Sonnet 4 to 32.45 for OpenCoder-8B. These differing densities appear to illustrate distinct profiles
 of issue generation rather than a simple quality ranking. A model that generates a larger volume
 of code might exhibit a higher total number of issues, even if its per-line quality is comparatively
 reasonable. The distribution of issues by type, shown in Table 4, reveals similarity across models.
-
-
 
                                                    8
 Table 4: Distribution of issue types by LLM (absolute counts and percentage of total issues per
@@ -293,8 +261,6 @@ Claude 3.7 Sonnet         352        5.35%             116                    1.
 GPT-4o                    406        7.41%             112                    2.05%                4,958              90.54%
 Llama 3.2 90B             398        7.71%             123                    2.38%                4,638              89.90%
 OpenCoder-8B              247        6.33%              67                    1.72%                3,589              91.95%
-
-
 
 A key observation from the data is the striking similarity in the distribution of issue types across
 all evaluated models. Despite their varied architectures, each model produced a comparable mix
@@ -317,9 +283,6 @@ and security risks. Table 5 details the issue density by type for each model.
       Llama 3.2 90B                 2.02                             0.62                                  23.55
       OpenCoder-8B                  2.05                             0.56                                  29.84
 
-
-
-
 Despite variations in density, all evaluated models produced all three types of issues: bugs, vulner-
 abilities, and code smells.
 
@@ -336,7 +299,6 @@ the models. Table 6 shows the severity distribution for bugs.
                      Llama 3.2 90B                  13.82              4.77            56.78          24.62
                      OpenCoder-8B                    9.24             12.05            49.00          29.72
 
-
 In the bug category, GPT-4o exhibited a notable tendency, with nearly 75% of its bugs categorized
 
                                                                 9
@@ -346,7 +308,6 @@ Sonnet 4 and Llama 3.2 90B presented the highest proportion of ‘BLOCKER’ bug
 a high percentage of ‘CRITICAL’ bugs (12%) compared to other models, which generally ranged
 between 3% and 5%. For code smells, the severity distribution is presented in Table 7.
 
-
                Table 7: Code smell distribution (% of total code smells per model)
                 LLM Model           BLOCKER       CRITICAL      MAJOR      MINOR
                 Claude Sonnet 4        0.25           8.89        51.22      39.65
@@ -355,14 +316,12 @@ between 3% and 5%. For code smells, the severity distribution is presented in Ta
                 Llama 3.2 90B          0.33           5.36        39.64      54.67
                 OpenCoder-8B           0.31            5.49       37.28      56.93
 
-
 For code smells, which relate primarily to maintainability, most issues were distributed across the
 ‘MAJOR’ and ‘MINOR’ categories for all models. Claude 3.7 Sonnet generated a markedly higher
 proportion of ‘CRITICAL’ code smells (13%) compared to the other models. Conversely, Llama 3.2
 90B and OpenCoder-8B exhibited the highest percentages of ‘MINOR’ code smells, suggesting their
 maintainability issues were, on average, of less severe immediate impact. The severity distribution
 for vulnerabilities, shown in Table 8, highlights a more critical trend.
-
 
              Table 8: Vulnerability distribution (% of total vulnerabilities per model)
                 LLM Model           BLOCKER       CRITICAL      MAJOR      MINOR
@@ -372,16 +331,12 @@ for vulnerabilities, shown in Table 8, highlights a more critical trend.
                 Llama 3.2 90B          70.73          22.76        1.63      4.88
                 OpenCoder-8B           64.18          26.87        1.49       7.46
 
-
 An important finding from the analysis of vulnerabilities is that all models produced a high percent-
 age of ‘BLOCKER’ and ‘CRITICAL’ vulnerabilities. This observation underscores the importance
 of thorough security scanning for AI-generated code. For example, Llama 3.2 90B generated a high
 proportion of these issues, with over 70% of its identified vulnerabilities classified as ‘BLOCKER’.
 Similarly, results for OpenCoder-8B and GPT-4o indicated that nearly two-thirds of their detected
 vulnerabilities were of the highest severity levels.
-
-
-
 
                                                  10
 5      Analysis of Code Smells in LLM-Generated Java
@@ -394,7 +349,6 @@ type identified across all evaluated LLMs. This section provides an analysis of 
 categories of code smells observed, as detailed in Table 9, and explores potential factors that may
 contribute to these challenges for LLMs. For additional details regarding the categories, please refer
 to the Appendix.
-
 
       Table 9: Sub-categories of code smells and their origins (% of total code smells for model)
                                         Claude Sonnet   Claude 3.7   GPT-4o   Llama 3.2   OpenCoder-8B
@@ -410,9 +364,6 @@ Deprecated / Obsolete APIs                  2.01           2.34       2.08      
 Naming / Style / Documentation               2.69          2.50        2.84      2.16          1.89      Difficulty generalizing from project-specific conventions.
 Exception-handling smell                     0.05          0.08       0.06       0.02          0.06      Requires analysis of the cross-package dependency graph.
 Other                                       9.64           8.33       9.64       8.41          8.72
-
-
-
 
 The following analysis delves into the most prominent categories from Table 9, exploring potential
 factors that contribute to them.
@@ -437,7 +388,6 @@ be challenging for a model to infer from localized generation.
 Collection / Generics / Parameter / Type Issues: Issues in this category may be common
 because the correct use of generics and parameterized types often requires a deeper understanding
 of API semantics. While LLMs may employ these features accurately in simple cases, ensuring
-
 
                                                                               11
 type safety across complex interactions could require a level of semantic comprehension that may
@@ -472,9 +422,6 @@ across the evaluated models. Formulating specific exception handling can require
 of dependencies across a codebase, which is a challenge for common use of LLMs that operate
 primarily within a localized context.
 
-
-
-
                                                  12
 6      Analysis of Bugs in LLM-Generated Java
 Continuing the investigation into the most common categories and severity levels of defects (RQ2),
@@ -484,7 +431,6 @@ Static analysis detects bugs that can potentially compromise application stabili
 While numerically less frequent than code smells, their potential impact is often more immediate
 and severe. This section explores common bug categories observed in the LLM-generated Java code,
 which are summarized in Table 10, and discusses potential factors contributing to their introduction.
-
 
                  Table 10: Sub-categories of bugs and their origins (% of total bugs for model)
                                Claude Sonnet   Claude 3.7   GPT-4o   Llama 3.2   OpenCoder-8B
@@ -501,9 +447,6 @@ Pattern / Regex                     2.63         1.15         0.74     0.25     
 Data-structure bug                  1.44         1.15         0.00     1.01           1.61      Proper collection usage is contingent on semantic intent.
 Serialization / Serializable        0.00          0.58        0.00      0.76          1.61      Requires knowledge of the framework’s object-graph semantics.
 Other                               5.74         6.05         0.99     8.08           6.85
-
-
-
 
 A closer look at these categories, presented in Table 10, reveals common challenges LLMs face in
 ensuring the semantic correctness and runtime integrity of generated code.
@@ -530,7 +473,6 @@ in this category (15.07%). Resource leaks may be a persistent issue, possibly be
 lifecycles (e.g., opening and closing streams) can span multiple calls, which may be difficult to track
 within a local context window. This could lead to failures in ensuring that resources are properly
 closed across all paths, potentially introducing risks for long-running applications.
-
 
                                                                                13
 Type-Safety / Casts: Issues such as illegal type casts may occur because ensuring cast safety can
@@ -561,9 +503,6 @@ lenging for context-limited generation. The nature of these observed bugs sugges
 face challenges with the semantic correctness and runtime implications of the code they generate,
 potentially prioritizing syntactic plausibility over comprehensive functional integrity.
 
-
-
-
                                                  14
 7       Analysis of Security Vulnerabilities in LLM-Generated Java
 As a critical component of understanding the common issue categories (RQ2), this section ana-
@@ -578,7 +517,6 @@ optimize for token likelihood based on training data, which may include insecure
 snippets. Table 11 provides a detailed breakdown of the vulnerability sub-categories identified in
 this study.
 
-
 Table 11: Sub-categories of security vulnerabilities and their origins (% of total vulnerabilities for
 model)
                                    Claude Sonnet   Claude 3.7   GPT-4o   Llama 3.2   OpenCoder-8B
@@ -592,9 +530,6 @@ Certificate-validation omissions       2.84           4.31        2.68      0.00
 JSON-injection risk                    0.71           0.00       0.89       0.81          1.49      Trust boundaries are often implicit in data builders and serializers.
 JWT signature not verified              0.00          0.00        0.00      0.00          1.49      Requires current, library-specific security token best practices.
 Other                                  7.80           7.76       4.46       1.63          0.00
-
-
-
 
 Analysis of the vulnerabilities detailed in Table 11 points to systemic weaknesses related to non-local
 taint analysis and the semantic understanding of sensitive data.
@@ -639,9 +574,6 @@ the current code generation paradigm. Therefore, while prompt engineering is use
 sufficient safeguard on its own. To mitigate these risks, applying rigorous security-focused static
 analysis (SAST) and expert human review to LLM-generated code is essential, particularly when it
 handles sensitive data or operations.
-
-
-
 
                                                   16
 8     Discussion: Examples of Common SonarQube Detected Issues
@@ -720,9 +652,6 @@ quences—qualities often associated with the engineering discipline in software
 saw for error handing, this could be another example of LLMs avoiding hallucinations by lacking
 specificity, in this case generating pseudo-implementations.
 
-
-
-
                                                  18
 9     Case Study: Evolution of Model Performance and Defect Char-
       acteristics
@@ -759,9 +688,6 @@ This case study suggests that progress in AI models is not uniform across all qu
 increase in benchmark scores may paradoxically accompany more severe bugs and vulnerabilities,
 which underscores the critical role of rigorous static code analysis when applying LLMs to software
 development.
-
-
-
 
                                                  19
 10    The Role of Static Analysis in Addressing Potential LLM-Generated
@@ -802,9 +728,6 @@ Static analysis may help bridge the gap between the output of LLMs and the quali
 standards often required in professional software engineering. The integration of such tools into
 Continuous Integration/Continuous Deployment (CI/CD) pipelines can further enhance the value
 of static analysis by allowing for continuous validation of code contributions.
-
-
-
 
                                                  20
 11      Conclusion
@@ -850,13 +773,9 @@ Future Work. This study suggests several potential avenues for future investigat
      • Research into LLM architectures or training methodologies that could more directly address
        the challenges LLMs appear to face in generating robust and secure code.
 
-
                                                    21
 Such advancements could contribute to a new generation of LLMs that function as more reliable
 software engineering assistants.
-
-
-
 
                                              22
 Appendix
@@ -909,9 +828,6 @@ A.1 Bugs categories
                                 index-out-of-bounds,
                                 assignment
    Other                        Any bug not above
-
-
-
 
                                                                   23
 A.2 Code smells categories
@@ -969,9 +885,6 @@ A.1 Bugs categories
                                             maintainability
        Other                                Any Code Smell not above
 
-
-
-
                                                            24
 A.3 Vulnerability categories
                              Table 14: Vulnerability Categories and Sonar Rules
@@ -1007,9 +920,6 @@ Inadequate error handling (I/O)    Failing to catch, propagate,    java:S1989
                                    exceptions from untrusted
                                    sources
 Other                              Any vulnerability not above
-
-
-
 
                                                          25
 References
@@ -1052,8 +962,6 @@ Other                              Any vulnerability not above
      blog/2023-02-14-github-copilot-now-has-a-better-ai-model-and-new-capabilities/,
      Feb 2023. Accessed on August 7, 2025.
 
-
-
                                                 26
 [15] F. Cassano, J. Gouwar, D. Nguyen, S. Nguyen, C. J. Anderson, M. Q. Feldman, A. Guha,
      M. Greenberg, and A. Jangda, “MultiPL-E: A Scalable and Polyglot Approach to Benchmark-
@@ -1078,8 +986,4 @@ Other                              Any vulnerability not above
 [23] OWASP,     “A05:2021-Security   Misconfiguration.”        https://owasp.org/Top10/A05_
      2021-Security_Misconfiguration/, 2021.
 
-
-
-
                                               27
-

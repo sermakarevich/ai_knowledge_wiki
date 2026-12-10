@@ -46,8 +46,6 @@ pip install -U langgraph
 
 For an equivalent JS/TS library, check out [LangGraph.js](https://github.com/langchain-ai/langgraphjs) and the [JS docs](https://docs.langchain.com/oss/javascript/langgraph/overview).
 
-
-
 ## Why use LangGraph?
 
 LangGraph provides low-level supporting infrastructure for *any* long-running, stateful workflow or agent:
@@ -60,8 +58,6 @@ LangGraph provides low-level supporting infrastructure for *any* long-running, s
 
 > [!TIP]
 > For developing, debugging, and deploying AI agents and LLM applications, see [LangSmith](https://docs.langchain.com/langsmith/home).
-
-
 
 ## LangGraph ecosystem
 
@@ -76,8 +72,6 @@ To improve your LLM application development, pair LangGraph with:
 
 ---
 
-
-
 ## Documentation
 
 - [docs.langchain.com](https://docs.langchain.com/oss/python/langgraph/overview) – Comprehensive documentation, including conceptual overviews and guides
@@ -86,8 +80,6 @@ To improve your LLM application development, pair LangGraph with:
 - [Chat LangChain](https://chat.langchain.com/) – Chat with the LangChain documentation and get answers to your questions
 
 **Discussions**: Visit the [LangChain Forum](https://forum.langchain.com) to connect with the community and share all of your technical questions, ideas, and feedback.
-
-
 
 ## Additional resources
 
@@ -111,4 +103,3 @@ To improve your LLM application development, pair LangGraph with:
 - LICENSE (~21 lines)
 - Makefile (~68 lines)
 - README.md (~82 lines)
-

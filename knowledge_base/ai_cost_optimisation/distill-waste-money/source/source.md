@@ -11,17 +11,11 @@ Tool: pdftotext
                                             1 University of Illinois Urbana-Champaign       2 Northeastern University
                                             3 Independent Researcher      4 University of California, Los Angeles   5 UT Austin
 
-
-
-
                                                                                       Abstract
 
                                                    AI agents may consume massive tokens across a wide range of tasks, but
                                                    how many of those tokens are really necessary? Although prior work has
                                                    shown that agents can incur unexpectedly high token costs, we still lack
-
-
-
 
 arXiv:2611.07238v1 [cs.CL] 4 Nov 2026
                                                    a systematic way to identify and measure token waste1 . In this work, we
@@ -46,7 +40,6 @@ arXiv:2611.07238v1 [cs.CL] 4 Nov 2026
                                                    harnesses toward reducing unnecessary computation rather than merely
                                                    reducing token usage.
 
-
                                         1     Introduction
 
                                         The recent emergence of AI agents has transformed the pattern of LLM use from single-turn
@@ -69,7 +62,6 @@ arXiv:2611.07238v1 [cs.CL] 4 Nov 2026
                                             1We differentiate “token cost” and “token waste” in this work, where token cost refers to the overall
                                         bill, while token waste refers to the tokens that are useless and removable in the agent’s trajectory.
 
-
                                                                                            1
   a Benchmark patching                                       b Proxy-based tracking                             c LLM-as-a-Judge
 
@@ -82,7 +74,6 @@ arXiv:2611.07238v1 [cs.CL] 4 Nov 2026
                                                                                                                          derive               mutate
 
           Harness                                                 Proxy                          LiteLLM                 verify               recover
-
 
         environment                                               normalise & forward
                              tool call            request      Same content; API-format translation                      Efficiency judge
@@ -101,22 +92,14 @@ arXiv:2611.07238v1 [cs.CL] 4 Nov 2026
                                                                 messages       reasoning      reply
           Recorded for each task and trial                      tool calls     tokens         cost                   Native counts/estimates vs billed output
 
-
-
-
   d           Intervention check                       Remove strict waste                     Resume execution                     Compare
        Kimi-K3; SWE-bench Verified                     Marked spans only                       Continue from next turn              Task success + next actions
        + MCP-Atlas
-
-
-
 
 Figure 1: Overview of the proposed framework. The framework minimally instruments
 agent benchmarks, routes model interactions through a unified proxy for trajectory tracing,
 and uses LLM-based judges to annotate agent actions and identify token waste, followed by
 span-level verification and token measurement.
-
-
 
 on agent economics largely characterize agent efficiency with aggregated quantities such
 as token usage, latency, or overall monetary cost (Bai et al., 2026; Satish et al., 2026; Lin
@@ -143,7 +126,6 @@ to the framework with only a few lines of code changes, and the resulting agent 
 are normalized into a common representation across models, benchmarks, and harnesses.
 Second, token waste is defined as content that can be removed without eliminating useful
 work from the trajectory, and based on this definition, an LLM-as-a-Judge (LLMaJ) identifies
-
 
                                                                                     2
 such waste spans within reasoning, visible responses, and tool interactions. The framework
@@ -202,7 +184,6 @@ Depending on the model provider, the reasoning may be fully exposed (e.g., Kimi-
 data are available at https://huggingface.co/datasets/huiminz3/How Do AI Agents Waste Your
 Money.
 
-
                                                3
   a         restated                                    strict waste       b         duplicate-fetch                              strict waste
   Repeats information already in the current context,                      Repeats a tool call for information already available
@@ -220,8 +201,6 @@ Money.
                                                                                  Prior lookup           Same query             Same result
       Existing context     Repeated wording      No new information
 
-
-
   c         padding                                     strict waste       d         detour                                           ok to have
 
   Generated text that does not advance the task:                           Exploration that is reasonable when attempted,
@@ -238,11 +217,7 @@ Money.
        Empathy filler       Remove padding          Task content
                                                       retained                 Plausible search       Robots blocked         No useful result
 
-
-
            Figure 2: Examples of the waste patterns drawn from real agent trajectories.
-
-
 
 summarized (e.g., Gemini 3.1 Pro), or unavailable (Claude models). After a tool is executed,
 its result is returned to the harness as a new observation and appended to the context, and
@@ -271,10 +246,7 @@ call, the logged calls together contain the complete interaction. As a result, t
 continues to execute normally while the proxy captures every turn, and supporting a new
 API endpoint only requires adding it to the proxy configuration.
 
-
    3 https://github.com/BerriAI/litellm
-
-
 
                                                                        4
 2.2   Token Waste Patterns
@@ -334,7 +306,6 @@ tokenizers or token-counting tools available from each model provider. The total
 reconstructed in this way is then compared against the output-token usage reported by the
 provider. In our experiments, the reconstructed counts closely match the provider-reported
 
-
                                                5
 usage, apart from small provider-specific formatting differences. As a result, we can reliably
 estimate the number of wasted tokens and their corresponding monetary cost under each
@@ -392,7 +363,6 @@ the strict-waste spans that appeared before this point, and resume execution fro
 turn. As shown in Table 1, removing LLMaJ-identified strict waste generally preserves task
 performance, with the first-turn intervention on MCP-Atlas being the main exception.
 
-
                                               6
                                                   removed                   solved (%)
       Benchmark                Intervention   median           % of    original        pruned    worse /
@@ -409,7 +379,6 @@ Table 1: Effect of removing LLMaJ-identified strict waste and resuming agent exe
 observations. “Worse / better” counts units that change from solved to unsolved and vice
 versa. For MCP-Atlas, the trajectories are shorter, so we only intervene after the first, second,
 and third turns.
-
 
 4.3   Does Removing Identified Waste Change the Next Action?
 
@@ -455,7 +424,6 @@ turns show a significant shift, compared with 25.0% when the entire previous rea
 history is removed. When the intervention effects are aggregated across turns, the shift
 from removing marked waste is statistically detectable (p = 0.007), but its magnitude is
 
-
                                                       7
 only 1.8% of the natural spread among the control rollouts. Thus, the measurable effect is
 very small relative to the model’s own variation across samples. On MCP-Atlas, removing
@@ -493,7 +461,6 @@ waste identification. The results support both our minimalism-based definition o
 waste and the effectiveness of LLMaJ in identifying content that can be removed with limited
 impact on agent behavior and task performance.
 
-
 5     How Many Tokens Is Your AI Agent Wasting?
 
 With the framework established and validated, we next apply it across models and tasks to
@@ -513,7 +480,6 @@ failed trajectories generally have higher waste ratios in visible responses and 
 than successful trajectories. Kimi-K3 shows the opposite pattern in its reasoning, where
 successful trajectories have a higher waste ratio. These contrasting patterns suggest that
 token waste is not simply a consequence of task failure.
-
 
                                                8
                                       Waste ratio                                        Waste ratio, solved vs. failed trajectories
@@ -538,16 +504,13 @@ token waste is not simply a consequence of task failure.
                           kimi-k3                                            26.6%                                      27%
                (reasoning tokens)                                                                                     25%
 
-
                                      0%    5%     10%   15%   20%      25%    30%       0%     10%         20%          30%
 
                                                                                                   solved          failed
 
-
 Figure 3: Averaged waste ratio comparison across the evaluated models. Waste ratio is
 calculated by dividing the cost of wasted output by the cost of all of its audited output, and
 we average this waste ratio across the four benchmarks.
-
 
 Given that failure alone does not explain waste, the next question is whether higher waste is
 associated with better task performance. Across models and benchmarks, no clear trade-off
@@ -557,13 +520,9 @@ These results suggest that agents can reduce waste without giving up performance
 
                            kimi-k3              gemini-3.1-pro          gpt-5.6-terra        sonnet-5             fable-5.1          gpt-6-astra
 
-
                        tau2-airline                   tau2-retail               mcp_atlas               claw_eval                   swe_verified
 
                 88%                        90%
-
-
-
 
 success rate
                                                                        75%                     72%
@@ -598,18 +557,13 @@ Exploration depends on the environment, so we next break the waste down by bench
 Figure 6 demonstrates that waste varies much more across benchmarks than across models.
 Among the evaluated benchmarks, MCP-Atlas generally exhibits the highest waste. This is
 
-
                                                                                  9
                                                             restated              duplicate-fetch                    padding                detour
-
 
                     80%
                                                                      70
                     70%
                                                                                                                               62
-
-
-
 
 share of wasted $
                     60%                                                                         55
@@ -628,22 +582,15 @@ share of wasted $
                     0%
                                kimi-k3                gemini-3.1-pro             gpt-5.6-terra                  sonnet-5                     fable-5.1              gpt-6-astra
 
-
 Figure 5: Waste pattern distribution for different models. Although the distributions differ,
 detours dominate the waste across almost all of them.
 
                                 kimi-k3               gemini-3.1-pro                  gpt-5.6-terra                 sonnet-5            fable-5.1               gpt-6-astra
 
-
-
-
                     40%                                                                                   38
                                                                                            35
 
                     30%                                                                                                                                                      29
-
-
-
 
 waste ratio
                                                                                                                                                                         27
@@ -663,17 +610,14 @@ waste ratio
                     0%
                                tau2-airline                     tau2-retail                     mcp_atlas                          claw_eval                     swe_verified
 
-
 Figure 6: Comparing waste ratio across the benchmarks, waste ratios vary much more
 across benchmarks than across model.
-
 
 because the tasks in MCP-Atlas are usually open-ended and involve a large set of unfamiliar
 tools and environments. Agents must first determine which tools and sources are needed
 before completing the tasks, which leads to more frequent detours and higher waste. Overall,
 the differences across benchmarks indicate that agent waste depends more on the task, the
 tools and the environment than on the choice of LLM.
-
 
 5.3                  Do Longer Runs Waste More?
 
@@ -690,19 +634,12 @@ is often a consequence of waste, and it should not be read as its cause. For the
 it may be more effective to reduce waste with strategies that fit each task and agent setup,
 instead of uniformly forcing agents into shorter trajectories.
 
-
                                                                                             10
                      tau2-airline             tau2-retail            mcp_atlas                  claw_eval                  swe_verified
               100%                  100%                    100%                      100%                      100%
 
-
-
-
 waste ratio
               50%                   50%                     50%                        50%                       50%
-
-
-
 
                0%                      0%                       0%                         0%                         0%
                           10k                       10k                  10k       1000k        1k            1000k           10k      100k
@@ -715,14 +652,8 @@ contexts can waste more, less or roughly the same share of their output.
                      tau2-airline             tau2-retail            mcp_atlas                  claw_eval                  swe_verified
               100%                  100%                    100%                      100%                      100%
 
-
-
-
 waste ratio
               50%                   50%                     50%                        50%                       50%
-
-
-
 
                0%                      0%                       0%                         0%                        0%
                 start   middle   end    start   middle    end    start    middle    end     start    middle    end    start   middle   end
@@ -731,12 +662,10 @@ waste ratio
 
                Figure 8: As the trajectory evolves, the waste ratio can either decrease or increase.
 
-
 Second, the length of a trajectory can also be measured by the number of turns. Under this
 measure, there is no consistent pattern in how waste changes over a trajectory either, as
 shown in Figure 8. Accordingly, it may be more effective to apply different strategies at
 different stages of a run, instead of uniformly constraining the entire trajectory.
-
 
 6              When More Reasoning Stops Paying Off
 
@@ -760,14 +689,10 @@ changes trajectory structure and action-level behavior are provided in Appendix 
 When more reasoning stops improving task performance, does the additional reasoning
 simply become waste?
 
-
                                                                          11
                             tau2-airline               tau2-retail               mcp_atlas                 claw_eval                swe_verified
                     100%                                                                       100%                      100%
                                                90%                       80%
-
-
-
 
 success rate
                                                                                                    80%
@@ -790,14 +715,8 @@ effort does not consistently improve task performance.
                             tau2-airline               tau2-retail               mcp_atlas                 claw_eval                swe_verified
                     100%                   100%                      100%                      100%                      100%
 
-
-
-
 total waste ratio
                     50%                        50%                       50%                       50%                       50%
-
-
-
 
                      0%                        0%                        0%                        0%                        0%
                            none low high max         none low high max         none low high max         none low high max         none low high max
@@ -806,7 +725,6 @@ total waste ratio
 
 Figure 10: Overall waste ratio of Kimi-K3 across reasoning-effort settings, showing no
 consistent monotonic trend.
-
 
 In our experiments, these additional reasoning tokens do not simply become waste. At
 Max effort, the model generates 6.6× more reasoning tokens per trajectory than at Low,
@@ -834,23 +752,16 @@ Verified, the None setting produces about 12 times as many response and tool-cal
 Low does. Accordingly, enabling reasoning generally makes the visible responses and tool
 calls less wasteful. However, as reasoning effort increases further from Low to High, the
 
-
                                                                                  12
                                                                low effort             high effort         max effort
-
 
                              tau2-airline                tau2-retail                  mcp_atlas                    claw_eval               swe_verified
                   100%                      100%                       100%                         100%                       100%
 
-
-
-
 wasted share of
                    50%                       50%                         50%                          50%                        50%
 
-
  the reasoning
-
 
                     0%                          0%                           0%                           0%                         0%
                          start   middle   end    start     middle      end    start     middle      end    start     middle    end    start    middle   end
@@ -859,11 +770,7 @@ wasted share of
 
 Figure 11: Waste ratio of reasoning across trajectory stages under different reasoning efforts.
 
-
-
                                                                chain of thought              replies and tool calls
-
-
 
                            tau2-airline                tau2-retail                    mcp_atlas                    claw_eval                swe_verified
 
@@ -873,19 +780,13 @@ tokens per
                   1.6k                                                                                                               12k
                                                                                                           3k
 
-
  trajectory
                    800                          5k                       1.5k
                                                                                                       1.5k                            6k
 
-
                      0                          0                             0                            0                           0
 
-
                   100%                      100%                       100%                          100%                       100%
-
-
-
 
     waste ratio
                   75%                        75%                         75%                          75%                          75%
@@ -897,15 +798,10 @@ tokens per
                    0%                        0%                              0%                           0%                         0%
                          none low high max           none low high max            none low high max            none low high max           none low high max
 
-
-
                                                                               reasoning effort
 
 Figure 12: Token usage (top) and waste ratio (bottom) for reasoning versus visible responses
 and tool calls across reasoning-effort settings.
-
-
-
 
 two streams diverge. The chain of thought grows longer and more wasteful, whereas the
 waste ratio of the responses and tool calls moves in no consistent direction.
@@ -921,18 +817,12 @@ In general, higher effort is associated with fewer detours but more restated con
 chain of thought. In contrast, waste in responses and tool calls shows no consistent pattern
 across tasks.
 
-
                                                                                    13
                                                                                            restated         duplicate-fetch         padding          detour
-
-
 
                                   tau2-airline                                             tau2-retail                 mcp_atlas                   claw_eval         swe_verified
                          100%
                                                                                                   20   16
-
-
-
 
       chain of thought
                                            27                              29                24
@@ -951,7 +841,6 @@ across tasks.
                                                                                                                         35                               33                    30
                                                                                                                                                     14                    11
                           0%
-
 
                          100%                                                          9
                                  13   15   16
@@ -981,12 +870,9 @@ replies and
                           0%
                                 none low high max                                    none low high max           none low high max          none low high max       none low high max
 
-
-
                                                                                                               reasoning effort
 
                                       Figure 13: Waste composition across reasoning-effort settings.
-
 
 6.3                      How Often Does Extra Reasoning Change the Outcome?
 
@@ -996,9 +882,6 @@ increasing success rate from 69.7% to 78.4%. However, moving from High to Max co
 another 0.80 million tokens without measurable performance improvement.
 
                                                                                      failed → solved          solved → failed           outcome unchanged
-
-
-
 
                                            share of the net token change
                                                                            100%
@@ -1013,10 +896,8 @@ another 0.80 million tokens without measurable performance improvement.
                                                                                               55%
                                                                            25%
 
-
                                                                                 0%
                                                                                            none → low             low → high               high → max
-
 
 Figure 14: Change in output tokens between adjacent reasoning-effort levels, paired task
 by task and grouped by task-outcome changes. None → Low reduces token usage, while
@@ -1031,7 +912,6 @@ Max, Max costs 1.62 times as much, while the overall waste ratio changes only sl
 23.7% to 24.9%. This observation indicates that, at high reasoning effort, the agent spends
 much more computation on longer paths through the same tasks, even when those paths do
 not change the outcome, while the share of wasted content changes little.
-
 
                                                                                                                  14
 7     How Does Harness Design Shape Token Waste?
@@ -1073,9 +953,6 @@ even on the same tasks and at the same reasoning effort.
                         87%
                                                                70%
 
-
-
-
          success rate
                         84%
                                                                65%
@@ -1099,17 +976,12 @@ well as what the agent spends its turns doing.
 However, detailed action patterns do not transfer consistently between tasks. For example,
 Kimi Code CLI produces the highest R ECOVER share among the harnesses on SWE-bench
 
-
                                                           15
                                                                                                   chain of thought                 replies and tool calls
-
 
                                                                         swe_verified                                                                                     mcp_atlas
                             6k                                                                                                       6k
                                                                                                               5.5k
-
-
-
 
 tokens per trajectory
                             4k                                                                                                       4k
@@ -1129,23 +1001,15 @@ tokens per trajectory
                             0k                                                                                                       0k
                                             opencode       kimicli      openclaw       hermes openhands mini-swe                           opencode            kimicli        openclaw      hermes      openhands
 
-
-
 Figure 16: Median token usage per trajectory across agent harnesses, separated into chain-
 of-thought and visible responses and tool calls.
 
-
                                                                   frame               plan         retrieve            interpret       derive            mutate                verify         recover
-
-
 
                                                                                       swe_verified                                                                             mcp_atlas
                                            100%                                                     10                                                                                 9                     10
                                                           12            16             17                                    12
                                                                                                                 20
-
-
-
 
                         chain of thought
                                                           18                                        14
@@ -1165,7 +1029,6 @@ of-thought and visible responses and tool calls.
                                                           21            17                                      19           17
                                                                                                                                                          10                            11         10         12
                                             0%
-
 
                                            100%                                                     10                                                                                                       10
                                                                                                                 17           12                                                                   14
@@ -1192,7 +1055,6 @@ of-thought and visible responses and tool calls.
                                             0%
                                                     opencode         kimicli      openclaw        hermes openhands mini-swe                       opencode          kimicli      openclaw      hermes openhands
 
-
 Figure 17: Distribution of action categories across agent harnesses, shown separately for
 chain-of-thought (top) and visible responses and tool calls (bottom).
 
@@ -1204,7 +1066,6 @@ repetitive or unusually long trajectories tend to show similar tendencies across
 benchmarks. Overall, the detailed action mix is highly task-dependent, whereas broader
 properties such as repetition and runaway behavior appear more stable across tasks.
 
-
 7.2                                        Where Does Harness-Induced Waste Come from?
 
 We next ask which differences in waste can actually be attributed to the harness. Figure 18
@@ -1213,10 +1074,8 @@ SWE-bench Verified, Hermes has the highest overall waste ratio, but much of this
 comes from detours. Mini-SWE has a lower overall waste ratio, but it has one of the highest
 strict-waste ratios. Thus, looking only at total waste can obscure why a harness is wasteful.
 
-
                                                                                                                             16
                                                                        strict waste       detour
-
 
                                          swe_verified                                                             mcp_atlas
 
@@ -1225,9 +1084,6 @@ strict-waste ratios. Thus, looking only at total waste can obscure why a harness
                                                                                                                                 34.2%
                                                     32.2%                                                             11.8
                                                              30.3%                           30.8%                                           16.2
-
-
-
 
 waste ratio
               30%                        28.3%                        27.5%           30%               28.3%
@@ -1246,12 +1102,8 @@ waste ratio
               0%                                                                       0%
                     opencode   kimicli   openclaw   hermes openhands mini-swe                opencode   kimicli     openclaw    hermes     openhands
 
-
-
 Figure 18: Token-waste ratio across agent harnesses, decomposed into strict waste and
 detours on SWE-bench Verified and MCP-Atlas.
-
-
 
       Wrong Python environment
 
@@ -1260,7 +1112,6 @@ detours on SWE-bench Verified and MCP-Atlas.
               Python, not the repository's                     import the dependencies                    and reruns the check
                                                                ModuleNotFoundError: numpy                    switch to testbed Python
 
-
       Timeout mismatch
 
                harness setting                                call rejected                              agent recovers
@@ -1268,12 +1119,7 @@ detours on SWE-bench Verified and MCP-Atlas.
               allows timeouts to 86400 s                       the turn is lost                           with a shorter timeout
                                                                  timeout=600     →    rejected                    timeout=300    ·      retry
 
-
-
-
                                Figure 19: Two exemplar sources of harness-induced waste.
-
-
 
 Furthermore, we inspect the harness implementations and trace several sources of waste
 directly to implementation or control-loop design. Figure 19 highlights two recurring
@@ -1295,20 +1141,13 @@ MCP-Atlas. Since this pattern persists when the harness changes but largely disa
 when the task changes, it is better characterized as a model-task effect than as a harness
 effect. Such waste may be difficult to eliminate through harness design alone.
 
-
                                                                                 17
               33%
                                               hermes
 
-
-
-
                                                                                                   recall of the original fix,
                                                                                                                                 12%                                                              swe_verified
                                                                                                                                                                                                  mcp_atlas
-
-
-
 
 waste ratio
                                                                                                                                                                               10.2
@@ -1319,9 +1158,6 @@ waste ratio
                                                                                                                                                                                                       8.0
                                                                    openclaw                                                      8%
                           mini-swe
-
-
-
 
                                                                                                  share of all output tokens
               27%                       kimicli
@@ -1336,13 +1172,11 @@ waste ratio
                                                                                                                                  0%
                                  tools the harness offers                                                                               opencode     kimicli      openclaw    hermes openhands mini-swe
 
-
 (a) Tool count versus overall waste ratio across                                                 (b) Recurring original-fix detour across har-
 harnesses on SWE-bench Verified.                                                                 nesses and tasks.
 
 Figure 20: Diagnostics of harness-related token waste across complementary aspects of
 harness design and agent execution.
-
 
 7.3             Harness-Environment Mismatch Can Create Avoidable Waste
 
@@ -1351,7 +1185,6 @@ internet. As shown in Figure 21, this experiment reveals another source of ineff
 the harness fails to adapt to constraints in the execution environment.
 
                                                                               with the network                                  sealed
-
 
                                           success rate                                                                                                     waste ratio
 
@@ -1371,11 +1204,8 @@ the harness fails to adapt to constraints in the execution environment.
                                                                                             10%
  20%
 
-
        0%                                                                                    0%
                 opencode      kimicli     openclaw      hermes openhands mini-swe                                          opencode        kimicli     openclaw          hermes openhands mini-swe
-
-
 
 Figure 21: Task success rate (left) and token-waste ratio (right) across agent harnesses on
 SWE-bench Verified, with and without network access.
@@ -1394,7 +1224,6 @@ or tool calls. A harness can detect environmental constraints, communicate them 
 to the model, and terminate execution when further progress is unlikely or impossible. In
 such cases, the task may still fail, but the harness can avoid spending large amounts of
 computation on a trajectory whose outcome is unlikely to change.
-
 
                                                                                        18
 8   Related Work: From Token Consumption to Token Waste
@@ -1456,7 +1285,6 @@ matically evolves harness components such as tools, middleware, and memory and r
 improvements in both task performance and token usage. These studies establish that
 harness design can affect agent performance and aggregate efficiency. Our work instead
 
-
                                                  19
 focuses on waste attribution. When two harnesses produce different token-waste patterns
 under the same model and reasoning setting, which differences can actually be attributed
@@ -1464,7 +1292,6 @@ to the harness? We analyze how harnesses alter action distributions, workflow st
 and reasoning frequency, and distinguish waste introduced by harness implementation and
 interaction design from patterns that persist across harnesses and are better explained by
 the model and task.
-
 
 9   Conclusion
 
@@ -1495,7 +1322,6 @@ show that aggregate token usage alone is not enough to understand agent efficien
 making unnecessary computation measurable and attributable, our framework provides
 diagnostic signals for improving models, reasoning strategies, and agent harnesses.
 
-
 Limitations
 
 Our study has several limitations. First, token waste is defined by whether content can
@@ -1515,7 +1341,6 @@ These settings span multiple task domains and execution systems but do not captu
 full diversity of agent architectures, tools, environments, or interaction patterns. Harness
 implementations also evolve rapidly, so specific implementation-level waste patterns may
 change over time.
-
 
                                              20
 References
@@ -1569,7 +1394,6 @@ Haotian Luo, Huaisong Zhang, Xuelin Zhang, Haoyu Wang, Zeyu Qin, Wenjie Lu,
  marking agent capabilities in ultra long-horizon scenarios. arXiv preprint arXiv:2509.21766,
  2025.
 
-
                                               21
 Moonshot AI. Kimi code cli. Software, 2026. URL https://github.com/MoonshotAI/
  kimi-code. AI coding agent for the terminal.
@@ -1619,7 +1443,6 @@ Xingyao Wang, Boxuan Li, Yufan Song, Frank F. Xu, Xiangru Tang, Mingchen Zhuge,
   International Conference on Learning Representations, 2025d. URL https://openreview.net/
   forum?id=OJd3ayDDoF.
 
-
                                                22
 Zhexuan Wang, Yutong Wang, Xuebo Liu, Liang Ding, Miao Zhang, Jie Liu, and Min Zhang.
   Agentdropout: Dynamic agent elimination for token-efficient and high-performance llm-
@@ -1659,9 +1482,6 @@ Shu Zhou, Rui Ling, Junan Chen, Xin Wang, Tao Fan, and Hao Wang. When more think
   hurts: Overthinking in llm test-time compute scaling. In Findings of the Association for
   Computational Linguistics: ACL 2026, pp. 23967–23977, 2026.
 
-
-
-
                                               23
 A                What Changes When AI Agents Reason More
 
@@ -1684,32 +1504,24 @@ increases with reasoning effort, resulting in longer trajectories.
     turns per
                   12                                                    8                          6
 
-
     trajectory
                                              8                                                     3                        20
                    6                                                    4
 
-
                    0                         0                          0                          0                         0
-
-
 
                   3k
 
 output tokens
                                             10k                        3k                         5k                        16k
 
-
                  1.5k
 
 per trajectory
                                              5k                       1.5k                       2.5k                        8k
 
-
                    0                         0                          0                          0                         0
                         none low high max         none low high max          none low high max          none low high max         none low high max
-
-
 
                                                                         reasoning effort
 
@@ -1737,7 +1549,6 @@ Derive, Mutate, Verify, and Recover:
                  • Plan: Deciding the overall approach or sequence of steps for the task. Choosing
                    only the next action does not count as planning.
 
-
                                                                               24
                         • Retrieve: Looking up or reading information from the environment without chang-
                           ing anything.
@@ -1762,15 +1573,10 @@ interacting with the environment (e.g., Retrieve, Interpret, Verify, Recover).
 
                                           frame     plan       retrieve        interpret       derive    mutate           verify   recover
 
-
-
                                  tau2-airline               tau2-retail                 mcp_atlas              claw_eval            swe_verified
                         100%                                                                                                             9
                                           12   12             14   13     14             13   16    19                      19                13   13
                                                                                                                      22
-
-
-
 
      chain of thought
                                                                                                                 24
@@ -1791,7 +1597,6 @@ interacting with the environment (e.g., Retrieve, Interpret, Verify, Recover).
 
                          0%
 
-
                         100%                                                                  11    10
                                                                                    13    11               15    13   14     15      13   11   12   13
 
@@ -1803,7 +1608,6 @@ replies and
                                                                                                                 25   24     22                33
                                                                                                                                     36             36
 
-
                         50%                                                                                                              22   10
                                                                                                                                                    10
 
@@ -1814,8 +1618,6 @@ replies and
 
                          0%
                                none low high max      none low high max           none low high max      none low high max         none low high max
-
-
 
                                                                                reasoning effort
 
@@ -1832,12 +1634,10 @@ Lastly, higher reasoning effort does not simply increase reasoning within a sing
 The additional reasoning budget is distributed across different action categories, and this
 distribution is highly task-dependent. For instance, on SWE-bench Verified the largest
 
-
                                                                                    25
 increase is in Verify, on the τ 2 -bench task sets it is Retrieve, and on MCP Atlas and Claw-
 Eval it is Interpret. One outlier is Derive, whose ratio either falls or stays nearly unchanged
 across all five task sets.
-
 
 A.3                      Does the Action Become More Wasteful?
 
@@ -1858,16 +1658,12 @@ Overall, more reasoning changes more than the number of tokens an agent generate
 reasoning effort changes what the agent does, how the workflow is structured, and where
 waste appears within that workflow.
 
-
                                                                  low effort        high effort     max effort
 
                                     tau2-airline          tau2-retail              mcp_atlas                claw_eval          swe_verified
                           frame
 
                             plan
-
-
-
 
      chain of thought
                         retrieve
@@ -1884,7 +1680,6 @@ waste appears within that workflow.
 
                                 0%      40%    80%   0%      40%     80%      0%       40%       80%   0%       40%     80%   0%   40%   80%
 
-
                           frame
 
                             plan
@@ -1892,7 +1687,6 @@ waste appears within that workflow.
                         retrieve
 
 replies and             interpret
-
 
  tool calls
                           derive
@@ -1905,15 +1699,10 @@ replies and             interpret
 
                                 0%      40%    80%   0%      40%     80%      0%       40%       80%   0%       40%     80%   0%   40%   80%
 
-
-
                                                                         waste ratio of the action
 
 Figure 24: Waste ratio within each action category across reasoning-effort settings, shown
 separately for chain-of-thought (top) and visible responses and tool calls (bottom).
-
-
-
 
                                                                                26
 B   LLMaJ Efficiency Judge: System Prompt
@@ -1970,7 +1759,6 @@ identified unread tokens are too few to be significant and therefore, are ignore
          edit it enables, the answer it supplies a fact to, the call whose result gets used.
          For reasoning this is often the same round, since a turn’s thinking feeds that
          turn’s own action. An array; empty when nothing uses any of it.
-
 
                                               27
 You are not asked to grade the stream. Necessity is what is left after you mark, so there
@@ -2029,8 +1817,6 @@ turn lists only the streams it actually has:
                   {"quote": "<word for word>", "kind": "padding",
                    "why": "<one sentence>"}],
 
-
-
                                             28
             "kept": "<one sentence>",
             "depended_on_by": [<round numbers>]},
@@ -2041,8 +1827,4 @@ turn lists only the streams it actually has:
 
 Copy every round number from the input; they are checked.
 
-
-
-
                                              29
-

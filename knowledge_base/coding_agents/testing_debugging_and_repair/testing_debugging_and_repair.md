@@ -15,7 +15,6 @@ Part of [[../coding_agents|coding_agents]] — Finding and fixing: program repai
 - [[TddGovernanceForMultiAgentCodeGenerationViaPromptEngineering/summary]] — Enforces test-driven development as strict multi-agent governance: LLMs propose patches only, a deterministic engine validates phases and caps repairs at three tries for repeatable generation.
 - [[ValidatePhase/summary]] — Static checks catch AI code issues before tests, auto-fixing style, structure and bug patterns up to three times; only clean code reaches testing.
 
-<!-- no overview entry yet -->
-- [[ThinkAnywhereInCodeGeneration/summary]]
-- [[PaperReplication/summary]]
-- [[HorizonAgenticHardwareDesign/summary]]
+- [[ThinkAnywhereInCodeGeneration/summary]] — Lets models insert inline reasoning blocks at arbitrary tokens, trained to reach 70.3% pass@1 with reasoning clustering before returns and assignments.
+- [[PaperReplication/summary]] — Formalizes paper replication as per-claim evidence bundles in a persistent workspace with an external completion gate, matching all 158 targets across 12 runs.
+- [[HorizonAgenticHardwareDesign/summary]] — Treats RTL design as repository-level evolution in isolated git worktrees with commit-or-reject evaluation, reaching full pass rates but concentrating cost in hard verification tasks.

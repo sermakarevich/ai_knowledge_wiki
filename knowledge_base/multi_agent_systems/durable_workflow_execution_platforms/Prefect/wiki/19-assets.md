@@ -56,14 +56,12 @@ from PIL import Image
 ROOT = Path(__file__).parent
 MAPPING = ROOT / "mapping.json"
 
-
 def reject_duplicate_keys(pairs: list[tuple[str, str]]) -> dict[str, str]:
     mapping: dict[str, str] = {}
     for key, value in pairs:
         assert key not in mapping, key
         mapping[key] = value
     return mapping
-
 
 def main() -> None:
     mapping: dict[str, str] = json.loads(
@@ -83,7 +81,6 @@ def main() -> None:
     print(
         f"validated {len(set(mapping.values()))} assets for {len(mapping)} Sanity URLs"
     )
-
 
 if __name__ == "__main__":
     main()

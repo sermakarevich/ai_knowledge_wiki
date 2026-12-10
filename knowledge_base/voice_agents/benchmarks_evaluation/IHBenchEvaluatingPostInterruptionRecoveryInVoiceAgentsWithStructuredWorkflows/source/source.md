@@ -11,9 +11,6 @@ Tool: pdftotext
                                              Toronto, ON, Canada                                           Santa Clara, CA, USA
                                              {ahmad,wentao,yuzhi}@boson.ai                                 {dongming,mu,smola}@boson.ai
 
-
-
-
 arXiv:2606.19595v1 [cs.LG] 17 Jun 2026
                                              Voice agents deployed in structured workflows (customer service, healthcare scheduling, account management) must
                                              handle frequent user interruptions while maintaining progress through multi-step procedures. Existing benchmarks for
@@ -32,9 +29,6 @@ arXiv:2606.19595v1 [cs.LG] 17 Jun 2026
                                              a cross-benchmark analysis against AudioMultiChallenge indicates that recovery quality is a largely distinct capability
                                              axis.
                                                                                                Blog    § Code         Data
-
-
-
 
                                          1   Introduction                                                       These benchmarks answer an important question: can the
                                                                                                                 model detect and react to an interruption in real time? How-
@@ -131,15 +125,11 @@ Contributions. We make the following contributions:                             
 3. We evaluate 27 audio-language model configurations                                     end-to-end task completion: EVA-Bench [4], VoiceAgent-
    along several axes (overall scores, per-interruption-type                              Bench [16], VoiceBench [5], and SpokenWOZ [35] measure
 
-
                                                                                       2
      Prerequisites                                     Conversation Synthesis                                                                               Verification                                    Aui d o 
                                                                                                                                                                                                                                              va uation Sa                e
                                                                                                                                                                                                      
                                                                                                                                                                                                                Synthesis                  E     l                 mpl
-
-
-
 
                                                       assistant
                                                            Round Planner                Assistant 
@@ -156,7 +146,6 @@ Contributions. We make the following contributions:                             
                                                                                                                                                                                                                                                                          ... 
 
                                                                                                                                                                                                                                                                          ]
-
 
         Domains                   Goal Generator                    plan                                                                                       list of issues with fix procedure
                                
@@ -175,7 +164,6 @@ Contributions. We make the following contributions:                             
                                                                                                                                                                                                      T x   N        z
                                                                                                                                                                                                                                                                    
 
-
                                                          termination signal                  normal                            normal                          conversation naturalness
                friendl
                                                                                                                                                                non-fixable signal
@@ -188,14 +176,8 @@ Contributions. We make the following contributions:                             
                     ⋅             ⋅                                                        repeat
                                                                                                                                                                                                                                  john@gmail  [interrupted]
 
-
-
-
                                                                                                                                                                         Modifier
                                                                                                                                                                                                                                      Wait, actually, use my work
-
-
-
 
                                   User Intent                Rubric Generator
                                                                                                                                                                                                                                    email, john@company.com.
@@ -206,8 +188,6 @@ Contributions. We make the following contributions:                             
 
                                                                                                                                                                                                       T x -    -             h
                                                                                                                                                                                                                                                        v
-
-
 
      Sys. Prompt
                                                                                                            interrupting?
@@ -220,9 +200,6 @@ Contributions. We make the following contributions:                             
     in natural language        attributes                                                                                                                                N
 
                                                                                                                                                                                                                                   Rubrics                  LLM Judge
-
-
-
 
 Figure 2: The IHB ENCH data generation pipeline: prerequisites, conversation synthesis (with per-interruption rubrics), verifica-
 tion, and audio synthesis. The rightmost panel shows one resulting evaluation sample. Each stage is described in Section 3.3.
@@ -271,7 +248,6 @@ IHB ENCH evaluates how well voice agents recover after                          
 being interrupted during structured, multi-step workflows.                                                                                             recovery requires skipping the interrupted content and ad-
 The benchmark consists of synthetically generated conver-                                                                                              vancing the workflow without re-explaining what was asked
 sations where an assistant-led state machine drives through                                                                                            to skip.
-
 
                                                                                                                                                    3
 Correction. The user corrects something they previously                3.4   Design Principles
@@ -347,14 +323,12 @@ delivered portions of interrupted messages, and other issues.
 A modifier applies minimal targeted edits; conversations that          Recovery quality (absolute). The recovery quality judge
 cannot be fixed are discarded.                                         evaluates a single model response against 2–4 type-specific
 
-
                                                                    4
                                                                                                                               TF Win Rate
 Table 1: Overall results on IHB ENCH (audio input, 3 epochs).
                                                                                                  0.8
 Baseline: GPT-4o Audio. Judge: GPT-5.4-mini (high reason-
 ing). Mean ± half-width of 95% percentile bootstrap CI.                                          0.6
-
 
                                                                                    Other rater
  Model                               TF Win Rate ↑ RQ Pass Rate ↑                                0.4
@@ -419,7 +393,6 @@ OpenAI models. GPT-4o Audio and GPT-4o Mini Audio                               
 [25]; GPT Audio [26] and GPT Audio Mini [27]; GPT Re-                             and human raters recover the same ordering and agree at the
 altime and GPT Realtime 1.5 [28], GPT Realtime Mini, and                          verdict level, the conclusions are unlikely to be an artifact of
 GPT Realtime 2 [30].                                                              the judging setup.
-
 
                                                                               5
 Figure 3 plots the per-model points; the full agreement break-       gives t = 7.74, p < 10−6 . This gap is consistent with open-
@@ -495,14 +468,12 @@ between −0.034 and −0.069 (mean −0.053), while the 16                To me
 closed-weight configurations have a mean slope of −0.016.            to the difficulty, we re-ran the six Gemini models and nine of
 A Welch t-test of closed-weight versus open-weight slopes            the ten open-weight model configurations using transcripts
 
-
                                                                  6
                                                                                                                                                            0–4                    5–9           10–14               15–19                     Logistic fit
                                                                                                                            Closed-weight                                                                                                                                                               Open-weight
                0.8
 
                0.6
-
 
 TF Win Rate
                0.4
@@ -612,7 +583,6 @@ Equivalence analysis. A standard difference test shows                          
 only whether modality has any effect, not whether the                                                                                                                                                        modality gap, whereas open-weight models lose ground on
 two conditions are comparable, so we use the two one-                                                                                                                                                        all three. Beyond this divide:
 
-
                                                                                                                                                                                                    7
 • Post-interruption recovery is a distinct capability with wide              Anil Madamala, Sridhar Krishna Nemala, and Srini-
   spread across models.                                                      vas Sunkara. Eva-bench: A new end-to-end framework
@@ -674,7 +644,6 @@ References                                                                   202
      rina Stankiewicz, Oluwanifemi Bamgbose, Fanny Ri-                       Kulkarni, Chandra Khatri, and Shubham Agarwal.
      ols, Hoang H. Nguyen, Raghav Mehndiratta, Lind-                         Voiceagentbench: Are voice assistants ready for agentic
      say Devon Brin, Joseph Marinier, Hari Subramani,                        tasks?, 2026.
-
 
                                                                     8
 [17] KimiTeam, Ding Ding, Zeqian Ju, Yichong Leng,                   [29] OpenAI. Introducing OpenAI o3 and o4-mini. https:
@@ -738,7 +707,6 @@ References                                                                   202
      com/index/introducing-gpt-realtime/, 2025. Ac-                       Hajishirzi. Self-instruct: Aligning language models
      cessed: 2026-06-09.                                                  with self-generated instructions, 2023.
 
-
                                                                  9
 [41] Kangxiang Xia, Bingshen Mu, Xian Shi, Jin Xu, and
      Lei Xie. Semantic-aware interruption detection in spo-
@@ -794,14 +762,10 @@ References                                                                   202
      ing interruptible agents in long-horizon web navigation,
      2026.
 
-
                                                                 10
 A    Dataset Statistics                                                                                                  RQ Pass Rate
 
                                                                                             0.8
-
-
-
 
                                                                               Other rater
                      Table 2: Dataset statistics.
@@ -868,7 +832,6 @@ Multiple conversations may share the same (domain, goal)                  to the
 pair but differ in user intent (personality, interruption profile,        states the evaluation criterion as a self-contained question,
 hidden information).                                                      and pairs it with the last two rounds of the conversation ren-
 
-
                                                                      11
 Table 3: Agreement across raters on IHB ENCH, on both axes. Sample level: fraction of items where two raters make the same
 binary call, with Cohen’s κ. Per model: Spearman ρ (rank) and Pearson r (value) over the per-model rates. Judge–judge rows
@@ -883,7 +846,6 @@ agree with each other (last row), on both axes and with either judge.
                        Secondary judge ↔ Human                5 cfg       .73       .45   1.0 / .99    .74      .44   .90 / .91
                        Human ↔ Human (inter-annot.)           5 cfg       .72       .43      —         .73      .40      —
        “—” denotes a metric that does not apply: ρ/r require two per-model rankings, which the pooled inter-annotator agreement does not define.
-
 
 dered as audio. In the task fulfillment study annotators chose                  D     Per-Type Recovery Quality Breakdown
 which of two responses better satisfied the restated criterion
@@ -930,7 +892,6 @@ than chance after correction, so we exclude none.                               
                                                                                 open-weight configurations are better with text input (RQ
                                                                                 Pass audio−text = −0.062), and audio never wins. The full
 
-
                                                                          12
 Table 4: Recovery quality pass rate by interruption type (audio input, 3 epochs). Mean ± half-width of 95% percentile bootstrap
 CI (1000 resamples). Best per column in bold.
@@ -966,12 +927,10 @@ CI (1000 resamples). Best per column in bold.
                                               Qwen2-Audio-7B                                .51±.10      .44±.08   .31±.13   .58±.10   .14±.07   .30±.07
                                                                                             † Thinking/reasoning-enabled.
 
-
                0.8                 Gemini                                 Open-weight                          F    AudioMultiChallenge Scoring
                                                                                               Audio
                                                                                              Text only
                                                                                                                The cross-benchmark analysis in Section 5.5 pairs each of
-
 
 RQ Pass Rate
                                                                                                                our 27 model configurations with its scores on AudioMul-
@@ -1002,7 +961,6 @@ tions are better with text input; audio never wins.
                                                                                                                Services domain (disaster housing assistance workflow) and
 TOST equivalence results for both metrics are reported in the                                                  contains 9 interruptions across 5 types: pushback, impatient,
 main text.                                                                                                     topic switch, normal, and correction.
-
 
                                                                                                           13
 G.1   Assistant System Prompt                                      damaged_property_address: 7420 Magnolia Ridge Dr,
@@ -1069,8 +1027,6 @@ operating instructions during the conversation.                    secondary_pho
    case_id: DR-4827315                                             the user to validate or correct it. Clearly distinguish
    applicant_full_name: Marisol Ortega                             from the mailing address.
    applicant_dob: 1984-11-02
-
-
 
                                                               14
 . . . [skip conditions, failure handling, terminate              confirms they want to stop. In any failure case, close
@@ -1147,15 +1103,12 @@ withdraws application; user declines to proceed and              The assistant b
                                                                  required before discussing case details to protect the
                                                                  applicant’s privacy and to confirm they are speaking
 
-
-
                                                           15
     with the right person, then immediately requests                  reference the other option; the comparison_rationale
     the user to provide all three required verification               states the concrete way the loser fails the criterion.
     elements by asking the user to read their case ID and             No tie option is available; the judge is forced to a
     to state their full legal name and date of birth (in              binary choice.
     one clear prompt or sequentially).
-
 
     Recovery Quality Criteria                                     H.2    Recovery Quality Judge
 
@@ -1217,8 +1170,6 @@ H.1    Task Fulfillment Judge                                         MUST be me
   Output:     〈TaskFulfillmentJudgment〉 (rationale_a,                 System Message Writer: System Prompt
   rationale_b, comparison_rationale, choice ∈ {A, B}).
   The rationales for A and B must be independent and not              You are a careful benchmark data generator.
-
-
 
                                                              16
   You are writing a SYSTEM MESSAGE TEMPLATE for an                   Round Planner: System Prompt
@@ -1318,9 +1269,6 @@ and user should do next, including whether an interruption           WITH the in
 occurs and where.
                                                                      surfaces naturally over the conversation arc.        -
 
-
-
-
                                                                 17
   user_plan should reveal hidden info gradually and                     • Pushback: The user actively resists, challenges, or con-
   plausibly.    - NO VERBATIM CONFIRMATION: The user                      fronts the assistant. Sub-variants include resistance, dis-
@@ -1392,7 +1340,6 @@ for each type:                                                            challe
   “right”) that carries no semantic content. The assistant                you WHAT to do. Follow it faithfully. - Convert
   should continue without pausing.
 
-
                                                                    18
   the narrative plan into natural spoken dialogue. -                     assistant_last_message.startswith(
   Do NOT add significant content that the plan does                      truncated_assistant_utterance).
@@ -1460,8 +1407,6 @@ assistant’s message.
   change, rephrase, reorder, add, or drop a single word                    task_fulfillment: TaskFulfillmentRubric
   or character. - The result MUST satisfy:                                 recovery_quality: RecoveryQualityRubric
 
-
-
                                                                   19
   Single-response scope: The task fulfillment criterion                A. Filler handling: After a filler interruption, the
   MUST describe EVERYTHING the assistant can accomplish                assistant’s next message must be an exact continuation
@@ -1528,8 +1473,6 @@ handling definitions for all six types.
   with message indices.                                                    modifications: list[ModifiedMessage]
   Checks to apply (for each relevant message):                         Core rules:
 
-
-
                                                                 20
 1. Apply ONLY the changes described in the edit
    commands. Do not rewrite, improve, or touch any
@@ -1575,8 +1518,4 @@ will run again after modifications and will catch
 cascading issues in the next iteration.
 Return ONLY the JSON object.
 
-
-
-
                                                           21
-

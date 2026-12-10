@@ -44,14 +44,12 @@ anyio.run(main)
 ```python
 from claude_agent_sdk import query, ClaudeAgentOptions, AssistantMessage, TextBlock
 
-
 # Simple query
 async for message in query(prompt="Hello Claude"):
     if isinstance(message, AssistantMessage):
         for block in message.content:
             if isinstance(block, TextBlock):
                 print(block.text)
-
 
 # With options
 options = ClaudeAgentOptions(
@@ -109,7 +107,6 @@ Requires Claude Code CLI 2.1.257 or later; before 2.1.265 a session with `append
 ```python
 from claude_agent_sdk import tool, create_sdk_mcp_server, ClaudeAgentOptions, ClaudeSDKClient
 
-
 # Define a tool using the @tool decorator
 @tool("greet", "Greet a user", {"name": str})
 async def greet_user(args):
@@ -119,14 +116,12 @@ async def greet_user(args):
         ]
     }
 
-
 # Create an SDK MCP server
 server = create_sdk_mcp_server(
     name="my-tools",
     version="1.0.0",
     tools=[greet_user]
 )
-
 
 # without a permission prompt; it does not control tool availability.
 options = ClaudeAgentOptions(
@@ -166,7 +161,6 @@ options = ClaudeAgentOptions(
         }
     }
 )
-
 
 # AFTER: SDK MCP server (in-process)
 from my_tools import add, subtract  # Your tool functions
@@ -302,22 +296,17 @@ Build wheels with bundled CLI (01-overview.md:376-412):
 # Install build dependencies
 pip install build twine
 
-
 # Build wheel with bundled CLI
 python scripts/build_wheel.py
-
 
 # Build with specific version
 python scripts/build_wheel.py --version 0.1.4
 
-
 # Build with specific CLI version
 python scripts/build_wheel.py --cli-version 2.0.0
 
-
 # Clean bundled CLI after building
 python scripts/build_wheel.py --clean
-
 
 # Skip CLI download (use existing)
 python scripts/build_wheel.py --skip-download

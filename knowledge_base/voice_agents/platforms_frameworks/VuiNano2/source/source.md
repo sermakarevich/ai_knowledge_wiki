@@ -49,8 +49,6 @@ Want the TTS model on its own, without the assistant? See [Vui Nano](#vui-nano) 
 
 > **Want the latest models and production-grade turn-taking?** This repo is the open core. Our [production API](https://fluxions.ai) ships ongoing model updates and a more advanced turn-taking system, on hardened, low-latency infrastructure built for scale. Get in touch at [fluxions.ai](https://fluxions.ai).
 
-
-
 ## Features
 
 - **Vui Nano (219M active, 305M total)** — a small, context-aware TTS model trained on real conversations: Llama-style decoder + RQ-Transformer head over the Qwen3-TTS-12Hz codec, Apache 2.0
@@ -77,8 +75,6 @@ Want the TTS model on its own, without the assistant? See [Vui Nano](#vui-nano) 
 - **Docker compose** — one file brings up the full stack (streaming server + optional bundled Ollama + optional Claude task server)
 - **OpenClaw integration** — point OpenClaw's `openai` realtime provider at Vui for a fully-local voice front-end
 
-
-
 ## Install (one-liner)
 
 ```sh
@@ -88,8 +84,6 @@ curl -fsSL https://install.fluxions.ai | bash
 Clones into `~/vui`, auto-detects Docker vs. native, installs deps (uv, ffmpeg libs, Claude Code CLI), and launches the stack on <http://localhost:8080>. The native path needs no sudo. The TTS weights are not pulled here — they download from Hugging Face on first render.
 
 Flags (`--docker`, `--native`, `--llm <backend>`, `--no-claude`, `--no-launch`, `--upgrade`, `--model <name>`, `--dry-run`) forward to `install.sh` — see `./install.sh --help` from the clone for the full list. Note `--model` selects the **Ollama LLM** (default `qwen3.5:4b`), not the TTS checkpoint; to change that, pass a name or path to `Engine()`.
-
-
 
 ### Just the model: `pip install vui-tts`
 
@@ -109,13 +103,9 @@ with engine.new_row() as row:
 
 Voice cloning and streaming from Python are covered in [`docs/python-api.md`](docs/python-api.md). Python 3.12; FlashAttention-2 is the optional `flash` extra (see [Hardware](#hardware)).
 
-
-
 ## Quick start (docker-compose, recommended)
 
 The Vui streaming server runs from one compose file. The recommended setup is **Ollama on the host** (most users already have it) plus the Vui container — the container uses host networking and talks to your local Ollama at `localhost:11434`. Designed for **Linux + NVIDIA GPU**.
-
-
 
 ### Prerequisites
 
@@ -129,8 +119,6 @@ The Vui streaming server runs from one compose file. The recommended setup is **
    ```
    Verify: `docker run --rm --gpus all nvidia/cuda:13.0.0-base-ubuntu22.04 nvidia-smi`
 3. **[Ollama](https://ollama.com) on the host** (or use the bundled containerised one — see below).
-
-
 
 ### Bring up the core stack
 ```sh
@@ -147,13 +135,9 @@ docker compose exec ollama ollama pull qwen3.5:4b
 ```
 The bundled service is gated behind the `ollama` profile so it's off by default; the Vui container talks to whichever instance is running on `localhost:11434`.
 
-
-
 ### Optional: Claude task server
 
 The compose file ships a `claude-task` profile — a sidecar Claude container on `:8642` for delegated agentic work (Gmail / Calendar reads, web research). See [Claude task server](#claude-task-server-optional) below for what it does, how to bring it up (compose or native), and how to back it with a non-Anthropic model.
-
-
 
 ### Common compose commands
 ```sh
@@ -164,13 +148,9 @@ docker compose down                 # stop everything
 docker compose down -v              # ...and wipe HF cache + Ollama models
 ```
 
-
-
 ## Native install (alternative)
 
 If you'd rather skip Docker. Both services run as plain Python processes; the task server is optional — without it `vui-stream` works fine and the "task server" pill in the UI just stays grey.
-
-
 
 ### Vui streaming server
 
@@ -187,7 +167,6 @@ Then:
 
 ```sh
 uv sync                  # base + flash-attn pre-built wheel on Linux (x86_64 + aarch64)
-
 
 # Apple Silicon: MLX installs automatically (platform markers) — plain `uv sync` is enough
 ```
@@ -374,4 +353,3 @@ asyncio_mode = "auto"
 - src/ (dir, 111 files, ~30448 lines)
 - tests/ (dir, 7 files, ~1421 lines)
 - uv.lock (~2180 lines)
-

@@ -58,4 +58,3 @@
 - For learning the turn-taking loop or stubbing tests without dependencies, it is a fine afternoon read. For anything that ships to users, its unsupported "dynamic/sub-frame/real-time" claims, energy-only logic, echo vulnerability, and absent evaluation make it unfit as a dependency.
 - If a prototype needs a turn-taking stub tomorrow, copy the interface and thresholds as starting values, then schedule the replacement with a measured VAD before any user-facing milestone.
 - **skip** as a production component; borrow the decision-contract idea and use a proven VAD instead.
-

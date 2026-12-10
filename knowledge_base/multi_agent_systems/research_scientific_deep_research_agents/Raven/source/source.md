@@ -13,11 +13,7 @@ Tool: pdftotext
                                                                                                                               https://evermind.ai/
                                                                                                    § https://github.com/EverMind-AI/Raven
 
-
                                                                                                                                    A BSTRACT
-
-
-
 
 arXiv:2609.33439v1 [cs.AI] 27 Sep 2026
                                          As large language models advance, AI agents are moving beyond isolated, domain-specific tasks
@@ -49,7 +45,6 @@ arXiv:2609.33439v1 [cs.AI] 27 Sep 2026
                                                                                             Best Baseline 0.854                      Best Baseline 0.813                                     Best Baseline 0.844                        Best Baseline 0.762
                                                                                Metrics retain the 0-1 scale. Higher is better.                                                                                  Gain 0                                         +0.18
 
-
                                          (b) Raven-Research DeepResearch Mixed | Raven vs. Best Baseline                                             (c) Raven-Code Raven vs. Best Baseline | original benchmark metrics
                                                                                                                                    Gain                                                                                                                                Gain
                                                                                                                                                      SWE-bench Pro                                                    54.4                                       +2.0 pp
@@ -69,14 +64,10 @@ arXiv:2609.33439v1 [cs.AI] 27 Sep 2026
                                          Historical observations: answer exposure and unequal containment settings.                                  DeepSeek-V4-Flash | Mean score
                                                                                                                                                                                                             0                     10                      20
 
-
                                          (d) Raven-Design Claude Opus 5 | Raven vs. Best Baseline                                                    (e) Raven-Oncall AI4S internal evaluation | Claude Opus 5
                                                                                                                                     Gain
                                                                                                                                                                           95
                                          PresentBench                                          78.3        80.2                     +1.9                                                                    Raven-Oncall
-
-
-
 
                                                                                                                                                      Success rate (%) ↑
                                                                                                                                                                                                             82.35% | $5.10
@@ -91,7 +82,6 @@ arXiv:2609.33439v1 [cs.AI] 27 Sep 2026
                                                                                            Benchmark score ↑                                                                                     Mean reported cost per case (USD) ↓
                                          Dashboard and SVG are ArtifactsBench tasks. Scores retain native definitions.                               Higher success rate and lower reported cost with the same backbone.
                                          Best Baseline: strongest reported comparator for each backbone and metric.                                                                                                      pp = percentage points. Data as of 2026-09-25.
-
 
                                          Figure 1: Raven performance overview. Selected results for multi-agent orchestration, research, coding, design,
                                          and on-call tasks, compared with the strongest reported alternative in each setting.
@@ -178,7 +168,6 @@ C Evaluation Details                                                            
 D Author List                                                                                       82
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
 
-
 1   Introduction
 Advances in large language models (LLMs), including instruction following [47] and code generation
 [9], have provided a foundation for agents that interpret user goals and act through software. LLMs
@@ -235,11 +224,8 @@ build on SkillCorpus [64].
 Alongside this system design, our theoretical analysis characterizes when composition can extend the
 capabilities of the available agents. For a specified agent pool and task family, we formalize capability
 
-
                                                    4
                      Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
-
 
   (a) Open Agent Ecosystem                                                                                                                                    (b) DAG For Complex Task
   Composable Execution Units: Model + Harness                                                                                                                 Develop And Operate An FPS Game
@@ -250,9 +236,6 @@ capabilities of the available agents. For a specified agent pool and task family
                                                                                                                                                                                         Raven-Research
            Model +   Harness                                                                                       Model    +     Harness
 
-
-
-
                                                                                                                                             Submit Task DAG
                                                                                                                                                                                             Brief
                                                                   Raven Host Agent                                     Codex
@@ -260,8 +243,6 @@ capabilities of the available agents. For a specified agent pool and task family
                                                                                                                                                                          FPS Gameplay                      Art And UI
            Model +   Harness                                                                                       Model    +     Harness
                                                          Decompose                 Match Agents                                                                          Claude Code                       Raven-Design
-
-
 
                                  Exceptions
                                                          Task Requirements         Registry Capabilities
@@ -287,12 +268,9 @@ capabilities of the available agents. For a specified agent pool and task family
 
          Artifact Ledger                      Prompt                 Output           Transcript                  Reuse By Reference                                         FPS Build                   Live Operations
 
-
        Control          Artifact Flow                Harness: Tools / Context / Skills / Policy
 
         Across Tasks                                        Host Archive / EverOS                                          Skill Forge                                               Harness Evolution
-
-
 
 Figure 2: Raven As An Open Multi-Agent Ecosystem. (a) Built-in and third-party agents expose
 executable model–harness pairs through execution adapters. The Host Agent uses registry capabilities
@@ -301,7 +279,6 @@ artifacts for handoff and reuse. (b) An illustrative FPS game project combines g
 and visual design before integration, testing, and operation. Nodes denote agent calls, and directed
 edges denote artifact dependencies coordinated by Raven. Persistent context, reusable skills, and
 harness evolution support adaptation across tasks.
-
 
 as reliable task coverage under a common resource budget. We establish sufficient conditions under
 which complementary local capabilities, compatible handoffs, and bounded planning and execution
@@ -330,12 +307,8 @@ In summary, our main contributions are:
           specialist selection and dependency prediction, and organize empirical evidence across
           orchestration, the four native specialists, harness adaptation, and skill reuse (Section 7).
 
-
-
-
                                                                                                              5
                    Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 2     Theory
 Raven composes executable model–harness pairs through a host that controls their assignment,
@@ -360,15 +333,12 @@ the principal notation, while Appendix B.1 states the notation conventions of th
                                        Agent(M1, h1)               Agent(M2, h2)                  Agent(M3, h3)
       Control + execution
 
-
                 Artifact                   artifact handoff                 host control
-
 
 Figure 3: Harness composition. (a) A model and its harness form a callable execution unit. (b) A host
 assigns and coordinates these units. Solid arrows carry artifacts and dashed arrows denote control.
 The research–code–design chain is an illustrative plan with explicit final synthesis by a specialist. All
 operations share one budget. Model labels need not identify different foundation models.
-
 
 2.1    Harnessed Agents and Task-Relative Capabilities
 
@@ -397,10 +367,8 @@ initial-state laws belong to the fixed system configuration. A fixed benchmark i
 to a degenerate input law. For an aborted or nonterminating run, set Y = ⊥ and Vt (ω, ⊥) = 0, with
 the distinguished failure record ⊥ included in Yrec .
 
-
                                                          6
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 We use countable spaces of finitely encoded observations, plans, artifacts, and runtime states, in-
 cluding the represented reference conditions. Whenever an outcome or padded runtime record can
@@ -460,10 +428,8 @@ authorized task/context packet d in the encoded-packet space Dpkt , the prescrib
                   xv = Φv d, (me )e∈In(v) ,      Φv : Dpkt ×         Me −→ Xv .                 (5)
                                                                 e∈In(v)
 
-
                                                   7
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 At a source, Φv uses only d. Edge transfers first produce messages under their contracts, and Φv
 then assembles those messages into the receiving node’s input. Edge transformations and transport
@@ -523,10 +489,8 @@ has been delivered. After all Kop successes the system terminates with
                         YSH = recπ (LKop , ΣKop ),         CSH = CH +             Cj ,
                                                                             j=1
 
-
                                                      8
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 where CH is the incurred planning cost. Final delivery is charged to the last operation, and a delivery
 failure counts as failure of that operation.
@@ -569,7 +533,6 @@ predicate A, write κ |=L (A, D; b, ϵ), with b ≥ 0 and ϵ ∈ [0, 1], if
                                         inf Pr(okD,b ) ≥ 1 − ϵ.                                      (13)
                                         ν∈L ν,κ
 
-
 Applying this definition to a workflow requires the local experiment to match the actual conditional
 execution, as established below. An isolated benchmark average does not establish that relationship.
 To specify these contexts, fix t, B, H, A and abbreviate P = Pt,SH ,B . Let Z be the finite planning
@@ -587,10 +550,8 @@ of a planning pair and need not be decidable by the runtime.
 For a fixed valid pair, let Ξj , Oj be operation λj ’s actual configuration and outcome. Its provider,
 law family, allocation, and error bound are (κj , Lj , bλj , ϵj ). Node and edge subscripts refer to
 
-
                                                     9
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 the same objects through j = λ−1 (v) or j = λ−1 (e). Let Rj−1 be the host-visible execution
 record: messages, returned artifacts, statuses, and observed costs, excluding hidden reference truth.
@@ -652,10 +613,8 @@ success. Completed but invalid plans retain their actual conditional success pro
 The second inequality uses Theorem 1 uniformly over valid pairs. It makes no independence claim
 about planning and execution.
 
-
                                                    10
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 The bound requires a compatible plan, a host that can find such a plan within its budget, and providers
 that realize their contracts in the selected contexts. Additional nodes may reduce subtask difficulty
@@ -715,10 +674,8 @@ Conditional on (U, ξ1 ), W remains fair, hence
 
                                   Pt,a1 ,B (Yb1 = U ⊕ W | U, ξ1 ) ≤ 12 .                               (26)
 
-
                                                     11
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 Equality holds for a bit-valued answer. An invalid answer or abort cannot improve it. Averaging, and
 applying the symmetric argument to a2 and the no-input argument to a0 , bounds every pai (t; B) by
@@ -776,10 +733,8 @@ effects on capability, cost, and conditional reliability require evaluation.
 Prior routing results support considering collaboration modes, roles, and model assignments jointly
 [75]. Controlled scaling experiments also find that coordination benefits depend on task structure and
 
-
                                                     12
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 may be outweighed by overhead [30]. Accordingly, the graph agreement measures in Section 7.1
 should be complemented by semantic contract checks, end-to-end outcomes, cost accounting, and
@@ -837,14 +792,10 @@ Raven agent and the four specialists Raven-Research, Raven-Code, Raven-Design, a
 Configuration presets connect third-party agents, including Claude Code, Codex, OpenCode, Hermes
 Agent, and OpenClaw, through ACP. The Host Agent receives the roster with these capability tags
 
-
                                                   13
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
 
-
-
   (a) Guided graph submission                                      (b) Admission validation
-
 
                     Host Agent                                               graph spec                  format
                   guide summary                                                                       schema, fields
@@ -877,14 +828,12 @@ Agent, and OpenClaw, through ACP. The Host Agent receives the roster with these 
 
          accepted path                        rejected path                      no graph needed
 
-
 Figure 4: Graph planning and admission. (a) The host context carries only a summary of the
 orchestration guide. The host loads the full guide when a request needs several agents and delegates
 directly otherwise. A rejected graph returns its first error with a pointer back to the guide. In the
 admitted graph, R1 and R2 are the running example’s research nodes valg and vbench , C is vcode , and
 D is vdesign . (b) A submission is a flat node list with graph-level flags. Five groups of checks run in
 order before any worker is dispatched (Table 1).
-
 
 through its orchestration interface. Its model selects among the entries using the current context,
 without a separately trained routing classifier or assumed oracle capability scores.
@@ -913,12 +862,8 @@ executable result is required. The design assignment names the expected page and
 support its claims. A request that requires only one specialist uses the single-node spawn interface,
 which shares the backend abstraction and the session’s node namespace.
 
-
-
-
                                                               14
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 Executable Node Specification. Let Grt = (Vrt , Ert ) be the submitted DAG. We identify each
 node with its session-unique identifier, so Vrt and Dep(v) use the same identifier universe. The
@@ -979,11 +924,8 @@ Node Lifecycle. Once a graph is admitted, each node moves through a small set of
 (Figure 5a). Let jrt ∈ {0, 1, . . .} index scheduler events. Let zjrt (v) denote the status of node v:
 pending, running, completed, exception, failed, skipped, or cancelled. A node starts pending and runs
 
-
                                                   15
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
-
 
 Table 1: Admission checks applied before dispatch, grouped as in Figure 4b. Validation returns the
 first failure, followed by a pointer to the orchestration guide.
@@ -1001,7 +943,6 @@ Agent capability   Shared instances use stateful agents. Skill overrides appear 
 Agent status       Each named agent is registered and enabled.
 Environment        The call does not come from inside a sub-agent run. Delegation is not paused, and the
                    dispatch budget is available. The user approves the graph when confirmation is requested.
-
 
 once every in-graph predecessor has completed and settled. The backend either returns an output or
 raises an error, and both outcomes go to a completion judge. A positive verdict marks the node as
@@ -1045,15 +986,11 @@ so no successor can consume it.
 However, the verdict does not certify objective correctness. Under the availability fallback, a normally
 returned call is treated as accomplished if the judge fails or times out. Domain tests and final artifact
 
-
                                                      16
                     Raven: The Harness of Harnesses for Composable Agentic Intelligence
 
-
-
   (a) Node lifecycle
                                                continue: back to pending with a message
-
 
                                                                          fail
                                                                                          exception                 host decision
@@ -1072,14 +1009,12 @@ returned call is treated as accomplished if the judge fails or times out. Domain
     an upstream node        run stopped or                                                record
      failed or skipped        superseded
 
-
   (b) Host-side interventions
       rendered prompt                                                                                                     continue
                                                      not accomplished
            output                judge                                                       Host Agent                   abandon
                                                          + category
         transcript tail                                                         report                                     replan
-
 
                                                                       answer to node
          clarification              host autofill
@@ -1088,7 +1023,6 @@ returned call is treated as accomplished if the judge fails or times out. Domain
 
                                                                    Requests to approve an action always reach the user.
 
-
 Figure 5: Node execution and host intervention. (a) A node runs once all predecessors have completed
 and settled. Returned output and raised errors both reach the judge. A failed verdict suspends the
 node for a host decision when continuations remain. Memory recording runs asynchronously and
@@ -1096,7 +1030,6 @@ does not delay successors. (b) Top: the judge reads the rendered prompt, output,
 and a negative verdict becomes an exception report for the host. Bottom: a worker’s clarification
 request is answered from the host’s conversation and memory when possible, and otherwise reaches
 the user.
-
 
 inspection provide independent evidence. The observed completed set in Eq. (31) therefore differs
 from the objective successful-prefix event used in Section 2.4.
@@ -1123,10 +1056,8 @@ questions while they run. Forwarding every question to the user would interrupt 
 that the conversation already contains. The host therefore attempts an answer first (Figure 5b, bottom).
 An independent model call receives the questions, a snapshot of the host’s current conversation,
 
-
                                                                  17
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 earlier answers in the session, and memories recalled from EverOS with the questions as queries.
 It answers a question only when the user stated the answer or a recalled preference determines it
@@ -1158,8 +1089,6 @@ worker’s request and user authorization.
          4. Return the run report, with status counts, node output files, and terminal outputs, to the Host
             Agent for final synthesis.
 
-
-
 Run Report and Final Synthesis. When a run finishes, the host receives a compact report that
 summarizes intermediate outcomes (Figure 6b). The report gives the numbers of completed, failed,
 cancelled, and skipped nodes and the run directory. It lists each node with its status, instance
@@ -1183,16 +1112,10 @@ explicitly when measuring a composed run. Structural scheduling does not establi
 by itself. Planning, verification, retries, clarification, and handoffs must all be included in the
 measured resource use.
 
-
-
-
                                                       18
                   Raven: The Harness of Harnesses for Composable Agentic Intelligence
 
-
-
   (a) File-backed node records                                       (b) Run report and reuse
-
 
                     upstream        memory                                                                      run report
       template                                         files             R1
@@ -1207,19 +1130,16 @@ measured resource use.
 
                                                                                                outputs             instance
 
-
                                 C                                        R3
                                                                                                                       spawn call
                                                                                            P                   C
                                                                                                                       same instance
                                          EverOS                          R4
 
-
                                                                               new graph
        out.md               transcript            memory.json
 
                  read on demand by successors
-
 
           artifact / data                           reference                   asynchronous memory
 
@@ -1230,7 +1150,6 @@ host receives a run report with paths and terminal outputs. Completed nodes ente
 registry, so a later graph can reference their outputs and a single delegation can continue their instance.
 In (b), R3 and R4 are research nodes of a follow-up graph whose slide-deck node P references earlier
 outputs, and the spawn call continues the coding instance C.
-
 
 3.3    Multi-Agent Memory Flow
 
@@ -1258,12 +1177,8 @@ source is a captured trace, the host stores the trace in the host’s own backen
 identity and marks the write final. The record preserves whether its source was the worker backend
 or the host-captured trace. The two processes can use different backends and identities.
 
-
-
-
                                                                 19
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 Dependency-Scoped Propagation. For a file-capable node v, the runtime appends paths to the
 memory records of its transitive predecessors:
@@ -1325,11 +1240,8 @@ or verdicts.
 The host performs all group memory reads and writes under the policy in Table 2. Workers receive
 selected records through prefetch and retain their ordinary access to their own libraries. Group
 
-
                                                   20
                    Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
-
 
   (a) Host-brokered libraries
 
@@ -1349,9 +1261,6 @@ selected records through prefetch and retain their ordinary access to their own 
          outcome entries                                                                                                own process
                                                                                 recent: kverdict verdicts
 
-
-
-
   (b) Two-phase assessment across host turns
 
         current turn          round record                    run report +                  host reply                  attribution block
@@ -1368,10 +1277,7 @@ selected records through prefetch and retain their ordinary access to their own 
        next turn               held round                  reassessment                     host reply
      user reaction            for feedback                 + outcome line                   + section                   hidden from the user
 
-
-
            prompt or message                  request or held state                      memory read or write                   refused
-
 
 Figure 7: Shared group memory. (a) The host mediates access to owner-partitioned EverOS libraries.
 It retrieves experience before planning, deposits round summaries and outcomes in its shared library,
@@ -1389,7 +1295,6 @@ Host                    read, write                    none      read and write 
 Mapped worker           read via prefetch              none      its own verdicts via prefetch
 Unmapped agent          none                           none      none
 
-
 memory excludes Luser and does not expose agent libraries under other owners to workers. Verdict
 targets are resolved from the configured owner map and restricted to agents dispatched in the round.
 Generated assessment text cannot select a target owner.
@@ -1405,10 +1310,8 @@ duplicate lines, and FenceBchar renders them as untrusted context within a chara
 instantiated as Borch here and Bworker below. Without a subscript, Fence applies no character budget.
 Retrieval covers every mapped agent, including those not yet dispatched, so prior experience is
 
-
                                                                          21
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 available when selecting an executor. Agent libraries contribute both native worker records and
 host verdicts. The block is appended to the incoming message and excluded from the session log to
@@ -1489,10 +1392,8 @@ and phase. For a ∈ Ar ∩ Amap , write
                                            
        r,a = idH , a, r, p, or,a , bodyr,a , p ∈ {close, feedback},   r,a     = o(a), (37)
 
-
                                                   22
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 where idH identifies the host as author and body(p)r,a is the assessment text. Each verdict is deposited
 in La , with its author, subject, round, and outcome encoded in a leading header.
@@ -1537,8 +1438,6 @@ recency and character budgets. The host can also retrieve it when planning a rel
             shared outcome entry, and release the round.
          6. Enforce Table 2 on every read and write, and record each deposit in the provenance ledger.
 
-
-
 Provenance and Limitations. EverOS records identify an owner but have no separate author field,
 and extraction can shorten or rewrite their text. Verdict headers therefore carry attribution within the
 content. To preserve the original assessments, a host-side append-only ledger retains the authoritative
@@ -1548,12 +1447,8 @@ expires records nor reviews workers’ native writes. Verdicts remain observatio
 host and may be incorrect. Group memory is disabled by default and is not evaluated in this report.
 Its effect on orchestration and task performance remains to be established.
 
-
-
-
                                                      23
                  Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 4     Agent Harness Self-Evolution
 Harness self-evolution seeks to improve the execution policy surrounding a frozen language model.
@@ -1586,7 +1481,6 @@ evidence, archive search, and verification rules.
                                                                        recombine                   V        A        S
                tools / observations / history                         candidate h'
 
-
                                                                                                      first Nkeep passes
                Mutable strategy interfaces
                                                                                                       full train / bank
@@ -1600,7 +1494,6 @@ per edit-category/pathology cell. P/K/R/C denote prompt, knowledge, runtime, and
 edits. The first Nkeep candidates passing validity, activation, and paired-gain screening receive
 full-training evaluation before cell competition, where Nkeep is the per-round survivor cap. The final
 training-selected harness is frozen before held-out testing.
-
 
 4.1    Modular Harness Design
 
@@ -1617,10 +1510,8 @@ obtains a usable model response and judges actions or completion. These roles im
 within one agent. The shared execution shell handles tool dispatch, iteration accounting, persistence,
 events, and bounded retry control.
 
-
                                                        24
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 The interfaces connect through the context presented to the model. Let xin be a request, Histlocal its
 available interaction history, and Bctx > 0 the context allowance. The initial message sequence is
@@ -1685,10 +1576,8 @@ averages attempts within a task and Util weights tasks equally. For binary score
 per-attempt success, not the probability of succeeding at least once in Katt attempts. The search
 maximizes training utility over H(Xedit ) under a finite development budget. The returned harness
 
-
                                                       25
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 maximizes recorded utility among the baseline and archived candidates, without a guarantee of global
 optimality.
@@ -1748,10 +1637,8 @@ determined by the executable content. The bank stores the complete harness and i
 One elite per cell implements quality-diversity search over semantic niches [43]. Pathology labels
 remain hypotheses, not established causes.
 
-
                                                    26
                 Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 Parent Selection and Candidate Construction. Define the set of stored harnesses Im+ (Br ) =
 {Br (cell) : Br (cell) ̸= ⊥}. The parent pr is
@@ -1822,10 +1709,8 @@ activation predicate of the proposal that produced h . It detects an instrumente
 candidate’s increment over h0 , such as execution of a recovery branch or actual injection of a new
 instruction. The predicate must exclude unrelated log events. Recombined mechanisms retain
 
-
                                                       27
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 their provenance and separate event records. The existential gate establishes that an instrumented
 intervention ran at least once. It neither requires every donor mechanism to execute nor establishes
@@ -1905,10 +1790,8 @@ stop development early. An unfinished evaluation is never used for selection. In
 Survivorsr is the ordered list of screening survivors and stale counts consecutive rounds without a
 cell update.
 
-
                                                          28
                   Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
     Algorithm 3: Candidate Screening
 
@@ -1932,9 +1815,6 @@ cell update.
      9 if γ̄ ≤ 0 or tpair < λscreen , return ⊥ (insufficient paired gain).
     10 return (h′ , Logsch′ ).
 
-
-
-
     Algorithm 4: Semantic Gene-Bank Search
     Input: valid h0 , admissible space H(Xedit ), training set Dtr , protocol Πeval with Katt attempts, settings
     (n, J, Nkeep , Rround , P, λscreen ).
@@ -1957,9 +1837,6 @@ cell update.
     16      r ← r + 1.
     17 b h ← Best({h0 } ∪ Im+ (Br )). Return b        h and its cached record.
 
-
-
-
 After selection, freeze bh and evaluate it and h0 under the same held-out protocol. The reported
                    h; Dte ) − Util(h0 ; Dte ). Test outcomes do not revise proposals, thresholds, archive
 difference is Util(b
@@ -1977,10 +1854,8 @@ recollection, with distinct user and agent memory tracks and asynchronous persis
 connects user memory to context assembly and agent experience to Skill Forge. We first describe
 how memories acquire structure, then explain their retrieval and use in Raven. Figure 9 summarizes
 
-
                                                            29
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 the formation and consolidation process, while Figure 10 shows the retrieval path used for Raven’s
 user memory. Implementation defaults are collected in Appendix B.3.
@@ -2037,20 +1912,14 @@ of episode i, where Enc is the embedding model and demb its output dimension. A 
 stores its member episode identifiers, centroid µj ∈ Rdemb , member count nj , and latest member
 timestamp tj,last . These quantities summarize the evidence already assigned to that scene.
 
-
                                                       30
                 Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
-
 
   (a) From Interaction to Memory
 
    Interaction Stream        Source Segment                            Episode + Facts                Optional Foresight
 
-
                                    segi                          epi
-
-
 
                                                                                                           tp,0      tp,1
                                   Source Links                   Narrative        Atomic Facts
@@ -2062,17 +1931,14 @@ timestamp tj,last . These quantities summarize the evidence already assigned to 
                                                MemScenes                                             User Profile
                           User
 
-
         Hist
                                              Similarity + Time
-
 
                           Agent       c1          c2        c3
       Interaction
         History
 
                                              Execution Cases                                      Reusable Skills
-
 
 Figure 9: Memory formation and consolidation in EverOS. (a) Semantic boundaries group dialogue
 and tool interactions into a source segment segi . Its episode epi anchors atomic facts. The dashed
@@ -2081,7 +1947,6 @@ episodes, shown as points, form MemScenes around centroids marked by crosses. Th
 evidence for profile updates. The agent track consolidates execution cases c1 , c2 , c3 into reusable
 procedures, depicted by a small dependency graph. The diagram shows representation and data
 dependencies. Persistence and indexing proceed separately.
-
 
 Assignment combines semantic similarity with temporal proximity. For episode timestamp ti , let
 Jvalid index existing scenes with nonempty centroids of the embedding dimension. Define the eligible
@@ -2113,19 +1978,13 @@ include stated preferences and goals, while inferred traits summarize patterns a
 EverOS uses recently updated scenes to select the underlying source segments for a profile update. If
 tProf u is the previous profile timestamp and jcur is the scene updated by the current insertion, this
 
-
                                                             31
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
 
-
-
   (a) Episode Recall and Scoring
-
-
 
                      BM25 search                     RRF                               Which episode
                      episode text               expansion order                        to expand next
-
 
                    Dense search                 Logistic calibration               How episode and fact
                   episode vectors                candidate score                   candidates compare
@@ -2133,10 +1992,7 @@ tProf u is the previous profile timestamp and jcur is the scene updated by the c
       Query
                                                                                         Two scores, two roles
 
-
   (b) Fact Expansion and Response
-
-
 
        epi                  epi                              ep2                                   epi
                                                               f1
@@ -2144,11 +2000,7 @@ tProf u is the previous profile timestamp and jcur is the scene updated by the c
 
  RRF episode queue       Score linked facts                  Global top kmem                      Episode + facts
 
-
                           A fact can displace its parent. The response restores episode context
-
-
-
 
 Figure 10: Raven’s user-memory retrieval through EverOS HYBRID. (a) BM25 and dense search
 retrieve episodes. Reciprocal rank fusion (RRF) determines their expansion order. A separate
@@ -2156,7 +2008,6 @@ calibrated score ranks them for final selection. (b) The query scores facts belo
 episode. Episodes and facts compete within a bounded candidate set. A selected fact is returned under
 its parent episode, which restores its context. The positive integer kmem is the backend candidate-set
 cap.
-
 
 selection is
  Ju+ = {j : tj,last > tProf u } ∪ {jcur },           Prof +                                    +
@@ -2185,10 +2036,8 @@ Figure 10.
 Episode Recall and Expansion Order. Let the positive integer kmem bound the backend’s episode-
 and-fact candidate set. For query q, EverOS retrieves episodes through BM25 search over the
 
-
                                                             32
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 episode text and dense search over episode embeddings. Lexical search matches query terms, while
 dense search can also match paraphrases. Let Lhitℓ (q) be the ranked episode list from channel
@@ -2255,10 +2104,8 @@ Let Archive(q) be the selected host archive text and Recall(q) the rendered user
 assembles the memory segment as
                        MemContext(q) = Archive(q) ++ Fence(Recall(q)),                                (65)
 
-
                                                     33
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 where ++ denotes ordered text concatenation and Fence marks recalled content as untrusted contextual
 data. This segment can contain both host and EverOS profile text. If either layer is unavailable, it
@@ -2318,16 +2165,12 @@ description, bodys its procedural body, Rres
 can include origin, curation scores, owner, and supporting-case identifiers. In the SKILL.md represen-
 tation, name and description occupy frontmatter, the procedure is Markdown, and optional directories
 
-
                                                    34
                 Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
-
 
   (a) Selection at task time                                  (b) Evolution across tasks
 
                                                                                                     case cluster
-
 
        Local              EverOS           SkillHub                           qualc ≥ .2
         1.0                 0.9             0.85
@@ -2340,8 +2183,6 @@ tation, name and description occupy frontmatter, the procedure is Markdown, and 
                                                                      existing skills ≤ 10
 
                 hydrate bodies + policy                              support pool ≤ 9
-
-
 
      tools +                                   0..2                              LLM + validation
                           select
@@ -2359,7 +2200,6 @@ attempted after selection. (b) A case enters an intent cluster and conditions sk
 with existing skills and a bounded set of supporting cases. Persisted revisions become candidates for
 later EverOS retrieval after indexing. The positive integer kpool is the fused skill-pool cap. Numeric
 labels show the implementation defaults in Appendix B.3.
-
 
 hold scripts, references, or assets. Separating these fields permits compact discovery while retaining
 the instructions used at execution time. A name is not a globally unique identifier.
@@ -2388,10 +2228,8 @@ pattern match, and glic (s) ∈ {0, 1} acceptance under the release’s source l
                flag
 hard-flag set Fhard contains prompt_injection, cmd_injection, unsafe_exec, auth_bypass,
 
-
                                                          35
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 and csam_risk. Release admission is
                                                               flag
@@ -2455,12 +2293,8 @@ rank score is
                                                                   cRRF + r
                                          src
 
-
-
-
                                                    36
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 Weights wj ≥ 0 are source preferences and cskill
                                            RRF > 0 controls rank damping. The formula sums hit
@@ -2523,10 +2357,8 @@ performs the updates below when Raven submits interaction segments for memory fo
 tion 5.1). The procedure uses the backend’s default thresholds. During retrieval, Eq. (71) groups
 local and EverOS skills with identical names into one candidate.
 
-
                                                     37
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
   Algorithm 5: Task-Aware Skill Selection
   Input: request xin , session history, capabilities (Utool , Aspec ), configured sources and clients, rewriter/gate
@@ -2548,9 +2380,6 @@ local and EverOS skills with identical names into one candidate.
        SkillHub installation is skipped or fails.
   11 Render the selected entries and available paths, then return the context with qualified identifiers and
        source provenance.
-
-
-
 
 Execution Cases and Ownership. Inside the EverOS pipeline, an extractor produces zero or one
 substantive case from an agent-mode memory cell:
@@ -2590,10 +2419,8 @@ Selecting and Formatting the Update Context. With the cluster assigned, let Cata
 existing Markdown skills. Select an ordered list SkillsC = (s0 , . . . , sm−1 ), with m ≤ kskill , where
 kskill is the existing-skill cap. If |CatalogC | ≤ kskill , use the Markdown listing directly. Otherwise
 
-
                                                          38
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 the index ranks relevant skills by the case vector. Accept only hits with matching Markdown records
 and backfill missing slots in Markdown order. The files determine existence and content, while the
@@ -2656,10 +2483,8 @@ later retrieval can return it. The pipeline does not invoke retire_confidence. O
 scoring is skipped by default: new skills receive its default value 1.0, and retained maturity metadata
 is not an independent assessment of task utility.
 
-
                                                     39
                 Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 Persistence and Subsequent Reuse. Emitted records are written as owner-scoped Markdown skills
 in the EverOS store, with cluster membership and case lineage. These files are separate from the
@@ -2697,8 +2522,6 @@ exposes the revisions to the memory source in Algorithm 5.
     14 Reconcile obsolete names after writes and release the update lock on completion or error. Index
           changes asynchronously.
 
-
-
 Across these stages, case quality, catalog quality, source rank, skill confidence, and measured task
 outcome are different quantities. Neither a structurally accepted update nor a high-confidence skill
 establishes an improvement. Section 7.7 reports the effect of the fixed catalog on task performance
@@ -2720,11 +2543,8 @@ quality alongside runtime, token use, and monetary cost where available. Benchma
 describe the task split, tool access, attempt count, scoring procedure, and resource budget. Adaptation
 data and development compute are distinguished from final evaluation.
 
-
-
                                                        40
                 Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 Evaluation Structure. We first evaluate multi-agent orchestration and harness self-evolution, then
 assess the four specialists on research, software engineering, visual design, and sustained operation.
@@ -2781,11 +2601,8 @@ must justify the selected specialists and dependencies. The construction procedu
            its vocabulary with the generation prompt, providing consistent exclusion criteria. Lexical
            filtering alone cannot rule out paraphrased planning cues, which remain a review concern.
 
-
                                                     41
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
-
 
 Table 3: Coverage of domain combinations. Every subset containing at least two domains from the
 four-domain roster is represented.
@@ -2794,7 +2611,6 @@ four-domain roster is represented.
                            3                            4/4              47
                            4                            1/1              27
                            Total                       11 / 11          140
-
 
         6. Review and admission. Surviving samples are reviewed against their reference graph.
            The review records node-set agreement, ordering ambiguity, and the attribution of request
@@ -2844,10 +2660,8 @@ span all four (Figure 12).
 Let G
 invocation to its specialist label. The projection Fold identifies nodes with the same label, removes
 
-
                                                   42
                 Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
       (a) Task structure                                                        (b) Domain frequency
 
@@ -2855,7 +2669,6 @@ invocation to its specialist label. The projection Fold identifies nodes with th
                            2 domains            3 domains          4 domains
    Domains per task            66                   47                 27
                                                                                research                   103
-
 
                                                                                 coding                    102
                                    serial                        parallel
@@ -2867,7 +2680,6 @@ invocation to its specialist label. The projection Fold identifies nodes with th
 
 Figure 12: MAOB composition. (a) Number of domains per task and the share of tasks whose
 reference graph contains parallel branches. (b) Number of tasks that use each specialist domain.
-
 
 edges within a domain, and deduplicates the remaining directed edges. Write
                 G
@@ -2927,10 +2739,8 @@ A single shared node provides no ordering pair to compare and receives a score o
 with no shared node receives zero. POA must therefore be interpreted together with Node F1.
 Different node or edge sets can still preserve the relative order of their shared nodes.
 
-
                                                             43
                    Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 Exact Match Rate. For an acyclic, order-comparable prediction, the per-record Exact Match
 indicator is one precisely when Vb = V ⋆ and every shared pair’s predicted relation belongs to Ouv   ⋆
@@ -2983,7 +2793,6 @@ Figure 13 reports the four metrics for all three systems under both backbones.
    Exact Match                             0.607                                                      0.748
                                                 0.711                                                       0.867
 
-
               0.00       0.25    0.50         0.75          1.00      0.00     0.25    0.50         0.75        1.00
                                 Score (0–1)                                           Score (0–1)
 
@@ -2995,10 +2804,8 @@ DeepSeek-V4-Flash-0731.
 Consistent Gains Across Metrics and Backbones. Raven outperforms both baseline systems on
 all four metrics with each backbone, demonstrating effective specialist selection and dependency
 
-
                                                              44
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 planning across the two model families. With Qwen3.8-27B, Raven reaches 0.923 Node F1 against
 0.776 for the strongest baseline, a margin of 14.7 points on a percentage scale, and obtains 0.950
@@ -3057,13 +2864,8 @@ Screening combines evidence that an intervention executed with a paired comparis
 This connects candidate selection to both operational behavior and measured utility, while held-out
 evaluation tests the benefit of the selected harness on new tasks.
 
-
-
-
                                                   45
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
-
 
               AppWorld                                 41.3                        56.7
 
@@ -3083,7 +2885,6 @@ evaluation tests the benefit of the selected harness on new tasks.
                                     Held-out Pass@1 (%), initial to evolved harness
 Figure 14: Held-out Pass@1 reported in HarnessBank [39] for the initial and evolved harnesses with
 a frozen Qwen3.6-27B backbone. Gray denotes SWE-bench Verified. Table 11 lists the values.
-
 
 7.3   Raven-Research: Evidence-Grounded Deep Research
 
@@ -3122,12 +2923,8 @@ All three harnesses exceed 86% on FRAMES, while DeepSeek-Harness leads Raven-Res
 3.4 percentage points on xBench-DeepSearch. Raven-Research nevertheless obtains the strongest
 aggregate performance across the combined task set.
 
-
                                                   46
                            Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
-
-
 
 Table 4: DeepResearch Mixed results. Accuracy (%) is pooled over all questions. Input tokens
 (including cache reads), output tokens, and cost are means per question. A dash marks a quantity that
@@ -3150,16 +2947,11 @@ was not measured. Bold marks the best accuracy within each shared-backbone group
                     Perplexity Sonar Deep Research                               52.0                –                           11.7                       0.55
                     Gemini Deep Research (2604)                                  63.2            1.178                           97.0                     ≈ 1.67
 
-
-
-
   (a) Accuracy by source, DeepSeek-V4-Flash
                                                            93.7    95.5
                  100                                86.5
                                                                                                                                                                    76.5
                                          69.3
-
-
 
   Accuracy (%)
                   75                                                                                                         66.7                  67.2    68.9
@@ -3175,16 +2967,12 @@ was not measured. Bold marks the best accuracy within each shared-backbone group
                                                                                    Last Exam
                                                        MiroFlow             DeepSeek-Harness                         Raven-Research
 
-
-
   (b) Paired gains                                                                                                          (c) Accuracy and cost
                     Qwen3.6-35B-A3B                                                                                  80
                                                                                  +8.6                                              Raven-Research
                            vs MiroFlow
                                                                                                                         DeepSeek-Harness
                   vs DeepSeek-Harness                                     +6.6                                       70                                Gemini
-
-
 
                                                                                                       Accuracy (%)
                   Qwen3.5-397B-A17B                                                                                                        MiroFlow Deep Research
@@ -3205,12 +2993,8 @@ the comparison with DeepSeek-Harness on Qwen3.5-397B-A17B, with exact McNemar p 
 nesses and hollow markers for the commercial services, whose costs follow each provider’s own
 accounting.
 
-
-
-
                                                                                    47
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 Paired Statistical Comparisons. Paired comparisons reinforce the overall accuracy advantage.
 Exact McNemar tests over all questions give p < 0.02 for five of the six same-backbone comparisons
@@ -3271,10 +3055,8 @@ locally evaluated baselines with DeepSeek-V4-Flash, by margins of 1.4 to 4.0 poi
 close to the strongest alternatives with the other backbones: the Claude Code leaderboard entry leads
 by 1.2 points with Claude Opus 4.8, and OpenCode leads by 0.4 points with Qwen3.6-35B-A3B,
 
-
                                                   48
                     Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
   (a) SWE-bench                                                               (b) WorkBuddy-Code
                                                                                                       DeepSeek-V4-Flash
@@ -3296,7 +3078,6 @@ by 1.2 points with Claude Opus 4.8, and OpenCode leads by 0.4 points with Qwen3.
                                                                                                        50        60           70           80
                  OpenCode                                       90.2                                             Reward (%)
 
-
       SWE-bench Verified Claude Opus 4.8                                      (c) SWE-Refactor
                                                                                                       DeepSeek-V4-Flash
                                                              87.0                   Raven-Code                                              16.5
@@ -3308,14 +3089,11 @@ by 1.2 points with Claude Opus 4.8, and OpenCode leads by 0.4 points with Qwen3.
                           50      60       70     80       90                                     0          5          10          15          20
                                        Resolved rate (%)                                                 Mean task score (0–100)
 
-
                    Raven-Code            self-run baseline             public leaderboard value
-
 
 Figure 16: Coding results. Each row is one system, grouped by benchmark and backbone. SWE-
 bench reports the resolved rate, WorkBuddy-Code the reward, and SWE-Refactor the mean task score.
 Hollow markers are public leaderboard values.
-
 
 where the three strongest systems are within 2.2 points. Raven-Code therefore remains competitive
 across the tested development settings, alongside its larger advantages on migration.
@@ -3342,12 +3120,8 @@ engine specifies each slide’s main claim in an outline and builds the deck usi
 build is checked for 68 types of issue, nine of which block publication. Any slide not yet inspected
 by the agent is sent to a second reviewer with an empty context.
 
-
-
-
                                                                        49
                 Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
                                                                                                          Model
 
@@ -3370,14 +3144,12 @@ Figure 17: DataAgentBench Pass@1 on August 24, 2026, with the horizontal axis st
 The comparison entries are the public leaderboard values on that date, and the right column gives
 their models.
 
-
 Slide Generation Setup. PresentBench [10] contains 238 slide-generation tasks from five domains,
 each with an instruction and background materials. The agent produces an editable PPTX file, and
 the official evaluator scores it from 0 to 100 over five equally weighted dimensions: presentation
 fundamentals, visual design and layout, content completeness, content correctness, and content fidelity.
 Reported means cover successfully graded decks, and task coverage varies across configurations.
 Appendix C.5 gives the protocol and coverage of each configuration.
-
 
    Raven-Design (Claude Opus 5)                                                                                            80.2
      Claude Code (Claude Opus 5)                                                                                         78.3
@@ -3400,17 +3172,14 @@ Figure 18: PresentBench overall scores (0–100). Gold bars are Raven-Design and
 Code, with the backbone in parentheses. Light bars are public leaderboard entries evaluated by the
 benchmark authors, whose model configurations are not given.
 
-
 Improved Slide Generation. Raven-Design produces higher-scoring decks than Claude Code with
 both tested backbones. It scores 80.2 with Claude Opus 5 and 72.9 with GPT-5.6 Luna, compared
 with 78.3 and 52.4 for Claude Code (Figure 18). The gains of 1.9 and 20.5 points show the benefit
 of a specialized slide-generation harness, with a particularly large improvement for GPT-5.6 Luna.
 Both Raven-Design scores also exceed every public leaderboard entry shown in the figure. Those
 
-
                                                                 50
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 entries provide product-level reference scores, with unspecified models and evaluation on all 238
 tasks. The results support the effectiveness of structuring slide generation around explicit layouts and
@@ -3428,11 +3197,9 @@ from 0 to 100.
    Dashboard                     68.4                          Dashboard                  64.4
                     53.6                                                                 62.8
 
-
                                             77.2                                                           86.2
         SVG                                 76.9                      SVG                               83.0
                                      72.7                                                               83.4
-
 
                                                        87.6                                                    91.9
       GDPval                                          87.3          GDPval                                   89.1
@@ -3446,7 +3213,6 @@ from 0 to 100.
 Figure 19: Visual-design scores (0–100) under (a) GPT-5.6 Luna and (b) Claude Opus 5. Scores
 come from an internal grader with GPT-5.6 Luna as the judge and are not comparable with the official
 leaderboards.
-
 
 Consistent Gains Across Visual Tasks. Raven-Design achieves the highest score in all six bench-
 mark and backbone settings (Figure 19), extending its advantages to SVG generation, interactive
@@ -3476,17 +3242,10 @@ layouts. The Raven-Design node took between 19 and 65 minutes per deck, and the 
 a cost of about US$0.80 for each deck. The shared workflow accommodates different subjects and
 visual styles while preserving consistency within each presentation.
 
-
                                                               51
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
 
-
-
-
      (a) Song Dynasty        (b) Greek Polychromy             (c) Pop Music          (d) Abstract Art
-
-
-
 
      (e) Orchestration Frameworks                 (f) Light Pollution           (g) GPS Trilateration
 Figure 20: Deliverables of the Raven-Design case studies. Panels (a)–(d) show the cover, twelve
@@ -3509,7 +3268,6 @@ two.
    (f) Light pollution              Poster series          [(3R → C) ∥ D] → D                2:58, 13:57
    (g) GPS trilateration            Interactive website    [(2C → O) ∥ D] → D                3:03, 17:03
 
-
 Composing the Work of Other Specialists. The posters and website illustrate how Raven-Design
 incorporates evidence and computations from other specialists. The comparison board of six or-
 chestration frameworks is built from two Raven-Research reports on their official documentation,
@@ -3519,10 +3277,8 @@ computes the figures for the data panel from three research reports while a sepa
 node generates the key visual. A final Raven-Design node then composes the key visual and four
 derived formats, a 2:3 street poster, the data panel, a 1:1 social square, and a 21:9 banner (Figure 20f).
 
-
                                                       52
                 Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 Both posters print their sources. For the website, two Raven-Code nodes write the GPS trilateration
 computation and an independent counterpart, Raven-Oncall cross-checks them, and Raven-Design
@@ -3559,20 +3315,16 @@ constraints. Appendix C.6 gives the rules and accounting.
            (a) Final BPB                             (b) Resource use
                                          1.108
 
-
           Claude Code      1.053                                     4.99                  13.35                 50.00
         Claude Opus 5
-
 
          Raven-Oncall 1.038
                                                                   4.90                  9.38                   39.40
         Claude Opus 5
 
-
          Raven-Oncall 1.037
                                                                 3.74             3.79                   0.97
    DeepSeek-V4.1-Flash
-
 
                         1.02 1.05 1.08    1.11       0           5          0                  20   0          50
 
@@ -3581,7 +3333,6 @@ constraints. Appendix C.6 gives the rules and accounting.
 Figure 21: AI4AI nanochat pretraining. (a) Final validation BPB of each campaign, starting from
 1.108 (dashed line). (b) Runtime, reported tokens, and USD cost. Lower is better throughout. The
 lighter bars use the DeepSeek backbone.
-
 
 Lower BPB at Lower Cost Under Claude Opus 5. Raven-Oncall achieves better pretraining
 quality with lower reported token use and cost under the shared Claude Opus 5 backbone. It reaches
@@ -3592,10 +3343,8 @@ spending fewer model tokens on managing the campaign. With DeepSeek-V4.1-Flash, 
 1.037 BPB in 3.74 hours at a reported cost of 0.97 USD, demonstrating that effective campaign
 execution is also possible with a low-cost backbone.
 
-
                                                            53
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 AI4S Setup. To evaluate a broader range of sustained tasks, we use the AI4S benchmark, an
 internal set of 17 automatic scientific research tasks. The tasks execute solvers and training jobs
@@ -3605,16 +3354,13 @@ and platform monitoring. Success rate is the number of successful tasks divided 
 tokens, and cost are averages over the tasks. Appendix C.6 describes the tasks and the success
 judgment.
 
-
          Claude Code
                                   64.71                      113                  16.328                     13.60
        Claude Opus 5
 
-
         Raven-Oncall
                                        82.35            85                6.123                       5.10
        Claude Opus 5
-
 
         Raven-Oncall
                                41.18                 69                1.038                   0.10
@@ -3662,25 +3408,18 @@ Consistent Gains Across Benchmarks. Skill retrieval improves task performance in
 benchmark comparisons in Figure 23. This consistent pattern spans both harnesses, both backbones,
 and all three benchmarks. SkillCorpus pools each benchmark by averaging each task’s paired gain
 
-
                                                    54
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
    (a) SkillsBench                                                     (b) GDPval                     (c) QwenClawBench
 
             Raven × Qwen3.5-27B       10.0          16.5                     82.6         83.8               66.9              70.8
 
-
       Raven × Qwen3.5-397B-A17B       9.2                  22.6                    84.0      85.2                  68.8               73.2
-
-
 
          OpenClaw × Qwen3.5-27B       8.8        13.0                     81.2        83.1             65.2            66.7
 
-
    OpenClaw × Qwen3.5-397B-A17B         11.1        16.9                    82.2          84.0             65.7        67.0
-
 
                                   0         10      20            30 78      81       84         87   62          66      70      74
                                             Pass@1 (%)                     Reward (×100)                      Reward (×100)
@@ -3688,7 +3427,6 @@ and all three benchmarks. SkillCorpus pools each benchmark by averaging each tas
 Figure 23: Effect of the curated skill library reported by SkillCorpus [64]. Each arrow runs from the
 no-skill baseline (hollow marker) to the condition with SkillCorpus skills for one harness–backbone
 cell. Values are three-run means. Horizontal axes start at different values. Table 12 lists the values.
-
 
 over the four cells and computing a task-clustered standard error. The pooled gains are +7.5 ± 2.3
 points on SkillsBench, +1.51 ± 0.49 on GDPval, and +2.79 ± 0.70 on QwenClawBench, with
@@ -3732,10 +3470,8 @@ highest-ranked skill as a proxy for task coverage. Pooled over the four cells, t
 gain rises from 2.2 points for the 26 tasks scoring below 0.45 to 6.2 points for the 40 tasks between
 0.45 and 0.75 and 25.1 points for the 17 tasks at or above 0.75. Per task, the score correlates with the
 
-
                                                                   55
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 gain at Pearson r = 0.31 to 0.40 across the four cells. The score is essentially uncorrelated with the
 no-skill baseline, and controlling for the baseline leaves partial correlations of 0.34 to 0.40. However,
@@ -3793,10 +3529,8 @@ Every completed node produces a recorded artifact that later nodes reference by 
 The host therefore selects a model–harness pair at invocation time from a heterogeneous registry,
 while the graph fixes the predecessor relation and the handoff representation. This separates planning
 
-
                                                    56
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 from execution and allows the same interface to represent a one-agent delegation or a multi-stage
 workflow.
@@ -3855,10 +3589,8 @@ different consequences when they are retrieved.
 Early systems emphasize context management and reflection. MemGPT treats the model as an
 operating system that moves information between memory tiers with different access costs [48].
 
-
                                                  57
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 Generative Agents record observations, retrieve relevant episodes, and periodically reflect to form
 higher-level memories [49]. A-MEM constructs and updates a network of linked note cards, while
@@ -3916,12 +3648,8 @@ skill also needs versioning, supporting cases, and a policy for rejecting regres
 ments become more demanding when one catalog serves agents with different tools and context
 limits.
 
-
-
-
                                                    58
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 Raven builds a single task-aware selection path over three sources: local skills, memory-derived
 skills, and SkillHub. It fuses source hits by name, keeps provenance, applies bounded retrieval and
@@ -3978,10 +3706,8 @@ References
  [1] Lakshya A. Agrawal, Shangyin Tan, Dilara Soylu, Noah Ziems, et al. GEPA: Reflective prompt
      evolution can outperform reinforcement learning. In International Conference on Learning
 
-
                                                    59
              Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
      Representations, volume 2026, pages 8479–8565. 2026.
  [2] Anthropic. Agent Skills, 2025. URL https://agentskills.io/. Open format
@@ -4038,10 +3764,8 @@ References
      https://ai.google.dev/gemini-api/docs/deep-research. Model
      deep-research-preview-04-2026; accessed September 25, 2026.
 
-
                                                 60
              Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 [20] C. A. R. Hoare. An axiomatic basis for computer programming. Communications of the ACM,
      12(10):576–580, 1969. doi:10.1145/363235.363259. URL
@@ -4099,10 +3823,8 @@ References
      agent skills work across diverse tasks. arXiv preprint arXiv:2602.12670, 2026. URL
      https://arxiv.org/abs/2602.12670.
 
-
                                                 61
              Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 [36] Yuetai Li, Yichen Feng, Zhangchen Xu, Zixian Ma, et al. JobBench: Aligning agent work with
      human will. arXiv preprint arXiv:2605.26329, 2026. doi:10.48550/arXiv.2605.26329. URL
@@ -4158,10 +3880,8 @@ References
      OpenClaw agents, 2026. URL https://github.com/SKYLENAGE-AI/QwenClawBench.
      Released April 2026.
 
-
                                                62
              Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 [54] Preston Rasmussen, Pavlo Paliychuk, Travis Beauvais, Jack Ryan, et al. Zep: A temporal
      knowledge graph architecture for agent memory. arXiv preprint arXiv:2501.13956, 2025.
@@ -4217,10 +3937,8 @@ References
      https://huggingface.co/datasets/xbench/DeepSearch-2510. Dataset of 100
      Chinese deep-search questions; accessed September 25, 2026.
 
-
                                               63
              Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 [72] Wujiang Xu, Zujie Liang, Kai Mei, Hang Gao, et al. A-MEM: Agentic memory for LLM
      agents. In Advances in Neural Information Processing Systems, volume 38, pages
@@ -4255,16 +3973,11 @@ References
      LLM agents at scale. arXiv preprint arXiv:2603.22455, 2026. URL
      https://arxiv.org/abs/2603.22455.
 
-
-
-
                                                64
                        Raven: The Harness of Harnesses for Composable Agentic Intelligence
 
-
 A      Additional Theory Details
 A.1      Notation and Scope
-
 
 Table 6: Principal notation. States and correctness predicates are analytical objects. An executor
 receives only its permitted observations.
@@ -4321,10 +4034,8 @@ defined by
 All referenced records must also have their declared types. Otherwise, these predicates are false.
 Every Dv and De additionally requires ref(s′ ) = ref(s), preserving the read-only task reference. For
 
-
                                                             65
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 e = (u, v), put yu = out(ℓ[u]). The transfer predicates are
                            Ae (s, ℓ) ⇐⇒ e ∈
@@ -4388,10 +4099,8 @@ one target must then have a success probability no greater than the bound on the
 If nqry /Npos < 1 − δ, reliable coverage of every target is impossible. A host and workers sharing
 nqry total queries induce another adaptive querying algorithm and obey the same bound because
 
-
                                                     66
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 parallel queries can be serialized without adding observations. If an unevaluated final guess is allowed,
 the all-failure branch adds at most one successful target, giving min{1, (nqry + 1)/Npos } instead.
@@ -4453,10 +4162,8 @@ of their conditional bounds. If a factor is zero the product lower bound is triv
 follows by expanding two factors, (1 − a)(1 − b) ≥ 1 − a − b for a, b ∈ [0, 1], and induction. This
 argument does not require independence.
 
-
                                                    67
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 For plans with at most n0 nodes and r0 handoffs, suppose node and handoff cost allocations are at
 most bmax
@@ -4525,10 +4232,8 @@ handoff contract requires exactly ϕ(y1 ) and preserves the mutable state. Its c
 Any content transformation outside the wiring library, including deterministic computation, must be
 represented as another primitive instead of being included implicitly in ϕ.
 
-
                                                      68
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 Parallel Rule and State Separation. For ψi : Xi ⇝ Yi , require pfork : X ⇝ (X1 × X2 ) and
 pjoin : (Y1 × Y2 ) ⇝ Y. The constructor is admitted only if its branch implementations and contracts
@@ -4581,10 +4286,8 @@ authorized packet’s input field is xref . Thus planning may change private boo
 change the task state on which the requested relation depends. Necessary task-state mutations belong
 in explicit primitive operations.
 
-
                                                        69
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 Compilation with Explicit Interfaces. Write Compile(ψ, ι) for compilation with a resolver ι that
 maps the authorized packet and declared interface messages to Xψ . It returns a graph with one entry
@@ -4640,10 +4343,8 @@ and the extension property justify each child invocation.
 For each resulting graph, take Ik to express reachability from its declared initial set through the first
 k transitions satisfying Dj . The prefix assertions just proved establish Eq. (8). Appending a specified
 
-
                                                     70
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 transition establishes Eq. (9). The final relation gives Qψ (x, s0 , y, s′ ) = Qψ (x, u, y, θψ (s′ )) because
 θψ (s0 ) = u. This is Vψ = 1, establishing Eq. (10). Finite syntax yields a finite graph.
@@ -4709,10 +4410,8 @@ not included in Bψ .
 Corollary 3 (Coverage through correct compilation). For every tψ ∈ Tn0 ,r0 , suppose P(Bψ ) ≥ 1−η⋆ ,
 where η⋆ ∈ [0, 1]. On every positive-probability planning pair in Bψ , assume the provider realizations
 
-
                                                         71
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 and kernel-consistency hypotheses of Lemma 2. Let node and edge allocations be bounded uniformly
 by bmax
@@ -4741,12 +4440,8 @@ may yield successful executions that increase the overall success probability be
 bound. The general result Corollary 2 continues to apply to any host meeting its stated valid-plan and
 reliability premises.
 
-
-
-
                                                   72
                 Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 B     Method Implementation Details
 This appendix records the interfaces, implementation defaults, and protocol provenance for Sections 3
@@ -4787,21 +4482,14 @@ MemContext(q)                Host archive and user recall rendered for query q.
 Lhit
   ℓ (q), RRFi (q), demb      Channel hit list, episode expansion priority, and embedding dimension.
 
-
-
 B.2    Graph and Prompt Contracts
 
 Table 9 specifies the fields exchanged at the graph and model interfaces. Graph admission follows
 Table 1, and skill response handling follows Eq. (73). The case-to-skill operation format is defined in
 Section 6.3.
 
-
-
-
                                                      73
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
-
 
                           Table 8: Harness Evolution and Skill Notation.
 Symbol                            Meaning
@@ -4831,7 +4519,6 @@ own(a), SkillsC , CasesC          Agent-memory partition, existing skill list, a
 CatalogC , UsedTargets, Emitted   Cluster skill collection, reserved update targets, and emitted records.
 qualc , qualcur (s), χ(s)         Case quality, catalog quality, and skill confidence.
 
-
                             Table 9: Graph and Model Interface Fields.
 
 Interface           Fields and Constraints
@@ -4854,19 +4541,14 @@ Query rewriting     JSON fields: need_retrieval (boolean) and rewritten_query (s
 Skill selection     JSON fields: plan (rationale string) and skills (array of source-qualified identifiers,
                     possibly empty). The parser requires the array and permits an omitted rationale.
 
-
 B.3    Implementation Defaults
 
 Table 10 collects numerical settings used by the method implementations. EverOS defines the
 memory and case-to-skill defaults. Raven defines the defaults for graph execution, recall adaptation,
 and skill routing. Experiment-specific settings are described in Appendix C.
 
-
-
-
                                                    74
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 Table 10: Implementation Defaults. Harness-evolution run settings are separated from these defaults
 in Appendix B.4.
@@ -4925,12 +4607,8 @@ For corpus source a, let na denote its skill count, quala its mean normalized co
 the source-prior mixture, and lica ∈ [0, 1] its license-coverage rate under the corpus policy. These
 source statistics belong to the curation snapshot. quala is not the final composite qualcur . This
 
-
-
-
                                                      75
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 distinction avoids circular score computation. SkillCorpus uses
                         na quala + K0 µ0
@@ -4944,12 +4622,8 @@ score reduces to µ0 . The shrinkage estimate of empirical quality contributes m
 source reports that these settings were fixed before downstream evaluation and were not optimized
 using benchmark outcomes.
 
-
-
-
                                                 76
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 C     Evaluation Details
 This appendix supplements Section 7 with scoring conventions, evaluation configurations, grading
@@ -4998,19 +4672,14 @@ Scores and percentage-point gains are reproduced as reported by HarnessBank.
                          AppWorld                    41.3        56.7    +15.4
                          SWE-bench Verified          47.4        52.6     +5.1
 
-
 C.3   Raven-Research
 
 Benchmark Composition. DeepResearch Mixed combines questions from BrowseComp (English),
 FRAMES, Humanity’s Last Exam, and xBench-DeepSearch release 2510, which is in Chinese.
 Humanity’s Last Exam is evaluated in its text-only exact-match setting.
 
-
-
-
                                                    77
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 Grading, Tokens, and Cost. An LLM judge (GPT-5.6 Luna Pro at temperature 0) grades the
 short final answer of each system for semantic equivalence with the reference answer. Accuracy is
@@ -5072,10 +4741,8 @@ search domains, a stricter setting than that of the other self-run systems.
 SWE-Refactor. Each of the 20 stack migrations is scored from 0 to 100 by a three-stage procedure:
 a model-based migration audit that acts as a gate, an all-or-nothing behavioral test stage, and six
 
-
                                                   78
                Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 adversarial verification rounds. Each Raven-Code attempt had network access limited to the model
 gateway, and the reported score combines task results from several runs. For one task whose audit
@@ -5137,10 +4804,8 @@ Raven-Oncall campaigns share one task statement, whereas Claude Code received a 
 statement with the same budget and constraints. Runtime is the wall-clock time of the whole campaign,
 including work outside the training runs, and cost is the campaign total. The Claude Opus 5 cost
 
-
                                                     79
               Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 of Raven-Oncall is the amount billed through OpenRouter, the DeepSeek-V4.1-Flash cost applies
 DeepSeek’s peak-hour prices, and the Claude Code cost applies the Claude Opus 5 API prices to its
@@ -5190,14 +4855,8 @@ single run. The standalone retrieval evaluation follows the SkillRouter protocol
 SkillsBench tasks, which exclude 12 generic-only cases. Hit@1 is the fraction of these tasks for
 which the top-ranked skill belongs to the task’s designated ground-truth skill set under that protocol.
 
-
-
-
                                                    80
                 Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
-
-
 
 Table 12: Effect of SkillCorpus skills on each harness–backbone cell. Each benchmark gives the
 three-run mean without skills (None), with skills (Skills), and their difference in points. SkillsBench
@@ -5212,9 +4871,6 @@ last two rows give the task-clustered pooled gain with one standard error and it
   Pooled gain                                  +7.5 ± 2.3           +1.51 ± 0.49            +2.79 ± 0.70
   z-score                                             3.2                    3.1                     4.0
 
-
-
-
 Table 13: Single-run ablation on Raven × Qwen3.5-397B-A17B, SkillsBench Pass@1 (%) over 87
 tasks. Each ablation replaces one component of the full pipeline, and the gain is measured against the
 no-skill baseline.
@@ -5224,12 +4880,8 @@ no-skill baseline.
                        Curated       Off-the-shelf Qwen3            13.8      +4.6
                        Raw crawl     Fine-tuned                     14.9      +5.7
 
-
-
-
                                                   81
             Raven: The Harness of Harnesses for Composable Agentic Intelligence
-
 
 D   Author List
 Project Leader: Chuanrui Hu
@@ -5239,8 +4891,4 @@ Tong Li, Ethan Wang, Xiaotian Luo, Juwei Yue, Jie Huang, Hui Zhang, Weixiang Che
 Zhang, Yuqi Yang, Yifan Chen, Yunyun Han
 Corresponding Author: Yafeng Deng
 
-
-
-
                                              82
-

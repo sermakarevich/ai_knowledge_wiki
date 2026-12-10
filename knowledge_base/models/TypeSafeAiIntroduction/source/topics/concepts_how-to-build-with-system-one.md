@@ -764,7 +764,6 @@ This support-ticket workflow keeps deterministic work in code, sends only releva
 ```python title="triage_ticket.py" theme={null}
 from typesafe_sdk import Choice, Noul, NoulCriteria, Score, TypeSafeClient
 
-
 def triage_ticket(ticket, customer):
     # Handle deterministic states without calling a model.
     if ticket["status"] == "closed":

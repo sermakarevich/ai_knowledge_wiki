@@ -42,7 +42,6 @@ We release **Qwen3-Omni**, the natively end-to-end multilingual omni-modal found
 </a>
 </details>
 
-
 ## News
 * 2025.09.26: ⭐️⭐️⭐️ Qwen3-Omni reaches top-1 on Hugging Face Trending! 
 * 2025.09.22: 🎉🎉🎉 We have released [Qwen3-Omni](https://huggingface.co/collections/Qwen/qwen3-omni-68d100a86cd0906843ceccbe). For more details, please check our [blog](https://qwen.ai/blog?id=65f766fc2dcba7905c1cb69cc4cab90e94126bf4&from=research.latest-advancements-list)!
@@ -195,4 +194,3 @@ Qwen3-Omni supports a wide range of multimodal application scenarios, covering v
 - README.md (~2192 lines)
 - web_demo.py (~378 lines)
 - web_demo_captioner.py (~185 lines)
-

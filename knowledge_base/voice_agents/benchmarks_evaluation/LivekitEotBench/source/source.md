@@ -327,4 +327,3 @@ pythonpath = ["."]
 - site/ (dir, 26 files, ~3623 lines)
 - tests/ (dir, 19 files, ~3170 lines)
 - uv.lock (~4145 lines)
-

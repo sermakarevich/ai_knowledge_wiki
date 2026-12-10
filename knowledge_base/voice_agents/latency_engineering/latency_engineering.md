@@ -11,5 +11,4 @@ Part of [[../voice_agents|voice_agents]] — Every millisecond counts: latency b
 - [[LatencyInVoiceAIAgent/summary]] — Latency in Voice AI Agent: Talking to a voice AI agent is like talking on a phone call with a slight delay — even a fraction of a second of silence makes the conversation feel…
 - [[WhatIsAVoiceToVoiceAiPipeline/summary]] — What is a Voice to Voice AI Pipeline? | Reduce Latency & Add Emotion to Voice Agents: Today's voice assistants work like a game of telephone played through sticky notes: you speak, someone writes down just your words, a smart friend reads the note and writes a…
 
-<!-- no overview entry yet -->
-- [[SglangOmni/summary]]
+- [[SglangOmni/summary]] — Serves omni, speech, and TTS models as a coordinated multi-stage runtime with matched schedulers, relay data plane, and OpenAI-compatible endpoints.

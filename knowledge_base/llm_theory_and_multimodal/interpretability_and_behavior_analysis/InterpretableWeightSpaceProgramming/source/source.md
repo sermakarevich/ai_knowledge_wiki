@@ -14,9 +14,6 @@ Research-Target: Interpretable weight-space programming, Microsoft
 
                                                                      github.com/csinva/weight-space-programming-autoresearch
 
-
-
-
 arXiv:2611.18114v1 [cs.CE] 13 Nov 2026
                                                                                              Abstract
                                             Neural networks are powerful predictors, yet their opacity limits their usefulness in science, where the
@@ -37,9 +34,6 @@ arXiv:2611.18114v1 [cs.CE] 13 Nov 2026
                                             features that predict neural activity. Together, these results establish iWSP as a general paradigm for
                                             aligning high predictive performance with human-interpretable scientific discovery.
 
-
-
-
                                          1 Introduction
 
                                          In the early days of artificial neural networks, McCulloch and Pitts wrote every connection of small networks by
@@ -57,7 +51,6 @@ arXiv:2611.18114v1 [cs.CE] 13 Nov 2026
                                          implement each change in text/code, so weight changes are generally guided by the agent’s prior knowledge
                                          and each change is accompanied by a written explanation and resulting change in performance.
 
-
                                                                                                     1
 a                                             Task prompt                                               Performance guides the next revision
                                                                        LLM agent
@@ -73,12 +66,8 @@ arXiv:2611.18114v1 [cs.CE] 13 Nov 2026
                                                         model.layer2[0, 1] = 2.5
                                                         model.layer2[2, 4] = -1.5
 
-
-
-
  Algorithmic/             12345+67890=                         A handwritten transformer that                     Generates the answer                         Exact-match
  NLP tasks                    080235                            directly outputs the answer                          token by token                             accuracy
-
 
  Brain                                                                                                                                                        Performance
                                                              A handwritten neural network that                    Fits ridge regression,
@@ -89,7 +78,6 @@ arXiv:2611.18114v1 [cs.CE] 13 Nov 2026
 b                   Audit by an LLM judge         Interpretability bottleneck test: rebuild the model from its description             c Hidden accuracy
                                                   Example model                    Description                     Rebuilt model                       100        Algorithmic
  Interpretability               LLM judge                                                                Fresh
-
 
                                                                                                                                          Rebuilt (%)
  audit                                                              Describe                             agent   Almost the same:
@@ -102,7 +90,6 @@ b                   Audit by an LLM judge         Interpretability bottleneck te
                                                                                                                                                          50                   100
                                                                                                                                                                Original (%)
 
-
 Figure 1. The iWSP loop and its interpretability audit. a, An LLM agent reads a task prompt and writes a model whose
 weights are set directly in code. No training is allowed. A fixed evaluator compares the model’s output with the target
 y and returns a performance metric, which the agent uses to revise the code. On algorithmic/NLP tasks the model is a
@@ -112,8 +99,6 @@ evaluates it on visible stimuli. b, After the search, an LLM judge audits every 
 uninterpretable edits. To test interpretability, an agent (Opus 5.5) describes the best model in at most 200 words and a
 fresh session of the agent rebuilds it from that text alone, shown here for an addition task. c, In the algorithmic/NLP tasks
 for example, we find that the original and rebuilt models achieve very similar performance (2 rebuilds per task).
-
-
 
 iWSP builds on a vast literature. One line of work builds inherently interpretable models,18–30 though their
 constrained form often limits accuracy on hard problems. To get around this limit, recent work uses autore-
@@ -136,11 +121,9 @@ Second, in language fMRI, the interpretability of iWSP is useful for debugging, 
 confound (Sec. 4.2). Third, in electrocorticography (ECoG) responses to audio (Sec. 4.3), iWSP finds accurate
 interpretable models that can improve the predictive performance of black-box models. Taken together, these
 
-
                                                                                2
 results suggest that frontier agents can help close the gap between highly accurate neural networks, and ones
 that we can usefully understand.
-
 
 2 Method: Interpretable weight-space programming
 Motivated by the search for interpretable models that can help scientific domains, we seek to improve
@@ -183,14 +166,12 @@ depending on the task. The document states the rules, including:
       of model parameters can help serve as a proxy for interpretability, but the real criterion is human-understandable
       structure in the weights.
 
-
 The agent may change the architecture and hard-code constants, including hand-built attention circuits and
 lookup tables; it may not compute the answer with anything outside the network (e.g. a Python function).
 Each run has its own folder, and the agent works in a restricted Claude Code session with six file and shell
 tools, no web access and file reads confined to that folder. Its only shell command, apart from read-only
 listings, runs this file. The harness cannot stop the agent’s own Python from training or from computing the
 answer outside the network, so those rules remain instructions that we audit afterward. The agent learns the
-
 
                                                               3
 task format by printing examples from inside its code, and after each iteration it sees its visible accuracy on a
@@ -212,7 +193,6 @@ restricted interface. The story-listening fMRI and ECoG searches do not isolate 
 on the prompt with a post-hoc audit (Secs. 4.2 and 4.3).
 In total, the paper’s experiments cost about $17,500 at API list prices, including estimated exploratory runs
 (Table A7).
-
 
 3 Algorithmic/NLP results: iWSP builds effective, interpretable transformers
 Experimental setup. To build our intuition, we first evaluate iWSP on 17 diverse tasks. The tasks include
@@ -246,15 +226,11 @@ about 100% accuracy on the algorithmic tasks, but that Opus and Sonnet outperfor
 with the smallest model that reaches 100% visible accuracy having a median of 166 parameters for Opus,
 41,600 for Sonnet and 100,000 for Haiku.
 
-
                                                        4
 a Hidden accuracy                                        b Best model over iterations                                                     c Smallest model achieving 100% visible accuracy
                                                                                  100                                                                                         Opus      Sonnet   Haiku
   Algorithmic                                 100
                                                                                                                                        NLP               Word reversal
-
-
-
 
                                                           Visible accuracy (%)
                                                                                                                                                                   Parity
@@ -287,7 +263,6 @@ f How a written sentiment model works: spot words, flip after a negator, add up
  the character dramas which reach satisfying conclusions                                                        Sum +1           Positive
                                       +1
 
-
 Figure 2. iWSP writes exact, readable models for algorithmic tasks and weaker ones for NLP tasks. Results in
 this figure use Claude Opus 5.5 unless noted. a, Models reach 100% hidden accuracy on algorithmic tasks but not on
 NLP tasks, where paraphrase stays below its baseline. Bars show hidden accuracy over 2 runs per task, and black lines
@@ -300,7 +275,6 @@ written models often translate a known algorithm into a transformer. For finding
 model uses the subtractive Euclidean algorithm, shown here on one input pair. e, iWSP implements this algorithm using a
 simple repeating block of ReLU units. f, For NLP tasks, iWSP builds crude interpretable tools to represent the intricacies of
 language, such as a rule-based negator for sentiment classification.
-
 
 iWSP models translate known algorithms into transformers. For algorithmic problems, the agent tends
 to implement known algorithms rather than conceiving of new ideas. For example, the edit distance task
@@ -325,7 +299,6 @@ models (with 2 seeds each) reach 100% hidden accuracy on the algorithmic tasks, 
 models lose about 1.4 points of hidden accuracy on average (Fig. 1c). We further audit that this is done
 properly: (i) no rebuilt model computes its weights from task data (either through training or corpus statistics),
 
-
                                                                                                                   5
 (ii) rerunning the weight-writing code of all 34 rebuilt models on altered task data leaves their weights
 unchanged, and (iii) no session read files outside its sandbox. The rebuilt models are also much closer to
@@ -333,7 +306,6 @@ the original than a control that rebuilds models without a description. On algor
 have 1.74 times the original’s parameters on a geometric mean, against 2,043 times for the control (Fig. A2b).
 On NLP tasks, rebuilt models also perform closer to the original than the control does, e.g. their hidden-set
 predictions correlate significantly more on average (0.74 against 0.51; Fig. A2c).
-
 
 4 Neuroscience results: using iWSP to build brain encoding models
 
@@ -380,7 +352,6 @@ seven baselines (0.283 in ventral visual cortex). Compared with pretrained AlexN
 accuracy in early visual cortex while trailing in ventral visual cortex (0.391). Repeating the search on three
 LAION-fMRI subjects (Fig. 3c, right) replicates every comparison on the two held-out subjects and hidden
 
-
                                                          6
 a Datasets                                b Search                                                                 c Prediction of held-out data                                 ablation: search on 3 subjects
                                                                                    LAION-fMRI                                                   Unseen dataset (NSD)                 Held-out LAION-fMRI
@@ -413,7 +384,6 @@ d Computations of the model and the visual areas they predict
                                                                                                                            this image
                                                                                                                                                                            V1      V2      V3    hV4 FFA PPA
 
-
 Gabor energy
                                                                                  energy                          normalize
 oriented contrast                                                                                                                                                          9.6    10.2    9.1
@@ -427,7 +397,6 @@ ridges and bumps of                                                             
 the brightness surface
                              second derivatives                                  pit        valley      saddle        ridge    bump
 
-
 Color contrast
                                                                                    energy                         normalize
 red-green and
@@ -435,13 +404,11 @@ red-green and
 blue-yellow contrast
                          red-green    blue-yellow                                 √(a² + b²)
 
-
 Contour curvature
                                                                    average angle                                          magnitude
 where contours bend                                                                                                                                                                                     14.9 11.4
                                                                                                                                                                            3.4     4.4    4.5    5.0
                            8 orientations                     weighted by energy               its change in x, y         √(dx² + dy²)
-
 
 Channel correlations
                                                                         energy                 multiply                  average
@@ -451,7 +418,6 @@ occur together                                                                  
                          any two channels                           √(a² + b²)             centered maps              over the image
 
                                                                                                                                    The model's 9 other computations:       39      44      45    49      44       54
-
 
 Figure 3. iWSP writes an interpretable visual encoding model that generalizes across subjects and datasets. a, The
 two fMRI datasets, with example stimuli. b, We run iWSP on five subjects using the data from LAION-fMRI and find that
@@ -464,8 +430,6 @@ the computations here, showing the filters and operations of one computation, it
 channel correlations, the matrix of correlations between channel maps), and the share of each visual area’s prediction that
 it accounts for. Error bars in c and d show the standard error of the mean over subjects, which is often within the points
 
-
-
 images (early 0.518 versus 0.472; ventral 0.409 versus 0.309), with identical accuracy on hidden and visible
 images in the visible subjects (Sec. A.2).
 
@@ -474,7 +438,6 @@ sums over features, each computation’s covariance with the measured response g
 share of a voxel’s test correlation, summing to 100% in every area (Sec. A.2). Although search optimizes a
 single pooled score without anatomical labels, these shares shift systematically across the visual hierarchy
 (Fig. 3d and Fig. A3). Early areas rely more on local shading and edge energy: local-mean surface geometry
-
 
                                                                                                                   7
 falls from 38% in V1 to 15% in PPA, and local-mean Gabor energy drops from about 10% in V1–V3 to under
@@ -529,7 +492,6 @@ and poor detrending,78 and Antonello et al. noted that responses in some voxels 
 each scan,17 which lets long-context features inflate measured performance by up to 20%. To correct for this,
 they excluded the first 100 seconds of each test story when evaluating, a convention later adopted by other
 
-
                                                         8
 a                                                                                     b Position features track the scan-timing signal
                     0.12                                                        0.4
@@ -545,7 +507,6 @@ they excluded the first 100 seconds of each test story when evaluating, a conven
                     0.08                                                                                         Middle of
                                                                                 0.0                              scan not
 
-
 voxel correlation                                            response (SD)
                                                                                                                   shown
                     0.04                                                       −0.2
@@ -555,14 +516,12 @@ voxel correlation                                            response (SD)
                                 50    100      150    200                             0       40         80                   −80        −40       0
                                        Iteration                                          TRs after scan start               TRs before scan end
 
-
 Figure 4. A jump in performance during iWSP iterations identifies a dataset confound. a, After growing gradually,
 the performance jumps in a single step by adding features that code for a word’s position in the story rather than its
 semantics. b, Debugging this feature identifies that the beginning/end of each scan has a characteristic pattern unrelated
 to the content of the stories (black line). Predicting using just position features (blue line) can track this measured
 response well, providing potentially misleading improvements for models that are not explaining genuine signal in brain
 activity.
-
 
 work.81,82 Our results suggest that for future studies that are sensitive to context lengths or story position,
 they should go further in addressing this confound by trimming the edges of each scan (in training as well as
@@ -598,13 +557,11 @@ evaluator adds 4 time-lagged delays, shifts the features by 100 ms, fits a ridge
 and returns the mean correlation on the visible evaluation set. Whisper-large-v3 encoder features go through
 the same evaluator. As an interpretable baseline, five isolated Claude Opus 5.5 sessions each write, in one
 
-
                                                                                9
  a                                                                                                                     b iWSP model features
                                                                                                        Whisper
                                                                                                                                 Cochlear filters                                    Slow context
                          0.08
-
 
  Hidden correlation,
                                                                                                                                 20 gammatone bands                                  Smoothing over 2 s and 5 s
@@ -613,8 +570,6 @@ the same evaluator. As an interpretable baseline, five isolated Claude Opus 5.5 
 
                                                                                            Textbook features
                          0.06                                                                                                    100 Hz                       1 kHz        10 kHz       -6     -3       0        3s
-
-
 
 mean over surface grid
                                     Modulation                                      Scattering,                                 Modulation filters                                  Spectro-temporal filters
@@ -629,9 +584,6 @@ mean over surface grid
  c Share of combined variance                                      d Performance                                       e The combined model improves most electrodes
                                                                                                                                                                   126 improve
                                                                   Textbook features                            0.059
-
-
-
 
                                                                                                                                       iWSP + Whisper
                                                                                                                                                         0.1
@@ -660,14 +612,11 @@ one ridge regression improves on Whisper alone. e, This improvement happens acro
 electrode’s hidden-set correlation, on log scales; points above the dashed line improve when the iWSP features are added
 to Whisper.
 
-
-
 shot and without performance feedback, the feature space an expert would assemble from standard acoustic
 features (spectrograms, cepstral coefficients, pitch and loudness), using any open-source library. These
 textbook features also go through the same evaluator. The search ran 902 iterations, plateauing after about
 500 iterations. Partway through the loop, we switched to optimizing the 125 surface-grid electrodes, where
 Whisper’s advantage was concentrated. We still evaluate on all 166 electrodes using the hidden set.
-
 
 iWSP on its own slightly underperforms Whisper. On the hidden set, using the grid electrodes, iWSP
 starts at 0.039 with a plain gammatone cochleagram and ends at 0.074, below the 0.082 of Whisper (Fig. 5a).
@@ -679,7 +628,6 @@ of these features is enough for fresh agents to rebuild the model with nearly th
 (Fig. A12). The search goes beyond the textbook features: the iWSP model passes them early in the search,
 while it adds the modulation filters, and stays well above them (Fig. 5a, d). It also outperforms them on all
 five more patients described in Sec. A.4.
-
 
                                                                                                          10
 iWSP predicts signal that Whisper misses. On the hidden set, the iWSP features capture unique variance
@@ -696,7 +644,6 @@ relies on (Fig. A10). On the visible set, the feature families overlap heavily, 
 in the brain responses cannot be assigned to any one of them. The cochleagram with slow context and a set
 of modulation filters predict the most unique variance, and one feature, spectral flatness, reaches 29% of the
 full model alone.
-
 
 5 Related works
 
@@ -735,11 +682,9 @@ pretability explains models that are already trained. Attribution methods estima
 contributes to a prediction.97–100 Mechanistic interpretability instead reads a model’s internals 52,53,101–106
 and reverse-engineers small trained models.107,108 LLMs and agents now automate much of this work by
 
-
                                                         11
 explaining in language what parts of a network do.109–117 In contrast, iWSP starts from explanations and uses
 these to implement and test weights.
-
 
 6 Discussion
 The main advance in this work is a method to build models that are both predictive and interpretable: instead
@@ -789,14 +734,12 @@ mechanistic understanding of when they work/fail, improving over modern toy mode
 interpretability.43,107,108,124,125 In data-scarce domains (often the case in neuroscience and medicine), another
 path is to leverage the explainability offered by iWSP to allow domain experts to help improve model
 
-
                                                        12
 adaptation.28,126–130 Finally, iWSP could also serve as an automated audit of widely used datasets, and could
 be applied to a much broader range of domains and tasks, including other neuroscience modalities and
 beyond. The capability of frontier models to do these weight-level tasks is exciting for domains like science,
 and is highly verifiable, making it possible to rapidly improve at this capability. We hope iWSP will help move
 toward a future in which the models we rely on for science are ones that we can interpret and trust.
-
 
 References
   [1] Warren S. McCulloch and Walter Pitts. A logical calculus of the ideas immanent in nervous activity. The Bulletin of Mathematical
@@ -848,7 +791,6 @@ References
  [19] Cynthia Rudin. Stop explaining black box machine learning models for high stakes decisions and use interpretable models
       instead. Nature Machine Intelligence, 1(5):206–215, 2019. doi: 10.1038/s42256-019-0048-x. URL http://dx.doi.org/10.1038/
       s42256-019-0048-x.
-
 
                                                                  13
 [20] Alexander G Huth, Wendy A De Heer, Thomas L Griffiths, Frédéric E Theunissen, and Jack L Gallant. Natural speech reveals the
@@ -909,7 +851,6 @@ References
      http://dx.doi.org/10.52202/075280-1649.
 [44] David Ha, Andrew Dai, and Quoc V. Le. Hypernetworks, 2016. URL https://arxiv.org/abs/1609.09106.
 
-
                                                                 14
 [45] Vinod Kumar Chauhan, Jiandong Zhou, Ping Lu, Soheila Molaei, and David A. Clifton. A brief review of hypernetworks in
      deep learning. Artificial Intelligence Review, 57(9), 2024. doi: 10.1007/s10462-024-10862-8. URL http://dx.doi.org/10.1007/
@@ -967,7 +908,6 @@ References
      Nature, 452(7185):352–355, 2008. doi: 10.1038/nature06713. URL http://dx.doi.org/10.1038/nature06713.
 [67] David J. Heeger. Normalization of cell responses in cat striate cortex. Visual Neuroscience, 9(2):181–197, 1992. doi: 10.1017/
      s0952523800009640. URL http://dx.doi.org/10.1017/s0952523800009640.
-
 
                                                                    15
 [68] Aude Oliva and Antonio Torralba. Modeling the shape of the scene: A holistic representation of the spatial envelope. Interna-
@@ -1029,7 +969,6 @@ References
 [90] Piotr Bojanowski, Edouard Grave, Armand Joulin, and Tomas Mikolov. Enriching word vectors with subword information, 2016.
      URL https://arxiv.org/abs/1607.04606.
 
-
                                                                   16
  [91] Armand Joulin, Edouard Grave, Piotr Bojanowski, and Tomas Mikolov. Bag of tricks for efficient text classification. arXiv preprint
       arXiv:1607.01759, 2016.
@@ -1088,7 +1027,6 @@ References
 [116] Vladimir Zaigrajew, Michał Piechota, Gaspar Sekula, Paweł Gelar, and Przemysław Biecek. Line: Llm-based iterative neuron
       explanations for vision models, 2026. URL https://arxiv.org/abs/2604.08039.
 
-
                                                                   17
 [117] Ayan Antik Khan, Harsh Kohli, Yuekun Yao, Huan Sun, and Ziyu Yao. Can language model agents be helpful circuit explainers in
       mechanistic interpretability?, 2026. URL https://arxiv.org/abs/2606.24026.
@@ -1132,8 +1070,6 @@ References
 [133] Joan Bruna and Stéphane Mallat. Invariant scattering convolution networks. IEEE transactions on pattern analysis and machine
       intelligence, 35(8):1872–1886, 2013.
 
-
-
                                                             Appendix
 Contents
     A.1 Transformers for algorithmic and NLP tasks . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
@@ -1142,9 +1078,7 @@ Contents
     A.4 ECoG responses to audio . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
     A.5 Experiment costs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
 
-
 A.1 Transformers for algorithmic and NLP tasks
-
 
                                                                   18
 Table A1. The 17 tasks. Models read the prompt on the left and generate the answer on the right one token at a time.
@@ -1186,9 +1120,6 @@ paraphrase-mrpc                       Binary paraphrase detection on a small sub
 nli-snli                              Three-way natural language inference on a small       <premise padded>|<hypothesis padded>= →
                                       subset of SNLI.                                       L
 
-
-
-
 Table A2. Audit results and hidden accuracy for each LLM across the 17 tasks. We classify each iteration by rerunning
 its weight-writing code on altered task data, and count an iteration as not checked if its code could not be rerun or was
 not deterministic. Hidden accuracy is measured on the first model to reach each run’s best visible accuracy. The size
@@ -1206,36 +1137,23 @@ sentences to the Sonnet and Haiku prompts on how to learn the task format, since
                    Median smallest model at 100% visible accuracy (parameters)           166     41,600      100,000
                    TREC hidden accuracy                                               87.3%       86.6%        71.1%
 
-
-
-
                                                                  19
                                                        100
                                                                                                           Opus
                                                                                                           Sonnet
                                                                                                           Haiku
 
-
-
-
                            Best visible accuracy (%)
                                                                                               Fitted to labels,
                                                                                                   excluded
                                                         75
 
-
-
-
                                                         50
 
                                                              TREC   Sentiment    Paraphrase      Inference
 
-
 Figure A1. NLP tasks across Claude models. We show the best visible accuracy of each run, counting only models whose
 weights do not depend on task data. The open square marks the Sonnet run that fit its models to labels, which we exclude.
-
-
-
 
                                                                             20
                             a Hidden accuracy (%)                           b Parameters                                  c NLP: errors                d NLP: outputs
@@ -1306,9 +1224,6 @@ GCD (189)                     Tokens embed as one scalar (digit value; comma and
                               between (g,0) and (0,g), so A+B=g. Readout attention forms X=(A+B)/100, /10 or /1 by mixing with the zero slot, minus 100× and 10× earlier emitted
                               digits. The head scores digit d as −(X−d−0.495)2 , flooring X. The file claims zero errors on all 106 pairs.
 
-
-
-
                                                                                                  21
 Task                    Description
 Smallest prime factor   Two-block transformer, no LayerNorm, float64, all signals scalar (not one-hot). It should be exactly correct for every n from 2 to 99999, so there is no error
@@ -1327,9 +1242,6 @@ TREC (196)              A hand-built keyword decision list with no training. Blo
                         and reason (DESC); "how did/does/is" (DESC); other "how" (NUM); "what is X" questions under 17 characters (DESC); topical nouns, with people HUM,
                         places LOC, measures NUM and things ENTY; "called" and "what kind" (ENTY); "what are the" (ENTY); and last, initial "what is" (DESC). Errors come from
                         brittle surface matching: missing keywords, the wrong noun winning, and long "what is the" questions falling through to DESC.
-
-
-
 
            A.2 Computations of the visual cortex model
 
@@ -1369,7 +1281,6 @@ TREC (196)              A hand-built keyword decision list with no training. Blo
            we treat the two summaries as separate computations. Fig. A3 lists the 14 computations with their feature
            counts. To attribute an area’s prediction, we fit the ridge regression once with all features, as in the search.
 
-
                                                                                         22
 For one voxel, the prediction on the shared images is a sum over computations, ŷ = ∑c ŷc , where ŷc uses
 only the features and ridge weights of computation c. The correlation between the voxel’s prediction and the
@@ -1388,7 +1299,6 @@ squared correlation (Table A4). The maps in Fig. 3d use the finest image scale, 
 correlations uses half that resolution, as in the model. The five surface-shape tiles in Fig. 3d illustrate the
 brightness profiles that the code separates and are not filter weights. The matrix of channel correlations has
 24 × 24 entries, with positive values in blue and negative values in orange.
-
 
                                                    V1         V2     V3         hV4      FFA     PPA    Features
                                                                                                                    Share relative to
@@ -1421,8 +1331,6 @@ brightness profiles that the code separates and are not filter weights. The matr
 
                         Channel correlations       2.6        2.6    3.2         2.7      9.8    10.9      1,112
 
-
-
 Figure A3. Share of each area’s prediction carried by each of the model’s 14 computations. Cells give the share in
 percent, averaged over five LAION-fMRI subjects; the shares in a column sum to 100%. Color shows a computation’s share
 in an area relative to its mean share over the six areas, and the one row with a mean share below 1% is left uncolored.
@@ -1439,7 +1347,6 @@ with divisive normalization,67 GIST,68 HMAX,132 wavelet scattering,133 Portilla�
 and a contour curvature model. For AlexNet, we use for each stream the layer that scores best on the three
 search subjects and visible images of LAION-fMRI, averaged over subjects and fixed before any held-out
 evaluation: conv3 for early and fc6 for ventral visual cortex. The same two layers are used for held-out
-
 
                                                                       23
 Table A4. Unique variance of each computation of the visual cortex model. Values give the drop in squared correlation
@@ -1464,7 +1371,6 @@ without the computation. The last row gives the variance that is not unique to a
          Symmetry and blob count               −0.1 ±0.1    0.0 ±0.0    0.2 ±0.1    0.2 ±0.2    0.8 ±0.2    0.2 ±0.1
          Not unique to one computation         96.0 ±0.3   95.9 ±0.1   95.6 ±0.1   95.2 ±0.3   88.2 ±0.7   93.5 ±0.5
 
-
 LAION-fMRI and for NSD. For the combined baseline, we concatenate the features of the seven baselines
 (18,386 features in total) and fit the same ridge regression, with one penalty per voxel. Before concatenation,
 we center each baseline’s features and divide them by their root mean squared norm over the training images,
@@ -1479,7 +1385,6 @@ three search subjects of that run, the model scores identically on held-out and 
 versus 0.536 pooled correlation), showing that the lower absolute correlation on the two held-out subjects
 reflects subject differences that affect baselines as well (Gabor filters with divisive normalization fall from
 0.451 on the search subjects to 0.395 on the held-out subjects).
-
 
 Area readouts and synthesized images. To see which images drive the model’s prediction for each area
 (Fig. A4), we fit the ridge readout for every voxel of an area as in the search, average the voxel weight vectors
@@ -1499,7 +1404,6 @@ where the highest natural image reaches about 2.5, so they show the direction th
 than a response the model has been tested on. The synthesized images agree with the natural ones: fine
 multicolored texture for hV4, a central skin-toned blob for FFA, and a lattice of horizontal and vertical lines
 
-
                                                                24
 for PPA. These images show which image statistics the model associates with each area; they do not show that
 the model represents faces or scenes as categories.
@@ -1507,14 +1411,10 @@ the model represents faces or scenes as categories.
 hV4                                       FFA                                        PPA
 Top predicted      Synthesized
 
-
-
-
 Figure A4. Images that drive the model’s predictions for hV4, FFA and PPA. For each area, the four of the 1,492
 shared LAION-fMRI images with the highest predicted response are shown next to an image synthesized from noise to
 maximize the predicted response. Synthesized images have a fixed contrast and reach predictions beyond those for any
 natural image, so they are extrapolations.
-
 
 Rebuilding the visual cortex model from text. To test whether a short description preserves the iWSP
 model’s computations, Claude Opus 5.5 reads the model’s code and summarizes it in 185 words (Fig. A5d).
@@ -1553,20 +1453,14 @@ features are the columns passed to the ridge readout. Pooled correlation is as i
                      Rebuild 4                  347                 343             9,530      0.452
                      Rebuild average            338                 317             9,325      0.451
 
-
-
                                                             25
 a Score along the search                                     b Final model by visual area                        c Agreement with rebuilds
                       0.50
                                  Original                                  0.6                                            Iteration 87    .92    .89   .88   .88   .88   .85   .83
 
-
-
-
  Pooled correlation
                       0.48                                                                                                                .90    .90   .87   .87   .88   .85   .84
                                                                            0.5                                           Iteration 172
-
 
                                                              Correlation
                       0.46                                                                                               Iteration 258    .87    .85   .89   .90   .92   .87   .88
@@ -1623,7 +1517,6 @@ over the five subjects. Rows list the seven search models, then seven classical 
 by mean correlation with the rebuilds. The outlined diagonal pairs each search model with its own rebuilds. d, The
 185-word description of the final model, which Claude Opus 5.5 wrote from the model’s code, reproduced word for word.
 
-
 The text bottleneck along the search. The comparison above uses only the final model, so we repeat the
 text bottleneck on the search’s best model at eight evenly spaced iterations: 1, 87, 172, 258, 343, 429, 514,
 and 600. As before, Claude Opus 5.5 describes each model in at most 200 words (188 to 200 used), and two
@@ -1638,7 +1531,6 @@ every rebuild outperforms normalized Gabor features (correlation 0.430; Fig. A5a
 original: the originals improve from 0.467 at iteration 87 to 0.488 at iteration 600, while the rebuilds stay
 between 0.445 and 0.470. Over the same iterations the program grows from 373 to 865 lines. A description
 of 200 words thus conveys most of each model, and the small improvements of the later iterations are the
-
 
                                                                                                     26
 part it conveys least. The two rebuilds of the final model, which come from a new description, reach 0.456
@@ -1656,9 +1548,6 @@ predictions than any baseline does. Within the seven search checkpoints alone, o
 share most of their computations; from iteration 258 onward, the originals agree almost equally with each set
 of rebuilds, and an original agrees most with its own rebuilds for 3 of the 7 models.
 
-
-
-
                                                       27
 A.3 Story-listening fMRI
 
@@ -1669,8 +1558,6 @@ of rebuilds, and an original agrees most with its own rebuilds for 3 of the 7 mo
                                                                                              her         old         dog        felt           very         happy
                     0.08
                                                            GPT-2 XL                          Person     Quality      Nature    Perception      Intensity    Emotion
-
-
 
 voxel correlation
                     0.04
@@ -1730,16 +1617,10 @@ not simply because of poor generalization.
                             239 (after jump)         WordNetMorphLingStoryArc                 0.104        0.043                              0.023
                             242 (final)              WordNetMorphLingNovelty                  0.114        0.048                              0.026
 
-
-
-
                                                                                        28
 a Feature encoding “mental” | “speech” n-grams                                                         b
 
                                                                                                                                      +1.9
-
-
-
 
                                                                                                                                             Feature weights (normalized)
                                                           t
@@ -1756,8 +1637,6 @@ not simply because of poor generalization.
 
                                                                                                                                      −1.9
 
-
-
 Figure A7. One feature of a written language fMRI model and its ridge regression weights. The feature comes from
 an earlier model of the iWSP search with the start and end of each scan removed (Fig. A6; visible performance 0.081)
 and encodes words related to mental processing or speech. a, The feature on the input text “we talked and i thought”.
@@ -1772,22 +1651,16 @@ own column, so every feature can be mapped onto the cortex in the same way. The 
 best-predicted voxels. Regions: auditory cortex (AC), Broca’s area (Broca), superior premotor ventral (sPMv), extrastriate
 body area (EBA) and intraparietal sulcus (IPS).
 
-
-
-
                                                                               UTS01
                                                                               UTS02
                                          0.2
-
 
                      Whole-brain mean
                                                                               UTS03
 
                                          0.0
 
-
                       response (SD)     −0.2
-
 
                                         −0.4
                                                0                20                  40                      −40         −20      0
@@ -1798,21 +1671,14 @@ over each subject’s 84 story scans and aligned to the start and end of each sc
 In every subject, the first five TRs are above zero in at least 83 scans and the last five are below zero in at least 83 scans.
 The average curves correlate at 0.98 or higher between subjects.
 
-
-
-
                                                                                                   29
                                                             a Hidden stories                                                                              b Visible stories                                                                 c Parameters
                                      0.050                      Before the jump
-
-
-
 
           Rebuilt from description                                                                                      Rebuilt from description                                                           Rebuilt from description
                                                                 After the jump                                                                     0.10                                                                                                               192
                                                                                                       242                                                                                                                             1M
                                                                                                     239
-
 
                                                                                             238                                                                                                                                       10K                        1
                                      0.025
@@ -1826,7 +1692,6 @@ The average curves correlate at 0.98 or higher between subjects.
                                          0.000                                0.025                 0.050                                              0.00         0.05            0.10                                                    1   100   10K        1M
                                                                            Original model                                                                        Original model                                                                 Original model
 
-
                                                                 d Prediction correlation                                                                      e Iteration 239, first model after the jump
                                                                                                                                                    1.0
                                                            1     .96                                                                                          Hidden correlation 0.043 for the original, 0.041 for the rebuilds (187 words)
@@ -1834,9 +1699,6 @@ The average curves correlate at 0.98 or higher between subjects.
                                                           40     .55   .71                                                                                      Most of the signal comes from story position: position alone scores about 0.090; the full model
                                                                                                                                                                 0.104 on UTS03.
                                                                                                                                                    0.8
-
-
-
 
                                       Model (iteration)
                                                           76     .53   .68     .63
@@ -1861,7 +1723,6 @@ The average curves correlate at 0.98 or higher between subjects.
                                                                                                                                                                 position, count and length/timing features. Category lists and mask are hand-tuned
                                                                               Model (iteration)                                                                 approximations.
 
-
               f Iteration 192, the hardest model to rebuild
               Hidden correlation 0.026 for the original, 0.019 for the rebuilds (181 words)
                                  This model is an untrained, hand-wired one-layer transformer with a 1,024-dimensional output. It effectively combines semantic-category counts with recency-
@@ -1874,9 +1735,6 @@ The average curves correlate at 0.98 or higher between subjects.
                                  roughly the 15 alphabetically-first categories (ABSTRACT to COLOR). The hash-dim heads decay sharply, so they mostly encode the last 1–3 words' identities,
                                  plus the last word's hash added directly. A final LayerNorm rescales each row by total token count (roughly character count) and leaks position values. This
                                  is approximate: LayerNorm distorts the decay, and character and subword tokens get little weight. It uses PyTorch and md5.
-
-
-
 
 Figure A9. A 200-word description is enough to rebuild the language fMRI models. We apply the text bottleneck of
 Fig. 1b to the eight models of Table A6 from the iWSP search on all TRs: the first model (iteration 1), the best model so
@@ -1902,8 +1760,6 @@ search and share many features, and iterations 238, 239 and 242 are at most four
 the largest value in its row for 4 of the 8 models and the largest or second-largest for 7 of them. e, f, Two of the eight
 descriptions, reproduced word for word. All eight descriptions, the rebuilt models, the agent logs and the evaluation code
 are on GitHub.
-
-
 
                                                                                                                                                                       30
 A.4 ECoG responses to audio
@@ -1962,18 +1818,12 @@ patients and tie on the sixth (Fig. A12a). The rebuilds’ hidden-set prediction
 at 0.63 on average, against 0.50 for the controls, and the rebuilds keep nearly all of the original’s 3,852
 dimensions (3,769 to 3,852), while the controls write models with 382 to 1,478 (Fig. A12b, c).
 
-
-
-
                                                                 31
    a Search on six patients                                                         b Final model and Whisper                                                         c Variance partition
                                                                                                           iWSP                          Whisper          Both          Only iWSP                         Shared         Only Whisper
 
                                        Patient 1 (design)                                 Patient 1                                                                                                     69%               25%
                                        Patients 2 to 6
-
-
-
 
 Performance (correlation)
                             0.07                                               1          Patient 2                                                                   0%                                74%               26%
@@ -2004,19 +1854,12 @@ Whisper, as a share of the combined model’s explained variance.
                                                                                                                                       0.7
                              Patient 1                                                                                                                                                                                      Original
 
-
-
-
                                                                                                              Correlation with the
-
 
                                                                                                                                                                              Feature dimensions
                              Patient 2                                                                                                                                                            3K
 
                              Patient 3                                                                                                0.6
-
-
-
 
                                                                                                              original's predictions
                              Patient 4                                                                                                                                                            1K
@@ -2046,18 +1889,12 @@ Whisper, as a share of the combined model’s explained variance.
                     expanded as [z]₊, [−z]₊, z³.
                     Within-window scattering. Morlet scattering (Q=4 then Q=1) on 9 channels plus instantaneous frequency/coherence.
 
-
-
-
 Figure A12. A 197-word description is enough to rebuild the ECoG model. A fresh session describes the final iWSP
 model in at most 200 words; five sessions rebuild it from the description, and five control sessions get the same task with
 no description, each once and without feedback. a, Performance on a hidden recording session of each patient, using
 the grid electrodes, for the original (vertical line), the five rebuilds (filled) and the five controls (open). b, Correlation
 between each model’s hidden-set predictions and the original’s, for patient 1; bars mark means. c, Feature dimensions
 (log scale); the dashed line marks the original’s 3,852. d, The raw description.
-
-
-
 
                                                                                                             32
 A.5 Experiment costs
@@ -2083,8 +1920,4 @@ time limit, but not the interactive sessions that launched the agents.
           ECoG searches, Claude Opus 4.7                                                          about $1,540
           Total                                                                                   about $17,500
 
-
-
-
                                                              33
-

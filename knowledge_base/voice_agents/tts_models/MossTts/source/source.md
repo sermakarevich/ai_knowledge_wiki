@@ -31,7 +31,6 @@ Commit: 934d6826b084c46a0d033402174d5f8ac4ed2519
   </a>
 </div>
 
-
 <div align="center">
   <a href="https://clawhub.ai/luogao2333/moss-tts-voice"><img src="https://img.shields.io/badge/🦞_OpenClaw-Skills-8A2BE2" alt="OpenClaw"></a>
   <a href="https://huggingface.co/collections/OpenMOSS-Team/moss-tts"><img src="https://img.shields.io/badge/Huggingface-Models-orange?logo=huggingface&amp"></a>
@@ -47,12 +46,9 @@ Commit: 934d6826b084c46a0d033402174d5f8ac4ed2519
   <a href="./assets/lark.png"><img src="https://img.shields.io/badge/Lark-Join-3370FF" alt="Lark"></a>
 </div>
 
-
 [English](README.md) | [简体中文](README_zh.md)
 
-
 MOSS‑TTS Family is an open‑source **speech and sound generation model family** from [MOSI.AI](https://mosi.cn/#hero) and the [OpenMOSS team](https://www.open-moss.com/). It is designed for **high‑fidelity**, **high‑expressiveness**, and **complex real‑world scenarios**, covering stable long‑form speech, multi‑speaker dialogue, voice/character design, environmental sound effects, and real‑time streaming TTS.
-
 
 **Start here:** [Quickstart](#quickstart) · [Model weights](https://huggingface.co/collections/OpenMOSS-Team/moss-tts) · [Listen to samples](#demo) · [Fine-tuning](#fine-tuning) · [Serving backends](#accelerated-inference-backends)
 
@@ -147,7 +143,6 @@ MOSS‑TTS Family is an open‑source **speech and sound generation model family
   - [LICENSE](#license)
   - [Citation](#citation)
   - [Star History](#star-history)
-
 
 ## Introduction
 
@@ -275,4 +270,3 @@ py-modules = []
 - README.md (~783 lines)
 - README_zh.md (~794 lines)
 - scripts/ (dir, 3 files, ~1521 lines)
-

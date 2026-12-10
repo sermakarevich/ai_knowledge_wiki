@@ -31,8 +31,6 @@ Commit: 4747b666177a0ae9f05fe276ba6671202628e270
 
 ---
 
-
-
 ## What is Voxray?
 
 Voxray is a **config-driven Go server** for building production-ready **real-time voice AI agents**. It wires together **STT → LLM → TTS** providers into a single low-latency streaming pipeline delivered over **WebSocket** or **WebRTC** — no audio plumbing required.
@@ -40,8 +38,6 @@ Voxray is a **config-driven Go server** for building production-ready **real-tim
 Define your pipeline in a single JSON file, point it at any combination of speech and language providers, and ship a voice agent to production in under 5 minutes.
 
 ---
-
-
 
 ## Demo
 
@@ -52,8 +48,6 @@ Define your pipeline in a single JSON file, point it at any combination of speec
 *Pipeline shown: MIC (48 kHz · Opus) → VAD (Energy) → STT (Sarvam · saarika:v2.5) → LLM (Groq · llama-3.1-8b-instant) → TTS (Sarvam · bulbul:v2) → OUT (WebRTC peer)*
 
 ---
-
-
 
 ## Features
 
@@ -71,8 +65,6 @@ Define your pipeline in a single JSON file, point it at any combination of speec
 - **Self-hostable** — no vendor lock-in; deploy to your own infra or VPC
 
 ---
-
-
 
 ## Architecture
 
@@ -109,8 +101,6 @@ For detailed design docs, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [
 
 ---
 
-
-
 ## Supported Providers
 
 | Stage   | Provider        | Notes                                           |
@@ -141,8 +131,6 @@ Full capability matrix: [pkg/services/README.md](pkg/services/README.md)
 
 ---
 
-
-
 ## Requirements
 
 **Go 1.25+** is the only hard dependency for the default WebSocket build.
@@ -157,14 +145,11 @@ For **WebRTC + Opus TTS audio**, CGO and `gcc` must be on your PATH:
 gcc --version
 ```
 
-
-
 ### Installing gcc on Windows
 
 **Option A — WinLibs (winget):**
 ```powershell
 winget install BrechtSanders.WinLibs.POSIX.UCRT --accept-package-agreements
-
 
 # Restart terminal, then verify:
 gcc --version
@@ -179,10 +164,7 @@ Add `C:\msys64\ucrt64\bin` to PATH and verify with `gcc --version`.
 
 > Without CGO, WebRTC TTS reports *opus encoder unavailable (build without cgo)* and the server returns **503** on WebRTC offers.
 
-
 ---
-
-
 
 ### 1. Clone
 
@@ -191,14 +173,11 @@ git clone https://github.com/Voxray-AI/Voxray.git
 cd Voxray
 ```
 
-
-
 ### 2. Build
 
 **WebSocket only (no CGO required):**
 ```bash
 go build -o voxray ./cmd/voxray
-
 
 # or:
 make build
@@ -221,13 +200,10 @@ Manual (any OS):
 CGO_ENABLED=1 go build -o voxray ./cmd/voxray
 ```
 
-
-
 ### 3. Configure
 
 ```bash
 cp config.example.json config.json
-
 
 # Edit config.json — fill in your API keys and choose providers
 ```
@@ -236,18 +212,14 @@ Or use `-init` to scaffold the config and required directories:
 ```bash
 ./voxray -init
 
-
 # Windows:
 .\voxray.exe -init
 ```
-
-
 
 ### 4. Run
 
 ```bash
 ./voxray -config config.json
-
 
 # Windows:
 .\voxray.exe -config config.json
@@ -256,11 +228,8 @@ Or use `-init` to scaffold the config and required directories:
 One-step build and run with voice:
 ```bash
 
-
 # Linux / macOS:
 make run-voice ARGS="-config config.json"
-
-
 
 # Windows:
 .\scripts\run-voice.ps1 -config config.json
@@ -268,13 +237,9 @@ make run-voice ARGS="-config config.json"
 
 ---
 
-
-
 ## Configuration
 
 Set the config path with `-config` or the `VOXRAY_CONFIG` environment variable.
-
-
 
 ### Minimal config
 
@@ -304,8 +269,6 @@ Set the config path with `-config` or the `VOXRAY_CONFIG` environment variable.
 }
 ```
 
-
-
 ### Key config options
 
 | Key | Type | Default | Description |
@@ -324,8 +287,6 @@ Set the config path with `-config` or the `VOXRAY_CONFIG` environment variable.
 | `allow_interruptions` | bool | `true` | Enable barge-in |
 | `metrics_enabled` | bool | `true` | Expose `/metrics` |
 | `runner_transport` | string | `""` | `"webrtc"`, `"daily"`, `"twilio"`, `"telnyx"`, `"plivo"`, `"exotel"` |
-
-
 
 ### Swapping providers (example)
 
@@ -347,8 +308,6 @@ Set the config path with `-config` or the `VOXRAY_CONFIG` environment variable.
 }
 ```
 
-
-
 ### Recording (S3)
 
 ```json
@@ -360,8 +319,6 @@ Set the config path with `-config` or the `VOXRAY_CONFIG` environment variable.
   "worker_count": 4
 }
 ```
-
-
 
 ### Transcript logging (Postgres / MySQL)
 
@@ -377,8 +334,6 @@ Set the config path with `-config` or the `VOXRAY_CONFIG` environment variable.
 See [config.example.json](config.example.json) and [examples/voice/README.md](examples/voice/README.md) for all options.
 
 ---
-
-
 
 ## Environment Variables
 
@@ -600,4 +555,3 @@ require (
 - tests/ (dir, 84 files, ~6964 lines)
 - voila (~0 lines)
 - web/ (dir, 3 files, ~1433 lines)
-

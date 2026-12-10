@@ -57,4 +57,3 @@ It draws only on the digest and wiki, not on source or the web.
 - Concrete next step: time-boxed spike — port one existing tool-calling workflow, exercise guardrails + approvals + SQLite/Redis sessions + tracing disabled/redacted, and run the packaged-contract checks in CI.
 - Success criteria for graduating from trial: non-OpenAI model parity demonstrated, redacted-tracing deploy approved by security, and resume/approval paths covered by our own evals.
 - Verdict: **trial**.
-

@@ -15,11 +15,7 @@ Topic: coding_agents
 
                                                                   {zhangbeiqi, liangp, xiyuzhou, m.waseem}whu.edu.cn, a.ahmad13@lancaster.ac.uk
 
-
                                             Abstract—With the advances in machine learning, there is a               [3]. Released on June 2021, GitHub Copilot has recently
-
-
-
 
 arXiv:2303.08733v3 [cs.SE] 27 Apr 2023
                                          growing interest in AI-enabled tools for autocompleting source              emerged as an “AI pair programmer”, which is powered
@@ -276,19 +272,14 @@ results, in which any divergence was discussed till the three                   
                               Framework (1.7%)
                                   React (5.0%)                                                                            Test (11.1%)
 
-
-
-
                                                                                                                                                                         Front-end element control
                              PyTorch (1.7%)                          Node.js
                                                                                       Ajax (3.3%)                                                                             Data processing
                                Pandas                                                                                                                                              (26.7%)
                                                                                          Data build tool (1.7%) String processing
 
-
                                                                                                                                                      Image processing                                      String processing
                                 (1.7%)
-
 
                                                                                                                                                                                                                                Data processing
                                                       most used                           Dlib (1.7%)                 (11.1%)
@@ -313,7 +304,6 @@ results, in which any divergence was discussed till the three                   
 
                                     (c) RQ3: Development Technologies                                                        (d) RQ4: Implemented Functions
 
-
  Fig. 2: Programming languages, IDEs, technologies, and implemented functions of using Copilot (results of RQ1 to RQ4)
 
                                                         TABLE III: Benefits of using Copilot (results of RQ5)
@@ -333,8 +323,6 @@ results, in which any divergence was discussed till the three                   
                                        free (GitHub #31494)
  Strong integration capability         GitHub is supporting more editors (GitHub #6858)                                                                                                                                                                                        1      2.0%
  Ease of study and use                 when using this plugin, can study at a relatively low cost (GitHub #8028)                                                                                                                                                               1      2.0%
-
-
 
 RQ5: Benefits of using GitHub Copilot                                                                             than other AI-assisted programming tools, for example, one
 Table III highlights 10 benefits of using Copilot. Most de-                                                       developer stated that “Copilot works totally different compared
@@ -376,8 +364,6 @@ mentioned that Copilot can give them better user experience                     
  Hard to configure               Keep getting ”Your Copilot experience is not fully configured, complete your setup” in Visual Studio 2022 (GitHub #19556)     2      0.7%
  Need of basic programming       It is useless if you do not understand the programming language or the task you want to do (GitHub #35850)                    1      0.4%
  knowledge
-
-
 
 Copilot has restrictions as well, and sometimes it just offers                           Besides, Copilot may consider improving the integration of
 few solutions, which are not enough for users, which brings                              Copilot by supporting more IDEs in the future.
@@ -488,4 +474,3 @@ GitHub Copilot from the practitioners’ perspective. We used        [20] B. Zha
                                                                         of the Paper: Practices and Challenges of Using GitHub Copilot: An
 “copilot” as the search term to collect data from SO and                Empirical Study, 2023, https://doi.org/10.5281/zenodo.7604508.
 collected all the discussions under the “Copilot” category in
-

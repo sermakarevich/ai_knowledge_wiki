@@ -21,8 +21,6 @@ The OpenAI Agents SDK is a lightweight yet powerful framework for building multi
 
 <img src="https://cdn.openai.com/API/docs/images/orchestration.png" alt="Image of the Agents Tracing UI" style="max-height: 803px;">
 
-
-
 ## Core concepts
 
 1. [**Agents**](https://openai.github.io/openai-agents-js/guides/agents): LLMs configured with instructions, tools, guardrails, and handoffs
@@ -37,8 +35,6 @@ The OpenAI Agents SDK is a lightweight yet powerful framework for building multi
 
 Explore the [`examples/`](https://github.com/openai/openai-agents-js/tree/main/examples) directory to see the SDK in action.
 
-
-
 ### Supported environments
 
 - Node.js 22 or later
@@ -51,15 +47,11 @@ Explore the [`examples/`](https://github.com/openai/openai-agents-js/tree/main/e
 
 [Check out the documentation](https://openai.github.io/openai-agents-js/guides/troubleshooting/) for more detailed information.
 
-
-
 ### Installation
 
 ```bash
 npm install @openai/agents zod
 ```
-
-
 
 ### Build a text agent
 
@@ -78,8 +70,6 @@ const result = await run(
 );
 console.log(result.finalOutput);
 ```
-
-
 
 ### Build a sandbox agent
 
@@ -109,8 +99,6 @@ const result = await run(
 
 console.log(result.finalOutput);
 ```
-
-
 
 ### Build a realtime agent
 
@@ -299,4 +287,3 @@ Explore the [`examples/`](https://github.com/openai/openai-agents-js/tree/main/e
 - verdaccio-config.yml (~22 lines)
 - vitest.config.ts (~169 lines)
 - vitest.integration.config.ts (~11 lines)
-

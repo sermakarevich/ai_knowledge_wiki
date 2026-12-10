@@ -13,7 +13,6 @@
 
 **Abstract**
 
-
 Graph Retrieval Augmented Generation (GraphRAG) has garnered increasing
 recognition for its potential to enhance large language models (LLMs) by structurally organizing domain-specific corpora and facilitating complex reasoning.
 However, current evaluations of GraphRAG models predominantly rely on traditional question-answering datasets. Their limited scope in questions and evaluation
@@ -33,9 +32,7 @@ efficacy, and reasoning capabilities, offering actionable guidance for the resea
 community. All the related resources of GraphRAG-Bench are collected in � :
 `[https://github.com/jeremycp3/GraphRAG-Bench](https://github.com/jeremycp3/GraphRAG-Bench)` .
 
-
 **1** **Introduction**
-
 
 Retrieval-Augmented Generation (RAG) [ 1, 2 ] has emerged as a key solution to ground large
 language models (LLMs) in external knowledge to mitigate both the hallucination problem and
@@ -43,78 +40,35 @@ the lack of domain knowledge. By retrieving relevant text passages from corpora,
 factual knowledge for a more reliable generation from LLMs. However, conventional RAG systems
 remain unsatisfactory when dealing with complex reasoning scenarios. The flat retrieval in RAG
 
-
   - Equal contribution
 
   - Corresponding author
 
-
 Preprint. Under review.
-
 
 Answer &
 Documents Graph Query Retriever LLM Rationale
 
-
-
 Evaluation Protocol
-
-
 
 Query
 
-
-
 LLM
-
-
 
 Why?
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Graph Construction
-
 
 Knowledge Retrieval
 
-
 Generation Accuracy
 
-
-
-
-
-
-
-
-
-
-
 Figure 1: A sketched overview of our benchmark `GraphRAG-Bench`, illustrating the contributions.
-
 
 directly returns fragmentized chunks based on similarity matching, which limits their ability to model
 complex relationships between concepts to answer the questions requiring multi-hop reasoning [ 3, 4 ],
 i.e., ‘What was the impact of [event] the 2008 Lehman Brothers bankruptcy on [person] Elon Musk’s
 Tesla?’ or global comprehension, i.e., ‘What is the main idea of the [event] Trade Policy Change?’.
-
 
 To address these limitations, Graph Retrieval-Augmented Generation (GraphRAG) has been extensively studied to capture the structured knowledge among concepts in the form of graphs [ 5 – 7 ],
 where nodes represent concepts and edges are for the relations among them. Recent advances in
@@ -125,7 +79,6 @@ Third, dynamic knowledge integration systems such as DALK [ 11 ] and ToG [ 12 ] 
 graph construction and traversal mechanisms that are tightly coupled with LLMs. By structuring
 knowledge as graphs, GraphRAG enables LLMs to both traverse and reason over explicit relational
 paths, but also supports deeper reasoning by inferring implicit relations based on the graph structure.
-
 
 However, despite the promise, existing benchmarks for GraphRAG methods fail to reflect the
 performance of reasoning on graphs. They predominantly leverage the traditional QA dataset, e.g.,
@@ -138,9 +91,7 @@ advantages of graph-structured knowledge. ( _iii_ ) Narrow Answer Formats. Most 
 (names, dates) or multiple-choice, which could hardly reflect the reasoning ability over graphs. To
 this end, we would like to ask a research question:
 
-
 _**“Does graph augmentation truly enhance reasoning capabilities beyond simple retrieval?”**_
-
 
 In this paper, we propose GraphRAG-Bench, the first challenging domain-specific benchmark
 particularly designed for GraphRAG. ( _i_ ) Our dataset contains 1, 018 college-level question spans 16
@@ -154,25 +105,19 @@ of reasoning, including multiple-choice (MC), multi-select (MS), true-or-false (
 component of GraphRAG, including graph construction, knowledge retrieval, answer generation
 and rationale generation. We aim to provide unprecedented insights into how graph-structured
 
-
 2
-
 
 knowledge enhances LLMs’ reasoning capabilities compared to traditional RAG approaches. The
 major contributions are summarized hereunder:
 
-
 **Contributions:**
-
 
 - We propose the first challenging domain-specific benchmark, particularly concentrating on
 GraphRAG. It contains 1018 questions in 5 question types spanning 16 topics and a corpus
 of 7 million words from 20 computer science textbooks;
 
-
 - A comprehensive evaluation protocol is designed to stress-test GraphRAG methods on graph
 construction, retrieval, and multi-hop answer generation and rationale generation.
-
 
 - Extensive experiments have been conducted with nine state-of-the-art GraphRAG models. We
 make insightful observations and provide the insights that: 1) GraphRAG substantially enhances
@@ -180,9 +125,7 @@ the reasoning capabilities of LLMs, and - to the best of our knowledge - we are 
 this improvement using concrete evaluation metrics. 2) GraphRAG’s impact varies by question
 types: it yields significant gains on some types but offers limited benefit for others.
 
-
 **2** **Related Work**
-
 
 **GraphRAG.** Recent work in GraphRAG has focused on integrating structured knowledge and advanced retrieval strategies to overcome the limitations of vanilla RAG in handling large, noisy corpora
 and complex reasoning. For example, RAPTOR [ 8 ] and Microsoft’s GraphRAG [ 5 ] both employ
@@ -201,7 +144,6 @@ without additional training. Collectively, these methods exemplify the GraphRAG 
 uniting graph structures, generative language models, and novel retrieval formulations to enhance
 knowledge integration, scalability, and deep reasoning across diverse domains.
 
-
 **Prior benchmarks for GraphRAG.** To date, no dataset has been specifically designed for GraphRAG
 tasks. Widely used datasets such as Quality [ 19 ], PopQA [ 20 ], and HotpotQA [ 13 ] are tailored for
 general question answering, where answers can often be directly extracted from corpora, failing
@@ -216,42 +158,32 @@ to reflect GraphRAG’s performance variations across different question categor
 existing datasets lack long contexts and raw documents, mismatching real-world scenarios, and omit
 gold rationale, making it impossible to systematically evaluate GraphRAG’s reasoning abilities.
 
-
 **3** **GraphRAG-Bench: Challenging Reasoning Benchmark for GraphRAG**
 
-
 **3.1** **Question design**
-
 
 To evaluate the GraphRAG framework on college-level reasoning, we first assembled an authoritative
 textbook corpus. Beginning with over 100 publications spanning 16 distinct subfields in computer
 
-
 3
-
 
 science, we systematically identified the most representative 20 textbooks. We defined five types of
 questions, each targeting a different aspect of GraphRAG’s reasoning capabilities, which are detailed
 in Tab. 1. After rigorous screening and refinement by several domain experts, we selected 1,018
 high-quality challenging questions, covering a broad spectrum of topics.
 
-
 By design, each question type is explicitly mapped to the core competencies of GraphRAG, with
 individual questions meticulously crafted for application in college-level instructional or assessment
 contexts. Should GraphRAG demonstrate improved performance on these tasks, it would establish
 itself as a highly effective tool in education, significantly enhancing teaching and learning efficiency.
 
-
 **Question Type** **Description**
-
 
 Fill-in-blank (FB) Requires completing context-dependent statements with semantically precise terms. These assess the model’s ability to generate contextually coherent content by leveraging local semantic dependencies and entity grounding
 within graph-structured knowledge.
 
-
 Multi-choice (MC) Presents a question with 4 options, including linguistically plausible distractors. These assess the model’s capacity to discern correct answers through
 discriminative reasoning, integrating entity information and edge relationships to reject semantically similar but factually incorrect options.
-
 
 Multi-select (MS) Demands selecting 2–4 correct answers from 4 options, often requiring
 reasoning over interconnected concepts. The inclusion of overlapping
@@ -259,10 +191,8 @@ distractors tests the model’s ability to handle complex query semantics,
 aggregating evidence from multi-hop graph paths and resolving conflicts
 between related but non-essential attributes.
 
-
 True-or-false (TF) Involves verifying the correctness of statements. These measure the model’s
 factual accuracy assessment, requiring logical inference over knowledge.
-
 
 Open-ended (OE) OE questions allow for a wide range of responses, requiring methods to
 formulate detailed and comprehensive answers. These evaluate the model’s
@@ -271,14 +201,11 @@ knowledge to generate structured, logically coherent long-form responses.
 
 Table 1: The description of different question types.
 
-
 **3.2** **Corpus collection and processing**
-
 
 Extracting accurate content from the 20 PDF-format core textbooks presents significant challenges.
 We implement a multi-stage pipeline comprising preprocessing, content parsing, post-processing,
 and hierarchy construction.
-
 
 **Textbook Preprocessing.** 1) PDF Classification: To distinguish text-based pages from scanned
 (image-based) pages, we analyze each page’s text density and image area proportion. Text-based
@@ -286,7 +213,6 @@ pages are processed by extracting text directly using PyMuPDF, while scanned pag
 character recognition (OCR) to extract their textual content. 2) Metadata Extraction: We extract
 metadata for each textbook, including its outline, total page count, and the page ranges for each
 chapter or section. This metadata supports the later construction of the document’s logical structure.
-
 
 **Content Parsing.** After preprocessing, we analyze each page’s layout to extract textual and nontextual elements. 1) Layout Analysis: We apply LayoutLMv3 [ 21 ] for multimodal document layout
 analysis. LayoutLMv3 is pre-trained with masked language modeling, masked image modeling,
@@ -298,20 +224,16 @@ PDF-Extract-Kit. This model identifies the bounding boxes of formula regions so 
 can be extracted separately, ensuring that OCR does not garble the formula content. 3) OCR: In
 scanned PDFs, OCR is applied to recognize text regions. We use PaddleOCR to transcribe text from
 
-
 4
-
 
 the regions labeled as titles and body paragraphs via layout analysis. This step produces the page’s
 textual content in the correct reading order, while preserving non-text elements as separate objects.
-
 
 **Post-Processing.** After parsing, the extracted elements (text blocks, formula, figures, tables, etc.)
 may be disordered due to overlapping bounding boxes or fragmented text lines. We resolve these
 issues by reordering and merging page regions according to human reading order. Concretely, we
 use MinerU [ 23 ] for post-processing, which partitions each page into logical reading regions and
 sequences them so that the final text flow matches the natural reading sequence.
-
 
 **Hierarchy Construction.** Finally, we organize the extracted content into a hierarchical textbook-tree
 structure. We map the textbook metadata (e.g., chapter titles, section divisions, and page ranges) to a
@@ -322,9 +244,7 @@ organization. The resulting corpus – with its accurate content extraction, str
 and hierarchical organization – forms a robust basis for evaluating GraphRAG’s ability to leverage
 organized textbook knowledge for context-rich reasoning and retrieval-augmented generation.
 
-
 **3.3** **Expert-crafted rationale**
-
 
 Existing benchmarks typically supply only final answers or explicit graph paths; by contrast, our
 dataset supplies expert-crafted rationales that articulate the complete logical progression necessary
@@ -334,7 +254,6 @@ and (iii) specify the inferential operations applied during problem solving. By 
 logical inference and knowledge interaction, we can assess whether GraphRAG models truly generate
 contextually grounded explanations or simply exploit surface-level patterns.
 
-
 To enable fine-grained, topic-specific evaluation, each question in our dataset carries two hierarchical
 labels: a broad subfield (Level 1, e.g., “Machine Learning”) and a more granular concept (Level 2,
 e.g., “Unsupervised Learning”). These annotations structure our post-hoc analyses. For each topic,
@@ -342,18 +261,14 @@ we measure not only the accuracy of the model’s answer but also the degree to 
 rationale aligns with the gold one. In this way, we convert evaluation into a multidimensional process,
 requiring models to produce both correct solutions and faithful reasoning patterns.
 
-
 **4** **Experiments**
-
 
 We conduct experiments on each submodule following GraphRAG’s pipeline, which includes the
 **graph construction** (or similar specialized structures), **knowledge retrieval**, and **generation** . Additionally, since our dataset contains a gold rationale for each query, we require the GraphRAG method
 to generate **rationales** during the generation phase to evaluate its reasoning capabilities.
 
-
 **Metrics.** We provide a succinct introduction to the core ideas of each metric; the full evaluation
 protocol and details can be found in the Appendix.
-
 
 - **Graph construction.** We evaluate graph construction across three aspects: 1) Efficiency: the
 time required to build a complete graph. 2) Cost: the number of tokens consumed during graph
@@ -372,16 +287,13 @@ alignment and correctness. 2) For MC and TF, 1 point for the correct answer, 0 p
 - **Rationale.** We designed a prompt to feed both the rationale generated by the GraphRAG method
 and the gold rationale into a LLM, which assigns a reasoning score R to evaluate their semantic
 
-
 5
-
 
 correspondence and reasoning consistency. Simultaneously, we developed an additional assessment
 metric, namely the AR metric, to determine whether the model is able to provide correct reasoning
 when it answers the question accurately. This metric serves to distinguish whether the model has
 merely guessed the correct answer or has actually engaged in proper logical reasoning to reach the
 correct answer, thereby offering a more comprehensive understanding of the model’s performance.
-
 
 **Experiment setups.** In our experiments, we evaluated the performance of nine state-of-the-art
 GraphRAG methods, including: 1) RAPTOR [ 8 ]; 2) LightRAG [ 16 ]; 3) GraphRAG [ 5 ]; 4) GRetriever [ 10 ]; 5) HippoRAG [ 17 ]; 6) GFM-RAG [ 9 ]; 7) DALK [ 11 ]; 8) KGP [ 18 ]; 9) ToG [ 12 ]. To
@@ -391,9 +303,7 @@ For methods requiring top-k selection, we uniformly set k=5. Regarding text chun
 size was consistently set to 1200 tokens. Except for the parameters standardized for fair comparison,
 all other hyperparameters were configured to the optimal values reported in the original papers.
 
-
 **4.1** **Evaluation of graph construction**
-
 
 Method Token cost of graph construction Time cost of graph construction Organization
 RAPTOR (2024) 10,142,221 20396.49s KGP (2024) 15,271,633 17318.07s 46.03%
@@ -406,7 +316,6 @@ ToG (2024) 33,008,230 5235.30s 89.95%
 GFM-RAG (2025) 32,766,094 5631.10s **89.97%**
 Table 2: Comparison of graph construction process.
 
-
 Graph construction aims to transform corpus into structured, storable objects, serving as the foundational step in GraphRAG. Current mainstream graph construction methods can be categorized into
 four classes: 1) Tree: RAPTOR leverages this structure, where each leaf node represents a chunk. By
 generating summaries via LLMs and applying clustering methods, parent nodes are iteratively created
@@ -416,7 +325,6 @@ in G-Retriever, HippoRAG, GFM-RAG, and DALK, this structure extracts entities an
 from chunks using open information extraction (OpenIE) tools to construct knowledge graphs. 4)
 Rich Knowledge Graph: Employed by GraphRAG and LightRAG, this structure enriches standard
 knowledge graphs with additional information (e.g., summarizing descriptions for nodes or edges).
-
 
 Experimental results in Tab. 2 show that the tree structure incurs the lowest token count, as it only
 invokes LLMs for summary generation, but requires the longest time due to iterative clustering.
@@ -434,16 +342,12 @@ Knowledge Graph performs suboptimally; while it incorporates additional informat
 introduces more noise. The Passage Graph exhibits the lowest non-isolated nodes ratio, indicating
 that entity linking tools fail to effectively establish edges between most entity pairs.
 
-
 **4.2** **Evaluation of knowledge retrieval**
-
 
 As shown in Tab. 3. GFM-RAG incurs the shortest indexing time; it does not construct a traditional
 vector database to store entities but instead stores question-corresponding entities exclusively during
 
-
 6
-
 
 graph construction. Among methods using vector databases, KGP, RAPTOR, and DALK exhibit
 lower costs due to minimal stored information; ToG, G-Retriever, and LightRAG have moderate
@@ -456,7 +360,6 @@ algorithms for retrieval, respectively. G-retriever employs a prize-collecting S
 while LightRAG relies on relationship-based retrieval, both introducing additional latency. GraphRAG
 needs to utilize community information for retrieval, which leads to its time-consuming. KGP, ToG,
 and DALK incur substantial time costs due to their dependence on LLM invocations during retrieval.
-
 
 Method Retrieval operators Indexing time Average retrieval time
 KGP Node 204.10s 89.38s
@@ -471,9 +374,7 @@ GFM-RAG Node **93.55s** 1.96s
 RAPTOR Node 451.03s **0.02s**
 Table 3: Comparison of knowledge retrieval process.
 
-
 **4.3** **Evaluation of generation accuray**
-
 
 Method Accuracy
 ~~Fill-in-blank~~ ~~Multi-choice~~ ~~Multi-select~~ ~~True-or-false~~ ~~Open-ended~~ ~~Average~~
@@ -491,7 +392,6 @@ HippoRAG 70.48 80.18 74.32 81.65 **56.13** 72.64 _↑_
 RAPTOR **76.67** 80.65 77.48 82.28 54.83 **73.58** _↑_
 Table 4: Comparison of generation process.
 
-
 As shown in Tab.4. Given that GPT-4o-mini already exhibits strong question-answering capabilities,
 not all GraphRAG methods effectively enhance its performance. Notably, DALK and G-Retriever
 degrade LLM performance; their over-reliance on structural information at the expense of semantic
@@ -506,12 +406,9 @@ which constructs a tree structure through iterative clustering, a design that al
 hierarchical organization of textbook data, enabling efficient retrieval of relevant information. Additionally, most GraphRAG methods outperform traditional RAG baselines such as BM-25 and TF-IDF,
 highlighting the utility of graph-based architectures in improving generation accuray.
 
-
 7
 
-
 **4.4** **Evaluation of reasoning capabilities**
-
 
 As shown in Tab.5. In contrast to the high accuracy in generation tasks, GPT-4o-mini exhibits a
 notable decline in reasoning performance. The decrease in R score indicates that LLMs often fail to
@@ -526,7 +423,6 @@ rather than relying solely on internal knowledge for conjecture. In terms of alg
 distribution aligns with that of generation tasks: HippoRAG and RAPTOR remain the top performers,
 which is intuitive, since retrieving useful information is inherently correlated with enabling correct
 reasoning. Additionally, most GraphRAG methods still outperform traditional RAG baselines.
-
 
 Reasoning
 Method ~~FB~~ ~~MC~~ ~~MS~~ ~~TF~~ ~~OE~~ ~~Average~~
@@ -551,9 +447,7 @@ HippoRAG 66.67 50.48 56.68 52.30 59.91 47.52 **67.25** 63.61 **55.02** 12.36 **6
 RAPTOR **71.43** **57.86** 56.45 52.07 60.36 **49.10** 66.30 62.90 53.90 **13.57** 60.81 **45.53**
 Table 5: Comparison of reasoning ability.
 
-
 **4.5** **Topic-specific generation accuracy analysis**
-
 
 Given our dataset spans 16 distinct topical domains, we conducted a fine-grained analysis of
 GraphRAG’s impact on LLM generation accuracy. Overall, GraphRAG yields consistent improvements in most areas; However, several intriguing findings emerge: **1) Mathematics Domain.** All
@@ -571,12 +465,9 @@ model ambiguous ethical constructs, introducing intrinsic limitations in reasoni
 Excellent GraphRAG approaches such as RAPTOR substantially enhance LLM generation accuracy
 across most topics, demonstrating robust performance that validates their cross-domain effectiveness.
 
-
 **4.6** **Observation**
 
-
 _**‘Can GraphRAG improve performance across all question types?’**_
-
 
 **Accuracy drop of MC questions.** LLMs have internalized vast amounts of knowledge through
 extensive training on large corpora, enabling them to often correctly select answers in multiple-choice
@@ -584,55 +475,22 @@ tasks. However, GraphRAG’s retrieval-based augmentation may introduce redundan
 related information that does not precisely match the question context. Such retrieval noise can
 interfere with the model’s decision-making ability, ultimately reducing its accuracy on MC questions.
 
-
 8
-
 
 **0.8**
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Figure 2: Comparison of Generation Accuracy by Topic.
-
 
 **Improvement in TF questions.** TF questions require binary judgments about factual or logical
 statements. LLMs may contain blind spots or incomplete knowledge for certain facts, leading
 to incorrect answers. By retrieving relevant factual evidence, GraphRAG helps the model verify
 statements before answering. These supplementals improve the model’s accuracy on TF questions.
 
-
 **Improvement in OE questions.** Open-ended questions allow for expansive, detailed responses,
 which can be challenging for LLMs that rely solely on their internal knowledge. GraphRAG mitigates
 this challenge by providing additional context and facts from external corpora. The retrieved
 information enriches the model’s responses, improves subject-matter detail and expressiveness, and
 reduces instances of hallucination by grounding answers in explicit evidence.
-
 
 **Different effects in FB & MS questions.** Fill-in-blank questions demand precise contextual understanding to correctly predict missing words. GraphRAG’s retrieved corpora often fail to match exact
 contexts, introducing noise that degrades the model’s performance on FB questions. Multi-select
@@ -641,9 +499,7 @@ combinations of options; if GraphRAG’s retrieval omits relevant answer options
 details, it can confuse the model. As a result, these question types place high demands on retrieval
 precision; GraphRAG may have limited benefit unless its retrieval is highly accurate.
 
-
 _**‘Can GraphRAG effectively enhance LLMs’ reasoning ability?’**_
-
 
 Experiments demonstrate that GraphRAG effectively enhances the reasoning capabilities of LLMs
 across diverse question types, increasing the probability of generating correct rationales alongside
@@ -655,22 +511,11 @@ answers, but also explicit rationales to facilitate understanding and knowledge 
 in medical scenarios, patients require clear rationales for medication along with treatment recommendations to ensure transparency in decision-making. Thus, an effective GraphRAG approach should
 aim not only for high accuracy in answer generation but also for strong reasoning and explainability.
 
-
-
-
-
-
-
-
-
 Figure 3: A case study in the topic of computer networks.
-
 
 9
 
-
 **4.7** **Case Study**
-
 
 As illustrated in Fig 3, we present a case study highlighting specific challenges within our dataset.
 Our questions span 16 core topics in undergraduate computer science; here, we focus on a sample
@@ -679,9 +524,7 @@ specialized, college-level knowledge, and (ii) the correct answer cannot be retr
 lookup. Instead, solving the problem requires synthesizing multiple reasoning steps to construct a
 coherent rationale before generating the final answer.
 
-
 **5** **Conclusion**
-
 
 In this paper, we present GraphRAG-Bench, the first domain-specific benchmark designed for
 GraphRAG, comprising a 16-discipline dataset that challenges methods with multi-hop reasoning,
@@ -691,56 +534,43 @@ generation and reasoning, quantifies the enhancement of LLM reasoning when augme
 structured knowledge. Extensive experiments on nine state-of-the-art GraphRAG methods reveal the
 significant role of graph integration in improving reasoning and generation performance.
 
-
 10
 
-
 **References**
-
 
 [1] P. Lewis, E. Perez, A. Piktus, F. Petroni, V. Karpukhin, N. Goyal, H. Küttler, M. Lewis, W.-t. Yih,
 T. Rocktäschel, S. Riedel, and D. Kiela, “Retrieval-augmented generation for knowledge-intensive nlp
 tasks,” in _Advances in Neural Information Processing Systems_ (H. Larochelle, M. Ranzato, R. Hadsell,
 M. Balcan, and H. Lin, eds.), vol. 33, pp. 9459–9474, Curran Associates, Inc., 2020.
 
-
 [2] Y. Gao, Y. Xiong, X. Gao, K. Jia, J. Pan, Y. Bi, Y. Dai, J. Sun, M. Wang, and H. Wang, “Retrieval-augmented
 generation for large language models: A survey,” 2024.
-
 
 [3] Q. Zhang, S. Chen, Y. Bei, Z. Yuan, H. Zhou, Z. Hong, J. Dong, H. Chen, Y. Chang, and X. Huang, “A
 survey of graph retrieval-augmented generation for customized large language models,” 2025.
 
-
 [4] J. Dong, Q. Zhang, X. Huang, K. Duan, Q. Tan, and Z. Jiang, “Hierarchy-aware multi-hop question
 answering over knowledge graphs,” in _WWW_, pp. 2519–2527, 2023.
-
 
 [5] D. Edge, H. Trinh, N. Cheng, J. Bradley, A. Chao, A. Mody, S. Truitt, D. Metropolitansky, R. O. Ness, and
 J. Larson, “From local to global: A graph rag approach to query-focused summarization,” 2025.
 
-
 [6] B. Peng, Y. Zhu, Y. Liu, X. Bo, H. Shi, C. Hong, Y. Zhang, and S. Tang, “Graph retrieval-augmented
 generation: A survey,” 2024.
-
 
 [7] Y. Zhou, Y. Su, Y. Sun, S. Wang, T. Wang, R. He, Y. Zhang, S. Liang, X. Liu, Y. Ma, and Y. Fang, “In-depth
 analysis of graph-based rag in a unified framework,” 2025.
 
-
 [8] P. Sarthi, S. Abdullah, A. Tuli, S. Khanna, A. Goldie, and C. D. Manning, “RAPTOR: Recursive abstractive processing for tree-organized retrieval,” in _The Twelfth International Conference on Learning_
 _Representations_, 2024.
 
-
 [9] L. Luo, Z. Zhao, G. Haffari, D. Phung, C. Gong, and S. Pan, “Gfm-rag: Graph foundation model for
 retrieval augmented generation,” 2025.
-
 
 [10] X. He, Y. Tian, Y. Sun, N. V. Chawla, T. Laurent, Y. LeCun, X. Bresson, and B. Hooi, “G-retriever:
 Retrieval-augmented generation for textual graph understanding and question answering,” in _Advances_
 _in Neural Information Processing Systems_ (A. Globerson, L. Mackey, D. Belgrave, A. Fan, U. Paquet,
 J. Tomczak, and C. Zhang, eds.), vol. 37, pp. 132876–132907, Curran Associates, Inc., 2024.
-
 
 [11] D. Li, S. Yang, Z. Tan, J. Y. Baik, S. Yun, J. Lee, A. Chacko, B. Hou, D. Duong-Tran, Y. Ding, H. Liu,
 L. Shen, and T. Chen, “DALK: Dynamic co-augmentation of LLMs and KG to answer Alzheimer‘s
@@ -748,45 +578,36 @@ disease questions with scientific literature,” in _Findings of the Association
 _EMNLP 2024_ (Y. Al-Onaizan, M. Bansal, and Y.-N. Chen, eds.), (Miami, Florida, USA), pp. 2187–2205,
 Association for Computational Linguistics, Nov. 2024.
 
-
 [12] J. Sun, C. Xu, L. Tang, S. Wang, C. Lin, Y. Gong, L. Ni, H.-Y. Shum, and J. Guo, “Think-on-graph: Deep
 and responsible reasoning of large language model on knowledge graph,” in _The Twelfth International_
 _Conference on Learning Representations_, 2024.
-
 
 [13] Z. Yang, P. Qi, S. Zhang, Y. Bengio, W. Cohen, R. Salakhutdinov, and C. D. Manning, “HotpotQA: A
 dataset for diverse, explainable multi-hop question answering,” in _Proceedings of the 2018 Conference on_
 _Empirical Methods in Natural Language Processing_ (E. Riloff, D. Chiang, J. Hockenmaier, and J. Tsujii,
 eds.), (Brussels, Belgium), pp. 2369–2380, Association for Computational Linguistics, Oct.-Nov. 2018.
 
-
 [14] X. Ho, A.-K. Duong Nguyen, S. Sugawara, and A. Aizawa, “Constructing a multi-hop QA dataset for
 comprehensive evaluation of reasoning steps,” in _Proceedings of the 28th International Conference on_
 _Computational Linguistics_, (Barcelona, Spain (Online)), pp. 6609–6625, International Committee on
 Computational Linguistics, Dec. 2020.
 
-
 [15] H. Trivedi, N. Balasubramanian, T. Khot, and A. Sabharwal, “Musique: Multihop questions via single-hop
 question composition,” _Transactions of the Association for Computational Linguistics_, vol. 10, pp. 539–554,
 2022.
 
-
 [16] Z. Guo, L. Xia, Y. Yu, T. Ao, and C. Huang, “Lightrag: Simple and fast retrieval-augmented generation,”
 2024.
-
 
 [17] B. J. Gutiérrez, Y. Shu, Y. Gu, M. Yasunaga, and Y. Su, “Hipporag: Neurobiologically inspired long-term
 memory for large language models,” in _Advances in Neural Information Processing Systems_ (A. Globerson,
 L. Mackey, D. Belgrave, A. Fan, U. Paquet, J. Tomczak, and C. Zhang, eds.), vol. 37, pp. 59532–59569,
 Curran Associates, Inc., 2024.
 
-
 11
-
 
 [18] Y. Wang, N. Lipka, R. A. Rossi, A. Siu, R. Zhang, and T. Derr, “Knowledge graph prompting for multidocument question answering,” in _Proceedings of the AAAI Conference on Artificial Intelligence_, vol. 38,
 pp. 19206–19214, 2024.
-
 
 [19] R. Y. Pang, A. Parrish, N. Joshi, N. Nangia, J. Phang, A. Chen, V. Padmakumar, J. Ma, J. Thompson,
 H. He, and S. Bowman, “QuALITY: Question answering with long input texts, yes!,” in _Proceedings of_
@@ -794,30 +615,23 @@ _the 2022 Conference of the North American Chapter of the Association for Comput
 _Human Language Technologies_, (Seattle, United States), pp. 5336–5358, Association for Computational
 Linguistics, July 2022.
 
-
 [20] A. Mallen, A. Asai, V. Zhong, R. Das, D. Khashabi, and H. Hajishirzi, “When not to trust language
 models: Investigating effectiveness of parametric and non-parametric memories,” in _Proceedings of the_
 _61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)_ (A. Rogers,
 J. Boyd-Graber, and N. Okazaki, eds.), (Toronto, Canada), pp. 9802–9822, Association for Computational
 Linguistics, July 2023.
 
-
 [21] Y. Huang, T. Lv, L. Cui, Y. Lu, and F. Wei, “Layoutlmv3: Pre-training for document ai with unified text
 and image masking,” in _Proceedings of the 30th ACM International Conference on Multimedia_, MM ’22,
 (New York, NY, USA), p. 4083–4091, Association for Computing Machinery, 2022.
-
 
 [22] A. Wang, H. Chen, L. Liu, K. Chen, Z. Lin, J. Han, and G. Ding, “Yolov10: Real-time end-to-end object
 detection,” in _Advances in Neural Information Processing Systems_ (A. Globerson, L. Mackey, D. Belgrave,
 A. Fan, U. Paquet, J. Tomczak, and C. Zhang, eds.), vol. 37, pp. 107984–108011, Curran Associates, Inc.,
 2024.
 
-
 [23] B. Wang, C. Xu, X. Zhao, L. Ouyang, F. Wu, Z. Zhao, R. Xu, K. Liu, Y. Qu, F. Shang, B. Zhang, L. Wei,
 Z. Sui, W. Li, B. Shi, Y. Qiao, D. Lin, and C. He, “Mineru: An open-source solution for precise document
 content extraction,” 2024.
 
-
 12
-
-

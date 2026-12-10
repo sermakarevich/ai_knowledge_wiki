@@ -17,8 +17,6 @@ Commit: b6e9d12fe1cc98dde988ab7b7713c1feeee50c6c
 
 Python SDK for Claude Agent. See the [Claude Agent SDK documentation](https://platform.claude.com/docs/en/agent-sdk/python) for more information.
 
-
-
 ## Installation
 
 ```bash
@@ -34,8 +32,6 @@ pip install claude-agent-sdk
 - Install Claude Code separately: `curl -fsSL https://claude.ai/install.sh | bash`
 - Specify a custom path: `ClaudeAgentOptions(cli_path="/path/to/claude")`
 
-
-
 ## Quick Start
 
 ```python
@@ -49,8 +45,6 @@ async def main():
 anyio.run(main)
 ```
 
-
-
 ## Basic Usage: query()
 
 `query()` is an async function for querying Claude Code. It returns an `AsyncIterator` of response messages. See [src/claude_agent_sdk/query.py](src/claude_agent_sdk/query.py).
@@ -58,16 +52,12 @@ anyio.run(main)
 ```python
 from claude_agent_sdk import query, ClaudeAgentOptions, AssistantMessage, TextBlock
 
-
-
 # Simple query
 async for message in query(prompt="Hello Claude"):
     if isinstance(message, AssistantMessage):
         for block in message.content:
             if isinstance(block, TextBlock):
                 print(block.text)
-
-
 
 # With options
 options = ClaudeAgentOptions(
@@ -78,8 +68,6 @@ options = ClaudeAgentOptions(
 async for message in query(prompt="Tell me a joke", options=options):
     print(message)
 ```
-
-
 
 ### Using Tools
 
@@ -99,8 +87,6 @@ async for message in query(
     pass
 ```
 
-
-
 ### Working Directory
 
 ```python
@@ -110,8 +96,6 @@ options = ClaudeAgentOptions(
     cwd="/path/to/project"  # or Path("/path/to/project")
 )
 ```
-
-
 
 ### System Prompt
 
@@ -125,16 +109,12 @@ options = ClaudeAgentOptions(
 
 Requires Claude Code CLI 2.1.257 or later. Before 2.1.265, a session with an `append` or custom prompt recorded it only when `snapshot` was True. See [Modifying system prompts](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#change-the-prompt-of-an-existing-session) for details.
 
-
-
 ## ClaudeSDKClient
 
 `ClaudeSDKClient` supports bidirectional, interactive conversations with Claude
 Code. See [src/claude_agent_sdk/client.py](src/claude_agent_sdk/client.py).
 
 Unlike `query()`, `ClaudeSDKClient` additionally enables **custom tools** and **hooks**, both of which can be defined as Python functions.
-
-
 
 ### Custom Tools (as In-Process SDK MCP Servers)
 
@@ -149,8 +129,6 @@ For an end-to-end example, see [MCP Calculator](examples/mcp_calculator.py).
 ```python
 from claude_agent_sdk import tool, create_sdk_mcp_server, ClaudeAgentOptions, ClaudeSDKClient
 
-
-
 # Define a tool using the @tool decorator
 @tool("greet", "Greet a user", {"name": str})
 async def greet_user(args):
@@ -160,16 +138,12 @@ async def greet_user(args):
         ]
     }
 
-
-
 # Create an SDK MCP server
 server = create_sdk_mcp_server(
     name="my-tools",
     version="1.0.0",
     tools=[greet_user]
 )
-
-
 
 # without a permission prompt; it does not control tool availability.
 options = ClaudeAgentOptions(
@@ -197,7 +171,6 @@ async with ClaudeSDKClient(options=options) as client:
 
 ```python
 
-
 # BEFORE: External MCP server (separate process)
 options = ClaudeAgentOptions(
     mcp_servers={
@@ -208,8 +181,6 @@ options = ClaudeAgentOptions(
         }
     }
 )
-
-
 
 # AFTER: SDK MCP server (in-process)
 from my_tools import add, subtract  # Your tool functions
@@ -239,8 +210,6 @@ options = ClaudeAgentOptions(
     }
 )
 ```
-
-
 
 ### Hooks
 
@@ -294,8 +263,6 @@ async with ClaudeSDKClient(options=options) as client:
         print(msg)
 ```
 
-
-
 ## Types
 
 See [src/claude_agent_sdk/types.py](src/claude_agent_sdk/types.py) for complete type definitions:
@@ -303,8 +270,6 @@ See [src/claude_agent_sdk/types.py](src/claude_agent_sdk/types.py) for complete 
 - `ClaudeAgentOptions` - Configuration options
 - `AssistantMessage`, `UserMessage`, `SystemMessage`, `ResultMessage` - Message types
 - `TextBlock`, `ToolUseBlock`, `ToolResultBlock` - Content blocks
-
-
 
 ## Error Handling
 
@@ -336,21 +301,15 @@ except CLIJSONDecodeError as e:
 
 See [src/claude_agent_sdk/\_errors.py](src/claude_agent_sdk/_errors.py) for all error types.
 
-
-
 ## Available Tools
 
 See the [Claude Code documentation](https://code.claude.com/docs/en/settings#tools-available-to-claude) for a complete list of available tools.
-
-
 
 ## Examples
 
 See [examples/quick_start.py](examples/quick_start.py) for a complete working example.
 
 See [examples/streaming_mode.py](examples/streaming_mode.py) for comprehensive examples involving `ClaudeSDKClient`. You can even run interactive examples in IPython from [examples/streaming_mode_ipython.py](examples/streaming_mode_ipython.py).
-
-
 
 ## Migrating from Claude Code SDK
 
@@ -360,8 +319,6 @@ If you're upgrading from the Claude Code SDK (versions < 0.1.0), please see the 
 - Merged system prompt configuration
 - Settings isolation and explicit control
 - New programmatic subagents and session forking features
-
-
 
 ## Development
 
@@ -373,39 +330,26 @@ If you're contributing to this project, run the initial setup script to install 
 
 This installs a pre-push hook that runs lint checks before pushing, matching the CI workflow. To skip the hook temporarily, use `git push --no-verify`.
 
-
-
 ### Building Wheels Locally
 
 To build wheels with the bundled Claude Code CLI:
 
 ```bash
 
-
 # Install build dependencies
 pip install build twine
-
-
 
 # Build wheel with bundled CLI
 python scripts/build_wheel.py
 
-
-
 # Build with specific version
 python scripts/build_wheel.py --version 0.1.4
-
-
 
 # Build with specific CLI version
 python scripts/build_wheel.py --cli-version 2.0.0
 
-
-
 # Clean bundled CLI after building
 python scripts/build_wheel.py --clean
-
-
 
 # Skip CLI download (use existing)
 python scripts/build_wheel.py --skip-download
@@ -419,8 +363,6 @@ The build script:
 4. Checks the package with twine
 
 See `python scripts/build_wheel.py --help` for all options.
-
-
 
 ### Release Workflow
 
@@ -604,4 +546,3 @@ known-first-party = ["claude_agent_sdk"]
 - scripts/ (dir, 13 files, ~1794 lines)
 - src/ (dir, 28 files, ~13298 lines)
 - tests/ (dir, 37 files, ~26695 lines)
-

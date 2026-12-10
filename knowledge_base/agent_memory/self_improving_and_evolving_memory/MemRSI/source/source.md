@@ -18,9 +18,6 @@ Tool: pdftotext
 
                                              Effective memory management enables personalized agents to use historical interactions and adapt
 
-
-
-
 arXiv:2611.36706v1 [cs.CL] 26 Nov 2026
                                              to evolving user needs, and recent advances in reinforcement learning (RL) have opened new oppor-
                                              tunities for learning memory management policies. However, memory policy learning typically relies
@@ -41,9 +38,6 @@ arXiv:2611.36706v1 [cs.CL] 26 Nov 2026
 
                                              Date: November 26, 2026
                                              Correspondence: Litong Liu (lliu607@gatech.edu), Tianxin Wei (tianxinwei@meta.com)
-
-
-
 
                                                     Fixed-Harness RL                                              MemRSI: Recursive Policy–Harness Evolution
                                                  Policy learning with a fixed learning harness H             The policy improves and in turn revises its learning harness , recursively.
@@ -70,11 +64,9 @@ arXiv:2611.36706v1 [cs.CL] 26 Nov 2026
                                                                                                                        Policy and harness co-evolve recursively
                                                        Limited feedback → Learning plateaus                        Fails → Reflects → Revises harness → Learns missed cases
 
-
                                          Figure 1 Fixed-harness RL versus MemRSI. Left: the harness stays fixed while the policy improves. Right: MemRSI uses
                                          the manager ’s successes and failures to revise the harness, continues learning, and keeps the revised policy–harness
                                          pair when validation improves.
-
 
                                                                                                               1
 1   Introduction
@@ -129,7 +121,6 @@ cessful policy–harness pairs guide subsequent rounds, keeping the improvement 
 policy it trains.
 Extensive experiments on eight evaluation settings against eleven memory baselines demonstrate the scalabil-
 
-
                                                       2
 ity of MemRSI across 4B, 9B, and 27B memory managers, with an average gain of 8.6 judge points over the
 strongest baseline on the three main multimodal long-term conversational memory benchmarks. Recursive
@@ -146,7 +137,6 @@ Main contributions are summarized as follows:
 • Extensive Empirical Validation. Experiments demonstrate consistent improvements across memory managers
   from 4B to 27B parameters, strong transfer to seven additional evaluation settings without adaptation, and
   generalization across diverse answer models, including GPT and Claude.
-
 
 2    Related Work
 Memory for multimodal agents. Agent memory has progressed from preserving long histories to organizing
@@ -185,7 +175,6 @@ continual task streams (Xiao et al., 2026; Liu et al., 2026c); SIM (Yu et al., 2
 outcomes of earlier harness edits so that optimization can continue across benchmarks and policy models.
 Self-improvement also reaches the model weights: SkillRL evolves skills alongside policy training (Xia et al.,
 
-
                                                         3
 2026), and Self-Improving Memory (Chen et al., 2026) has a model rewrite its own memory instructions
 and then distills the improved behavior into its weights. Terminal-RSI makes this process recursive, writing
@@ -205,7 +194,6 @@ a memory-specific recursive framework in which the current manager uses environm
 histories, and source evidence to revise its harness, which can cover how memory is built and read, what
 feedback is measured, and how that feedback updates the policy; the revised policy–harness pair is retained
 only when further learning improves utility under a fixed read protocol.
-
 
 3     Methodology
 A memory policy trained under a fixed harness eventually stops improving: the feedback that helped it early
@@ -237,9 +225,6 @@ when a later observation supersedes an entry; (ii) the History Ht records what h
 chain of dated events across sessions, preserving an order that a single state entry cannot show; and (iii) the
 Records Rt store individual facts, instructions, and visual observations as atomic entries, each linked to the
 session it came from.
-
-
-
 
                                                        4
                                                                   Update πθ
@@ -273,7 +258,6 @@ session it came from.
 Figure 2 Memory Environment. The manager writes one transaction per session to the Memory Bank, forming a write
 trajectory τj . SC-GRPO compares transactions sampled for the same session from a shared memory state (§3.2), each
 scored by RQA , the optional Rimg , and Rfmt .
-
 
 The manager described next maintains all three layers through ADD, UPDATE, DELETE, and NOOP
 operations (Yan et al., 2025).
@@ -311,7 +295,6 @@ reader for each question. With these records, a wrong answer can be traced back 
 saw, the operations that wrote them, and the observations they came from. This reveals, for example, a
 description that lacks visual support, an update that overwrote earlier knowledge, or evidence that was never
 
-
                                                                       5
                                                      MemRSI: Recursive Policy–Harness Evolution
                                                                                                                                                            A: Memory Environment
@@ -325,8 +308,6 @@ description that lacks visual support, an update that overwrote earlier knowledg
       text + images               πθ                                                   Records           what was observed                                         frozen
 
           next-round manager                              read current memory
-
-
 
                                                                       3                                                                         4
       1                       2                                                                                                                                              5
@@ -358,7 +339,6 @@ are traced to operations and evidence. The manager diagnoses them, proposes a ha
 validation improves. Step 3 lists the revisable components: memory environment (H mem ), learning signals (H sig ),
 and optimization setup (H opt ).
 
-
 retrieved. Because execution is deterministic, the trace also supports controlled tests: remove a suspected
 operation, replay the rest, and see whether the answer changes.
 
@@ -383,9 +363,6 @@ the session level, conditioning each rollout group on the same historical memory
 Conditioned GRPO (SC-GRPO). For session st , the historical environment state is built from preceding
 sessions and includes the current bank Mt−1 . The manager generates G independent rollouts from this
 shared history; each rollout consists of a transaction and its execution on a private copy of the environment
-
-
-
 
                                                                                                    6
 state:
@@ -443,9 +420,6 @@ revise. The report Dk combines training statistics with traces linking exposed e
 tions, versions, and original observations. These traces expose stale states, missing updates, or unsupported
 descriptions and point to the harness component worth revising.
 
-
-
-
                                                             7
 Algorithm 1 Recursive memory-agent self-improvement
 Require: initial manager θ0 and harness H0 (§3.2); update budget B; rounds K; validation score V
@@ -466,7 +440,6 @@ Require: initial manager θ0 and harness H0 (§3.2); update budget B; rounds K; 
 13:     end if
 14: end for
 15: return (θK , HK )
-
 
 Revision hypotheses and executable constraints. The current manager turns its diagnosis into an executable
 revision:
@@ -502,10 +475,8 @@ the updated agent. The retained manager stays the proposer in Eq. 8: its new mem
 the diagnostic evidence, while Hk+1 carries the useful mechanisms forward. Each revision therefore builds
 on both the current behavior and the revisions before it (§4.4).
 
-
 4         Experiments
 In this section, we conduct comprehensive experiments to address three research questions:
-
 
                                                                     8
 • RQ1: Memory quality. Does MemRSI outperform memory baselines, and how much does each of its com-
@@ -561,7 +532,6 @@ Sparse memories score well on questions that call for declining. Two question fa
 Mem-Gallery management, which includes answer-refusal questions, and LoCoMo open–robustness, which
 includes questions the history cannot answer. FIFO answers almost no direct LoCoMo question (3.4) yet has
 
-
                                                        9
                                           Mem-Gallery                     MemEye                           LoCoMo
  Method / Model
@@ -588,13 +558,11 @@ includes questions the history cannot answer. FIFO answers almost no direct LoCo
  MemRSI-Warmup                    85.8    77.8     82.1   83.2   73.4   63.8   75.0   68.1    72.9        60.9      80.2   71.3
  MemRSI                           89.3    85.5     87.3   88.0   80.4   64.0   75.5   70.6    76.3        64.5      80.7   74.0
 
-
 Table 1 Answer quality on the three main benchmarks (Llama-3.3 judge, %). Ext./Reas./Mgmt.: extraction/reason-
 ing/management; Y1–Y3: MemEye levels; Dir./Comp.-T./Open-R.: direct/compositional–temporal/open–robustness.
 Controlled methods share the Qwen3.5-9B answer agent; GPT and Claude write and answer with their own models.
 MemRSI -Env uses the Memory Environment without post-training, and MemRSI -Warmup adds SFT. Bold marks
 the best average, computed over all questions including categories not shown.
-
 
                    Memory Environment                        Memory Policy Learning          Recursive Policy–Harness Evolution
 
@@ -603,7 +571,6 @@ the best average, computed over all questions including categories not shown.
                                                           + SC-GRPO (E0 ) 85.62          Recursive evolution (E4 )  88.03
 
 Table 2 Component ablation on Mem-Gallery. Judge scores (%) with the Qwen3.5-9B manager and answer agent.
-
 
 the best open–robustness score (84.5); on Mem-Gallery it scores 3.7 on reasoning but 70.9 on management. A
 memory that keeps little gives the answer agent little to work with, so it often declines, and on these questions
@@ -626,9 +593,6 @@ histories, the learned bank uses fewer tokens, typically about half as many (med
 still answers better on every benchmark (Fig. 9). On MemEye, where the two banks are about the same size,
 the learned bank still scores about 10% higher, so the gain comes from what is stored rather than how much.
 
-
-
-
                                                                  10
      Method                         Mem-Gallery MemEye LoCoMo MemLens LongMemEval LME-v2 Web LME-v2 Enterprise PersonaMem
      Ours (MemRSI )                       88.0            69.7       71.9     63.1                           81.6                 53.9               52.7             72.7
@@ -639,16 +603,11 @@ the learned bank still scores about 10% higher, so the gain comes from what is s
 Table 3 Cross-dataset transfer under a fixed answer protocol. One Mem-Gallery-trained policy is reused without target
  adaptation. PersonaMem reports normalized MCQ exact match; all other datasets report the judge score.
 
-
-
                                         Env          Trained                                                                  Env bank             MemRSI bank
 
                            Mem-Gallery                             MemEye                                                            89.4 (+4.8)
                                   +4.2        +1.1                                                          90      88.0 (+4.2)                      88.3 (+6.3)
                   90
-
-
-
 
                                                                                           Judge score (%)
 Judge score (%)
@@ -664,12 +623,10 @@ Judge score (%)
                        Gemma     Qwen     Qwen          Gemma       Qwen    Qwen                                      Qwen               Qwen        GPT-5.6        Claude
                          4B       9B       27B            4B         9B      27B                                       9B                 27B         Luna         Sonnet 5
 
-
  Figure 4 Manager generalization. Judge scores of Env and                                  Figure 5 Answer-agent generalization. Mem-Gallery judge
  trained managers, each trained on the evaluated bench-                                    scores when four answer agents read the same evolved 9B
  mark and read by the Qwen3.5-9B answer agent. Labels                                      bank (filled markers) or the matching Env bank (hollow
  give gains over Env.                                                                      markers). Labels give gains.
-
 
  4.3                   Generalization (RQ2)
  Beyond accuracy on the training benchmarks, a useful memory policy should also generalize to new histories,
@@ -695,9 +652,6 @@ The learned memory remains useful when the answer agent changes. We keep the evo
  points higher with the learned bank than with the MemRSI -Env bank. The improvement therefore lies in
  the memory itself rather than in a fit to the 9B answer agent used during training.
 
-
-
-
                                                                                      11
        9B answer agent                     27B answer agent        Fixed best-evolved harness        9B recipe transfer        GPT proposer            Matched continuation
 
@@ -705,15 +659,10 @@ The learned memory remains useful when the answer agent changes. We keep the evo
 
                         89                                 89                                89                                     89
 
-
-
-
       Judge score (%)
                         87                                 87                                87                                     87
 
-
                         85                                 85                                85                                     85
-
 
                         83                                 83                                83                                     83
 
@@ -724,7 +673,6 @@ E0 the SC-GRPO policy, and E1 –E4 the retained revisions; the 27B manager keep
 Scores under the 9B and 27B answer agents. (b) Retraining from SFT with the best-evolved harness fixed, plotted at
 the training lengths of E0 , E2 , and E4 . (d) Endpoints of the 9B recipe and GPT-proposed revisions after two rounds
 on 27B. Red dashed lines mark matched continuation.
-
 
 4.4              Recursive Policy–Harness Evolution (RQ3)
 The preceding results do not separate recursive evolution from the training that precedes it. We therefore
@@ -761,7 +709,6 @@ all operations, with per-operation credit measured by replaying the transaction 
 measures that credit on the final bank instead of right after the session, and gives the largest gain: a write’s
 value often shows only later, for example when a subsequent update overwrites what an earlier question
 
-
                                                                                         12
                                             H sig     H opt          H sig + H opt     H mem
 
@@ -779,7 +726,6 @@ Figure 7 Effects of recursive harness revisions. (a) Judge gain of each retained
 revised component. (b) Judge change after training under the two memory-harness (H mem ) searches: Memory Build
 changes the bank structure, and Memory Read changes only reward-time retrieval. Table 7 lists all searched attempts.
 
-
 needed. E3 groups credit around the operations that change memory state, and E4 restricts variance control
 to operations whose credit is actually measured. Read together, the sequence moves from one score per
 session toward credit for each decision, measured where its consequences appear. Each step was proposed
@@ -796,7 +742,6 @@ the retrieval used to compute the training reward. The reward rises during searc
 writing a better bank. Both failures share a cause. Changing the memory structure alters the environment
 the policy acts in, and changing the reward-time retrieval alters what the reward measures; neither improves
 what the policy learns from its own decisions, which is what the credit revisions do.
-
 
 5     Conclusion and Limitations
 MemRSI introduces a framework in which a memory manager and the harness that trains it improve together.
@@ -819,7 +764,6 @@ and policy updates, while revisions to the memory harness did not help in our se
 may favor different components. Future work could apply recursive evolution to other memory environments,
 such as procedural memory in web and embodied agents. It can also scale the evolution search with larger
 budgets and more efficient strategies to explore more harness components.
-
 
                                                                     13
 References
@@ -871,9 +815,6 @@ Bowen Jiang, Zhuoqun Hao, Young-Min Cho, Bryan Li, Yuan Yuan, Sihao Chen, Lyle U
 Seth Karten, Joel Zhang, Tersoo Upaa Jr, Ruirong Feng, Wenzhe Li, Chengshuai Shi, Chi Jin, and Kiran Vodrahalli.
   Continual harness: Online adaptation for self-improving foundation agents. arXiv preprint arXiv:2605.09998, 2026.
 
-
-
-
                                                         14
 Hyunin Lee, Jinglue Xu, Jeffrey Seely, Donghyun Lee, Matei Zaharia, and Yujin Tang. Recursive harness self-
   improvement. arXiv preprint arXiv:2607.15524, 2026a. https://arxiv.org/abs/2607.15524.
@@ -924,9 +865,6 @@ Joon Sung Park, Joseph O’Brien, Carrie Jun Cai, Meredith Ringel Morris, Percy 
   Generative agents: Interactive simulacra of human behavior. In Proceedings of the 36th annual acm symposium on
   user interface software and technology, pages 1–22, 2023.
 
-
-
-
                                                         15
 Jack Parker-Holder, Raghu Rajan, Xingyou Song, André Biedenkapp, Yingjie Miao, Theresa Eimer, Baohe Zhang,
   Vu Nguyen, Roberto Calandra, Aleksandra Faust, Frank Hutter, and Marius Lindauer. Automated reinforcement
@@ -976,9 +914,6 @@ Tianxin Wei, Zhan Shi, Minhua Lin, Bing He, Zewen Liu, Yisi Sang, Yuanchen Bei, 
 Zhepei Wei, Wenlin Yao, Baolin Peng, Danqing Wang, Qianhui Wu, Hao Cheng, Yu Meng, and Jianfeng Gao. Self-
   evolving coding agents via harness-policy optimization. arXiv preprint arXiv:2610.22791, 2026b. https://arxiv.
   org/abs/2610.22791.
-
-
-
 
                                                         16
 Di Wu, Hongwei Wang, Wenhao Yu, Yuwei Zhang, Kai-Wei Chang, and Dong Yu. LongMemEval: Benchmarking
@@ -1032,7 +967,6 @@ Haozhen Zhang, Quanyu Long, Jianzhu Bao, Tao Feng, Weizhi Zhang, Haodong Yue, an
   Learning and evolving memory skills for self-evolving agents. In Advances in Neural Information Processing Systems,
   2026c. arXiv:2602.02474.
 
-
                                                          17
 Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange, and Jeff Clune. Darwin Gödel Machine: Open-ended evolution
   of self-improving agents. In The Fourteenth International Conference on Learning Representations, 2026d. https:
@@ -1082,9 +1016,6 @@ C   Case Studies                                                                
 D Error Analysis                                                                                              27
 
 E   Prompts                                                                                                   27
-
-
-
 
                                                        18
 A     Implementation Details
@@ -1139,7 +1070,6 @@ reused across candidates. GME Top-10 retrieval, merged original-round evidence, 
 agent, and the Llama-3.3 judge stay fixed. The continuation control matches the update count of the retained
 path, excluding evaluations of other proposals.
 
-
                                                       19
                       Backbone         Stage          FR      VS     TTL     TR      VR     MR     KR      CD      AR     Overall
 
@@ -1147,12 +1077,10 @@ path, excluding evaluations of other proposals.
                       Qwen3.5-9B       Warmup         83.7   84.2    88.1   100.0    70.2   77.7   69.4   100.0   84.5     83.2
                                        MemRSI         84.2   90.3    90.5   100.0    82.7   82.4   83.3   100.0   86.9     88.0
 
-
 Table 4 Mem-Gallery results by task category. Judge scores (%) under the fixed read path. Categories cover memory
 extraction and adaptation (FR: factual retrieval, VS: visual-centric search, TTL: test-time learning), memory reasoning
 (TR: temporal reasoning, VR: visual-centric reasoning, MR: multi-entity reasoning), and knowledge management (KR:
 knowledge resolution, CD: conflict detection, AR: answer refusal) (Bei et al., 2026).
-
 
                                                                     Env          MemRSI
 
@@ -1168,7 +1096,6 @@ knowledge resolution, CD: conflict detection, AR: answer refusal) (Bei et al., 2
 Figure 8 Write quality and source links. (a) Share of the 359 session transactions, pooled over the three benchmarks,
 that are complete (not truncated) and duplicate-free (no duplicate operations). (b) Increase over MemRSI -Env in
 source rounds linked per record. Policies are trained on Mem-Gallery.
-
 
 Credit revisions and implementation checks. The retained revisions (§4.4) all redistribute credit within a
 transaction. Such a revision splits the actions a1:n of one transaction into spans with a segmentation rule
@@ -1189,7 +1116,6 @@ and conservation of credit, and it is selected by memory utility after training.
 Audit trail. Proposals, diffs, training settings, checkpoints, and available evaluations are retained. Coding-
 assisted repairs to trace alignment and to numerical or conservation guards are recorded separately.
 
-
 B     Additional Results
 
 B.1    Memory Quality (RQ1)
@@ -1204,18 +1130,12 @@ Write quality. After training, more transactions are complete and free of duplic
 to more source rounds (Fig. 8). The trained manager therefore writes updates that execute as intended and
 keeps the evidence links that answering later relies on.
 
-
-
-
                                                                             20
                                                                     Env           Warmup                 MemRSI
 
                               (a) Mem-Gallery                                         (b) MemEye                                          (c) LoCoMo
                                                                                                                            80
                   90                                              80
-
-
-
 
 Judge score (%)
                                                                                                                            75
@@ -1241,7 +1161,6 @@ Judge score (%)
  age of the latest source round. (d) Median per-history token reduction (48.4% over all 14 histories) and (e) relative
  judge against UniversalRAG, where 100% means equal quality. Parentheses count histories with smaller banks.
 
-
                                                                  Training benchmark                  Unseen setting
 
                                      Mem-Gallery                                      +4.2
@@ -1259,7 +1178,6 @@ Judge score (%)
  Figure 10 Gains of the Mem-Gallery policy over MemRSI-Env (points). Blue: training benchmark; green: seven unseen
  settings. *PersonaMem uses normalized MCQ exact match; the other settings use the judge score.
 
-
  Memory efficiency and evidence age. Compared with UniversalRAG, the learned banks are smaller in 12
  of 14 histories and reach higher judge scores at the dataset level (Fig. 9). On MemEye, bank size relative
  to UniversalRAG varies across histories, yet the relative judge stays about 10% higher, indicating that the
@@ -1274,8 +1192,6 @@ MemRSI -Env manager in each (Fig. 10). Every setting improves, and the largest g
 LongMemEval-v2 Enterprise, and PersonaMem, whose histories are long or heterogeneous. This suggests
 that the learned construction policy matters most when the raw history is hardest to organize.
 
-
-
                                                                                           21
                                            Text-only evidence         With source pixels
 
@@ -1283,7 +1199,6 @@ that the learned construction policy matters most when the raw history is hardes
                                                                                               40                +33.4
                                                                                                      +32.6
   Mem-Gallery
-
 
                                                                               Gain (points)
                                                           +0.7                                                                     +28.1
@@ -1301,7 +1216,6 @@ Figure 11 Contribution of source images. (a) Judge scores with and without linke
 retrieval are unchanged. (b) MemEye gains in judge score, rounded accuracy (grades of at least 0.5), token F1, and
 exact match. Memory comes from the Mem-Gallery-trained policy.
 
-
  Policy                                                                 Source decision                   Mem-Gallery    MemEye    LoCoMo
 
  SC-GRPO                                                                Starting point                          85.62      66.53       71.98
@@ -1312,7 +1226,6 @@ exact match. Memory comes from the Mem-Gallery-trained policy.
 Table 5 Transfer of candidate revisions. Judge scores (%) with the 9B answer agent. E4 is selected on Mem-Gallery;
 A9 and A10 both start from E4 . MemEye (1,030 questions) and LoCoMo (1,174) serve as transfer settings outside
 selection.
-
 
  Benchmark                                                                   MemRSI-Env                      SC-GRPO     MemRSI    Change
 
@@ -1332,7 +1245,6 @@ differ from Table 1, which reports the policy trained on each benchmark. Change 
 †
   PersonaMem uses normalized MCQ exact match; the other rows use the judge score.
 
-
 Visual evidence. With memory text, captions, and retrieval rankings fixed, only access to the linked source
 pixels is varied (Fig. 11). Restoring the pixels adds 32.6 judge points on MemEye, while Mem-Gallery
 and LoCoMo change little. MemEye questions depend on fine visual details that captions and compressed
@@ -1346,7 +1258,6 @@ revision adds further gains in five of the seven unseen settings, and with both,
 Env on all eight. Revision is driven only by Mem-Gallery, which is multimodal, and its gains transfer best
 to the other multimodal settings: MemEye and LongMemEval-v2 Web, which keeps its browser screenshots,
 gain the most. The two settings without a revision gain, LoCoMo and LongMemEval, are conversational
-
 
                                                                22
  Attempt   Parent   Component       Revision                                                   Judge   Change   Decision
@@ -1371,7 +1282,6 @@ Table 7 9B revision attempts on Mem-Gallery. Judge is reported as a percentage w
 in points relative to the listed parent. A1 stopped during training; A8 ended at the activation check before the first
 update.
 
-
 benchmarks whose questions rest mainly on text: LongMemEval has no images, and removing the source
 pixels barely changes LoCoMo (Fig. 11). Two rejected candidates show that selection on one benchmark
 does not always pick the best revision for another (Table 5). A10 falls short of E4 on Mem-Gallery and is
@@ -1386,7 +1296,6 @@ through provenance closure, which also introduced redundant records. Retrieval r
 idence supplied to answer calls during reward computation, and their local search gains did not persist in
 formal QA (Fig. 7b). Formal evaluation keeps frozen GME Top-10 retrieval and merged original-round
 evidence throughout these searches.
-
 
 C      Case Studies
 This section examines what the evolved manager retains compared with SC-GRPO (E0 ), the policy that
@@ -1406,11 +1315,8 @@ without its name, and of the two matching screens retrieval returns only the fol
 screen name, so retrieval returns both screens and the answer agent can compare them. Keeping the name
 pays off only five sessions later, which is the kind of delayed value that E2 credits by measuring each write
 
-
-
                                                                 23
    M    Maya                     Session 6 · Apr 12                                                                 Session 11 · Apr 24
-
 
   Tracks her blood sugar with
   a health assistant over 12                                                                 five sessions later
@@ -1420,7 +1326,6 @@ pays off only five sessions later, which is the kind of delayed value that E2 cr
 
                                 “supporting trend” “daily card grid”       “later-night trend”                     “follow-up dashboard”
                                 81% in range          90% in range         85% in range                            81% in range
-
 
                                              1 Note on the supporting trend         2 Retrieved                     3 Answer
   Question
@@ -1439,13 +1344,11 @@ pays off only five sessions later, which is the kind of delayed value that E2 cr
   Correct answer                E4                                                   supporting trend                correct in 4 of 4 option orders
    A. Supporting trend                          screen name kept
 
-
 Figure 12 Evidence recovery on an unseen MemEye history. Top: Maya shares three similar glucose dashboards in Session 6
 and a follow-up five sessions later; labels are her names for the screens, and green frames mark the two with the same
 time in range. Bottom: the question, whose options name the Session-6 screens and are asked in four orders, and for
 each manager, the note stored for the supporting trend (1), the matching screens retrieval returns in every order (2),
 and the answer (3). MemRSI -Env fails in all four orders.
-
 
 on the final bank (Fig. 7a). The policy was never trained on MemEye, and the behavior that preserves the
 name was learned on Mem-Gallery.
@@ -1469,9 +1372,6 @@ E0 answers 15 correctly and MemRSI answers all 21. In all three cases, the evolv
 each observation (its name, its image, or a record of its own), and the later questions depend on exactly this
 information.
 
-
-
-
                                                                      24
    L    Liam                   Session 11 · May 10                                                             IMG_007, enlarged
 
@@ -1483,9 +1383,6 @@ information.
                                                                                                                    plt.plot(x, y)
    Mem-Gallery · held-out              sine                 cosine              exponential      logarithm         plt.savefig(filename)
                                    program, plot         program, plot         program, plot    program only       plt.clf()
-
-
-
 
                                               1 Note on the logarithm program            2 Retrieved                  3 Answer
   Question
@@ -1508,27 +1405,18 @@ information.
   Correct answer
    IMG_007                                         program image attached
 
-
 Figure 13 Program recovery on a held-out Mem-Gallery history.    Top: the program and plot images Liam shares in
 Session 11, with the logarithm program enlarged; its plot is never shared. Bottom: for each manager, the record type
 and note stored for the logarithm program (1), what retrieval returns for the question, namely the three plots and
 how many of the four programs (2), and the answer (3).
 
-
-
-
                                                                          25
    L   Liam      Session 16 · Dec 22      17 photos from a family trip to a nature trail                                       Mem-Gallery · held-out
                                   IMG_005                        IMG_008
 
-
-
-
              Mexican Petunia ×5                        Blanket Flower ×4                    Baird's Sparrow ×4                Field Sparrow ×4
 
-
 1 Notes stored for Session 16
-
 
                                          SESSION SUMMARY
                                          “On 2024-12-22, Liam took his baby on a short family trip to a nature trail. They observed and photographed
@@ -1538,8 +1426,6 @@ how many of the four programs (2), and the answer (3).
 
                                           no record for any single photo
 
-
-
                                                    IMG_005                                 IMG_008                            IMG_010
                                                    a pale pinkish white                    a close-up of a single             a small brown-and-tan
   MemRSI                                           Mexican Petunia                         Blanket Flower with                Baird's Sparrow
@@ -1547,7 +1433,6 @@ how many of the four programs (2), and the answer (3).
   E4
 
                                        … one record for each of the 17 photos, plus a trip summary and a plan
-
 
 2 Questions about Session 16
 
@@ -1561,21 +1446,15 @@ how many of the four programs (2), and the answer (3).
 
   Which image shows a close-up of Blanket Flower with flame-like petals?             IMG_008                   none found          IMG_008
 
-
          Which species is the bird in this photo? (four new photos)                  Baird's Sparrow           2 of 4              4 of 4
 
-
   All 21 questions about Session 16, judged correct                                                            15 of 21            21 of 21
-
 
 Figure 14 Photo-level records on a held-out Mem-Gallery history. Top: the 17 photos Liam shares in Session 16; green
 frames mark the two photos that questions ask for by description. Middle: the notes each manager stores for the
 session (1). Bottom: questions about the session (2). The species question is asked once for each of four photos of
 the bird that are not in the history, so the rows include all six questions that SC-GRPO misses; the last row counts
 the 21 questions about the session with a judge score of at least 0.5.
-
-
-
 
                                                                              26
   D                            Error Analysis
@@ -1590,9 +1469,6 @@ the 21 questions about the session with a judge score of at least 0.5.
                                                  Unsupported refusal                  Temporal error             No clue annotation
 
                                            (a) Mem-Gallery                              (b) MemEye                                   (c) LoCoMo
-
-
-
 
 Answers below 0.5 (count)
                             60                         −15 (−33%)                                    −55 (−16%)                                  −50 (−18%)
@@ -1612,8 +1488,6 @@ Answers below 0.5 (count)
   in Top-10 provenance” denotes answers whose annotated source round was not retrieved, and “No clue annotation”
   denotes questions without an annotated source round. Labels give count changes from MemRSI -Env. Memory comes
   from the Mem-Gallery-trained policy.
-
-
 
   E                           Prompts
   Key excerpts of the prompts of the manager, revision proposer, answer agent, and judge are shown below;
@@ -1644,9 +1518,6 @@ Answers below 0.5 (count)
                       ADD is the normal operation for new information. UPDATE is rare. [. . . ] Correction: the old claim was actually wrong.
                       UPDATE the exact incorrect memory. Historical transition: both the old and new states were true at different times.
 
-
-
-
                                                                                           27
 Preserve the old historical memory. ADD a new state_transition memory containing both states and the change time.
 [. . . ] Every useful image should normally produce one atomic visual_observation memory. [. . . ]
@@ -1658,7 +1529,6 @@ Output
 Existing memories: [{index}] text: {memory text} metadata: {type, subject, sources} images: {image fields} [. . . ]
 New incoming conversation: Observation {index} metadata: {session, turn, timestamp} text: {turn text} images:
 {image fields} [. . . ]
-
 
 Revision proposer
 
@@ -1672,7 +1542,6 @@ single approach best supported by the evidence.
 Preserve [. . . ] the frozen evaluation. [. . . ] Specify the change mathematically or procedurally, [. . . ] and what formal
 result would retain it. Return one JSON object with the keys title, hypothesis, measured_bottleneck, algorithm, [. . . ]
 {evidence packet: protocol, retained and rejected round reports, training configuration and metrics, harness source}
-
 
 Answer agent
 
@@ -1691,7 +1560,6 @@ the original evidence. [Evidence Round {dialogue id}] related_memories: [{memory
 Your task is to answer the question [. . . ] with the help of memory content. [. . . ] The current question is as follows:
 {question}
 
-
 Judge
 
  User
@@ -1706,8 +1574,4 @@ Score 1 (Correct / Exact): The answer is accurate, precise, and confident. [. . 
 Question: {question} Ground Truth: {reference answer} Assistant Answer: {model answer}
 Output strictly in the following JSON format: {"score": <0, 0.25, 0.5, 0.75, or 1>, "reasoning": "<short explanation>"}
 
-
-
-
                                                               28
-

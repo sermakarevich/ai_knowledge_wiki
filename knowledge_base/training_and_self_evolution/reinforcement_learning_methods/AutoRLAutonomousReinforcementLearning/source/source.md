@@ -16,9 +16,6 @@ Research-Target: AutoRL: multi-agent system towards autonomous reinforcement lea
                                                                                        Corresponding author
                                                                                    shiwenjie05@meituan.com
 
-
-
-
 arXiv:2611.17790v1 [cs.AI] 13 Nov 2026
                                                                                              A BSTRACT
                                                  Recursive self-improvement (RSI) is one of the most promising paths toward an AI singularity for
@@ -43,7 +40,6 @@ arXiv:2611.17790v1 [cs.AI] 13 Nov 2026
                                                  difficulty for future RSI lies in developing fundamental methods that are valuable for resource-
                                                  consuming validation.
 
-
                                                                                                                                     Unattended RL, sustained gains
                                                                                                                                                     AutoRL
                                                                                                                                                     AutoRL           Static recipe
@@ -51,36 +47,24 @@ arXiv:2611.17790v1 [cs.AI] 13 Nov 2026
 
                                                                                                                                     75
 
-
-
                                                                                                                                                                    Fix
                                                                                                                                     70       Fix
-
-
-
 
                                                                                                                      Accuracy (%)
                                                                                                                                                    Fix
 
-
                                                                                                                                     65
                                                                                                                                                     Adjust
 
-
                                                                                                                                     60
-
-
-
 
                                                                                                                                     55
                                                                                                                                          0         16         32         48          64
                                                                                                                                                          Training step
 
-
                                          Figure 1: AutoRL: autonomous RL supervision and research. Right: AutoRL continually adopts interventions, such
                                          as fixes and adjustments, to sustain gains over a static recipe.
                                                          AutoRL
-
 
 1   Introduction
 Recursive self-improvement (RSI) aims to drive AI systems to iteratively optimize and evolve themselves [Chen et al.,
@@ -140,10 +124,8 @@ approved modifications through a HOT online update when supported. Otherwise, it
 from a compatible checkpoint, which also provides a path for repairing and recovering a failed run. Confirming runtime
 activation establishes which recipe governs subsequent observations. RL-specific tools support these operations, while
 
-
                                                              2
                                                         AutoRL
-
 
 persistent memory and shared records retain the evidence behind earlier decisions. Perceptors continue observing
 the resulting training behavior and trigger further investigation when needed for the next loop. This division keeps
@@ -198,17 +180,12 @@ intervention history, and ak is the action taken after the Orchestrator’s revi
 specialized roles, evidence-based deliberation, and execution controls described below. The index k counts research
 decisions, while (r, s) identifies a training position by its run r and discrete step s.
 
-
-
-
                                                             3
                                                                                                         AutoRL
-
 
  Shared records & memory
        Role histories                                          Evidence & checks                                          Intervention records                                   Checkpoint lineage
        Observations & research context                         Signals, patches & CPU check receipts                      Changes & actual activation                            Parent checkpoints & resumed runs
-
 
                                 Read / write                                                                                                                            Read / write
 
@@ -224,11 +201,8 @@ decisions, while (r, s) identifies a training position by its run r and discrete
    & stability    & behavior    & failures & resources                                                                                                           Recovery plan
                                                                     Propose             Critique       Revise          Rank             Vote                     Can execution be confirmed and reversed?
 
-
                                                       Signal
                  Signals + frozen evidence                                        Evidence review                   CPU checks                                   Approve               Continue / request evidence
-
-
 
                                                                                           Continue observing / gather targeted evidence
 
@@ -241,11 +215,8 @@ decisions, while (r, s) identifies a training position by its run r and discrete
           Rollout                           Reward                        Policy update                   Evaluation /                         Publish supported controls              Save & stop; Authorized patch
           TRAIN trajectories                Training rewards              Optimize the policy             checkpoints                          Apply at step boundary                  Resume from compatible checkpoint
 
-
                                          Next training step                                                                                Apply / resume
                                                                                                                                                                        Confirm activation
-
-
 
 Figure 2: Framework of AutoRL. Four Perceptors monitor training and diagnose problems. Three specialized
 Proposers discuss candidates, review evidence, and perform CPU-only checks to guide revision and selection. The
@@ -281,10 +252,8 @@ distinguish collapse from ordinary convergence. Explicit rules cover clear trigg
 and a configured streak of evaluations without a new best score. Before issuing a signal, a Perceptor links the observed
 behavior to its run, step, measurement window, and source artifacts. A synchronous observation barrier gathers the
 
-
                                                                                                                 4
                                                              AutoRL
-
 
 relevant reports and freezes their signals and initial evidence into a common discussion batch. An ordinary observation
 cycle without a signal leaves training to continue.
@@ -345,10 +314,8 @@ to additional data sources, and the budget for subsequent stages. Actions on the
 Here, δk is a control update, code patch, or data modification, and bk is a compatible, complete checkpoint. NONE
 leaves the training configuration unchanged. HOT applies controls supported by the running backend at an allowed
 
-
                                                                 5
                                                          AutoRL
-
 
 training-step boundary. A Proposer selects this channel only when the complete modification fits the documented
 online-control interface and is permitted by the task configuration. The Orchestrator verifies that the running backend
@@ -410,10 +377,8 @@ agent baseline uses native Codex [OpenAI, 2026b] with all built-in tools and fea
 gpt-6.1-sol model as the Qwen AutoRL runs. Section 4.2 additionally evaluates GLM-5.2 as the supervisory
 backbone for Qwen3-4B.
 
-
                                                              6
                                                         AutoRL
-
 
 Training recipes. Both Qwen models start from a GRPO recipe [Shao et al., 2024] with a learning rate of 10−6 ,
 sampling eight responses per prompt and allowing up to 8,192 response tokens. LongCat reasoning uses the same
@@ -447,8 +412,6 @@ comparison between AutoRL and GRPO (Static Recipe).
                General Agent            50.00         43.33         26.67              25.00              16.06
                AutoRL               66.67(+20.00) 56.67(+11.67) 31.67(+11.67)       32.50(+6.50)       36.75(+9.75)
 
-
-
 Table 2: General-knowledge and coding results on Qwen3 models (%). The numbers in parentheses show the
 performance comparison between AutoRL and GRPO (Static Recipe).
                                                 General knowledge                             Coding
@@ -475,10 +438,8 @@ LiveCodeBench v6 Hard, respectively. It can be observed that improving the mathe
 outside the training domain in this experiment, suggesting that AutoRL achieves gains on a given task by improving the
 model’s generalization ability rather than by overfitting to the task.
 
-
                                                            7
                                                                                              AutoRL
-
 
 Performance across model scales. On Qwen3-1.7B, AutoRL reaches 30.00% on both AIME benchmarks, improving
 on static-recipe GRPO by 3.33% on AIME 2024 and 8.33% on AIME 2025. Beyond AIME improves from 11.00% to
@@ -504,7 +465,6 @@ while the comparison run keeps it unchanged. Both use the same evaluation protoc
 evaluation every two steps and 33 measurements per run. The AutoRL trajectory spans approximately 115.5 hours,
 allowing us to examine how automated diagnosis and repair affect learning as the initial defects become consequential.
 
-
                                                                                           Training time (h)
                             0               10                   30               40                   60          70              90   100       120
 
@@ -512,22 +472,15 @@ allowing us to examine how automated diagnosis and repair affect learning as the
                                 Choice options +         LaTeX parsing +                 Loss-side KL         Whitespace +
                        80       multipart answers        degree notation                 coefficient = 0.01   unit normalization
 
-
                                            Step 6 · Grader                Step 22 · KL
-
-
-
 
    Eval accuracy (%)
                        75               Reference splitting +         Loss-side KL                                                       73.16%
                                         multi-value matching          coefficient = 0.001
 
-
                        70
 
-
                        65
-
 
                        60
 
@@ -548,10 +501,8 @@ it at step 64. The above observation illustrates how an initially workable recip
 proceeds. It also demonstrates that by monitoring the training state and performing continuous diagnosis and revision
 before training collapse, AutoRL can sustain effective training and improve resource utilization.
 
-
                                                                                                   8
                                                                                          AutoRL
-
 
 Improving rewards and policy updates. To understand how AutoRL revises the recipe, we examine the six in-
 terventions summarized in the figure. Four address errors in the training grader. AutoRL fixes option mapping and
@@ -584,9 +535,6 @@ of interventions leading up to it.
                                                                                                                   Penalty: −0.02                          0.003 → 0.004
                            45                                                                                                                                                41.58%
 
-
-
-
       Eval accuracy (%)
                                                                                                                      Step 129
                                                                                        Step 101
@@ -603,7 +551,6 @@ of interventions leading up to it.
                                                                                                                                            Step 136                        Reward repair
                                                                                                                                          Target repair                       Certified
                            20                                                                                                           2 TRAIN refs                       choice binding
-
 
                            15
                                     AutoRL          GRPO (Static Recipe)        COLD resume
@@ -632,10 +579,8 @@ diagnosing the learning signal to adjusting exploration, with each decision info
 Connecting interventions to subsequent gains. Accuracy remains at 29.21% at step 130 and rises to 32.89% at step
 135, exceeding the plateau maximum for the first time. The entropy increase at step 129 is the last applied change
 
-
                                                                                                9
                                                                                             AutoRL
-
 
 before this rise, suggesting that stronger exploration may contribute alongside the earlier reward corrections. AutoRL
 continues refining the recipe afterward, repairing two training references at step 136 after resuming from checkpoint
@@ -672,18 +617,12 @@ interruptions.
                                Disable FP32 residual                            Lower LR + FP32 MoE                             65.13%
                     65
 
-
-
-
   Eval pass@1 (%)
                     60
-
 
                                                                                                                                                                Crash
                     55                                                                                                                                         Fix & Resume
                                                                                                                                                                Crash step
-
-
 
                     50
                                9→8      18 → 17 19 → 18 18 → 18 22 → 22 23 → 22 22 → 22          37 → 36        43 → 42                        65 → 65                  77 → 76
@@ -703,11 +642,8 @@ with agent-directed repairs and restarts together allowing the run to reach step
 above the starting model, following a peak gain of 12.84%. Checkpoint recovery and targeted repair preserve learning
 progress across repeated interruptions.
 
-
-
                                                                                                   10
                                                                                AutoRL
-
 
 Adapting the recipe for recovery. Repeated NaN failures and stalled jobs prompt AutoRL to revise the numerical
 settings before resuming from saved checkpoints. Specifically, it tightens log-ratio clipping from [−13, 5] to [−5, 3]
@@ -746,9 +682,6 @@ Proposer candidates for AutoRL and design proposals from the general agent’s r
                                                                                                                                                                  41.58%
        33%          33%               27%
 
-
-
-
                                                                                                                       Eval accuracy (%)
                                                                                                  122 repeated
                                                                                                                                           40
@@ -782,10 +715,8 @@ of continuing to investigate the training recipe as the run evolves. It demonstr
 RL-specific tools improve the quality of training-state perception and proposal generation, leading to better performance
 under the same resource budget.
 
-
                                                                                      11
                                                                                                   AutoRL
-
 
 Broader investigation with a lower reversion rate. As shown in Figure 6(a), AutoRL generates 131 initial candidates
 across eight categories, compared with 21 general agent design proposals across five categories. The general agent
@@ -809,9 +740,6 @@ the complete supervision framework.
                                                                                   300
                                                                                              General Agent (GPT-6.1)     273                            32.11
 
-
-
-
                                                         Distinct training steps
 General Agent                 0/8               0%                                           AutoRL (GLM-5.2)                  General Agent
      GPT-6.1                                                                                 AutoRL (GPT-6.1)                       GPT-6.1
@@ -831,7 +759,6 @@ General Agent                 0/8               0%                              
 
 Figure 7: AutoRL with different LLM backbones. (a) Online intervention shares over complete runs. (b) Distinct
 training steps reached. (c) Best accuracy (diamonds) and the mean of the last five evaluations (circles).
-
 
 To investigate the impact of using different LLMs as agent backends on the performance of AutoRL, we compare
 gpt-6.1-sol (GPT-6.1) and glm-5.2 (GLM-5.2) as AutoRL’s supervising LLM on the same Qwen3-4B task, retaining
@@ -856,11 +783,8 @@ indices and GLM AutoRL reaches 193, compared with 151 for the general agent as s
 therefore spends 42 fewer steps revisiting earlier indices. Despite its narrower research coverage, it preserves more
 progress and achieves higher peak and late-run accuracy than the general agent. These results illustrate complementary
 
-
-
                                                                                                         12
                                                          AutoRL
-
 
 contributions from the LLM and the framework. The LLM determines the research ideas available to the system, while
 coordinated monitoring and execution help turn those ideas into useful training adjustments.
@@ -917,10 +841,8 @@ et al., 2026, Chen et al., 2026b], extending to sustained multi-agent research w
 experiments from fixed starting points [Zhou et al., 2026, Shi et al., 2026]. These approaches differ in their intervention
 scope, experiment organization, and reuse of experience. Particularly relevant are systems that incorporate feedback
 
-
                                                             13
                                                         AutoRL
-
 
 during training. LLMZero composes RL stages through checkpoint tree search and stops candidates using intermediate
 feedback. AgentJet separates mutable agent logic from persistent training servers, allowing clients to be replaced during
@@ -978,11 +900,8 @@ GLM-5.2 support improvements, and a coding-agent run continues for 14.7 days thr
 effective at tuning, repair, and local reward refinement within an existing recipe. Developing fundamentally different
 learning methods remains the harder research problem.
 
-
-
                                                           14
                                                     AutoRL
-
 
 References
 Mingguang Chen, Licheng Wang, and Bo Qu. Recursive Self-Improvement in AI: From Bounded Self-Refinement to
@@ -1038,10 +957,8 @@ Qingxu Fu, Boyin Liu, Shuchang Tao, Zhaoyang Liu, Cheng Chen, Xuanfa Jin, Rong Z
 An Yang, Anfeng Li, Baosong Yang, et al. Qwen3 technical report. arXiv preprint arXiv:2505.09388, 2025a. URL
   https://arxiv.org/abs/2505.09388.
 
-
                                                       15
                                                     AutoRL
-
 
 Hong Liu, Jiaqi Zhang, Chao Wang, et al. Scaling embeddings outperforms scaling experts in language models. arXiv
    preprint arXiv:2601.21204, 2026. URL https://arxiv.org/abs/2601.21204v2.
@@ -1097,10 +1014,8 @@ Yutaro Yamada, Robert Tjarko Lange, Cong Lu, Shengran Hu, Chris Lu, Jakob Foerst
    The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search. arXiv preprint
    arXiv:2504.08066, 2025. URL https://arxiv.org/abs/2504.08066v1.
 
-
                                                        16
                                                       AutoRL
-
 
 Xingbo Yao, Xiaoman Wang, Zhengwu Lei, Tinghui Luo, YiLin Zhang, Yuefeng Wu, Yijie Xu, Tianfu Wang,
    Qingyuan Zhan, Ye Guo, Daoxin Zhang, Zhe Xu, Jian Liu, and Hui Xiong. ImproveAnyTask: An Autonomous
@@ -1156,10 +1071,8 @@ William S. Zwicker. Introduction to the theory of voting. In Handbook of Computa
    putational-social-choice/introduction-to-the-theory-of-voting/7C7A70249A972A4AC56E8938
    AD27464E.
 
-
                                                          17
                                                            AutoRL
-
 
 A     Appendix
 A.1   Task Configurations and Reproducibility
@@ -1218,10 +1131,8 @@ evaluation generation. The fully asynchronous coding-agent recipe initially allo
 64 for optimization, 128 for training generation, and 32 for evaluation generation. GPU totals count colocated roles
 once. The Qwen static-recipe runs evaluate every 10 steps, while the Qwen3-4B AutoRL trajectory evaluates every 5
 
-
                                                                 18
                                                              AutoRL
-
 
 steps. LongCat reasoning evaluates and checkpoints every 2 steps; coding-agent training evaluates every 5 steps and
 checkpoints every step. Save-and-stop operations additionally produce checkpoints at intervention boundaries.
@@ -1278,12 +1189,8 @@ reward or data changes. The evaluation inputs, scoring code, and sampling protoc
 The additional Qwen post-training benchmarks are run on the selected checkpoints through a separate evaluation
 pipeline.
 
-
-
-
                                                                 19
                                                         AutoRL
-
 
 A.3   Deliberation and Low-Cost Validation
 From independent proposals to a recommendation. A discussion has at most five rounds. The Proposers first
@@ -1341,10 +1248,8 @@ learning-rate and precision changes.
 The synchronous trainer loads controls at a training-step boundary, applies trainer settings, and activates training-grader
 changes on the rollout path. It records the effective step and source revision, retaining the previous state if activation
 
-
                                                             20
                                                         AutoRL
-
 
 fails. The fully asynchronous backend applies trainer-local controls before dispatching a policy update. We timestamp
 an applied intervention using this activation record.
@@ -1403,11 +1308,8 @@ markers refer to raw scores. Figure 5 connects 15 evaluations after removing dup
 time axes interpolate observed step/time anchors and round labels to the nearest 10 hours. Figure 1 uses smoothed
 reasoning trajectories with illustrative intervention markers.
 
-
                                                            21
                                                         AutoRL
-
-
 
 Table 8: Initial proposal categories over the recorded research histories. Categories describe the target mechanism;
 counts include proposed changes that were not executed.
@@ -1465,11 +1367,8 @@ clipping from [−13, 5] to [−5, 3] and setting the ratio spike limit to 5. F6
 change causes F7’s dtype mismatch and is withdrawn, retaining the other controls before resuming checkpoint 22. F9
 recovers from checkpoint 42.
 
-
                                                            22
                                                        AutoRL
-
-
 
 Table 11: Failure and recovery log for LongCat coding-agent training. Times are UTC+8 in 2026. The arrow gives
 completed step → restored checkpoint. Latency ends at the resumption shown in the figure.
@@ -1486,15 +1385,10 @@ F9 10-02 18:37 NaN            43 → 42         46.4 Checkpoint restart
 F10 10-06 14:42 Communication 65 → 65         38.1 Checkpoint restart
 F11 10-08 02:55 Communication 77 → 76         37.1 Checkpoint restart
 
-
 Data adaptation during continued training. The coding-agent task pool changes from an initial pool of 700+ tasks
 to 656 in epoch 2 and 453 in epoch 3. Epoch 4 restores 58 previously removed tasks and removes 55 others, producing
 456 tasks. Selection therefore revisits the full pool rather than only pruning the preceding subset. The final executed
 selection contains 271 tasks. These changes adjust the composition of the supplied data without introducing a new
 training objective.
 
-
-
-
                                                           23
-

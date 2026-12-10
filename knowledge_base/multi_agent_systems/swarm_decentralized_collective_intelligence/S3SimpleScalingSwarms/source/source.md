@@ -10,15 +10,9 @@ Research-Target: s3: simple scaling of swarms via cooperative multi-agent RL, UW
                             Kunal Jha1,† , Gonçalo Faria1,2,† , Shuyue Stella Li1,† , Scott Geng1,† , Faeze Brahman2 , Noah A. Smith1,2 , Yulia Tsvetkov1 ,
                             Max Kleiman-Weiner1,‡ & Natasha Jaques1,‡
 
-
-
-
                            Groups can achieve more than individuals in the same amount of time, but only if their members coordinate: they
                            must decide who works on what and what to share. However, this organization in multi-agent systems today usually
                            comes from arbitrary, static harnesses designed a priori without adapting to agent behaviors or task specifications.
-
-
-
 
 arXiv:2611.08615v1 [cs.MA] 5 Nov 2026
                            We ask whether agents can instead learn to organize themselves. We introduce s3 , the first multi-agent reinforcement
@@ -32,16 +26,10 @@ arXiv:2611.08615v1 [cs.MA] 5 Nov 2026
                            percentage points. Rather than being designed in advance, s3 enables organization to emerge from a shared goal.
                            This opens the door to capable systems built from many models that learn to work together.
 
-
-
-
                             Figure 1. Left: prior multi-agent systems organize agents with static harnesses designed in advance, such as a controller that assigns tasks or a leader that
                             directs a shared forum. Right: s3 is the first multi-agent reinforcement learning method in which agents decide for themselves how long to work alone and
                             when to share findings or read teammates’ messages, with no predefined organization or roles. Agents are trained with a shared team reward, and their
                             organization emerges from training.
-
-
-
 
                             1 Introduction                                                                                            allel subagents to cut latency5 , and agents that share findings at
                             Intelligence has always been a collective achievement: human brains                                       test time discover solutions that independent attempts miss6 . Many
@@ -133,7 +121,6 @@ to outperform best-of-N . Our contributions and findings are:              is wa
 2. Careful benchmarking of learned collaboration: by comparing
                                                                            resources, their teammates wait, and an agent may finish most of its
 
-
 2 | s3 : Simple Scaling of Swarms
 Table 1. Controls and baselines. Swarm controls are ablations of s3 ; individual-reward swarms still communicate and learn together, whereas solo agents train
 independently. SFT denotes supervised fine-tuning. The SFT ablation applies to decentralized exploration; information aggregation starts from the base model.
@@ -149,8 +136,6 @@ s3 : online SFT          Train on successful communicating teams sampled from th
 SFT only / initial       Fine-tuned checkpoint or base model, without RL
 s3 − SFT                 Team reward and messaging, trained from the base model
 Solo RL (no SFT)         Single-agent RL from the base model, evaluated as best-of-N
-
-
 
                                   Information aggregation                       3.2 Team reward
                                                                                 Let S ∈ {0, 1} be binary team success, which is 1 if at least one agent
@@ -283,9 +268,6 @@ integer from 1 to 99, written in English (e.g. “forty-two”). The swarm    Ta
 4 | s3 : Simple Scaling of Swarms
                                                  Delivery concentration            Weighted reciprocity                  Message calls / team
 
-
-
-
                Decentralized Information
                                                                             1.0
                                            0.4
@@ -293,9 +275,6 @@ integer from 1 to 99, written in English (e.g. “forty-two”). The swarm    Ta
                                            0.2
 
                                            0.0                              0.0                                      0
-
-
-
 
                 exploration aggregation
                                                                             1.0
@@ -306,7 +285,6 @@ integer from 1 to 99, written in English (e.g. “forty-two”). The swarm    Ta
 
                                            0.0                              0.0                                      0
 
-
                                                                           s 3 (Ours)                   s 3: online SFT
                                                                           s 3: individual reward       s 3 − SFT
 
@@ -315,7 +293,6 @@ conditions with messaging enabled are shown; learner names follow Table 1. The f
 much communication flows in both directions; the third counts message calls per team. Broadcasts count once as calls and once per recipient as deliveries.
 Bars show mean ± SE across six seeds. The main text reports the message-structure and room-overlap comparisons; Appendix Table 9 summarizes selected
 tests.
-
 
                                                    Decentralized exploration              seven percentage points (corrected p < 0.05, dz = 1.71). This gain
                                                                                           comes without a statistically detectable decrease in token efficiency
@@ -375,17 +352,13 @@ six nearly match eight. At six agents, s3 exceeds best-of-six by about
                  aggregation
                                                                                            20
 
-
                                    0                                                         0
-
-
 
                  Decentralized
                                  100                                                         6
 
                                                                                              4
                                   50
-
 
                   exploration
                                                                                              2
@@ -402,7 +375,6 @@ Figure 5. Held-out evaluation across swarm sizes: information aggregation above,
 the right. Higher is better. Swarms train with four agents (dashed line); solo learners train with one. Other population sizes test generalization without retraining.
 Token efficiency is solve rate divided by the mean fraction of the population token allowance used, failures included. Points and error bars show mean ± SE
 across six seeds. Names follow Table 1.
-
 
 6 How organization emerges in decentralized                                         all start down the same branch, they find the exit quickly only when
   swarms                                                                            it lies down that branch. To test this, we sort the held-out search
@@ -453,31 +425,21 @@ swarms still do well there.                                                     
 exploration, every agent sees a room’s doors listed in the same order,
 so agents with similar habits tend to take the same first door. If they
 
-
 6 | s3 : Simple Scaling of Swarms
              (a) Aggregation: s3 Swarm Structure                                  (b) Aggregation: Read First                       (c) Exploration: Success by Exit Door
                    100%                                                         70%       s3 (Ours)                                            100%
 
                                                                                 60%       s3: individual reward
 
-
-
                                                               Agents Reading
-
 
                                                                                                                              Problems Solved
                    80%                                                                                                                         80%
                                                                                           s3: online SFT
                                                                                 50%
 
-
-
-
       Swarms, s3
                    60%                                                          40%                                                            60%
-
-
-
 
                                                             Before First Send
                    40%                                                          30%                                                            40%
@@ -492,14 +454,12 @@ so agents with similar habits tend to take the same first door. If they
      An Agent Never Messages                      Repeated Broadcasts                                                             s3 (Ours)                        s3   − communication
      Conversation (Direct Messages)               One Broadcast Each                                                              s3: individual reward            Solo (SFT+RL), best of 4
 
-
 Figure 6. How coordination changes during training. (a) Information aggregation: swarms progress from incomplete information sharing, through repeated
 broadcasts, toward one broadcast per agent. Categories distinguish incomplete participation (at least one agent never sends) from swarms where everyone
 sends: with direct messages, with broadcasts only but some repeated, or with one broadcast per agent. (b) Agents that read incoming messages before
 sharing their own information. (c) Decentralized exploration: success according to which branch at the first junction contains the exit. Communication-disabled
 agents favor the first-listed branch; communicating swarms succeed more consistently across exit locations. Bands and bars show mean ± SE across groups
 of attempts on the same problem in ten-update bins (a, b) or across search trees (c).
-
 
 References                                                                                                with repeated sampling (2024). URL https://arxiv.org/abs/2407.21787.
  1. Humphrey, N. K. The social function of intellect. Machiavellian intelligence:                         arXiv:2407.21787.
@@ -556,7 +516,6 @@ References                                                                      
     1038/s41586-025-09422-z.                                                                          37. Wan, Z. et al. Rema: Learning to meta-think for llms with multi-agent
 19. Brown, B. et al. Large language monkeys: Scaling inference compute                                    reinforcement learning (2025). URL https://arxiv.org/abs/2503.09501.
                                                                                                           arXiv:2503.09501.
-
 
                                                                                                                                                             s3 : Simple Scaling of Swarms | 7
 38. Bernstein, D. S., Zilberstein, S. & Immerman, N. The complexity of de-                 agent coordination (2025). URL https://arxiv.org/abs/2504.12714.
@@ -634,8 +593,6 @@ References                                                                      
     org/abs/2110.08176. arXiv:2110.08176.
 64. Jha, K. et al. Cross-environment cooperation enables zero-shot multi-
 
-
-
 8 | s3 : Simple Scaling of Swarms
 Appendix contents
 
@@ -696,7 +653,6 @@ It sees the same problems and the same number of agent trajectories per update a
 is a single agent rewarded for its own success, grouped with the other 31 attempts at the same problem. At evaluation
 we run N copies independently with the same per-agent allowance as the team, and count a success if any copy
 reaches the exit. The no-communication control keeps the team reward but removes messaging, which separates the
-
 
                                                                                              s3 : Simple Scaling of Swarms | 9
 value of talking from the value of the team objective. The information aggregation control performs online supervised
@@ -840,7 +796,6 @@ Require: policy πθ ; problems D; team size N ; attempts per problem G; problem
 13:     Update θ; send weights to the inference server; rollouts may lag by up to four updates
 14: end for
 
-
 Equation 1. In information aggregation, si is whether agent i’s own final list is correct. In decentralized exploration, it
 is whether agent i reached the exit itself; because the episode ends when anyone exits, at most one agent per team is
 rewarded. Advantages are normalized over all GN = 32 agents attempting the problem. Collection, team batching,
@@ -911,8 +866,6 @@ Table 2. Tools available to each agent. Descriptions are shown to the model as t
                                               there. Your position is private: moving never moves a teammate.”
  look() (decentralized exploration)           “Describe your current room again without moving.”
 
-
-
 Generation and notifications. Each agent generates until it emits a complete tool call, ends its response, or spends its
 allowance. Generation is requested from the inference server in pieces of at most 1,024 tokens, and an agent’s response
 may continue across pieces up to its remaining allowance. The response length is not otherwise limited. Messages
@@ -949,8 +902,6 @@ when communication is off. Names, teammate lists, numbers, and room names below 
      answer is correct; there is no message-count reward. Successful rewards are reduced by at most 0.25, in proportion to the tokens
      all agents generated divided by the team’s total generation allowance. Failures pay no token cost, and a correct answer always
      earns more than a failure.”
-
-
 
                                                                                                               s3 : Simple Scaling of Swarms | 13
 The last two sentences appear only when the token cost is on, as in all runs reported here; without it, the sentence
@@ -1039,8 +990,6 @@ Table 3. Exploration task settings. All search trees have branching b = 3, corri
                         Moves for a full depth-first search                           240                    780
                         Training / development / evaluation search trees         1,024 / 32 / 32        1,024 / 32 / 32
 
-
-
    Splits. Training, development, and held-out evaluation sets are generated from different seeds and fixed before any
 training. Development sets are used to monitor training. The prespecified checkpoint and final evaluations use the
 fixed evaluation sets; evaluation outcomes are not used to choose settings.
@@ -1073,9 +1022,6 @@ Precision                                BF16 inference, FP32 optimizer and grad
 Checkpoints                              every update; retain evaluation checkpoints          same
 GPUs per run                             2 trainer + 2 inference                              2 trainer + 6 inference
 
-
-
-
 Table 5. What each learner sees per update in decentralized exploration. Allowances are per agent.
 
                        Learner                  Problems           Episodes        Trajectories    Adv. group      Loss unit
@@ -1084,8 +1030,6 @@ Table 5. What each learner sees per update in decentralized exploration. Allowan
                        s3 − communication          16        128 teams of 4            512          8 teams         team
                        s3 : individual reward      16        128 teams of 4            512         32 agents        team
                        Solo learner                16       512 single agents          512         32 agents        agent
-
-
 
 Asynchronous training. Rollouts and training run at the same time. The inference server keeps generating new
 episodes while the trainer updates, and new weights are loaded as they become available. For decentralized exploration
@@ -1109,7 +1053,6 @@ the maximum accepted policy lag is four updates; stale rollouts are discarded. T
 Figure 7. Information aggregation training: reward, solve rate, and token efficiency. Dashed curves show individual updates; solid curves show
 trailing five-update means. Higher is better. Names follow Table 1.
 
-
                                          Decentralized exploration · With SFT
                               Reward ↑                                      Success (%) ↑                              Token efficiency ↑
 
@@ -1119,8 +1062,6 @@ trailing five-update means. Higher is better. Names follow Table 1.
 policies
            0.25
                                                               60                                               1
-
-
 
            0.40                                               45                                           0.6
 
@@ -1140,7 +1081,6 @@ Figure 8. Decentralized exploration training with SFT. Swarm learners appear abo
 token efficiency; higher is better. Each panel uses its own vertical range to show learning within the condition. Success is per swarm for swarm
 learners and per single-agent episode for solo learners. Dashed curves show individual updates; solid curves show trailing five-update means.
 
-
 784 solo episodes are queue bounds, not batch sizes: each team update uses 128 teams and each matched solo update
 uses 512 single-agent episodes. Generation uses chunks of up to 1,024 tokens, with message notifications delivered as
 tool results. Decentralized exploration training uses two H200 GPUs for training and six for inference. The social and
@@ -1153,9 +1093,6 @@ separates direct messages from broadcasts. In information aggregation, s3 initia
 falls to 4.19 broadcasts and 0.03 direct messages per team over updates 181–200, close to one broadcast per agent.
 A broadcast counts as one message call, irrespective of the number of recipients; solo and communication-disabled
 learners send no messages.
-
-
-
 
 16 | s3 : Simple Scaling of Swarms
                                     Decentralized exploration · Without SFT
@@ -1191,7 +1128,6 @@ and token efficiency; higher is better. Each panel uses its own vertical range t
 swarm learners and per single-agent episode for solo learners. Dashed curves show individual updates; solid curves show trailing five-update
 means.
 
-
                                                            Reward                         Success (%)                         Efficiency
 Learner                                                  Start             End         Start       End ∆ (pp)                Start            End
 
@@ -1212,16 +1148,10 @@ mean ± SE over four consecutive five-update block means within each window; the
 the change in success rate in percentage points. Higher is better for all three metrics. Reward uses each condition’s reward signal; efficiency is
 solve rate divided by the mean fraction of the token allowance consumed.
 
-
-
-
 J RL gains and the main comparisons
 Table 7 isolates the change produced by training from each learner’s actual starting policy. The starting checkpoint is
 the corresponding SFT policy or base model, evaluated on the same held-out evaluation problems as the final policy.
 Each value averages 32 problems within seed and then reports mean ± SE across six seeds.
-
-
-
 
                                                                                                                  s3 : Simple Scaling of Swarms | 17
                                   Direct messages                                                         Broadcasts
@@ -1229,7 +1159,6 @@ Each value averages 32 problems within seed and then reports mean ± SE across s
 Information
                                                                                7.5
                7.5
-
 
 aggregation
                5.0                                                             5.0        1 per agent
@@ -1239,7 +1168,6 @@ Calls / team
                2.5
 
                0.0                                                             0.0
-
 
  Decentralized   40                                                             40
 
@@ -1260,7 +1188,6 @@ Figure 10. Training communication in information aggregation (top) and decentral
 approaches this symmetric protocol as direct messages disappear. Light dashed curves show individual updates; solid curves show trailing
 five-update averages. Learner names follow Table 1.
 
-
 Table 7. Starting versus final policy at N = 4, evaluated on the same 32 held-out evaluation problems and six seeds. Means ± SE across seed
 means; gain uses paired seed differences. Starting policies are the corresponding SFT checkpoints or initial base models.
 
@@ -1277,7 +1204,6 @@ Exploration: Solo RL (no SFT)                                                   
 Aggregation: s3 (Ours)                                                                              1.6 ± 1.1           93.2 ± 2.0 91.7 ± 1.9
 Aggregation: s3 : individual reward                                                                 1.6 ± 1.1           12.5 ± 1.8 10.9 ± 2.4
 Aggregation: s3 : online SFT                                                                        1.6 ± 1.1           34.9 ± 3.2 33.3 ± 2.8
-
 
   Figure 13 and Table 8 show where the social team improves on matched solo-trained best-of-N . The team fine-tuned
 on demonstrations is paired with the solo learner fine-tuned on matched demonstrations, and the team trained
@@ -1306,13 +1232,9 @@ s3 − SFT                                                                      
 s3 − SFT                                                                                                12           −3.1 ± 1.6    −0.05 ± 0.02
 s3 − SFT                                                                                                16           −3.1 ± 1.6    −0.05 ± 0.02
 
-
-
-
 18 | s3 : Simple Scaling of Swarms
                           Success (%) ↑                            Token efficiency ↑                                 Tokens (k) ↓
                 100
-
 
 Information
                                                          40
@@ -1328,13 +1250,11 @@ aggregation
                       1   4    8     12      16                1     4        8       12      16                1     4       8       12       16
                 100                                        6
 
-
 Decentralized
                                                                                                          100
                  75
                                                            4                                              75
                  50
-
 
  exploration
                                                                                                           50
@@ -1358,7 +1278,6 @@ show success, token efficiency, and total generated tokens per episode, failures
 fraction of the population’s token allowance used. Higher success and efficiency are better; lower token use is cheaper. Points and bars show
 mean ± SE across six evaluation seeds. Learner names follow Table 1; Appendix Table 7 compares starting and final policies.
 
-
 J.1 Tests for the main comparisons
 Tests are two-sided paired t tests on six evaluation seed means, with five degrees of freedom. Cohen’s dz standardizes
 the paired difference. Bonferroni families separate training-size comparisons, scaling comparisons, ablations, and
@@ -1370,17 +1289,11 @@ contrasts. Table 9 focuses on the main comparisons. Its before/after columns ind
 after correction, with the family size in parentheses. All contrasts in a family count toward its correction, including
 those omitted from the table.
 
-
-
-
                                                                                                                s3 : Simple Scaling of Swarms | 19
                                     Decentralized exploration · Held-out evaluation at N=4
 
                                            With SFT                                                                         Without SFT
                 100                                                                             20
-
-
-
 
 Success (%) ↑                                                                   Success (%) ↑
                     80
@@ -1400,16 +1313,12 @@ Figure 12. Decentralized exploration before and after RL, with SFT (left) and wi
 final policies. Both panels evaluate four-agent swarms or solo-trained best-of-four on held-out problems. The panels use different success
 scales to show changes from each starting point. Error bars show SE across six seeds.
 
-
-
                               Success gain (pp) ↑                                                              Token-efficiency gain ↑
 
        10
                                                                                      0.0
 
-
                 0                                                               −0.5
-
 
                                                                                 −1.0
  −10
@@ -1421,7 +1330,6 @@ scales to show changes from each starting point. Error bars show SE across six s
 Figure 13. Paired decentralized exploration success gains (left, percentage points) and token-efficiency gains (right) over solo-trained
 best-of-N . s3 is compared with Solo (SFT+RL), and s3 − SFT with Solo RL (no SFT). Positive values favor the team. Points and bars are means
 ± SE of six paired seed differences. Table 8 gives these main comparisons.
-
 
 Table 9. Main comparisons (expl.: decentralized exploration; agg.: information aggregation; train: training-size comparison; scale:
 larger-population comparison; abl.: ablation; comm.: communication analysis) using two-sided paired t tests on six seed means. Before and after
@@ -1451,9 +1359,6 @@ Scale / agg.             s3 vs. s3 : individual reward                          
 Scale / agg.             s3 vs. s3 : online SFT                                                       8   Success          52.60 ± 3.37      6.38     Yes    Yes (2)
 Scale / agg.             s3 vs. s3 : individual reward                                               12   Success          17.71 ± 2.23      3.24     Yes    Yes (2)
 Scale / agg.             s3 vs. s3 : online SFT                                                      12   Success          17.71 ± 2.23      3.24     Yes    Yes (2)
-
-
-
 
 20 | s3 : Simple Scaling of Swarms
 K Analysis of training trajectories
@@ -1510,14 +1415,11 @@ points, SE clustered by group). The last column gives each structure’s share o
                                    Repeated broadcasts          +24.7 ± 2.0        +4.4 ± 0.7    26%
                                    One broadcast each           +30.0 ± 3.2        +6.9 ± 0.7    48%
 
-
-
   Structure and success. Figure 16 shows the structure shares for all learners and Table 10 their within-group success.
 Individual reward and online SFT keep the starting mix. In the few teams where they produce a broadcast structure, it
 also succeeds more often: repeated-broadcast teams under individual reward succeed 74 ± 11 points more often than
 conversational teams in the same group over updates 101–200, and one-broadcast teams under online SFT 58 ± 5
 points more often.
-
 
                                                                                                          s3 : Simple Scaling of Swarms | 21
 Table 11. Message content (share of messages) and failure causes (share of failed teams, first matching cause). “Own number stated as
@@ -1540,7 +1442,6 @@ A number withheld: misstated or garbled                                    8%   
 Sent but never read                                                       10%               0.3%              1.4%               8%
 Had all numbers, answer contains a wrong number                            6%               71%                6%               22%
 Had all numbers, number dropped or duplicated, or list unsorted            3%               12%               1.5%              4.5%
-
 
   Language. Under s3 , messages lengthen from 56 to 74 characters during the repeated-broadcast phase, when
 they carry a number and a request (“My private number is X. Please share your own assignment.”), and shrink to
@@ -1583,7 +1484,6 @@ which doors are listed. Figure 20 relates success to that order. Without communi
 across quintiles of the moves a lone depth-first agent needs (median 70 to 710 moves), and the gain from messages
 rises from −6 to +34 points. The per-search tree gain correlates 0.67 with the exit’s door position at the first fork,
 −0.05 and 0.05 at the second and third forks, and 0.63 with the depth-first cost; gains measured on updates 101–150
-
 
 22 | s3 : Simple Scaling of Swarms
 and 151–200 correlate 0.46 across search trees. Communicating teams and solo-trained best-of-four stay within 4 and
@@ -1643,7 +1543,6 @@ rendered in the Qwen3 chat format with thinking on, and only the agent’s own a
 supervised. The solo data use the same 512 search trees and the same random seeds, with four independent explorers
 per search tree.
 
-
                                                                                                      s3 : Simple Scaling of Swarms | 23
   Fine-tuning. Each fine-tuning stage runs for 50 updates, each on 8 sequences of up to 32,768 tokens packed from
 these histories, with AdamW, learning rate 10−5 , and no weight decay. The goal is valid tool use and exploration while
@@ -1677,59 +1576,36 @@ rooms the team visited. It is 0 when no two agents visit the same room and appro
 same path. It includes corridors that several agents must share to reach different branches, so it is not a pure measure
 of wasted effort.
 
-
-
-
 24 | s3 : Simple Scaling of Swarms
     Updates 1-20: 5.4 msgs/team                          Updates 91-110: 9.0 msgs/team        Updates 181-200: 4.2 msgs/team
-
 
                                  #1          #2                   #1           #2                         #1              #2
                              Silent 0%   Silent 1%            Silent 0%    Silent 0%                  Silent 0%       Silent 0%
 
-
-
-
      s3 (Ours)
-
 
                              #4              #3                   #4           #3                         #4              #3
                          Silent 55%      Silent 13%           Silent 34%   Silent 3%                  Silent 1%       Silent 0%
 
-
     Updates 1-20: 5.5 msgs/team                          Updates 91-110: 9.4 msgs/team        Updates 181-200: 6.4 msgs/team
 
-
                                  #1          #2                   #1           #2                         #1              #2
-
-
-
 
      s3: individual reward
                              Silent 0%   Silent 1%            Silent 0%    Silent 1%                  Silent 0%       Silent 5%
 
-
-
-
                              #4              #3                   #4           #3                        #4               #3
                          Silent 54%      Silent 13%           Silent 60%   Silent 15%                Silent 85%       Silent 39%
 
-
     Updates 1-20: 5.5 msgs/team                          Updates 91-110: 7.0 msgs/team        Updates 181-200: 8.6 msgs/team
-
 
                                  #1          #2                   #1           #2                         #1              #2
                              Silent 0%   Silent 1%            Silent 0%    Silent 0%                  Silent 0%       Silent 0%
-
-
-
 
      s3: online SFT
 
                              #4              #3                   #4           #3                        #4               #3
                          Silent 56%      Silent 13%           Silent 43%   Silent 7%                 Silent 41%       Silent 5%
-
-
 
                                           Direct Messages (Width = Mean per Team)          Broadcasts Sent (Area)
 
@@ -1738,70 +1614,41 @@ ranked by the number of messages they send (#1 sends most). Arrow width is the m
 another; node area is the mean number of broadcasts sent, and node colour marks the learner. “Silent” is the share of teams in which that agent
 sends nothing.
 
-
-
-
                                                                                                             s3 : Simple Scaling of Swarms | 25
                                           100%                                                              100%                                                                                 100%
-
-
-
 
                                                                                                                                                                                         Direct Replies
 
                       Teammate Numbers
                                                                                                                                                                                                                                                                             Send Inequality
 
-
-
-
 Messages Sent on the
                                                                                          Messages That
                                            80%                                                              80%                                                                                       80%                                                                                          0.4
 
-
                                            60%                                                              60%                                                                                       60%                                                                                          0.3
-
-
-
 
                                                                                         Are Broadcasts
                                                                                                                                                                                                                                                                           (Gini Over Agents)
                                            40%                                                              40%                                                                                       40%                                                                                          0.2
 
-
-
-
                                                                                                                                                                      Send-to-read
                                            20%                                                              20%                                                                                       20%                                                                                          0.1
-
-
-
 
                                                                                                                                                                                      (DM Answered by DM)
                                                0%                                                            0%                                                                                            0%
                                           100%                                                              100%
 
-
-
-
  Sender's First Turn Delivered and Read
                                                                                          Agents That Read
-
 
                                                                                                                                                                                                                                                                                        Turns per Agent
                                                                                                                                                                                                                                                                                                          10
                                            80%                                                              80%                                                                                            60
 
-
-
-
                                                                                                                                                                  Latency (s, Median)
                                            60%                                                              60%                                                                                                                                                                                          8
                                                                                                                                                                                                            40
-
-
-
 
                                                                                         Before First Send
                                            40%                                                              40%                                                                                                                                                                                          6
@@ -1815,33 +1662,22 @@ Messages Sent on the
 
                                                                                                             s3 (Ours)                              s3: individual reward                                                        s3: online SFT
 
-
 Figure 15. Information aggregation communication over training. Top: share of teammate numbers that were both sent and read; share of
 messages that are broadcasts; share of direct-message pairs answered by a direct message in the other direction; inequality of messages sent
 across agents. Bottom: share of messages sent on the sender’s first turn; share of agents that read their inbox before their first send; median time
 from send to read; turns per agent. Mean ± SE across GRPO groups.
 
-
-
-
                                                                         s3 (Ours)                                                                    s3: individual reward                                                                                                             s3: online SFT
                          100%
 
-
                                80%
-
-
-
 
 Share of Teams
                                60%
 
-
                                40%
 
-
                                20%
-
 
                                           0%
                                                 0            50            100                   150                           200 0                  50                  100                                       150              200 0                                 50                                     100          150          200
@@ -1850,18 +1686,11 @@ Share of Teams
                                                                                 An Agent Never Messages                                                      Repeated Broadcasts                                                                             One Broadcast Each
                                                                                 Conversation (Direct Messages)
 
-
 Figure 16. Share of information aggregation teams in each communication structure over training, for each learner. Mean ± SE across GRPO
 groups.
 
-
-
-
                                                                                                                                      100%                                                                                                                    100%
                          75
-
-
-
 
 Characters per Message
                                                                                                                 Messages on the 5                                                                                                    Messages That Are the
@@ -1870,9 +1699,6 @@ Characters per Message
                          65
 
                          60                                                                                                          60%                                                                                                                      60%
-
-
-
 
                                                                                                                Commonest Templates                                                                                                       Sender's First
                          55
@@ -1888,19 +1714,12 @@ Characters per Message
 
                                                                                                              s3 (Ours)                             s3: individual reward                                                       s3: online SFT
 
-
 Figure 17. Information aggregation message language over training: characters per message; share of messages matching the five most common
 templates of that learner and 10-update bin (numbers and names replaced by placeholders); share of messages that are their sender’s first.
 Mean ± SE across GRPO groups.
 
-
-
-
 26 | s3 : Simple Scaling of Swarms
                                   60
-
-
-
 
   Success vs. Same-group
                                   40
@@ -1908,9 +1727,6 @@ Mean ± SE across GRPO groups.
                                   20
 
                                       0
-
-
-
 
      Average (Points)
                                  −20
@@ -1924,15 +1740,11 @@ Mean ± SE across GRPO groups.
 
                                                                                  s3 (Ours)            s3: individual reward              s3: online SFT
 
-
 Figure 18. Information aggregation success by team feature, updates 101–200. The y-axis is a team’s success minus the mean success of its
 GRPO group (same problem and policy version), in percentage points. Teams are binned by each feature, with points at each bin’s median; bins
 with fewer than 100 teams are omitted. Mean ± SE across teams. Delivering and reading every teammate’s number goes with success under
 every learner; reading before sending, asking for numbers without giving one’s own, and wrong or garbled numbers go with failure. The text gives
 per-SD slopes for further features.
-
-
-
 
                                                                                                                                                                     s3: individual reward, Update 195
 
@@ -1960,35 +1772,22 @@ per-SD slopes for further features.
                                                                      Cut Off by a Teammate's Message                     Agents That Never Message: All Turns
                                                                      Ended Without a Tool Call
 
-
 Figure 19. Information aggregation reasoning at update 195. Left: how each agent’s first turn ended, for agents that message and agents that
 never message (groups with at least 20 agents). Right: share of turns whose thought matches each theme under individual reward, for agents
 that message (turns before their first send) and agents that never message (all turns), mean ± SE across agents.
 
-
-
-
 Exit Found (Updates 101-200)
                                100%                                                            100%
-
-
-
 
                                                                                                                                                   Success Gain from Messages
                                80%                                                             80%                                                                             +30
 
-
                                60%                                                             60%                                                                             +20
-
-
-
 
                                                                                                                                                       (Percentage Points)
                                40%                                                             40%                                                                             +10
 
-
                                20%                                                             20%                                                                             +0
-
 
                                 0%                                                              0%
                                              1st            2nd                3rd                             200        400        600                                                        200          400      600
@@ -2003,15 +1802,10 @@ by the number of moves a lone depth-first agent, taking doors in listed order, n
 success of s3 : individual reward and of s3 minus that of s3 − communication. Mean ± SE across search trees; every episode whose GRPO group
 maps to a search tree (78% of episodes).
 
-
-
-
                                                                                                                                                                                        s3 : Simple Scaling of Swarms | 27
                                                                                                    Messages per 100 Moves
                                                                                                                                                                                   'Exhausted' Reports That
                          100%                                                                                                                                                                                                     140
-
-
 
 Teams by Senders,
                                                                                                                             20
@@ -2020,47 +1814,30 @@ Teams by Senders,
                                                                                                                             15
                          60%
 
-
-
-
     s3
          −                                                                                                                  10                                                                                                    100
-
 
           SFT
                          40%
 
                          20%                                                                                                5                                                                                                     80
 
-
-
-
                                                                                                                                                                                       Contain the Exit
                           0%                                                                                                0
 
                          100%                                                                                                                                                                                             2.5%
 
-
-
                                                                                     Claims Duplicating a
                                                                                                                    19%
 
-
-
     Messages on the 5
                          80%                                                                                                                                                                                              2.0%
-
-
-
 
                                                                                                                                                                                                          Characters per Message
                                                                                                                    18%
 
                          60%                                                                                                                                                                                              1.5%
                                                                                                                    17%
-
-
-
 
    Commonest Templates                                                                Teammate's Claim
                          40%                                                                                                                                                                                              1.0%
@@ -2075,20 +1852,14 @@ Teams by Senders,
                                                                                                                              Teams by Senders (s3             − SFT):
                                                                      No Messages                                                     One Sender               2-3 Senders                                 All 4 Send
 
-
 Figure 21. Decentralized exploration communication over training. Top left: teams trained from the base model, by the number of agents that send.
 Other panels: messages per 100 moves; characters per message; share of messages matching the five most common templates; share of branch
 claims that duplicate a teammate’s claim; share of forward “exhausted” reports whose branch contains the exit. Mean ± SE across GRPO groups.
 
-
-
-
 Problems Solved
                   90%
 
-
                   80%
-
 
                   70%
 
@@ -2096,15 +1867,10 @@ Problems Solved
                                       Messages That                                       Messages                                                                 Messages Read                                                                  'Exhausted' Reports
                                         Are Claims                                     per 100 Moves                                                               by Recipients                                                                  Containing the Exit
 
-
-
-
 Problems Solved
                   90%
 
-
                   80%
-
 
                   70%
 
@@ -2114,14 +1880,9 @@ Problems Solved
 
                                                                                                                             s3 (Ours)              s3: individual reward
 
-
 Figure 22. Decentralized exploration success by team feature, updates 101–200. Teams are split into fifths of each feature (points at each fifth’s
 median) or, for the two skewed features, into two groups. Success is compared within the same search tree and 10-update bin: each team’s
 success minus the mean of its search tree and bin, plus the overall mean. Panels run from the most positive to the most negative slope under s3 .
 Mean ± SE across teams.
 
-
-
-
 28 | s3 : Simple Scaling of Swarms
-

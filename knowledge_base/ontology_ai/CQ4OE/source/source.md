@@ -15,9 +15,6 @@ Topic: ontology_ai
                                                   Ontology Engineering Group, Universidad Politécnica de Madrid
                                                    {li.jiayi,ziyuan.wang,daniel.garijo,m.poveda}@upm.es
 
-
-
-
 arXiv:2609.26029v1 [cs.AI] 22 Sep 2026
                                                Abstract. Ontology generation from Competency Questions (CQs) is a
                                                central yet labor-intensive phase of Ontology Engineering. While large
@@ -41,7 +38,6 @@ arXiv:2609.26029v1 [cs.AI] 22 Sep 2026
                                                property modeling, hierarchy construction, and axiom generation.
 
                                                Keywords: Ontology Generation· LLMs· Benchmark Evaluation.
-
 
                                          1   Introduction
 
@@ -169,7 +165,6 @@ CQ2Onto counts refer to CQ-aligned sub-ontologies. In CQ2Term, P combines OP and
 
                                 (a) CQ counts and source ontology statistics.
 
-
                                       CQs                                            Source
     Ontology          Src.   Ret.   New⋆      CQ2O    CQ2T        C    OP       DP        Ax     Depth    Width
     Wine                7      4          1      5         5     77     13       1        744         3       7
@@ -180,9 +175,7 @@ CQ2Onto counts refer to CQ-aligned sub-ontologies. In CQ2Term, P combines OP and
     SWO                88     35          0     35        26   1971    161       5       8087        15     679
     Total             255    110          8    118        99
 
-
                              (b) CQ2Term and CQ2Onto gold standard statistics.
-
 
                                      CQ2Term                      CQ2Onto
                   Ontology           C          P    C    OP   DP     Ax     Depth        Width
@@ -192,9 +185,6 @@ CQ2Onto counts refer to CQ-aligned sub-ontologies. In CQ2Term, P combines OP and
                   SAREF4WATR         15        20    20   14    11    43             3           8
                   VGO                 7        14    25   33     5    77             1          12
                   SWO                20        18    31   18     5    80             1           7
-
-
-
 
 3.2     Annotation methodology
 
@@ -266,8 +256,6 @@ variation.
 
                                                                         annotator reviewer1 reviewer2
 
-
-
                                                                              ↓ All agree ↓
 
                                                                                                                                      Phase 4:
@@ -289,15 +277,9 @@ variation.
                                      CQ Source
                                                                                                                                CQ-term provenance
 
-
-
-
 Fig. 1: Overview of the CQ4OE annotation workflow. The triple-review, adjudication-based protocol
 applies to all candidate items across all phases, including core terms, retained CQs, term annotations,
 augmented CQs, CQ-to-term and CQ-to-axiom provenance links.
-
-
-
 
 3.3      CQ2Term and CQ2Onto gold standards
 
@@ -313,7 +295,6 @@ TBox axioms involving the terms in TiCQ2Onto and then retaining an axiom only
 if its removal would make cq i unanswerable, so that Ai forms a sufficient axiom
 set for answering cq i . CQ2Onto records these CQ-to-axiom links as provenance
 following the same annotation protocol.
-
 
 4     Benchmark Evaluation Methodology
 
@@ -396,8 +377,6 @@ over terms (t), axiom-level matches (a), or closure-recovered axioms (c).
     Axiom-level                       —         ✓           ✓               ✓           a
     Hierarchy closure                 —         —           —               ✓           c
 
-
-
 4.2    CQ2Term Evaluation
 CQ2Term is the term-level task in CQ4OE. It evaluates the explicit term sets
 TiCQ2Term defined in Section 3. The LLM prediction for each CQ is denoted by
@@ -444,7 +423,6 @@ itself evaluates how well α recovers gold terms. An AC view here would only
 evaluate α in terms that have already been aligned. Hierarchy closure is reported
 as a single set-based metric over inferred subsumptions translated through α.
 
-
 Ontology-level metrics. Term recovery compares predicted and gold class
 and property vocabularies using both the final alignment αC ∪ αP and the
 five standalone similarity methods. Property characteristics compare OWL
@@ -472,7 +450,6 @@ closure translated to the gold vocabulary through α. We define TP = |Cl g ∩ C
 FN = |Cl g | − TP, and FP = |Cl gp | − TP + U , where U counts predicted closure
 pairs that cannot be translated through the alignment and are therefore counted
 as additional FP. P, R, and F1 are computed as above.
-
 
 CQ-conditioned coverage. We report CQ coverage in CQ2Onto in two forms:
 axiom-level coverage and closure-recovered coverage. As in CQ2Term, both
@@ -502,7 +479,6 @@ ery is restricted to gold axioms that are hierarchy-related and that decompose i
 atomic Subclass or Subproperty pairs. Other axioms are scored only by matching
 at the axiom-level.
 
-
 Evaluation report. The CQ4OE pipeline generates a Markdown report per-run
 that aggregates all metrics from Sections 4.2 and 4.3, organized by evaluation
 target. Each report includes standalone scores for the five similarity methods, the
@@ -513,7 +489,6 @@ asserted, chain-inferred, or complex-inferred. For chain-inferred cases, a bread
 first search reconstructs the shortest path through the predicted hierarchy, pro-
 viding a human-readable explanation of the recovery. Sample reports for all runs
 are available in the project repository.6
-
 
 5      Experimental Setup and Results
 
@@ -535,7 +510,6 @@ total, CQ2Term yields 54 runs, and CQ2Onto produces 162 ontologies, providing
 
 reference baselines for future methods. All results and reports are available in
 the project repository.6
-
 
 5.1    Results
 
@@ -617,7 +591,6 @@ but rarely all of them, leaving Axiom-Full near 2%. Each failure mode correspond
 to a distinct evaluation target in CQ4OE and would remain invisible under a
 single aggregate score.
 
-
 6    Discussion
 
 Impact and contribution. CQ4OE addresses a gap in the evaluation of
@@ -639,14 +612,9 @@ with provenance preserved at the level of each individual class, property and
                                                                                                                                                                     90
                                 DS-V3.2          51.3                80.0             43.2              66.7                 60.7              52.8
 
-
-
-
                                                                                                                                                                           Combined F1 Score (%)
                                                                                                                                                                     80
                               Qwen-Plus          41.0                94.1             46.0              74.7                 65.4              51.5
-
-
 
                LLM Model
                              Qwen-Flash          42.4                87.5             51.2              69.2                 57.1              51.5                 70
@@ -670,16 +638,11 @@ with provenance preserved at the level of each individual class, property and
                              100                                     96.5                                                       95.0
                                                                             92.1                         92.2                                         90.6
 
-
                               80
                                                                                                                                        69.1
 
-
-
-
               Coverage (%)
                               60                                                    57.3                        55.8
-
 
                                               42.8                                                                                                           42.7
                                                                                                                                               39.9
@@ -728,16 +691,10 @@ beyond recognizing their surface vocabulary. It assesses whether the model can
                                                    AWO | zero-shot          87.8         32.8        N/A           N/A          23.4        15.8      52.3                    80
                                                     AWO | iterative         91.5         26.1        N/A           N/A          22.0        14.5      66.3
 
-
-
-
               Domain and Generation Strategy
                                                  AWO | multi-agent          83.4         45.3        N/A           N/A          32.8        21.8      37.9
 
                                                   ODRL | zero-shot          61.4         30.4        65.8          26.6         33.7        15.8      13.8
-
-
-
 
                                                                                                                                                                                        Mean F1 Score (%)
                                                                             50.5         22.6        46.7          11.3         16.9         5.3       1.6                    60
@@ -779,9 +736,6 @@ beyond recognizing their surface vocabulary. It assesses whether the model can
                                                   AWO | zero-shot         96.8         26.0         0.0          100.0        33.0         0.0        80            +7.0           6
                                                    AWO | iterative        100.0        28.0         0.0          100.0        35.2         0.0                      +7.2
 
-
-
-
                Domain and generation strategy
                                                 AWO | multi-agent         96.8         37.6         0.0           96.8        43.3         0.0                      +5.7
                                                                                                                                                                                    5
@@ -790,7 +744,6 @@ beyond recognizing their surface vocabulary. It assesses whether the model can
                                                                           37.7         10.4         0.6           37.7        10.4         0.6
                                                                                                                                                       60                0.0
                                                   ODRL | iterative
-
 
                                                                                                                                                              Coverage
                                                 ODRL | multi-agent        70.4         32.3         6.2           70.4        32.3         6.2                          0.0        4
@@ -822,7 +775,6 @@ over nine LLMs in both panels. (a) Structural F1 across seven evaluation metrics
 shown as N/A because the gold range is a complex anonymous OWL expression). (b) CQ-conditioned
 coverage before and after closure rescue, where ∆ shows the gain in Mean coverage from closure
 rescue (Closure-Mean − Axioms-Mean).
-
 
 move beyond the explicit terms of each CQ to recover the implicit and derived
 terms that the answer also requires, and whether it can express them as a coherent
@@ -901,8 +853,6 @@ methodology is portable. Private or post-cutoff ontologies can be added through
 the documented annotation protocol, future versions of the benchmark plan will
 include several such ontologies to support evaluations with contamination control.
 
-
-
 7    Conclusion
 
 We presented CQ4OE, a benchmark for evaluating LLM-based ontology gen-
@@ -923,8 +873,6 @@ with additional domains, further refine alignment and evaluation metrics, and
 incorporate private or post-cutoff ontologies to support contamination-controlled
 evaluations.
 
-
-
 Acknowledgments.
 
 This work was supported by the grant “SOEL: Supporting Ontology Engi-
@@ -940,14 +888,12 @@ the CQ2Term and CQ2Onto gold standards for all six ontologies, the evalua-
 tion pipeline, and the run-level reports underlying the results. Persistent metric
 identifiers are defined at https://w3id.org/cq4oe/metrics.
 
-
 Declaration of use of Generative AI
 All the ideas presented in this manuscript are original from the authors. During
 the preparation of this work, the authors used Claude (Anthropic) to improve
 the clarity, grammar, and readability of the manuscript. After using this tool, the
 authors reviewed and edited the content as needed and take full responsibility
 for the content of the publication.
-
 
 References
  1. Alharbi, R., de Berardinis, J., Grasso, F., Payne, T.R., Tamma, V.: Characteristics
@@ -1134,4 +1080,3 @@ References
     overview of the BIOASQ large-scale biomedical semantic indexing and question
     answering competition. BMC Bioinformatics 16, 1–28 (2015). https://doi.org/10.
     1186/s12859-015-0564-6
-

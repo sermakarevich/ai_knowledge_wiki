@@ -9,9 +9,6 @@ Tool: pdftotext
                                                                           Honghao Lin*,1        David P. Woodruff*,1,2
                                                           Yuan Deng1          Jieming Mao1            Song Zuo1        Vahab Mirrokni1
 
-
-
-
 arXiv:2609.15983v2 [cs.AI] 15 Sep 2026
                                                                                               Abstract
                                                      Language models can produce plausible short proofs, but may still be unreliable on long-
@@ -34,8 +31,6 @@ arXiv:2609.15983v2 [cs.AI] 15 Sep 2026
                                                  evaluation using Gemini 3.1 Pro, the proof-oriented pipeline with execution feedback solves 218
                                                  of 222 problems.
 
-
-
                                          1       Introduction
                                          Language models have made substantial progress in mathematical reasoning. Systems built around
                                          them have solved olympiad-level problems [52, 29]. Recent studies also describe how language
@@ -53,12 +48,9 @@ arXiv:2609.15983v2 [cs.AI] 15 Sep 2026
                                              2
                                                Carnegie Mellon University.
 
-
                                                                                                   1
                                                                                   (a) Stage-Level Research Workflow
    Research Problem                                                                                                                                                            Accepted Proof
-
-
 
          Stage 1:                              Stage 2:                                Stage 3:                                         Stage 4:                                    Stage 5:
       Strategy                                Readiness                               Proof                                     Subproblem Solving                                  Global
@@ -74,10 +66,7 @@ arXiv:2609.15983v2 [cs.AI] 15 Sep 2026
                                                                                                                                                                                      Revision
                                                                                                                                                                                Patch sections or outline
 
-
                                                                                                              re-explore
-
-
 
      (b) Within-Stage Sampling and Synthesis
      Each synthesis node aggregates a random subset of candidates and their associated critiques.
@@ -97,14 +86,10 @@ arXiv:2609.15983v2 [cs.AI] 15 Sep 2026
                                                                Stage Output
                                                                   Falsifier
 
-
-
-
 Figure 1: Overview of the Colosseum architecture. Panel (a) shows the stage-level workflow
 from strategy exploration through global verification, including local revision and re-exploration.
 Panel (b) expands inference within a stage. Synthesis nodes aggregate random subsets of candidates
 and their associated critiques, and each is paired with a falsifier.
-
 
 dependent lemmas; changing one part may alter what later sections need to establish. A failed
 approach may still yield a useful restriction, counterexample, or alternative formulation. Progress
@@ -124,7 +109,6 @@ and aggregation that preserves critiques. The system keeps track of proposed str
 proofs, and verification findings as the work proceeds. This shared research state allows exploration,
 proof construction, and revision to build on one another.
      Colosseum organizes inference at two levels (Figure 1). At the workflow level, it develops and
-
 
                                                                                                                    2
 challenges alternative strategies until one is concrete enough to decompose into a sectioned plan
@@ -163,7 +147,6 @@ Our Contributions.        In this paper, we make the following four contribution
    Notably, the Colosseum workflow has since been integrated into Google Antigravity’s Teamwork
 framework as the Long Proof pattern [7].
 
-
 2     Related Work
 We review work on inference-time search and critique, discovery guided by verifiers and evaluators,
 and systems that support sustained research.
@@ -175,7 +158,6 @@ states [60], revising against model-generated feedback [44], and organizing mult
 strategies under fixed compute budgets and introduce REBASE, which allocates tree expansions
 using intermediate rewards. Other work focuses on falsification. REFUTE evaluates whether
 language models can construct counterexamples to incorrect competitive-programming submissions
-
 
                                                   3
 [51]. Momus extracts key conjectures from stalled proof attempts and asks fresh solver instances to
@@ -225,7 +207,6 @@ downstream to scientific review and verification [32].
 advances in mathematics and theoretical computer science, each accompanied by a Lean certificate
 [47]. Other reports describe Claude-assisted results concerning the Riemann zeta function [6],
 
-
                                                   4
 cryptanalysis [5], and the Jacobian conjecture [3, 23]. Differences in human involvement, disclosure,
 and evaluation make it difficult to isolate the contribution of any one workflow component to these
@@ -234,7 +215,6 @@ outcomes.
 repair of a long proof. Its readiness gate controls when a route is decomposed into subproblems, and
 its aggregation procedure carries critiques alongside the proposals they address. Shared drafts and
 research knowledge keep that evidence available during both local revision and renewed exploration.
-
 
 3     Colosseum Overview
 The design of Colosseum is motivated by four challenges in long-horizon research:
@@ -274,9 +254,6 @@ before the argument is assembled and verified again. Re-exploration is reserved 
 the current strategy no longer supports a credible path to the target. Section 4.2 develops these
 stages and return paths in detail.
 
-
-
-
                                                   5
 3.2     Inference within a Stage
 The research pipeline determines which task is currently being addressed, but a difficult stage is
@@ -296,7 +273,6 @@ includes the current strategy, sectioned proof plan, completed section bodies, a
 Across rounds, a rejected proof draft and its verifier feedback are passed directly into the next
 attempt. A shared knowledge directory further retains reusable results from the wider search.
 Section 4.3 describes these two forms of cross-round memory.
-
 
 4     Architecture and Workflow
 4.1     Adversarial Generation and Tree-Structured Aggregation
@@ -371,9 +347,6 @@ components, retain competing branches, repair a localized flaw, or declare an un
 Substantive disagreements and falsification evidence are carried forward rather than averaged away.
 The root returns a synthesized candidate together with any unresolved objections.
 
-
-
-
                                                           7
 4.2     The Research Pipeline
 4.2.1    Strategy Exploration and Readiness
@@ -419,8 +392,6 @@ not been silently inherited by the assembled proof.
 aggregation. The aggregation merges genuinely duplicate criticisms while retaining distinct substan-
 tive objections. It is not a majority vote: a concrete fatal defect is sufficient to reject the proof, and
 generic acceptance judgments do not resolve it.
-
-
 
                                                     8
     The final review gives an overall verdict together with the material defects found in the argument.
@@ -470,8 +441,6 @@ approaches whose failure has already been identified.
 In this section, we give the inference configurations used in our research campaigns and evaluations.
 For open-ended research problems (Section 5), we use a range of tree configurations during strategy
 
-
-
                                                   9
 exploration, some with slightly over 100 leaf nodes. These larger trees are used only for exploration;
 all remaining stages share a fixed configuration with 16 leaf nodes.
@@ -491,7 +460,6 @@ Codeforces. At level ℓ, the effective sample size is min{k, mℓ }.
     These configurations specify population widths and aggregation fan-in rather than the exact
 total number of model calls, which also depends on the number of proof sections, local retries, and
 global revision rounds.
-
 
 5     Selected Research Results
 We summarize five research results to which runs of the workflow contributed. Each subsection
@@ -520,7 +488,6 @@ are given in [40].
 Sparse convex optimization seeks a vector with few nonzero coordinates whose objective value is
 close to that of the best k-sparse solution. For objectives with restricted condition number κ, known
 algorithms require output sparsity with essentially linear dependence on κ. Axiotis and Sviridenko
-
 
                                                      10
 gave an algorithm achieving this dependence and conjectured that it could not be improved by a
@@ -570,9 +537,6 @@ unbiased, single-stage estimator using b bits per coordinate and satisfying
 
 It removes the residual-stage O(d)-bit payload and reduces the leading constant in the proved upper
 bound by a factor of approximately 5.93. The estimator and proof are given in [41].
-
-
-
 
                                                   11
 5.5   Lower Bounds for Prefix-Matrix Factorizations
@@ -641,7 +605,6 @@ objections, and failed attempts forward across successive rounds, allowing the s
 loop to synthesize the accumulated evidence into subsequent research directions. This provides a
 concrete example of the architecture sustaining a coherent long-horizon research process.
 
-
 6    Research-Level Evaluation on TCS-Bench
 The preceding results and case studies examine individual problems in depth. To evaluate the
 breadth of the system on a common set of research-level problems, we also test Colosseum on
@@ -674,7 +637,6 @@ Table 2: Direct-model baselines, two Colosseum runs, and cross-model selection o
 The oracle reports the fraction of problems solved by at least one run and is an upper bound rather
 than an achievable selection rule.
 
-
                                                  13
     The two individual runs have nearly identical overall accuracy, but their errors are sufficiently
 complementary for cross-model selection to solve 213 problems, an improvement of 48 problems over
@@ -682,7 +644,6 @@ the stronger individual run. The critique signal distinguishes proofs labeled co
 by the benchmark grader with an AUC of 0.896; routing with Gemini 3.1 Pro’s internal verifier
 alone yields 64.7% accuracy. Among the evaluated non-oracle methods on this dataset, cross-model
 selection gives the highest accuracy.
-
 
 7    Case Study: Competitive Programming
 To test whether the same architecture transfers from theorem proving to executable algorithmic
@@ -724,9 +685,6 @@ next attempt [19, 36, 54, 35]. The case study below asks a different systems que
 proof-oriented exploration–decomposition workflow transfers to executable programs without being
 replaced by a code-specific controller.
 
-
-
-
                                                         14
 Architecture Transfer. When applied to competitive programming, Colosseum retains the
 proof-oriented architecture used for mathematical research. Exploration searches over solution
@@ -767,15 +725,12 @@ problems.
 Table 5: Comparison of the baseline and execution-enabled configurations on the 222-problem
 Codeforces evaluation.
 
-
 8    Conclusion and Future Directions
 We presented Colosseum, a model-agnostic many-agent harness for long-horizon research in
 mathematics and theoretical computer science. It connects strategy exploration, proof construction,
 and revision through a shared research state, while tree aggregation combines candidates and their
 critiques within each stage. The harness contributed to several new research results and achieved
 strong performance on TCS-Bench and in competitive programming.
-
-
 
                                                   15
     We describe two classes of possible extensions to Colosseum that operate at different timescales.
@@ -825,13 +780,11 @@ for strategy selection, decomposition, objection handling, and revision, while r
 verifier feedback could supply negative and corrective signals. This could distill some of the benefits
 of inference-time orchestration into the underlying model and improve the starting point for later
 
-
                                                   16
 runs. The main challenge is credit assignment: a successful final result does not by itself reveal
 which intermediate strategies, critiques, or revisions were responsible for progress. The branching
 structure of the harness may help identify useful training signals by comparing candidates that
 share the same context but lead to different downstream outcomes.
-
 
 References
  [1] Noga Alon, Thomas F. Bloom, W. T. Gowers, Daniel Litt, Will Sawin, Arul Shankar, Jacob
@@ -877,8 +830,6 @@ References
 
 [12] Jan Bulanek, Ravi Kumar, Raghu Meka, Jelani Nelson, and Tamas Sarlos. A matrix factorization
      approach in turnstile streaming. arXiv preprint arXiv:2607.28819, 2026.
-
-
 
                                                  17
 [13] Yichuan Cao, Ruichen Qiu, Junqi Liu, Jiaqi Wang, Dakai Guo, Ruyong Feng, Lihong Zhi, and
@@ -988,7 +939,6 @@ References
 [40] Honghao Lin, Vahab Mirrokni, and David P. Woodruff. Nearly optimal strong coresets for ℓp
      subspace approximation. arXiv preprint arXiv:2608.26047, 2026.
 
-
                                                 19
 [41] Honghao Lin, Vahab Mirrokni, and David P. Woodruff. Pairwise-independent dithering for
      single-stage Hadamard quantization. arXiv preprint arXiv:2608.02564, 2026.
@@ -1082,9 +1032,6 @@ References
      Shang. OpenDeepThink: Parallel reasoning via Bradley–Terry aggregation. arXiv preprint
      arXiv:2605.15177, 2026.
 
-
-
-
                                                 21
 A     Selected Prompt Templates and Information Flow
 The templates below are shortened versions of the prompts used by the harness. They show
@@ -1127,8 +1074,6 @@ proof obligations, or returns it for further exploration.
  hard obstruction, active obligations, a concrete next task, and a
  readiness assessment.
 
-
-
  Exploration Falser
 
  Input:
@@ -1139,8 +1084,6 @@ proof obligations, or returns it for further exploration.
    {falser reports inherited from child nodes, when available}
 
  Attack the supplied strategy card. Do not rewrite, polish, or defend it,
-
-
 
                                                  22
 Exploration Falser (continued)
@@ -1159,8 +1102,6 @@ Return an overall assessment, categorized objections, cheap falsification
 tests, unresolved objections that later stages must preserve, minimal
 weakenings to try, and a verdict indicating whether the route survives,
 requires weakening or repair, should be rejected, or has been falsified.
-
-
 
 Exploration Aggregator
 
@@ -1188,8 +1129,6 @@ computational results only at the strength actually tested.
 Return a fresh strategy card together with an updated readiness judgment.
 A route with an unresolved fatal obligation is not ready for decomposition.
 
-
-
 Readiness Gate
 
 Input:
@@ -1201,8 +1140,6 @@ Input:
 
 Do not solve the problem or repair the strategy. Decide whether the card
 is safe to turn into a proof decomposition. Audit every fatal bridge
-
-
 
                                               23
  Readiness Gate (continued)
@@ -1226,8 +1163,6 @@ is safe to turn into a proof decomposition. Audit every fatal bridge
  Return the blocking issues, fatal bridge claims, theorem and criterion
  audits, hidden hard steps, minimal remaining obligations, obligation
  severity, whether decomposition is allowed, and the recommended next action.
-
-
 
 A.2    Decomposition into Subproblems
 The decomposer turns an approved strategy into a LaTeX skeleton and a DAG of section-level
@@ -1258,9 +1193,7 @@ to be solved in parallel.
  on unresolved attacked claims. Isolate them as explicit subproblems, weaken
  them, or route around them.
 
-
    A decomposition aggregator combines candidate skeletons and their subproblem DAGs into one
-
 
                                                 24
 plan. Unresolved bridge lemmas and certificate obligations must remain explicit in that plan.
@@ -1296,8 +1229,6 @@ are supplied so useful progress is retained without hiding unresolved objections
  conditional result, or certificate plan and retain the stronger claim as
  an open obligation.
 
-
-
  Subproblem Falser
 
  Input:
@@ -1319,8 +1250,6 @@ are supplied so useful progress is retained without hiding unresolved objections
  later assembly may rely on the claimed result. Conditional means useful
  progress remains but an explicit bridge or obligation is unresolved.
 
-
-
                                                 25
  Subproblem Falser (continued)
  Reject a section that proves the wrong target or relies on a false or
@@ -1328,8 +1257,6 @@ are supplied so useful progress is retained without hiding unresolved objections
 
  Return a concise summary, the fatal objections, and the claims that later
  stages must not treat as established.
-
-
 
  Subproblem Aggregator
 
@@ -1355,8 +1282,6 @@ are supplied so useful progress is retained without hiding unresolved objections
  bridge claims, unresolved obligations, completion status, and any concrete
  reason that another attempt is needed.
 
-
-
 A.4    Global Verification and Revision
 The global verifier reviews the assembled proof together with compact solver–falser audit cards. If
 the verifier rejects the proof, its feedback guides targeted outline or section revision, after which the
@@ -1378,8 +1303,6 @@ proof is verified again.
  If the proof is complete, accept it and preserve the complete document.
  Otherwise reject it and write a standalone, actionable feedback document
 
-
-
                                                    26
 Global Verifier (continued)
 that localizes every material defect.
@@ -1387,8 +1310,6 @@ that localizes every material defect.
 Verifier code probes are adversarial checks only. Use them to test a
 claimed identity, bound, computation, or boundary case, never to repair
 the proof.
-
-
 
 Revision-Specific Instructions
 
@@ -1416,8 +1337,4 @@ Return either a conservatively revised outline or a revised section body,
 as appropriate. Candidate revisions are aggregated before the proof is
 reassembled and verified again.
 
-
-
-
                                               27
-

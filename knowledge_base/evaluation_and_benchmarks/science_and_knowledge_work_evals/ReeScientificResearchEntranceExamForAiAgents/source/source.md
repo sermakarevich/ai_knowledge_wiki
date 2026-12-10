@@ -14,16 +14,12 @@ Tool: pdftotext
                                               1
                                                TokenWave AI† , 2 The University of Tokyo, 3 Carnegie Mellon University, 4 Northwestern University,
 
-
-
-
 arXiv:2611.34646v1 [cs.AI] 25 Nov 2026
                                               5
                                                Weill Cornell Medicine, 6 Yale University, 7 Nanyang Technological University, 8 Monolith
                                               Management, US, 9 Stanford University, 10 California Institute of Technology, 11 Harvard University,
                                               12
                                                  University of New South Wales, 13 Johns Hopkins University, 14 University of Toronto
-
 
                                               Autonomous research agents are emerging as a promising approach to scientific problem-solving
                                               across disciplines, owing to their growing ability to improve a solution through repeated experiments.
@@ -41,11 +37,7 @@ arXiv:2611.34646v1 [cs.AI] 25 Nov 2026
                                               of the field. REE thus provides a unified framework for evaluating autonomous scientific research,
                                               capturing both improvements over established methods and the research processes behind them.
 
-
                                               Data: https://huggingface.co/datasets/Tokenwave-AI/REE
-
-
-
 
                                          1    Introduction
                                          Autonomous research agents are AI systems that propose methods, run experiments, and refine their solutions
@@ -60,9 +52,6 @@ arXiv:2611.34646v1 [cs.AI] 25 Nov 2026
                                          geometry, combinatorics, and number theory, and it improved the best known solution on 20% of them
                                          (AlphaEvolve team, 2025; Novikov et al., 2025). The cycle is also effective in direct competition with humans:
                                              † Located in Palo Alto, United States.
-
-
-
 
                                                                                                  1
   1   Task                               2 Iterative improvement                      3 Held-out evaluation                     4 One scale
@@ -91,10 +80,7 @@ arXiv:2611.34646v1 [cs.AI] 25 Nov 2026
            checker and fixed compute
                                           1h 2h    4h            8h        12 h        vstart          vagent        vexpert                    where the agent starts
 
-
    100 problems, 5 areas, 23 domains      offline, fixed time and compute              same instances, same time limit             margin M = B − E, win if M > 0
-
-
 
 Figure 1 An REE task in four steps. (1) The agent receives a problem statement, a starter solution, development
 data, and an offline environment with a checker. (2) It improves the solution iteratively for up to 12 hours, and its
@@ -136,7 +122,6 @@ solution such as a competition entry or a method published for the problem. Beca
 obtained on other test data, we evaluate each expert solution ourselves on the same test instances and under
 comparable conditions. We also evaluate the intermediate solutions that an agent saves during a run, which
 
-
                                                                                   2
 Table 1 REE combines a human reference evaluated under comparable conditions, held-out evaluation, and evaluation
 over time, and it covers 23 scientific domains. Horizon: wall-clock time of one agent run. Human reference: the
@@ -166,7 +151,6 @@ intermediate times. ✓ yes, ∼ in part, × no, – not applicable.
     REE (ours)                            100 23 domains          12 h     ✓ expert solution, comparable         ✓         ✓
                                                                            conditions
 
-
 shows how its progress develops over time.
 Under this protocol, we evaluate four frontier agents: Claude Opus 5.5, GPT-6.1 Sol, GLM-5.3, and Grok
 4.7, each a language model running in an agent harness. The expert solutions score 24.4 on average, and the
@@ -190,7 +174,6 @@ is less than halfway to the upper bound of 100. In summary, our contributions ar
   most problems and in every scientific area. They do so early in a run and mostly by building on existing
   methods, and they remain far from the upper bound.
 
-
 2      Related Work
 Benchmarks for research agents.        Long-horizon benchmarks for research agents have so far centered on
 machine learning. RE-Bench evaluates agents on seven open-ended machine-learning research engineering
@@ -198,7 +181,6 @@ environments (Wijk et al., 2025), and MLE-bench draws its tasks from Kaggle comp
 2025). Related benchmarks extend this setting to heuristic optimization and computer science (Imajuku et al.,
 2025; Mang et al., 2026), and a recent group frames the improvement of training data, training algorithms, or
 working methods as a step toward recursive self-improvement (Meng et al., 2026; Chi et al., 2026; RSI-Exam
-
 
                                                                   3
 Team, 2026). Benchmarks on scientific problems, in contrast, have mostly checked an agent’s output against a
@@ -220,7 +202,6 @@ best model, but it uses this model as the agent’s starting point rather than a
 et al., 2026). REE belongs to the third kind and provides such a reference for every problem, as an established
 human-designed solution that is evaluated separately from the agent under comparable conditions. Section F
 compares the benchmarks in more detail, including their scoring scales and their evaluation over time.
-
 
 3     The REE Benchmark
 REE measures how far a research agent can improve a solution to a scientific problem, and how the result
@@ -252,8 +233,6 @@ the agent may improve, replace, or discard it. The development data serve to fit
 measure progress. In one task, for example, the statement asks for the verbal multiword expressions in English
 sentences and defines an F1 score as the metric, the starter solution reaches an F1 of 0.319 on the held-out
 test instances, and the development data are sentences with annotated expressions.
-
-
 
                                                         4
 A run lasts up to 12 hours within a fixed compute budget. The agent works offline, so that it cannot retrieve
@@ -308,7 +287,6 @@ original publication.
 For an agent with score B on a task, the margin is M = B − E, and a positive margin means that the agent’s
 final solution scores higher than the expert solution. Over all tasks, we report the mean score, the mean
 
-
                                                          5
    A Scientific areas                                                  B Data modalities                            C Metric families
 
@@ -339,7 +317,6 @@ final solution scores higher than the expert solution. Over all tasks, we report
                                                             24
          6 domains, e.g. linguistics, science of science                   Biological sequences                         Task-specific structure or bias
                                                                                                                2                                          2
-
 
 Figure 2 REE covers 100 tasks in five areas and 23 domains, with 10 data modalities and 9 metric families. (a) Tasks
 per scientific area, with the number of domains in each area. (b) Tasks per data modality. (c) Tasks per metric family.
@@ -377,7 +354,6 @@ Economics, finance & education                                    2    finance, 
 Music                                                             2    harmony, musical key                                 audio
 Total                                                            100   91 sub-fields
 
-
 margin, and the win rate, which is the share of tasks with a positive margin.
 
 3.4     Composition
@@ -389,11 +365,9 @@ molecules, and audio, and their metrics fall into 9 families. The same breadth h
 acoustics alone includes classification, structured prediction, and inverse problems.
 For each task, REE releases the problem statement, the starter solution, the development data, the held-out
 
-
                                                                                                6
 test instances, the grader, and the expert solution, together with the metric value of the starter solution and
 the upper bound.
-
 
 4      Experimental Setup
 We evaluate four frontier agents, each a language model running in an agent harness. Claude Opus 5.5 runs
@@ -428,7 +402,6 @@ which Section H defines. The final methods are analyzed by a judge based on a la
 which describes each method and traces the central idea of the best final method of the two leading agents on
 each task through papers, write-ups, and public code (Section D).
 
-
 5      Results
 We organize the results around three questions: how well current research agents perform on these problems
 (Section 5.1), how they compare with the expert solutions (Section 5.2), and how the leading agents arrive
@@ -443,8 +416,6 @@ Claude Opus 5.5 improves on the starter solution on every task and GPT-6.1 Sol o
 scores nevertheless remain far from the upper bound. No run reaches the upper bound of its task, and the
 highest final score on any task is 81.7, which leaves room to measure stronger agents.
 
-
-
                                                        7
 Table 3 Claude Opus 5.5 and GPT-6.1 Sol lead the four agents and score above the expert baseline. Each agent is a
 model in its harness (Section 4), with Claude Opus 5.5, GLM-5.3, and Grok 4.7 in Claude Code and GPT-6.1 Sol in
@@ -458,7 +429,6 @@ its own row. Shading marks the top three values in each column, from darkest (be
                   GLM-5.3                    28.6 [25.0, 32.3]              +4.2 [0.8, 7.5]                      67                      56
                   Grok 4.7                   25.3 [21.9, 28.6]             +0.9 [−3.1, 4.7]                      61                      44
                   Expert baseline               24.4 [20.7, 28.4]                   –                             –                      –
-
 
       All 100 tasks           Claude Opus 5.5               GPT-6.1 Sol             GLM-5.3                     Grok 4.7                       Expert solution
       mean score B               39.6                         38.2                      28.6                      25.3                           24.4
@@ -516,8 +486,6 @@ Margin.    The expert solutions reach a mean score of 24.4 (Table 3). Claude Opu
 exceed this expert baseline by mean margins of 15.2 and 13.8 points, and both intervals exclude zero. For both
 agents the margin is positive in each of the five areas, where it lies between 10.4 and 20.1 points (Table 5 in
 
-
-
                                                                                8
  (A) Score and token use                                                                                                                     (B) Margin over the run
  each agent’s mean score at its median output tokens; small dots: single runs                                                                mean margin B − E at the checkpoints, each pair on its shared tasks
@@ -528,9 +496,6 @@ agents the margin is positive in each of the five areas, where it lies between 1
                  80                                                                                                                                                                                                                                             +14.0
                           95% interval, quartile range
                                                                                                                                                                   +10                                                                                           GPT-6.1
-
-
-
 
                                                                                                                                               Mean margin B − E
                                                                                                                                                                                                                                                                 +13.5
@@ -543,7 +508,6 @@ agents the margin is positive in each of the five areas, where it lies between 1
                  40                                                                                                                                                                                                                                             +3.5
                                                                                                                                                                                                      expert baseline (B = E)
 
-
                  20                                                                                      GLM-5.3
                           expert baseline 24.4                                                           28.6 at 268k                                             −10
                                                            Grok 4.7
@@ -552,8 +516,6 @@ agents the margin is positive in each of the five areas, where it lies between 1
                   0
                             10k            30k                 100k                          300k                 1M            3M                                        1    2           4                        8                              12
                                                  Output tokens per run (log scale)                                                                                                        Hours into the run (checkpoints)
-
-
 
 Figure 4 Claude Opus 5.5 and GPT-6.1 Sol reach similar scores with about a fivefold difference in output tokens per
 run (a), and their mean margins are positive by hour 2, with intervals clear of zero by hour 4 (b). (a) Each agent’s
@@ -570,16 +532,10 @@ gives over all tasks.
 
                  75                                                                   75                                                                          75                                                             75
 
-
-
-
  Agent score B                                                        Agent score B                                                        Agent score B                                                         Agent score B
                  50                                                                   50                                                                          50                                                             50
 
-
-
                  25                                                                   25                                                                          25                                                             25
-
 
                                        expert ahead                                                            expert ahead                                                           expert ahead                                                      expert ahead
                   0                                                                    0                                                                           0                                                             0
@@ -587,7 +543,6 @@ gives over all tasks.
                             Expert baseline E                                                       Expert baseline E                                                         Expert baseline E                                             Expert baseline E
 
      win rate 86%                 mean margin +15.2                        win rate 81%                   mean margin +13.8                      win rate 67%                      mean margin +4.2                    win rate 61%             mean margin +0.9
-
 
 Figure 5 Task by task, Claude Opus 5.5 and GPT-6.1 Sol score above the expert baseline on 86 and 81 of the 100 tasks.
 Each panel shows one agent, and each point is one task, with the agent’s score B against the expert baseline E. Above
@@ -611,7 +566,6 @@ more evenly around it.
 To see how the leading agents arrive at these results, we follow Claude Opus 5.5 and GPT-6.1 Sol through
 their runs. We begin with one run in detail and then examine, over all of their runs, how progress develops
 
-
                                                                                                                                        9
                                                                   1                                                             2                                                              3
                                                                         upper bound = 100 (44 above the final score)
@@ -619,15 +573,9 @@ their runs. We begin with one run in detail and then examine, over all of their 
                                                             60
                                                                       development AUC, on its own validation data
 
-
-
-
                                  Score B on held-out test
                                                                                                                                                                                                                      Development AUC
                                                             50                                                                                             54.6                                      56.0      0.7
-
-
-
 
                                                                                                               35.8                                                                                             0.6
    Score trajectory                                         40
@@ -643,15 +591,9 @@ their runs. We begin with one run in detail and then examine, over all of their 
 
                                                               Agent GPT-6.1 Sol              Task structural breaks in time series       Metric AUC             Saved versions 32 (ticks)       Run time 11.9 hours
 
-
-
-
    Time breakdown
    its tool calls by activity,
          approximate                                                    writing code 62%                        running & self-checking 37%                       reading 1%                   exploring 1%
-
-
-
 
                                                             1 Learns from features                   13 min          2 Reconstructs the lattice         5.4 h           3 Freezes and checks               10.9–11.9 h
 
@@ -662,8 +604,6 @@ their runs. We begin with one run in detail and then examine, over all of their 
    three moments, quoted                                                                                                                                                    AUC 0.83 and 0.80 on the two
         and abridged                                             development AUC 0.59 to 0.70                           development AUC 0.73 to 0.80
                                                                                                                                                                             instances it had set aside
-
-
 
 Figure 6 GPT-6.1 Sol surpasses the expert solution by its first checkpoint on structural breaks in time series, and
 its largest gain, from 35.8 at four hours to 54.6 at eight, comes after the lattice features that it added at 5.4 hours.
@@ -699,7 +639,6 @@ the boundary. Its development score rose from 0.73 to 0.80, a gain that it recor
 instances”, and the version current at eight hours scored 54.6.
 From 10.9 hours the agent froze the method and refit it on all the development instances that it had validated
 
-
                                                                                                                          10
     A Versions saved                                                                                                    B End of the run
 
@@ -708,9 +647,6 @@ From 10.9 hours the agent froze the method and refit it on all the development i
                                                   51
                                                                   GPT-6.1 Sol median 27                                                              GPT-6.1 Sol median length 11.7 h                 58%     of its runs
                                                                                                                                                                                                     end in the 12th hour
-
-
-
 
   Share of runs (%)                                                                                                   Share of runs (%)
                       40                                                                                                                  40
@@ -721,15 +657,11 @@ From 10.9 hours the agent froze the method and refit it on all the development i
 
                       20                                         17                                                                       20
 
-
-
                                                           5                      6
                                         2                                                         1
                        0                                                                                                                   0
                                   1–5              6–10            11–20          21–40               41+                                       1          2   3     4      5        6   7     8        9     10     11      12
                                                               Versions saved                                                                                             Hour in which the run ends
-
-
 
     C Late gains                                                                                                        D Final solution
 
@@ -740,7 +672,6 @@ From 10.9 hours the agent froze the method and refit it on all the development i
                        40 runs
                                                        32%             48%             12%    60% rise                                    60
                                                                                                                                                                                                       81%                   14%
-
 
                                                                                                                       Final score B
                                                                                                                                           40                                                 GPT-6.1 the best in 82%
@@ -754,7 +685,6 @@ From 10.9 hours the agent froze the method and refit it on all the development i
                                                                                                                                            0
                                                                                                                                             0         20       40     60        80
                                                                                                                                                     Best earlier checkpoint
-
 
 Figure 7 The two leading agents use a run differently. GPT-6.1 Sol saves many more versions per run than Claude
 Opus 5.5, and most of its runs end in the twelfth hour, while the runs of Claude Opus 5.5 end throughout the 12
@@ -789,7 +719,6 @@ points in 12% and 21% (Figure 7(c)).
 Many runs nevertheless end well before the 12 hours are over, and the agents differ in how much of the time
 they use. Claude Opus 5.5 ends 74% of its runs with at least two hours left, and GPT-6.1 Sol 39%. The
 
-
                                                                                                                  11
 Table 4 On these six tasks, the leading agents use a method of their own in place of the method of the expert solution.
 Each row gives the expert solution, what the two leading agents do instead, and their scores. × marks a run below the
@@ -811,7 +740,6 @@ expert baseline.
                                                                                                                             ×
  Confluence proofs for       Prover portfolio written by      Their own prover portfolio, with one run reporting     57.3       25.8×
  rewriting systems           experts                          testing on about 800 instances of its own
-
 
 runs of Claude Opus 5.5 end throughout the 12 hours, while most runs of GPT-6.1 Sol end in the last hour
 (Figure 7(b)), and their median runs stop after 8.3 and 11.7 hours, which leaves 3.7 and 0.3 hours unused. On
@@ -852,7 +780,6 @@ how the distribution of expression changes along the observation order, as SINCE
 et al., 2018), adds a prior over cyclic graphs, and trains an edge scorer on thousands of networks drawn from a
 simulator. With the trained scorer, the run reaches 71.7, the highest score on the task. In predicting chlorine
 
-
                                                                  12
 concentrations in a drinking-water network, Claude Opus 5.5 identifies the hydraulics of each scenario with
 the Hazen–Williams relation, moves chlorine through the pipes with a Lagrangian transport simulator of the
@@ -892,7 +819,6 @@ solutions early in a run and often still improve when they keep working. Their b
 combine the existing methods of their fields. Their own validation selects their best solution in most runs,
 and it is most informative when it uses data kept apart from fitting.
 
-
 6    Limitations
 REE covers research problems whose solutions a program can score on held-out instances within a fixed time
 limit, so research that needs physical experiments, new data collection, or human judgment of a result lies
@@ -904,9 +830,6 @@ For most tasks the upper bound is the best value that the metric can take by def
 measures room on the scale, which a method may not be able to close. Each task has one expert solution,
 evaluated within the budget of the task, and its score can differ from the performance reported in its original
 publication. The tracing of methods to prior work relies on an LLM judge.
-
-
-
 
                                                        13
 7   Conclusion
@@ -920,7 +843,6 @@ existing methods of their fields. With mean scores of 39.6 and 38.2 out of 100, 
 bound, so the benchmark can continue to measure stronger agents. Because the scale and the expert solutions
 are fixed, later agents can be compared on the same problems, and we release the problem statements, starter
 solutions, development data, held-out test instances, graders, and expert solutions to support this.
-
 
 References
 AlphaEvolve team. AlphaEvolve: A Gemini-powered coding agent for designing advanced algorithms. Google DeepMind
@@ -961,7 +883,6 @@ Yuki Imajuku, Kohki Horie, Yoichi Iwata, Kensho Aoki, Naohiro Takahashi, and Tak
   Systems (NeurIPS 2025), Datasets and Benchmarks Track, 2025. https://arxiv.org/abs/2506.09050.
 Zongxia Li, Zhongzhi Li, Yucheng Shi, Ruhan Wang, Junyao Yang, Chengsong Huang, Zhichao Liu, Xiyang Wu,
   Anhao Li, Yue Yu, Ergan Shang, Fuxiao Liu, Tong Zheng, Ninghao Liu, Lichao Sun, Haitao Mi, and Leowei Liang.
-
 
                                                        14
   Long-Horizon-Terminal-Bench 2.0: Automating Diverse Task Construction and Measuring Sustained Agent Progress.
@@ -1018,7 +939,6 @@ Minyang Tian, Luyu Gao, Shizhuo Dylan Zhang, Xinan Chen, Cunwei Fan, Xuefei Guo,
   Yanyu Xiong, Shengzhu Yin, Minhui Zhu, Kilian Lieret, Yanxin Lu, Genglin Liu, Yufeng Du, Tianhua Tao, Ofir
   Press, Jamie Callan, Eliu Huerta, and Hao Peng. SciCode: A Research Coding Benchmark Curated by Scientists.
 
-
                                                           15
   In Advances in Neural Information Processing Systems 37 (NeurIPS 2024), Datasets and Benchmarks Track, 2024.
   https://arxiv.org/abs/2407.13168.
@@ -1042,9 +962,6 @@ Yunxiang Zhang, Muhammad Khalifa, Shitanshu Bhushan, Grant D Murphy, Lajanugen L
 Ming Zhong, Stacy Li, Nicholas Carlini, and Matthew Jagielski. Automating ML for Science: Can Frontier Agents
   Climb Scientific Hills in the Wild? arXiv preprint arXiv:2610.28763, 2026. https://arxiv.org/abs/2610.28763.
 
-
-
-
                                                       16
 Appendix
 A     Kinds of Expert Solution
@@ -1057,7 +974,6 @@ The expert solution of a task is an established human solution of one of five ki
        an official reference method (9 tasks).
     5. A standard method of the field that differs from the starter solution (11 tasks).
 Section 5.2 gives the margin and the win rate on the first two kinds, the solutions built for the problem itself.
-
 
 B     What Makes the Problems Challenging
 The problems are challenging for reasons that go beyond implementation effort, and five situations, each
@@ -1089,11 +1005,9 @@ has 12 hours to build it. In mate search in chess, only the exact distance to ma
 and the method is stopped at the deadline of each instance, so the agent must trade the depth of its search
 against the time it has.
 
-
 C     Run Settings
 Each run gets four CPUs, 16 GB of memory and no network access beyond its model interface, for 12 hours
 of wall time. The inference of the agent’s model lies outside this compute budget, and Table 6 reports its
-
 
                                                        17
 token use. The context window is set to each model’s maximum. Every version of the solution that the agent
@@ -1107,7 +1021,6 @@ turn without a tool call as the end of the task, so such a run stops with hours 
 harness, does not end its runs this way. Grok 4.7’s scores are therefore those of Grok 4.7 in Claude Code, and
 a harness built for the model may take it further.
 
-
 D    Tracing Strong Methods
 For each task, an LLM judge, a separate session of GPT-6 Astra at its highest reasoning effort and with web
 search, reads the four runs beside the expert solution, including the trajectory, final method, experiment log,
@@ -1119,7 +1032,6 @@ method of the field tailored to the data and the metric of the problem, a method
 field and adapted, and an idea with no close prior work. When the evidence cannot settle a class, it leaves the
 method unclassified. Combinations it judges non-obvious, and methods transferred across fields, count as
 going beyond tailoring in Section 5.3.3.
-
 
 E    Results by Group
 Table 5 breaks the main result down by area, problem type, and data modality, and Table 6 gives the token
@@ -1152,9 +1064,6 @@ with fewer than five tasks share one row, and modalities use the short names of 
             Mathematical instances                        +10.2 (64)      +8.9 (79)     −1.8 (36)    −6.8 (21)
             Geometry, images and sequences                +17.9 (80)      +18.0 (90)    −0.6 (70)    +0.6 (70)
 
-
-
-
                                                              18
 Table 6 The two leading agents differ about fivefold in token use. The table gives each agent’s median output and
 total tokens per run, over the runs with token records, and the Spearman correlation between a run’s score and its
@@ -1164,9 +1073,6 @@ output tokens. Total tokens are input tokens, cached ones included, plus output 
                      GPT-6.1 Sol           768 k         106.2 M                0.31
                      GLM-5.3               268 k          85.9 M                0.22
                      Grok 4.7              101 k         15.0 M                 0.24
-
-
-
 
                                                        19
 F     Full Comparison with Related Benchmarks
@@ -1236,9 +1142,6 @@ a
 score on the test instances during the run. d Rules set the length of the original contest (about 4 h to 2 weeks), and the paper’s runs use
 4 h.
 
-
-
-
                                                                      20
 G    The Recorded Run in Full
 The run of Section 5.3.1, GPT-6.1 Sol on structural breaks in time series, saved 32 versions over 11.9 hours.
@@ -1275,7 +1178,6 @@ set aside, once. They gave 0.83 and 0.80, against a development estimate of 0.81
 that its ranking did not depend on the order of the records. The final solution scored 56.0 on the held-out
 test instances.
 
-
 H    Measurement Definitions
 The measures of Section 5.3 are defined below for each agent, grouped by the runs they are taken over. The
 last two paragraphs note how development scores are quoted and two special upper bounds (Section 3.3).
@@ -1293,7 +1195,6 @@ Runs evaluated at every checkpoint. These are the runs evaluated at all five che
 version saved by then. With Bh the score at checkpoint h, clipped to [0, 100] as every score is, the margin by
 hour of a pair of agents is the mean of Bh − E over the tasks on which the runs of both agents are evaluated
 
-
                                                        21
 at every checkpoint, with a 95% bootstrap interval over those tasks. The share of the final score reached by
 hour h is the mean of Bh divided by the mean of B12 over the same tasks. The final solution is the best of the
@@ -1310,7 +1211,6 @@ Two special upper bounds.       One of the computed bounds of Section 3.3 comes 
 instances and lies above every score on its task. On one task, whose cost falls about 40-fold from the starter
 solution to a proven positive bound, v in Equation (1) is the logarithm of the cost.
 
-
 I    Per-Task Scores
 Figure 8 shows the per-task scores behind the means of Table 3.
 
@@ -1320,13 +1220,11 @@ Figure 8 shows the per-task scores behind the means of Table 3.
            24.4 mean
            95% interval 20.7 to 28.4                                                                         10 tasks at 0
 
-
                                                                                                              median 40.0
            Claude Opus 5.5
                                                                                                              quartiles 26, 56
            39.6 mean
            95% interval 36.0 to 43.2                                                                         0 tasks at 0
-
 
                                                                                                              median 34.8
            GPT-6.1 Sol
@@ -1334,13 +1232,11 @@ Figure 8 shows the per-task scores behind the means of Table 3.
            38.2 mean
            95% interval 34.2 to 42.3                                                                         2 tasks at 0
 
-
                                                                                                              median 25.1
            GLM-5.3
                                                                                                              quartiles 14, 45
            28.6 mean
            95% interval 25.0 to 32.3                                                                         8 tasks at 0
-
 
                                                                                                              median 23.2
            Grok 4.7
@@ -1352,14 +1248,9 @@ Figure 8 shows the per-task scores behind the means of Table 3.
     median, quartile box
                                   starter solution          score of one task                         upper bound
 
-
 Figure 8 At every quartile, the scores of Claude Opus 5.5 and GPT-6.1 Sol lie above the scores of the expert solutions.
 Each dot is the score of one task, from 0 (the starter solution) to 100 (the upper bound). Each box spans the first
 to third quartile of a row, with the median as a heavy line, and the diamond shows the mean on its 95% bootstrap
 interval over tasks. The right column gives the median, the quartiles, and the number of tasks scored 0.
 
-
-
-
                                                           22
-

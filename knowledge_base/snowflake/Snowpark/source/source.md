@@ -12,7 +12,6 @@ Topic: snowflake
                Gaurav Jain, Eugene Retunsky, Mike Halcrow, Derek Denny-Brown, Istvan Cseri, Tyler Akidau, Yuxiong He
                                                               Snowflake, Inc
 
-
     Abstract—Snowflake revolutionized data analytics with an          extension to allow customers to run user-authored workloads in
 elastic architecture that decouples compute and storage, enabling     Python and other programming languages to process data within
 scalable solutions supporting data architectures like data lake,      Snowflake. We focused on three key objectives as we designed
@@ -224,9 +223,6 @@ observe on average 92.58% environment cache hit rate.                  cycle of 
                                                                        P percentile value, with a multiplier factor F, as the query’s
                                                                        memory consumption estimation.
 
-
-
-
             Fig. 4. Query Initialization Latency Comparison                    Fig. 5. Static Memory Allocation vs. Dynamic Estimation
     Figure 5 presents the visualization of 50 sampled production        We validated the redistribution approach using the TPCx-
 workloads across different memory consumption ranges to             BB [13] benchmark. Among queries with UDFs, we see
@@ -361,4 +357,3 @@ bringing this innovative solution to users. It is an honor and a           corre
                                                                            Speech, and Language Processing. 2008 Apr 15;16(4):757-65.
 privilege to work with such an outstanding team, and we are
 constantly inspired by their excellence.
-

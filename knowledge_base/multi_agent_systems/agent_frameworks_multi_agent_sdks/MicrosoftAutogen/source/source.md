@@ -26,8 +26,6 @@ Commit: 027ecf0a379bcc1d09956d46d12d44a3ad9cee14
 
 </div>
 
-
-
 # AutoGen [![Maintenance Mode](https://img.shields.io/badge/status-maintenance%20mode-orange)](https://github.com/microsoft/agent-framework)
 
 **AutoGen** is a framework for creating multi-agent AI applications that can act autonomously or work alongside humans.
@@ -41,14 +39,11 @@ Commit: 027ecf0a379bcc1d09956d46d12d44a3ad9cee14
 >
 > Microsoft Agent Framework (MAF) is the enterprise‑ready successor to AutoGen. Microsoft Agent FrameworkAF in now available as a production-ready release: stable APIs, and a commitment to long-term support. Whether you're building a single assistant or orchestrating a fleet of specialized agents, Microsoft Agent Framework 1.0 gives you enterprise-grade multi-agent orchestration, multi-provider model support, and cross-runtime interoperability via A2A and MCP.
 
-
-
 ## Installation
 
 AutoGen requires **Python 3.10 or later**.
 
 ```bash
-
 
 # Install AgentChat and OpenAI client from Extensions
 pip install -U "autogen-agentchat" "autogen-ext[openai]"
@@ -58,18 +53,13 @@ The current stable version can be found in the [releases](https://github.com/mic
 
 ```bash
 
-
 # Install AutoGen Studio for no-code GUI
 pip install -U "autogenstudio"
 ```
 
-
-
 ## Quickstart
 
 The following samples call OpenAI API, so you first need to create an account and export your key as `export OPENAI_API_KEY="sk-..."`.
-
-
 
 ### Hello World
 
@@ -89,14 +79,11 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-
-
 ### MCP Server
 
 Create a web browsing assistant agent that uses the Playwright MCP server.
 
 ```python
-
 
 # First run `npm install -g @playwright/mcp@latest` to install the MCP server.
 import asyncio
@@ -104,7 +91,6 @@ from autogen_agentchat.agents import AssistantAgent
 from autogen_agentchat.ui import Console
 from autogen_ext.models.openai import OpenAIChatCompletionClient
 from autogen_ext.tools.mcp import McpWorkbench, StdioServerParams
-
 
 async def main() -> None:
     model_client = OpenAIChatCompletionClient(model="gpt-4.1")
@@ -125,14 +111,11 @@ async def main() -> None:
         )
         await Console(agent.run_stream(task="Find out how many contributors for the microsoft/autogen repository"))
 
-
 asyncio.run(main())
 ```
 
 > **Warning**: Only connect to trusted MCP servers as they may execute commands
 > in your local environment or expose sensitive information.
-
-
 
 ### Multi-Agent Orchestration
 
@@ -145,7 +128,6 @@ from autogen_agentchat.agents import AssistantAgent
 from autogen_agentchat.tools import AgentTool
 from autogen_agentchat.ui import Console
 from autogen_ext.models.openai import OpenAIChatCompletionClient
-
 
 async def main() -> None:
     model_client = OpenAIChatCompletionClient(model="gpt-4.1")
@@ -179,14 +161,11 @@ async def main() -> None:
     await Console(agent.run_stream(task="What is the integral of x^2?"))
     await Console(agent.run_stream(task="What is the molecular weight of water?"))
 
-
 asyncio.run(main())
 ```
 
 For more advanced multi-agent orchestrations and workflows, read
 [AgentChat documentation](https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/index.html).
-
-
 
 ### AutoGen Studio
 
@@ -200,12 +179,9 @@ Use AutoGen Studio to prototype and run multi-agent workflows without writing co
 
 ```bash
 
-
 # Run AutoGen Studio on http://localhost:8080
 autogenstudio ui --port 8080 --appdir ./my-app
 ```
-
-
 
 ## Why AutoGen?
 
@@ -233,8 +209,6 @@ The ecosystem also supports two essential _developer tools_:
 You can use the AutoGen framework and developer tools to create applications for your domain. For example, [Magentic-One](./python/packages/magentic-one-cli/) is a state-of-the-art multi-agent team built using AgentChat API and Extensions API that can handle a variety of tasks that require web browsing, code execution, and file handling.
 
 For community support, visit our [Discord server](https://aka.ms/autogen-discord) or [GitHub Discussions](https://github.com/microsoft/autogen/discussions). Note that AutoGen is now community-managed and responses may be limited.
-
-
 
 ## Where to go next?
 
@@ -271,4 +245,3 @@ For community support, visit our [Discord server](https://aka.ms/autogen-discord
 - SECURITY.md (~41 lines)
 - SUPPORT.md (~17 lines)
 - TRANSPARENCY_FAQS.md (~59 lines)
-

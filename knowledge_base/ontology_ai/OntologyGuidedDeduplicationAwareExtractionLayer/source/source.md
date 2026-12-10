@@ -10,13 +10,8 @@ Topic: ontology_ai
                                             Layer for Knowledge Graph Construction from
                                                       Heterogeneous Documents
 
-
-
                                                Vaibhav Dangaich                   Kevin Lewis             Kundeshwar Pundalik
                                              vaibhavdangaich@gmail.com       kevin.lewis@konectu.in         kundeshwar@konectu.in
-
-
-
 
 arXiv:2607.28662v1 [cs.AI] 22 Jul 2026
                                                                                     Abstract
@@ -41,7 +36,6 @@ arXiv:2607.28662v1 [cs.AI] 22 Jul 2026
                                               with no false merges, and corrected seven classes of silent quality defect, ranging from
                                               a bug that truncated source text by a single character to the systematic duplication of
                                               entities that carried title prefixes.
-
 
                                          Keywords: ontology-guided extraction, knowledge graph construction, entity resolution,
                                          retrieval-augmented generation, large language models
@@ -93,34 +87,22 @@ deduplication in one namespace. The current system is therefore refactored into 
     • providers/ (local.py, gemini.py, base.py):              pluggable LLM backends with
       environment-driven provider switching, per-request timeouts, and retry budgets.
 
-
-
-
                                                  2
                                                   Neo4j ontology graph
                                                      live vector retrieval
-
-
-
 
                                                                     five-stage extraction pipeline
       Kafka stream          Format                                                                                   Validated JSON
   ingested-objects          router                                                                                   knowledge graph
                                                  S1 extract       S2 clean    S3 merge     S4 2nd pass   S5 enrich
 
-
-
-
                                               Qwen3.5-9B (vLLM) / Gemini
                                                      provider-switchable
-
-
 
 Fig. 1: High-level architecture of the extraction layer. The Kafka consumer routes each document by MIME
 type into the five-stage extraction pipeline (detailed in Fig. 15); the ontology graph steers the type vocabulary
 at Stage 1; the LLM provider is switchable between the local vLLM endpoint and Gemini; the final output is a
 validated JSON knowledge graph.
-
 
 1.1      Contributions
 
@@ -141,7 +123,6 @@ extensively studied in the entity resolution literature [7, 8], yet existing app
 require dedicated training data or pre-linked knowledge bases. Our contribution is a zero-overhead,
 rule-based deduplication pipeline that operates as a post-processing layer over LLM-extracted entities.
 
-
 The Initial Challenge.       Prior to this enhancement, the system exhibited several limitations:
 
        • Extracted entities possessed only a single alias (the base name as it appeared in the text).
@@ -156,7 +137,6 @@ The Initial Challenge.       Prior to this enhancement, the system exhibited sev
          and “Elena Petrova,” a malware analyst at Vektor Signal, could be falsely consolidated despite
          representing different individuals).
 
-
 The Applied Solution. A six-stage post-extraction enhancement pipeline (detailed in Section 6.2)
 addresses these limitations: algorithmic alias expansion to five-plus variants per entity, fuzzy
 source-text mining for spelling variations [9], linguistically aware similarity scoring [10],
@@ -165,7 +145,6 @@ context-validated duplicate detection that matches roles, organisations, and loc
                                                               3
 any merge, qualifier-preserving relationship deduplication, and sequence-ordered parallel output
 buffering.
-
 
 Results. This methodology improved search recall from approximately 70% to 95% while
 maintaining a zero false-positive rate.
@@ -180,7 +159,6 @@ modes our system confronts in production: fragmented type vocabularies, hallucin
 and a bias toward entity description over relation extraction. Our contribution is not a new extraction
 model but an architecture that constrains and repairs a stock model’s output at every stage.
 
-
 Ontology grounding and retrieval augmentation. An ontology is a formal specification of a
 shared conceptualisation [17]; grounding extraction in such a schema is what keeps the emitted type
 vocabulary coherent. Retrieval-augmented generation [6] conditions generation on retrieved free
@@ -189,7 +167,6 @@ by embedding similarity and injecting it into the extraction prompt. The central
 to generic classes adapts PageRank [18] to schema retrieval. To our knowledge the combination of
 live graph retrieval, subclass expansion, and predicate full-text search for extraction-time grounding
 has not been described before.
-
 
 Entity resolution and name matching. Entity resolution traces to the probabilistic record-linkage
 theory of Fellegi and Sunter [19] and has since matured into a broad field [20, 7], with blocking
@@ -219,7 +196,6 @@ Phase 2 re-reads the text alongside the extracted entity catalog and focuses sol
 including temporal and contextual qualifiers. The outputs are consolidated by qualifier-preserving
 deduplication (Fig. 11), after which Phase 3 (post-extraction enhancement, Figs. 7–10) refines the
 entity data.
-
 
                                                    4
 3.2    Quality-gated relationship second pass
@@ -256,10 +232,8 @@ metrics and domain-specific extraction completeness.
 For extensive documents, content is partitioned to respect LLM context limits. The chunking strategy
 differs by content type:
 
-
 PDF and OCR text. Pages are grouped into fixed-size windows (default chunk_pages=5,
 one-page neighbor overlap on each side).
-
 
 Plain text and database records. Character-range chunking is used with configurable overlap
 (default: 8,000-char chunks, 1,000-char overlap). Each chunk is prefixed with an explicit
@@ -275,9 +249,6 @@ Following chunk-level extraction across all formats:
       • Phase 3 enhancements are applied to the consolidated entity set, ensuring that name variations
         discovered in any specific chunk propagate throughout the document’s extracted data.
 
-
-
-
                                                    5
 3.4   Robustness and error recovery
 
@@ -289,7 +260,6 @@ maximum recoverable structure rather than a hard failure. When the main relation
 fails due to entity count exceeding the model’s capacity, a simplified fallback retries with the top-20
 entities and a capped 30,000-character evidence window, recovering partial relationship coverage
 rather than returning an empty result.
-
 
 Failure tracking for re-runs. Chunks that hit unrecoverable errors (e.g. context-window overflow
 on the local vLLM endpoint) are appended as self-contained JSONL records to a persistent failure
@@ -312,7 +282,6 @@ analytics. To make extraction more solid and predictable, we constrain the model
 description of the relevant ontology classes and predicates into the extraction prompt. The question
 is which part of the ontology to inject, and how to choose it; this is where the design evolved from
 static slices to live graph retrieval.
-
 
 The First Approach: Static Catalog Slices. The initial design pre-compiled the ontology into a set
 of domain slices. An offline build step (build_ontology_catalog.py) walked the ontology and
@@ -352,7 +321,6 @@ structural limitations:
     • Budget pressure. Injecting whole domains (∼17.7 K tokens in the worst case) crowds out
       document content in a 32 K-token window.
 
-
 The Current Approach: Live Graph Retrieval. We replace the static slice with live,
 content-conditioned retrieval of the ontology, in the spirit of retrieval-augmented generation [6]
 but targeting a formal class hierarchy rather than free text. A curated ontology is materialised
@@ -386,9 +354,6 @@ context_composer.py) comprises five elements:
       for sixty seconds and extraction proceeds un-guided rather than blocking; ontology grounding
       is an enhancement, never a hard dependency.
 
-
-
-
                                                   7
 Novel-Type Flagging. Grounding is steering, not a hard constraint: the prompt instructs the model
 to use a catalogue type where one fits and otherwise to mark the emission as novel. After extraction,
@@ -398,13 +363,11 @@ sets _novel_type/_novel_predicate markers on those absent from the schema. These
 downstream as candidate ontology extensions for human review, so the schema can grow from real
 data without the model silently fragmenting the existing vocabulary.
 
-
 Engineering Note. Because the Neo4j async driver and the embedding HTTP client bind to the
 event loop on which they are first used, the retriever runs its coroutines on a single dedicated daemon
 event loop (_run_coro with a 15-second timeout) rather than calling asyncio.run() per extraction,
 which would create a fresh loop each time and trigger “future attached to a different loop” errors
 from the cached singletons.
-
 
 Impact. Content-conditioned retrieval injects only the handful of classes a document actually
 needs, aligning emitted types with the formal ontology while keeping prompt overhead bounded.
@@ -413,38 +376,27 @@ schema rather than a bag of ad-hoc labels. Fig. 2 summarises the mechanism end-t
 
         Document chunk (content sample)                                  Ontology-aligned entities & relationships
 
-
                                                     version cache
         Multi-span windowing + embedding           + circuit breaker
                                                                                      Novel-type flagging
         ∼4 overlapping windows, 300-char overlap                                → proposed ontology extensions
 
-
                                                        Neo4j
     Vector query over class/predicate embeddings      ontology                Injected into extraction prompt
             db.index.vector.queryNodes                 graph                           → LLM extraction
-
-
 
             PageRank-penalised scoring
                                                                                   Ontology catalog block
      score(𝑐) = cos(𝑞, 𝑐) 1 − 𝜆 pr(𝑐) , 𝜆 = 0.4                               only the relevant classes + predicates
 
-
-
                    Dynamic cut-off
         keep ≥ 0.72, trim to token budget (∼5k)
-
-
-
 
 Fig. 2: Ontology-guided extraction via live graph retrieval, read as a U-shaped flow: the left column retrieves
 (window, embed, query, score, threshold), the bottom arrow hands the surviving classes across, and the right
 column injects (catalog block, prompt, novel-type flagging, aligned output). The Neo4j ontology graph sits
 between the columns; retrieval is cached by ontology version and protected by a circuit breaker, so a graph
 outage degrades to un-guided extraction rather than blocking.
-
-
 
 Measured Impact on Injection Size. The shift from domain slices to class-level retrieval produces
 a large, directly measurable reduction in the catalog prompt overhead. On a representative document,
@@ -490,7 +442,6 @@ Table 2: Catalog injection size for a representative document: domain slices ver
          Irrelevant classes carried   many (domain padding)          none (thresholded)     eliminated
          Context freed for content             —                      ∼10,500 tokens        reclaimed
 
-
 removed. Crucially, the smaller block is not a truncation of the larger one: the ∼700 retained
 tokens are precisely the classes the content embeds closest to, whereas the ∼11,200-token slice was
 dominated by domain-mates that happened to be bundled together.
@@ -503,7 +454,6 @@ predicate that should have been injected fell out of the catalog, or where the i
 correct but insufficiently specific. Each gap traces to one design decision in the baseline retriever,
 and each admits a targeted refinement (Table 3). Fig. 3 shows the refined pipeline with the five
 refinements marked in place.
-
 
 G1: Term vectors alongside content vectors. A 1,500-character window such as “The SSP
 directed the 12th Battalion along the LoC during Operation Vijay . . . ” embeds into an average
@@ -559,7 +509,6 @@ Term vectors match the terse register of ontology labels far more tightly than r
             Infantry), so the relevant
             predicate never matches.
 
-
 G2: Subclass expansion. Vector retrieval rewards the classes whose definitions resemble the
 content, which systematically favours well-described general classes. If Organization retrieves
 at 0.85, the baseline injects it, and only it, so the model, steered by the catalog, dutifully emits
@@ -569,7 +518,6 @@ for every class with adjusted score ≥ 0.80, one Cypher hop down the subClassOf
 the direct children at a score of 0.78 (just above the floor, below their parent). The model now sees
 the specific options alongside the general one and can choose the tighter fit.
 
-
 G3: Predicate full-text search. The baseline reaches predicates only relationally: a predicate
 enters the catalog if its declared domain or range points at a retrieved class. Predicates
 without domain/range annotations (common among upper-ontology imports) can never be retrieved,
@@ -578,10 +526,8 @@ route: a full-text index over ObjectProperty labels and definitions is queried w
 from G1, so a document about command relationships surfaces controls, mediates-access-to,
 and operates even when their schema annotations are absent. The route is additive and non-fatal:
 
-
                                                        10
 if the index is missing, retrieval proceeds on the relational route alone.
-
 
 G4: Density-ranked windows. Fixed offsets at characters 0, 1200, 2400, 3600 ignore both
 paragraph structure and information density: a window boundary can bisect a sentence, and the
@@ -593,7 +539,6 @@ the window size, and scores each window by proper-noun density
                                                        |𝑤|
 embedding the top windows by density instead of by position. Entity-dense sections, the ones that
 actually determine which ontology classes matter, always enter the embedding queue first.
-
 
 G5: Subclass-aware predicate matching. G3 opens a content-driven route to predicates, but
 the original relational route stays brittle for a subtler reason: it matches a predicate only when
@@ -608,7 +553,6 @@ up its subClassOf chain and matches predicates whose domain or range is the clas
 ordering candidates by hop distance so the closest-anchored (most specific) predicates win the token
 budget. It is the predicate-side analogue of G2: where G2 expands classes one hop downward, G5
 matches predicates against the retrieved class’s upward ancestor chain.
-
 
 Measured Effect. The refinements change which classes reach the prompt, and the change is visible
 immediately on real documents. On a document describing intelligence-service support to a militant
@@ -637,48 +581,31 @@ Table 4: Top retrieved classes for a representative intelligence document, befor
                      —                   —        Military Formation                0.780
                      —                   —        Security Force (via G2)           0.78
 
-
-
                                                       11
                                  Document chunk (content sample)
-
-
 
         G4
                      Paragraph-aware windows, ranked by proper-noun density
                              top windows by 𝑑 (𝑤) , not by character position
 
-
-
                        Window vector                                Term vector             G1
                     𝑒 (𝑤) : prose embedding              𝑒( 12th Bn | Op Vijay | SSP )
-
-
 
                                                                                                     Neo4j
                           Vector query: both vectors, best match per class                         ontology
                      PageRank penalty + 0.72 floor + token budget (baseline, retained)              graph
 
-
-
         G2
                   Subclass expansion: children of classes ≥ 0.80 injected at 0.78
                                        one subClassOf hop downward
-
-
 
         G3
                 Predicate recovery: subclass-aware domain/range + full-text search          G5
                  anchors on ancestors of retrieved classes (G5) ∪ key terms → Lucene (G3)
 
-
-
                  Refined ontology catalog (specific classes + recovered predicates)
 
-
-
                   Injected into extraction prompt → ontology-aligned extraction
-
 
 Fig. 3: The refined retrieval pipeline. The five refinements (red badges) slot into the baseline of Fig. 2 without
 altering its architecture: G4 re-orders what gets embedded, G1 adds a second query vector per window, G2
@@ -686,9 +613,6 @@ widens class coverage downward from high-confidence matches, and G3 and G5 widen
 routes: G3 opens a content-driven full-text route, while G5 makes the relational route subclass-aware so
 predicates anchored on generic ancestors still reach the catalog. All five are additive: disabling any refinement
 degrades precision, never availability.
-
-
-
 
 Table 5: Predicate retrieval on a military command passage (Force Command Northern Areas commanding
 the Northern Light Infantry), before and after the subclass-aware route (G5). The baseline’s exact-label match
@@ -704,9 +628,6 @@ returns three tangential predicates; G5 surfaces the canonical hierarchy family 
     Hierarchy family               none                                         complete
     present
 
-
-
-
                                                                12
 4.2     From retrieval to canonical relationships: prompt guards and finalization conformance
 
@@ -717,7 +638,6 @@ downstream of retrieval close that gap (one at the prompt, two at finalization),
 conform to the schema regardless of the model’s discipline. They are the relationship-side analogue
 of the entity canonical_iri mapping (which the tagger applies to entity types but not to predicates),
 and they compose as defense in depth: retrieval steers, the prompt restrains, finalization enforces.
-
 
 Over-extraction: the fan-out guard. Asked to “find ALL relationships,” the model templates a
 pattern across every plausible entity pair. On an intelligence document about disputed territory it
@@ -738,8 +658,6 @@ guard.
                          Total relationships                           258      112
                          Most-concentrated predicate share            45%      16%
                          Distinct predicate types                       63       29
-
-
 
 Direction: rank-guarded orientation. Asymmetric hierarchy predicates (subordinate to, part
 of, commands) carry a fixed semantic direction, but the model orders source/target inconsistently:
@@ -763,7 +681,6 @@ converges to one canonical edge.
       FCNA (inverse)
       FCNA -[commands]-> NLI (downward)                     NLI -[subordinate to]-> FCNA
       NLI -[subordinate to]-> FCNA (already right)          NLI -[subordinate to]-> FCNA
-
 
                                                      13
 Vocabulary: ontology-grounded canonicalization with novel flagging. The tagger maps entity
@@ -790,7 +707,6 @@ The earlier system handled plain text and PDF. The current consumer routes by MI
 extension to format-specific handlers, unifying every format onto the same two-phase extraction and
 finalisation backend.
 
-
 Spreadsheets (XLSX): Plan-Then-Execute. Per-row LLM extraction over a spreadsheet is both
 wasteful and inconsistent. Instead, the spreadsheet handler uses a deterministic plan-then-execute
 strategy: (1) inspect the workbook to build a bounded sample (header tokens, merged-cell ranges,
@@ -804,7 +720,6 @@ parse, so silent data loss in date columns becomes a visible, reviewable signal 
 field. This yields one LLM call per workbook template instead of one per row, with reproducible
 execution.
 
-
 Office Documents (DOCX, PPTX): Virtual Pages. Word and PowerPoint files are converted into
 “virtual pages” so they can reuse the PDF text pipeline unchanged. the Word handler prefers Docling
 for layout-aware Markdown (falling back to python-docx), flattens tables to pipe-delimited rows,
@@ -815,51 +730,30 @@ pipe-rows, and speaker notes as a separate page. For both, if the extracted text
 images before chunking. The virtual pages then flow through the same chunked text pipeline as a
 born-digital PDF.
 
-
 PDF and Images. The PDF path (Section 5.1) classifies each page and routes born-digital pages
 through layout-aware text extraction and scanned pages through the vision/OCR pipeline; standalone
 images go directly to vision. All paths converge on the same finalisation stage, so deduplication, type
 normalisation, and ontology grounding apply uniformly regardless of source format. Fig. 4 shows
 the routing topology.
 
-
-
-
                                                   14
                                           Kafka record (MIME type + file extension)
 
-
-
-
                                                 Format router (process_record)
 
-
-
-
                 PDF                            XLSX                       DOCX / PPTX                 Image
-
-
-
 
          per-page classifier:              plan-then-execute                virtual pages           vision VLM
          text / OCR / mixed              1 LLM call / template           reuse PDF pipeline         transcription
 
-
-
-
                                  Unified two-phase extraction + ontology grounding + finalisation
 
-
-
-
                                                 Validated JSON knowledge graph
-
 
 Fig. 4: Multi-format routing. The consumer dispatches each record by MIME type and extension to a
 format-specific handler (per-page-classified PDF, plan-then-execute spreadsheets, virtual-page Office
 documents, or vision-transcribed images), and every path converges on the same two-phase extraction,
 ontology grounding, and finalisation backend, so downstream processing is format-agnostic.
-
 
 5.1     Per-page OCR classification and PDF routing
 
@@ -874,7 +768,6 @@ routes individual pages to the optimal extraction path.
 Problem. Treating an entire PDF as either text or OCR causes information loss: routing a mixed
 PDF entirely through text extraction silently drops scanned pages, while routing it entirely through
 OCR wastes compute on born-digital pages and may degrade text extraction quality.
-
 
 Solution. A six-signal per-page classifier using PyMuPDF’s low-level page analysis API determines
 whether each page should be processed via text extraction, OCR/vision, or skipped entirely.
@@ -915,27 +808,20 @@ case, with skip as the final default:
         5      𝐷           drawing/path primitives          text drawn as vectors                           > 200
         6      𝑋           xref image count                 gates signal 3’s computation                     >0
 
-
             A mixed 10-page PDF under per-page classification:
-
 
              text        text       ocr         ocr        text          ocr     text      ocr        skip       text
             𝐶=2840      𝐶=3105    𝐼blk =.91   𝐼blk =.88   𝐶=1990        𝐷=412   𝐶=2470   𝐼xref =.67   𝐶=0       𝐶=3320
 
-
               p1          p2         p3          p4         p5           p6       p7        p8         p9         p10
 
-
             6 text / 9 usable = 0.67 ⇒ mixed route: text pages → text extraction, ocr pages → vision; merged downstream
-
 
 Fig. 5: Per-page classification on a mixed document. Each page carries the signal that decided it: born-digital
 pages pass on character count, scanned pages trip the image-coverage thresholds, page 6 is the
 vector-drawn-text edge case (zero characters, 412 drawing primitives), and the empty page 9 is skipped. The
 text-page ratio then routes the document as a whole (ratio rule below), here into the mixed path, where neither
 the scanned appendix nor the digital body is lost.
-
-
 
 Signal Design Rationale. The six signals were chosen to cover distinct categories of page content:
 
@@ -1002,7 +888,6 @@ through the appropriate pipeline:
 When all extraction paths fail (e.g., due to corrupted pages), the system returns an empty but valid
 ExtractionResult rather than raising an exception, ensuring downstream pipeline stability.
 
-
 Impact. Mixed PDF support eliminates the information loss caused by binary routing. For a
 45-page document with 30 text pages and 15 scanned pages, the previous approach would either
 miss all scanned content (text path) or wastefully OCR all 30 born-digital pages (OCR path). The
@@ -1024,7 +909,6 @@ threads them through the existing classes, drawing on entity-resolution design p
 in [7]. Fig. 6 contrasts the two generations; shaded fields and cards mark what the deduplication
 upgrade added.
 
-
 Schema Improvements. Fig. 6 carries most of the story: entities now hold five-plus
 aliases with per-alias provenance (AliasOccurrence: discovery source, occurrence count,
 confidence), disambiguation records track contextual attributes (role, organisation, location [29])
@@ -1032,7 +916,6 @@ and scored duplicate flags with actionable merge recommendations, and every resu
 dedup_candidates for automated processing or human review. One addition is not visible in
 the figure: a coverage_warnings list records soft quality signals raised during extraction, such as a
 document yielding many entities but disproportionately few relationships (Section 7.3) or spreadsheet
-
 
                                                  17
            Legacy schema                                     Enhanced schema
@@ -1065,15 +948,12 @@ document yielding many entities but disproportionately few relationships (Sectio
                                                    entities[], relationships[]
                                                    dedup_candidates[]
 
-
-
 Fig. 6: Schema evolution. The legacy schema (left) carried one alias per entity and a bare disambiguation
 fingerprint. The enhanced schema (centre) expands aliases to five-plus variants with per-alias provenance,
 threads contextual evidence and duplicate flags through Disambiguation, and exports dedup_candidates on
 every result. Three new record types (right, green) carry the deduplication evidence: which context
 distinguishes same-named entities, where each alias was discovered, and why a pair is a merge candidate.
 Relationship and Provenance are unchanged.
-
 
 date cells that failed to parse (Section 5), so downstream consumers see where extraction may be
 incomplete rather than discovering it silently.
@@ -1095,7 +975,6 @@ Problem. An entity extracted as “John Doe” limits search retrievability if u
 like “J. Doe” or “JD.” As demonstrated by Christen [23], personal name abbreviation patterns are a
 leading cause of missed matches in record linkage.
 
-
 Formulation. Let a person’s name 𝑁 be an ordered sequence of tokens 𝑊 = (𝑤 1 , 𝑤 2 , . . . , 𝑤 𝑘 ).
 We define a transformation set F of abbreviative permutations, applied only when 𝑇 = Person and
 𝑘 ≥ 2; the expanded alias set is
@@ -1105,11 +984,7 @@ Every transformation is deterministic, so the expansion is repeatable, auditable
 cost. Fig. 7 shows the full expansion radiating from a single extracted name; each spoke is annotated
 with the transformation that produced it.
 
-
 Impact.       Expands search coverage deterministically with zero false positives and zero LLM cost.
-
-
-
 
                                                                18
                                                            Jon Doe
@@ -1121,7 +996,6 @@ Impact.       Expands search coverage deterministically with zero false positive
                                                    𝑤𝑘
                                                                                      𝑤1
 
-
                                                                John
                                                                Doe
                                                                                      𝑤1 [
@@ -1129,22 +1003,17 @@ Impact.       Expands search coverage deterministically with zero false positive
                                       0] 𝑤𝑘                                                      𝑘 [0
                                𝑤1 [                                                                     ].
 
-
                  JD                                                                                             J.D.
 
-
                green spokes: deterministic F transformations    dashed: variants recovered later from the source text
-
 
 Fig. 7: Algorithmic alias expansion. A single extracted name deterministically radiates to its abbreviative
 variants; each spoke carries the transformation that generated it. The dashed spoke shows where source-text
 mining (Fig. 8) later adds genuine spelling variants the transformations cannot predict.
 
-
 6.2.2   PDF text mining with fuzzy matching
 Problem. Source documents often contain unextracted spelling variations (e.g., “Jon Doe” when
 “John Doe” was extracted) or shorthand references.
-
 
 Mathematical Formulation. We employ the Ratcliff/Obershelp similarity metric [9], as
 implemented by Python’s difflib.SequenceMatcher:
@@ -1168,8 +1037,6 @@ Table 9: Acceptance rules of the source-text variant miner (𝜏 = 0.85).
            Initial reference          word𝑖 \“.” = 𝑤 first [0] ∧ word𝑖+1 ⊒ 𝑤 last [:3]                       “J. Doe”
            Spelling variant           𝑆(word𝑖 , 𝑤 first ) ≥ 𝜏 ∧ word𝑖+1 ⊒ 𝑤 last [:3]                        “Jon Doe”
 
-
-
 Impact. Discovers 85–90% of spelling variations present in the source text, balancing precision
 (via the 0.85 threshold) with recall.
 
@@ -1192,13 +1059,11 @@ Fig. 8: Source-text variant mining in action. The miner scans the raw document f
 extracted name under the two rules of Table 9: an initial-style reference (blue) and a fuzzy spelling variant
 (orange, Ratcliff/Obershelp 𝑆 = 0.86). Both land in the entity’s variant dictionary with their provenance.
 
-
 transliteration variants (“John” / “Jon” / “Jhon”), and (3) genuine abbreviations versus coincidental
 first-letter matches. As noted by Navarro [25], approximate string matching algorithms are inherently
 language-agnostic without explicit morphological augmentation. Cross-lingual name matching
 research [10, 28] has demonstrated that morphological normalisation significantly improves recall
 for inflected name forms.
-
 
 Mathematical Formulation. Rather than a priority-ordered tier model, the implementation uses
 a five-signal weighted composite over independent similarity dimensions, each capturing a distinct
@@ -1229,30 +1094,22 @@ support rather than reported as a single opaque number. The signal weights are c
 constants, leaving a path to learned weights once labelled match data are available. Fig. 9 illustrates
 the signal computation and composite for a representative pair.
 
-
-
-
                                                               20
                             Per-signal breakdown: “John Doe” vs. “Jon Doe”
-
 
 Jaro-Winkler (𝑤 =0.30)   Double Metaphone (𝑤 =0.25)    Token overlap (𝑤 =0.20)   Abbreviation (𝑤 =0.15)       Cultural (𝑤 =0.10)
         0.956                      1.000                       0.800                    0.000                      1.000
 
-
                                       Composite score: 0.924      reason: phonetic_strong
-
 
                          strong-signal boost: max 𝑘 𝜎𝑘 = 1.0 ≥ 0.90, composite 0.87 ≥ 0.80, no boost needed
                                    exported as NameMatchResult(0.924, "phonetic_strong", signals)
-
 
 Fig. 9: Five-signal composite scoring for “John Doe” vs. “Jon Doe”. The Double Metaphone and
 cultural-variant signals both score 1.0 (same phonetic code, same transliteration family); Jaro-Winkler scores
 0.956; token overlap 0.80 (partial word match on first token). The weighted composite is 0.924, labelled
 phonetic_strong. The per-signal breakdown travels with the result, making every match auditable
 downstream.
-
 
 Impact. The weighted composite captures all three categories of name variation simultaneously
 rather than committing to a single signal. The per-signal breakdown enables interpretable matching:
@@ -1269,7 +1126,6 @@ Relying solely on name similarity leads to false merges. This challenge is well-
 entity disambiguation literature [29, 30], where contextual features are essential for distinguishing
 co-referent from non-co-referent mentions.
 
-
 Mathematical Formulation. Let an entity 𝑒 be associated with a contextual attribute set 𝐶𝑒 =
 {role, org, loc}. We define a contextual agreement function:
                                        
@@ -1285,7 +1141,6 @@ Candidate pairs (same type, Sim ≥ 0.75) are placed on two axes, name similarit
 agreement Δ, and the cell they land in is the decision. Fig. 10 shows the decision surface with the
 canonical false-merge example pinned where context vetoes a high name score.
 
-
 Impact. Essential for preventing false positives. Context validation ensures that entities with
 similar names but disparate contexts are accurately identified as distinct entities.
 
@@ -1294,40 +1149,29 @@ Problem. Multi-phase extraction can yield duplicate relationships with varying l
 (e.g., one extraction includes a date qualifier, another does not), artificially inflating edge counts and
 fragmenting contextual data.
 
-
                                                              21
                              context agrees Δ = 1                         context conflicts Δ = 0
-
 
                                  auto_merge                                 different_contexts
          Sim > 0.95
                                  confidence: high                                 kept distinct
 
-
-
                                manual_review                                different_contexts
   0.90 < Sim ≤ 0.95
                                 confidence: medium                                kept distinct
-
-
 
                               different_contexts                            different_contexts
   0.75 ≤ Sim ≤ 0.90
                                   low similarity                                  kept distinct
 
-
-
-
                                                     Pinned example:   Elena Petrov (combustion scientist, Khamsin Institute)
                                                                       Elena Petrova (malware analyst, Vektor Signal)
                                                     Sim = 0.85 (gender suffix), but role conflict ⇒ Δ = 0 ⇒ kept distinct
-
 
 Fig. 10: The context-validated decision surface. Name similarity alone never merges: only the top-left cell
 (very high similarity and full contextual agreement on role/organisation/location) auto-merges, the band below
 it goes to human review, and any contextual conflict forces the pair into the distinct column regardless of how
 alike the names are. The pinned pair shows the false merge this design prevents.
-
 
 Mathematical Formulation. Let a relationship be a tuple 𝑟 = (𝑢, 𝑣, 𝑡, 𝑄), where 𝑢, 𝑣 are nodes,
 𝑡 is the edge type, and 𝑄 is a dictionary of qualifiers. If two relationships 𝑟 1 and 𝑟 2 share the same
@@ -1352,34 +1196,27 @@ Fig. 11 traces three extractions of the same real-world edge collapsing into one
       (per_001, org_001, EMPLOYED_BY)                                                 same key 𝐾 = (𝑢, 𝑣, 𝑡 )
       Q = {}                         chunk 2                                         ⇒ qualifier-preserving fold
 
-
                                                                        (per_001, org_001, EMPLOYED_BY)
       (per_001, org_001, EMPLOYED_BY)
                                                                        Q = {date: 2024-06-15,
       Q = {date: 2024-06-15}         chunk 4
                                                                             location: London HQ}
 
-
       (per_001, org_001, EMPLOYED_BY)                                                1 edge out, 0 qualifiers lost
       Q = {location: London HQ}     2nd pass
-
 
 Fig. 11: Qualifier-preserving relationship deduplication. Three extractions of the same edge (bare, dated, and
 located) share the identity key (𝑢, 𝑣, 𝑡) and fold into a single record carrying the union of their qualifiers. Naive
 key-based deduplication would have kept whichever arrived first and silently discarded the date or the location.
 
-
-
 Impact. Treats temporal and contextual metadata as primary attributes, preventing information
 loss during the deduplication process.
-
 
                                                               22
 6.2.6      Sequence-ordered parallel processing with mutex-protected output
 Problem. Parallel document processing can lead to interleaved and garbled JSON output in the
 terminal if a worker completes a shorter document while another worker is mid-output on a larger
 document.
-
 
 Solution. Employs a mutex lock to ensure atomic printing and a sequence-ordered buffering
 mechanism to emit outputs strictly in their original submission order.
@@ -1392,28 +1229,20 @@ completion order. Fig. 12 shows the mechanism on a real out-of-order completion 
 
       W1                   doc #1 (45 pp)
 
-
       W2          doc #2             doc #4
-
 
       W3               doc #3
 
-
-
 buffer                     2          3       4        results 2–4 wait: next_seq = 1 not yet complete
-
 
                                                                                 drain loop releases 1→2→3→4
 stdout                                             1        2   3      4
                                                                                 under one mutex
 
-
 Fig. 12: Sequence-ordered output under parallel processing. Three workers finish out of order: the short
 documents #2–#4 complete while the 45-page document #1 is still extracting, but their results park in the
 sequence-keyed buffer. The moment #1 lands, the drain loop emits 1→2→3→4 atomically. Operators see
 coherent, submission-ordered output; throughput keeps the full benefit of parallelism.
-
-
 
 Impact. Enables significant performance gains via parallel processing while maintaining the
 operational requirement of coherent, sequential terminal output.
@@ -1435,12 +1264,8 @@ entities, M 𝑆 is skipped when no source text accompanies the record, and the 
 the identity on an empty entity set, so the pipeline degrades gracefully rather than failing. Fig. 13
 shows the orchestration.
 
-
-
-
                                                        23
                                  ExtractionResult 𝑅 = (𝐸, 𝜌) + source text 𝑆
-
 
                                                                              no       return 𝑅
                                                             𝐸 ≠ ∅?
@@ -1450,26 +1275,17 @@ shows the orchestration.
                                        A: Algorithmic alias expansion Fig. 7
                                 Person entities only: 𝑎 (𝑒) ← 𝑎 (𝑒) ∪ expand(name(𝑒) )
 
-
-
                                         M 𝑆 : Source-text variant mining Fig. 8
                                       skipped if 𝑆 = ∅: 𝑎 (𝑒) ← 𝑎 (𝑒) ∪ mine𝑆 (𝑒)
-
-
 
                                   D: Context-aware duplicate detection Figs. 9, 10
                                 scored pairs (𝑒𝑖 , 𝑒 𝑗 , 𝑠𝑖 𝑗 , action𝑖 𝑗 ) with context validation
 
-
-
-
                                     𝑅 ′ : enriched aliases + dedup_candidates
-
 
 Fig. 13: Phase 3 orchestration as a guarded composition D ◦ M 𝑆 ◦ A. Alias expansion and text mining enrich
 entity aliases in place; duplicate detection appends scored merge candidates. Every stage is conditional, so
 missing inputs degrade the pipeline to a no-op rather than an error.
-
 
 6.4   Algorithm summary
 
@@ -1483,8 +1299,6 @@ Table 10: Summary of Core Procedures
           5   Relationship Deduplication                  Qualifier-aware merging                     Data integrity
           6   Sequence-Ordered Parallel Output            Mutex + buffering for consistency           Operational
           7   Per-Page OCR Classification                 6-signal PyMuPDF page classifier            Routing
-
-
 
 Key Contributions. This implementation advances knowledge graph extraction through the
 integration of domain-specific linguistic pattern recognition (e.g., Slavic suffixes), multi-source alias
@@ -1510,7 +1324,6 @@ follows the canonical blocking–matching pipeline of the entity-resolution lite
 learned-matching tradition of Magellan/DeepMatcher and transformer-based matchers [21, 22]. It
 runs as an optional post-extraction stage and is disabled by a single configuration flag when not
 required.
-
 
 Pipeline.   The resolution engine executes five stages (embed, block, score, decide, collect):
 
@@ -1540,16 +1353,12 @@ Pipeline.   The resolution engine executes five stages (embed, block, score, dec
       alongside the extraction output for audit and for cross-document resolution on subsequent
       runs.
 
-
 Relationship to the Rule-Based Layer. The two layers are complementary rather than redundant:
 the rule-based algorithms run first and cheaply collapse obvious surface variants and expand aliases,
 while the embedding layer catches semantically equivalent mentions that survive string matching
 and does so under blocking to remain tractable at scale. Both feed the same review queue, and
 the hard-conflict guard ensures the more aggressive embedding layer cannot override discriminating
 evidence. Fig. 14 depicts the pipeline.
-
-
-
 
                                                   25
        Extracted                                Embed                                      Blocking                                      Candidate
@@ -1558,23 +1367,18 @@ evidence. Fig. 14 depicts the pipeline.
                             Auto-merge
                             score ≥ 0.85
 
-
                            Manual review                                           Decision                                       Multi-signal scorer
                              0.60–0.85                                              engine                                            7 weighted features
-
-
 
                               Distinct
                             score < 0.60                                               Hard-conflict guard
                                                                           differing DOB / nationality / ID ⇒ never merge
-
 
 Fig. 14: Embedding-based entity resolution. Entities are embedded and blocked by the union of a FAISS
 cosine index and a Double Metaphone phonetic block; each candidate pair is scored by a weighted
 combination of seven signals; a decision engine routes the pair to auto-merge, manual review, or distinct under
 tunable thresholds. A hard-conflict guard on discriminator attributes overrides the score and forbids merging
 regardless of name similarity.
-
 
 7      Pipeline architecture and quality refinement
 7.1      Five-stage pipeline architecture
@@ -1593,11 +1397,7 @@ encompasses the six core deduplication algorithms detailed in Section 6.2.
       (PDF/text/img)         chunk, entity                                                             batched                                      (+ dedup)
                               & relation            de-loop, retype          dedup, IDs           cross-chunk LLM       mining, dedup
 
-
                                 Fig. 16                  Fig. 17               Fig. 18                 Fig. 19              Fig. 20
-
-
-
 
 Fig. 15: High-level overview of the five-stage extraction pipeline. A document enters at the left and flows
 strictly left to right through chunked LLM extraction, deterministic per-chunk cleaning, cross-chunk merging,
@@ -1608,7 +1408,6 @@ The extraction pipeline transforms raw documents into a validated JSON knowledge
 five sequential stages. Each stage addresses a distinct class of data-quality concern, from initial
 LLM extraction through normalisation, deduplication, cross-chunk relationship discovery, and
 post-extraction enrichment. The following subsections present the internal structure of each stage.
-
 
 Stage 1: LLM Extraction. The pipeline begins by splitting the input document into overlapping
 chunks of five pages each, with one page of overlap on each side to preserve cross-page context. For
@@ -1626,31 +1425,22 @@ A critical infrastructure bug was discovered during evaluation: the helper funct
                           Raw Document Input
                                PDF / Text / Image
 
-
-
-
                  Stage 1 LLM Extraction (Per Chunk)
 
                            Document Chunking
                      chunk_pages=5, overlap neighbor=1
 
-
-
                         Phase 1: Entity Extraction
                    LLM extracts typed entities from chunk text
-
 
                                                                                           Infrastructure Fix
                     Phase 2: Relationship Extraction                                       _env_int() bug:
                Dedicated LLM call with entity catalog + source text                    max(1, 0) truncated source
                                                                                            text to 1 character
 
-
-
 Fig. 16: Stage 1: LLM Extraction. The document is split into overlapping chunks; two sequential LLM calls
 extract entities and relationships per chunk. The dashed annotation marks a critical infrastructure bug where
 _env_int() defaulted the context window to one character, suppressing all per-chunk relationships.
-
 
 used max(1, 0) instead of the configured context-window size, truncating the source text fed to the
 relationship prompt to a single character and producing zero per-chunk relationships.
@@ -1661,24 +1451,16 @@ relationship prompt to a single character and producing zero per-chunk relations
                                        UPPER_SNAKE_CASE conversion + typo correction
                                    infiltrated → INFILTRATED, surveiled → SURVEILLED
 
-
-
                                             Remove Self-Referencing Relationships
                                                       Filter source == target loops
                                                           per_001 → per_001 ×
-
-
 
                                                Correct Entity Type Misassignment
                                                  Name-pattern-based type inference
                                           ‘Leviathan Submarine’ Person → Equipment
 
-
-
 Fig. 17: Stage 2: Per-Chunk Finalization. Three deterministic cleaning passes normalise relationship types,
 remove self-loops, and correct entity type misassignments before cross-chunk merging.
-
-
 
 Stage 2: Per-Chunk Finalization. Before merging results across chunks, three deterministic
 cleaning passes are applied to each chunk’s output:
@@ -1692,8 +1474,6 @@ cleaning passes are applied to each chunk’s output:
       an entity named “Leviathan Submarine” initially typed as Person is reassigned to Equipment
       based on the suffix keyword “Submarine”.
 
-
-
                                                                       27
                              Stage 3 Cross-Chunk Merging (Entity Deduplication)
 
@@ -1701,23 +1481,16 @@ cleaning passes are applied to each chunk’s output:
                                        Dynamic prefix stripping for canonical key
                                    ‘Colonel Mario Chavez’ → ‘Mario Chavez’
 
-
-
                                                Merge Chunk Results
                          Canonical-key dedup, property & alias merging, relationship ID remapping
-
-
 
                                            Consistent ID Reassignment
                               Uniform scheme: per_001, org_001, loc_001, eqp_001
                              per1, per1_2, per_087 → per_001, per_002, per_003
 
-
-
 Fig. 18: Stage 3: Cross-Chunk Merging. Title-aware normalisation produces canonical keys; entities sharing
 the same key are merged with property and alias unification; finally, all IDs are reassigned to a consistent
 scheme.
-
 
 Stage 3: Cross-Chunk Merging.                    This stage unifies entity records that were extracted
 independently from different chunks:
@@ -1735,24 +1508,16 @@ independently from different chunks:
                                                 Batch Entity Catalog
                                             batch_size=80, max_batches=8
 
-
-
                                   Cross-Chunk LLM Relationship Extraction
                                    Evidence-based discovery of inter-chunk relationships
-
-
 
                                             Relationship Deduplication
                                  Qualifier-aware merging by (source, target, type)
                                                          Fig. 11
 
-
-
 Fig. 19: Stage 4: Relationship Second Pass. The merged entity catalog is batched and sent to the LLM for
 cross-chunk relationship discovery; duplicate relationships are then merged using qualifier-aware
 deduplication (Fig. 11).
-
-
 
 Stage 4: Relationship Second Pass. Per-chunk extraction can only discover relationships whose
 participants co-occur within a single chunk. Stage 4 performs a second LLM pass over the merged
@@ -1769,19 +1534,15 @@ entity catalog to discover cross-chunk relationships:
       deduplicated by the composite key (source, target, type), with qualifier fields merged
       using Fig. 11.
 
-
         Stage 5 Post-Extraction Enhancements (Data Enrichment)
 
                           Alias Expansion (Fig. 7)
                       Deterministic abbreviation generation
          ‘Elena Petrov’ → ‘E. Petrov’, ‘Elena P.’, ‘EP’, ‘E.P.’
 
-
-
                          PDF Text Mining (Fig. 8)
                  Fuzzy matching for spelling variants in source text
                    Discovers ‘Jon’ when ‘John’ was extracted
-
 
                                                                                               Similarity-scorer Bug Fix
                          Similarity Scoring (Fig. 9)
@@ -1789,20 +1550,14 @@ entity catalog to discover cross-chunk relationships:
                                                                                                 only first-letter match
            ‘Petrov’ vs ‘Petrova’ → 0.85 slavic_gender_suffix                                     → 79 false positives
 
-
                       Context-Aware Dedup (Fig. 10)
                        Role/org/location conflict validation
                 Same name + different org → ‘different_people’
-
-
-
 
 Fig. 20: Stage 5: Post-Extraction Enhancements. Four algorithms enrich the knowledge graph with expanded
 aliases, text-mined spelling variants, similarity scores, and context-aware deduplication decisions. The dashed
 annotation marks a bug in the similarity scorer (Fig. 9) where an overly permissive abbreviation check
 produced 79 false-positive merge candidates.
-
-
 
 Stage 5: Post-Extraction Enhancements. The final stage enriches the knowledge graph with alias
 information and deduplication candidates through four algorithms:
@@ -1819,11 +1574,8 @@ information and deduplication candidates through four algorithms:
       evidence (role, organisation, location) to distinguish true duplicates from distinct entities who
       share a name.
 
-
                                                Validated JSON Knowledge Graph
                                                 Entities + Relationships + Dedup Candidates
-
-
 
 Fig. 21: Pipeline output: a validated JSON knowledge graph containing typed entities, evidence-linked
 relationships, and scored deduplication candidates ready for downstream analysis.
@@ -1851,20 +1603,13 @@ by conflicting context (different roles, different organisations), so the two re
 
       John Doe (LLM, × 3)       Jon Doe (text mining, × 2)    J. Doe (alias expansion)
 
-
-
-
                                          John                                 EMPLOYED_BY                                 Vector Glass
                                          Doe                                                                               Industries
                                                                  {date: 2024-06-15, location: London HQ}
                                          per_001                                                                               org_001
 
-
-
                                                              similarity 0.929 (spelling variant)
                                                              context conflict ⇒ kept distinct
-
-
 
  Context attributes
                                                                      John                          Context attributes
@@ -1874,10 +1619,8 @@ by conflicting context (different roles, different organisations), so the two re
                                                                     per_002                        org: Khamsin Institute
  dedup_status: confirmed_unique
 
-
                                                                                                       LLM-extracted        algorithmic
                                                                                                       text-mined   - - dedup candidate
-
 
 Fig. 22: A single output record rendered as the graph fragment it becomes. The entity carries six aliases
 colour-coded by discovery mechanism (LLM extraction, algorithmic expansion, source-text mining, each with
@@ -1885,7 +1628,6 @@ occurrence counts), a qualified Employed_By relationship, and contextual attribu
 system’s restraint on display: despite a 0.929 name similarity to per_002, conflicting role and organisation
 evidence keeps the two people distinct; the pair is exported in dedup_candidates for audit rather than
 silently merged.
-
 
 7.3    Empirical quality analysis and post-extraction data cleaning
 
@@ -1913,8 +1655,6 @@ Table 11: Observed evidence of the source-truncation bug on a representative chu
                       Entities provided to the LLM                 23             23
                       Relationships returned                     22–38             0
 
-
-
 Root Cause. The configuration reader applied a well-intentioned safety guard to every integer
 environment variable:
                                    𝑔(𝑣) = max(1, 𝑣),
@@ -1925,11 +1665,9 @@ thirty-seven thousand characters of evidence to the single letter “P”. The r
 to find relations in a one-character document, correctly returned none, which made the failure look
 like a model deficiency rather than an infrastructure bug.
 
-
 Fix. The guard was removed, restoring the sentinel semantics 𝑔(𝑣) = 𝑣 (with non-numeric values
 falling back to the default). No other caller was affected, as every other integer default in the codebase
 is ≥ 1.
-
 
 Impact. Per-chunk relationship extraction immediately recovered, producing 22–38+ relationships
 per chunk.
@@ -1945,10 +1683,8 @@ Table 12: Title-Based Entity Duplication Examples from IR-001.pdf
         per48_2: “Nicole Trujillo”   per47: “Dr. Nicole Trujillo”      per80: “Agent Dr. Nicole Trujillo”
         per5: “Bianca Knapp”         per2_2: “General Bianca Knapp”    —
 
-
 Scale: 91 duplicate pairs detected, inflating the Person entity count from ∼224 to 315 (∼30%
 inflation).
-
 
 Why Fig. 10 Did Not Catch It. The context-aware duplicate detection algorithm did flag 66 of these
 91 pairs but systematically classified every one as "different_people_different_contexts"
@@ -1956,7 +1692,6 @@ with low confidence. This occurred because: (1) the SequenceMatcher similarity b
 Chavez” and “Colonel Mario Chavez” is only 0.75, falling below the 0.95 auto-merge threshold;
 (2) the algorithm compared full strings without recognizing that one is a title-prefixed variant of the
 other; (3) 25 pairs fell below the 0.75 detection threshold entirely.
-
 
                                                       31
 Why the Chunk Merging Did Not Catch It. The canonical entity key used for
@@ -1986,7 +1721,6 @@ Table 13: Relationship Type Variants from IR-001.pdf
                   INFILTRATED (7)         INfiltrated (15)        infiltrated (4)
                   REPORTED_TO (22)        reported to (5)         —
                   SURVEILLED (64)         surveilled (1)          surveiled (1, typo)
-
 
 Root Cause. Fig. 11 deduplicates by the key (𝑢, 𝑣, 𝑡) but compared type 𝑡 as a raw string without
 normalization.
@@ -2026,8 +1760,6 @@ Table 14: Entity Type Misassignment Examples
          “Leviathan Submarine LS-6720”     Person            Equipment       submarine
          “Christopherchester Camp”         Person            Location        camp
          “Agency”                          Person            Organization    agency
-
-
 
 Root Cause. In later chunks of long documents, the LLM’s entity typing accuracy degrades,
 consistent with reported positional degradation in long contexts [34]. The model occasionally
@@ -2086,7 +1818,6 @@ Table 15: Summary of Post-Extraction Data Cleaning Fixes
       5    ID reassignment          Independent per-chunk IDs             All renumbered     9 dangling removed
       6    Abbreviation fix         First-letter-only match                      0             0 (dedup fixed)
 
-
 Table 16: Net Quality Impact on IR-001.pdf (45 pages)
 
            Metric                                 Before Fixes       After Fixes            Change
@@ -2098,7 +1829,6 @@ Table 16: Net Quality Impact on IR-001.pdf (45 pages)
            Relationship type variants                   39              ∼28          −28% (normalized)
            False positive dedup candidates              79               ∼0               −100%
            Entity ID format patterns                     7                1              Uniform
-
 
 Key Insight. The core deduplication algorithms (Figs. 7–10) were correctly designed for
 entity-level refinement, but their effectiveness was undermined by upstream data quality issues
@@ -2125,19 +1855,14 @@ Table 17: Performance Metrics Before and After Entity Deduplication Enhancement
           Search recall                             ∼70%                  ∼95%                +25–30%
           Graph false merges prevented                0              4–8 per document        High impact
 
-
                                                           34
                                               Deduplication Enhancement: Key Results at a Glance
-
 
        +400%                    95%                         0                   94%                     <250 ms                  7
       aliases / entity        search recall            false merges         catalog size drop           added latency       quality fixes
 
-
-
 Fig. 23: Summary of the principal quantitative results from the deduplication and ontology-grounding
 enhancements described in Sections 6.2–7.3.
-
 
 8.2       OCR pipeline on naval intelligence documents
 
@@ -2173,9 +1898,6 @@ pipeline. Chunk size = 5 pages for both.
               Entity typing                     Person/Org (wrong)      Ship/ShipClass (correct)            semantic fix
               Distinct relationship types                          5                           8            +60%
 
-
-
-
 Hallucination Pattern. The legacy pipeline produced 174 entities of the form “Dong You 576”,
 “Dong You 598”, “Dong You 649”, . . . (and similar sequential-suffix variants), all typed as Person.
 These arise from a systematic OCR mis-read of hull-number columns: the model transcribed table
@@ -2188,11 +1910,8 @@ against the legacy run’s 174 Person and 41 Organization), making “Dong You 5
 schema violation the model avoids; (2) the alias-expansion and context-aware deduplication stage
 consolidates the surviving 174 near-identical variants into a single candidate for review.
 
-
-
                                                                        35
                                Legacy vs. Fixed Pipeline: Four Key Dimensions
-
 
         Wall-clock               Hallucination rate                Ground-truth recall            Entity types
 
@@ -2201,13 +1920,10 @@ consolidates the surviving 174 near-identical variants into a single candidate f
            − 30%                      − 79.7 pp                         +29.4 pp                   semantic fix
          legacy / fixed               legacy / fixed                    legacy / fixed              legacy / fixed
 
-
-
 Fig. 24: Four headline dimensions on the JFS document. The legacy pipeline misclassifies all naval vessels as
 Persons or Organisations and produces 174 hallucinated “Dong You 576/598/649 . . . ” variants. The fixed
 pipeline eliminates the hallucinations, corrects entity types to Ship/Ship Class via ontology-guided extraction,
 and captures 29.4% of ground-truth class names at 30% lower wall-clock cost.
-
 
 8.2.3   Chunk-size ablation study
 For OCR-derived text, smaller chunks present a richer slice of the document’s long-tail vocabulary
@@ -2225,8 +1941,6 @@ ground-truth recall at the cost of a 2:30 latency increase.
             Distinct relationship types            5 (fake)                     8                      18
             Total relationships                   98 (fake)                    64                     206
 
-
-
 Analysis. Halving the chunk size from 5 to 2 pages delivers a +29.4 percentage-point improvement
 in ground-truth recall (29.4% → 58.8%) and eliminates the last hallucinated entity. Five additional
 vessel classes are captured (Zhongyu, Hutao, Shuoshi, Dalang, Jiangwei, Zhaochang), while
@@ -2243,26 +1957,16 @@ The multi-pass union and the directive-prompt interventions require no infrastru
 are the natural next step. The dense-layout crop-and-re-OCR addresses the structural root cause for
 multi-column tables, which accounts for the majority of missed vessel-class names in the JFS corpus.
 
-
-
-
                                                             36
                recall (%)
 
                                                      latency: chunk=2 → 5:55, chunk=5 → 3:25
 
-
                                              58.8%
              58.8%
 
-
-
-
                                                                              29.4%
              29.4%
-
-
-
 
                       legacy: 0%
                0%                                                                              chunk pages
@@ -2271,9 +1975,6 @@ multi-column tables, which accounts for the majority of missed vessel-class name
 Fig. 25: Ground-truth vessel-class recall vs. chunk size (pages per LLM call) on the 10-page JFS document.
 The dashed red line shows the legacy baseline (0%). Smaller chunks surface more of the long-tail vocabulary
 at the cost of higher latency.
-
-
-
 
 Table 20: OCR residual-error taxonomy and improvement roadmap. Interventions are ordered by
 implementation complexity; expected lift is qualitative.
@@ -2301,9 +2002,6 @@ implementation complexity; expected lift is qualitative.
  tables)                           re-render at 400 dpi,
                                    OCR independently
 
-
-
-
                                                        37
 8.3            Benchmark campaign: local model versus cloud ceiling
 
@@ -2315,7 +2013,6 @@ reference, not a production candidate. The decision lens throughout is: is the l
 enough, and where are the gaps? The campaign spans four phases (entity/relation extraction, OCR,
 and two ontology-conformance settings) on public benchmarks with fixed seeds; samples are small
 (𝑛 = 8–50), so results are directional rather than statistically significant.
-
 
 Phase 1: extraction quality. On CoNLL04 (𝑛 = 50) and Re-DocRED (𝑛 = 20) the local model
 trails the cloud model by roughly six points on entity spans and is at parity on relations (Table 21).
@@ -2331,8 +2028,6 @@ values are deflated by the closed-label scoring; the local-vs-cloud gap is the s
                                   CoNLL04       Relation (pair-only)              16.3%    19.9%   +3.6
                                   Re-DocRED     Entity (span-only)                60.8%    66.6%   +5.8
                                   Re-DocRED     Relation (pair-only)              21.2%    20.6%   −0.6
-
-
 
 Phase 2: OCR. Across three OCR datasets the local model matches the cloud model on
 clean English (FUNSD forms, CORD receipts) and beats it on multilingual scans (XFUND,
@@ -2351,18 +2046,11 @@ dependency.
                                                                                                                       0.92
                                                                                                                              0.9
 
-
-
-
   Token-F1 ↑
                0.9         0.87   0.87                                            0.86
 
-
-
-
                                          0.78
                0.8
-
 
                0.7
                        FUNSD (EN)                              CORD (EN)                                   XFUND (DE/ES)
@@ -2370,11 +2058,8 @@ dependency.
 Fig. 26: OCR token-F1 across three datasets and three engines. The local model matches the cloud model on
 English and overtakes it on multilingual XFUND scans; the classical Paddle engine trails on every dataset.
 
-
-
 Phases 3–4: ontology conformance versus recall. With the target ontology force-injected as
 a catalog, both providers reach high schema conformance (68–70% on Text2KGBench, ≈89%
-
 
                                                                38
 on OSKGC) with near-zero hallucination, but under-extract: triple-level F1 stays low (22–26% /
@@ -2404,8 +2089,6 @@ or hallucination.
 Fig. 27: Ontology results (local model). High conformance and near-zero hallucination coexist with low
 triple-level recall and low fine-grained mapping accuracy. Mapping accuracy is not defined for Text2KGBench
 (no schema-type triples), shown as zero. The recall and mapping gaps motivate retrieval-based grounding.
-
-
 
 Takeaways. The local model is production-viable for OCR (at or above the cloud ceiling, especially
 multilingual) and within ∼6 points on academic extraction, while matching the cloud model on
@@ -2442,7 +2125,6 @@ locations, operations, technologies, vehicles, events, financials) was captured,
 nine document sections with correct date/time/location qualifiers. The residual gaps are cosmetic: redundant
 generic “Item” typing alongside the specific technology/vehicle types, and a few over-verbose relationship
 labels lifted verbatim from prose.
-
 
                                                                    39
 Entity completeness and property attribution were exact: all persons were recovered with correct
@@ -2499,7 +2181,6 @@ followed by embedding-based resolution with a hard-conflict guard, raised search
 70 to 95 percent without a single false merge. Third, the per-page OCR classifier and the quality-gated
 relationship second pass make the pipeline robust to mixed documents and to silent under-extraction,
 and the empirical evaluation on naval intelligence documents showed the full pipeline cutting
-
 
                                                   40
 hallucinated entities from 174 to zero while tripling relationship coverage.
@@ -2621,7 +2302,6 @@ References
      J., Kreps, J., & Stein, J. (2015). Building a replicated logging system with Apache Kafka.
      Proceedings of the VLDB Endowment, 8(12), 1654–1655.
 
-
 A      Threshold reference
 Table 22 consolidates every tunable threshold in the extraction and resolution pipeline, the
 subsystem it governs, and the decision it drives. These are deployment defaults tuned on the
@@ -2684,7 +2364,6 @@ conventions (camelCase versus snake_case), and differing content field names.
 Table 22: Master threshold reference for the extraction and resolution pipeline. The two “0.80” rows and the
 two “0.85”/“0.75”/“0.95” rows govern distinct subsystems and are not interchangeable.
 
-
 B.1.1    Kafka consumer session management and rebalancing tradeoffs
 The Kafka consumer is configured with extended timeout values (max.poll.interval.ms of
 1,800,000 ms and session.timeout.ms of 300,000 ms) to accommodate the latency inherent in
@@ -2745,7 +2424,6 @@ Table 24: Concurrency knobs across the two parallelism domains.
        Embeddings   EMBED_BATCH_SIZE                   20         texts per batched API call
        Embeddings   EMBED_PARALLEL_BATCHES              5         concurrent calls (semaphore)
 
-
 Each worker holds one document’s full text plus its extracted entities in memory for the duration of
 multi-phase extraction; ten concurrent large PDFs exhausted both system memory and the vLLM
 request queue, motivating the reduction to four workers (the in-flight cap followed automatically,
@@ -2775,7 +2453,6 @@ text-or-OCR decision for the entire document. Mixed PDFs, e.g. a 45-page documen
 pages and 15 scanned appendix pages, would be routed entirely through one path, losing either the
 scanned content or the text quality.
 
-
 Resolution. Implemented the per-page OCR classification system (Eq. (1), Section 5.1) that
 classifies each page independently and routes text, OCR, and skip pages to their optimal extraction
 paths. The legacy heuristic is retained as a fallback only when the new classifier reports zero usable
@@ -2788,7 +2465,6 @@ pages report zero extractable characters via get_text("text") despite containing
 content. Without Signal 5 (drawing count > 200), such pages were classified as skip and their
 content was lost.
 
-
 Resolution. Added drawing count as Signal 5 in the per-page classifier. Pages with more than
 200 drawing primitives but zero extractable characters are routed to the OCR path, where the vision
 model can recover the text from the rendered page image.
@@ -2799,13 +2475,8 @@ Some PDFs embed images via cross-reference tables that do not appear in the stru
 analysis obtained from get_text("dict"). Pages with such images were incorrectly classified as
 text despite being dominated by scanned content.
 
-
 Resolution. Added Signal 3 (xref image coverage via get_image_info()) as a secondary
 image detection mechanism.     This signal is evaluated only when xref images exist
 (get_images(full=True)) to avoid unnecessary computation on text-only pages.
 
-
-
-
                                                  46
-

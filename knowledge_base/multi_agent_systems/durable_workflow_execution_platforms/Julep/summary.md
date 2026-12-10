@@ -202,10 +202,8 @@ from typing import TypedDict
 
 from julep import Reasoner, deploy, flow, pure, think, tool
 
-
 class SupportReply(TypedDict):
     reply: str
-
 
 @tool(effect="read", idempotent=True)
 def lookup_ticket(ticket: str) -> dict[str, str]:
@@ -215,11 +213,9 @@ def lookup_ticket(ticket: str) -> dict[str, str]:
         "summary": "Use the duplicate-charge runbook.",
     }
 
-
 @pure("ticket_prompt")
 def ticket_prompt(hit: dict[str, str]) -> dict[str, str]:
     return {"queue": hit["queue"], "context": hit["summary"]}
-
 
 support_reply = Reasoner(
     name="support_reply",
@@ -227,7 +223,6 @@ support_reply = Reasoner(
     system="Draft one concise support reply as JSON.",
     reply=SupportReply,
 )
-
 
 @flow
 def triage(ticket: str) -> dict[str, str]:

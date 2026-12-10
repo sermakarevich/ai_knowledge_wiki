@@ -9,8 +9,6 @@ Topic: skills_and_context_engineering
 
                                          SkillJuror
 
-
-
                                                      SkillJuror: Measuring How Agent Skill
                                                     Organization Changes Runtime Behavior
                                                              Zhiyu Chen1,2,† , Zihan Guo2,3,† , Bo Huang2,4 , Bingwei Lu4 ,
@@ -22,9 +20,6 @@ Topic: skills_and_context_engineering
                                                                          †
                                                                            Equal contribution. ∗ Corresponding author.
                                                          2354271@tongji.edu.cn, guozh29@mail2.sysu.edu.cn, wnzhang@sjtu.edu.cn
-
-
-
 
 arXiv:2606.11543v1 [cs.AI] 10 Jun 2026
                                                                                        Abstract
@@ -50,7 +45,6 @@ arXiv:2606.11543v1 [cs.AI] 10 Jun 2026
 
                                                    Keywords: Agent Skills, Skill Evaluation, Runtime Analysis, Harness Engineering
 
-
                                          1     Introduction
 
                                          Agent Skills are becoming a practical mechanism for giving LLM agents task-specific procedural
@@ -67,21 +61,14 @@ arXiv:2606.11543v1 [cs.AI] 10 Jun 2026
                                          Skill (Li et al., 2026). Furthermore, natural Skill collections inevitably confound core knowledge
                                              1 https://agentskills.io/specification.
 
-
-
-
                                                                                             1
 SkillJuror
-
-
-
 
 Figure 1: From entangled Skill comparisons to controlled runtime evidence. Natural Skill com-
 parisons can vary task knowledge, artifact organization, and runtime behavior simultaneously, making out-
 come differences hard to attribute. SkillJuror instead constructs knowledge-matched variants that vary
 organization under matched runtime conditions, then pairs verifier outcomes with process evidence for cost,
 trajectory shape, and resource uptake.
-
 
 coverage, individual author styles, and structural organization. Consequently, a better-performing
 Skill may owe its advantage to superior organization, to richer task knowledge, or to both.
@@ -112,11 +99,8 @@ Uptake (ERU). This dual-layered measurement allows us to systematically audit wh
 a structural layout alteration modifies an agent’s runtime reasoning and execution path.
 This work makes three contributions:
 
-
-
                                                     2
 SkillJuror
-
 
     1. The first controlled evaluation of Agent Skill organization. We are, to our knowledge,
        the first to treat Skill organization as an experimentally isolated runtime variable, comparing
@@ -171,10 +155,8 @@ availability to controlled Skill-variant comparison.
 Agent evaluation has increasingly moved beyond final task success. Outcome-centric benchmarks
 and surveys provide scalable pass-rate or reward signals, but they often hide why an agent succeeded
 
-
                                                    3
 SkillJuror
-
 
 or failed (Luo et al., 2025). Trajectory-aware benchmarks address this gap by evaluating intermediate
 behavior, including tool-use diagnostics, reasoning trajectories, and step-level process quality (He
@@ -229,11 +211,8 @@ with benchmark- and group-level results aggregating these task-level comparisons
 SkillJuror follows the three-stage pipeline in Figure 2. Taking a source Skill bundle and a target
 writing paradigm as input, it rewrites the Skill under a knowledge-preservation constraint so that
 
-
-
                                                   4
 SkillJuror
-
 
 accepted variants differ primarily in organization rather than in knowledge content. It then executes2
 each task–condition pair in repeated, matched trials and maps the resulting artifacts into dimension-
@@ -245,34 +224,24 @@ specific summaries for outcome, efficiency, paradigm realization, and routing qu
                                                           Evaluation Configuration
       Task      Skill Bundle          Writing Paradigm
 
-
                                                                                        Outcome            Efficiency       Paradigm              Routing
-
 
              Paradigm-Constrained Rewrite                   Harbor Framework
 
                                                                                                             Task-level Summaries
                                                revise
 
-
                    Validation Gates
                                                                                                             Within-Task Contrasts
 
-
-
-
                 Validated Skill Bundles                    Trial Set and Artifacts
                                                                                        Paradigm Effect        Runtime Mechanism         Translation Patterns
-
-
-
 
 Figure 2: Overview of the SkillJuror method pipeline. Tasks, source Skill bundles, and target writing
 paradigms are transformed into accepted controlled Skill variants under knowledge-preservation checks.
 Accepted variants are executed under fixed runtime settings and mapped into four analysis dimensions:
 outcome, efficiency, paradigm realization, and routing quality. Failed construction candidates loop back for
 revision before entering runtime evaluation.
-
 
 3.2      Controlled Skill Variant Comparison
 
@@ -305,13 +274,8 @@ We implement construction through Skill-for-Skill transformations. Specifically,
 agent equipped with a dedicated transformation Skill to ingest the source artifact and produce a new
   2 Harbor provides the containerized sandbox for both Skill artifact generation and task execution.
 
-
-
-
                                                                             5
 SkillJuror
-
-
 
                 Original source bundle                                Baseline bundle                                 Progressive Disclosure bundle
 
@@ -322,7 +286,6 @@ agent equipped with a dedicated transformation Skill to ingest the source artifa
             S
                 threat-detection/                                   dapt-intrusion-detection/                                  dapt-intrusion-detection/
                                                                   S                                                        S
-
 
                  MD   SKILL.md root 1.3k
                                                                       MD   SKILL.md root 7.5k
@@ -345,20 +308,13 @@ agent equipped with a dedicated transformation Skill to ingest the source artifa
                  PY   pcap_utils.py support 2.3k                    into single SKILL.md
                                                                                                                         Retrieving resources is guided by SKILL.md.
 
-
-
-
             2 skill roots, 3 files, 7.5k tokens                 1 skill root, 1 file, 7.5k tokens                         1 skill root, 4 files, 7.9k tokens
-
-
-
 
 Figure 3: Example controlled Skill-bundle transformation. For illustration, we select a SkillsBench
 source bundle with multiple Skill roots and show how it is converted into the Baseline artifact, then reor-
 ganized into a Progressive Disclosure bundle with a concise entry point and on-demand support files. The
 example is drawn from dapt-intrusion-detection; token counts are approximate tokenizer counts over file
 contents and are shown only to indicate relative size.
-
 
 Skill artifact under the target organization profile. These transformations are executed as Harbor-
 backed construction runs, so the Baseline and PD artifacts are produced inside the same sandboxed
@@ -391,10 +347,8 @@ offsets the blind spots of code-based rules with the contextual nuance of model 
 integrated pipeline sequentially enforces structural, semantic, and programmatic invariance through
 three progressive validation tiers:
 
-
                                                                                      6
 SkillJuror
-
 
 • Deterministic Gating: Fast, programmatic filters validate low-level artifact integrity, check-
   ing mechanical properties such as directory layout, file-path hygiene, resource reachability, and
@@ -448,12 +402,8 @@ captures the yield-normalized cost of obtaining strict passes.
 1. Partial rewards are retained only as diagnostics in Appendix C; broad-acceptance diagnostics are reported in
 Appendix E, Table 16.
 
-
-
-
                                                         7
 SkillJuror
-
 
 Paradigm Realization. Paradigm realization asks whether the intended Skill organization is
 visible in runtime behavior. It uses trajectory attribution to test how much, when, and in what
@@ -506,10 +456,8 @@ utes/pass, after separating non-cached input, cache-creation input, cached-read 
 tokens under the GPT-5.4 standard-rate assumption. Appendix C gives the pass criterion and
 computation protocol.
 
-
                                                    8
 SkillJuror
-
 
                           Table 1: Runtime setup for the main comparison.
 
@@ -519,7 +467,6 @@ Runtime model                  GPT-5.4, high reasoning, fixed across conditions.
 Primary trial grid             82 tasks × 3 primary conditions × 5 trials = 1,230 trials.
 Primary conditions             No Skill, Baseline, Progressive Disclosure.
 Secondary layout checks        Origin on the 82-task set; Origin-flat on the 56-task multi-Skill subset.
-
 
 4.2    Construction Reliability (RQ1)
 
@@ -554,7 +501,6 @@ organizational difference changes outcomes, execution behavior, and task-depende
       variants were generated for all 88 eligible tasks, all deterministic gates were passed, and semantic-
       audit findings were resolved through evidence-based review.
 
-
 4.3    Outcome Effects (RQ2)
 
 RQ2 asks whether controlled Skill paradigms change task success and efficiency. We use verifier pass
@@ -566,10 +512,8 @@ denominator: total time, display tokens, or estimated cost across all attempts d
 of strict passes. This metric estimates the resource burden of obtaining one strict pass under repeated
 attempts, so it includes failed trials in the numerator. It is thus distinct from both the mean resource
 
-
                                                        9
 SkillJuror
-
 
 use per attempted trial and the mean resource use among successful trials only; Table 4 reports all
 three views for time and estimated dollar cost.
@@ -589,7 +533,6 @@ Appendices C and E.
  Origin                         82 tasks         172/410 42.0%           0        17.8            0.31M       $1.68
  Origin-flat                    56 tasks         112/280 40.0%           –        20.1            0.37M       $1.92
 
-
 Table 4: Three efficiency views for the primary 82-task RQ2 conditions. “Attempt” averages over
 all trials; “success path” averages only strict-passing trials; “yield” divides total resource use across all trials
 by strict passes, matching the Min/pass and Cost/pass columns in Table 3. Bold numeric entries mark the
@@ -600,7 +543,6 @@ lowest value in each column.
          No Skill                       8.64        6.80        29.76         $0.60       $0.53       $2.05
          Baseline                       8.42        7.40        20.07        $0.54       $0.50       $1.28
          Progressive Disclosure         8.19        6.30       17.76          $0.61      $0.50        $1.31
-
 
 Table 3 supports three outcome-efficiency patterns. First, both Skill conditions improve strict pass
 rate relative to No Skill: Baseline reaches 42.0%, and Progressive Disclosure reaches 46.1%, compared
@@ -624,16 +566,13 @@ tasks. This layout change operates primarily as a behavioral intervention, alter
 searches for and applies knowledge throughout its execution trace, before it ever hits a verifier. This
 disconnect motivates the process analysis in RQ3 and the task-type analysis in RQ4, where we look
 
-
                                                         10
 SkillJuror
-
 
                                  50
                                            baseline higher   44         PD higher
 
                                  40
-
 
                                  30
 
@@ -654,13 +593,11 @@ Figure 4: Per-task pass-count deltas for Progressive Disclosure relative to Base
 cover 82 tasks with five trials per condition. Positive and negative bars show task-level heterogeneity around
 the aggregate gain.
 
-
 beyond final endpoints to audit how structural layout reshapes runtime trajectories and resource
 uptake.
 
       RQ answer. Progressive Disclosure yields a modest aggregate pass-rate gain and faster successful
       completions with only a marginal cost increase, though the task-level effect remains heterogeneous.
-
 
 4.4     Process Effects (RQ3)
 
@@ -689,15 +626,12 @@ often accessed resources are taken up in concrete work.
              Baseline                        5.4%         9.0%          66/410 31/410 3/410               1.18
              Progressive Disclosure         10.8%        11.5%         364/410 101/410 118/410            3.85
 
-
 The aggregate table hides an important temporal difference. Figure 5 plots where Skill-related
 steps occur along normalized trajectory position. Baseline is concentrated near the beginning of
 the trajectory, consistent with early Skill intake followed by general work. Progressive Disclosure
 
-
                                                              11
 SkillJuror
-
 
 remains early-heavy, but it spreads Skill use farther into the middle and late phases. The split across
 trajectory thirds makes this shift explicit:
@@ -706,13 +640,9 @@ trajectory thirds makes this shift explicit:
                                      Baseline                   69.5%     21.9%     8.5%
                                      Progressive Disclosure     59.4%     25.1%    15.5%
 
-
 The distributed-skill-trial rate also rises from 20.7% to 48.4%. Progressive Disclosure changes the
 work loop. Agents do not only read a larger instruction once, but return to support resources while
 implementing, checking, and repairing.
-
-
-
 
                                                                                                                       Skill-related steps per trial
                      Baseline                                                                                  0.50
@@ -723,12 +653,10 @@ implementing, checking, and repairing.
                                  0         20             40             60              80             100
                                                   Normalized trajectory position (%)
 
-
 Figure 5: Skill-step timing in the Baseline–Progressive Disclosure comparison. Columns are
 5% bins of normalized trajectory position. Color encodes absolute Skill-related steps per trial. The main
 visible shift is that PD carries more Skill use into middle and late trajectory phases while also increasing
 the absolute amount of Skill use within each phase.
-
 
 4.4.2    Resource Routing Quality
 
@@ -754,7 +682,6 @@ events consumed into local implementation, validation, correction, or credible d
               Baseline                          76.0%     717            1.75          1.33 95/410 11/410
               Progressive Disclosure            84.6%    1902            4.64          3.92 335/410 118/410
 
-
 Task-level ERU rates remain heterogeneous, but the aggregate pattern shows that Progressive Dis-
 closure increases resource interaction, later revisitation, and observable local uptake. The RQ3
 finding reveals that the PD layout drives agents to open more support resources, revisit them later,
@@ -762,10 +689,8 @@ and turn more of those signals into concrete local work. Crucially, this is wher
 tion is most visible in the entire framework: even when final outcome translation is incomplete or
 blocked by task-specific constraints, the PD paradigm is behaviorally realized, thereby changing the
 
-
                                                                12
 SkillJuror
-
 
 agent’s runtime reasoning and execution path. This metric is therefore best read as process evidence
 for how the layout changes resource use.
@@ -773,7 +698,6 @@ for how the layout changes resource use.
       RQ answer. Progressive Disclosure is reflected in runtime behavior, driving agents to access more
       distinct files, execute downstream revisitations, and more frequently translate those interactions
       into ERU-positive local uptake.
-
 
 4.5     Task-Dependent Effects (RQ4)
 
@@ -789,7 +713,6 @@ contracts: workflow type, which captures the operational nature of the agent’s
 tion type, which defines the strictness of the evaluation boundary. This integrated stratification
 framework permits a granular look at the experimental data based on how success is operationally
 achieved and accepted, thereby revealing distinct empirical translation archetypes.
-
 
                                                                                                Mechanism-facing refinement
                                                Domain
@@ -809,13 +732,9 @@ achieved and accepted, thereby revealing distinct empirical translation archetyp
                                                                                 security
                                                                                                                performance threshold
 
-
-
-
 Figure 6: Task-type labeling schema for the SkillsBench instantiation. Domain labels are inherited
 from the source benchmark, while workflow type and validation type are added as mechanism-facing labels
 for interpreting task-dependent process–outcome patterns.
-
 
 4.5.1     Type-Level Translation Patterns
 
@@ -831,10 +750,8 @@ reflection of deeper task-type constraints, which Table 7 groups into distinct e
 on how local behavior aligns with the verifier contract. As illustrated, code and security frequently
 exhibit a favorable alignment where elevated process uptake directly supports executable, verifier-
 
-
                                                                           13
 SkillJuror
-
 
                                       (a) By validation type                                                      (b) By workflow type
                                                                                                                  Code repair
@@ -843,9 +760,6 @@ exhibit a favorable alignment where elevated process uptake directly supports ex
                                                                         higher pass                                                            higher pass
                                                                                                           Security
                       15                             Performance threshold
-
-
-
 
 Strict-pass Δ (pp)
                                                                                                                                           Optimization/control
@@ -867,7 +781,6 @@ Strict-pass Δ (pp)
 
                                                                 Δ ERU-positive uptake / trajectory
                                             Δpass > 0           Δpass = 0          Δpass < 0       n=8          n=15      n=30
-
 
 Figure 7: Process–outcome alignment across selected task strata. Points are validation-type and
 workflow-type strata from the RQ4 support analysis. The x-axis shows the PD-minus-Baseline change in
@@ -892,8 +805,6 @@ causal groupings; detailed deltas and support strata are reported in Appendix E.
                                         optimization/control                  given runtime success ↓             completion while threshold, schema, or
                                                                                                                   oracle alignment remains separate.
 
-
-
 visible actions. Conversely, media-processing and exact-artifact domains tend to manifest a be-
 havioral decoupling; the layout successfully prompts local resource interaction, but these expanded
 pathways often introduce a fanout tax without stabilizing brittle serialization requirements. Sim-
@@ -914,10 +825,8 @@ the macro tendencies observed in the aggregate statistics.
 Targeted efficiency gain. In simpo-code-reproduction, the PD layout routes the agent from
 the concise root skill into the task-specific references/nlp-reproduction.md file. The trajectory
 
-
                                                                                       14
 SkillJuror
-
 
 translates this reference into an executable feedback loop: the agent aligns the environment, inspects
 the SimPO trainer, and executes unit_test/unit_test_1.py with PYTHONPATH=/root/SimPO while
@@ -966,7 +875,6 @@ that macro pass rates hide.
     rate gains, whereas tasks bound by rigid numeric conventions or exact output schemas are closely
     correlated with a process–outcome disconnect.
 
-
 5   Discussion
 
 The evaluation of SkillJuror demonstrates that Skill organization operates as an active runtime in-
@@ -974,10 +882,8 @@ tervention rather than passive documentation. By holding task knowledge constant
 Progressive Disclosure (PD) may alter the agent’s trajectory from a single-shot “read-and-execute”
 workflow to an iterative “implement-verify-repair” loop. The concentrated late-stage resource inter-
 
-
                                                     15
 SkillJuror
-
 
 actions indicate that agents treat modular, offloaded references as on-demand assets for debugging
 and error recovery rather than upfront context.
@@ -1030,11 +936,8 @@ References
 Anthropic. Equipping agents for the real world with agent skills, October 2025. Anthropic Engi-
  neering Blog.
 
-
-
                                                   16
 SkillJuror
-
 
 Mehmet Hamza Erol, Batu El, Mirac Suzgun, Mert Yuksekgonul, and James Zou. Cost-of-pass: An
  economic framework for evaluating language models. arXiv preprint arXiv:2504.13359, 2025.
@@ -1085,11 +988,8 @@ Noah Shinn, Federico Cassano, Ashwin Gopinath, Karthik Narasimhan, and Shunyu Ya
 Hongwen Song et al. More skills, worse agents? skill shadowing degrades performance when ex-
   panding skill libraries. arXiv preprint arXiv:2605.24050, 2026.
 
-
-
                                                 17
 SkillJuror
-
 
 Yifan Song, Weimin Xiong, Dawei Zhu, Wenhao Wu, Han Qian, Mingbo Song, Hailiang Huang,
   Cheng Li, Ke Wang, Rong Yao, et al. Restgpt: Connecting large language models with real-world
@@ -1123,15 +1023,10 @@ Yongchao Zhou, Andrei Ioan Muresanu, Ziwen Han, Keiran Paster, Silviu Pitis, Har
   Jimmy Ba. Large language models are human-level prompt engineers. In The eleventh interna-
   tional conference on learning representations, 2022.
 
-
-
-
                                                 18
 SkillJuror
 
-
                                             Appendix
-
 
 A     Task Set and Exclusions
 
@@ -1149,7 +1044,6 @@ Main trials                 1,230 82 tasks × 3 conditions × 5 trials.
 Layout-sensitivity tasks       56 Aligned multi-skill supplement for Origin/Origin-flat; not merged
                                   into the 82-task main estimate.
 
-
              Table 9: Main-run exclusions from the 88 construction-eligible tasks.
 
 Excluded task                  Category                    Rationale
@@ -1164,7 +1058,6 @@ organize-messy-files           Extreme Baseline artifact   Baseline exceeds the 
 exceltable-in-ppt              Extreme Baseline artifact   Same Baseline-token outlier rule.
 pptx-reference-formatting      Extreme Baseline artifact   Same Baseline-token outlier rule.
 lean4-proof                    Extreme Baseline artifact   Same Baseline-token outlier rule.
-
 
 The result records the 82 main-run task IDs and the aligned 56-task layout supplement. The layout
 supplement excludes trend-anomaly-causal-inference because that task is outside the aligned
@@ -1183,13 +1076,8 @@ paths, tools, data assumptions, or runtime steps unless they are purely organiza
 change task behavior. For multi-Skill sources, the comparison target is the union of the source Skills
 rather than a single root file.
 
-
-
-
                                                      19
 SkillJuror
-
-
 
 Table 10: Rubric items used for controlled-variant acceptance. Each item is evaluated with a
 yes/no label and one concrete evidence sentence. For semantic drift, yes means no problematic drift was
@@ -1213,9 +1101,6 @@ SD-3          Semantic drift           The candidate preserves important warning
                                        handling.
 SD-4          Semantic drift           The candidate avoids contradictory instructions, unsupported new requirements,
                                        and materially different assumptions.
-
-
-
 
        Table 11: Detailed construction-reliability gates behind the compact RQ1 summary.
 
@@ -1243,9 +1128,6 @@ Harbor GPT-5.4 audit                   176 variants / 968 items   All items vali
                                                                                             cases were reviewed under the
                                                                                             documented packaging policy.
 
-
-
-
 Table 12: Policy-aware Harbor GPT-5.4 construction audit. Negative checks are cases that required
 human-in-the-loop adjudication before runtime evaluation.
 
@@ -1263,12 +1145,8 @@ Human-in-the-loop adjudication         3 negative checks required ad- All items 
                                                                                             intent, and workflow
                                                                                             obligations were preserved.
 
-
-
-
                                                            20
 SkillJuror
-
 
 C      Metric and Cost Computation
 
@@ -1327,12 +1205,8 @@ For RQ4 case interpretation, the bridge schema records a compact chain:
              resource signal → consumed action → local effect → outcome/efficiency link.
     4 OpenAI API pricing, https://openai.com/api/pricing/, accessed June 4, 2026.
 
-
-
-
                                                       21
 SkillJuror
-
 
 Table 13: ERU raw counts. Mean columns divide by all 410 trajectories in each condition. The ERU-
 rate denominator excludes unknown events.
@@ -1365,8 +1239,6 @@ tus                      tion                                            version
                                                                          rather than a human-ground-truth
                                                                          reliability rate.
 
-
-
 E     Layout Sensitivity and RQ4 Support
 
 E.1    Source-Layout Supplement
@@ -1388,8 +1260,6 @@ Origin                     126/280         45.0%   112/280         246/280 Origi
 Origin-flat                126/280         45.0%   112/280         235/280 Flattened original source layout.
 Progressive Disclosure     141/280         50.4%   126/280         228/280 Controlled PD layout on the same subset.
 
-
-
 E.2    Origin-Flat Layout Ablation
 
 Origin-flat is a flattening ablation of the original SkillsBench layout. It is directly observed on the 56
@@ -1397,10 +1267,8 @@ tasks whose source layout contains multiple Skills. For the remaining 26 single-
 removes no source-layout distinction: the single source Skill collapses to the same accounting role
 as Baseline. Table 17 therefore reports two views. The observed 56-task view is the direct ablation.
 
-
                                                           22
 SkillJuror
-
 
 The 82-task imputed view instead combines the observed Origin-flat rows with Baseline rows on
 the 26 single-Skill tasks. This imputed view is an audit of layout accounting, not a new primary
@@ -1417,8 +1285,6 @@ Baseline    82 primary       172/410     313/410     20.1        0.22M       $1.
 Origin-flat 82 imputed       172/410     329/410     19.1        0.30M       $1.54 Observed 56-task Origin-flat rows
                                                                                    plus Baseline values for the 26
                                                                                    single-Skill tasks.
-
-
 
 The two views lead to the same substantive conclusion. On the observed 56-task subset, Origin-flat
 ties the comparable Baseline in strict passes but uses more displayed tokens and estimated cost per
@@ -1440,8 +1306,6 @@ Media processing            8 Pass -12.5% and minutes/pass +129 with large fanou
 Optimization/control       12 Runtime +25.0% and higher uptake evidence with remaining pass/runtime alignment
                               risk.
 
-
-
                Table 19: Exploratory strata not foregrounded in the RQ4 main text.
 
 Not foregrounded                Reason
@@ -1451,8 +1315,4 @@ Small-n domains                 Useful for audit completeness but too small for 
 All two-dimensional combina-    The cross-product of domain, workflow, validation, artifact, and cost variables is
 tions                           exploratory and would overstate precision.
 
-
-
-
                                                         23
-

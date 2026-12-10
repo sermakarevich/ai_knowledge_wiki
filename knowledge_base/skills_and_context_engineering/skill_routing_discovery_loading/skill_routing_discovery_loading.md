@@ -16,5 +16,4 @@ Part of [[../skills_and_context_engineering|skills_and_context_engineering]] —
 - [[SkillReducerOptimizingLlmAgentSkillsForTokenEfficiency/summary]] — Compresses bloated agent skill packs by shortening summaries and deferring examples/background to on-demand files, cutting tokens read by a third to half with no quality loss.
 - [[EfficientSkillTokenEfficientAgents/summary]] — Learn the skill first, then compress it under an accuracy floor: guarded pruning cuts output tokens on 11 of 12 model-benchmark pairs while raising accuracy.
 
-<!-- no overview entry yet -->
-- [[ProgressiveDisclosureAgents/summary]]
+- [[ProgressiveDisclosureAgents/summary]] — Compares raw, flat, and hierarchical disclosure showing flat rescues weak navigators and holds up at scale while hierarchy never helps.

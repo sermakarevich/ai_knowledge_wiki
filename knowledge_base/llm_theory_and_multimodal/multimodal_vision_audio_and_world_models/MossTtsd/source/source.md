@@ -31,13 +31,11 @@ Commit: 46973e425da227bfa3b315dcd7a4aba8b6be5574
 
 </div>
 
-
 # MOSS-TTSD🪐
 
 [English](README.md) | [简体中文](README_zh.md)
 
 <!-- **MOSS-TTSD** is a long-form spoken dialogue generation model that enables highly expressive multi-party conversational speech synthesis across multiple languages. It supports continuous long-duration generation, flexible multi-speaker dialogue control, and state-of-the-art zero-shot voice cloning with only short reference audio. MOSS-TTSD is designed for real-world long-form content creation, including podcasts, audiobook, sports and esports commentary, dubbing, crosstalk, and entertainment scenarios. （about）-->
-
 
 **Start here:** [Installation](#installation) · [Quick start](#quick-start) · [Try the demo](https://huggingface.co/spaces/OpenMOSS-Team/MOSS-TTSD-v1.0) · [v1.0 model weights](https://huggingface.co/OpenMOSS-Team/MOSS-TTSD-v1.0) · [Evaluation](#evaluation)
 
@@ -50,13 +48,11 @@ MOSS-TTSD is the long-form dialogue specialist within our open-source [MOSS‑TT
 The model represents a paradigm shift from "text-to-speech" to "script-to-conversation." By prioritizing the flow and emotional nuances of multi-party engagement, MOSS-TTSD transforms static dialogue scripts into dynamic, expressive oral performances. It is designed to serve as a robust backbone for creators and developers who require a seamless transition between distinct speaker personas without sacrificing narrative continuity.
 Whether it is capturing the spontaneous energy of a live talk show or the structured complexity of a multilingual drama, MOSS-TTSD provides the stability and expressive depth necessary for professional-grade, long-form content creation in an open-source framework.
 
-
 ## Highlights
 - **From Monologue to Dialogue**: Unlike traditional TTS which optimizes for reading, MOSS-TTSD masters the rhythm of conversation. It supports 1 to 5 speakers with flexible control, handling natural turn-taking, overlapping speech patterns, and distinct persona maintenance.
 - **Extreme Long-Context Modeling**: moving beyond short-sentence generation, the model is architected for stability over long durations, supporting up to 60 minutes of coherent audio in a single session with consistent identity.
 - **Diverse Scenario Adaptation**: fine-tuned for high-variability scenarios including conversational media (AI Podcasts), dynamic commentary (Sports/Esports), and entertainment (Audiobooks, Dubbing, and Crosstalk).
 - **Multilingual & Zero-Shot Capabilities**: features state-of-the-art zero-shot voice cloning requiring only short reference audio, with robust cross-lingual performance across major languages including Chinese, English, Japanese, and European languages.
-
 
 ## News 🚀
 - **[2026-03-18]** We support efficient end-to-end SGLang inference for MOSS-TTSD v1.0.
@@ -257,4 +253,3 @@ python inference.py \
 - README_zh.md (~458 lines)
 - requirements.txt (~24 lines)
 - scripts/ (dir, 3 files, ~1422 lines)
-

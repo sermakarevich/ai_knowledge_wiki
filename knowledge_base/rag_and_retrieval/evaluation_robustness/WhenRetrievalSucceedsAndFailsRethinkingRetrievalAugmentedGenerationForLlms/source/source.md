@@ -9,20 +9,14 @@ Topic: rag_and_retrieval
                                                 When Retrieval Succeeds and Fails: Rethinking
                                                  Retrieval-Augmented Generation for LLMs
 
-
                                                        Yongjie Wang ♠, Yue Yu ♠, Kaisong Song ♣, Jun Lin ♣, Zhiqi Shen ♢
                                              ♠ Alibaba-NTU Global e-Sustainability CorpLab, Nanyang Technological University, Singapore
                                                                  ♣ Tongyi Lab, Alibaba Group, Hang zhou, China
                                                 ♢ College of Computing & Data Science, Nanyang Technological University, Singapore
 
-
-
-
 arXiv:2510.09106v1 [cs.CL] 10 Oct 2025
                                                              yongjie.wang@ntu.edu.sg, yuyu0022@e.ntu.edu.sg
                                                       {kaisong.sks,linjun.lj}@alibaba-inc.com, zqshen@ntu.edu.sg
-
-
 
                                                                                         Abstract
                                                      Large Language Models (LLMs) have enabled a wide range of applications through
@@ -40,7 +34,6 @@ arXiv:2510.09106v1 [cs.CL] 10 Oct 2025
                                                      quately, but where RAG, when combined with LLMs, can substantially enhance
                                                      their effectiveness. We hope this work will encourage researchers to reconsider the
                                                      role of RAG and inspire the development of next-generation RAG systems.
-
 
                                          1     Introduction
                                          Large language models (LLMs) demonstrate extraordinary performance across a wide range of
@@ -120,7 +113,6 @@ precision). In the following sections, we discuss these two objectives separatel
 Generally speaking, retrieval systems face an inherent trade-off between recall and precision. Fetching
 more documents improves recall but inevitably increases the risk of introducing noise, thereby
 
-
                                                    2
                           4. Orchestration (ReAct, Tree-of-Thought, Agent)
 
@@ -129,17 +121,13 @@ more documents improves recall but inevitably increases the risk of introducing 
       - Graph                             - Passage retrieval                  - SFT, RL finetuning
       - Hierarchical                      - Rerank & filtering
 
-
-
               Query rewriting           Semantic matching          Reranking
               Query decomposition       Graph traverse             Summarization
               Hypothesis answer         LLM guided                 Selection
               Keywords extraction       Hybrid
                 Query analysis             Passage retrieval        Rerank & filtering
 
-
                 Figure 1: The overall framework of RAG and its four core modules.
-
 
 reducing precision; whereas enhancing precision by suppressing noise may result in the omission
 of critical information. Achieving an effective balance between recall and precision thus remains a
@@ -176,7 +164,6 @@ sequential steps: query analysis, passage retrieval, and reranking and filtering
   optimized query terms. The optimized query terms should be both semantically aligned with
   the user’s original query and sufficiently specific to describe the most relevant information. Key
   techniques include: Question rewriting Ma et al. [2023a], which involves rephrasing the query
-
 
                                                    3
   from multiple perspectives to improve its expressiveness and coverage; Query decomposition Zhou
@@ -235,7 +222,6 @@ them.
 
 It is important to note that RAG was originally introduced to compensate for knowledge scarcity
 in domain-specific tasks. However, a major blind spot of most RAG methods lies in their failure
-
 
                                                   4
 to assess what LLMs already know and what they do not. Instead, these methods often directly
@@ -296,7 +282,6 @@ process. However, most RAG methods explicitly assume that external knowledge is 
 reliable and trustworthy, without additional verification Edge et al. [2024], Lewis et al. [2020]. In
 real life, factual inaccuracies often present in retrieval databases. For instance, even the widely
 
-
                                                     5
 used medical database PubMed has been shown to contain fraudulent data and publications, raising
 concerns about their prevalence and impact Nato and Bilotta [2024]. These issues highlight the
@@ -346,7 +331,6 @@ integrates RAG with long-context LLMs can leverage their complementary strengths
 retrieval and holistic cross-document reasoning—yielding greater reliability and robustness than
 either approach alone.
 
-
 4     RAG Applications
 
 Although recent LLMs demonstrate strong performance across a wide range of tasks, their inherent
@@ -354,7 +338,6 @@ limitations continue to drive research on RAG, especially in the following field
 • Knowledge-Intensive Applications. When tasked with knowledge-intensive applications such as
   drug dosing or rare disease diagnostics, LLMs often perform sub-optimally. In such cases, RAG is
   particularly powerful, as it enables access to high-quality domain-specific databases and helps
-
 
                                                    6
     mitigate the limitations of parametric memory. Using the retrieved content, the LLM can ground
@@ -372,7 +355,6 @@ limitations continue to drive research on RAG, especially in the following field
   up-to-date information, LLMs can function as information extractors and summarizers, generating
   responses for questions that reflect the latest developments.
 
-
 5    Conclusion
 
 As large language models (LLMs) continue to advance in scale and capability, the relative advantages
@@ -382,7 +364,6 @@ an analysis of key challenges that limit their effectiveness. Addressing these l
 for ensuring that RAG systems remain robust, adaptive, and complementary to next-generation LLMs.
 Finally, we outline application domains where RAG remains indispensable for mitigating LLM
 inefficiencies, underscoring the need for close collaboration between RAG and LLMs.
-
 
 References
 Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman,
@@ -415,7 +396,6 @@ Jiawei Chen, Hongyu Lin, Xianpei Han, and Le Sun. Benchmarking large language mo
 Junying Chen, Zhenyang Cai, Ke Ji, Xidong Wang, Wanlong Liu, Rongsheng Wang, Jianye Hou,
   and Benyou Wang. Huatuogpt-o1, towards medical complex reasoning with llms. arXiv preprint
   arXiv:2412.18925, 2024b.
-
 
                                                   7
 Florin Cuconasu, Giovanni Trappolini, Federico Siciliano, Simone Filice, Cesare Campagnano,
@@ -468,7 +448,6 @@ Zhengbao Jiang, Frank F. Xu, Luyu Gao, Zhiqing Sun, Qian Liu, Jane Dwivedi-Yu, Y
   Jamie Callan, and Graham Neubig. Active retrieval augmented generation. In The 2023 Conference
   on Empirical Methods in Natural Language Processing, 2023. URL https://openreview.net/
   forum?id=WLZX3et7VT.
-
 
                                                  8
 Zhewei Kang, Xuandong Zhao, and Dawn Song. Scalable best-of-n selection for large language
@@ -533,7 +512,6 @@ Joshua Maynez, Shashi Narayan, Bernd Bohnet, and Ryan McDonald. On faithfulness 
   pages 1906–1919, Online, July 2020. Association for Computational Linguistics. doi: 10.18653/
   v1/2020.acl-main.173. URL https://aclanthology.org/2020.acl-main.173/.
 
-
                                                  9
 Consolato Gianluca Nato and Federico Bilotta. Fraud in medical publications. Anesthesiology Clinics,
   42(4):607–616, 2024.
@@ -585,7 +563,6 @@ Kevin Wu, Eric Wu, Kevin Wei, Angela Zhang, Allison Casasola, Teresa Nguyen, Sit
   Patricia Shi, Daniel Ho, and James Zou. An automated framework for assessing how well llms cite
   relevant medical references. Nature Communications, 16(1):3615, 2025.
 
-
                                                 10
 Siye Wu, Jian Xie, Jiangjie Chen, Tinghui Zhu, Kai Zhang, and Yanghua Xiao. How easily do
   irrelevant inputs skew the responses of large language models? In First Conference on Language
@@ -618,8 +595,4 @@ Weichao Zhou, Jiaxin Zhang, Hilaf Hasson, Anu Singh, and Wenchao Li. Hyqe: Ranki
  with hypothetical query embeddings. In Findings of the Association for Computational Linguistics:
  EMNLP 2024, pages 13014–13032, 2024b.
 
-
-
-
                                                 11
-

@@ -13,16 +13,11 @@ Topic: skills_and_context_engineering
                                                 The Hong Kong University of Science and Technology                Tsinghua University         Zhejiang University of Technology
                                                  {ygaodj, zligo, zjiag, shuaiw}@cse.ust.hk                    yyyuan@mail.tsinghua.edu.cn                pma@zjut.edu.cn
 
-
-
                                              Abstract—LLM-based coding agents rely on skills, pre-                upon invocation. Because context tokens are expensive, this
                                          packaged instruction sets that extend agent capabilities, yet            injection incurs significant costs. At current API pricing, a
                                          every token of skill content injected into the context window            10,000-token skill costs $0.03 to $0.15 per invocation, and
                                          incurs both monetary cost and attention dilution. To under-
                                          stand the severity of this problem, we conduct a large-scale             teams with frequent agent usage can spend hundreds of
-
-
-
 
 arXiv:2603.29919v2 [cs.SE] 24 Jun 2026
                                          empirical study of 55,315 publicly available skills and find             dollars monthly on skill content alone. Our analysis of 55,315
@@ -143,9 +138,7 @@ Count   200                                     Count                           
 Fig. 1. Token-length distributions of descriptions and skill bodies across three
 sources.
 
-
    Our analysis reveals a bimodal quality problem. On one
-
 
                                                                                                           UMAP Dim 2
 end, 26.4% of 55,315 Wild skills have no description at all,
@@ -268,14 +261,12 @@ similarity because in practice, only semantically close skills      most improve
             injection even when only a fraction is needed for the current task. Requirement: Task-dependent loading: deduplicate body–reference
             overlap; add routing metadata for selective loading. → Stage 2
 
-
                                                                    STAGE 1: Routing Layer Optimization
                                               Phase 1: Simulated Oracle + Delta Debugging                                       Phase 2: Real Validation
 
                          Routing Oracle               Segment                  ddmin                 Rewrite           Real Trigger Test    Selective Restore
        skill.md
       description
-
 
                       TF-IDF + LLM adversaria {�� , �� , . . . , �� }   1 − minimal {�� , �� }   ensure coherence    by CLI (Claude Code)     {�� , �� , �� , �� }
 
@@ -297,8 +288,6 @@ similarity because in practice, only semantically close skills      most improve
 Fig. 3. Overview of S KILL R EDUCER. Stage 1 (top) compresses routing descriptions via simulated-oracle-driven delta debugging followed by real-environment
 validation. Stage 2 (bottom) classifies body content, applies type-specific compression, deduplicates references, and validates through faithfulness and task-
 based quality gates with a feedback loop.
-
-
 
 in Qval trigger (or a maximum of three restore steps). If                                   plates, background documentation) directly in the body rather
 restore fails, the original description is used as fallback. In                             than separating it into dedicated reference files. Stage 2
@@ -461,7 +450,6 @@ promoted core items retain their compressed form. Gate 1 is          stratified 
                                             Compressed                   1500                 Compressed
               40                                                                                             stages. Of the 600 skills, 171 had existing descriptions (>40
 
-
 Mean Tokens                                                Mean Tokens
                                                                                     −39.0%
               30
@@ -558,7 +546,6 @@ BASELINE COMPARISON (N=50, SAME TOKEN BUDGET ). O NE - SIDED SIGN
     L (LLM direct)         0.866     0.918         19/26/5    0.003         C3        Ref deduplication only            0.944     1.000   +0.005
     T (Truncation)         0.791     0.845         27/17/6    <0.001        C4        Compress all (no classify)        0.863     0.919   −0.076
     R (Random sent.)       0.694     0.750         38/10/2    <0.001
-
 
                                                                          DUCER significantly outperforms all four (p ≤ 0.003). LLM-
 its compressed description and test whether the agent invokes            Lingua’s low retention (0.820) reflects a fundamental mis-
@@ -756,7 +743,6 @@ authors and the broader agent community.                                        
    We       illustrate   the     full    pipeline    on      the
                                                                                                 0.38
 
-
                                                                                  Silhouette Score
 marketing-strategy-pmm skill (product marketing,
 positioning, GTM strategy).
@@ -868,4 +854,3 @@ practice, we cap at K = 2 iterations.
    (iii) The monotonicity assumption states that providing
 more skill content to an agent cannot decrease task perfor-
 mance, i.e., I ⊆ I ′ =⇒ scoreC (I ′ ) ≥ scoreC (I). Under
-

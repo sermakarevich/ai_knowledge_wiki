@@ -22,8 +22,6 @@ Julep builds agents as **composable, durable dataflows** instead of ad-hoc loops
 
 ---
 
-
-
 ## Install
 
 ```bash
@@ -34,8 +32,6 @@ Julep 3 currently ships as a release candidate, so the `--pre` flag is required;
 
 ---
 
-
-
 ## Quickstart
 
 10 minutes, no API key. Install the base package and run this as a normal Python script:
@@ -45,10 +41,8 @@ from typing import TypedDict
 
 from julep import Reasoner, deploy, flow, pure, think, tool
 
-
 class SupportReply(TypedDict):
     reply: str
-
 
 @tool(effect="read", idempotent=True)
 def lookup_ticket(ticket: str) -> dict[str, str]:
@@ -58,11 +52,9 @@ def lookup_ticket(ticket: str) -> dict[str, str]:
         "summary": "Use the duplicate-charge runbook.",
     }
 
-
 @pure("ticket_prompt")
 def ticket_prompt(hit: dict[str, str]) -> dict[str, str]:
     return {"queue": hit["queue"], "context": hit["summary"]}
-
 
 support_reply = Reasoner(
     name="support_reply",
@@ -71,7 +63,6 @@ support_reply = Reasoner(
     reply=SupportReply,
 )
 
-
 @flow
 def triage(ticket: str) -> dict[str, str]:
     hit = lookup_ticket(ticket, retries=2, timeout_s=5)
@@ -79,10 +70,8 @@ def triage(ticket: str) -> dict[str, str]:
     answer = think(support_reply, prompt, timeout_s=10)
     return hit | answer
 
-
 def fake_support_reply(value: dict[str, str]) -> SupportReply:
     return {"reply": f"{value['queue']}: {value['context']}"}
-
 
 deployment = deploy(triage, tools=[lookup_ticket], reasoners=[support_reply])
 result = deployment.dry_run(
@@ -100,8 +89,6 @@ and behavior contract come from the frozen MCP snapshot; handle-valued keyword
 arguments build its input record directly. `examples/episode_summary_flow.py`
 shows snapshot-backed MCP reads and writes with a local `mcp_call` fake.
 
-
-
 ## Production secrets and MCP safety
 
 The self-hosted control plane includes a write-only operator vault whose values
@@ -118,8 +105,6 @@ for vault configuration, run-secret limits and binding rules, MCP policy
 behavior, and the administration API.
 
 ---
-
-
 
 ## The CLI
 
@@ -147,7 +132,6 @@ second discovery convention:
 from collections.abc import Mapping
 
 from julep import Application, CapabilityManifest, McpSnapshot, PipelineSpec
-
 
 def load_live_memory_tools_snapshot(
     environment: Mapping[str, str],
@@ -232,8 +216,6 @@ queue for `N` seconds, drains, and exits; the default `0` keeps serving.
 
 ---
 
-
-
 ## Extras
 
 The base install is authoring + compile only (PyYAML). Optional extras add runtime surfaces:
@@ -256,8 +238,6 @@ The base install is authoring + compile only (PyYAML). Optional extras add runti
 `julep.HAVE_TEMPORAL` reports whether the runtime is available; the package imports and compiles flows either way.
 
 ---
-
-
 
 ## Looking for Julep v1?
 
@@ -482,4 +462,3 @@ warn_return_any = true
 - tests/ (dir, 315 files, ~73122 lines)
 - TODOS.md (~169 lines)
 - tooling/ (dir, 28 files, ~1463 lines)
-

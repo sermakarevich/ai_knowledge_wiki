@@ -6,7 +6,6 @@
 
 **In one sentence:** Subagents are specialized assistants that run in their own context window with their own system prompt, tools and permissions, so side tasks (searches, logs, file reads) stay out of the main conversation; Claude Code ships built-in ones (Explore, Plan, general-purpose, helpers) and lets you create your own as Markdown files with YAML frontmatter, whose location sets scope and priority.
 
-
 - A subagent does noisy work (search results, logs, file contents) in its own context window and returns only a summary; it also sends its own requests, which count toward the same usage limits as the main conversation.
 - Claude decides when to delegate by matching the task to each subagent's `description`; if the combined descriptions of non-built-in subagents exceed 15,000 tokens, Claude Code warns at startup with the total token count, and the fix is to trim descriptions and move detail into the system prompt (which loads only when that subagent runs).
 - Explore and Plan skip CLAUDE.md files and the git status snapshot to stay fast and cheap; every other built-in and custom subagent loads both, unless its definition sets `omitClaudeMd`.
@@ -21,7 +20,6 @@
 ## 2. [[wiki/02-scopes-and-configuration|Subagent Scopes and Configuration]]
 
 **In one sentence:** Claude Code loads subagents from project, user, CLI, managed and plugin scopes, defined as Markdown files with YAML frontmatter (only `name` and `description` required), hot-reloaded from disk, with rules for name collisions, worktree isolation and plugin security limits.
-
 
 - Project subagents live in `.claude/agents/`, are checked into version control, and are found by walking up from the working directory to the repository root; if several nested directories define the same name, the definition closest to the working directory wins.
 - User subagents (`~/.claude/agents/`) are personal and available in all projects; `--add-dir` / `/add-dir` also loads that directory's `.claude/agents/`, and sharing across projects without it needs `~/.claude/agents/` or a plugin.
@@ -38,7 +36,6 @@
 
 **In one sentence:** This chunk finishes the subagent frontmatter field table (maxTurns through experimental), lists the five frontmatter problems that make Claude Code silently skip an agent file, and explains how the subagent's model is resolved (per-invocation parameter, frontmatter, `CLAUDE_CODE_SUBAGENT_MODEL`, main model) and forced, before starting the list of tools removed from every subagent.
 
-
 - `maxTurns` caps agentic turns; when the limit is hit, Claude Code returns the output marked as partial and Claude can resume the subagent (the partial marking needs v2.1.246+).
 - `skills` injects the full skill content at startup, not just the description; `memory` takes scope `user`, `project` or `local` for cross-session learning; `mcpServers`, `hooks` and `initialPrompt` are ignored for plugin subagents.
 - `omitClaudeMd: true` launches without user, project and local CLAUDE.md files (managed policy files still load, except for managed subagents); it needs v2.1.271+. `isolation: worktree` runs in a temporary git worktree branched by default from the default branch, cleaned up if no changes are made.
@@ -53,7 +50,6 @@
 ## 4. [[wiki/04-tool-restrictions-and-mcp|Tool restrictions, MCP scoping, permission modes, skills and memory for subagents]]
 
 **In one sentence:** A subagent's tools are narrowed by a second filter for background runs and by your `tools`/`disallowedTools` fields, while `mcpServers`, `permissionMode`, `skills` and `memory` control which servers, approval mode, preloaded knowledge and persistent state it gets.
-
 
 - Background subagents keep every MCP tool but only a fixed list of built-in tools (Read, Grep, Glob, LSP, Bash, PowerShell, Edit, Write, NotebookEdit, WebFetch, WebSearch, TodoWrite, Skill, ToolSearch, EnterWorktree, ExitWorktree, Monitor, TaskStop, SendMessage, Artifact, plus SubagentHandback); all other built-ins are removed silently, so one definition can resolve to different tools in the foreground and background.
 - `tools` is an allowlist and `disallowedTools` a denylist; if both are set, `disallowedTools` is applied first, then `tools` is resolved against what remains, and a tool in both is removed.
@@ -70,7 +66,6 @@
 
 **In one sentence:** Subagents can keep persistent memory in three scopes, be governed by hooks (in their own frontmatter or in settings.json), be switched off with deny rules, and be triggered by automatic delegation, natural language, @-mention, or a session-wide `--agent` flag.
 
-
 - The `memory` frontmatter field has three scopes: `user` (`~/.claude/agent-memory/<name-of-agent>/`), `project` (`.claude/agent-memory/<name-of-agent>/`) and `local` (`.claude/agent-memory-local/<name-of-agent>/`); `project` is the recommended default because it is shareable via version control.
 - When memory is on, the subagent's system prompt carries memory read/write instructions plus the first 200 lines or 25KB of `MEMORY.md` (whichever comes first), and Read, Write and Edit tools are enabled automatically. Turning off auto memory (`autoMemoryEnabled` setting or `CLAUDE_CODE_DISABLE_AUTO_MEMORY`) makes the `memory` field have no effect.
 - A `PreToolUse` hook can allow some operations of a tool and block others: a script reads the hook JSON from stdin, and exiting with code 2 blocks the command; the `db-reader` example blocks SQL INSERT/UPDATE/DELETE/DROP/CREATE/ALTER/TRUNCATE. On macOS and Linux the script must be `chmod +x`, or the hook fails instead of blocking anything.
@@ -85,7 +80,6 @@
 ## 6. [[wiki/06-prompts-and-invocation|Prompts, Invocation, Background Runs and Common Patterns]]
 
 **In one sentence:** A custom subagent's prompt replaces the default system prompt, you can start a session as a subagent with `--agent`, subagents run in the foreground or background by a fixed order of rules, their errors and final reports are handled by Claude Code, and the main conversation is better than a subagent for iterative or latency-sensitive work.
-
 
 - Unless the agent's prompt is empty, a custom subagent's system prompt replaces the default Claude Code system prompt entirely, like `--system-prompt`; CLAUDE.md files and project memory still load through the normal message flow, even when `omitClaudeMd` is set.
 - `claude --agent <name>` starts a session as that agent; plugin agents can be scoped (`my-plugin:security-reviewer`, `my-plugin:review:security` for a subfolder), and `"agent": "code-reviewer"` in `.claude/settings.json` sets a project default, which the CLI flag overrides.
@@ -102,7 +96,6 @@
 
 **In one sentence:** Use Skills for reusable workflows in the main context, and otherwise tune subagents through nesting depth (default three layers), a 20-subagent concurrency cap, a fresh isolated startup context, and resume via SendMessage.
 
-
 - Skills are for reusable prompts or workflows that run in the main conversation context; subagents run in isolated context. For a question about something already in the conversation, `/btw` sees the full context but has no tool access, and its answer isn't added to history.
 - Subagents can spawn subagents by default, up to three layers below the main conversation. At the depth limit, the Agent tool is withheld from every subagent except a fork, whose Agent tool returns an error instead of spawning. `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` changes the limit (`2` caps at two layers, `1` turns nesting off).
 - Concurrency is limited separately: by default, with 20 subagents running, spawning another fails with `Concurrent subagent limit reached` (Claude is told not to retry). `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` changes it (v2.1.217+); ultracode sessions are exempt; there is no cap on total subagents per session.
@@ -118,7 +111,6 @@
 
 **In one sentence:** Subagents compact automatically like the main conversation, a fork is a subagent that inherits the whole conversation (and shares its prompt cache) to run side tasks in the background, and four example definitions (code reviewer, debugger, data scientist, database query validator) show how to scope tools and prompts.
 
-
 - Subagents use the same automatic compaction logic as the main conversation, trigger under the same conditions, and `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` applies to them too.
 - Compaction is logged in subagent transcript files as a `compact_boundary` system entry with `"trigger": "auto"`; `preTokens` (e.g. 167189) is the token count before compaction.
 - A fork inherits the full conversation, system prompt, tools, and model of the main session, but its own tool calls stay out of your conversation and only its final result comes back.
@@ -133,7 +125,6 @@
 ## 9. [[wiki/09-hook-validation-script|Hook Validation Script (Read-Only SQL Guard) and Next Steps]]
 
 **In one sentence:** A small bash hook script reads the Bash command from stdin JSON, blocks SQL write keywords with exit code 2, and so acts as a backstop behind the subagent's system prompt, after which the docs point to plugins, the Agent SDK and MCP servers as next steps.
-
 
 - The script `validate-readonly-query.sh` blocks SQL write operations and allows SELECT queries.
 - It reads the hook's JSON input from stdin (`INPUT=$(cat)`) and extracts the command with `jq -r '.tool_input.command // empty'`.

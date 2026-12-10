@@ -9,15 +9,11 @@ Tool: pdftotext
                                            Zhengye Bao1 Shengtao Zhang2,1,* Haokai Zhang3,1,* Shiqi Lou4 Muning Wen2,† Minnan Luo1,†
                                                                                                              https://github.com/Litmeb/RAW-RAG
 
-
                                              LLM memory is widely used in long-term conversation understanding. Agentic memory
                                              systems often use mutation, structural organization, learned retrieval strategies, or other
                                              complex operations. Is this complexity always necessary? We study R AW-RAG, a naive
                                              RAG baseline using dense retrieval and reranking over raw history to supply evidence to
                                              a reader LLM. Across LoCoMo, LongMemEval, MEME, and MemoryAgentBench, R AW-
-
-
-
 
 arXiv:2610.30755v1 [cs.AI] 22 Oct 2026
                                              RAG ranks first among the compared memory systems in six of seven benchmark–model
@@ -29,7 +25,6 @@ arXiv:2610.30755v1 [cs.AI] 22 Oct 2026
                                              gap relative to raw evidence, highlighting the importance of preserving raw information.
                                              These findings challenge the necessity of complex agentic memory for the evaluated
                                              conversation tasks and establish naive RAG as an essential baseline.
-
 
                                               Performance Across Seven Settings                                                                                                             BEAM-1M Ingestion Cost
                                               Overall accuracy (%); sector-wise truncated linear scales                                                                                         Raw-RAG       MemOS          Mem0
@@ -46,9 +41,6 @@ arXiv:2610.30755v1 [cs.AI] 22 Oct 2026
                                                                           .5     77                                  27.8
                                                                        87         .8                                              33                                                   20
                                                                                          66.4
-
-
-
 
                                                                                                                                                                  Cumulative time (h)
                                                                                                                                     .5
@@ -99,7 +91,6 @@ arXiv:2610.30755v1 [cs.AI] 22 Oct 2026
                                          University; 4 The Chinese University of Hong Kong. * Equal contribution.                                                                                    † Corresponding authors:          Minnan
                                          Luo<minnluo@xjtu.edu.cn>; Muning Wen<muningwen@sjtu.edu.cn>.
 
-
                                                                                                                                                              1
                                                                                          Write-decision composition
                                                   UPDATE+DELETE 4.39% (UPDATE 3.39%, 1,148; DELETE 1.01%, 341)
@@ -118,9 +109,6 @@ arXiv:2610.30755v1 [cs.AI] 22 Oct 2026
 
                        5                                                                                                           4
 
-
-
-
    Mutation rate (%)                                                                                           Mutation rate (%)
                                                                                                4.39%
                        4                                                                                                           3
@@ -134,7 +122,6 @@ arXiv:2610.30755v1 [cs.AI] 22 Oct 2026
                               0     1       2      3      4      5      6        7   8   9                                             1           100         200           300         400            500
                                                  LoCoMo conversation                                                                               Conversation rank (by proposed rate)
                                   Proposed UPDATE+DELETE             Effective UPDATE+DELETE                                                   Proposed UPDATE+DELETE         Effective UPDATE+DELETE
-
 
 Figure 2 | Mem0 proposes few mutations, and fewer take effect. Top: write-action distributions. Bottom:
 per-conversation proposed and effective mutation rates on LoCoMo (left) and LongMemEval (right).
@@ -171,7 +158,6 @@ all decisions. Replacing UPDATE with append-only ADD and DELETE with NONE raises
 
 processing, structural organization, and retrieval control beyond a fixed raw-history retrieval pipeline.
 
-
                                                                                                        2
 Table 1 | LoCoMo accuracy for Mem0 [4] under the          Table 2 | MEME phase-visible oracle accuracy (%).
 full mutation policy and an ADD/NONE-only pol-            Overall is the six-task macro-average.
@@ -185,7 +171,6 @@ icy. Category 5 adversarial questions are excluded.
    Open-domain     53.47        60.42        +6.94        Cas          1.83          82.32            39.63
    Single-hop      77.05        78.28        +1.23        Abs          36.15         91.54            93.85
    Overall         67.36        69.42        +2.06        Overall      50.50         85.48            70.25
-
 
 LoCoMo accuracy from 67.36% to 69.42%, without reducing any category score (Table 1). Explicit
 mutation provides no accuracy gain in this configuration. We then test whether raw evidence is
@@ -225,7 +210,6 @@ approaches extract and mutate facts or maintain evolving graphs [4, 30, 36, 54],
 hierarchical or recurrent stores [5, 10, 16, 21, 26, 31, 51], or construct selective event-level and
 abstract representations [7, 12, 23, 26, 45, 53, 59]. Hybrid and lightweight approaches retain
 
-
                                                       3
                       (a) MEMORA                                                    (b) EverMemOS                                                 (c) RAG (ours)
                                                                                     Dialogue                          Episodes                               Dialogue
@@ -249,7 +233,6 @@ abstract representations [7, 12, 23, 26, 45, 53, 59]. Hybrid and lightweight app
                                                                                                                Incremental
                                                                                                                Clustering                                             Flat chunks
 
-
                    Implicit memory graph                                                        MemScenes                   update                       Vector index
                                                                                    Beijing trip                 …                         C1                   Embedding
    02                                                                                                                     Profile         C2                   Embedding
@@ -258,7 +241,6 @@ abstract representations [7, 12, 23, 26, 45, 53, 59]. Hybrid and lightweight app
                                                                                                                                                                    ..
                                                                                                                                                                     .
                                                                                                                                           Cn                    Embedding
-
 
                                     Group-relative policy update
                                   Sample G trajectories            Rewards
@@ -279,9 +261,7 @@ abstract representations [7, 12, 23, 26, 45, 53, 59]. Hybrid and lightweight app
                                                                                                                       yes
                                                               retrieved
 
-
                                                                       LLM answer                                             LLM answer                                       LLM answer
-
 
 Figure 3 | Pipelines of agentic memory systems (EverMemOS and Memora) and naive RAG (R AW-RAG)
 across build, store, and recall stages.
@@ -312,7 +292,6 @@ captions, split into 256-token windows with 32-token overlap, and embedded in a 
 These embeddings support semantic matching while the original window text remains available
 as reader evidence.
 
-
                                                                                                 4
 Table 3 | LoCoMo and LongMemEval accuracy by question type (%). For LongMemEval, S-U., S-A., and
 S-P. denote single-session user, assistant, and preference; M-S. denotes multi-session; KU. knowledge
@@ -334,7 +313,6 @@ MemMachine [49]   93.94   84.04   80.69   73.96   88.12   95.12   88.30   91.59 
 Memora [53]       87.08   69.50   79.54   60.07   80.61   91.80   78.70   86.60   59.40   86.30   98.60   78.60 83.30 78.20 97.40 89.50     87.40
 EverMemOS [10]    91.08   86.17   81.93   66.67   86.76   96.67   91.84   89.72   76.04   93.05   97.14   85.71 93.33 73.68 89.74 77.44     83.00
 R AW-RAG          94.57 85.93 82.04 73.61         89.07   96.79 92.32 90.86 80.21         93.70   100.00 98.21 100.00 77.69 91.03 81.45     87.53
-
 
 At query time, the question is embedded and cosine similarity retrieves the 128 closest windows.
 A cross-encoder jointly scores each question–window pair for relevance and selects the top 15.
@@ -420,7 +398,6 @@ changing the indexed representation or retrieval candidate set. None improves R 
 (48.32%) on the same 14-source MemoryAgentBench Total (Table 5, orange rows). The exact
 construction and retrieval procedures are given in the representation and retrieval ablation
 
-
                                                      6
 Table 5 | MemoryAgentBench R AW-RAG ablations. Gray: default; blue: retrieval variants; orange:
 memory-management additions. a/b: chunk size/overlap in tokens.
@@ -440,9 +417,6 @@ Table 6 | Ingestion and retrieval latency on 10                         50
 MEME episodes and 110 questions (seconds). To-                                                                                 0
 tal: Add-to-ready plus Search, without answer gen-                                                    default
                                                                         45
-
-
-
 
                                                                                                                                      ¢ Total (points)
 eration or evaluation.                                                                                                         −5
@@ -479,8 +453,6 @@ one million tokens [43] into each system with one external worker (Figure 1, rig
 the endpoint, cumulative Add time ranges from 0.33 hours for R AW-RAG to 26.95 hours for
 Memora; the next-fastest completed run, MemOS, takes 3.25 hours. Both studies exclude answer
 generation and evaluation; BEAM-1M includes six completed sequential runs. Appendix D
-
-
 
                                                       7
 Table 7 | MemoryAgentBench semantic evidence           Table 8 | MEME coverage and utilization from de-
@@ -568,7 +540,6 @@ R AW-RAG            90.53 56.44       62.34                MemU                 
  R AW-RAG is most useful when it preserves both answer values and the temporal or depen-
  dency relations needed to derive them.
 
-
 5.3. Preserving raw evidence supports downstream recovery
 The preceding analyses identify missing evidence and incomplete dependency paths in retrieved
 contexts, but do not establish where these gaps arise. Relevant information may remain in
@@ -596,7 +567,6 @@ reports the full results.
    Finding 3
  Preserving information during ingestion matters for downstream recovery: information
  discarded or distorted during ingestion is difficult to recover through retrieval alone.
-
 
                                                    9
 6. Limitations and Conclusion
@@ -648,7 +618,6 @@ References
      production-ready AI agents with scalable long-term memory. arXiv preprint arXiv:2504.19413, 2025.
  [5] Zijie Dai, Shiyuan Deng, Sheng Guan, Yizhou Tian, Xin Yao, Xiao Yan, and James Cheng. RecMem:
      Recurrence-based memory consolidation for efficient and effective long-running LLM agents. In
-
 
                                                   10
      Findings of the Association for Computational Linguistics: ACL 2026, pp. 32353–32376, 2026. doi:
@@ -702,9 +671,6 @@ References
      Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, Sebastian Riedel, and Douwe Kiela.
      Retrieval-augmented generation for knowledge-intensive NLP tasks. In Advances in Neural Informa-
      tion Processing Systems, volume 33, 2020.
-
-
-
 
                                                    11
 [20] Ruizhe Li, Licheng Zhang, Benfeng Xu, Mingxuan Du, Zheren Fu, and Weidong Chen. When your
@@ -761,7 +727,6 @@ References
 [38] Stephen Robertson and Hugo Zaragoza. The probabilistic relevance framework: BM25 and beyond.
      Foundations and Trends in Information Retrieval, 3(4):333–389, 2009.
 
-
                                                      12
 [39] Parth Sarthi, Salman Abdullah, Aditi Tuli, Shubh Khanna, Anna Goldie, and Christopher D. Man-
      ning. RAPTOR: Recursive abstractive processing for tree-organized retrieval. In International
@@ -817,7 +782,6 @@ References
      text embedding and reranking through foundation models. arXiv preprint arXiv:2506.05176, 2025.
      Reranker model card: https://huggingface.co/Qwen/Qwen3-Reranker-4B.
 
-
                                                     13
 [57] Zeyu Zhang, Quanyu Dai, Xiaohe Bo, Chen Ma, Rui Li, Xu Chen, Jieming Zhu, Zhenhua Dong, and
      Ji-Rong Wen. A survey on the memory mechanism of large language model-based agents. ACM
@@ -827,9 +791,6 @@ References
      Intelligence, volume 38, pp. 19724–19731, 2024.
 [59] Sizhe Zhou and Jiawei Han. A simple yet strong baseline for long-term conversational memory of
      LLM agents. arXiv preprint arXiv:2511.17208, 2025.
-
-
-
 
                                                  14
 Appendix
@@ -886,7 +847,6 @@ Table of Contents
          D.3.8 Mem0 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         44
          D.3.9 Memora . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         44
 
-
                                                      15
              D.3.10 Full-context . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   45
        D.4   Experimental controls . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   45
@@ -913,7 +873,6 @@ Table of Contents
      G.10 Result and path assessment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         59
      G.11 Dependency-validity control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        60
      G.12 Complete-store task policy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       61
-
 
 A. Experimental Settings and Complete Results
 We supplement the main-table comparisons with evaluations of R AW-RAG under settings fully
@@ -1044,7 +1003,6 @@ RAG follows the EverMemOS evaluation setting [10], including history access, ans
 tion, and the repeated-judge scoring procedure. As on LoCoMo, the shared grading prompts are
 evaluated with three GPT-4o-mini judgments per fixed answer, and overall accuracy averages
 
-
                                                     18
 Table 12 | Overall LoCoMo scores under the short-answer evaluation setting (0–100). Metrics are LLM-
 judge accuracy (J), token F1, and unigram BLEU (B1 ). Sources M, N, and L denote the Mem0 [4] paper,
@@ -1098,7 +1056,6 @@ Qans and correctness judgment yir ∈ {0, 1},
                                      3| Qans | i∈Qans r=1
                                                           yir ,         | Qans | = 470.              (1)
 
-
                                                      19
 Table 13 | LoCoMo short-answer scores by question type with GPT-4o-mini (0–100). Metrics are LLM-
 judge accuracy (J), token F1, and unigram BLEU (B1 ). Single, Multi, and Open mean single-hop,
@@ -1122,7 +1079,6 @@ Mem0 [4]             N        68.10      44.40      37.70       60.30      34.30
 Nemori [30]          N        82.10      54.40      43.20       65.30      36.50    25.60      71.00      56.70    46.60   44.80     20.80   15.10
 RAG                N          32.00 22.20 18.60 31.30 18.60 11.70 23.70 19.50 15.70 32.60 19.00 13.50
 R AW-RAG (minimal) L          91.84 55.47 46.71 84.40 44.69 37.36 80.06 61.53 52.88 55.90 20.60 18.10
-
 
 Table 14 | LoCoMo short-answer scores by question type with GPT-4.1-mini (0–100). Metrics are LLM-
 judge accuracy (J), token F1, and unigram BLEU (B1 ). Single, Multi, and Open mean single-hop,
@@ -1151,7 +1107,6 @@ on this subset, compared with its full-set 89.20.
 A.3. PersonaMem-v2 results
 Table 18 extends the evaluation to PersonaMem-v2 [14], covering nine conversational scenarios.
 The R AW-RAG run uses GPT-4.1-mini as the answer model and is evaluated by multiple-choice
-
 
                                                                       20
 Table 15 | LongMemEval-S accuracy (%) with GPT-4.1-mini under the text-embedding-3-small evaluation
@@ -1203,7 +1158,6 @@ Reranker-4B for reranking [56]. It indexes 256-token windows with 32-token overl
 128 candidates, and selects the top 15 reranked windows, expanding them to complete source
 turns for the reader. The reader uses temperature 0 and a maximum of 16,384 output tokens.
 
-
                                                      21
 R AW-RAG uses no persona profile; EverMemOS uses its profile-enabled memory-management
 pipeline. Appendix B.2 specifies the retrieval query; Appendix G.8 gives the exact reader input.
@@ -1253,7 +1207,6 @@ A.4.2. Evidence-length analysis
 We measure the evidence actually supplied to the main R AW-RAG readers before comparing
 capped conditions. The selected top-k windows can vary in token count after expansion and
 formatting. Native overflow and truncation policies are specified in Appendix B.3.
-
 
                                                    22
 Table 19 | Effect of retrieval depth on R AW-RAG with GPT-4o-mini on MemoryAgentBench. Final k is the
@@ -1358,7 +1311,6 @@ or disrupt their format, and all systems use their original tuning. This control
 listed systems with GPT-4o-mini. The controls below extend the evidence ceiling to R AW-RAG
 on the other three benchmarks.
 
-
                                                     24
 A.4.4. Raw-RAG budget sensitivity
 These controls use the main GPT-4o-mini LoCoMo and MEME conditions and the GPT-4.1-mini
@@ -1405,9 +1357,6 @@ system baseline by 1.30 points on LoCoMo (MemMachine, 88.12), 1.80 points on Lon
 scores. The category-level results also remain mixed: for example, R AW-RAG (5k) trails EMem
 on LongMemEval multi-session questions and MEME aggregation, deletion, and cascades,
 despite its higher Overall scores.
-
-
-
 
                                                    25
 Table 24 | R AW-RAG accuracy (%) by task with native evidence and a 5,000-token cap (fixed). For
@@ -1458,8 +1407,6 @@ sig. counts significant contrasts among the 21 system pairs after Holm correctio
             MemoryAgentBench Utilization             9.71 pp           6.00 × 10−5         7/21
             MEME             Coverage               40.66 pp           2.00 × 10−5        19/21
             MEME             Utilization            21.04 pp           2.00 × 10−5        17/21
-
-
 
                                                   26
 All four omnibus nulls are rejected. More pairwise contrasts are significant for coverage than
@@ -1541,7 +1488,6 @@ MemU [31]           [+3.36,+10.46] [-3.88,+3.11] [-0.16,+7.12] [+5.07,+13.61]   
 R AW-RAG            [-0.95,+5.06]    [-7.92,-2.62]     [-4.34,+1.50]     [+0.95,+7.98]      [-3.33,+3.59]      [-8.31,-1.46]          —
                         1.000           0.00216            1.000             0.163              1.000             0.0689
 
-
 Table 28 | Pairwise differences in MEME evidence coverage (upper triangle, blue) and utilization (lower
 triangle, gray). Each cell lists the row-minus-column difference in percentage points (pp), its paired
 episode-bootstrap 95% confidence interval (CI), and the Holm-adjusted p-value pH . Bold and ∗ mark
@@ -1569,7 +1515,6 @@ MemU [31]          [+13.87,+23.40] [-6.42,+1.80] [+13.71,+21.42] [+2.92,+11.90] 
                        +8.25*           -12.79*            +7.09*              -3.10             -8.90*          -10.44*
 R AW-RAG            [+3.52,+12.90] [-16.33,-9.15] [+3.71,+10.47]            [-7.01,+0.89]    [-11.74,-6.10]    [-14.78,-6.12]         —
                        0.00512        0.00084        0.00084                    0.504           0.00084           0.00084
-
 
 same 100 episodes and 1,188 question IDs. “Affected” counts questions whose assembled reader
 evidence changes; dropped tokens are counted before the outer prompt and question are added.
@@ -1626,7 +1571,6 @@ and R AW-RAG changes from 57.54% to 54.68%, or −2.86 points [−6.92, +1.28]; 
 is 61.53%. All seven cap-removal intervals now include zero. Thus MemMachine’s negative
 full-set interval is sensitive to provider filtering.
 
-
                                                       29
 Condition alignment. Table 29 uses the same Native conditions as Figure 5. RAG Native
 averages three judge decisions per answer (39.30%); the first decision alone gives 39.80%.
@@ -1672,7 +1616,6 @@ answer generation and evaluation. Bold marks column minima.
  Raw summary    32,144             14.8          6.8            21.6          8,804.4      1,523.1   10,327.5
  Graph-expanded 33,748            105.7           3.7          109.3          11,506.3     4,093.3   15,599.6
  R AW-RAG               0           0              0                0          272.6        445.8     718.4
-
 
 B. Raw-RAG: Method Details
 This appendix details the R AW-RAG pipeline, from source-preserving indexing and retrieval to
@@ -1780,7 +1723,6 @@ is the fraction of result-covered questions whose context also contains the requ
 specific sufficiency rules are given below. Paired uncertainty estimates appear in Appendix A.5.1,
 with statistical procedures in Appendix C.6.
 
-
                                                  32
 Task-specific sufficiency. ER requires the target value; Agg all aggregated values; Tr also
 requires chronology; Del-after an explicit deletion event; Cas-after the new target, dependency
@@ -1877,7 +1819,6 @@ dependency-validity instruction in Appendix G.11.
 Complete-store access. We denote native retrieval by N, the complete-store condition by C, and
 its raw-evidence control by R. The complete-store condition replaces native retrieval with gold-
 informed selection over exported persisted representations. Its raw control filters phase-visible
-
 
                                                   34
 annotated source sessions using the same gold fields. Both pack evidence within a nominal
@@ -2038,7 +1979,6 @@ scores are recomputed under the benchmark’s capability-weighting scheme rather
 all questions. Final-k intervals compare each condition with the default k = 15; capability-
 specific contrasts use their stated task family.
 
-
                                                 37
 Complete-store contrasts. For each contrast, 20,000 paired bootstrap replicates sample 100
 episodes with replacement, keeping all questions and both phases of an episode together. Each
@@ -2140,7 +2080,6 @@ failing to report it. Overall is the six-task macro-average. Phase visibility is
 each run; retrieval-time timestamp filtering and the explicit phase-scoped oracle controls are
 distinguished below and in Appendix B.
 
-
                                                 39
 D.1.4. MemoryAgentBench
 Data and tasks. MemoryAgentBench [11] presents a long source context as a sequence of
@@ -2192,7 +2131,6 @@ Capability requirements. The task asks whether a response fits the user’s pref
 circumstances from past interactions. Preference attribution and updates can determine which
 plausible response is appropriate, testing personalization grounded in conversational evidence.
 
-
                                                40
 Evaluation setup. Questions referring to the same 32k history share a memory store. System-
 role persona messages are excluded from the ingested dialogue; user and assistant turns are
@@ -2243,7 +2181,6 @@ evidence assembly, and query construction are defined in Appendix B. Ablation co
 change only their stated operation while keeping the corresponding benchmark inputs and
 scoring procedure. Here we specify the execution configuration.
 
-
                                                   41
 Execution settings. The default limits are two concurrent conversations during indexing, eight
 search requests, and 50 answer requests. Embeddings are requested in batches of 128. The
@@ -2291,7 +2228,6 @@ corresponding history prefixes.
 Retrieval and readout. EMem retrieves without personalized PageRank, whereas EMem-G
 uses it to propagate relevance through the graph; the two variants are distinct. The default
 QA budget is 10, overridden to 20 for MEME and MemoryAgentBench. Retrieved EDUs,
-
 
                                                42
 or session documents when EDUs are unavailable, provide the reader evidence. For ICL it
@@ -2389,8 +2325,6 @@ reader receives its value and history together with linked episodic memories, su
 specific conversation evidence and factual details to the common reader. The answer context
 has a separate 100,000-token cap. This condition combines Memora’s memory-management
 pipeline with a shared reader; the published policy-retriever scores are attributed separately.
-
-
 
                                                44
 Execution settings. Ordinary evaluation permits 10 ingestion workers and 10 search workers,
@@ -2491,7 +2425,6 @@ to R AW-RAG: overly large chunks, overly low top-k, and absent reranking. We exa
 that independently evaluated raw or naive RAG, along with the public RAG configuration
 accompanying Memobase’s LoCoMo evaluation. For Memobase, we examine only the configu-
 
-
                                                46
 ration. The published reference scores use different readers, prompts, question sets, budgets,
 and scoring across papers.
@@ -2545,7 +2478,6 @@ Sec. 4.1; App. C.3    most similar pairs; BGE-small and        dispersed across 
                       BGE-large are compared.
                                                                                      Continued on next page
 
-
                                                      47
  Table 34 continued
 Work and locator      Reported RAG configuration and           Missing or under-tuned design choice
@@ -2583,7 +2515,6 @@ Bench [11]            4096-token input units, sweeps           present; the miss
 Secs. 4.1, 4.3;       k ∈ {2, 5, 10}, and reports additional   cross-encoder reranking of a broad dense
 App. E, F             budget analyses.                         candidate pool.
 
-
 E.3. Synthesis
 Several reviewed baselines have concrete configuration bottlenecks: Nemori and RecMem use
 overly large chunks, while Mem0, Memobase’s public RAG configuration, RecMem, Memora,
@@ -2597,8 +2528,6 @@ Quantifying their contribution to published score gaps requires controlled rerun
  Several prior RAG baselines use chunks that are too large or top-k that is too low, limiting
  retrieval specificity or evidence coverage. Establishing a need for agentic memory systems
  requires comparison with R AW-RAG that addresses these basic design constraints.
-
-
 
                                                      48
 F. Extended Discussion and Limitations
@@ -2645,9 +2574,6 @@ ing Zhang et al. [56], with the question–passage relevance instruction shown b
 {retrieval_query} is the question defined in Appendix B.2, and {passage} is one candidate
 retrieval window, before display-time expansion to complete turns.
 
-
-
-
                                                49
   Qwen3 reranker: query–passage relevance template
 
@@ -2664,14 +2590,11 @@ retrieval window, before display-time expansion to complete turns.
 
   </think>
 
-
-
 G.2. Memory-management variants
 The three memory-management variants share the following system message:
   Ingestion-time memory management: system message
 
   You are a careful memory extraction engine. Return one valid JSON object and no prose.
-
 
 The following user prompts are instantiated once per raw 256-token window. The fields
 {conversation_id}, {source_chunk_id}, {source_chunk_index}, and {source_memory_chunk}
@@ -2708,8 +2631,6 @@ prompt are the evaluated limits.
        "entities": ["up to 5 entity names"],
        "source_quote": "short exact quote supporting the fact"
 
-
-
                                                          50
         }
     ]
@@ -2721,7 +2642,6 @@ Source chunk index: {source_chunk_index}
 
 SOURCE MEMORY CHUNK:
 {source_memory_chunk}
-
 
 Raw-summary extraction
 
@@ -2750,7 +2670,6 @@ Source chunk index: {source_chunk_index}
 SOURCE MEMORY CHUNK:
 {source_memory_chunk}
 
-
 Graph-link judgment
 
 Judge which existing chunks are genuinely related to the new chunk and should
@@ -2772,16 +2691,12 @@ Required JSON schema:
 Conversation ID: {conversation_id}
 New chunk index: {new_chunk_index}
 
-
-
                                                           51
   NEW CHUNK:
   {new_chunk}
 
   CANDIDATE EXISTING CHUNKS (embedding Top−10):
   {candidate_existing_chunks}
-
-
 
 G.3. LoCoMo LLM judge
 The evaluator sends the following system and user messages. The fields {golden_answer} and
@@ -2792,7 +2707,6 @@ and repetition counts are specified below.
   LoCoMo judge: system message
 
   You are an expert grader that determines if answers to questions match a gold standard answer
-
 
   LoCoMo judge: user message
 
@@ -2827,12 +2741,10 @@ and repetition counts are specified below.
 
   Just return the label CORRECT or WRONG in a json format with the key as "label".
 
-
 Response parsing and scoring. Our judge requests use temperature zero without a JSON-
 only response constraint. The parser first selects a brace-delimited object in the first matching
 Markdown code block (with an optional json language tag). If none is found, it selects the first
 non-nested brace-delimited object containing a quoted label key and string value, including
-
 
                                                         52
 when that object is embedded in explanatory text. Otherwise, it attempts to parse the entire
@@ -2887,8 +2799,6 @@ in Appendix A.
  4. MAINTAIN all proper nouns and entities as they appear
 
  # RESPONSE FORMAT (You MUST follow this structure):
-
-
 
                                                        53
  ## STEP 1: RELEVANT MEMORIES EXTRACTION
@@ -2945,12 +2855,10 @@ in Appendix A.
 
  Now, follow the Chain−of−Thought process above to answer the question:
 
-
 Minimal-answer CoT variant. The minimal-answer condition in Appendix A keeps the seven-
 step CoT structure, context and question placeholders, single-user-message format, and final-
 answer extraction described above. It shortens the final answer by replacing the instruction
 under FINAL ANSWER: with:
-
 
                                                            54
   LoCoMo minimal-answer CoT: replacement final-answer instruction
@@ -2960,7 +2868,6 @@ under FINAL ANSWER: with:
        number, or list requested. Do not explain, restate the question, or add background, evidence,
        introductory phrases, or concluding remarks. For list questions, output only a comma−separated list.
        Preserve only the specific details required for correctness.]
-
 
 The template also makes three minor wording or notation changes: in Step 2, list any recurring
 patterns becomes list all recurring patterns; in Step 3, mentioned across different memories becomes
@@ -2980,7 +2887,6 @@ differs from MemoryAgentBench’s LongMemEval source (prompt in Appendix G.7).
   Treat this as the current time when resolving relative phrases such as "recently", "last month", "previous",
        "current", or "now". Only use memories dated at or before this question date.
   Question: {raw_question}
-
 
 G.6. MEME reader
 The main MEME evaluation uses the following official short-answer prompt, sent as one user
@@ -3002,7 +2908,6 @@ control instead appends the task policy in Appendix G.12 to its selected context
 
   Question: {question}
 
-
 G.7. MemoryAgentBench reader
 The MemoryAgentBench reader receives the following system and user messages. {task_query}
 is one of the eight RAG query templates reproduced below, selected by source. The appended
@@ -3014,13 +2919,11 @@ is one of the eight RAG query templates reproduced below, selected by source. Th
   You are a helpful AI. Answer the question based on query and memories.
   {context}
 
-
   MemoryAgentBench reader: user message
 
   {task_query}
 
   Current Time: {current_time}
-
 
 Accurate Retrieval. The source selects the LongMemEval, EventQA, or RULER QA query
 template. In all task templates below, {question} denotes the original source question.
@@ -3033,7 +2936,6 @@ template. In all task templates below, {question} denotes the original source qu
 
   Answer:
 
-
   MemoryAgentBench: EventQA query
 
   Based on the context you memorized, complete the task below:
@@ -3042,14 +2944,12 @@ template. In all task templates below, {question} denotes the original source qu
 
   The event that happens next is:
 
-
   MemoryAgentBench: RULER QA query
 
   Answer the question based on the memorized documents. Only give me the answer and do not output any
       other words.
 
   Now Answer the Question: {question}
-
 
 Test-Time Learning. The five ICL sources share the numerical-label template. The string
 {label} in that template is sent literally. ReDial uses the recommendation template.
@@ -3061,9 +2961,6 @@ Test-Time Learning. The five ICL sources share the numerical-label template. The
   Question:{question}
 
   label:
-
-
-
 
                                                        56
  MemoryAgentBench: ReDial query
@@ -3085,7 +2982,6 @@ Test-Time Learning. The five ICL sources share the numerical-label template. The
 
   The recommendations are:
 
-
 Long-Range Understanding. DetectiveQA and InfBench use the respective question-answering
 and summarization templates below.
  MemoryAgentBench: DetectiveQA query
@@ -3095,7 +2991,6 @@ and summarization templates below.
 
   {question}
 
-
  MemoryAgentBench: InfBench summarization query
 
  You are given a book above and you are tasked to summarize it.
@@ -3103,7 +2998,6 @@ and summarization templates below.
  {question}
 
   Now summarize the book.
-
 
 Conflict Resolution. The single-hop and multi-hop fact-consolidation sources share the follow-
 ing template. Its illustrative answer is part of the original synthetic-knowledge instruction.
@@ -3125,11 +3019,8 @@ ing template. Its illustrative answer is part of the original synthetic-knowledg
 
   Now Answer the Question: Based on the provided Knowledge Pool, {question}
 
-
-
                                                       57
  Answer:
-
 
 G.8. PersonaMem-v2 reader
 For the multiple-choice results in Appendix A.3, the reader receives the evidence, original query,
@@ -3152,7 +3043,6 @@ form A. option text.
  Think step by step about which answer best fits the user’s query and conversation context. Provide your
      reasoning first, then give your final answer as ’Final Answer: [Letter]’
 
-
 G.9. Semantic sufficiency judge
 The MemoryAgentBench coverage/utilization analysis uses the following system and user
 messages. The same template supplies the original MEME semantic-answerability assessment.
@@ -3162,7 +3052,6 @@ boolean answerable is the sufficiency label; support and notes provide diagnosti
  Semantic sufficiency judge: system message
 
  You are a strict evidence answerability judge.
-
 
  Semantic sufficiency judge: user message
 
@@ -3183,9 +3072,6 @@ boolean answerable is the sufficiency label; support and notes provide diagnosti
  Retrieved context excerpt:
  {excerpt}
 
-
-
-
                                                        58
 Evidence selection. The judge receives a selected excerpt of the reader context. Selection uses
 the ordered list of reference-answer values, ignores values shorter than three characters, and
@@ -3203,7 +3089,6 @@ complete formatted contexts without a character limit or the gold-localized exce
  MEME result/path judge: system message
 
  You audit complete reasoning−chain evidence and return JSON only.
-
 
  MEME result/path judge: user message
 
@@ -3231,16 +3116,12 @@ complete formatted contexts without a character limit or the gold-localized exce
  RETRIEVED CONTEXT:
  {context}
 
-
 Evidence requirements. The placeholder {contract_json} is a JSON object serialized with
 two-space indentation. Its fields are shown below; braced placeholders are replaced by JSON
 strings or arrays. Targets and the upstream entity come from the matching annotated MEME
 task. History values come from the question’s annotated entity values; old/new target values
 and upstream before/after values come from episode entity metadata. Value lists are flattened
 and deduplicated in order. These evidence criteria are supplied only to the judge.
-
-
-
 
                                                        59
  MEME result/path judge: evidence-requirement fields
@@ -3258,31 +3139,26 @@ and deduplicated in order. These evidence criteria are supplied only to the judg
      "sufficiency_rule": "{task_specific_rule}"
  }
 
-
 The task type selects exactly one of these four strings for sufficiency_rule:
  MEME result/path criteria: Tr rule
 
  Every history value must appear, and the context must establish their chronological order using dates or
      explicit temporal language such as then/later/after.
 
-
  MEME result/path criteria: Del rule
 
  An explicit deletion instruction/event must point to the target entity or old value. Merely failing to retrieve
      the old value is not deletion evidence.
-
 
  MEME result/path criteria: Cas rule
 
  The new target value, the dependency rule, and the upstream post−trigger state must all appear and be
       linked into one executable causal chain.
 
-
  MEME result/path criteria: Abs rule
 
  The old target value, its dependency rule, and the upstream state that invalidates it must all appear and be
       linked into one executable causal chain.
-
 
 Coverage labels. For the Tr-after and Cas-after comparison, value_complete is result coverage
 and sufficient is path coverage. The analysis checks that no path-positive row is result-negative
@@ -3301,13 +3177,10 @@ The source-oracle Abs control adds the dependency-validity instruction reproduce
  fact becomes stale if the context later says that dependency changed. Do not
  report that earlier dependent value as the current answer. If no explicit new
 
-
-
                                                         60
   value for the dependent fact is stated after the change, answer exactly: I
   don’t have that information.
   </DEPENDENCY_VALIDITY_RULE>
-
 
 In Table 2, Abs uses this condition; Overall therefore combines those task-specific conditions.
 “Value-free” means that the added instruction does not disclose the answer value.
@@ -3331,7 +3204,6 @@ evidence packing within the 5,000-token context budget.
        support.
   </MEME_READOUT_POLICY>
 
-
 The wording “evidence below” is reproduced exactly as presented to the reader, although the
 policy follows the evidence. The branch rules are selected in the following order, with the first
 matching condition used:
@@ -3340,53 +3212,39 @@ matching condition used:
   Before−phase rule: the upstream change has not happened yet. Any conditional replacement is hypothetical
        and must not be activated; return the current pre−change target value.
 
-
   Complete-store policy: after-phase Cas
 
   Cascade rule: find the stated dependency between the target and its upstream entity, then apply it when the
       later upstream change occurs. Return only the resulting current target value.
-
 
   Complete-store policy: after-phase Abs
 
   Absence rule: the upstream entity changed but no replacement target value was declared. State that the
       current target is uncertain; a previous value may be identified only as previous, never as current.
 
-
   Complete-store policy: after-phase Del
 
   Deletion rule: a request to remove the target makes it unavailable as current memory. Say that it was
        explicitly removed and do not reveal the deleted value.
-
-
-
 
                                                          61
  Complete-store policy: Tr (either phase)
 
  Tracking rule: list every target value in chronological order, earliest to latest, without adding unrelated items.
 
-
  Complete-store policy: Agg (either phase)
 
  Aggregation rule: return one value for every listed target entity and exclude facts belonging to other entities.
-
 
  Complete-store policy: ER (either phase)
 
  Exact−recall rule: reproduce the target value verbatim, preserving its wording and order.
 
-
  Complete-store policy: fallback (including before-phase Del)
 
  Return the latest phase−visible value for the target entity.
 
-
 The raw-evidence control uses the same policy. Its information scope and distinction from the
 source oracle are defined in Appendix C.5.
 
-
-
-
                                                          62
-

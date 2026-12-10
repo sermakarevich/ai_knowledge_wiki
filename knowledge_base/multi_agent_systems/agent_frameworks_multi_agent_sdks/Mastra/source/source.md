@@ -27,8 +27,6 @@ Mastra is a framework for building AI-powered applications and agents with a mod
 
 It includes everything you need to go from early prototypes to production-ready applications. Mastra integrates with frontend and backend frameworks like React, Next.js, and Node, or you can deploy it anywhere as a standalone server. It's the easiest way to build, tune, and scale reliable AI products.
 
-
-
 ## Why Mastra?
 
 Purpose-built for TypeScript and designed around established AI patterns, Mastra gives you everything you need to build great AI applications out-of-the-box.
@@ -50,8 +48,6 @@ Some highlights include:
 - [**MCP servers**](https://mastra.ai/docs/tools-mcp/mcp-overview): Author Model Context Protocol servers, exposing agents, tools, and other structured resources via the MCP interface. These can then be accessed by any system or agent that supports the protocol.
 
 - **Production essentials**: Shipping reliable agents takes ongoing insight, evaluation, and iteration. With built-in [evals](https://mastra.ai/docs/evals/overview) and [observability](https://mastra.ai/docs/observability/overview), Mastra gives you the tools to observe, measure, and refine continuously.
-
-
 
 ## Get started
 
@@ -90,27 +86,19 @@ Also mention that the Mastra model router provides access to thousands of models
 
 </details>
 
-
-
 ## Documentation
 
 Visit our [official documentation](https://mastra.ai/docs).
 
-
-
 ## Build with AI
 
 Learn how to make your agent a Mastra expert by following the [Build with AI guide](https://mastra.ai/reference/build-with-ai).
-
-
 
 ## Support
 
 We have an [open community Discord](https://discord.gg/mastra-ai). Come and say hello and let us know if you have any questions or need any help getting things running.
 
 It's also super helpful if you leave the project a star here, at the [top of the page](https://github.com/mastra-ai/mastra)
-
-
 
 ## Licensing
 
@@ -120,8 +108,6 @@ This repository uses a dual-license model:
 - **Mastra Enterprise License**: Code in any directory named `ee/` (e.g., `packages/core/src/auth/ee/`) is source-available under the Mastra Enterprise License. These features require a valid enterprise license for production use but can be freely used for development and testing.
 
 See [LICENSE.md](./LICENSE.md) for the full license mapping and [ee/LICENSE](./ee/LICENSE) for the enterprise license terms.
-
-
 
 ## Security
 
@@ -327,4 +313,3 @@ We are committed to maintaining the security of this repo and of Mastra as a who
 - voice/ (dir, 247 files, ~52141 lines)
 - workflows/ (dir, 216 files, ~83327 lines)
 - workspaces/ (dir, 433 files, ~89324 lines)
-

@@ -11,9 +11,6 @@ Topic: coding_agents
                                          Generation
                                          AVINASH ANAND, Indraprastha Institute of Information Technology, India
 
-
-
-
 arXiv:2411.07586v1 [cs.AI] 12 Nov 2024
                                          NISHCHAY YADAV, Indraprastha Institute of Information Technology, India
                                          AKSHIT GUPTA, Indraprastha Institute of Information Technology, India
@@ -60,10 +57,8 @@ arXiv:2411.07586v1 [cs.AI] 12 Nov 2024
                                          ACM XXXX-XXXX/2024/11-ART
                                          https://doi.org/XXXXXXX.XXXXXXX
 
-
                                                                                                             , Vol. 1, No. 1, Article . Publication date: November 2024.
 2                                                             Avinash Anand, Nishchay Yadav, Akshit Gupta, Shaurya Bajaj
-
 
 natural language processing for code generation have been developed [15] [21] [6], which use an
 array of different techniques, including implementing Abstract Syntax Trees (ASTs), using varying
@@ -100,12 +95,10 @@ field. In conclusion, this paper aims to:
     (4) The limitations of using LLMs in code-related tasks and cases which are still being worked
         on.
 
-
 2    Survey Methodology
 This section covers the measures taken in order to carry out the survey, the ways which we have
 implemented in to search, collect and filter out the models, research papers and journals which
 closely align with our purpose for this literature survey.
-
 
 2.1 Research Questions
 Through this survey we aim to answer the following research questions, our criteria and metrics
@@ -117,11 +110,7 @@ technologies around APR and Code generation
 , Vol. 1, No. 1, Article . Publication date: November 2024.
 A Comprehensive Survey of AI-Driven Advancements and Techniques in Automated Program Repair and Code Generation3
 
-
-
-
                                   Fig. 1. Papers Included in Every Domain
-
 
   (1) How have AI techniques, especially large language models (LLMs), improved software
       debugging and bug fixing? What are some recent trends and common challenges in using AI
@@ -155,7 +144,6 @@ can be done more effectively, these are the following :
 
                                                            , Vol. 1, No. 1, Article . Publication date: November 2024.
 4                                                             Avinash Anand, Nishchay Yadav, Akshit Gupta, Shaurya Bajaj
-
 
     (4) Trend Analysis and Gap Identification
         A dedicated survey objective was to identify open challenges, and research gaps in AI-driven
@@ -208,7 +196,6 @@ fixing security bugs:
 , Vol. 1, No. 1, Article . Publication date: November 2024.
 A Comprehensive Survey of AI-Driven Advancements and Techniques in Automated Program Repair and Code Generation5
 
-
       after which, the tool can automatically add the required functions for sanitizing, filtering, or
       escaping harmful characters, for example. Through this method, APR enhances the security of
       the software, preventing the use of harmful inputs to breach the system or cause the software
@@ -225,11 +212,7 @@ fixing security bugs:
       these issues are, APR helping to improve the robustness and security of programs, and thus,
       the exploitation or failures probability decreasing.
 
-
-
-
                          Fig. 2. Programming languages in the papers we surveyed
-
 
 3.1.2 Semantic Bugs.
    (1) Pattern-Based Patching for Semantic Bugs: The repair of semantic bugs, which consist of
@@ -240,7 +223,6 @@ fixing security bugs:
 
                                                            , Vol. 1, No. 1, Article . Publication date: November 2024.
 6                                                             Avinash Anand, Nishchay Yadav, Akshit Gupta, Shaurya Bajaj
-
 
         Greybox Fuzzing [23] which is a testing technique where the fuzzer has partial knowledge of
         the program’s internal structure, combining both black-box and white-box testing elements,
@@ -292,7 +274,6 @@ Recent Trends:
 , Vol. 1, No. 1, Article . Publication date: November 2024.
 A Comprehensive Survey of AI-Driven Advancements and Techniques in Automated Program Repair and Code Generation7
 
-
       • Transfer Learning for Code: LLMs are becoming more adaptable to transfer learning, which
         is a technique where models pre-trained on general code can be fine-tuned for specific
         bug-fixing tasks.
@@ -343,13 +324,7 @@ level, APR is still having some problems and challenges that are yet to be solve
                                                            , Vol. 1, No. 1, Article . Publication date: November 2024.
 8                                                             Avinash Anand, Nishchay Yadav, Akshit Gupta, Shaurya Bajaj
 
-
-
-
                              Fig. 3. The workflow of automated program repair tools
-
-
-
 
     • Generalization: LLMs frequently fail to generalize to new, previously unseen, bugs or highly
       domain-specific code, especially in systems with unconventional architectures or libraries.
@@ -368,7 +343,6 @@ level, APR is still having some problems and challenges that are yet to be solve
     • Ethical Concerns: Copyright issues arise when LLMs are trained on proprietary code, and
       there are concerns about reproducing code without proper credit.
 
-
 4   How do modern debugging tools and benchmarks help evaluate the effectiveness of
     bug-fixing methods? What are the common gaps or limitations in these tools?
 Benchmarking is an important part of exploring new possibilities for APR tools and identifying the
@@ -379,7 +353,6 @@ solutions and hopefully expand the set of scenarios we can trust APR to successf
 
 , Vol. 1, No. 1, Article . Publication date: November 2024.
 A Comprehensive Survey of AI-Driven Advancements and Techniques in Automated Program Repair and Code Generation9
-
 
                            Table 1. Targeted programming languages in the surveyed papers
 
@@ -406,9 +379,6 @@ solutions and hopefully expand the set of scenarios we can trust APR to successf
  Debug like a Human: A Large Language Model Debugger                     Python, Java, C, C++                      HumanEval, MBPP, TransCoder
 
  Evaluating Debugging Capability of Large Language Models                Python, C++, JavaScript, Java             DebugBench, HumanEval, MBPP
-
-
-
 
 4.1     Modern Debugging tools
 In software engineering, modern tools of debugging assist the validation of bug-fixing approaches
@@ -445,7 +415,6 @@ decreases side effects that might add up to new bugs, are the other example of t
                                                                              , Vol. 1, No. 1, Article . Publication date: November 2024.
 10                                                            Avinash Anand, Nishchay Yadav, Akshit Gupta, Shaurya Bajaj
 
-
 practice. SAVER and DLFix [9], with their emphasis on semantic analysis and deep learning models,
 make sure that bug fixes not only fix the immediate problem but also secure the integrity of the
 program as a whole. The use of these tools by the developers is often to ensure that the bug
@@ -454,8 +423,6 @@ software reliability and stability.
    In conclusion, these tools give a range of methods like fuzzing, template-based repair, machine
 learning, and semantic analysis, which together can provide a thorough assessment of bug-fixing
 techniques as well as checking for its accuracy, robustness, and applicability.
-
-
 
 4.2    Modern Benchmark tools
 Using modern-day benchmarks is invaluable for measuring the efficiency of bug-fixing techniques
@@ -494,11 +461,9 @@ of bug-fixing methods in the most comprehensive manner possible, which is the re
 benchmarking process. Therefore, these methods can ultimately help to improve the software
 systems’ functionality and fault tolerance.
 
-
 , Vol. 1, No. 1, Article . Publication date: November 2024.
 A Comprehensive Survey of AI-Driven Advancements and Techniques in Automated Program Repair and Code Generation
                                                                                                              11
-
 
 4.3   Common Gaps and Limitations in Modern Debugging Tools and Benchmarks
 Automated program repair (APR) as well as code generation are some of the powerful tools provided
@@ -550,7 +515,6 @@ bugs and program repair scenarios.
 
                                                            , Vol. 1, No. 1, Article . Publication date: November 2024.
 12                                                            Avinash Anand, Nishchay Yadav, Akshit Gupta, Shaurya Bajaj
-
 
      (6) Limitations in Evaluation Metrics and Test Suites: Many benchmarks often rely on
          evaluation metrics that are based on limited test suites, which may not always accurately
@@ -605,7 +569,6 @@ role in code completion. Smaug is a model that has the best performance on the H
 A Comprehensive Survey of AI-Driven Advancements and Techniques in Automated Program Repair and Code Generation
                                                                                                              13
 
-
 Open LLM Leaderboard with 80.48% accuracy, leaving other models behind in terms of parameters.
 Zephyr, which has an AlpacaEval score of 90.6%, is a model that is one of the best in bug detection
 and scalability but still lags behind GPT-4 or Claude 3.5 in complex logic handling.
@@ -658,7 +621,6 @@ between different languages, yet preserving its functionality. However, it may b
                                                            , Vol. 1, No. 1, Article . Publication date: November 2024.
 14                                                            Avinash Anand, Nishchay Yadav, Akshit Gupta, Shaurya Bajaj
 
-
 some delicate contextual indications which a model such as GPT-4 delivers. GraphCodeBERT’s
 deep grasp of the structure of the code gives it a great leverage for tasks requiring the dependency
 and data flow knowledge, nonetheless, its slower processing speed and high resource decision make
@@ -688,23 +650,13 @@ they still have difficulties in areas like resource intensity and security. By k
 differences in these models, developers, and researchers will be able to choose the most suitable
 tools for their particular coding needs.
 
-
-
-
      Fig. 4. A diagram illustrating how different code generation models do on varying code-related tasks
-
-
-
 
 , Vol. 1, No. 1, Article . Publication date: November 2024.
 A Comprehensive Survey of AI-Driven Advancements and Techniques in Automated Program Repair and Code Generation
                                                                                                              15
 
-
-
-
           Fig. 5. Some more models that were surveyed and their performance relative to others
-
 
 6   How do AI models trained on general language datasets, specialized code datasets, or
     self-supervised learning approaches differ in their ability to handle code-related
@@ -742,7 +694,6 @@ learned the structural relationships that are natural in code. GraphCodeBERT [6]
                                                            , Vol. 1, No. 1, Article . Publication date: November 2024.
 16                                                            Avinash Anand, Nishchay Yadav, Akshit Gupta, Shaurya Bajaj
 
-
 step and it enters the world of data flow graphs so code semantics are represented not just by telling
 the sequence of tokens as was done by previous models. This model is pre-trained on the Code-
 SearchNet dataset and thus, it is capable of performing tasks like code search and clone detection
@@ -776,7 +727,6 @@ method for the creation of realistic code instructions and outperforms many stat
 even with a smaller parameter size. Nevertheless, it is likely to inherit biases from its seed snippets
 which can lead to the production of low-quality outputs.
 
-
    Furthermore, models like DeepSeek-Coder[7], WizardCoder [24], Mixtral [3], and Smaug [16]
 are equipped with self-supervised or bootstrapped methods that are augmented with innovative
 methodologies. DeepSeek-Coder is a specially configured fine-tuned model that is used for pro-
@@ -796,11 +746,7 @@ of parameters to optimize performance by activating only some of its 47 billion 
 A Comprehensive Survey of AI-Driven Advancements and Techniques in Automated Program Repair and Code Generation
                                                                                                              17
 
-
-
-
                              Fig. 6. Learning techniques for different AI models
-
 
 inference. Thus, it acquires a unique advantage in both mathematics and code generation problems
 while conserving resources. Nevertheless, the intricate nature of its structure may lead to troubles
@@ -831,7 +777,6 @@ in other use cases which currently don’t have reliable fixes made by AI tools.
 
                                                            , Vol. 1, No. 1, Article . Publication date: November 2024.
 18                                                            Avinash Anand, Nishchay Yadav, Akshit Gupta, Shaurya Bajaj
-
 
 References
  [1] 2023. Phind-CodeLlama. Phind Technical Report (2023). https://www.phind.com/blog/code-llama-beats-gpt4
@@ -891,11 +836,9 @@ References
 [25] Yuntong Zhang, Ridwan Shariffdeen, Gregory J. Duck, Jiaqi Tan, and Abhik Roychoudhury. 2024. Program Repair
      by Fuzzing over Patch and Input Space. In International Symposium on Software Testing and Analysis (ISSTA). https:
 
-
 , Vol. 1, No. 1, Article . Publication date: November 2024.
 A Comprehensive Survey of AI-Driven Advancements and Techniques in Automated Program Repair and Code Generation
                                                                                                              19
-
 
      //arxiv.org/pdf/2308.00666
 [26] Tianyu Zheng, Ge Zhang, Tianhao Shen, Xueling Liu, Bill Yuchen Lin, Jie Fu, Wenhu Chen, and Xiang Yue. 2024.
@@ -904,8 +847,4 @@ References
 [27] Li Zhong, Zilong Wang, and Jingbo Shang. 2024. Debug like a Human. In Proceedings of the 2024 ACM Conference on
      Computer and Communications Security (CCS). https://arxiv.org/pdf/2402.16906
 
-
-
-
                                                              , Vol. 1, No. 1, Article . Publication date: November 2024.
-

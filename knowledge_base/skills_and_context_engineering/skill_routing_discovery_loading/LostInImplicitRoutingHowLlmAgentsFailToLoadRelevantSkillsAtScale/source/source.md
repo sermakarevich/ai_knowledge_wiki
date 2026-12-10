@@ -17,17 +17,11 @@ Topic: skills_and_context_engineering
                                                                               2
                                                                                 Huazhong University of Science and Technology
 
-
-
                                                                        Abstract                                                                                 Direct Exposure (No Preselection)
 
                                                                                                                                                                Agent Execution
 
-
                                                                                                                                 Task
-
-
-
 
 arXiv:2610.18522v1 [cs.AI] 13 Oct 2026
                                                  Reusable skills let LLM agents load task-                                   Instruction
@@ -41,7 +35,6 @@ arXiv:2610.18522v1 [cs.AI] 13 Oct 2026
                                                                                                                                                                                   ...
                                                  metadata. We test whether this design scales                                                                                              or even no skills at all
 
-
                                                  by holding SkillsBench tasks and their golden                                                     Preselection
                                                  skills fixed while adding irrelevant skills. We                                             ...
                                                                                                                                                        Preselector
@@ -49,7 +42,6 @@ arXiv:2610.18522v1 [cs.AI] 13 Oct 2026
                                                                                                                                                                                         Agent Execution
                                                                                                                                                                                                          Loaded Skills
                                                  load fewer or no skills, even though the rel-                                                      Candidate set                                    (from candidate set)    Task Completion
-
 
                                                  evant skills remain available. With 1,000 ir-                                                                                                                 ...
                                                                                                                                                                                                                                 Higher Skill Recall
@@ -211,9 +203,6 @@ data of all skills in Ss and decides during execu-          20,000 skills from a
 
                                                                                               Golden (Relevant) Skills                      Distractor (Irrelevant) Skills                         Process / Step
 
-
-
-
 Figure 2: Overview of the controlled skill-scaling setup and routing strategies. Starting from an existing Skills-
 Bench task, we keep the instruction, files, verifier, and relevant skills fixed while varying only the number of added
 irrelevant skills.
@@ -266,9 +255,6 @@ skills, loaded-skill recall already falls by 24.6,                              
                                                                                                       GLM-5
           60                                                                                          Kimi K2.5
                                                  80                                         60        MiniMax M2.5
-
-
-
 
 Percent
           40                                     60
@@ -331,8 +317,6 @@ the task.                                                              MiniMax M
           60                                                                                                       LLM preselect
                                                          80                                               60       RAG
                                                                                                                    Hybrid preselection
-
-
 
 Percent
           40                                             60
@@ -673,7 +657,6 @@ Tongtong Bai, Yifan Bai, Yiping Bao, S. H. Cai, Yuan           Xu, Yuemeng Xu, Z
   ulin Feng, Yichen Feng, Garimugai Fu, Kelin Fu,              Zhang, Yizhi Zhang, Yongting Zhang, Yu Zhang,
   Hongcheng Gao, Tong Gao, Yuyao Ge, Shangyi                   Yushun Zhang, Yutao Zhang, Yutong Zhang, Zheng
 
-
                                                            9
   Zhang, Chenguang Zhao, Feifan Zhao, Jinxiang                   language models, external knowledge sources and
   Zhao, Shuai Zhao, Xiangyu Zhao, Yikai Zhao, Zi-                discrete reasoning. Preprint, arXiv:2205.00445.
@@ -743,7 +726,6 @@ Ehud Karpas, Omri Abend, Yonatan Belinkov, Barak                 of the Internat
   Shachaf, Shai Shalev-Shwartz, Amnon Shashua, and               Chenglong Wang. 2025b. ReUseIt: Synthesizing
   Moshe Tenenholtz. 2022. MRKL systems: A modu-                  reusable AI agent workflows for web automation.
   lar, neuro-symbolic architecture that combines large           Preprint, arXiv:2510.14308.
-
 
                                                           10
 MiniMax AI. 2026. MiniMax M2.5: Built for real-                 Zhao, Pengfan Du, Qian Dong, Rui Lu, Shuang-
@@ -818,7 +800,6 @@ Aohan Zeng, Xin Lv, Zhenyu Hou, Zhengxiao Du,                   Yu Gu, Jayanth S
   Chen, Jiajie Zhang, Jian Jiao, Jiaqi Guo, Jingsen
   Wang, Jingzhao Du, Jinzhu Wu, Kedong Wang, Lei
   Li, Lin Fan, Lucen Zhong, Mingdao Liu, Mingming
-
 
                                                          11
 A     SkillsBench Dataset Details                                       s   Runs       Time    Input toks    Output toks
@@ -938,9 +919,6 @@ cess.
 Table 14: Values for Figure 3(a): implicit-routing              Table 19: Values for Figure 4(c): zero-load rate (%) by
 Pass@3 (%) by execution model and number of added               routing strategy. Lower is better.
 irrelevant skills.
-
-
-
 
                                                            13
 E       Budget-Limited Proprietary Model                                               Model                0     10    100     1k
@@ -1080,7 +1058,6 @@ H     Hybrid Candidate Aggregation Details                               scale, 
 Using multiple queries raises a design question:                         cline in skill use. Thus, routing collapse primar-
 how should the retrieved lists be merged into one                        ily reflects under-loading, not substitution of other
 
-
                                                                     15
                                     s       |G| Tasks    Naive          LLM          RAG        Hybrid
                                                          P3 Load       P3 Load     P3 Load     P3 Load
@@ -1150,7 +1127,6 @@ age number of golden skills exposed to the execu-                              W
 tor, computed from the intersection of the selected                         makes no generative selector call, and we embed-
 set with task golden skills and averaged over task–                         ded all skill metadata and task instructions in a
 
-
                                                                       16
            Task                             Model              Runs          Loaded non-golden → missed golden   Cosine
            court-form-filling               Kimi K2.5          2             pdf-generator → pdf                  0.922
@@ -1217,7 +1193,6 @@ larity lookup over precomputed vectors. Embed-                           selecte
 ding calls are typically fast relative to LLM gener-
 ation, but in a deployment that embeds each new
 task online, this step would add a small cost that
-
 
                                                                   17
 Algorithm 1 Skill-conditioned agent execution                         skill names so that selected skills can be matched
@@ -1294,7 +1269,6 @@ Ensure: exposed skill set P
  9:   E ← {(u, Memb (m(u))) : u ∈ Ss }
 10:   R ← RankBySim(vI , E)                                            Current terminal state:
 11:   return TopK(R, k)                                                {terminal_state}
-
 
                                                                          The execution prompt separates invocation
 L    Prompt Templates                                                 from routing. It can only load skills that appear
@@ -1397,9 +1371,6 @@ L.4     Hybrid preselection LLM final selection                                 
  {task_instruction}
                                                                              After a skill is loaded, proceed with the normal response format above.
 
-
-
-
                                                                        19
  Skills contain best−practice workflows − use them instead of writing                                                                Naive: per-task Pass@3 under skill scaling
          custom solutions.                                                                                             mario-coin-counting
@@ -1440,9 +1411,6 @@ tion immediately before the task description:                                   
                                                                                                                              dialogue-parser
                                                                                                   dynamic-object-aware-egomotion
  Format your response as JSON with the following structure:                                              earthquake-plate-calculation
-
-
-
 
                                                                                                                                                                                            Pass@3 (red=fail, blue=success)
                                                                                                           econ-detrending-correlation
@@ -1565,9 +1533,6 @@ runs fail) to blue (all runs pass).
               dynamic-object-aware-egomotion                                                                                                                          pptx-reference-formatting
                      earthquake-plate-calculation                                                                                                                      simpo-code-reproduction
 
-
-
-
                                                                                                        Pass@3 (red=fail, blue=success)
                       econ-detrending-correlation                                                                                                                            energy-market-pricing
                    enterprise-information-search                                                  60                                                                               flood-risk-analysis
@@ -1590,9 +1555,6 @@ runs fail) to blue (all runs pass).
                                   organize-messy-files
                                                                                                   20                                                        dynamic-object-aware-egomotion
                                                                                                                                                                    earthquake-plate-calculation
-
-
-
 
                                                                                                                                                                                                                                                      Pass@3 (red=fail, blue=success)
                                      paper-anonymizer
@@ -1659,9 +1621,6 @@ task-level outcomes; hybrid preselection reduces
 some of this variance by constructing a more di-
 verse candidate pool before final selection.
 
-
-
-
                                                                                                                                          21
                             Hybrid preselection: per-task Pass@3 under skill scaling
                                    mario-coin-counting
@@ -1701,9 +1660,6 @@ verse candidate pool before final selection.
                                          dialogue-parser
               dynamic-object-aware-egomotion
                      earthquake-plate-calculation
-
-
-
 
                                                                                                        Pass@3 (red=fail, blue=success)
                       econ-detrending-correlation
@@ -1757,16 +1713,10 @@ verse candidate pool before final selection.
                                                               0   10       100        1k    10k
                                                                   Added irrelevant skills
 
-
-
 Figure 9: Per-task Pass@3 for hybrid preselection. The
 method keeps a compact candidate set while recover-
 ing more large-scale tasks than single-query RAG, es-
 pecially when several capabilities must be retrieved to-
 gether.
 
-
-
-
                                                                                                                                          22
-

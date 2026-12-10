@@ -270,14 +270,12 @@ def is_auto_mode() -> bool:
     """Return True when examples should bypass interactive prompts."""
     return os.environ.get("EXAMPLES_INTERACTIVE_MODE", "").lower() == "auto"
 
-
 def input_with_fallback(prompt: str, fallback: str) -> str:
     """Return the fallback text in auto mode, otherwise defer to input()."""
     if is_auto_mode():
         print(f"[auto-input] {prompt.strip()} -> {fallback}")
         return fallback
     return input(prompt)
-
 
 def confirm_with_fallback(prompt: str, default: bool = True) -> bool:
     """Return default in auto mode; otherwise ask the user."""

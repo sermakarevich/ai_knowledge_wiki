@@ -33,8 +33,6 @@ _The name "Jido" (自動) comes from the Japanese word meaning "automatic" or "a
 
 _Learn more about Jido at [jido.run](https://jido.run)._
 
-
-
 ## Overview
 
 Jido helps you build agent systems as ordinary Elixir and OTP software.
@@ -75,8 +73,6 @@ itself. If the workflow has already decided on an outbound effect and wants the
 runtime or integration layer to own delivery, return a directive.
 <!-- package.jido.pure_cmd package.jido.runtime_separation -->
 
-
-
 ## The Jido Ecosystem
 
 Jido is the core package of the Jido ecosystem. The ecosystem is built around the core Jido Agent behavior and offer several opt-in packages to extend the core behavior.
@@ -90,8 +86,6 @@ Jido is the core package of the Jido ecosystem. The ecosystem is built around th
 | [jido_ai](https://github.com/agentjido/jido_ai)         | AI/LLM integration for agents                                                                 |
 
 For demos and examples of what you can build with the Jido Ecosystem, see [https://jido.run](https://jido.run). For the package map and support levels, see [https://jido.run/ecosystem](https://jido.run/ecosystem).
-
-
 
 ## Why Jido?
 
@@ -107,14 +101,10 @@ OTP primitives are excellent. You can build agent systems with raw GenServer. Bu
 
 Jido isn't "better GenServer" - it's a formalized agent pattern built *on* GenServer.
 
-
-
 ### Immutable Agent Architecture
 - Functional agent state model inspired by Elm/Redux
 - `cmd/2` as the core operation: actions in, updated agent + directives out
 - Schema-validated state with NimbleOptions or Zoi
-
-
 
 ### Directive-Based Effects
 - Actions transform state and may perform required work
@@ -122,36 +112,26 @@ Jido isn't "better GenServer" - it's a formalized agent pattern built *on* GenSe
 - Built-in directives: Emit, Spawn, SpawnAgent, StopChild, StartSensor, StopSensor, Schedule, Stop
 - Protocol-based extensibility for custom directives
 
-
-
 ### OTP Runtime Integration
 - GenServer-based AgentServer for production deployment
 - Parent-child agent hierarchies with lifecycle management
 - Signal routing with configurable strategies
 - Instance-scoped supervision plus logical partitions for multi-tenant deployments
 
-
-
 ### Composable Plugins
 - Reusable capability modules that extend agents
 - State isolation per plugin with automatic schema merging
 - Lifecycle hooks for initialization and signal handling
-
-
 
 ### Execution Strategies
 - Direct execution for simple workflows
 - FSM (Finite State Machine) strategy for state-driven workflows
 - Extensible strategy protocol for custom execution patterns
 
-
-
 ### Multi-Agent Orchestration
 - Multi-agent workflows with configurable strategies
 - Plan-based orchestration for complex workflows
 - Durable groups of agents with named topology, hierarchical runtime ownership, nested pod nodes, and partition-safe tenancy boundaries
-
-
 
 ### Using Igniter (Recommended)
 
@@ -173,8 +153,6 @@ Generate an example agent to get started:
 mix igniter.install jido --example
 ```
 
-
-
 ### Manual Installation
 
 Add `jido` to your list of dependencies in `mix.exs`:
@@ -191,7 +169,6 @@ Then define a Jido instance module and add it to your supervision tree:
 
 ```elixir
 
-
 # In lib/my_app/jido.ex
 defmodule MyApp.Jido do
   use Jido, otp_app: :my_app
@@ -199,7 +176,6 @@ end
 ```
 
 ```elixir
-
 
 # In config/config.exs
 config :my_app, MyApp.Jido,
@@ -209,7 +185,6 @@ config :my_app, MyApp.Jido,
 
 ```elixir
 
-
 # In your application.ex
 children = [
   MyApp.Jido
@@ -217,8 +192,6 @@ children = [
 
 Supervisor.start_link(children, strategy: :one_for_one)
 ```
-
-
 
 ### 1. Define an Agent
 
@@ -235,8 +208,6 @@ defmodule MyApp.CounterAgent do
     ]
 end
 ```
-
-
 
 ### 2. Define an Action
 
@@ -256,57 +227,38 @@ defmodule MyApp.Actions.Increment do
 end
 ```
 
-
-
 ### 3. Execute Commands
 
 ```elixir
 
-
 # Create an agent
 agent = MyApp.CounterAgent.new()
-
-
 
 # Execute an action - returns updated agent + directives
 {agent, directives} = MyApp.CounterAgent.cmd(agent, {MyApp.Actions.Increment, %{amount: 5}})
 
-
-
 # Check the state
 agent.state.count
 
-
 # => 5
 ```
-
-
 
 ### 4. Run with AgentServer
 
 ```elixir
 
-
 # Start the agent server
 {:ok, pid} = MyApp.Jido.start_agent(MyApp.CounterAgent, id: "counter-1")
-
-
 
 # Signal types must be declared in signal_routes
 {:ok, agent} = Jido.AgentServer.call(pid, Jido.Signal.new!("increment", %{amount: 10}, source: "/user"))
 
-
-
 # Look up the agent by ID
 pid = MyApp.Jido.whereis("counter-1")
-
-
 
 # List all running agents
 agents = MyApp.Jido.list_agents()
 ```
-
-
 
 ### The `cmd/2` Contract
 
@@ -330,8 +282,6 @@ Use this rule of thumb for side effects:
 - If the workflow has already decided on an outbound effect and wants the
   runtime or integration layer to own delivery, return a directive.
 
-
-
 ### Actions vs Directives vs State Operations
 
 | Actions                                    | Directives                            | State Operations                |
@@ -339,8 +289,6 @@ Use this rule of thumb for side effects:
 | Transform state, may perform side effects  | Describe runtime-owned effects        | Describe internal state changes |
 | Executed by `cmd/2`, update `agent.state`  | Bare structs emitted by agents        | Applied by strategy layer       |
 | Can call APIs, read files, query databases | Runtime (AgentServer) interprets them | Never leave the strategy        |
-
-
 
 ### State Operations (`Jido.Agent.StateOp`)
 
@@ -353,8 +301,6 @@ State operations are internal state transitions handled by the strategy layer du
 | `DeleteKeys`   | Remove top-level keys            |
 | `SetPath`      | Set value at nested path         |
 | `DeletePath`   | Delete value at nested path      |
-
-
 
 ### Directive Types
 
@@ -375,8 +321,6 @@ are owner-monitored by default. Unexpected sensor exits emit
 `jido.agent.sensor.exit` back to the owning agent; controlled `StopSensor`
 shutdowns do not. Use `link?: true` only when a sensor should fail fast with
 its owning `AgentServer`.
-
-
 
 ## Documentat
 
@@ -402,4 +346,3 @@ its owning `AgentServer`.
 - README.md (~531 lines)
 - test/ (dir, 170 files, ~48150 lines)
 - usage-rules.md (~36 lines)
-

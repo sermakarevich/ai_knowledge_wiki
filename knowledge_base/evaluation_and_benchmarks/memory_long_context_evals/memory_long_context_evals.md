@@ -13,5 +13,4 @@ Part of [[../evaluation_and_benchmarks|evaluation_and_benchmarks]] — Does it r
 - [[TauKnowledgeEvaluatingConversationalAgentsOverUnstructuredKnowledge/summary]] — 700-doc retrieval + tool discovery + policy-compliant action benchmark; best model achieves 25.5%.
 - [[LLMsCorruptDocumentsDelegation/summary]] — DELEGATE-52 benchmark across 52 professions with Round-Trip Relay Simulation; all 19 tested LLMs degrade documents over time — frontier models corrupt ~25% after 20 interactions.
 
-<!-- no overview entry yet -->
-- [[ContinualLearningBench/summary]]
+- [[ContinualLearningBench/summary]] — Introduces a multi-domain continual-learning benchmark with a gain metric isolating online learning, finding plain history beats dedicated memory systems.

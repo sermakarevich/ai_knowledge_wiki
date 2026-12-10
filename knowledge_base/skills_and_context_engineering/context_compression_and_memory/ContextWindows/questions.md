@@ -34,4 +34,3 @@ review_count: 0
 ### Q7. Evaluation: You run a long agentic workflow on a 1M-window model that keeps filling up with old tool results. Would you just rely on the big window? What would you do instead?
 > [!tip]- Answer
 > No, because context rot means quality drops as tokens grow, even with room left. Recommended: use server-side compaction as the primary strategy, add context editing (tool result clearing, thinking block clearing), and count tokens before sending. This keeps the context curated rather than merely large. See [[wiki/01-context-windows|Context Windows]].
-

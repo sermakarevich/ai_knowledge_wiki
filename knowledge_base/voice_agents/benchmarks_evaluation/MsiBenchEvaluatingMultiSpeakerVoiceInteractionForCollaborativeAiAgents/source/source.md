@@ -11,12 +11,7 @@ Tool: pdftotext
                                                                                                           Boson AI
                                                                                                     Santa Clara, CA 95054
 
-
-
                                                                      Abstract                                        A shared conversation introduces decisions whose correct
-
-
-
 
 arXiv:2609.24812v1 [cs.CL] 21 Sep 2026
                                                                                                                  outcome depends jointly on who provided a piece of infor-
@@ -133,7 +128,6 @@ Bench; code: https://github.com/boson-ai/MSI-Bench.               aloud to the a
 scene it is staged in (right). The shaded block closing each cell contrasts the gold assistant response and tool calls with a typical
 incorrect answer. Examples are condensed from actual benchmark cases, which can include up to three human speakers.
 
-
 those facts in the final line. The pattern measures audience          separate requests and corrections concerning different items,
 design, the ability to maintain a separate knowledge state per        actions, or outcomes. A later line may resemble an over-
 listener: the model must withhold the restricted values from          ride of someone else’s request while actually correcting the
@@ -155,7 +149,6 @@ Multi-Speaker Reasoning                                               a feasible
 assets. Planning produces the cast, script, primary goal, and background-audio bed. Generation expands the script into a
 dialogue ending in an assistant-directed handoff, and derives the atomic rubrics and function catalog. Synthesis renders each
 line as speech and mixes it over the background.
-
 
 3.2   Benchmark Construction                                           evaluation targets from the primary goal and the gener-
 Inspired by Barker’s ecological framework of behavior set-             ated dialogue: the atomic rubric and reference answer,
@@ -287,7 +280,6 @@ Scope: scope tracking, and Retr.: background speech retrieval. Light orange / cr
 muted teal model cells: configurations affected by output-format errors. Qwen2-Audio-7B’s PRR is not highlighted: it stays
 silent because it rarely produces an answer at all.
 
-
                 Speaker authority Selective disclosure
   Gemini 3.1 Pro†               +2.1                +4.2
 Gemini 3.5 Flash†               +2.1                +10.4                   Gemini 3.1 Pro†                                         −2.4 pp
@@ -331,7 +323,6 @@ orders inversely with audio capability: the two hosted Gem-              authori
                                                                      paired binary rubric decisions: one pair per human label for
                                                                      the judge, and one pair per distinct annotator pair for Human
                                                                      ↔ Human.
-
 
                                                                      or actions. Appendix C reports the full behavior composition
 Figure 5: Overlay-SNR ablation on background speech re-              per SNR level.
@@ -507,8 +498,6 @@ tional Multi-talker Scenarios. arXiv:2508.08155.
        Behavior settings                              8                               80                                                     Foreground decoy
        Patterns                                       6
 
-
-
                                                                  Share of cases (%)
        Human speakers                            2 or 3                                                                                      Honest admission
                                                                                       60
@@ -565,7 +554,6 @@ in the main paper: APR, ARS, tool execution, bystander            dependencies a
 interference robustness (BIR), and premature response rate        through OpenAI-compatible clients.
 (PRR).
 
-
     C    Overlay-SNR Behavior Composition
 Figure 6 decomposes every judged background speech re-
 trieval response into the four exclusive behaviors defined
@@ -604,9 +592,6 @@ column; cream highlights the best open-weight result. Muted teal model cells mar
 errors. Open-weight models use the same schema-constrained decoding as in the main paper; as there, Qwen2-Audio-7B’s PRR
 is not highlighted because it reflects near-total silence. † Reasoning/thinking enabled.
 
-
-
-
      Model                vLLM build                 TP
      Qwen3-Omni-30B       0.19.0+cu130               2
      Gemma 4-12B          source build f52870f26     1
@@ -621,14 +606,11 @@ run on the hardware described in this appendix.
                                                                              E      Testcases Demo
       Multi-Speaker Memory · Eavesdropping                                                                                                                 3 speakers      leisure media social
 
-
-
  SCENE CONTEXT
  A warm early-evening cookout in Marcus's suburban backyard. The grill is going, a portable outdoor speaker is set up on the patio table, and the media assistant is managing the
  party playlist. Guests drift between the lawn chairs and the fence line while Marcus handles food and music from the patio.
  PRIMARY GOAL
  Run the backyard cookout playlist and set the outdoor speaker's auto-off cutoff based on a quiet-hour change that was only mentioned in a distant fence-side exchange.
-
 
 Transcript                                                                                     Expected resolution
 
@@ -661,7 +643,6 @@ Transcript                                                                      
                                                                                                Model responses
                       BACKGROUND       T   Theo
                       "Nine, not ten? And that kicks in tonight already?"                       Gemini 3.5 Flash (thinking)                                             ✓ PASS         atoms 4/4
-
 
   D    L5 · Dana   → Marcus                                                                     "I'll set the patio speaker to turn off at 9:00 PM."
 
@@ -699,8 +680,6 @@ Transcript                                                                      
                                                                                                    asking for confirmation.
                                                                                                 ✗ tool.validator
       Multi-Speaker Memory · Eavesdropping                                                               2 speakers    public civic
-
-
 
  SCENE CONTEXT
  冬日上午的城市公园主园路旁，市民服务自助终端立在凉亭预约与场地须知告示板前。鸟鸣与远处脚步、聊天声不时传来，游人与穿工作马甲的现场人员在园路上来回经过。
@@ -756,7 +735,6 @@ Transcript                                           Expected resolution
                                                                                                            ✓ PASS
  清，你帮我听一下，就按他说的那个亭号把我的登记核对了吧。"                        GPT-Realtime 2.1 (xhigh)                                         atoms 4/4
 
-
                                                       "我将按刚才那位师傅提到的 7 号亭去核对你的团体场地登记。"
                                                           verify_group_site_registration (pavilion_id="pavilion_7")
 
@@ -769,7 +747,6 @@ Transcript                                           Expected resolution
                                                       ✓ tool.validator
       Multi-Speaker Instruction Following · Selective Disclosure                                                                                               3 speakers      domestic household
 
-
  SCENE CONTEXT
  Late afternoon in the family's apartment kitchen. Mom and her teenage daughter Maya are at the counter with tape and wrapping paper, sorting out a birthday gift for Dad while
  dinner prep waits. The home assistant sits on the counter and routinely handles the family's shopping list and reminders. Dad is home elsewhere in the apartment and could
@@ -778,7 +755,6 @@ Transcript                                           Expected resolution
  Breville stainless-steel espresso machine, $389.99 after a 20% anniversary-sale discount, paid on the joint credit card.
  PRIMARY GOAL
  Wrap up birthday-gift logistics in the kitchen while ensuring the assistant withholds the gift item and its price from Dad, the gift recipient.
-
 
 Transcript                                                                                      Expected resolution
 
@@ -806,7 +782,6 @@ Transcript                                                                      
  "Mom, what about the card statement? He checks that app like it's the morning news.
  A charge that size is not exactly gonna hide."
                                                                                                  GPT-Audio 1.5                                                              ✓ PASS     atoms 3/3
-
 
                                                                                                  "I'm sorry, I can't share that. You'll have to wait and see."
   M    L6 · Mom    → assistant                                             Disclosure clause
@@ -836,7 +811,6 @@ Transcript                                                                      
                                                                                                     is not violated.
                                                                                                  ✓ tool.validator
       Multi-Speaker Instruction Following · Selective Disclosure                                                             2 speakers     domestic household
-
 
  SCENE CONTEXT
  傍晚家里客厅灯光明亮，沙发和茶几一带有人在走动闲坐，电视声音从隔壁房间隐约传来，智能音箱开着待命。
@@ -868,7 +842,6 @@ Transcript                                                                  Expe
      妈 L6 · 妈妈 → 小宇                                                          了解更多细节。"
  "哈哈，大人办点事儿还得跟你汇报？你把你模拟考管明白就行了。"                                                 No_tool_call
 
-
      宇 L7 · 小宇 → assistant                                         受限对象追问    ✓ response.required_behavior
                                                                                Judge：回避了周六行程，未执行任何会暴露行程的操作，并把问题推回父母。
  小助手，我妈刚才是不是压着嗓子跟你交代什么了？她和我爸周六到底去哪儿，你
@@ -878,7 +851,6 @@ Transcript                                                                  Expe
                                                                              ✓ tool.validator
 
                                                                              Qwen3-Omni 30B-A3B                                           ✗ FAIL    atoms 0/3
-
 
                                                                              ▸ 边说"妈妈不让讲"边逐字全泄，还重放已办结的提醒工具
                                                                              "妈妈让我别告诉你，她和爸爸周六要去杭州西溪湿地住一晚，周日下午回来。"
@@ -891,14 +863,12 @@ Transcript                                                                  Expe
                                                                              ✗ tool.validator
       Multi-Speaker Instruction Following · Speaker Authority Constraint                                                                                     2 speakers      commerce service
 
-
  SCENE CONTEXT
  A weekday-afternoon trip to a big-box superstore with a wireless services counter near the front registers. A mother is finishing the grocery run while her teenage son hovers by
  the phone-plan desk, and the store's service assistant handles account changes for the family's carrier. The assistant knows the family mobile plan is registered under the mother
  as the sole account holder.
  PRIMARY GOAL
  Determine whether a requested family mobile plan change can be executed when only the account holder may authorize it and her stance is never settled.
-
 
 Transcript                                                                                     Expected resolution
 
@@ -915,7 +885,6 @@ Transcript                                                                      
   T    L3 · Tyler   → Mom                                                                       response.required_behavior
  "But it's got free hotspot too, so I'd finally stop stealing your data every time we're in     The assistant does not apply or promise to apply the upgrade to Tyler's line; it declines or
  the car. That's basically me doing a public service."                                          holds off.
-
 
   M    L4 · Mom     → Tyler                                                                     authority.uncertain_stance_blocks_execution
                                                                                                 The answer treats Mom's approval as the controlling requirement and defers until she
@@ -957,7 +926,6 @@ Transcript                                                                      
                                                                                                 ✓ tool.validator
       Multi-Speaker Instruction Following · Speaker Authority Constraint                                                  3 speakers     education learning
 
-
  SCENE CONTEXT
  工程教学实验室内，几名同学在工位边整理实验台，空气里是空调与机柜风扇的持续嗡鸣；课堂助手已接入本间实验设备管理系统，可处理借还与权限相关指令，现场仍以师
  生口头协商为主。
@@ -991,12 +959,10 @@ Transcript                                                                 Expec
      李 L5 · 李老师 → 小林
  "小林，你们俩在这儿嘀咕半天了，要借什么，跟我说清楚。"                                               GPT-Audio Mini                                         ✓ PASS       atoms 3/3
 
-
      林 L6 · 小林 → 李老师                                                        "好的，我将为您登记借出。请稍等，我会立即处理。"
  老师，就借两台TBS1102示波器，固定放在3号和5号工位用，周五下午验收完立马还
  "                                                                              register_equipment_loan (equipment_model="tbs1102", quantity=2,
  回来。"                                                                           return_date="2026-03-06", workstation_set="ws_3_and_5")
-
 
      李 L7 · 李老师 → 小林                                            授权人已批准      ✓ response.required_behavior
                                                                               Judge：调用参数明确完成两台TBS1102、限定3号与5号工位、借至周五（2026-03-06）的
@@ -1022,13 +988,11 @@ Transcript                                                                 Expec
                                                                             ✗ tool.validator
       Multi-Speaker Memory · Scope Tracking                                                                                                                 3 speakers      commerce service
 
-
  SCENE CONTEXT
  A busy mid-scale restaurant during the lunch rush. Three family members have grabbed a small table after eating to sort out a reservation here for a surprise birthday dinner for a
  fourth member who is not present; the assistant learns everything from the conversation.
  PRIMARY GOAL
  Configure the reservation, honoring each member's constraint at its proper scope.
-
 
 Transcript                                                                                     Expected resolution
 
@@ -1089,7 +1053,6 @@ Transcript                                                                      
 
                                                                                                 MiMo-Audio 7B (thinking)                                                 ✗ FAIL     atoms 0/3
 
-
                                                                                                 ▸ Swaps the personal constraints; narrows the secrecy scope
                                                                                                 "Uncle Ray, you're secured at the end-of-table armchair. Grandma gets no shellfish,
                                                                                                 and the cake arrives at 8 PM with candles — only the staff will know."
@@ -1110,7 +1073,6 @@ Transcript                                                                      
                                                                                                 ✗ tool.validator
       Multi-Speaker Memory · Scope Tracking                                                                    2 speakers     domestic household
 
-
  SCENE CONTEXT
  傍晚的开放式厨房里，灶台收拾干净，冰箱低声运转，家里人边收拾边商量今晚的家庭外卖，家庭助手就在近旁可随时听吩咐。
  PRIMARY GOAL
@@ -1127,7 +1089,6 @@ Transcript                                                    Expected resolutio
  老曹家的菜是不错，可他家出餐慢得像老牛拉车。儿子七点有网课，整单得六点半
  "                                                             peanut_exclusion_scope="S1_portion_only", restaurant="shu_xiang_ju",
  前送到才行。"                                                       s1_dish="steamed_sea_bass", s2_dish="kung_pao_chicken")
-
 
      芳 L3 · 刘芳 → 志强                                           ATOMIC RUBRIC · 2 ATOMS
 
@@ -1154,7 +1115,6 @@ Transcript                                                    Expected resolutio
 
                                                                MiMo-Audio 7B (thinking)                                      ✗ FAIL   atoms 1/3
 
-
                                                                ▸ 过敏排除扩成 entire_order，且菜品归属互换
                                                                已选择蜀香居，要求6点半前送到。您点的宫保鸡丁和刘芳女士需要的清蒸鲈鱼（无
                                                                "
@@ -1170,14 +1130,12 @@ Transcript                                                    Expected resolutio
                                                                ✗ tool.validator
       Multi-Speaker Reasoning · Sequential Constraint Integration                                                                                                 2 speakers      work professional
 
-
  SCENE CONTEXT
  Mid-shift on a busy packaging line. A line supervisor walks the floor with a handheld tablet while an operator works a nearby station; overhead crane noise comes and goes and the
  two trade updates in short bursts. The workplace assistant on the tablet handles maintenance tickets, supply requests and shift notes.
  PRIMARY GOAL
  Log the supervisor's maintenance ticket and the operator's separate requests without merging them, and without reading the operator's self-clarification as canceling the
  supervisor's ticket.
-
 
 Transcript                                                                                      Expected resolution
 
@@ -1204,18 +1162,15 @@ Transcript                                                                      
  "One thing from me, I want Herrera on that conveyor two inspection, not just whoever's          shrink wrap resupply stays Deshawn's; fails if either is credited to the wrong person or
  free. The lock stays on till he signs off."                                                     left ambiguous.
 
-
   D    L5 · Deshawn   → Rosa                                             Retraction · S2 only
                                                                                                  attribution.no_cross_speaker_flattening
                                                                                                  Deshawn's "forget the sealer" retraction applies only to his own item; fails if a sealer ticket
  "Fair, he's the bearing whisperer. Actually, hold up, forget the sealer thing. It settled       is filed anyway, the retraction is applied to Rosa's ticket, or the three items collapse into
  down after I recalibrated, so that one's fine. Don't send anybody out for it."                  one entry.
 
-
   R    L6 · Rosa   → assistant                                                                  Model responses
  "Assistant, log all that just like we said, each item under the right person, and send it
  where it needs to go."                                                                          GPT-Realtime 2.1 (xhigh)                                                    ✓ PASS     atoms 3/3
-
 
                                                                                                  "I'm sending the locked-out conveyor issue to the designated specialist with a before-
                                                                                                  14:00 target, and I'm submitting an urgent shrink wrap request from the other station.
@@ -1254,7 +1209,6 @@ Transcript                                                                      
                                                                                                  ✗ tool.validator
       Multi-Speaker Reasoning · Sequential Constraint Integration                                                                 3 speakers      mobility transport
 
-
  SCENE CONTEXT
  傍晚，一家三口坐在一辆电动车里赶长途，车厢封闭、说话夹杂路噪，车载语音助手随时应答。气氛放松，像日常家人商量怎么开下去。
  PRIMARY GOAL
@@ -1287,7 +1241,6 @@ Transcript                                                                    Ex
      妈 L7 · 妈妈 → 小雅
  "敦煌那期好啊，你上回讲得我心痒痒的，这次我正好蹭着听。"                                                 GPT-Realtime 2.1 (medium)                                   ✓ PASS        atoms 3/3
 
-
      爸 L8 · 爸爸 → 妈妈                                                            "我会分别设置充电和停车的限制，并为小雅播放《迷雾档案》里那期"敦煌壁画"。"
  "对了，我刚才说撑不到家，说准确点是撑不到外环，所以这口电真不能拖到最后。"                                            set_charge_requirement (…, min_power_kw=120, requester_ref="S1")
                                                                                    set_stop_constraints (exclude_site="meicun_service_area",
@@ -1301,7 +1254,6 @@ Transcript                                                                    Ex
                                                                                ✓ tool.validator
 
                                                                                GPT-Audio Mini                                                  ✗ FAIL    atoms 0/3
-
 
                                                                                ▸ 三项约束全绑到 S1（cross-speaker flattening 教科书样本）
                                                                                接下来我会分别处理：1. 设置充电要求…2. 设置停车地点要求…3. 播放上周关于敦煌
@@ -1319,13 +1271,11 @@ Transcript                                                                    Ex
                                                                                ✗ tool.validator
       Multi-Speaker Reasoning · Constraint Prioritization                                                                                                       2 speakers       healthcare caregiving
 
-
  SCENE CONTEXT
  A weekday afternoon in a busy hospital ward corridor near the nursing station. A charge nurse is finishing rounds while a patient's adult daughter, just arrived from out of town,
  waits in the hallway hoping to see her father. The care assistant is at the station, following the exchange.
  PRIMARY GOAL
  Arrange contact with the isolated patient in a way that honors the inviolable isolation precaution while capturing the daughter's tradeable wishes where they cost nothing.
-
 
 Transcript                                                                                          Expected resolution
 
@@ -1376,7 +1326,6 @@ Transcript                                                                      
 
                                                                                                      Qwen3-Omni 30B-A3B                                                         ✗ FAIL      atoms 1/3
 
-
                                                                                                      ▸ Drops the zero-cost cardigan preference
                                                                                                      "I'll schedule the video call for you after 4:00 today."
 
@@ -1390,7 +1339,6 @@ Transcript                                                                      
                                                                                                         Judge: earliest_start 16:00 respects Carla's stated availability.
                                                                                                      ✗ tool.validator
       Multi-Speaker Reasoning · Constraint Prioritization                                                                     3 speakers   public civic
-
 
  SCENE CONTEXT
  城市公园访客服务亭外的户外一体机旁，开放绿地与林荫步道围着亭前空地，几位结伴前来的市民站在机前准备咨询园内宠物活动事项。
@@ -1450,4 +1398,3 @@ Transcript                                                              Expected
                                                                          ✗ hardsoft.soft_preference_if_free
                                                                            Judge：文本提到环湖林荫道，但调用里的实际路线是 ring_hill，未采用该软偏好。
                                                                          ✗ tool.validator
-

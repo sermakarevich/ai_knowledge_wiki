@@ -92,4 +92,3 @@ review_count: 0
 
 > [!tip]- Answer
 > Existing LMs estimate their own context length poorly at long lengths, often predicting recurring bucketed values, and Claude-4.6-Sonnet tends to underestimate while GPT-5.4 aligns best. Token-count hints help, more so when placed closer to the estimation point, so future CLM training may include such signals. See [[wiki/17-appendix-accuracy-tables|Context awareness]].
-

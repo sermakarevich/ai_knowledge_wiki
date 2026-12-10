@@ -12,12 +12,8 @@ Tool: pdftotext
                                                                                                       NVIDIA
                                                                                                 kevinhu@nvidia.com
 
-
                                             Abstract—Full-duplex speech-to-speech (S2S) models enable         detection and turn-taking modules, but fundamentally rely
                                          natural conversational AI by allowing simultaneous listening         on explicit turn detection rather than simultaneous process-
-
-
-
 
 arXiv:2609.15759v1 [cs.CL] 14 Sep 2026
                                          and speaking. However, these models typically lack inherent          ing. Recently, full-duplex S2S models have emerged that
@@ -197,7 +193,6 @@ each word’s duration. We also experimented with using a           when integra
 
               Ours           3.9               8.48            4.95           14.22    16.87      18.36      5.98        8.9      10.21
 
-
                                TABLE II                                               our subjective experience but one can adjust them and we
 T URN - TAKING AND BARGE - IN EVALUATION . P RECISION AND RECALL ARE                  also compute turn taking latency as a complementary metric.
                    IN %, AND LATENCIES ARE IN MS .
@@ -266,7 +261,6 @@ user utterances that receive an agent response starting within                  
                                 Baseline (noASR)          95.15          257          92.5       4.38        369      51.4
                                 Ours                      96.12          477           94        3.99        355      44.4
 
-
                                                          TABLE V
               S TANDALONE STREAMING ASR RESULTS (WER %, ↓). N UMBERS IN PARENTHESES INDICATE LATENCY IN TRAINING .
 
@@ -279,8 +273,6 @@ user utterances that receive an agent response starting within                  
            Kyutai STT-2.6B (2.5s) [34], [38]       1.70           4.32         2.03       9.81     10.99      12.17     3.35      6.79     6.40
            Ours (1.6s)                             2.68           6.04         4.87      11.64     15.01      14.20     4.61      8.70    8.47
              + YODAS and YTC [48]                  2.48           6.03         3.66      11.21     13.56      12.97     4.03      7.91    7.73
-
-
 
 C. Standalone Streaming ASR                                                      significantly modifying the base S2S architecture. The duplex
    We also train a standalone streaming ASR model using the                      S2S model with integrated ASR achieves 10.21% average
@@ -411,4 +403,3 @@ head, our approach enables real-time user transcription without                 
      tector,” https://github.com/snakers4/silero-vad, 2021, gitHub repository.
 [53] Q. Team, “Qwen2.5 technical report,” arXiv preprint arXiv:2412.15115,
      2025.
-

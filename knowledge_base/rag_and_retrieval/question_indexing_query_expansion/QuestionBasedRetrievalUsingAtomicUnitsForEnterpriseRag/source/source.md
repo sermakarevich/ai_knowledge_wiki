@@ -12,16 +12,10 @@ Topic: rag_and_retrieval
                                                                            ALTA Institute, University of Cambridge
                                                                               {vr311,mjfg}@cam.ac.uk
 
-
-
-
                                                                Abstract                           However, the LLMs do not have implicit knowl-
                                                                                                   edge about a specific enterprise’s textual database
                                              Enterprise retrieval augmented generation            in a custom domain and hence are prone to hal-
                                              (RAG) offers a highly flexible framework for         lucinate in such situations (Xu et al., 2024b; Yu
-
-
-
 
 arXiv:2405.12363v2 [cs.CL] 30 Aug 2024
                                              combining powerful large language models
@@ -190,7 +184,6 @@ be summarized as follows.
                                                          chunk embeddings and the query embedding. The
     1. Split: Given a textual corpus of documents,       cosine distance between a pair of vectors a and b
                      Figure 1: Question-based retrieval using atomic units for enterprise RAG.
-
 
 is defined as cos[a, b] = 1 − aT b/|a||b|.                     Intuitively, with an answer-like sequence present
                                                                in the embedded query, there is a greater likelihood
@@ -397,7 +390,6 @@ the appropriate prompts to achieve sensible results.        matching queries wit
 
        Table 3: Retrieval performance for enterprise RAG. All recall rates are represented as percentages.
 
-
 match queries with chunks.                                embeddings stored. Using structured atoms, there
    Considering the higher performing embedder e5-         are 13,630 sentences in total while there are 16,793
 base-v2 on SQuAD, the trends are less clear due to        unstructured atoms across the corpus. By consid-
@@ -432,13 +424,9 @@ to storing 2,067 chunk embeddings. In contrast, the       can hence expect that 
 atomic retrieval has substantially larger number of       tion will have a more diverse set of questions.
                (a) SQuAD: all-mpnet-base-v2                                  (b) SQuAD: e5-base-v2
 
-
-
-
                (c) BiPaR: all-mpnet-base-v2                                   (d) BiPaR: e5-base-v2
 
 Figure 2: Efficient unstructured atomic question retrieval. See Appendix Figure 4, Section B.1 for additional models.
-
 
    Figure 2 shows that a significant number of ques-        on extensions involving generation augmented re-
 tions are redundant across the SQuAD and BiPaR              trieval where the query is re-written at inference
@@ -664,9 +652,6 @@ Liang Wang, Nan Yang, Xiaolong Huang, Binxing                Wentao Zhang, and B
 
                                   Table 4: Baselines for ClapNQ with HyDE.
 
-
-
-
 Figure 3: Adapted diagram from Gao et al. (2023b) to summarize existing RAG approaches. We highlight in red
 our contribution to the advanced RAG panel. Specifically, we modify the documents before they are indexed using
 atomization and synthetic question generation.
@@ -735,14 +720,10 @@ including optimal question selection.
 
  Table 5: Comparison of question generation systems applied to contexts from BiPaR using all-mpnet-base-v2.
 
-
-
-
                   (a) R@1                               (b) R@2                                (c) R@5
 
 Figure 5: Answerability rates for optimal (pruned) and random lines for specifically flan-t5-small as the question
 generation system.
-
 
 achieve an F1 score of 86.5 with a precision and           C    Licenses
 recall of 83.0 and 90.3 respectively.
@@ -762,4 +743,3 @@ possible from each other. Thus, it is more likely
 that obscure (unanswerable) questions are selected
 from the pool of generated questions if diversity is
 the criteria for optimization.
-

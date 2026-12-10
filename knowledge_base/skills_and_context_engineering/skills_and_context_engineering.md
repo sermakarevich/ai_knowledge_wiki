@@ -11,7 +11,6 @@ Research on **agent skills** (reusable procedural modules), prompt/context evolu
 - [[skill_security_supply_chain/skill_security_supply_chain]] — Trusting shared skills: in-the-wild vulnerabilities, prompt-injection supply chains, and lifecycle security. (6 papers)
 - [[surveys_overviews_and_applied/surveys_overviews_and_applied]] — Maps and applications: surveys of the skill landscape, prompt handbooks, and applied case studies. (6 papers)
 
-
 ## Articles
 - [Does that skill make my agent better? How to write and test agent skills with evals](../../media/2026-10-19-skills/article.md) — the problems with shared skills (cost, untested, model-specific, unmeasured, text shared instead of ideas), a method for writing and testing one with adherence and effect evals, and the superpowers TDD skill taken through it.
 - [How to organise notes, papers and project files so an AI agent acts on true facts and a person learns from them faster](../../media/2026-10-22-agent-knowledge-base/article.md) — survey of knowledge-store designs for agents and a proposed six-layer, six-system design; covers AGENTS.md caps, skills, progressive disclosure and harness independence.

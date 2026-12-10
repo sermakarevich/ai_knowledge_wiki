@@ -1,78 +1,59 @@
 ## **RAG vs. GraphRAG: A Systematic Evaluation and Key Insights**
 
-
-
 Haoyu Han
 Michigan State University
 East Lansing, MI, USA
 
-
 Harry Shomer
 University of Texas at Arlington
 Arlington, TX, USA
-
 
 Kai Guo
 
 Michigan State University
 East Lansing, MI, USA
 
-
 Hui Liu
 
 Michigan State University
 East Lansing, MI, USA
 
-
 **Abstract**
-
-
 
 Li Ma
 
 Michigan State University
 East Lansing, MI, USA
 
-
 Yongjia Lei
 University of Oregon
 Eugene, OR, USA
-
 
 Zhigang Hua
 Meta Platforms, Inc.
 Menlo Park, CA, USA
 
-
 Charu C. Aggarwal
 IBM T.J. Watson Research Center
 Yorktown Heights, NY, USA
 
-
 **Keywords**
-
-
 
 Yu Wang
 University of Oregon
 Eugene, OR, USA
 
-
 Zhisheng Qi
 University of Oregon
 Eugene, OR, USA
-
 
 Bo Long
 Meta Platforms, Inc.
 Menlo Park, CA, USA
 
-
 Jiliang Tang
 Michigan State University
 East Lansing, MI, USA
-
-
 
 Retrieval-Augmented Generation (RAG) improves large language
 models (LLMs) by retrieving relevant information from external
@@ -95,7 +76,6 @@ the strengths of both paradigms, leading to consistent performance
 improvements. We further analyze failure modes, efficiency tradeoffs, and evaluation biases, and highlight key considerations for
 designing and evaluating retrieval-augmented generation systems.
 
-
 Permission to make digital or hard copies of all or part of this work for personal or
 classroom use is granted without fee provided that copies are not made or distributed
 for profit or commercial advantage and that copies bear this notice and the full citation
@@ -108,10 +88,7 @@ _Conference acronym ’XX, Woodstock, NY_
 ACM ISBN 978-1-4503-XXXX-X/2018/06
 [https://doi.org/XXXXXXX.XXXXXXX](https://doi.org/XXXXXXX.XXXXXXX)
 
-
-
 Retrieval-Augmented Generation, GraphRAG, Large Language Models, Question Answering, Summarization
-
 
 **ACM Reference Format:**
 
@@ -122,9 +99,7 @@ _Proceedings of Make sure to enter the correct conference title from your rights
 _confirmation email (Conference acronym ’XX)._ ACM, New York, NY, USA,
 [20 pages. https://doi.org/XXXXXXX.XXXXXXX](https://doi.org/XXXXXXX.XXXXXXX)
 
-
 **1** **Introduction**
-
 
 Retrieval-Augmented Generation (RAG) has emerged as a practical
 paradigm for improving downstream tasks by retrieving relevant
@@ -147,10 +122,7 @@ graph construction heuristics, and evaluation protocols. This heterogeneity make
 _when and why_ explicit graph structures help (or hurt) retrievalaugmented generation, and obscures practical trade-offs such as
 construction cost, retrieval latency, and storage footprint.
 
-
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
-
-
 
 To address this gap, we conduct a controlled and systematic
 benchmark of RAG and GraphRAG on widely used text-based tasks,
@@ -189,7 +161,6 @@ and **Integration**, which combines evidence from both paradigms to
 maximize performance. Across benchmarks, these strategies yield
 consistent improvements. Our main contributions are as follows:
 
-
 - **Systematic Benchmark:** We present a controlled benchmark
 comparing RAG and multiple GraphRAG variants across QA and
 query-based summarization under a unified evaluation protocol
@@ -203,17 +174,12 @@ by GraphRAG design choices (e.g., local vs. global search).
 
 - **Hybrid Strategies:** We study **Selection** and **Integration** strategies that combine RAG and GraphRAG, achieving consistent improvements and illustrating effectiveness–efficiency trade-offs.
 
-
-
-
 - **Evaluation and Efficiency Analyses:** We analyze failure modes,
 construction/retrieval/storage costs, sensitivity to graph construction quality, and demonstrate strong position effects in LLMas-a-Judge summarization evaluation, highlighting practical considerations for reliable (Graph)RAG assessment.
-
 
 **2** **Related Works**
 
 **2.1** **Retrieval-Augmented Generation**
-
 
 Retrieval-Augmented Generation (RAG) has been widely applied
 to enhance Large Language Models (LLMs) by retrieving relevant
@@ -231,9 +197,7 @@ studies benchmark RAG pipelines and evaluation tools across tasks
 and domains [ 1, 6, 51 ]. However, existing work rarely provides a
 controlled comparison between standard RAG and GraphRAG under unified experimental settings on widely used text benchmarks.
 
-
 **2.2** **Graph Retrieval-Augmented Generation**
-
 
 Many real-world scenarios involve graph-structured data, such as
 knowledge graphs (KGs), social graphs, and molecular graphs [ 26,
@@ -258,17 +222,12 @@ sensitive to the quality of the construction model, yet these tradeoffs are not 
 it remains unclear how GraphRAG compares with standard RAG
 on general text-based benchmarks and what practical trade-offs it
 
-
 RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
-
-
 
 entails. This motivates our systematic benchmark evaluation under
 unified experimental settings.
 
-
 **3** **Evaluation Framework**
-
 
 In this section, we describe our evaluation framework [1] and experimental protocol. To ensure fair comparison, we evaluate RAG
 and GraphRAG under identical settings whenever applicable, and
@@ -278,9 +237,7 @@ first saving retrieved evidence for each method and then using a
 unified generation script to produce outputs conditioned on the
 saved retrieval results.
 
-
 **3.1** **RAG Pipeline**
-
 
 We adopt a standard dense-retrieval RAG pipeline [ 17 ]. Given a
 corpus, we segment documents into textual chunks and build an
@@ -288,9 +245,7 @@ index by embedding each chunk into a shared vector space. At
 inference time, we embed the query, retrieve top-ranked chunks
 based on similarity.
 
-
 **3.2** **GraphRAG Implementations**
-
 
 GraphRAG designs differ in how structures are constructed and
 how structural information is used during retrieval. In this work,
@@ -316,12 +271,9 @@ leveraging graph structures to guide scoring or traversal. We select
 HippoRAG2 [ 10 ] as a representative method. HippoRAG2 builds an
 entity-linked graph over chunks and retrieves query-relevant entities first, followed by the connected text chunks. Here, the graph
 
-
 1 https://github.com/haoyuhan1/RAGvsGraphRAG
 2 https://www.llamaindex.ai/
 3 [https://microsoft.github.io/graphrag](https://microsoft.github.io/graphrag)
-
-
 
 acts as an auxiliary structure guiding chunk retrieval rather than
 the primary retrieval target.
@@ -332,9 +284,7 @@ a representative method. RAPTOR recursively clusters text chunks
 and generates summaries at each level, enabling coarse-to-fine,
 multi-granular retrieval without relying on explicit KGs.
 
-
 **3.3** **Tasks**
-
 
 We evaluate all methods on two representative text-based tasks:
 Question Answering and Query-based Summarization, covering
@@ -343,9 +293,7 @@ and multi-document summarization. For single-document tasks,
 retrieval is restricted to the corresponding document, while for
 multi-document tasks, retrieval is performed over an index constructed from all documents.
 
-
 **3.4** **Unified Experimental Settings**
-
 
 To ensure fair comparison across RAG and GraphRAG methods, we
 standardize core settings whenever applicable.
@@ -369,27 +317,20 @@ steps.
 use two open-source instruction-tuned LLMs of different sizes as
 generators: Llama-3.1-8B-Instruct and Llama-3.1-70B-Instruct [ 4 ].
 
-
 **4** **Question Answering**
-
 
 QA is one of the most widely used tasks for evaluating the performance of RAG systems. To systematically assess the effectiveness
 of RAG and GraphRAG on general QA settings, we evaluate representative methods on widely used datasets and follow standard
 metrics used in prior work.
 
-
 **4.1** **Datasets and Evaluation Metrics**
-
 
 To comprehensively evaluate the performance of GraphRAG on
 general QA tasks, we select four widely used datasets that cover
 different perspectives. For the single-hop QA task, we select the
 Natural Questions (NQ) dataset [ 19 ]. For the multi-hop QA task,
 
-
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
-
-
 
 we select HotPotQA [ 49 ] and MultiHop-RAG [ 34 ] datasets. The
 MultiHop-RAG dataset categorizes queries into four types: Inference, Comparison, Temporal, and Null queries. To further analyze
@@ -403,18 +344,13 @@ and HotPotQA datasets, while accuracy is used for the MultiHopRAG and NovelQA da
 |**Method**<br>**NQ**<br>**Hotpot**<br>P<br>R<br>F1<br>P<br>R<br>F1<br><br><br><br><br><br><br>|**Method**<br>**NQ**<br>**Hotpot**<br>P<br>R<br>F1<br>P<br>R<br>F1<br><br><br><br><br><br><br>|**Method**<br>**NQ**<br>**Hotpot**<br>P<br>R<br>F1<br>P<br>R<br>F1<br><br><br><br><br><br><br>|
 |RAG<br>RaptorRAG<br>KG-GraphRAG (Triplets only)<br>KG-GraphRAG (Triplets+Text)<br>Community-GraphRAG (Local)<br>Community-GraphRAG (Global)<br>HippoRAG2|**71.70**<br>**63.93**<br>**64.78**<br>66.06<br>59.56<br>60.04<br>40.09<br>33.56<br>34.28<br>58.36<br>48.93<br>50.27<br>69.48<br>62.54<br>63.01<br>60.76<br>54.99<br>54.48<br>67.25<br>60.42<br>61.03|62.32<br>60.47<br>60.04<br>63.81<br>61.46<br>61.31<br>26.88<br>24.81<br>25.02<br>45.22<br>42.85<br>42.60<br>64.14<br>62.08<br>61.66<br>45.72<br>47.60<br>45.16<br>**65.31**<br>**63.26**<br>**63.01**|
 
-
-
 **Table 2: Performance comparison (%) on the MultiHop-RAG.**
 
 |Method|Inference Comparison Null Temporal Overall|
 |---|---|
 |RAG<br>RaptorRAG<br>KG-GraphRAG (Triplets only)<br>KG-GraphRAG (Triplets+Text)<br>Community-GraphRAG (Local)<br>Community-GraphRAG (Global)<br>HippoRAG2|**92.16**<br>57.59<br>96.01<br>30.70<br>67.02<br>91.91<br>55.26<br>90.03<br>45.28<br>68.78<br>55.76<br>22.55<br>**98.67**<br>18.70<br>41.24<br>67.40<br>34.70<br>97.34<br>17.15<br>48.51<br>86.89<br>60.63<br>80.07<br>50.60<br>69.01<br>89.34<br>**64.02**<br>19.27<br>**53.34**<br>64.40<br>91.54<br>58.41<br>85.71<br>49.91<br>**70.27**|
 
-
-
 **4.2** **QA Main Results**
-
 
 We first compare the vanilla versions of RAG and GraphRAG variants. Unless otherwise specified, we report main-paper results using
 Llama-3.1-8B-Instruct. Results using Llama-3.1-70B-Instruct are deferred to the Appendix B. Results on NQ and HotPotQA are shown
@@ -422,7 +358,6 @@ in Table 1, and results on MultiHop-RAG are shown in Table 2.
 Due to space constraints, we report partial results on NovelQA
 in Table 3, with the full breakdown provided in Appendix B. We
 summarize key observations below:
-
 
 (1) **RAG excels on detailed single-hop queries.** RAG achieves
 strong performance on the single-hop benchmark NQ and on
@@ -440,8 +375,6 @@ insufficient information ), suggesting increased hallucination risk. However, su
 for Comparison and Temporal queries in MultiHop-RAG which
 require global information.
 
-
-
 (4) **KG-based GraphRAG generally underperforms on QA**
 **due to limited graph coverage.** KG-GraphRAG retrieves evidence primarily from extracted entities and relations, which
 can be incomplete and omit answer-critical information. In
@@ -451,14 +384,12 @@ construction quality.
 
 We further provide case studies in Appendix D.
 
-
 |NQ (Single-hop QA)|Col2|Col3|
 |---|---|---|
 |60<br>62<br>64<br>66<br>Overall F1 (%)<br>|60<br>62<br>64<br>66<br>Overall F1 (%)<br>|60<br>62<br>64<br>66<br>Overall F1 (%)<br>|
 |60<br>62<br>64<br>66<br>Overall F1 (%)<br>|||
 |60<br>62<br>64<br>66<br>Overall F1 (%)<br>|||
 |60<br>62<br>64<br>66<br>Overall F1 (%)<br>|||
-
 
 |MultiHop-RAG (Multi-hop QA) RAG (Local) HippoRAG2|Col2|Col3|
 |---|---|---|
@@ -467,14 +398,10 @@ We further provide case studies in Appendix D.
 ||||
 ||||
 
-
-
 **Figure 1: Overall QA performance (F1) under different infer-**
 **ence strategies on NQ and MultiHop-RAG.**
 
-
 **4.3** **QA with Reranking and Iterative Retrieval**
-
 
 In addition to vanilla retrieval, we examine the impact of _rerank-_
 _ing_ and _iterative retrieval_ on QA performance. We conduct experiments on **NQ** and **MultiHop-RAG**, representing single-hop and
@@ -497,25 +424,16 @@ Overall, reranking and iterative retrieval are complementary
 to both RAG and GraphRAG, and are particularly important for
 multi-hop QA. Detailed results are reported in Appendix E and F.
 
-
 **4.4** **Comparative QA Analysis**
-
 
 In this section, we provide a detailed comparison of RAG and
 GraphRAG, with a focus on their respective strengths and weaknesses. Unless otherwise specified, we consider vanilla RAG and
 Community-GraphRAG (Local), and refer to the latter simply as
 GraphRAG, as it exhibits performance comparable to RAG in our experiments. We partition all queries into four categories: **(1)** queries
 
-
-
-
-
-
 RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
 
-
 **Table 3: Performance comparison (%) on the NovelQA dataset.**
-
 
 |RAG|RaptorRAG|
 |---|---|
@@ -525,25 +443,16 @@ RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym �
 |**Community-GraphRAG (Global)**|**HippoRAG2**|
 |chara<br>mean<br>plot<br>relat<br>settg<br>span<br>times<br>avg<br>mh<br>54.17<br>58.82<br>55.56<br>56.18<br>53.85<br>68<br>20.59<br>34.39<br>sh<br>45.39<br>50.00<br>55.65<br>87.50<br>38.14<br>-<br>-<br>49.65<br>dtl<br>28.57<br>29.78<br>32.14<br>87.50<br>40.54<br>-<br>-<br>30.89<br>avg<br>42.59<br>36.98<br>51.66<br>52.00<br>40.14<br>68<br>20.59<br>39.17|chara<br>mean<br>plot<br>relat<br>settg<br>span<br>times<br>avg<br>mh<br>58.33<br>64.71<br>66.67<br>69.66<br>92.31<br>48<br>37.17<br>47.84<br>sh<br>65.79<br>65.71<br>64.44<br>62.50<br>72.16<br>-<br>-<br>66.25<br>dtl<br>60.00<br>48.88<br>69.64<br>28.57<br>81.08<br>-<br>-<br>55.83<br>avg<br>62.96<br>54.34<br>65.56<br>60.00<br>76.19<br>48<br>37.17<br>56.54|
 
-
-
 **(a) NQ**
-
 
 **(c) MultiHop-RAG**
 
-
-
 **(b) HotpotQA**
-
 
 **(d) NovelQA**
 
-
-
 **Figure 2: Confusion matrices comparing GraphRAG and RAG**
 **correctness across datasets using Llama 3.1-8B.**
-
 
 correctly answered by both methods, **(2)** queries correctly answered
 only by RAG (RAG-only), **(3)** queries correctly answered only by
@@ -557,15 +466,11 @@ while 11.6% are RAG-only on MultiHop-RAG dataset. This phenomenon highlights the
 GraphRAG. Therefore, _leveraging their unique advantages has the_
 _potential to improve overall performance_ .
 
-
-
 **4.5** **Improving QA Performance**
-
 
 Building on the complementary properties of RAG and GraphRAG,
 we investigate the following two strategies to enhance overall QA
 performance.
-
 
 _Strategy 1: RAG vs. GraphRAG Selection._ In Section 4.2, we observe that RAG generally performs well on single-hop queries and
 those requiring detailed information, while GraphRAG (CommunityGraphRAG (Local)) excels in multi-hop queries that require reasoning. Therefore, we hypothesize that RAG is well-suited for factbased queries, which rely on direct retrieval and detailed information, whereas GraphRAG is more effective for reasoning-based
@@ -577,7 +482,6 @@ results. Specifically, we leverage the in-context learning ability of
 LLMs for classification [3, 40]. Further details and prompts can be
 found in Appendix G. In this strategy, either RAG or GraphRAG is
 selected for each query, and we refer to this strategy as **Selection** .
-
 
 _Strategy 2: RAG and GraphRAG Integration._ We further explore
 an **Integration** strategy that jointly leverages the complementary
@@ -594,26 +498,9 @@ Overall, both strategies consistently improve QA performance
 across datasets. For instance, on MultiHop-RAG with Llama 3.1-70B,
 the Selection and Integration strategies improve the best baseline
 
-
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 **Figure 3: Overall QA performance comparison of different methods.**
-
-
 
 **4.6** **Computation and Storage Analysis**
 
@@ -631,13 +518,10 @@ Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
 |RAG<br>KG-GraphRAG<br>Community-GraphRA|RAG<br>KG-GraphRAG<br>Community-GraphRA|G|135<br>7702<br>5560|||||1<br>1<br>1|724<br>443<br>249|4<br>|||12<br>11<br>16|7M<br>7M<br>5M|B<br>B<br>B|B<br>B<br>B|
 ||||||||||||||||||
 
-
-
 In this subsection, we analyze the computational and storage tradeoffs among RAG, KG-GraphRAG, and Community-GraphRAG. Specifically, we report construction time, retrieval latency, and storage
 footprint on the MultiHop-RAG dataset. The results are summarized
 in Table 4. Results for additional datasets and tasks are provided in
 Appendix M. From the results, we have the following observations:
-
 
 - **Construction time:** Both GraphRAG variants incur substantially higher construction cost than RAG, as they require additional graph construction and preprocessing.
 
@@ -655,13 +539,9 @@ We additionally report the number of retrieved tokens for each
 method and evaluate their performance under a fixed retrieval
 token budget, with detailed results provided in the Appendix M.
 
-
 **4.7** **Graph Construction Model**
 
-
 In this subsection, we analyze how graph construction quality affects GraphRAG performance. We focus on Community-GraphRAG
-
-
 
 |RAG<br>GraphRAG<br>75<br>Selection<br>Integration<br>70 Performance<br>65<br>60<br>55<br>50<br>NQ Hotpot MultiHop-RAG NovelQA<br>(b) Llama3.1-70B<br>omparison of different methods.<br>(Local) as a representative GraphRAG variant and vary the LLM<br>used for graph construction, while keeping the retrieval and gener<br>ation components fixed. We evaluate downstream QA performance<br>across multiple tasks and datasets, with detailed results reported in<br>Appendix L. Table 28 summarizes results on MultiHop-RAG acros<br>different query categories.<br>Table 5: Impact of graph construction models on the<br>MultiHop-RAG dataset using Llama 3.1–70B-Instruct.<br>Graph Construction Inference Comparison NULL Temporal Overall<br>None (RAG) 94.85 56.31 91.36 25.73 65.77<br>GPT-4o-mini 92.03 60.16 88.70 49.06 71.17<br>GPT-4o 93.63 66.59 81.06 58.49 75.08|RAG<br>Grap<br>Sele|Col3|hRAG<br>ction|Col5|Col6|Col7|Col8|Col9|Col10|Col11|Col12|Col13|Col14|Col15|Col16|Col17|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -674,7 +554,6 @@ In this subsection, we analyze how graph construction quality affects GraphRAG p
 |~~NQ~~<br>~~Hotpot~~<br>~~MultiHop-RAG~~<br>~~NovelQA~~<br>50<br>55<br>60<br>65<br>70<br>75<br>Performance<br>RAG<br>GraphRAG<br>~~Selection~~<br>Integration<br>**(b) Llama3.1-70B**<br>**omparison of diferent methods.**<br>(Local) as a representative GraphRAG variant and vary the LLM<br>used for graph construction, while keeping the retrieval and gener<br>ation components fxed. We evaluate downstream QA performance<br>across multiple tasks and datasets, with detailed results reported in<br>Appendix L. Table 28 summarizes results on MultiHop-RAG acros<br>diferent query categories.<br>**Table 5: Impact of graph construction models on the**<br>**MultiHop-RAG dataset using Llama 3.1–70B-Instruct.**<br>**Graph Construction**<br>Inference<br>Comparison<br>NULL<br>Temporal<br>Overall<br>None (RAG)<br>94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>GPT-4o-mini<br>92.03<br>60.16<br>88.70<br>49.06<br>71.17<br>GPT-4o<br>93.63<br>66.59<br>81.06<br>58.49<br>75.08||~~NQ~~<br>**ison**<br>l) as a<br>for gra<br> comp<br>s mult<br>ndix L<br>ent qu<br>**e 5:**<br>**iHop**|~~H~~<br>**(b)**<br>**of difer**<br> represe<br>ph cons<br>onents f<br>iple task<br>. Table 2<br>ery cate<br>**Impact**<br>**-RAG da**|~~ot~~<br>** L**<br>**e**<br>nt<br>tr<br>xe<br>s a<br>8<br>go<br>**o**<br>**t**|~~po~~<br>**la**<br>**nt**<br>ati<br>uct<br>d.<br>nd<br>su<br>rie<br>**f**<br>**ase**|~~t~~<br>**ma**<br>**m**<br>ve<br>io<br>W<br> d<br>mm<br>s.<br>**gr**<br>**t**|~~Mu~~<br>**3.1-**<br>**eth**<br> Gra<br>n, w<br>e ev<br>atas<br>ariz<br>**aph**<br>**usin**|~~ltiH~~<br>**70B**<br>**ods**<br>ph<br>hile<br>alua<br>ets,<br>es<br>** c**<br>**g L**|~~op-~~<br><br>**.**<br>R<br> k<br>te<br> w<br>re<br>**on**<br>**la**|~~RA~~<br>AG<br>ee<br> do<br>ith<br>sul<br>**st**<br>**m**|~~G~~<br> v<br>pin<br>w<br> d<br>ts<br>**ru**<br>**a**|~~N~~<br>ari<br>g<br>ns<br>eta<br>on<br>**ct**<br>**3.1**|~~ov~~<br>an<br>the<br>tre<br>ile<br> M<br>**io**<br>**–7**|~~elQ~~<br>t a<br> r<br>am<br>d<br>ul<br>**n**<br>**0**|~~A~~<br>n<br>etr<br> Q<br>res<br>tiH<br>**m**<br>**B-I**|~~A~~<br>n<br>etr<br> Q<br>res<br>tiH<br>**m**<br>**B-I**|
 |~~NQ~~<br>~~Hotpot~~<br>~~MultiHop-RAG~~<br>~~NovelQA~~<br>50<br>55<br>60<br>65<br>70<br>75<br>Performance<br>RAG<br>GraphRAG<br>~~Selection~~<br>Integration<br>**(b) Llama3.1-70B**<br>**omparison of diferent methods.**<br>(Local) as a representative GraphRAG variant and vary the LLM<br>used for graph construction, while keeping the retrieval and gener<br>ation components fxed. We evaluate downstream QA performance<br>across multiple tasks and datasets, with detailed results reported in<br>Appendix L. Table 28 summarizes results on MultiHop-RAG acros<br>diferent query categories.<br>**Table 5: Impact of graph construction models on the**<br>**MultiHop-RAG dataset using Llama 3.1–70B-Instruct.**<br>**Graph Construction**<br>Inference<br>Comparison<br>NULL<br>Temporal<br>Overall<br>None (RAG)<br>94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>GPT-4o-mini<br>92.03<br>60.16<br>88.70<br>49.06<br>71.17<br>GPT-4o<br>93.63<br>66.59<br>81.06<br>58.49<br>75.08||**ph Con**<br>|**struction**<br>|I|nfe<br>|ren<br>|ce<br><br>|Com<br>|pa<br>|riso<br>|n|N<br>|UL<br>|L<br>|Te|mporal<br>Overall<br><br>|
 |~~NQ~~<br>~~Hotpot~~<br>~~MultiHop-RAG~~<br>~~NovelQA~~<br>50<br>55<br>60<br>65<br>70<br>75<br>Performance<br>RAG<br>GraphRAG<br>~~Selection~~<br>Integration<br>**(b) Llama3.1-70B**<br>**omparison of diferent methods.**<br>(Local) as a representative GraphRAG variant and vary the LLM<br>used for graph construction, while keeping the retrieval and gener<br>ation components fxed. We evaluate downstream QA performance<br>across multiple tasks and datasets, with detailed results reported in<br>Appendix L. Table 28 summarizes results on MultiHop-RAG acros<br>diferent query categories.<br>**Table 5: Impact of graph construction models on the**<br>**MultiHop-RAG dataset using Llama 3.1–70B-Instruct.**<br>**Graph Construction**<br>Inference<br>Comparison<br>NULL<br>Temporal<br>Overall<br>None (RAG)<br>94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>GPT-4o-mini<br>92.03<br>60.16<br>88.70<br>49.06<br>71.17<br>GPT-4o<br>93.63<br>66.59<br>81.06<br>58.49<br>75.08||**ph Con**<br>|**struction**<br>|94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>92.03<br>60.16<br>88.70<br>49.06<br>71.17<br>93.63<br>66.59<br>81.06<br>58.49<br>75.08|94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>92.03<br>60.16<br>88.70<br>49.06<br>71.17<br>93.63<br>66.59<br>81.06<br>58.49<br>75.08|94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>92.03<br>60.16<br>88.70<br>49.06<br>71.17<br>93.63<br>66.59<br>81.06<br>58.49<br>75.08|94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>92.03<br>60.16<br>88.70<br>49.06<br>71.17<br>93.63<br>66.59<br>81.06<br>58.49<br>75.08|94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>92.03<br>60.16<br>88.70<br>49.06<br>71.17<br>93.63<br>66.59<br>81.06<br>58.49<br>75.08|94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>92.03<br>60.16<br>88.70<br>49.06<br>71.17<br>93.63<br>66.59<br>81.06<br>58.49<br>75.08|94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>92.03<br>60.16<br>88.70<br>49.06<br>71.17<br>93.63<br>66.59<br>81.06<br>58.49<br>75.08|94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>92.03<br>60.16<br>88.70<br>49.06<br>71.17<br>93.63<br>66.59<br>81.06<br>58.49<br>75.08|94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>92.03<br>60.16<br>88.70<br>49.06<br>71.17<br>93.63<br>66.59<br>81.06<br>58.49<br>75.08|94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>92.03<br>60.16<br>88.70<br>49.06<br>71.17<br>93.63<br>66.59<br>81.06<br>58.49<br>75.08|94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>92.03<br>60.16<br>88.70<br>49.06<br>71.17<br>93.63<br>66.59<br>81.06<br>58.49<br>75.08|94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>92.03<br>60.16<br>88.70<br>49.06<br>71.17<br>93.63<br>66.59<br>81.06<br>58.49<br>75.08|94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>92.03<br>60.16<br>88.70<br>49.06<br>71.17<br>93.63<br>66.59<br>81.06<br>58.49<br>75.08|
-
 
 We observe that stronger graph construction models consistently improve QA performance, especially on reasoning-intensive
 queries such as Comparison and Temporal. While omitting explicit
@@ -703,13 +582,9 @@ systems should adaptively balance retrieval precision, reasoning
 capability, and system efficiency, rather than relying on a single
 retrieval paradigm.
 
-
 RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
 
-
-
 **5** **Query-Based Summarization**
-
 
 Query-based summarization is a widely used benchmark for evaluating retrieval-augmented generation (RAG) systems [ 30, 52 ]. Recent work has also demonstrated the potential of GraphRAG for
 summarization tasks [ 5 ]. However, Edge et al . [5] focus primarily
@@ -720,9 +595,7 @@ comparison between RAG and GraphRAG on general query-based
 summarization tasks across widely used datasets remains unexplored. To address this gap, we conduct a comprehensive evaluation
 in this section using standard benchmarks and evaluation metrics.
 
-
 **5.1** **Datasets and Evaluation Metrics**
-
 
 We evaluate RAG and GraphRAG on four widely used query-based
 summarization datasets: two single-document datasets, SQuALITY [ 37 ] and QMSum [ 58 ], and two multi-document datasets, ODSumstory and ODSum-meeting [ 59 ]. Unlike the LLM-generated global
@@ -732,9 +605,7 @@ Since these datasets contain one or more human-written ground
 truth summaries for each query, we leverage ROUGE-2 [ 22 ] and
 BERTScore [ 54 ] as evaluation metrics to measure lexical and semantic similarity between the predicted and ground truth summaries.
 
-
 **5.2** **Summarization Experimental Results**
-
 
 We evaluate on vanilla RAG and GraphRAG methods, along with
 the Integration strategy discussed in Section 4.5. The results of
@@ -760,15 +631,11 @@ importance of detailed information in the selected datasets.
 GraphRAG evidence does not reliably improve alignment with
 detailed ground-truth summaries.
 
-
 **5.3** **Position Bias in Existing Evaluation**
-
 
 Based on the results in Section 5.2, Community-based GraphRAG,
 particularly with global search, generally underperforms RAG on
 the selected datasets. This observation contrasts with the findings
-
-
 
 of Edge et al . [5], where Community-based GraphRAG with global
 search outperformed both local search and RAG.
@@ -820,17 +687,9 @@ corpus-level and diverse summaries that can deviate from finegrained details. We
 be sensitive to presentation order, raising reliability concerns for
 judge-based comparisons. Overall, these results highlight the need
 
-
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
 
-
 **Table 6: The performance of query-based single document summarization task using Llama 3.1-8B.**
-
-
-
-
-
-
 
 |SQuALITY QMSum<br>Method ROUGE-2 BERTScore ROUGE-2 BERTScore<br>P R F1 P R F1 P R F1 P R F1|SQuALITY|QMSum|
 |---|---|---|
@@ -838,39 +697,13 @@ Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
 |**Method**<br>**SQuALITY**<br>**QMSum**<br>**ROUGE-2**<br>**BERTScore**<br>**ROUGE-2**<br>**BERTScore**<br>P<br>R<br>F1<br>P<br>R<br>F1<br>P<br>R<br>F1<br>P<br>R<br>F1|P<br>R<br>F1<br>P<br>R<br>F1|P<br>R<br>F1<br>P<br>R<br>F1|
 |RAG<br>RaptorRAG<br>KG-GraphRAG (Triplets only)<br>KG-GraphRAG (Triplets+Text)<br>Community-GraphRAG (Local)<br>Community-GraphRAG (Global)<br>HippoRAG2<br>Integration|15.09<br>8.74<br>10.08<br>74.54<br>81.00<br>77.62<br><br>14.88<br>8.42<br>9.81<br>74.55<br>81.20<br>77.71<br><br>11.99<br>6.16<br>7.41<br>82.46<br>84.30<br>83.17<br><br>15.00<br>**9.48**<br>10.52<br>**84.37**<br>**85.88**<br>**84.92**<br><br>**15.82**<br>8.64<br>10.10<br>83.93<br>85.84<br>84.66<br><br>10.23<br>6.21<br>6.99<br>82.68<br>84.26<br>83.30<br><br>15.07<br>8.95<br>10.20<br>74.60<br>81.24<br>77.75<br><br>15.69<br>9.32<br>**10.67**<br>74.56<br>81.22<br>77.73<br>**2**|21.50<br>3.80<br>6.32<br>81.03<br>84.45<br>82.69<br>20.38<br>**4.17**<br>**6.68**<br>**81.64**<br>84.57<br>**83.07**<br>13.71<br>2.55<br>4.15<br>80.16<br>82.96<br>81.52<br>16.83<br>3.32<br>5.38<br>80.92<br>83.64<br>82.25<br>20.54<br>3.35<br>5.64<br>80.63<br>84.13<br>82.34<br>10.54<br>1.97<br>3.23<br>79.79<br>82.47<br>81.10<br>21.35<br>4.01<br>6.60<br>81.44<br>**84.63**<br>83.00<br>**1.97**<br>3.80<br>6.34<br>80.89<br>84.47<br>82.63|
 
-
 **Table 7: The performance of query-based multiple document summarization task using Llama3.1-8B.**
-
-
-
-
-
-
-
 
 |ODSum-story ODSum-meeting<br>Method ROUGE-2 BERTScore ROUGE-2 BERTScore<br>P R F1 P R F1 P R F1 P R F1<br>RAG 15.39 8.44 9.81 83.87 85.74 84.57 15.50 6.43 8.77 83.12 85.84 84.45<br>RaptorRAG 14.69 8.47 9.62 83.87 85.76 84.58 14.85 6.21 8.44 82.66 85.52 84.06<br>KG-GraphRAG (Triplets only) 11.02 5.56 6.62 82.09 83.91 82.77 11.64 4.87 6.58 81.13 84.32 82.69<br>KG-GraphRAG (Triplets+Text) 9.19 5.82 6.22 79.39 83.30 81.03 11.97 4.97 6.72 81.50 84.41 82.92<br>Community-GraphRAG (Local) 13.84 7.19 8.49 83.19 85.07 83.90 15.65 5.66 8.02 82.44 85.54 83.96<br>Community-GraphRAG (Global) 9.40 4.47 5.46 81.46 83.54 82.30 11.44 3.89 5.59 81.20 84.50 82.81<br>HippoRAG2 15.56 8.43 9.82 83.70 85.71 84.46 15.91 6.09 8.51 82.43 85.55 83.95<br>Integration 14.77 8.55 9.53 83.73 85.56 84.40 15.69 6.15 8.51 82.87 85.81 84.31|ODSum-story|ODSum-meeting|
 |---|---|---|
 |**Method**<br>**ODSum-story**<br>**ODSum-meeting**<br>**ROUGE-2**<br>**BERTScore**<br>**ROUGE-2**<br>**BERTScore**<br>P<br>R<br>F1<br>P<br>R<br>F1<br>P<br>R<br>F1<br>P<br>R<br>F1<br>RAG<br>15.39<br>8.44<br>9.81<br>**83.87**<br>**85.74**<br>84.57<br>15.50<br>**6.43**<br>**8.77**<br>**83.12**<br>**85.84**<br>**84.45**<br>RaptorRAG<br>14.69<br>8.47<br>9.62<br>**83.87**<br>85.76<br>**84.58**<br>14.85<br>6.21<br>8.44<br>82.66<br>85.52<br>84.06<br>KG-GraphRAG (Triplets only)<br>11.02<br>5.56<br>6.62<br>82.09<br>83.91<br>82.77<br>11.64<br>4.87<br>6.58<br>81.13<br>84.32<br>82.69<br>KG-GraphRAG (Triplets+Text)<br>9.19<br>5.82<br>6.22<br>79.39<br>83.30<br>81.03<br>11.97<br>4.97<br>6.72<br>81.50<br>84.41<br>82.92<br>Community-GraphRAG (Local)<br>13.84<br>7.19<br>8.49<br>83.19<br>85.07<br>83.90<br>15.65<br>5.66<br>8.02<br>82.44<br>85.54<br>83.96<br>Community-GraphRAG (Global)<br>9.40<br>4.47<br>5.46<br>81.46<br>83.54<br>82.30<br>11.44<br>3.89<br>5.59<br>81.20<br>84.50<br>82.81<br>HippoRAG2<br>**15.56**<br>8.43<br>**9.82**<br>83.70<br>85.71<br>84.46<br>**15.91**<br>6.09<br>8.51<br>82.43<br>85.55<br>83.95<br>Integration<br>14.77<br>**8.55**<br>9.53<br>83.73<br>85.56<br>84.40<br>15.69<br>6.15<br>8.51<br>82.87<br>85.81<br>84.31|**ROUGE-2**<br>**BERTScore**|**ROUGE-2**<br>**BERTScore**|
 |**Method**<br>**ODSum-story**<br>**ODSum-meeting**<br>**ROUGE-2**<br>**BERTScore**<br>**ROUGE-2**<br>**BERTScore**<br>P<br>R<br>F1<br>P<br>R<br>F1<br>P<br>R<br>F1<br>P<br>R<br>F1<br>RAG<br>15.39<br>8.44<br>9.81<br>**83.87**<br>**85.74**<br>84.57<br>15.50<br>**6.43**<br>**8.77**<br>**83.12**<br>**85.84**<br>**84.45**<br>RaptorRAG<br>14.69<br>8.47<br>9.62<br>**83.87**<br>85.76<br>**84.58**<br>14.85<br>6.21<br>8.44<br>82.66<br>85.52<br>84.06<br>KG-GraphRAG (Triplets only)<br>11.02<br>5.56<br>6.62<br>82.09<br>83.91<br>82.77<br>11.64<br>4.87<br>6.58<br>81.13<br>84.32<br>82.69<br>KG-GraphRAG (Triplets+Text)<br>9.19<br>5.82<br>6.22<br>79.39<br>83.30<br>81.03<br>11.97<br>4.97<br>6.72<br>81.50<br>84.41<br>82.92<br>Community-GraphRAG (Local)<br>13.84<br>7.19<br>8.49<br>83.19<br>85.07<br>83.90<br>15.65<br>5.66<br>8.02<br>82.44<br>85.54<br>83.96<br>Community-GraphRAG (Global)<br>9.40<br>4.47<br>5.46<br>81.46<br>83.54<br>82.30<br>11.44<br>3.89<br>5.59<br>81.20<br>84.50<br>82.81<br>HippoRAG2<br>**15.56**<br>8.43<br>**9.82**<br>83.70<br>85.71<br>84.46<br>**15.91**<br>6.09<br>8.51<br>82.43<br>85.55<br>83.95<br>Integration<br>14.77<br>**8.55**<br>9.53<br>83.73<br>85.56<br>84.40<br>15.69<br>6.15<br>8.51<br>82.87<br>85.81<br>84.31|P<br>R<br>F1<br>P<br>R<br>F1|P<br>R<br>F1<br>P<br>R<br>F1|
 |**Method**<br>**ODSum-story**<br>**ODSum-meeting**<br>**ROUGE-2**<br>**BERTScore**<br>**ROUGE-2**<br>**BERTScore**<br>P<br>R<br>F1<br>P<br>R<br>F1<br>P<br>R<br>F1<br>P<br>R<br>F1<br>RAG<br>15.39<br>8.44<br>9.81<br>**83.87**<br>**85.74**<br>84.57<br>15.50<br>**6.43**<br>**8.77**<br>**83.12**<br>**85.84**<br>**84.45**<br>RaptorRAG<br>14.69<br>8.47<br>9.62<br>**83.87**<br>85.76<br>**84.58**<br>14.85<br>6.21<br>8.44<br>82.66<br>85.52<br>84.06<br>KG-GraphRAG (Triplets only)<br>11.02<br>5.56<br>6.62<br>82.09<br>83.91<br>82.77<br>11.64<br>4.87<br>6.58<br>81.13<br>84.32<br>82.69<br>KG-GraphRAG (Triplets+Text)<br>9.19<br>5.82<br>6.22<br>79.39<br>83.30<br>81.03<br>11.97<br>4.97<br>6.72<br>81.50<br>84.41<br>82.92<br>Community-GraphRAG (Local)<br>13.84<br>7.19<br>8.49<br>83.19<br>85.07<br>83.90<br>15.65<br>5.66<br>8.02<br>82.44<br>85.54<br>83.96<br>Community-GraphRAG (Global)<br>9.40<br>4.47<br>5.46<br>81.46<br>83.54<br>82.30<br>11.44<br>3.89<br>5.59<br>81.20<br>84.50<br>82.81<br>HippoRAG2<br>**15.56**<br>8.43<br>**9.82**<br>83.70<br>85.71<br>84.46<br>**15.91**<br>6.09<br>8.51<br>82.43<br>85.55<br>83.95<br>Integration<br>14.77<br>**8.55**<br>9.53<br>83.73<br>85.56<br>84.40<br>15.69<br>6.15<br>8.51<br>82.87<br>85.81<br>84.31|15.39<br>8.44<br>9.81<br>**83.87**<br>**85.74**<br>84.57<br>1<br>14.69<br>8.47<br>9.62<br>**83.87**<br>85.76<br>**84.58**<br>1<br>11.02<br>5.56<br>6.62<br>82.09<br>83.91<br>82.77<br>1<br>9.19<br>5.82<br>6.22<br>79.39<br>83.30<br>81.03<br>1<br>13.84<br>7.19<br>8.49<br>83.19<br>85.07<br>83.90<br>1<br>9.40<br>4.47<br>5.46<br>81.46<br>83.54<br>82.30<br>1<br>**15.56**<br>8.43<br>**9.82**<br>83.70<br>85.71<br>84.46<br>**1**<br>14.77<br>**8.55**<br>9.53<br>83.73<br>85.56<br>84.40<br>1|5.50<br>**6.43**<br>**8.77**<br>**83.12**<br>**85.84**<br>**84.45**<br>4.85<br>6.21<br>8.44<br>82.66<br>85.52<br>84.06<br>1.64<br>4.87<br>6.58<br>81.13<br>84.32<br>82.69<br>1.97<br>4.97<br>6.72<br>81.50<br>84.41<br>82.92<br>5.65<br>5.66<br>8.02<br>82.44<br>85.54<br>83.96<br>1.44<br>3.89<br>5.59<br>81.20<br>84.50<br>82.81<br>**5.91**<br>6.09<br>8.51<br>82.43<br>85.55<br>83.95<br>5.69<br>6.15<br>8.51<br>82.87<br>85.81<br>84.31|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 |1.0<br>RAG-Order 1<br>GraphRAG-Local-Order 1<br>0.8 RAG-Order 2<br>GraphRAG-Local-Order 2<br>0.6 Proportion<br>0.4<br>0.2<br>0.0<br>Comprehensiveness Diversity|RAG-Order 1<br>GraphRAG-Local-Order 1<br>RAG-Order 2<br>GraphRAG-Local-Order 2|Col3|Col4|Col5|Col6|Col7|Col8|Col9|Col10|
 |---|---|---|---|---|---|---|---|---|---|
@@ -880,20 +713,14 @@ Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
 |~~Comprehensiveness~~<br>~~Diversity~~<br>0.0<br>0.2<br>0.4<br>0.6<br>0.8<br>1.0<br>Proportion<br>RAG~~-~~Order 1<br>GraphRAG~~-~~Local~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Local~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Local~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Local~~-~~Order 2||||Gra|phRAG~~-~~Local~~-~~Order 2||||
 |~~Comprehensiveness~~<br>~~Diversity~~<br>0.0<br>0.2<br>0.4<br>0.6<br>0.8<br>1.0<br>Proportion<br>RAG~~-~~Order 1<br>GraphRAG~~-~~Local~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Local~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Local~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Local~~-~~Order 2||~~re~~|~~en~~|~~ivenes~~||~~ive~~|~~sit~~||
 
-
 **(a) QMSum Local**
-
-
 
 |1.0<br>RAG-Order 1<br>GraphRAG-Gloabl-Order 1<br>0.8 RAG-Order 2<br>GraphRAG-Gloabl-Order 2<br>0.6 Proportion<br>0.4<br>0.2<br>0.0<br>Comprehensiveness Diversity|RAG-Order 1<br>GraphRAG-Gloabl-Order 1<br>RAG-Order 2<br>GraphRAG-Gloabl-Order 2|Col3|Col4|Col5|Col6|Col7|Col8|Col9|
 |---|---|---|---|---|---|---|---|---|
 |~~Comprehensiveness~~<br>~~Diversity~~<br>0.0<br>0.2<br>0.4<br>0.6<br>0.8<br>1.0<br>Proportion<br>RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2||||||
 |~~Comprehensiveness~~<br>~~Diversity~~<br>0.0<br>0.2<br>0.4<br>0.6<br>0.8<br>1.0<br>Proportion<br>RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2|~~re~~|~~e~~|~~si~~|~~enes~~|~~Di~~|~~ersit~~||
 
-
 **(b) QMSum Global**
-
-
 
 |1.0<br>RAG-Order 1<br>GraphRAG-Local-Order 1<br>0.8 RAG-Order 2<br>GraphRAG-Local-Order 2<br>0.6 Proportion<br>0.4<br>0.2<br>0.0<br>Comprehensiveness Diversity|RAG-Order 1<br>GraphRAG-Local-Order 1<br>RAG-Order 2<br>GraphRAG-Local-Order 2|Col3|Col4|Col5|Col6|Col7|Col8|Col9|Col10|
 |---|---|---|---|---|---|---|---|---|---|
@@ -902,10 +729,7 @@ Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
 |~~Comprehensiveness~~<br>~~Diversity~~<br>0.0<br>0.2<br>0.4<br>0.6<br>0.8<br>1.0<br>Proportion<br>RAG~~-~~Order 1<br>GraphRAG~~-~~Local~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Local~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Local~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Local~~-~~Order 2|||||||||
 |~~Comprehensiveness~~<br>~~Diversity~~<br>0.0<br>0.2<br>0.4<br>0.6<br>0.8<br>1.0<br>Proportion<br>RAG~~-~~Order 1<br>GraphRAG~~-~~Local~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Local~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Local~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Local~~-~~Order 2||~~re~~|~~en~~|~~ivene~~|~~s~~<br>|~~ive~~|~~sit~~||
 
-
 **(c) ODSum-story Local**
-
-
 
 |1.0<br>RAG-Order 1<br>GraphRAG-Gloabl-Order 1<br>0.8 RAG-Order 2<br>GraphRAG-Gloabl-Order 2<br>0.6 Proportion<br>0.4<br>0.2<br>0.0<br>Comprehensiveness Diversity|RAG-Order 1<br>GraphRAG-Gloabl-Order 1<br>RAG-Order 2<br>GraphRAG-Gloabl-Order 2|Col3|Col4|Col5|Col6|Col7|Col8|Col9|Col10|
 |---|---|---|---|---|---|---|---|---|---|
@@ -914,22 +738,15 @@ Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
 |~~Comprehensiveness~~<br>~~Diversity~~<br>0.0<br>0.2<br>0.4<br>0.6<br>0.8<br>1.0<br>Proportion<br>RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2|||||||||
 |~~Comprehensiveness~~<br>~~Diversity~~<br>0.0<br>0.2<br>0.4<br>0.6<br>0.8<br>1.0<br>Proportion<br>RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2||~~re~~|~~e~~|~~si~~|~~enes~~|~~Di~~|~~ersit~~||
 
-
 **(d) ODSum-story Global**
-
-
 
 **Figure 4: Comparison of LLM-as-a-Judge evaluations for RAG and GraphRAG. "Local" refers to the evaluation of RAG vs.**
 **GraphRAG-Local, while "Global" refers to RAG vs. GraphRAG-Global.**
 
-
-
 to balance detail fidelity, diversity, evaluation reliability, and system
 cost when applying (Graph)RAG to query-based summarization.
 
-
 **6** **Conclusion**
-
 
 This work presents a unified benchmark evaluation of RAG and
 GraphRAG across both question answering and query-based summarization, clarifying when explicit graph structures help, and
@@ -937,8 +754,6 @@ when they do not, under controlled settings. Our analyses reveal
 strong task-dependent behaviors: RAG is consistently effective for
 single-hop, detail-oriented queries that require precise evidence,
 whereas GraphRAG is more advantageous for multi-hop, reasoningintensive QA and tends to produce more corpus-level, diverse summaries. Motivated by these findings, we study two hybrid strategies,
-
-
 
 **Selection** and **Integration**, that combine the strengths of both
 paradigms and improve QA performance. Beyond effectiveness,
@@ -949,13 +764,9 @@ systems: approaches that can construct and refine graphs reliably,
 adapt retrieval and aggregation to query needs, and deliver stronger
 reasoning benefits under realistic efficiency constraints.
 
-
 RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
 
-
-
 **References**
-
 
 [1] Jiawei Chen, Hongyu Lin, Xianpei Han, and Le Sun. 2024. Benchmarking large
 language models in retrieval-augmented generation. In _Proceedings of the AAAI_
@@ -1049,9 +860,6 @@ In _Text summarization branches out_ . 74–81.
 [23] Fangru Lin, Emanuele La Malfa, Valentin Hofmann, Elle Michelle Yang, Anthony
 Cohn, and Janet B Pierrehumbert. 2024. Graph-enhanced Large Language Models
 in Asynchronous Plan Reasoning. _arXiv preprint arXiv:2402.02805_ (2024).
-
-
-
 
 [24] Jerry Liu. 2022. _LlamaIndex_ [. doi:10.5281/zenodo.1234](https://doi.org/10.5281/zenodo.1234)
 
@@ -1148,9 +956,7 @@ on electronic health records. _arXiv preprint arXiv:2403.00815_ (2024).
 [48] Shi-Qi Yan, Jia-Chen Gu, Yun Zhu, and Zhen-Hua Ling. 2024. Corrective retrieval
 augmented generation. _arXiv preprint arXiv:2401.15884_ (2024).
 
-
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
-
 
 [49] Zhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William W Cohen, Ruslan
 Salakhutdinov, and Christopher D Manning. 2018. HotpotQA: A dataset for diverse, explainable multi-hop question answering. _arXiv preprint arXiv:1809.09600_
@@ -1196,100 +1002,68 @@ QMSum: A new benchmark for query-based multi-domain meeting summarization. _arXi
 2023. Odsum: New benchmarks for open domain multi-document summarization.
 _arXiv preprint arXiv:2309.08960_ (2023).
 
-
 RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
-
 
 **Appendix**
 
-
 **A Dataset . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .** **12**
-
 
 A.1 Question Answering . . . . . . . . . . . . . 12
 
-
 A.2 Query-based Summarization . . . . . . . . . . . 12
-
 
 **B** **More results on QA datasets . . . . . . . . . . . . . . . .** **12**
 
-
 B.1 Results with LLaMA 3.1-70B on NQ and Hotpot datasets . 12
-
 
 B.2 Results with LLaMA 3.1-70B on MultiHop-RAG dataset . . 12
 
-
 B.3 Results with LLaMA 3.1-8B on NovelQA . . . . . . . 12
-
 
 B.4 Results with LLaMA 3.1-70B on NovelQA . . . . . . 12
 
-
 **C Retrieval accuracy of different methods . . . . . . . .** **12**
-
 
 **D Case studies for the question answering task. . . . .** **14**
 
-
 **E** **Iterative Retrieval. . . . . . . . . . . . . . . . . . . . . . .** **14**
-
 
 E.1 Iterative Retrieval for QA . . . . . . . . . . . . 15
 
-
 E.2 Iterative Retrieval for Query-based Summarization . . . 15
-
 
 **F** **Reranking. . . . . . . . . . . . . . . . . . . . . . . . . . . .** **15**
 
-
 F.1 Reranking for QA . . . . . . . . . . . . . . 15
-
 
 F.2 Reranking for Query-based Summarization . . . . . . 15
 
-
 **G RAG vs. GraphRAG Selection . . . . . . . . . . . . . . .** **15**
 
-
 **H RAG and GraphRAG Integration . . . . . . . . . . . . .** **15**
-
 
 **I** **Query-based Summarization Results with Llama**
 
 **3.1-70B model. . . . . . . . . . . . . . . . . . . . . . . . . . . .** **16**
 
-
 **J** **The LLM-as-a-Judge Prompt . . . . . . . . . . . . . . .** **16**
-
 
 **K The LLM-as-a-Judge Results on more datasets . . . .** **17**
 
-
 **L** **Graph Construction with different LLMs . . . . . . .** **18**
-
 
 **M Computation and Storage Analysis . . . . . . . . . . .** **19**
 
-
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
 
-
-
 **A** **Dataset**
-
 
 In this section, we introduce the used datasets in the question
 answering tasks and query-based summarization tasks.
 
-
 **A.1** **Question Answering**
 
-
 In the QA tasks, we use the following four widely used datasets:
-
 
 - **Natural Questions (NQ)** [ 19 ]: The NQ dataset is a widely used
 benchmark for evaluating open-domain question answering systems. Introduced by Google, it consists of real user queries from
@@ -1331,17 +1105,12 @@ time questions), emphasizing the difficulty of maintaining and
 applying contextual information across long narratives. We use
 it for single-document QA task.
 
-
 **A.2** **Query-based Summarization**
-
 
 In the Query-based Summarization tasks, we adopt the following
 four widely used datasets:
 
-
 - **SQuALITY** [ 37 ]: SQuALITY (Summary-format QUestion Answering with Long Input Texts) is a question-focused, longdocument, multi-reference summarization dataset. It consists
-
-
 
 of short stories from Project Gutenberg, each ranging from 4,000
 to 6,000 words. Each story is paired with five questions, and each
@@ -1361,41 +1130,31 @@ of two subsets: ODSum-story and ODSum-meeting. ODSumstory is derived from the SQ
 and ODSum-meeting for the multi-document summarization task
 in our evaluation.
 
-
 **B** **More results on QA datasets**
-
 
 In this section, we present additional results on the NovelQA dataset
 that were omitted from the main paper due to space constraints.
 Results are organized by model size and method for clarity.
 
-
 **B.1** **Results with LLaMA 3.1-70B on NQ and**
 **Hotpot datasets**
 
-
 We report the performance of RAG and GraphRAG methods on NQ
 and Hotpot datasets with LLaMA 3.1-70B in Table 8.
-
 
 **B.2** **Results with LLaMA 3.1-70B on**
 
 **MultiHop-RAG dataset**
 
-
 We report the performance of RAG and GraphRAG methods on
 MultiHop-RAG dataset with LLaMA 3.1-70B in Table 9.
 
-
 **B.3** **Results with LLaMA 3.1-8B on NovelQA**
-
 
 We report the performance of KG-GraphRAG (Triplets) with LLaMA
 3.1-8B in Table 10.
 
-
 **B.4** **Results with LLaMA 3.1-70B on NovelQA**
-
 
 Table 11 reports the RAG baseline with LLaMA 3.1-70B. Table 12
 presents KG-GraphRAG (Triplets), Table 13 presents KG-GraphRAG
@@ -1403,9 +1162,7 @@ presents KG-GraphRAG (Triplets), Table 13 presents KG-GraphRAG
 and Table 15 presents Community-GraphRAG (Global), all using
 LLaMA 3.1-70B.
 
-
 **C** **Retrieval accuracy of different methods**
-
 
 In this section, we compare the retrieval effectiveness of different methods. Since retrieval does not have explicit ground-truth
 supervision at the chunk level, we measure _retrieval accuracy_ as
@@ -1415,9 +1172,7 @@ string appears in the retrieved context. We report results on the
 As shown in the Table 16, KG-GraphRAG (Triplets only) achieves
 relatively low retrieval accuracy, particularly on NQ. This is primarily due to the incompleteness of the constructed knowledge
 
-
 RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
-
 
 **Table 8: Performance comparison (%) on NQ and Hotpot datasets using Llama 3.1-70B.**
 
@@ -1426,15 +1181,11 @@ RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym �
 |**Method**<br>**NQ**<br>**Hotpot**<br>P<br>R<br>F1<br>P<br>R<br>F1|P<br>R<br>F1|P<br>R<br>F1|
 |RAG<br>RaptorRAG<br>KG-GraphRAG (Triplets only)<br>KG-GraphRAG (Triplets+Text)<br>Community-GraphRAG (Local)<br>Community-GraphRAG (Global)<br>HippoRAG2|**74.55**<br>**67.82**<br>**68.18**<br>66.32<br>60.74<br>60.59<br>37.84<br>31.22<br>28.50<br>60.91<br>52.75<br>53.88<br>71.27<br>65.46<br>65.44<br>61.15<br>55.52<br>55.05<br>69.69<br>64.32<br>64.03|66.34<br>63.99<br>63.88<br>66.44<br>63.69<br>63.83<br>32.59<br>30.63<br>30.73<br>51.44<br>48.99<br>48.75<br>67.20<br>**64.89**<br>64.60<br>48.33<br>48.56<br>46.99<br>**68.05**<br>64.59<br>**64.93**|
 
-
-
 **Table 9: Performance comparison (%) on the MultiHop-RAG dataset using Llama 3.1-70B.**
 
 |Method|Inference Comparison Null Temporal Overall|
 |---|---|
 |RAG<br>RaptorRAG<br>KG-GraphRAG (Triplets only)<br>KG-GraphRAG (Triplets+Text)<br>Community-GraphRAG (Local)<br>Community-GraphRAG (Global)<br>HippoRAG2|**94.85**<br>56.31<br>91.36<br>25.73<br>65.77<br>92.40<br>57.24<br>**95.02**<br>43.22<br>69.72<br>76.96<br>32.36<br>94.35<br>19.55<br>50.98<br>85.91<br>35.98<br>86.38<br>21.61<br>54.58<br>92.03<br>60.16<br>88.70<br>49.06<br>**71.17**<br>89.09<br>**66.00**<br>13.95<br>**59.18**<br>65.69<br>93.01<br>58.76<br>90.03<br>43.40<br>69.87|
-
-
 
 **Table 10: The performance of KG-GraphRAG (Triplets) with Llama 3.1-8B model on NovelQA dataset.**
 
@@ -1442,39 +1193,28 @@ RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym �
 |---|---|
 |mh<br>sh<br>dtl<br>avg|31.25<br>17.65<br>41.67<br>50.56<br>38.46<br>64<br>26.47<br>32.89<br>35.53<br>45.71<br>30.54<br>62.5<br>27.84<br>-<br>-<br>33.75<br>31.43<br>24.72<br>35.71<br>17.86<br>27.03<br>-<br>-<br>27.37<br>33.7<br>29.81<br>32.63<br>44<br>28.57<br>64<br>26.47<br>31.88|
 
-
-
 **Table 11: The performance of RAG with Llama 3.1-70B model on NovelQA dataset.**
 
 |RAG|character meaning plot relat settg span times avg|
 |---|---|
 |mh<br>sh<br>dtl<br>avg|64.58<br>82.35<br>77.78<br>69.66<br>84.62<br>36<br>36.63<br>48.5<br>70.39<br>70<br>76.57<br>75<br>83.51<br>-<br>-<br>75.27<br>60<br>51.12<br>76.79<br>67.86<br>83.78<br>-<br>-<br>61.25<br>66.67<br>58.11<br>76.74<br>69.6<br>83.67<br>36<br>36.63<br>61.42|
 
-
-
 **Table 12: The performance of KG-GraphRAG (Triplets) with Llama 3.1-70B model on NovelQA dataset.**
-
 
 |KG-GraphRAG (Triplets)|character meaning plot relat settg span times avg|
 |---|---|
 |mh<br>sh<br>dtl<br>avg|50<br>76.47<br>75<br>43.82<br>76.92<br>24<br>22.46<br>33.72<br>52.63<br>62.86<br>55.23<br>12.5<br>50.52<br>-<br>-<br>54.06<br>35.71<br>26.97<br>39.29<br>53.57<br>37.84<br>-<br>-<br>33.6<br>47.78<br>39.62<br>54.68<br>44<br>49.66<br>24<br>22.46<br>41.18|
-
-
 
 graphs—only 65.8% of answer entities exist in the HotpotQA KG,
 and 65.5% in the NQ KG. In contrast, Community-GraphRAG, which
 leverages community-level summarization, demonstrates significantly better retrieval performance. These findings highlight several
 potential directions for improvement:
 
-
-
 (1) Enhancing KG construction to increase entity and relation cov
 erage.
 (2) Combining structured graph information with raw text to improve retrieval robustness and completeness.
 
-
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
-
 
 **Table 13: The performance of KG-GraphRAG (Triplets+Text) with Llama 3.1-70B model on NovelQA dataset.**
 
@@ -1482,24 +1222,17 @@ Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
 |---|---|
 |mh<br>sh<br>dtl<br>avg|56.25<br>58.82<br>63.89<br>51.69<br>84.62<br>24<br>21.39<br>33.72<br>51.97<br>61.43<br>55.65<br>50<br>50.52<br>-<br>-<br>54.42<br>34.29<br>25.28<br>41.07<br>50<br>37.84<br>-<br>-<br>32.52<br>48.15<br>36.98<br>54.08<br>51.2<br>50.34<br>24<br>21.39<br>41.05|
 
-
-
 **Table 14: The performance of Community-GraphRAG (Local) with Llama 3.1-70B model on NovelQA dataset.**
 
 |Community-GraphRAG (Local)|character meaning plot relat settg span times avg|
 |---|---|
 |mh<br>sh<br>dtl<br>avg|77.08<br>70.59<br>63.89<br>77.53<br>92.31<br>28<br>32.35<br>46.68<br>68.42<br>71.43<br>74.9<br>62.5<br>74.23<br>-<br>-<br>72.44<br>55.71<br>37.08<br>69.64<br>64.29<br>75.68<br>-<br>-<br>51.49<br>66.67<br>48.3<br>72.81<br>73.6<br>76.19<br>28<br>32.35<br>57.32|
 
-
-
 **Table 15: The performance of Community-GraphRAG (Global) with Llama 3.1-70B model on NovelQA dataset.**
-
 
 |Community-GraphRAG (Global)|character meaning plot relat settg span times avg|
 |---|---|
 |mh<br>sh<br>dtl<br>avg|47.92<br>58.82<br>55.56<br>57.3<br>61.54<br>16<br>35.83<br>41.53<br>42.76<br>42.86<br>54.39<br>25<br>40.21<br>-<br>-<br>47<br>24.29<br>22.47<br>32.14<br>50<br>35.14<br>-<br>-<br>27.64<br>38.89<br>30.19<br>50.76<br>53.6<br>40.82<br>16<br>35.83<br>40.21|
-
-
 
 **Table 16: Retrieval accuracy (%) of different methods on Hot-**
 **pot and NQ datasets**
@@ -1508,10 +1241,7 @@ Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
 |---|---|
 |RAG<br>KG-GraphRAG (Triplets only)<br>KG-GraphRAG (Triplets+Text)<br>Community-GraphRAG (Local)<br>Community-GraphRAG (Global)|88.60<br>86.70<br>39.20<br>32.18<br>69.80<br>61.50<br>67.53<br>42.20<br>88.60<br>83.30|
 
-
-
 **D** **Case studies for the question answering task**
-
 
 In this section, we present examples where RAG fails but GraphRAG
 succeeds. In Case 1 (Figure 5), RAG fails because it does not retrieve
@@ -1523,9 +1253,7 @@ they capture the reasoning chain—either through explicit graph
 paths or through summarization within the same community. In
 contrast, RAG fails due to insufficient retrieved information.
 
-
 **E** **Iterative Retrieval**
-
 
 Iterative retrieval [ 31, 36 ] is a widely adopted technique for enabling RAG to handle multi-step reasoning tasks. Specifically, at
 each iteration, new queries are generated based on the retrieval
@@ -1533,27 +1261,17 @@ results from the previous step. The system then performs another
 round of retrieval using the updated queries, repeating the process
 until the problem is resolved or a predefined maximum number of
 
-
-
 **Figure 5: Case 1 from Hotpot dataset.**
-
 
 iterations is reached. To further compare the performance of RAG
 and GraphRAG, we apply the iterative retrieval method, specifically
 IRCoT [36], to all approaches.
 
-
 RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
-
-
-
-
 
 **Figure 6: Case 2 from Hotpot dataset.**
 
-
 **E.1** **Iterative Retrieval for QA**
-
 
 We evaluate iterative retrieval on the **NQ** and **MultiHop-RAG**
 datasets, representing single-hop and multi-hop QA scenarios, respectively. We compare **RAG**, **RaptorRAG**, **Community-GraphRAG**
@@ -1571,10 +1289,8 @@ Importantly, the relative strengths of the two paradigms remain
 unchanged: RAG continues to perform better on single-hop and
 detail-oriented questions, while GraphRAG achieves higher accuracy on multi-hop and reasoning-intensive queries.
 
-
 **E.2** **Iterative Retrieval for Query-based**
 **Summarization**
-
 
 We evaluate iterative retrieval on the **ODSum-story** and **ODSum-**
 **meeting** datasets. We compare **RAG**, **RaptorRAG**, **Community-**
@@ -1586,14 +1302,10 @@ in BERTScore. This suggests that iterative refinement helps the
 model retrieve semantically relevant evidence and better integrate
 information across steps, leading to summaries that are closer to
 
-
-
 reference summaries in meaning even when lexical overlap even
 drops.
 
-
 **F** **Reranking**
-
 
 In this section, we study _reranking_ as an inference-time enhancement for both QA and query-based summarization. Concretely, we
 first retrieve 20 candidates and then apply the widely used reranker
@@ -1602,9 +1314,7 @@ respect to the query. Finally, we select the top-10 ranked candidates
 (under the same retrieval token budget as the vanilla setting) and
 pass them to the generator.
 
-
 **F.1** **Reranking for QA**
-
 
 We evaluate reranking on the **NQ** and **MultiHop-RAG** datasets,
 representing single-hop and multi-hop QA scenarios, respectively.
@@ -1617,9 +1327,7 @@ where reranking can reduce abstention accuracy (i.e., predicting
 “insufficient information”), suggesting that stronger evidence selection may also encourage over-generation when the query lacks
 sufficient support.
 
-
 **F.2** **Reranking for Query-based Summarization**
-
 
 We evaluate reranking on the **ODSum-story** and **ODSum-meeting**
 datasets. We compare **RAG**, **RaptorRAG**, **Community-GraphRAG**
@@ -1629,18 +1337,14 @@ summarization, with performance remaining comparable to the
 vanilla setting across methods. This suggests that, unlike QA, summarization quality is less sensitive to fine-grained reordering of
 retrieved evidence under a fixed token budget.
 
-
 **G** **RAG vs. GraphRAG Selection**
-
 
 We classify QA queries into Fact-based and Reasoning-based queries.
 Fact-based queries are processed using RAG, while Reasoning-based
 queries are handled by GraphRAG. The Query Classification prompt
 is shown in Figure 7.
 
-
 **H** **RAG and GraphRAG Integration**
-
 
 In this section, we explore the effect of integrating RAG and GraphRAG
 for the question answering task. Specifically, we concatenate the retrieved results from both RAG and GraphRAG before passing them
@@ -1653,9 +1357,7 @@ to respond with “Insufficient Information.” By concatenating the
 retrieved results from both RAG and GraphRAG, the input length
 increases considerably, making the 8B model more susceptible to
 
-
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
-
 
 **Table 17: The performance of query-based multiple document summarization task in iterative retrieval using Llama3.1-8B.**
 
@@ -1663,14 +1365,7 @@ Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
 |---|---|---|---|---|
 |RAG<br>RaptorRAG<br>Community-GraphRAG (Local)<br>HippoRAG2|15.33<br>8.69<br>9.89<br>14.79<br>8.53<br>9.68<br>14.00<br>7.74<br>8.80<br>**15.44**<br>**8.56**<br>**9.87**|83.80<br>85.71<br>84.52<br>83.87<br>85.78<br>84.59<br>83.43<br>85.24<br>84.10<br>83.76<br>**85.74**<br>**84.51**|16.22<br>6.32<br>8.75<br>14.75<br>6.10<br>8.29<br>15.71<br>5.79<br>8.12<br>15.50<br>5.98<br>8.32|83.03<br>85.87<br>84.42<br>82.59<br>85.53<br>84.03<br>82.56<br>85.64<br>84.07<br>82.46<br>85.57<br>83.98|
 
-
-
 **Table 18: QA results under different inference strategies on NQ and MultiHop-RAG using Llama3.1-8B.**
-
-
-
-
-
 
 |NQ MultiHop-RAG<br>Method Inference<br>Precision Recall F1 Inference Comparison Null Temporal Overall|Col2|Col3|Col4|
 |---|---|---|---|
@@ -1679,22 +1374,11 @@ Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
 |Community-GraphRAG (Local)|Vanilla<br>+ Rerank<br>+ IRCoT|69.48<br>62.54<br>63.01<br>70.75<br>63.93<br>64.45<br>70.76<br>63.20<br>63.77|86.89<br>60.63<br>80.07<br>50.60<br>69.01<br>87.50<br>62.85<br>72.76<br>53.52<br>69.76<br>90.69<br>62.62<br>50.50<br>52.32<br>67.80|
 |HippoRAG2|Vanilla<br>+ Rerank<br>+ IRCoT|67.25<br>60.42<br>61.03<br>70.57<br>64.20<br>64.50<br>71.04<br>63.77<br>64.54|91.54<br>58.41<br>85.71<br>49.91<br>70.27<br>93.87<br>60.51<br>82.39<br>54.03<br>72.26<br>94.36<br>61.68<br>73.09<br>51.29<br>71.09|
 
-
-
 **Table 19: The performance of query-based multiple document summarization task in reranking using Llama3.1-8B.**
-
-
-
-
-
-
-
 
 |ODSum-story ODSum-meeting<br>Method<br>ROUGE-2 BERTScore ROUGE-2 BERTScore<br>P R F1 P R F1 P R F1 P R F1|Col2|Col3|Col4|Col5|
 |---|---|---|---|---|
 |RAG<br>RaptorRAG<br>Community-GraphRAG (Local)<br>HippoRAG2|15.54<br>**8.80**<br>**10.01**<br>15.15<br>8.51<br>9.74<br>13.95<br>7.25<br>8.49<br>**15.65**<br>8.53<br>9.90|**83.86**<br>85.81<br>84.59<br>83.85<br>**85.84**<br>**84.61**<br>83.16<br>85.11<br>83.91<br>83.84<br>85.80<br>84.58|**16.08**<br>**6.38**<br>**8.83**<br>14.76<br>6.18<br>8.40<br>15.51<br>5.63<br>7.96<br>15.70<br>6.10<br>8.48|**83.06**<br>**85.90**<br>**84.45**<br>82.75<br>85.63<br>84.16<br>82.52<br>85.54<br>84.00<br>82.55<br>85.66<br>84.07|
-
-
 
 hallucination and the generation of incorrect answers. This vulnerability is more pronounced in the 8B model due to its limited
 capacity, whereas the 70B model demonstrates greater robustness
@@ -1713,32 +1397,24 @@ contrast, GraphRAG primarily retrieves structured information
 (e.g., entities and relations), which omit finer details needed to
 align with ground-truth summaries. As a result, while Integration
 
-
-
 combines complementary views, the added structured content from
 GraphRAG does not consistently enhance alignment with detailed
 ground-truth summaries, leading to comparable or slightly lower
 
 scores.
 
-
 **I** **Query-based Summarization Results with**
 **Llama 3.1-70B model**
-
 
 In this section, we present the results for Query-based Summarization tasks using the LLaMA 3.1-70B model. The results for
 single-document summarization are shown in Table 25, while the
 results for multi-document summarization are provided in Table 26.
 
-
 **J** **The LLM-as-a-Judge Prompt**
-
 
 The LLM-as-a-Judge prompt can be found in Figure 8.
 
-
 RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
-
 
 **Table 20: Performance comparison of RAG, GraphRAG, and their integration on NQ and Hotpot datasets**
 
@@ -1748,10 +1424,7 @@ RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym �
 |Method|P<br>R<br>F1|P<br>R<br>F1|P<br>R<br>F1|P<br>R<br>F1|
 |RAG<br>GraphRAG<br>Integration|71.70<br>63.93<br>64.78<br>69.48<br>62.54<br>63.01<br>72.81<br>65.91<br>66.28|74.55<br>67.82<br>68.18<br>71.27<br>65.46<br>65.44<br>75.67<br>69.75<br>69.75|62.32<br>60.47<br>60.04<br>64.14<br>62.08<br>61.66<br>67.21<br>65.09<br>64.76|66.34<br>63.99<br>63.88<br>67.20<br>64.89<br>64.60<br>69.22<br>66.70<br>66.50|
 
-
-
 **Table 21: The performance of Llama 3.1-8B on MultiHop-RAG dataset**
-
 
 8B Inference Comparison Null Temporal Overall
 
@@ -1760,9 +1433,7 @@ RAG 92.16 57.59 96.01 30.7 67.02
 GraphRAG 86.89 60.63 80.07 50.6 69.01
 Integration 89.71 64.14 50.17 53.34 68.19
 
-
 **Table 22: The performance of Llama 3.1-70B on MultiHop-RAG dataset**
-
 
 70B Inference Comparison Null Temporal Overall
 
@@ -1771,14 +1442,11 @@ RAG 94.85 56.31 91.36 25.73 65.77
 GraphRAG 92.03 60.16 88.7 49.06 71.17
 Integration 96.45 73.48 59.47 66.72 77.62
 
-
 **Table 23: Performance of integrating RAG and GraphRAG with Llama 3.1–8B on the NovelQA dataset.**
 
 |Integration|character meaning plot relat settg span times avg|
 |---|---|
 |mh<br>sh<br>dtl<br>avg|70.83<br>58.82<br>63.89<br>73.03<br>84.62<br>60.00<br>36.90<br>49.17<br>62.50<br>64.29<br>74.90<br>62.50<br>79.38<br>-<br>-<br>70.85<br>60.00<br>43.82<br>83.93<br>21.43<br>72.97<br>-<br>-<br>54.20<br>63.33<br>50.19<br>75.23<br>60.80<br>78.23<br>60.00<br>36.90<br>58.36|
-
-
 
 **Table 24: Performance of integrating RAG and GraphRAG with Llama 3.1–70B on the NovelQA dataset.**
 
@@ -1786,16 +1454,7 @@ Integration 96.45 73.48 59.47 66.72 77.62
 |---|---|
 |mh<br>sh<br>dtl<br>avg|77.08<br>70.59<br>83.33<br>77.53<br>92.31<br>44.00<br>37.97<br>51.99<br>74.34<br>74.29<br>82.43<br>75.00<br>87.63<br>-<br>-<br>80.04<br>67.14<br>53.37<br>92.86<br>75.00<br>89.19<br>-<br>-<br>67.21<br>72.96<br>60.00<br>84.29<br>76.80<br>88.44<br>44.00<br>37.97<br>65.97|
 
-
-
 **Table 25: The performance of query-based single document summarization task using Llama 3.1-70B.**
-
-
-
-
-
-
-
 
 |SQuALITY QMSum<br>Method ROUGE-2 BERTScore ROUGE-2 BERTScore<br>P R F1 P R F1 P R F1 P R F1|SQuALITY|QMSum|
 |---|---|---|
@@ -1803,32 +1462,18 @@ Integration 96.45 73.48 59.47 66.72 77.62
 |Method<br>SQuALITY<br>QMSum<br>ROUGE-2<br>BERTScore<br>ROUGE-2<br>BERTScore<br>P<br>R<br>F1<br>P<br>R<br>F1<br>P<br>R<br>F1<br>P<br>R<br>F1|P<br>R<br>F1<br>P<br>R<br>F1|P<br>R<br>F1<br>P<br>R<br>F1|
 |RAG<br>KG-GraphRAG(Triplets only)<br>KG-GraphRAG(Triplets+Text)<br>Community-GraphRAG(Local)<br>Community-GraphRAG(Global)<br>Combine|11.85<br>14.24<br>11.00<br>85.96<br>85.76<br>85.67<br>8.53<br>10.28<br>7.46<br>84.13<br>83.97<br>83.89<br>6.57<br>10.14<br>6.00<br>80.52<br>82.23<br>81.07<br>12.54<br>10.31<br>9.61<br>84.50<br>85.33<br>84.71<br>8.99<br>4.78<br>5.60<br>81.64<br>83.64<br>82.44<br>13.59<br>11.32<br>10.55<br>84.88<br>85.76<br>85.12|10.42<br>10.00<br>9.53<br>86.14<br>85.92<br>86.02<br>10.62<br>6.25<br>7.48<br>83.20<br>84.72<br>83.94<br>8.64<br>7.85<br>7.29<br>84.10<br>84.55<br>84.31<br>13.69<br>7.43<br>9.14<br>84.09<br>85.85<br>84.95<br>10.97<br>4.40<br>6.01<br>81.93<br>84.67<br>83.26<br>13.16<br>8.67<br>9.93<br>85.18<br>86.21<br>85.69|
 
-
-
 **K** **The LLM-as-a-Judge Results on more datasets**
-
 
 In the main paper, we present LLM-as-a-Judge results on the **QM-**
 **Sum** and **ODSum-story** datasets. Here, we provide additional
-
-
 
 results on **SQuALITY** and **ODSum-meeting**, as shown in Figure 9.
 Overall, the trends are consistent with those reported in the main
 section, and we draw similar observations.
 
-
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
 
-
 **Table 26: The performance of query-based multiple document summarization task using Llama3.1-70B.**
-
-
-
-
-
-
-
 
 |ODSum-story ODSum-meeting<br>Method ROUGE-2 BERTScore ROUGE-2 BERTScore<br>P R F1 P R F1 P R F1 P R F1|ODSum-story|ODSum-meeting|
 |---|---|---|
@@ -1836,13 +1481,9 @@ Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
 |Method<br>ODSum-story<br>ODSum-meeting<br>ROUGE-2<br>BERTScore<br>ROUGE-2<br>BERTScore<br>P<br>R<br>F1<br>P<br>R<br>F1<br>P<br>R<br>F1<br>P<br>R<br>F1|P<br>R<br>F1<br>P<br>R<br>F1|P<br>R<br>F1<br>P<br>R<br>F1|
 |RAG<br>KG-GraphRAG(Triplets only)<br>KG-GraphRAG(Triplets+Text)<br>Community-GraphRAG(Local)<br>Community-GraphRAG(Global)<br>Combine|15.60<br>9.98<br>11.09<br>74.80<br>81.29<br>77.89<br>10.08<br>9.12<br>8.48<br>75.71<br>81.93<br>78.66<br>10.98<br>16.67<br>11.42<br>76.74<br>81.92<br>79.21<br>14.20<br>11.34<br>11.25<br>75.44<br>81.81<br>78.46<br>10.46<br>6.30<br>7.08<br>74.63<br>81.24<br>77.77<br>14.76<br>12.17<br>11.72<br>75.39<br>81.75<br>78.41|18.81<br>6.41<br>8.97<br>83.56<br>85.16<br>84.34<br>11.52<br>3.41<br>4.79<br>81.19<br>83.07<br>82.11<br>13.09<br>6.31<br>7.70<br>84.07<br>84.24<br>84.14<br>16.17<br>7.87<br>9.23<br>84.17<br>84.85<br>84.49<br>10.65<br>1.99<br>3.28<br>79.78<br>82.53<br>81.12<br>17.57<br>8.64<br>10.34<br>84.51<br>85.14<br>84.81|
 
-
-
 **Figure 7: Prompt for Query Classification.**
 
-
 **L** **Graph Construction with different LLMs**
-
 
 In the main paper, we use GPT-4o-mini to extract entities and
 relationships for graph construction due to cost considerations.
@@ -1856,34 +1497,12 @@ respectively. The results show that using a stronger LLM (GPT4o) for graph extra
 GraphRAG on both question answering and summarization tasks.
 However, the overall conclusion regarding the relative performance
 
-
-
 **Figure 8: Prompt used for LLM-as-a-Judge evaluation.**
-
 
 of RAG and GraphRAG remains consistent across different graph
 construction backbones.
 
-
 RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 |1.0<br>RAG-Order 1<br>GraphRAG-Local-Order 1<br>0.8 RAG-Order 2<br>GraphRAG-Local-Order 2<br>0.6<br>0.4<br>0.2<br>0.0<br>Comprehensiveness Diversity|RAG-Order 1<br>GraphRAG-Local-Order 1<br>RAG-Order 2<br>GraphRAG-Local-Order 2|Col3|Col4|Col5|Col6|Col7|Col8|Col9|
 |---|---|---|---|---|---|---|---|---|
@@ -1894,10 +1513,7 @@ RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym �
 |~~Comprehensiveness~~<br>~~Diversity~~<br>0.0<br>0.2<br>0.4<br>0.6<br>0.8<br>1.0<br><br>RAG~~-~~Order 1<br>GraphRAG~~-~~Local~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Local~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Local~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Local~~-~~Order 2||||||||
 |~~Comprehensiveness~~<br>~~Diversity~~<br>0.0<br>0.2<br>0.4<br>0.6<br>0.8<br>1.0<br><br>RAG~~-~~Order 1<br>GraphRAG~~-~~Local~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Local~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Local~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Local~~-~~Order 2||||||||
 
-
 **(a) SQuALITY Local**
-
-
 
 |1.0<br>RAG-Order 1<br>GraphRAG-Gloabl-Order 1<br>0.8 RAG-Order 2<br>GraphRAG-Gloabl-Order 2<br>0.6 Proportion<br>0.4<br>0.2<br>0.0<br>Comprehensiveness Diversity|RAG-Order 1<br>GraphRAG-Gloabl-Order 1<br>RAG-Order 2<br>GraphRAG-Gloabl-Order 2|Col3|Col4|Col5|Col6|Col7|Col8|Col9|
 |---|---|---|---|---|---|---|---|---|
@@ -1905,10 +1521,7 @@ RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym �
 |~~Comprehensiveness~~<br>~~Diversity~~<br>0.0<br>0.2<br>0.4<br>0.6<br>0.8<br>1.0<br>Proportion<br>RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2||||||||
 |~~Comprehensiveness~~<br>~~Diversity~~<br>0.0<br>0.2<br>0.4<br>0.6<br>0.8<br>1.0<br>Proportion<br>RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2||||||||
 
-
 **(b) SQuALITY Global**
-
-
 
 |1.0<br>RAG-Order 1<br>GraphRAG-Local-Order 1<br>0.8 RAG-Order 2<br>GraphRAG-Local-Order 2<br>0.6 Proportion<br>0.4<br>0.2<br>0.0<br>Comprehensiveness Diversity|RAG-Order 1<br>GraphRAG-Local-Order 1<br>RAG-Order 2<br>GraphRAG-Local-Order 2|Col3|Col4|Col5|Col6|Col7|Col8|Col9|
 |---|---|---|---|---|---|---|---|---|
@@ -1917,10 +1530,7 @@ RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym �
 |~~Comprehensiveness~~<br>~~Diversity~~<br>0.0<br>0.2<br>0.4<br>0.6<br>0.8<br>1.0<br>Proportion<br>RAG~~-~~Order 1<br>GraphRAG~~-~~Local~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Local~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Local~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Local~~-~~Order 2||||||||
 |~~Comprehensiveness~~<br>~~Diversity~~<br>0.0<br>0.2<br>0.4<br>0.6<br>0.8<br>1.0<br>Proportion<br>RAG~~-~~Order 1<br>GraphRAG~~-~~Local~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Local~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Local~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Local~~-~~Order 2||||||||
 
-
 **(c) ODSum-meeting Local**
-
-
 
 |1.0<br>RAG-Order 1<br>GraphRAG-Gloabl-Order 1<br>0.8 RAG-Order 2<br>GraphRAG-Gloabl-Order 2<br>0.6 Proportion<br>0.4<br>0.2<br>0.0<br>Comprehensiveness Diversity|RAG-Order 1<br>GraphRAG-Gloabl-Order 1<br>RAG-Order 2<br>GraphRAG-Gloabl-Order 2|Col3|Col4|Col5|Col6|Col7|Col8|Col9|Col10|
 |---|---|---|---|---|---|---|---|---|---|
@@ -1929,16 +1539,11 @@ RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym �
 |~~Comprehensiveness~~<br>~~Diversity~~<br>0.0<br>0.2<br>0.4<br>0.6<br>0.8<br>1.0<br>Proportion<br>RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2|||||||||
 |~~Comprehensiveness~~<br>~~Diversity~~<br>0.0<br>0.2<br>0.4<br>0.6<br>0.8<br>1.0<br>Proportion<br>RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2|RAG~~-~~Order 1<br>GraphRAG~~-~~Gloabl~~-~~Order 1<br>RAG~~-~~Order 2<br>GraphRAG~~-~~Gloabl~~-~~Order 2|||||||||
 
-
 **(d) ODSum-meeting Global**
-
-
 
 **Figure 9: Comparison of LLM-as-a-Judge evaluations for RAG and GraphRAG. "Local" refers to the evaluation of RAG vs.**
 **GraphRAG-Local, while "Global" refers to RAG vs. GraphRAG-Global. "Order 1" corresponds to the prompt where RAG result is**
 **presented before GraphRAG, whereas "Order 2" corresponds to the reversed order.**
-
-
 
 **Table 27: Performance of different graph construction meth-**
 **ods with Llama 3.1–8B on the MultiHop-RAG dataset.**
@@ -1947,16 +1552,12 @@ RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym �
 |---|---|
 |RAG<br>GPT-4o-mini<br>GPT-4o|92.16<br>57.59<br>96.01<br>30.7<br>67.02<br>86.89<br>60.63<br>80.07<br>50.6<br>69.01<br>88.11<br>62.62<br>70.43<br>49.74<br>68.74|
 
-
-
 **Table 28: Performance of different graph construction meth-**
 **ods with Llama 3.1–70B on the MultiHop-RAG dataset.**
 
 |70B In|ference Comparison Null Temporal Overall|
 |---|---|
 |RAG<br>GPT-4o-mini<br>GPT-4o|94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>92.03<br>60.16<br>88.70<br>49.06<br>71.17<br>93.63<br>66.59<br>81.06<br>58.49<br>75.08|
-
-
 
 **Table 29: Performance of different graph construction meth-**
 **ods with Llama 3.1–8B on the ODSum-story dataset.**
@@ -1966,8 +1567,6 @@ RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym �
 ||P<br>R<br>F1|P<br>R<br>F1|
 |RAG<br>GPT-4o-mini<br>GPT-4o|15.39<br>8.44<br>9.81<br>13.84<br>7.19<br>8.49<br>13.99<br>7.45<br>8.64|83.87<br>85.74<br>84.57<br>83.19<br>85.07<br>83.90<br>83.24<br>85.1<br>83.94|
 
-
-
 **Table 30: Performance of different graph construction meth-**
 **ods with Llama 3.1–8B on the ODSum-meeting dataset.**
 
@@ -1976,23 +1575,16 @@ RAG vs. GraphRAG: A Systematic Evaluation and Key Insights Conference acronym �
 ||P<br>R<br>F1|P<br>R<br>F1|
 |RAG<br>GPT-4o-mini<br>GPT-4o|11.85<br>14.24<br>11.09<br>12.54<br>10.31<br>9.61<br>12.08<br>10.84<br>9.72|85.96<br>85.76<br>85.67<br>84.51<br>85.33<br>84.71<br>84.66<br>85.28<br>84.77|
 
-
-
 **M** **Computation and Storage Analysis**
-
 
 Besides runtime and storage, we also analyze the number of tokens retrieved by Community-GraphRAG and RAG. The results are
 shown in Table 31.
-
-
 
 **Table 31: The retrieved number of tokens.**
 
 |Col1|RAG Community-GraphRAG|
 |---|---|
 |MultiHop-RAG<br>ODSum-Story|3631<br>9770<br>2279<br>10244|
-
-
 
 In our experimental setup, RAG retrieves the top-10 text chunks,
 while Community-GraphRAG (Local) retrieves the top-10 entities
@@ -2008,9 +1600,7 @@ summarization tasks, where detailed information is directly retrievable. In cont
 such as Comparison and Temporal types in MultiHop-RAG, which
 require multi-hop reasoning and aggregation.
 
-
 Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
-
 
 **Table 32: Performance comparison of RAG, token-matched RAG, and GraphRAG using Llama 3.1–8B on MultiHop-RAG dataset.**
 
@@ -2018,15 +1608,11 @@ Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
 |---|---|
 |RAG<br>RAG_Same Token<br>GraphRAG|92.16<br>57.59<br>96.01<br>30.7<br>67.02<br>95.34<br>59.81<br>89.04<br>36.71<br>69.33<br>86.89<br>60.63<br>80.07<br>50.6<br>69.01|
 
-
-
 **Table 33: Performance comparison of RAG, token-matched RAG, and GraphRAG using Llama 3.1–70B on MultiHop-RAG.**
 
 |70B|Inference Comparison Null Temporal Overall|
 |---|---|
 |RAG<br>RAG_Same Token<br>GraphRAG|94.85<br>56.31<br>91.36<br>25.73<br>65.77<br>95.96<br>59.58<br>88.7<br>43.74<br>71.01<br>92.03<br>60.16<br>88.7<br>49.06<br>71.17|
-
-
 
 **Table 34: Performance comparison of RAG, token-matched RAG, and GraphRAG using Llama 3.1–8B on ODSum-Story.**
 
@@ -2035,14 +1621,9 @@ Conference acronym ’XX, June 03–05, 2018, Woodstock, NY Han et al.
 ||P<br>R<br>F1|P<br>R<br>F1|
 |RAG<br>RAG_Same Token<br>GraphRAG|15.39<br>8.44<br>9.81<br>14.16<br>10.02<br>10.16<br>13.84<br>7.19<br>8.49|83.87<br>85.74<br>84.57<br>84.34<br>85.74<br>84.82<br>83.19<br>85.07<br>83.9|
 
-
-
 **Table 35: Performance comparison of RAG, token-matched RAG, and GraphRAG using Llama 3.1–70B on ODSum-Meeting.**
-
 
 |Col1|ROUGE-2|BERTScore|
 |---|---|---|
 ||P<br>R<br>F1|P<br>R<br>F1|
 |RAG<br>RAG_Same Token<br>GraphRAG|11.85<br>14.24<br>11.09<br>12.82<br>14.07<br>11.34<br>12.54<br>10.31<br>9.61|85.96<br>85.76<br>85.67<br>85.86<br>86<br>85.73<br>84.51<br>85.33<br>84.71|
-
-

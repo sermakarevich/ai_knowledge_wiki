@@ -18,7 +18,6 @@ Commit: 221ec42c0e90a24385127d29ca9bef12198a3ad2
   </a>
 </div>
 
-
 <p align="left">
   <!-- Main Navigation Links -->
   <a href="https://swarms.ai">Swarms Website</a>
@@ -29,7 +28,6 @@ Commit: 221ec42c0e90a24385127d29ca9bef12198a3ad2
   <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
   <a href="./README_zh.md">中文</a>
 </p>
-
 
 <p align="left">
   <a href="https://pypi.org/project/swarms/" target="_blank">
@@ -58,8 +56,6 @@ Commit: 221ec42c0e90a24385127d29ca9bef12198a3ad2
   </a>
 </p>
 
-
-
 ## Overview
 
 >
@@ -67,16 +63,11 @@ Commit: 221ec42c0e90a24385127d29ca9bef12198a3ad2
 
 Swarms is the most reliable, scalable, and adaptive multi-agent orchestration framework available today. We provide a comprehensive suite of production-ready, prebuilt multi-agent architectures, including sequential, concurrent, and hierarchical systems. Additionally, Swarms offers backward compatibility with leading agent frameworks and interoperability with protocols such as MCP, x402, skills, and much more.
 
-
-
-
 ### Using pip
 
 ```bash
 $ pip3 install -U swarms
 ```
-
-
 
 ### Using uv (Recommended)
 
@@ -86,20 +77,15 @@ $ pip3 install -U swarms
 $ uv pip install swarms
 ```
 
-
-
 ### Using poetry
 
 ```bash
 $ poetry add swarms
 ```
 
-
-
 ### From source
 
 ```bash
-
 
 # Clone the repository
 $ git clone https://github.com/kyegomez/swarms.git
@@ -113,17 +99,12 @@ The easiest way to get started with Swarms is using our pre-built Docker image:
 
 ```bash
 
-
 # Pull and run the latest image
 $ docker pull kyegomez/swarms:latest
 $ docker run --rm kyegomez/swarms:latest python -c "import swarms; print('Swarms is ready!')"
 
-
-
 # Run interactively for development
 $ docker run -it --rm -v $(pwd):/app kyegomez/swarms:latest bash
-
-
 
 # Using docker-compose (recommended for development)
 $ docker-compose up -d
@@ -132,8 +113,6 @@ $ docker-compose up -d
 For more Docker options and advanced usage, see our [Docker documentation](/scripts/docker/DOCKER.md). -->
 
 ---
-
-
 
 ## Environment Configuration
 
@@ -146,17 +125,12 @@ ANTHROPIC_API_KEY=""
 GROQ_API_KEY=""
 ```
 
-
-
-
 ### Your First Agent
 
 An **Agent** is the fundamental building block of a swarm—an autonomous entity powered by an LLM + Tools + Memory. [Learn more Here](https://docs.swarms.world/api/agent)
 
 ```python
 from swarms import Agent
-
-
 
 # Initialize a new agent
 agent = Agent(
@@ -166,13 +140,9 @@ agent = Agent(
     temperature=None,
 )
 
-
-
 # Run the agent with a task
 agent.run("What are the key benefits of using a multi-agent system?")
 ```
-
-
 
 ### Autonomous Agent with `max_loops="auto"`
 
@@ -194,8 +164,6 @@ agent = Agent(
     verbose=True,
 )
 
-
-
 # determines the task is fully complete.
 result = agent.run(
     "Research the current state of quantum computing, identify the top three "
@@ -212,8 +180,6 @@ print(result)
 **When to use a fixed `max_loops` value:**
 - Latency-sensitive or cost-sensitive production pipelines
 - Tasks with a well-defined, bounded number of steps
-
-
 
 ## MCP Integration
 
@@ -239,8 +205,6 @@ print(
 )
 ```
 
-
-
 ### Serve an Agent as an MCP Server
 
 The reverse direction works too. `MCPDeployer` turns any agent, or any swarm, into an MCP server that other agents and MCP hosts can call, with an auth layer in front of it. Each target becomes one tool; pass a list or a dict to serve several from one server. [See the MCPDeployer examples](examples/mcp/mcp_deployer/)
@@ -254,8 +218,6 @@ researcher = Agent(
     model_name="gpt-5.4",
     max_loops=1,
 )
-
-
 
 # Serves http://127.0.0.1:8000/mcp as the tool "researcher".
 MCPDeployer(researcher, api_keys=["sk-local-dev"], port=8000).run()
@@ -287,16 +249,12 @@ Auth can be static API keys, your own `auth` callable that reads the request hea
 | [background_server_and_client_agent.py](examples/mcp/mcp_deployer/background_server_and_client_agent.py) | Serve, call from a second agent, and stop, all in one process |
 | [All MCPDeployer examples](examples/mcp/mcp_deployer/) | Every target kind, auth mode and transport |
 
-
-
 ### Your First Swarm: Multi-Agent Collaboration
 
 A **Swarm** consists of multiple agents working together. This simple example creates a two-agent workflow for researching and writing a blog post. [Learn More About SequentialWorkflow](https://docs.swarms.world/api/sequential-workflow)
 
 ```python
 from swarms import Agent, SequentialWorkflow
-
-
 
 # Agent 1: The Researcher
 researcher = Agent(
@@ -305,8 +263,6 @@ researcher = Agent(
     model_name="gpt-5.4",
 )
 
-
-
 # Agent 2: The Writer
 writer = Agent(
     agent_name="Writer",
@@ -314,12 +270,8 @@ writer = Agent(
     model_name="gpt-5.4",
 )
 
-
-
 # Create a sequential workflow where the researcher's output feeds into the writer's input
 workflow = SequentialWorkflow(agents=[researcher, writer])
-
-
 
 # Run the workflow on a task
 final_post = workflow.run("The history and future of artificial intelligence")
@@ -328,8 +280,6 @@ print(final_post)
 ```
 
 -----
-
-
 
 ## Available Multi-Agent Architectures
 
@@ -353,7 +303,6 @@ print(final_post)
 [build-system]
 requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"
-
 
 [tool.poetry]
 name = "swarms"
@@ -406,7 +355,6 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
 ]
 
-
 [tool.poetry.dependencies]
 python = ">=3.10,<4.0"
 setuptools = "*"
@@ -431,7 +379,6 @@ opentelemetry-exporter-otlp-proto-http = "*"
 [tool.poetry.scripts]
 swarms = "swarms.cli.main:main"
 
-
 [tool.poetry.group.lint.dependencies]
 black = ">=23.1,<27.0"
 ruff = ">=0.5.1,<0.16.2"
@@ -439,7 +386,6 @@ types-toml = "^0.10.8.1"
 types-pytz = ">=2023.3,<2027.0"
 types-chardet = "^5.0.4.6"
 mypy-protobuf = ">=3,<6"
-
 
 [tool.poetry.group.test.dependencies]
 pytest = ">=8.1.1,<10.0.0"
@@ -483,7 +429,6 @@ exclude = '''
 )/
 '''
 
-
 ```
 
 ## Top-level layout
@@ -508,4 +453,3 @@ exclude = '''
 - SKILL.md (~638 lines)
 - swarms/ (dir, 217 files, ~73981 lines)
 - tests/ (dir, 81 files, ~46182 lines)
-

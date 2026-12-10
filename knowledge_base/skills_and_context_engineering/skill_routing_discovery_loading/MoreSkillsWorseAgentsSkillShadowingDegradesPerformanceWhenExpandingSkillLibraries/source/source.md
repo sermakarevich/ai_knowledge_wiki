@@ -11,14 +11,8 @@ Topic: skills_and_context_engineering
 
                                                                        Hongwen Song, Song (Vinson) Wei∗
 
-
-
-
 arXiv:2605.24050v2 [cs.SE] 23 Jun 2026
                                                                                        Databricks Inc.
-
-
-
 
                                                                                           Abstract
                                                        Skill libraries allow LLM agents to load task-specific instructions on demand, letting
@@ -41,12 +35,8 @@ arXiv:2605.24050v2 [cs.SE] 23 Jun 2026
                                          Keywords: Agent skills, Agent degradation, Skill libraries, Skill selection, Skill shadowing, Context
                                          overhead.
 
-
-
-
                                            ∗
                                                Author correspondence to Song Wei, e-mail: vinson.wei@databricks.com
-
 
                                                                                               1
 1    Introduction
@@ -85,9 +75,6 @@ progressively larger skill libraries compared to only loading known-helpful skil
 skills). Our leading hypothesis is that certain skills in the library shadow the oracle skill. For
 example:
 
-
-
-
                                                 2
   In the mario-coin-counting task, the library includes a skill named
   video-frame-extraction, whose description superficially matches the query
@@ -101,9 +88,6 @@ invocation, to producing a final output—is largely a black box: we observe the
 but not the intermediate decisions that produced it. Without observing full intermediate
 states, we cannot attribute degradation to specific failure mechanisms.
 
-
-
-
 Figure 1: Pass-rate drop when expanding from oracle skills to larger libraries, averaged across
 38 (task, model) pairs, with 95% percentile-bootstrap CI.
 
@@ -116,9 +100,6 @@ degradation and serving as the only statistically significant effect, while cont
 yields consistently reasonable but insignificant point estimates, remaining indistinguishable
 from noise (§4).
 
-
-
-
                                                3
 2     Formulation
 We study skill-augmented agents—LLM agents that select and load task-specific instruction
@@ -126,7 +107,6 @@ sets from a shared library. Unlike tool-augmented agents [Qin et al., 2024a, Sch
 2023], where invoking a tool executes code and returns a computed result, invoking a skill
 injects instructional text into the agent’s context window; the agent then drives task execution
 itself using base tools, guided by the injected instructions.
-
 
 2.1    Skill-Augmented Agents
 Definition 1 (Skill). A skill is a triple Si = (ni , di , bi ) consisting of a name ni , a natural-
@@ -156,7 +136,6 @@ setting, the perceiver output is replaced by the skill description D(S), and the
 unobservable—we treat the trajectory as a black box from which only the invocation set I
 and the final output are recorded.
 
-
 2.2    Formalization of the Trajectory
 Definition 5 (Task). A task is a triple T = (q, r, v) consisting of a query q (a natural-
 language description of the objective), a reference solution r (a known-correct implementation
@@ -182,7 +161,6 @@ agent context C(q, S), the invocation set I, and the final output evaluated by v
 reaches the turn (or time) limit. The agent produces a final artifact (e.g., modified files,
 generated code) and the trajectory ends.
 
-
 2.3    Output Verification
 The verifier v, external to the agent trajectory, evaluates the final environment state; the
 agent cannot observe or interact with v. We define the task completion random variable
@@ -200,9 +178,6 @@ The fractional pass rate is:
 
 When m = 1, Tq ∈ {0, 1} and the two metrics coincide. Since the agent Aθ is fixed throughout
 our experiments, we write p(q, S) for brevity.
-
-
-
 
                                                  5
 3      Library-Induced Degradation: Decomposition and Up-
@@ -246,8 +221,6 @@ events:
 the pass rate when only the oracle skill set is available (selection is trivial) against the pass
 rate under the full library:
 
-
-
                                                 6
 Definition 9 (Library-induced pass-rate drop). For a task q with S ⋆ (q) ̸= ∅, the library-
 induced pass-rate drop is:
@@ -273,7 +246,6 @@ where πn⋆ + πo⋆ = 1. Substituting Eqs. 7 and 8 into Eq. 6:
                     ∆(q, S) = πn⋆ ρ⋆n + πo⋆ ρ⋆o − πn ρn + πm ρm + πo ρo .                       (9)
                                                                       
 
-
 Adding and subtracting πn⋆ ρn + πo⋆ ρo yields:
 
    ∆(q, S) = πn⋆ ρ⋆n − ρn + πo⋆ ρ⋆o − ρo                 πn⋆ − πn ρn + πo⋆ − πo ρo − πm ρm .   (10)
@@ -297,9 +269,6 @@ we have πm = (πn⋆ − πn ) + (πo⋆ − πo ), and the skill shadowing eff
                       ∆shd = πn⋆ − πn ρn − ρm + πo⋆ − πo ρo − ρm .                             (11)
                                                              
 
-
-
-
                                                    7
 Assumption 1. For each invocation event E ∈ {n, o}, the conditional pass rate under
 S = S ⋆ (q) is at least as high as under the full library:
@@ -310,7 +279,6 @@ Lemma 1 (Upper bound on context overhead). Under Assumption 1, ∆ctx ≥ 0 and
 
                                 ∆ctx ≤ max ρ⋆n − ρn , ρ⋆o − ρo .                             (13)
                                                               
-
 
 Proof. Both terms in ∆ctx are non-negative by Assumption 1. Since πn⋆ + πo⋆ = 1, ∆ctx is a
 convex combination, bounded by the maximum of its components.
@@ -335,7 +303,6 @@ Shadowing can be large only when both factors are large: the agent’s selection
 and the shift must move mass toward lower-performing events. We evaluate these bounds
 numerically in Appendix B.2.
 
-
 4    Experiments
 We design controlled experiments to answer the remaining question: what drives the library-
 induced degradation?
@@ -346,8 +313,6 @@ yields at least a 4% pass-rate uplift over the no-skill baseline, giving us 38 (
 with oracle skills (21 tasks from Haiku 4.5, and 17 from Sonnet 4.6). For each pair we evaluate
 under a baseline where the library contains only oracle skills (S=S ⋆ ) and three expanded
 libraries of total size |S| ∈ {52, 102, 202}. The final dataset comprises 2,545 trajectories.
-
-
 
                                                   8
 Further details, e.g., task selection, full trajectory counts, library construction, and bootstrap,
@@ -372,7 +337,6 @@ marks CIs that exclude zero.
                        102      .06 [−.11, .23]      .08 [.02, .15]    .14 [.09, .19]
                        202      .07 [−.13, .25]      .14 [.06, .26]    .21 [.15, .27]
 
-
    Which effect dominates the drop? ∆shd is the only component whose CI excludes zero
 and accounts for the majority of ∆ at the largest library. ∆ctx does not separate from zero at
 any library size, although its point estimate is consistently positive. Within event o—where
@@ -394,8 +358,6 @@ Definition 8’s partition; see Appendix B.3 for details).
                   |S| = 102   64.4%               1.4%                5.9%    28.3%     988
                   |S| = 202   52.6%               1.6%                7.3%    38.5%     494
 
-
-
                                                          9
 5    Discussion
 Our results point to skill shadowing as the primary bottleneck when scaling a skill library:
@@ -407,12 +369,10 @@ covers 202 skills on two models from a single provider, a scale at which context
 remains modest. Whether these patterns—and the mitigations above—hold as libraries grow
 by an order of magnitude or span diverse architectures remains an open question.
 
-
 Acknowledgment
 We thank Zubair Anwar, Juanyan Li and Martin Valdez-Vivas for their valuable feedback and
 discussions throughout this work. Moreover, we truly appreciate the Data Science Leaders
 Sam Shah, Feng Pan, Zubair Anwar, and Divy Menghani for their support.
-
 
 References
 Tiantian Gan and Qiyao Sun. RAG-MCP: Mitigating prompt bloat in LLM tool selection
@@ -436,9 +396,6 @@ Yanna Jiang, Delong Li, Haiyu Deng, Baihe Ma, Xu Wang, Qin Wang, and Guangsheng 
 Xiangyi Li, Wenbo Chen, Yimin Liu, Shenghan Zheng, Xiaokun Chen, Yifeng He, Yubo Li,
   Bingran You, Haotian Shen, Jiankai Sun, et al. SkillsBench: Benchmarking how well agent
   skills work across diverse tasks. arXiv preprint arXiv:2602.12670, 2026.
-
-
-
 
                                              10
 Yujian Liu, Jiabao Ji, Li An, Tommi Jaakkola, Yang Zhang, and Shiyu Chang. How well do
@@ -485,8 +442,6 @@ Renjun Xu and Yang Yan. Agent skills for large language models: Architecture, ac
 Barry Zhang, Keith Lazuka, and Mahesh Murag. Equipping agents for the real world with
   agent skills. Anthropic Engineering Blog, 2025.
 
-
-
                                               11
                                         Appendix
 
@@ -502,8 +457,6 @@ Table of Contents
         B.2 Theoretical upper bounds . . . . . . . . . . . . . . . . . . . . . . . . . . .        14
         B.3 Pass rates for different invocation events . . . . . . . . . . . . . . . . . . .      15
         B.4 Invocation event distributions . . . . . . . . . . . . . . . . . . . . . . . . .      16
-
-
 
 A      Experiment Configurations
 Definition 6 defines the oracle set at the individual-skill level, but in practice skills are often
@@ -555,31 +508,25 @@ energy-market-pricing                               casadi-ipopt-nlp        ener
                         locational-marginal-prices,
                         power-flow-data
 
-
-
 A.2      Library construction
 The largest library (|S|=202) is the union of all 88 authored bundles after byte-identical
 de-duplication and numeric-suffix disambiguation for same-name skills with divergent bodies.
-
 
 A.3      Bootstrap
 Confidence intervals come from 95% percentile of the bootstrap distribution. For the
 decomposition (Eq. 10): at each bootstrap trial, we first resample (task, model) pairs with
 replacement, then resample trajectories within each sampled pair.
 
-
 A.4      Examples with skill shadowing effect
 Table 3 lists the most frequent empirical examples with skill shadowing effect at |S|=202,
 ranked by the number of trajectories in which the distractor skill is the agent’s first pick.
 The first row is the mario-coin-counting example in our introduction §1.
-
 
 B      Additional Experiments
 B.1      Per-model pass rate drops
 Table 4 presents the overall pass rate drops with a per-model breakdown, where we can
 observe both models degrade as the library grows. Haiku’s drop separates from zero already
 at |S|=52; Sonnet’s only at |S|=202.
-
 
                                                    13
 Table 4: Library-induced pass-rate drop ∆ (Definition 9) by model and library size, with
@@ -588,7 +535,6 @@ at |S|=52; Sonnet’s only at |S|=202.
                                52            .10 [.03, .18]            .06 [−.03, .15]
                                102           .22 [.16, .29]            .05 [−.03, .13]
                                202           .26 [.20, .33]             .15 [.06, .24]
-
 
 Table 5: Per-model decomposition of ∆ (Definition 9) into ∆ctx and ∆shd (Eq. 10), with 95%
 joint two-stage clustered-bootstrap CIs (2,000 trials, random seed is 42). ∆ctx + ∆shd = ∆ on
@@ -601,12 +547,10 @@ every point estimate. Bold marks CIs excluding zero. Pooled estimates appear in 
                   Sonnet 4.6     102       .03 [−.23, .30]      .02 [−.06, .10]      .05 [−.21, .31]
                                  202       .11 [−.16, .40]      .04 [−.04, .15]      .15 [−.11, .41]
 
-
     Table 5 presents the estimates on both effects with a per-model breakdown: For Haiku,
 ∆shd dominates and its CI excludes zero at the largest library, whereas for Sonnet, ∆ctx
 matches or exceeds ∆shd at every size, but we do not have necessary statistical power to
 distinguish from zero.
-
 
 B.2     Theoretical upper bounds
 We substitute the empirical (πE⋆ , ρ⋆E , πE , ρE ) from the decomposition into the right-hand sides
@@ -631,7 +575,6 @@ seed is 42). Bold marks CIs excluding zero.
 102     .17 [.00, .41]    .09 [.02, .32]      .04 [−.21, .30]      .17 [.01, .43]        .07 [−.08, .31]      .14 [.04, .29]
 202    .10 [−.04, .43]    .35 [.08, .74]      .12 [−.14, .41]      .15 [.01, .37]        .07 [−.06, .34]      .24 [.09, .46]
 
-
    Table 6 reports the two upper bounds, where we denote ∆sup ctx = max ρn − ρn , ρo − ρo ,
                                                                            ⋆         ⋆
                                                                                            
@@ -640,15 +583,10 @@ and ∆sup
      shd = |πn − πn | + |πo − πo |. We observe ∆ctx remains small across all conditions, and
              ⋆            ⋆                     sup
 
-
-
-
                                                           14
 no CI separates from zero, confirming our finding that context overhead is not distinguishable
 from noise. ∆sup
              shd grows sharply with library size and excludes zero under nearly all scenarios.
-
-
 
 B.3       Pass rates for different invocation events
 A finer partition of the invocation events. Definition 8’s mixed event m admits two
@@ -691,15 +629,11 @@ CIs. Cells with fewer than 5 valid trajectories are “—”.
  invoked
                       Pooled        .12 [.06, .24]         .27 [.18, .38]     .16 [.12, .20]    .07 [.04, .12]
 
-
-
    • Context overhead is visible within the oracle-only bucket. For “oracle only”
      (event o)—trajectories where the agent invoked only oracle skills—the binary pass rate
      falls monotonically with library size on both models. This is the empirical signature
      of context overhead: the same invocation pattern produces a lower pass rate under a
      larger in-context library.
-
-
 
                                                      15
 Table 8: Fractional pass rate by invocation event type and library size, with 95% percentile-
@@ -726,7 +660,6 @@ no skill
 invoked
                      Pooled           .47 [.36, .59]       .62 [.53, .71]         .50 [.45, .55]     .44 [.39, .50]
 
-
    • Fractional pass rate falls less than binary. Within “oracle only”, the fractional
      pass rate drops by less than the binary pass rate at every library size (e.g. pooled p̄:
      .87 → .80 vs. pooled p: .52 → .45 at |S|=202). Context overhead removes whole-task
@@ -735,7 +668,6 @@ invoked
    • Mixed and no-skill buckets are sample-limited. The two “mixed” buckets and
      “no skill invoked” draw on small samples in many conditions; their high-variance pass
      rates should be read alongside the cell counts in Table 10.
-
 
 B.4        Invocation event distributions
 We call πm (Definition 8) the empirical shadowing rate: the fraction of trajectories in which
@@ -751,9 +683,6 @@ S = S ⋆ row is omitted because πm = 0 by construction.
                      52           .02 [.01, .05]       .06 [.03, .09]        .04 [.02, .06]
                      102          .06 [.04, .08]       .09 [.07, .12]        .07 [.06, .09]
                      202          .05 [.03, .08]       .14 [.10, .19]        .09 [.07, .12]
-
-
-
 
                                                        16
 Table 10: Trajectory-share distribution across the four invocation patterns (refinement of
@@ -779,8 +708,6 @@ Definition 8’s n/m/o partition), by library size.
                   102         64.4%           1.4%              5.9%        28.3%         988
                   202         52.6%           1.6%              7.3%        38.5%         494
 
-
-
     Table 10 reports the per-bucket trajectory shares. The two models exhibit qualitatively
 different transitions as the library grows. On Haiku, “oracle only” (event o) collapses and the
 displaced mass goes almost entirely into “no skill invoked” (event n); the two mixed buckets
@@ -791,9 +718,5 @@ of event m. Sonnet’s failure mode is wrong selection: the agent keeps invoking
 increasingly the wrong ones. This per-model contrast underlies the decomposition pattern in
 Table 1.
 
-
-
-
                                               17
 18
-

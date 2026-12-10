@@ -9,13 +9,11 @@ Topic: multi_agent_systems
 GraphFlow: An Architecture for Formally Verifiable Visual
   Workflows Enabling Reliable Agentic AI Automation
 
-
         Drewry H. Morris V          Luis Valles, MBA            Reza Hosseini Ghomi, MD, MSE
 
                                               MedFlow, Inc.
 
                                              January 16, 2026
-
 
                                                 Abstract
 
@@ -39,8 +37,6 @@ GraphFlow: An Architecture for Formally Verifiable Visual
          localized to external integrations). The formal semantics and proof-checked admission
          described here are specified and under active development. Evaluation of the verified core
          is reserved for a follow-up paper.
-
-
 
 1. Introduction
 Agentic AI workflows suffer from high error rates in multi-step processes, where errors compound
@@ -1002,9 +998,6 @@ metric "Cognitive Screening Completed":
 Appendix C: Visual Workflow Example
 This appendix provides a visual representation of the Cognitive Testing Care Pathway deployed in the 2025 pilot (see “Empirical Evaluation”).
 
-
-
-
                       Figure 1: Cognitive Testing Care Pathway with swimlanes for Patient, Staff, Provider, MedFlow, and EHR.
 Appendix D: Formal Semantics and Theorem Statements
 This appendix defines the formal semantics needed to state and interpret GraphFlow’s correctness guarantees. All claims in this paper are relative to these
@@ -1094,4 +1087,3 @@ Then, for all workflow states 𝜎:
     • All nondeterministic outcomes influencing control flow are recorded in the event log ℓ.
     • Replay reads outcomes from ℓ instead of consulting external sources.
 Then replay is deterministic for a fixed initial state 𝜎0 and event log ℓ.
-

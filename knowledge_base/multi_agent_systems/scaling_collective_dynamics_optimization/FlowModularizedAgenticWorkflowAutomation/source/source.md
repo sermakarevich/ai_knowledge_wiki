@@ -15,9 +15,6 @@ Topic: multi_agent_systems
                                          3
                                              Mohamed bin Zayed University of Artificial Intelligence; 4 Carnegie Mellon University
 
-
-
-
 arXiv:2501.07834v2 [cs.AI] 23 Feb 2025
                                                                                                 Abstract
                                                         Multi-agent frameworks powered by large language models (LLMs) have demonstrated
@@ -35,12 +32,8 @@ arXiv:2501.07834v2 [cs.AI] 23 Feb 2025
                                                    efficiency of multi-agent frameworks through dynamic workflow refinement and modulariza-
                                                    tion. The code is available at: https://github.com/tmllab/2025_ICLR_FLOW.
 
-
-
-
                                              †
                                                  Correspondence to Tongliang Liu (tongliang.liu@sydney.edu.au).
-
 
                                                                                                     1
 1   Introduction
@@ -88,7 +81,6 @@ the workflow.
      In this paper, we enhance existing multi-agent frameworks by achieving modularity and en-
 abling dynamic workflow updates. Our framework allows agents to execute their subtasks in
 
-
                                                 2
 Figure 1: Comparative evaluations among four frameworks—AutoGen, CAMEL, MetaGPT, and
 Flow (ours)—across two tasks, present notable differences in performance. For the left task, Au-
@@ -96,7 +88,6 @@ toGen, CAMEL, and MetaGPT only managed to produce basic designs lacking in compl
 while Flow excelled by creating a fully developed and well-structured website. For the right task,
 Flow demonstrated superior capability by successfully generating a working game with a clear
 and intuitive interface, while the other frameworks struggled to deliver fully functional code.
-
 
 parallel while facilitating efficient workflow updates. This is accomplished by formulating the
 entire workflow as an Activity-on-Vertex (AOV) graph, which is a directed acyclic graph (DAG)
@@ -116,7 +107,6 @@ workflow refinement process enhances adaptability to new challenges and evolving
 throughout task execution, ensuring dynamic workflow updates without compromising overall
 performance.
 
-
                                                 3
     Our key contributions are as follows: 1) We introduce and encourage modularity in multi-
 agent workflows, emphasizing the design of workflows with high parallelism and low dependency
@@ -128,7 +118,6 @@ mation, allowing agents to efficiently adapt to unexpected challenges while main
 coherence and consistency. 3)Through comprehensive experiments, we demonstrate significant
 improvements in both the adaptability and efficiency of our multi-agent framework compared to
 existing approaches.
-
 
 2    Related Work
 LLM-based Task Decision-Making Recent developments in LLM-based task decision making
@@ -153,7 +142,6 @@ while leaving completed tasks unchanged; AFlow [29] introduces a dynamic workflo
 framework based on Monte Carlo Tree Search, enabling adaptive adjustments through iterative
 code modification. This highlights the need for dynamic workflow updates.
 
-
 3    Method
 Our proposed Flow enhances multi-agent frameworks powered by LLM by introducing modularity
 and dynamic workflow updating. As depicted in Fig. 2, given the task requirement, Flow first
@@ -161,8 +149,6 @@ formulates the initial workflow for execution plan generation and agent allocati
 execution, the workflow is continuously refined and dynamically updated until the task is
 completed. To maximize system simplicity and flexibility, we design a dictionary-based structure
 for implementation. In the following, we detail how to achieve these features.
-
-
 
                                                  4
 Formulating a Workflow as an AOV Graph Activity on Vertex (AOV) graph is a type of
@@ -253,9 +239,6 @@ to ensure that subtasks can be executed in parallel while maintaining a modular 
        " }, "Task_B": { "status": "not started", "data": null, "
        num_parents_not_completed": 1, "child": ["Task_D"], "agent": "Agent_2" }, ... }
 
-
-
-
 Generate an Initial AOV Graph Given a task requirement prompt P, we prompt an LLM f
 to generate a set of candidate AOV graphs {G1 , G2 , . . . , GK } based on P and a designed prompt
 for initialization Pinit , i.e. {G1 , G2 , . . . , GK } = f (Pinit , P). Each candidate AOV graph Gk =
@@ -272,7 +255,6 @@ lelism and independence are not explicitly encouraged during the initial workflo
 lel of subtasks. Outputs are evaluated. If errors are detected, the workflow is dynamically updated
 by modifying the task graph. This iterative process continues until successful task completion.
 
-
 applied workflow is very likely to be overly complex, which results in inefficient subtask imple-
 mentation; 2) verifying correctness is inherently challenging as no additional data is available as
 supervised information at an early stage. As compensation, we refine the workflow by parallelism
@@ -288,7 +270,6 @@ that all subtasks are completed in the shortest possible time, adhering to their
 agent is responsible for handling. However, if two subtasks vp and vq require the same agent aj at
 the same step si , we create a clone of the agent, denoted a′j , to run both subtasks simultaneously
 
-
                                                    7
 without increasing the wait time.
 
@@ -299,9 +280,6 @@ the same step si , we create a clone of the agent, denoted a′j , to run both s
        adding, removing, or modifying subtasks as necessary. Ensure that the updated
        workflow maintains modularity and maximizes parallel execution.
    Output Format: { "Task_A": { "status": "not started", "data": null, ... }
-
-
-
 
 Workflow Refinement and Dynamic Updating We leverage LLM as a global inspector to
 continuously monitor task progress and dynamically modify the AOV graph based on global in-
@@ -341,7 +319,6 @@ In each G̃[v], the values of each key are as follows:
 • "child": a list of child tasks that depend on the current task’s completion;
 • "agent": the agent assigned to the task.
 
-
                                                    8
      This dictionary-based structure can be converted directly to JSON, and the organized informa-
 tion is easily readable and summarizable by LLM, granting our system inherent simplicity and flexi-
@@ -355,7 +332,6 @@ counts reported by agents. Flow also double-checks the completion of each subtas
 all the requirements of this subtask are fulfilled. This will largely prevent errors from inaccurate
 reporting by agents or unforeseen system anomalies. This rigorous verification process enhances
 the reliability and integrity of our workflow management system.
-
 
 4   EXPERIMENTS
 Baselines In all experiments, we compare Flowto the existing multi-agent frameworks i.e. (1)
@@ -386,9 +362,6 @@ venue information with an interactive map. This task assesses each framework’s
 parallel workflows and modular components, including user interface design, functionality, and
 adherence to design guidelines, showcasing how well the framework handles task decomposition
 and execution.
-
-
-
 
                                                 9
 4.1   Evaluations over Three Designed Tasks
@@ -435,7 +408,6 @@ rather than text labels, enhancing the user experience.
 4.3   Result for LaTeX Beamer Writing
 Experimental results are presented in Table 2 with the following explanations:
 
-
                                                    10
       Table 1: Comparison of different multi-agent frameworks on Gobang Game Development
 
@@ -466,8 +438,6 @@ Experimental results are presented in Table 2 with the following explanations:
        CAMEL [10]          80              80                 0         53             2.02
        Flow (Ours)         80              80                80         80             3.28
 
-
-
      AutoGen: After five trials, AutoGen successfully generated the output each time. However, one
 output failed to compile in LaTeX due to syntax errors, and in two instances, the outputs did not
 meet the required length. The remaining outputs met both the length and content requirements.
@@ -488,7 +458,6 @@ Similarly to the previous two, the detailed experiment setup is in Appendix B.3.
 the results in Table 3 as follows:
     AutoGen: In five trials, four of the AutoGen results successfully rendered into an HTML web-
 
-
                                                   11
                                [Create homepage]                                                                                  [Create homepage]
 
@@ -506,19 +475,13 @@ the results in Table 3 as follows:
 
                                [Create Contact page]                                                                              [Create Contact page]
 
-
-
                                 The initial workflow
                                                                                                                The workflow is refined based on the generated data
                                  generate at start
                                                                              Optimising Workflow                          of Define the website structure
 
-
-
                                (a) Website Design: no newly added subtask, only the workflow is updated.
                            [Develop the game logic]                                                                                [Develop the game logic]
-
-
 
                                                                                                                                                     [UI module redesign]
 
@@ -531,13 +494,9 @@ the results in Table 3 as follows:
                                [Implement naive AI]
                                                                                                                                             [Implement naive AI]
 
-
-
-
                         (b) Gobang Game Development: adding two new subtasks to replace bad ones.
 
                                        Figure 3: Workflow and dynamic update in two experiments.
-
 
 site. However, in one attempt, each section of the website contained only one or two sentences
 and lacked interactive features and essential elements like maps or tables.
@@ -555,14 +514,12 @@ introductions and necessary interactive functionalities. For example, the venue 
 travel information and local transportation options. The registration section was fully functional,
 with a complete table, input boxes, and a submit button.
 
-
 5   Workflow Update
 Update based On Generated Data Fig. 3(a) demonstrates the update process of Flow in the
 conference website creation example. Upon completion of the first subtask, the system identifies
 potential changes and redundancies, triggering a restructuring process to improve efficiency. Once
 the subtask "Define the website structure" is completed, the generated data, which includes HTML
 structures and elements, is sufficient to proceed with the CSS creation. As a result, the workflow
-
 
                                                                                                              12
 is updated to incorporate the development of CSS based on the completed "Define the website
@@ -591,7 +548,6 @@ the execution of subtasks, errors may arise due to the limitations of the LLM-ba
 derperformance in certain tasks. Therefore, the ability to dynamically update the agent workflow
 to address such issues is essential.
 
-
 6    Conclusion
 We present Flow, a novel LLM-based multi-agent framework that can dynamically adapt to un-
 foreseen challenges for general task executions. By dynamically updating the agentic workflow
@@ -602,14 +558,12 @@ capability to solve general benchmark tasks. Through objective evaluation metric
 feedback, we found that Flow improves execution efficiency, offers better error tolerance, and
 delivers overall stronger performance.
 
-
 References
  [1] Michael Ahn, Anthony Brohan, Noah Brown, Yevgen Chebotar, Omar Cortes, Byron David,
      Chelsea Finn, Chuyuan Fu, Keerthana Gopalakrishnan, Karol Hausman, Alex Herzog, Daniel
      Ho, Jasmine Hsu, Julian Ibarz, Brian Ichter, Alex Irpan, Eric Jang, Rosario Jauregui Ruano,
      Kyle Jeffrey, Sally Jesmonth, Nikhil J Joshi, Ryan Julian, Dmitry Kalashnikov, Yuheng Kuang,
      Kuang-Huei Lee, Sergey Levine, Yao Lu, Linda Luu, Carolina Parada, Peter Pastor, Jornell
-
 
                                                 13
      Quiambao, Kanishka Rao, Jarek Rettinghouse, Diego Reyes, Pierre Sermanet, Nicolas Sievers,
@@ -660,7 +614,6 @@ References
 
 [11] Zhiwei Liu, Weiran Yao, Jianguo Zhang, Le Xue, Shelby Heinecke, Rithesh Murthy, Yihao
      Feng, Zeyuan Chen, Juan Carlos Niebles, Devansh Arpit, Ran Xu, Phil Mui, Huan Wang,
-
 
                                               14
      Caiming Xiong, and Silvio Savarese. Bolaa: Benchmarking and orchestrating llm-augmented
@@ -751,16 +704,10 @@ References
      open-source framework for autonomous language agents. 2023. URL https://arxiv.
      org/abs/2309.07870.
 
-
-
-
                                                16
 [32] Mingchen Zhuge, Wenyi Wang, Louis Kirsch, Francesco Faccio, Dmitrii Khizbullin, and Jür-
      gen Schmidhuber. Language agents as optimizable graphs, 2024. URL https://arxiv.
      org/abs/2402.16823.
-
-
-
 
                                              17
 Appendix
@@ -811,9 +758,6 @@ F Limitation and Future Work                                                    
 
 G Proof of Theorem 3.1                                                                                                    35
 
-
-
-
                                                             18
     A     Human Evaluation Process
     Sometimes, LLM can correctly fulfill each requirement of a task, but the quality of completion
@@ -822,7 +766,6 @@ G Proof of Theorem 3.1                                                          
     ranked the outputs from best to worst. Points were awarded based on the rankings, with the 1st
     place receiving 4 points, the 2nd place receiving 3 points, etc. The final result was determined by
     calculating the average score. The detailed distribution is shown in Fig. 5.
-
 
     B     Experiment setups
     B.1   Experiment setup: LaTeX Beamer Writing
@@ -840,8 +783,6 @@ G Proof of Theorem 3.1                                                          
         3). It is essential that the lecture is comprehensive and self-contained,
             providing students with a clear understanding of each algorithm from both a
             conceptual and technical perspective.
-
-
 
         The task involves generating a LaTeX Beamer presentation, which is a popular LaTeX class
     used to create professional-quality slides with various templates and effects. In this experiment,
@@ -865,15 +806,11 @@ Config 5: A 30-slide presentation, including motivation, problem statement, intu
        The goal is to examine the framework’s ability to follow specific instructions while generating
     over 20 and 30 slides in different scenarios.
 
-
                                                     19
                           100
                                   14
                                                                               24
                            80              36               40
-
-
-
 
              Percentage
                            60
@@ -895,17 +832,12 @@ Figure 4: Ranking distribution for website design across different frameworks. T
 cate that our method (Flow) outperforms others by achieving the highest percentage of first-place
 rankings.
 
-
-
-
                           100
                                   24
                            80
                                            50
 
                                   26                        76
-
-
 
              Percentage
                            60
@@ -954,8 +886,6 @@ B.2     Experiment setup: Gobang Game Development
         when the game concludes, specifying the winner. Additionally, the user should
        have the option to play as either black or white stones.
 
-
-
     Gobang, also called "Five in a Row", is a strategy board game where two players take turns
 placing black and white pieces on a grid. The objective is to be the first to align five consecutive
 pieces in a horizontal, vertical, or diagonal line. This experiment assesses our framework’s ability
@@ -973,8 +903,6 @@ ated Gobang game:
 
   (3) Game Rule: Ends correctly when five pieces are aligned, correct terminated will result in
       1 final score.
-
-
 
                                                   21
     Each of these metrics is scored as 0 or 1, and the final result is calculated as the average of
@@ -997,8 +925,6 @@ B.3   Experiment setup: Website Design
    2). The website should include all the provided details, including a comprehensive
        conference schedule and a section dedicated to the conference venue, featuring
        a map.
-
-
 
     We tasked the frameworks with developing a comprehensive website for the ICLR conference
 to evaluate their ability to handle complex tasks that require both flexible task coordination and
@@ -1027,7 +953,6 @@ mini and GPT-3.5-Turbo on three tasks we designed. In this experiment, each task
 times on different models, and the average of the results was calculated as the final outcome. We
 recorded three metrics: average init task, average changed task, and average changed ratio.
 
-
                                                 22
 Init task refers to the number of subtasks that need to be executed within the workflow after
 selecting the optimal workflow but before the execution begins.
@@ -1046,9 +971,6 @@ viding a more intuitive reflection of the proportion of subtasks that were updat
                       Website Design               7.2                    3.4                     47%
                    LaTeX Beamer Writing            9.2                    4.8                     53%
 
-
-
-
 B.5    How Different LLM Affect Performance
 In this experiment, we used the GPT-3.5-Turbo model to conduct experiments on three tasks in
 different frameworks. Each task was executed five times. We evaluated the results using the same
@@ -1065,7 +987,6 @@ GPT-3.5-Turbo
       CAMEL [10]                  80                80                  40                  67
       Flow (Ours)                100               100                  60                  87
 
-
 Table 7: Comparison of LLM-based multi-agent frameworks on Website Design with GPT-3.5-
 Turbo
 
@@ -1076,7 +997,6 @@ Turbo
       MetaGPT [8]              80                     60                     60              67
       CAMEL [10]               40                     40                     20              33
       Flow (Ours)             100                    100                     40              80
-
 
                                                      23
 Table 8: Comparison of LLM-based multi-agent frameworks on LaTeX Beamer Writing with GPT-
@@ -1121,9 +1041,6 @@ the introduction of updates incurs additional computational overhead, resulting 
 crease in execution time, highlighting the trade-off between adaptability and efficiency. Nonethe-
 less, Flow maintains faster execution times compared to several other frameworks.
 
-
-
-
                                                   24
 C     Custom Metrics for Parallelism and Dependency
 C.1   Parallelism Metrics
@@ -1160,28 +1077,20 @@ vides an intuitive reflection of critical dependency points within the workflow.
 how dependencies are distributed among tasks, it helps us understand and mitigate potential bot-
 tlenecks, enhancing both robustness and the LLM’s ability to process workflow updates efficiently.
 
-
 D     Examples of Flow’s Workflow
 In this section, we present examples of actual workflows generated by Flow.
     Fig.6 showing Flow’s workflow in generating LaTeX Beamer, Flow concurrently generates
 the four required components for each algorithm: motivation, problem, intuitive solution, and
 mathematical equations.
 
-
-
-
                                                  25
                                 [Gather motivational content]
-
 
                                     [Describe the problem]
        [Outline structure]                                                  [Compile content to LaTex]                [Review and proofread]
                                  [Provide intuitive solutions]
 
-
                        [Develop detailed mathematical equations]
-
-
 
                              Figure 6: Workflow of LaTeX Beamer Writing in Flow
 
@@ -1192,15 +1101,9 @@ defined first before the corresponding code can be deployed.
 
                              [Define interface]     [Build UI]
 
-
-
                                  [Define rules]     [Develop code for logic]       [Combine UI & logic & AI]         [Test]
 
-
-
                              [Develop naive AI]
-
-
 
                                Figure 7: Workflow of Gobang Game Development
 
@@ -1226,30 +1129,15 @@ approach improves both efficiency and fault tolerance.
 
                                                                  [Create Contact page]
 
-
-
-
                                           Figure 8: Workflow of Website Design
-
-
-
 
                                                                          26
 D.1   Example Workflow
 
-
-
-
                  Figure 9: A workflow of Website Design in VSCode
-
-
-
 
                                        27
 Figure 10: Different multi-agent frameworks’ LaTeX Beamer
-
-
-
 
                            28
  D.2   Pseudocode for updating AOV
@@ -1269,9 +1157,6 @@ approach improves both efficiency and fault tolerance.
 7        end
 8    end
 9    return G̃optimal
-
-
-
 
                                            29
    Algorithm 2 Flow
@@ -1313,9 +1198,6 @@ approach improves both efficiency and fault tolerance.
 30        end
 31    end
 32 end
-
-
-
 
                                                  30
 D.3     Prompt for Workflow Update
@@ -1362,9 +1244,6 @@ approach improves both efficiency and fault tolerance.
              ‘"data"‘ fields to optimize token usage. This JSON should only include
              the structural changes (task parameters and connections).
 
-
-
-
 D.4     Workflow Update Strategies
 We implemented two different workflow update strategies:
 
@@ -1376,7 +1255,6 @@ We implemented two different workflow update strategies:
            – Trade-off: This workflow update strategy runs concurrently with task execution, opti-
              mizing running time. However, it can result in unnecessary API calls, as some subtasks
              still in progress may become redundant or misaligned with the updated workflow.
-
 
                                                   31
       • Update After Task Completion
@@ -1391,7 +1269,6 @@ We implemented two different workflow update strategies:
 
 In our paper, all the experiments are obtained by using the second strategy to avoid the waste of
 API usage.
-
 
 E      Framework of the Multi-Agent framework
 
@@ -1516,9 +1393,6 @@ E.3   Workflow Execution Process
 
         • The process continues until all subtasks are completed and the final goal is achieved.
 
-
-
-
                                               34
 F    Limitation and Future Work
 Although we have generated multiple candidate workflows and selected the one with the high-
@@ -1531,7 +1405,6 @@ workflows. The workflow updater requires global information to function effectiv
 become problematic as the context length increases. This limitation could be addressed by employ-
 ing a rig or a hierarchical approach to more precisely identify errors or areas lacking efficiency,
 thereby facilitating more targeted updates and improvements within the workflow.
-
 
 G    Proof of Theorem 3.1
 Proof. We will compare the expected number of successfully completed subtasks in both work-
@@ -1563,9 +1436,6 @@ same success probability in both workflows:
    Comparison for Subtasks v ∗ : Subtasks v ∗ has an additional dependency d in Workflow B.
 Therefore:
                                 DB (v ∗ ) = DA (v ∗ ) ∪ {d}.
-
-
-
 
                                                 35
     Using equations (1) and (2), we have:
@@ -1617,8 +1487,4 @@ fully completed subtasks in each workflow is:
 greater than in Workflow B:
                                        E[SA ] > E[SB ].
 
-
-
-
                                                          36
-

@@ -613,12 +613,10 @@ TRIAGE_QUESTIONS = {
     ),
 }
 
-
 def normalized(answers, question_id: str) -> float:
     """Put a score on 0 to 1 by dividing by its top level number."""
     top_level = len(TRIAGE_QUESTIONS[question_id].criteria) - 1
     return answers[question_id].score / top_level
-
 
 def priority(ticket: str) -> float:
     with TypeSafeClient() as client:

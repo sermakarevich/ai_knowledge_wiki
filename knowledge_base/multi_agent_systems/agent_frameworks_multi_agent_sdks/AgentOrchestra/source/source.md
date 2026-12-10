@@ -16,13 +16,9 @@ Topic: multi_agent_systems
                                                                    Skywork AI 2 Nanyang Technological University
                                                                    zhangwent963@gmail.com, bo.an@ntu.edu.sg
 
-
                                                                  Abstract                                     Dimension                  TEA (Ours)          A2A          MCP
 
                                              Recent advances in LLM-based agent systems                       Core Entities            Tool, Env, Agent   Agent, Tool   Model, Tool
-
-
-
 
 arXiv:2506.12508v6 [cs.AI] 28 May 2026
                                              have shown promise on complex, long-horizon                      Lifecycle & Versioning         ✓                ×             ×
@@ -276,8 +272,6 @@ tal categories of protocol transformations:                 strategic analysis. 
                                                                                                                                                     for complex tasks simultaneously
                                                               update Update the plan      mark        Mark step as completed                           Track execution states                            Researcher                                                             Browser
 
-
-
                          User Objectives
                                                     Planning
 
@@ -290,12 +284,10 @@ tal categories of protocol transformations:                 strategic analysis. 
                                                                                                              &
                                                           Objective Shifts (Update Plans)                                Unexpected Errors                                                                                                  Answer
 
-
                 Deep Researcher Agent                                                   Browser Use Agent                                             Deep Analyzer Agent                        Tool Generator Agent                                             Reporter Agent
 
                  Optimize                  Search        Refine                        Decide           Browser              Record                       Organize     Reason and                  Tool      Tool           Tool                                  Add                 Export
                  Queries                    Tools        Insight                       Actions          Actions              Results                   Diverse Formats Summarize                 Retrieval Creation        Reuse                                Content               Report
-
 
                                                                                                                                                Agent Context Protocol (ACP)
                                              Tool Context Protocol (TCP)                                                                                                                                                           Environment Context Protocol (ECP)
@@ -332,8 +324,6 @@ tal categories of protocol transformations:                 strategic analysis. 
                                     Model                                 Memory                              Prompt                                Dynamic                       Version                                                                             TextGrad/Self-
                                                                                                                                                                                                          Tracer
                                    Manager                                Manager                             Manager                               Manager                       Manager                                                                               Reflection
-
-
 
                       Figure 2: Architecture of AGENT O RCHESTRA implemented based on TEA protocol.
 
@@ -459,8 +449,6 @@ Score
                                                                                                                                                                                                                   57.1
                                                                                                                                                                                                                                             55.1
                                                                                                                                                                                                                                                                                                                                                         59.3
-
-
 
         50                                                                                                                                                                                                                                         49.0
                                                                                                                                                                                                                                                           47.5 46.9
@@ -722,7 +710,6 @@ and Security Risks associated with granting au-               Agent2Agent Protoc
 tonomous agents access to personal data or sensi-             //developers.googleblog.com/en/
 tive system resources. If not properly sandboxed or           a2a-a-new-era-of-agent-interoperability/.
 
-
                                                         9
 Sirui Hong, Xiawu Zheng, Jonathan Chen, Yuheng               Jiahao Qiu, Xuan Qi, Tongcheng Zhang, Xinzhe Juan, Ji-
    Cheng, Jinlin Wang, Ceyao Zhang, Zili Wang, Steven           acheng Guo, Yifu Lu, Yimin Wang, Zixin Yao, Qihan
@@ -793,7 +780,6 @@ Yujia Qin, Yining Ye, Junjie Fang, Haoming Wang,             Mert Yuksekgonul, F
   TARS: Pioneering Automated GUI Interaction with             backpropagating language model feedback. Nature,
   Native Agents. arXiv preprint arXiv:2501.12326.             639(8055):609–616.
 
-
                                                         10
 Hongwei Zhang, Ji Lu, Shiqing Jiang, Chenxiang Zhu,
   Li Xie, Chen Zhong, Haoran Chen, Yurui Zhu, Yong-
@@ -805,9 +791,6 @@ Yujia Qin, Yining Ye, Junjie Fang, Haoming Wang,             Mert Yuksekgonul, F
 Zoom AI. 2025.     HLE Leaderboard.             https:
   //huggingface.co/spaces/zoom-ai/
   hle-leaderboard.
-
-
-
 
                                                            11
 Appendices                                                       Nested and expandable properties. Environ-
@@ -1392,7 +1375,6 @@ Within this framework, tools lack internal state se-          a primary unit of 
 
 Table 6: Protocol-level comparison: TEA Protocol vs. A2A vs. MCP across fundamental dimensions. ✓ Supported;
 ▲ Partial; × Not supported. Highlighted rows indicate key distinguishing features.
-
 
    Multi-Agent: Multi-agent support refers to               This allows developers to understand how agents
 mechanisms for coordinating multiple agents in              reason, act, and evolve throughout task completion,
@@ -2119,7 +2101,6 @@ unique strengths with specific requirements.                                    
                                                                                                                                                    for complex tasks simultaneously
    Memory. Memory serves as a fundamental com-                                 update Update the plan   complete Mark step as completed               Track execution states
 
-
 ponent of the agent, persistently recording the com-                 Pipeline
                                                                                                                                                                       sub-agent A
 plete history of agent execution. Within the TEA              Task       Interprete                      Decompose                        Assign                      sub-agent B
@@ -2128,7 +2109,6 @@ plete history of agent execution. Within the TEA              Task       Interpr
 Protocol framework, memory is managed through
                                                                                                                       &
 the Infrastructure Layer as a workflow agent that                          Objective Shifts (Update Plans)                     Unexpected Errors
-
 
 operates based on sessions, automatically recording
 agent execution paths across multiple tasks. This                              Figure 4: Planning Agent Workflow.
@@ -2176,7 +2156,6 @@ manages the task execution, incorporating continu-
 ous feedback mechanisms that enable dynamic plan              Task        Analyze                    Search                  Insight                        Summarize
                                                                           generate fitting           query-based web         extract insights               summarize the
 adjustments and inter-agent coordination through-                         query                      search                  about task                     insights
-
 
 out the process. The implementation incorporates                                                                  &
                                                                                 Next Round (Update Query)                Check Results
@@ -2241,7 +2220,6 @@ from the final report content.                                                  
 searcher agent incorporates a sophisticated iterative                              audio   Transcribe Audio   zip     Read the contents of zip                Obtain and summarize the final
                                                                                                                                                            analysis results
 
-
 mechanism for comprehensive research. After each                           Pipeline
 
                                                               Task&Files
@@ -2251,7 +2229,6 @@ round’s evaluation, the system checks whether the                             
 gathered information provides a complete answer.
                                                                                                                               &
 When additional research is required, the agent en-                         Next Round (Task & Summaries)                                  Check Results
-
 
 ters the next round, where it updates and refines
 search queries based on previous findings and iden-                        Figure 6: Deep Analyzer Agent Workflow.
@@ -2346,7 +2323,6 @@ until a complete answer is found or predefined anal-                   Pipeline
 ysis limits (maximum rounds) are reached. Upon                  Task      Prepare                        Generate                     Execute            Evaluate                 Record
                                                                           prepare browser                generate next               execute the         check the                record execution
 completion, the Reporter Agent generates a final                          environment                    actions list                actions list        answer                   state
-
 
 structured report with all citations properly num-                               Next Step (Update Next Goal)
                                                                                                                                 &
@@ -2474,12 +2450,10 @@ code follows the Tool base class pattern and in-                                
                                                                                                                                                          add   Add content   cite   Add citations
 cludes proper error handling and logging. The                                                                                                            ref   Extract ref   export Generate report                     If check completed, generate report
 
-
 fourth stage is tool evaluation, where the agent val-                                                                                          Pipeline
 idates newly created tools by loading the tool class,                                                                                   Task       Add                       Extract                       cite                          Export
                                                                                                                                                    add research              extract                       cite the                      generate
 checking for required attributes (name, description,                                                                                               contexts                  references                    references                    report
-
 
 __call__ method), and verifying structural cor-                                                                                                  Next Round (Task & Summaries)
                                                                                                                                                                                            &
@@ -2695,8 +2669,6 @@ ities. On GAIA, the Tool Generator allows the                          Task ID: 
                                                              Question: If Eliud Kipchoge could maintain his record-making marathon pace indefinitely, how many
                                                              thousand hours would it take him to run the distance between the Earth and the Moon its closest                            Browser Use Agent                                                 Browser Use Agent                                                      Deep Analyzer Agent
 
-
-
 system to synthesize new tools when the existing             approach? Please use the minimum perigee value on the Wikipedia page for the Moon when carrying
                                                              out your calculation. Round your result to the nearest 1000 hours and do not use any comma
                                                              separators if necessary.
@@ -2718,9 +2690,6 @@ system to synthesize new tools when the existing             approach? Please us
                                                                                                                                                                                                                                                                                                            Please verify and perform the detailed calculations step by step.              Final Answer
                                                                                                                                                                                                                                                                                                            Result
 
-
-
-
 toolkit is inadequate. This ability is particularly
                                                                                                      Planning Agent                                                                                                                                                                                        To determine how many thousand hours it would take Eliud Kipchoge to run
                                                                                                                                                                                                                                                                                                            the distance between the Earth and the Moon at its closest approach, we
@@ -2739,9 +2708,6 @@ toolkit is inadequate. This ability is particularly
                                                                                                                                                                                                                                                                                                            Rounding 16844.4858859 hours to the nearest 1000 hours gives 17000
                                                              0. | ] Use browser_use_agent to find Eliud Kipchoge's marathon world record time and pace from
 
-
-
-
 important for long-tail tasks whose requirements
                                                                                                                                                                                                                                                                                                            hours.
                                                              relevant web pages
@@ -2753,9 +2719,6 @@ important for long-tail tasks whose requirements
                                                              distance at his record pace
                                                              3. | ] Verify calculations and convert result to thousands of hours, rounded to nearest 1000
                                                              4. | ] Provide final answer without comma separators
-
-
-
 
 cannot be fully anticipated in advance.
    3) A unified versioned framework enables                  Figure 10: Execution trajectory of AGENT O RCHES -
@@ -2789,7 +2752,6 @@ ployed to extract and analyze the code embedded                                 
 in the image. The python_interpreter tool subse-                                                                                                                                                                                                                                                                                                                                                                                               Task ID: 1f975693-876d-457b-a649-393859e79bf3. Level 1
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Deep Analyzer Agent                                                                             Planning Agent
 
-
 quently executes the extracted code to obtain a
                                                                                                                                                                                                                                                                                                                                                                                                                                    Question: Hi, I was out sick from my classes on Friday, so I'm trying to figure out what I need to study
                                                                                                                                                                                                                                                                                                                                                                                                                                    for my Calculus mid-term next week. My friend from class sent me an audio recording of Professor                                                                                                                      Plan: Extract Page Numbers from Calculus Professor Audio Recording (ID:
@@ -2810,8 +2772,6 @@ quently executes the extracted code to obtain a
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     completed
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Plan:  Extract(40.0%)
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      Page Numbers from Calculus Professor Audio Recording (ID:
-
-
 
 target URL. The browser_use_agent retrieves the
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               over:                                                                                      876d-457b-a649-393859e79bf3.mp3'
@@ -2853,8 +2813,6 @@ target URL. The browser_use_agent retrieves the
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               attached audio file '1f975693-   197,245
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     876d-457b-a649-393859e79bf3.mp3' to extract page numbers mentioned by
 
-
-
 referenced C++ source code and analyzes its algo-                                                                                                                                                                                                                                                                                                                                                                                  Progress: 0/5 steps completed (0.0%)                                                                                                                                                                                                      1. [✓] Parse and identify    all page
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Professor        numbers for the
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Willowbrook    mentioned     in the audio
@@ -2879,16 +2837,10 @@ referenced C++ source code and analyzes its algo-                               
                                                                                                                                                                                                                                                                                                                                                                                                                                    term                                                                                                                                                                                                                                                            Notes: Page numbers are already in ascending order: 132, 133, 134, 197, 245
                                                                                                                                                                                                                                                                                                                                                                                                                                    1. [ ] Parse and identify all page numbers mentioned in the audio recording                                                                                                                                                                                    3. |✓] Format the results as a comma-delimited list
 
-
-
-
 rithmic structure. Notably, even in the absence of a
                                                                                                                                                                                                                                                                                                                                                                                                                                    2. [ ] Sort the page numbers in ascending order                                                                                                                                                                                                                 Notes: Formatted as comma-delimited list: 132,133,134,197,245
                                                                                                                                                                                                                                                                                                                                                                                                                                    3. [ ] Format the results as a comma-delimited list                                                                                                                                                                                                            4. |✓] Provide the final answer with the page numbers in the required format
                                                                                                                                                                                                                                                                                                                                                                                                                                    4. [ ] Provide the ﬁnal answer with the page numbers in the required format                                                                                                                                                                                     Notes: Final answer provided with page numbers in ascending order
-
-
-
 
 C++ runtime environment, AGENT O RCHESTRA                                                                                                                                                                                                                                                                                                                                                                                          Figure 12: Execution trajectory of AGENT O RCHES -
 is able to infer that the retrieved code implements                                                                                                                                                                                                                                                                                                                                                                                TRA for Example 3.
@@ -2917,9 +2869,6 @@ arr = ['_alg', 'ghi', 'C++', 'jkl', 'tps', '/Q', 'pqr', 'stu', ':', '//', 'rose'
                                                                                                                                                                                                                                                                                                                                                                                                                                    content analysis, and precise character counting.
 'e.', 'or', 'g/', 'wiki', '/', 'ing', 'sort', 'abc' , 'or', 'it', 'hms', 'mno' , 'uic', 'ksort', '#', 'ht' \]                        code Task: Execute the extracted Python script against the provided array of                             for the Quicksort algorithm. I need to extract the complete C++ code that
 
-
-
-
                                                                                                                                                                                                                                                                                                                                                                                                                                    The agent is prompted to identify a specific on-
 Attached File: b7f857e4-d8aa-4387-af2a-0e844df5b9d8.jpg                                                                              Resultstrings to get a URL                                                                               can be compiled and executed to sort an array.
                                                                                                                                                                                                                                                                                                                                 Result
@@ -2947,9 +2896,6 @@ Attached File: b7f857e4-d8aa-4387-af2a-0e844df5b9d8.jpg                         
                                                                                                                                                                                                                                                                                                                                                                                                                    47
                                                                                                                                      3. `arr = ['_alg', 'ghi', 'C++', 'jkl', 'tps', '/Q', 'pqr', 'stu', ':', '//', 'rose', 'vwx', 'yz1',                                                                                        * 2nd integer (index 1): 8
 
-
-
-
                                                                                                                                                                                                                                                                                                                                                                                                                                    screen phrase from a YouTube video at a given
 Plan: Execute Python Script to Generate C++ Code and Solve Array Problem (ID: python_cpp_task_plan)                                  '234', 'tta',
                                                                                                                                            Now,'567',
@@ -2973,9 +2919,6 @@ Steps:                                                                          
                                                                                                                                                                                                                                               The task is to compile and run *this* C++ code (or rather, the sorting logic it
 source code                                                                                                                                                                                                                                                                                                                     Sum = 47.
 
-
-
-
                                                                                                                                                                                                                                                                                                                                                                                                                                    timestamp, then compute the number of occur-
                                                                                                                                                                                                                                               represents) against the array `|35, 12, 8, 99, 21, 5]`. We don't need to
 2. [ ] Use browser_use_agent to access the URL generated by the Python script and retrieve the C++
@@ -2987,9 +2930,6 @@ get the sorted list
                                                                                                                                                                                                                                               The C++ code on Rosetta Code for Quicksort will sort the input array in
 4. [ ] Calculate the sum of the third and ﬁfth integers in the sorted list and provide the ﬁnal answer
                                                                                                                                                                                                                                               ascending order.
-
-
-
 
                                                                                                                                                                                                                                                                                                                                                                                                                                    rences of a particular letter within that phrase. The
 Figure 11: Execution trajectory of AGENT O RCHES -
@@ -3035,7 +2975,6 @@ cialized sub-agents. The deep_analyzer_agent is
 initially invoked to transcribe and extract all page
                                                                                                                                                                                                                                                                                                                                                                                                                                              Task ID: 1f975693-876d-457b-a649-393859e79bf3. Level 1                                                                  Browser Use Agent                                                             Browser Use Agent                                                                          Deep Analyzer Agent
 
-
 numbers mentioned in the audio recording. The                                                                                                                                                                                                                                                                                                                                                                                      Question: The YouTube channel Game Grumps began a Let’s Play of the game Sonic the Hedgehog
                                                                                                                                                                                                                                                                                                                                                                                                                                    (2006) in the year 2012. Thirty seconds into the first episode, a phrase is shown on the screen in white
                                                                                                                                                                                                                                                                                                                                                                                                                                    letters on a red background. How many times does the letter "E" appear in this phrase?
@@ -3058,9 +2997,6 @@ numbers mentioned in the audio recording. The                                   
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     The phrase is: 'EPISODE SELECT'
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Length of phrase: 14
 
-
-
-
 planning agent then evaluates whether this output
                                                                                                                                                                                                                                                                                                                                                                                                                                                                             Planning Agent
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Total count of letter 'E': 4
@@ -3072,7 +3008,6 @@ planning agent then evaluates whether this output
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Position 4: 'S'                                                             132,133,134,
                                                                                                                                                                                                                                                                                                                                                                                                                                    Steps:                                                                                                                                                                                                                                                                           Position 5: 'O'
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 197,245
-
 
 fully satisfies the task objectives. If so, the work-
                                                                                                                                                                                                                                                                                                                                                                                                                                    0. [ ] Use browser_use_agent to search for and locate the Game Grumps Sonic the Hedgehog (2006) Let's                                                                                                                                                                            Position 6: 'D'
@@ -3087,9 +3022,6 @@ fully satisfies the task objectives. If so, the work-
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            PART 1 - Game Grumps), the phrase in white letters on a red background
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               🖱 Clicked button with index 55: Sonic '06: Oh No - PART 1 - Game                                                                                                      Position 14: 'T'
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            visible on the screen is: 'EPISODE SELECT'. This appears at the top left
-
-
-
 
 flow is terminated early, with each step’s outcome
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Grumps                                                                       above a game menu with Sonic shown.
@@ -3106,9 +3038,6 @@ flow is terminated early, with each step’s outcome
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Upload year: 2012                                                                                                                                                     Position 4 in 'SELECT': 'E' <- E
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               URL: https://www.youtube.com/watch?v=t7AtQHXCW5s
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Total E's across all words: 4
-
-
-
 
 recorded accordingly, thereby avoiding unneces-
 sary sub-agent invocations. Crucially, the planning                                                                                                                                                                                                                                                                                                                                                                                Figure 13: Execution trajectory of AGENT O RCHES -
@@ -3160,13 +3089,10 @@ Steps:
                                                                                                                                                                                           4. Looking at the list of text elements under CATEGORIES in the XML, the
                                                                                                                                                                                                                                                                           Final Answer
 
-
                                                                                                                                                                                                                                                                         Soups and Stews
                                                                                                                                                                                                                                                                                                environments, further expanding the framework’s
                                                                                                             * pop = soda
 0. | ] Use deep_analyzer_agent to extract and analyze the attached ZIP file (9b54f9d9-35ee-4a14-b62f-                                                                                     only category that can logically accommodate “turtle soup” is
-
-
 
                                                                                                                                                                                                                                                                                                applicability across diverse interactive domains.
                                                                                                             * foie gras = fatty goose liver
@@ -3187,9 +3113,6 @@ unique food item and provide the final answer                                   
                                                                                                             * sandwich
                                                                                                             * hoagie
 
-
-
-
                                                                                                                                                                                                                                                                                                G.1      Code Generation
                                                                                                             * peas
                                                                                                             * nectar
@@ -3198,9 +3121,6 @@ unique food item and provide the final answer                                   
                                                                                                             * pumpkin
                                                                                                             * agave
                                                                                                         …
-
-
-
 
                                                                                                                                                                                                                                                                                                                                                                                 
                                                                                                                                                                                                                                                                                                                                                    Verify File Content
@@ -3217,12 +3137,10 @@ Figure 14: Execution trajectory of AGENT O RCHES -                              
 TRA for Example 5.                                                                                                                                                                                                                                                                                           for num in range(2, n):
                                                                                                                                                                                                                                                                                                                  for i in range(2, int(        def get_primes(n=100):                 from prime import get_primes
 
-
                                                                                                                                                                                                                                                                                                                                                                                                                      
                                                                                                                                                                                                                                                                                                                                                    primes = []                        primes = get_primes(100)
                                                                                                                                                                                                                                                                                                                        num ** 0.5) + 1):                                              primes
                                                                                                                                                                                                                                                                                                                      if num % i == 0:              for num in range(2, n):
-
 
                                                                                                                                                                                                                                                                                                                                                                                                                      
                                                                                                                                                                                                                                                                                                                          break                         for i in range(2, int(
@@ -3230,7 +3148,6 @@ TRA for Example 5.                                                              
                                                                                                                                                                                                                                                                                                                      primes.append(num                     if num % i == 0:
                                                                                                                                                                                                                                                                                                                            )                                   break                  Error: Import from prime is
                                                                                                                                                                                                                                                                                                              return primes                             else:                               not allowed.
-
 
                                                                                                                                                                                                                                                                                                                                                                                                                      
                                                                                                                                                                                                                                                                                                                                                            primes.append(num          Authorized imports are: [’
@@ -3246,13 +3163,11 @@ TRA for Example 5.                                                              
 
    Example 5 (Spreadsheet & ZIP Archive): This                                                                                                                                                                                                                                                                                                     print(get_primes(100))
 
-
                                                                                                                                                                                                                                                                                                                                                                                                                           
                                                                                                                                                                                                                                                                                                                                                                                                                                Execute Directly
                                                                                                                                                                                                                                                                                                                                                                                                                                                          
                                                                                                                                                                                                                                                                                                                                                                                                                                                         
                                                                                                                                                                                                                                                                                                                                                                                                                           python3 prime.py
-
 
 task illustrates a complex, multi-modal reasoning                                                                                                                                                                                                                                                                                                             Complete                 Verify Result
                                                                                                                                                                                                                                                                                                                                                                                      Prime list is correct
@@ -3263,18 +3178,12 @@ task illustrates a complex, multi-modal reasoning                               
                                                                                                                                                                                                                                                                                                                                                                                                                                 23, 29,
                                                                                                                                                                                                                                                                                                                                                                                                                                                          
 
-
-
 scenario requiring the agent to extract, parse, and
                                                                                                                                                                                                                                                                                                                                                                                                                            31, 37, 41, 43, 47, 53, 59,
-
 
                                                                                                                                                                                                                                                                                                                                                                                                                                                         
                                                                                                                                                                                                                                                                                                                                                                                                                                  61,
                                                                                                                                                                                                                                                                                                                                                                                                                            67, 71, 73, 79, 83, 89, 97]
-
-
-
 
 integrate information from heterogeneous data for-
 mats, including a spreadsheet and XML file, both                                                                                                                                                                                                                                               Figure 15: Case study of TEA agent for code generation.
@@ -3374,7 +3283,6 @@ doubtedly generate more sophisticated and aesthet-
 
                                                        46
 
-
                                                             Figure 16: Case study of TEA agent for multi-agent
 ically pleasing frontend projects, demonstrating the                                                                                                                                                 error recovery mechanisms when encountering un-
 framework’s potential for complex web develop-                                                                                                                                                       expected webpage behaviors, such as dynamic con-
@@ -3388,17 +3296,14 @@ ment workflows.                                                                 
                                                                          
                                                Write Game Files
 
-
                                      
                                                                                                                                                                                                      tinuous monitoring of page state changes and adap-
                                                                               create_repository(                        git_init(local_path=’sokoban
          Create Project Directory         write(’index.html’,                     name=’sokoban-mini’,                       -mini’,
 
-
                                      
                                                html_content)                      description=’Simple HTML                      remote_url=’https://
          create_dir(’sokoban-mini’)       write(’style.css’,                           Sokoban web mini-                             github.com/...’
-
 
                                                                          
                                                css_content)                            game.’,                                       )
@@ -3406,13 +3311,11 @@ ment workflows.                                                                 
                                                                                                           
                    Output:                write(’main.js’, js_content)            private=False                         git_commit(message=’Initial
 
-
                                                                                                                                                       
  Start                                                                        )                                              commit: Simple HTML                    PushSuccess?
 
                                                                          
          Successfully created
-
 
          
               directory
@@ -3421,7 +3324,6 @@ ment workflows.                                                                 
                                                     Output:
 
                                           Successfully wrote 691 bytes
-
 
                                           
                                           Successfully wrote 1634 bytes
@@ -3444,7 +3346,6 @@ ment workflows.                                                                 
                                                                               sokoban-mini                              Commit created: abe2b70d
                                                                                                                                                                             No
 
-
               Game Screenshot
                                                                                                                  
                                                                                                                      Verify Repository
@@ -3457,7 +3358,6 @@ ment workflows.                                                                 
                                                                                                                                                              git_push(local_path=’sokoban
                                                                                                                       -mini’)
                                               GitHub Repository                                                                                                   -mini’,
-
 
                                                                                          Complete
                                                                                                                  
@@ -3477,7 +3377,6 @@ ment workflows.                                                                 
                                                                                                                                                                                                         Our browser environment supports not only
                                                                                                                                                              Successfully pushed branch ’
                                                                                                                        USERNAME>/sokoban-mini
-
 
                                                                                                                  
                                                                                                                  Language: JavaScript
@@ -3603,8 +3502,6 @@ tool-calling prompt is shown as follows:                          and tool - use
          tools to accomplish goals                          - This has the highest priority . Make
     - Reasoning systematically and
 
-
-
                                                        48
      the user happy .                               TOOL_CONTEXT_RULES = """
 - If the user task is very specific ,               < tool_context_rules >
@@ -3674,9 +3571,6 @@ Environments rules will be provided                      use `todo ` tool ) :**
 # Tool context rules = reasoning                    ** For Simple Tasks ( may skip `todo `
     rules + tool use rules + tool                        tool ) :**
     rules                                           - Single - step tasks that can be
-
-
-
 
                                                49
     completed directly                            You must ALWAYS respond with a valid
@@ -3776,14 +3670,7 @@ tween agent reasoning, environmental awareness,
 and tool utilization within the TEA distributed ar-
 chitecture.
 
-
-
-
                                                            Figure 18: Case study of TEA agent for browser opera-
                                                            tion.
 
-
-
-
                                                       51
-

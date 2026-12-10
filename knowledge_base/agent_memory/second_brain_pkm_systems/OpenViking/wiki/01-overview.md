@@ -74,7 +74,6 @@ openviking-server           # start the server
 ov status
 ov add-resource https://github.com/volcengine/OpenViking
 
-
 # Replace TASK_ID with the returned task_id; repeat until status is completed
 ov task status TASK_ID
 ov ls viking://resources/

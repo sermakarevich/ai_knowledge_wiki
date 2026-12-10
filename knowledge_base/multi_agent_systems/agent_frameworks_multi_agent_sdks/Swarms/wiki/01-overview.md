@@ -54,7 +54,6 @@ An **Agent** is "the fundamental building block of a swarm—an autonomous entit
 ```python
 from swarms import Agent
 
-
 # Initialize a new agent
 agent = Agent(
     model_name="gpt-5.4", # Specify the LLM
@@ -62,7 +61,6 @@ agent = Agent(
     interactive=True,         # Enable interactive mode for real-time feedback
     temperature=None,
 )
-
 
 # Run the agent with a task
 agent.run("What are the key benefits of using a multi-agent system?") (README.md:148, README.md:154, README.md:164)
@@ -93,14 +91,12 @@ Guidance given: use `max_loops="auto"` for "Open-ended research or analysis task
 ```python
 from swarms import Agent, SequentialWorkflow
 
-
 # Agent 1: The Researcher
 researcher = Agent(
     agent_name="Researcher",
     system_prompt="Your job is to research the provided topic and provide a detailed summary.",
     model_name="gpt-5.4",
 )
-
 
 # Agent 2: The Writer
 writer = Agent(
@@ -109,10 +105,8 @@ writer = Agent(
     model_name="gpt-5.4",
 )
 
-
 # Create a sequential workflow where the researcher's output feeds into the writer's input
 workflow = SequentialWorkflow(agents=[researcher, writer])
-
 
 # Run the workflow on a task
 final_post = workflow.run("The history and future of artificial intelligence")

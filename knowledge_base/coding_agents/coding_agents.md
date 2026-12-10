@@ -12,9 +12,6 @@ Research on **LLM-powered coding agents, code generation, program analysis, soft
 - [[spec_driven_development/spec_driven_development]] — Specs as the source of truth: contract-first development, executable architecture, doc-driven loops, and multi-repo orchestration. (15 papers)
 - [[testing_debugging_and_repair/testing_debugging_and_repair]] — Finding and fixing: program repair, debugging agents, test governance, refactoring, and verification before merge. (13 papers)
 
-
-
-
 ## Research
 
 - [[../../media/2026-10-31-agent-harnesses/article|Agent harnesses: what forty products do between the prompt and the model]] — 44 coding-agent harnesses (vendor CLIs, open terminal agents, editor agents, cloud agents, SDKs, research harnesses) compared on loop, first request, edit tool, subagents, structured output, permissions, hooks and cost; four measured on one ticket, Terminal-Bench read with the model fixed, 44 product bullets and a decision guide.

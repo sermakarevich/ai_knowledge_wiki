@@ -13,16 +13,11 @@ Topic: rag_and_retrieval
                                                            Department of Computer Science and Engineering
                                                         Indian Institute of Technology Bombay, Mumbai, India
 
-
-
                                                                 Abstract                                  benchmarks such as SPIDER (Yu et al., 2018) and
                                                                                                           WikiSQL (Zhong et al., 2017), and even “datasets
                                             Existing Text-to-SQL generators require the                   in the wild,” like SEDE (Hazoom et al., 2021), are
                                             entire schema to be encoded with the user
                                                                                                           all associated with modest-sized schema. E.g., the
-
-
-
 
 arXiv:2311.01173v1 [cs.CL] 2 Nov 2023
                                             text. This is expensive or impractical for large
@@ -166,9 +161,6 @@ subset. The objective includes special terms to
                                                                 student_assesment.student_course_attendance.student_id,
                     student(id, age)
                                                                           behavior_monitoring.students.student_id
-
-
-
 
 Figure 1: Illustration of how CRUSH works. We prefix a decomposition prompt with in-context examples to the
 question x and submit to an LLM. The response has a hallucinated schema K(x) with ‘query elements’ k. The real
@@ -718,9 +710,6 @@ schema obtained from the LLM.
 Table 11: Examples of in-context training examples (for SocialDB) given to the LLM to prompt it to hallucinate a
 minimal schema of a database that can be used to answer the given question.
 
-
-
-
  #    LLM prompt: Hallucinate a minimal schema of a relational database that can be used to answer the natural language
       question. Here are some examples:
  x    What is the brand of the truck that is used to ship by Zachery Hicks?
@@ -747,4 +736,3 @@ minimal schema of a database that can be used to answer the given question.
  K    Schools(school_id, school_name, administrator_email), Test_takers(school_id, SAT_score)
 Table 12: Examples of in-context training examples (for BirdUnion) given to the LLM to prompt it to hallucinate a
 minimal schema of a database that can be used to answer the given question.
-

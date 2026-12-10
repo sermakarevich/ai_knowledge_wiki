@@ -20,19 +20,13 @@ Commit: 363e4f6d029694d9c81ae548beddd9d3c88a3637
 - [Qwen3-ASR-causal](https://github.com/QuentinFuxa/Qwen3-ASR-causal) (2026) - Causal streaming audio encoder for Qwen3-ASR: each audio block is encoded exactly once, constant compute per audio second, append-only transcripts.
 - [AlignAtt4LLM](https://github.com/QuentinFuxa/Alignatt4LLM) ([IWSLT 2026](https://arxiv.org/abs/2606.03967)) - Simultaneous translation with decoder-only LLMs: attention-gated commits, append-only output.
 
-
 > **Why not just run a simple Whisper model on every audio batch?** Whisper is designed for complete utterances, not real-time chunks. Processing small segments loses context, cuts off words mid-syllable, and produces poor transcription. WhisperLiveKit uses state-of-the-art simultaneous speech research for intelligent buffering and incremental processing.
-
-
-
 
 ### Architecture
 
 <img alt="Architecture" src="https://raw.githubusercontent.com/QuentinFuxa/WhisperLiveKit/refs/heads/main/architecture.png" />
 
 *The backend supports multiple concurrent users. Voice Activity Detection reduces overhead when no voice is detected.*
-
-
 
 ### Installation & Quick Start
 
@@ -44,35 +38,22 @@ pip install whisperlivekit
 
 ```bash
 
-
-
 # Start the server — open http://localhost:8000 and start talking
 wlk --model base --language en
-
-
-
 
 # Auto-pull model and start server
 wlk run whisper:tiny
 
-
-
 # Transcribe a file (no server needed)
 wlk transcribe meeting.wav
 
-
-
 # Generate subtitles
 wlk transcribe --format srt podcast.mp3 -o podcast.srt
-
-
 
 # Manage models
 wlk models                             # See what's installed
 wlk pull large-v3                      # Download a model
 wlk rm large-v3                        # Delete a model
-
-
 
 # Benchmark speed and accuracy
 wlk bench
@@ -84,16 +65,11 @@ WhisperLiveKit exposes compatibility-oriented subsets of popular APIs:
 
 ```bash
 
-
 # OpenAI-compatible REST API
 curl http://localhost:8000/v1/audio/transcriptions -F file=@audio.wav
 
-
-
 # Works with the OpenAI Python SDK
 client = OpenAI(base_url="http://localhost:8000/v1", api_key="unused")
-
-
 
 # Native WebSocket for real-time streaming
 ws://localhost:8000/asr
@@ -115,9 +91,6 @@ For a native SwiftUI macOS client, see [macos/WhisperLiveKitMac](macos/WhisperLi
 > - See [here](whisperlivekit/whisper/tokenizer.py) for the list of all available languages.
 > - Check the [troubleshooting guide](docs/troubleshooting.md) for step-by-step fixes collected from recent GPU setup/env issues.
 > - For HTTPS requirements, see the **Parameters** section for SSL configuration options.
-
-
-
 
 #### Optional Dependencies
 
@@ -144,16 +117,11 @@ Supported GPU profiles:
 
 ```bash
 
-
 # Profile A: Sortformer diarization
 uv sync --extra cu129 --extra diarization-sortformer
 
-
-
 # Profile B: Voxtral HF + translation
 uv sync --extra cu129 --extra voxtral-hf --extra translation
-
-
 
 # Profile C: Qwen3-ASR vLLM
 uv sync --extra qwen3-vllm
@@ -173,7 +141,6 @@ See **Parameters & Configuration** below on how to use them.
 Benchmarks use 6 minutes of public [LibriVox](https://librivox.org/) audiobook recordings per language (30s + 60s + 120s + 180s), with ground truth from [Project Gutenberg](https://www.gutenberg.org/). The figures above were measured on an NVIDIA H100 (CUDA); the qwen3 causal tower is English-only, so it only appears on the English chart. Fully reproducible with `python scripts/run_scatter_benchmark.py` (the script picks a matching combo set on Apple Silicon: mlx-whisper and voxtral-mlx instead of the CUDA-only backends). Raw results: [benchmarks/h100_scatter/](benchmarks/h100_scatter/).
 We are actively looking for benchmark results on other hardware (different NVIDIA GPUs, Apple Silicon chips, cloud instances). If you run the benchmarks on your machine, please share your results via an issue or PR!
 
-
 #### Use it to capture audio from web pages.
 
 Go to `chrome-extension` for instructions.
@@ -181,9 +148,6 @@ Go to `chrome-extension` for instructions.
 <p align="center">
 <img src="https://raw.githubusercontent.com/QuentinFuxa/WhisperLiveKit/refs/heads/main/chrome-extension/demo-extension.png" alt="WhisperLiveKit Demo" width="600">
 </p>
-
-
-
 
 ### Voxtral Backend
 
@@ -194,12 +158,9 @@ detection is more reliable and does not bias towards English.
 
 ```bash
 
-
 # Apple Silicon (native MLX, recommended)
 pip install -e ".[voxtral-mlx]"
 wlk --backend voxtral-mlx
-
-
 
 # Linux/GPU (HuggingFace transformers)
 pip install transformers torch
@@ -208,8 +169,6 @@ wlk --backend voxtral
 
 Voxtral uses its own streaming policy and does not use LocalAgreement or SimulStreaming.
 See [BENCHMARK.md](BENCHMARK.md) for performance numbers.
-
-
 
 ### FunASR / SenseVoiceSmall
 
@@ -236,8 +195,6 @@ default policy switches that policy automatically. It does not support
 control rather than enabling FunASR's internal VAD. This compatibility contract
 does not cover arbitrary FunASR models. SenseVoiceSmall is distributed under
 its [model license](https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE).
-
-
 
 ### Qwen3-ASR streaming (HF Transformers)
 
@@ -541,4 +498,3 @@ whisperlivekit = ["web/*.html", "web/*.css", "web/*.js", "web/src/*.svg", "calib
 - whisperlivekit/ (dir, 125 files, ~133842 lines)
 - wlk-architecture.svg (~375 lines)
 - wlk.png (~0 lines)
-

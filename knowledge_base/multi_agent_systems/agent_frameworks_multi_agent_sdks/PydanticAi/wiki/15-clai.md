@@ -102,7 +102,6 @@ from pydantic_ai import _cli
 __all__ = '__version__', 'cli'
 __version__ = _metadata_version('clai')
 
-
 def cli():
     """Run the clai CLI and exit."""
     _cli.cli_exit('clai')
@@ -155,7 +154,6 @@ from pathlib import Path
 import pytest
 
 from pydantic_ai._cli import cli
-
 
 @pytest.mark.skipif(sys.version_info >= (3, 13), reason='slightly different output with 3.13')
 def test_cli_help(capfd: pytest.CaptureFixture[str]):

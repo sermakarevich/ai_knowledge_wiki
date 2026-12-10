@@ -8,9 +8,6 @@ Tool: pdftotext
       Technology Trends
       Outlook 2026
 
-
-
-
 September 2026
 Sixth edition
 Which frontier technologies
@@ -22,9 +19,6 @@ and talent trends and their
 potential impact on business
 and society.
 by Michael Chui, Roger Roberts, and Tanguy Catlin
-
-
-
 
 Copyright © 2026 McKinsey & Company.
 All rights reserved.
@@ -39,17 +33,11 @@ consent of McKinsey & Company.
 
 Introduction                                                  2
 
-
-
-
 AI revolution                                                 9
 01 Agentic software development                              10
 02 Agentic AI                                                19
 03 AI for scientific discovery and engineering               28
 04 AI infrastructure and model architectures                 38
-
-
-
 
 Compute and connectivity frontiers                          49
 05 Application-specific semiconductors                       50
@@ -58,16 +46,12 @@ Compute and connectivity frontiers                          49
 08 Immersive-reality technologies                            74
 09 Quantum technologies                                      83
 
-
-
-
 Cutting-edge engineering                                    92
 10   Future of robotics                                      93
 11   Future of mobility                                     102
 12   Future of space technologies                            113
 13   Future of life sciences and bioengineering              121
 14   Future of energy and sustainability technologies        131
-
 
                                       Technology Trends Outlook 2026   1
 Introduction
@@ -117,8 +101,6 @@ Cutting-edge engineering                                    92
     geographies. The technologies included in this         roadblocks requires far more than just deploying
     report were selected based on their rate of            technology. It requires rewiring operational models
     innovation, as well as their growing applicability     from the inside out.
-
-
 
                                                                                  Technology Trends Outlook 2026      2
 Research methodology
@@ -173,11 +155,8 @@ scores include the following:                               systems, highlightin
   strategic M&A, including joint ventures;                  computing, is not included in the 2026        recognized the value and benefits of
   private equity investments, including                     report. These technologies have matured       the technology.
 
-
 1
     “McKinsey Quantum Technology Monitor 2026: A commercial tipping point,” McKinsey, April 28, 2026.
-
-
 
                                                                                                                    Technology Trends Outlook 2026     3
                          New and notable                                              General-purpose robots are being trained to learn
@@ -206,9 +185,6 @@ scores include the following:                               systems, highlightin
                          Physical AI is the next frontier. Making the jump to         drug candidates in the time it once took to generate
                          the real world, AI is adding perception, reasoning,          a handful. But it can’t compress the years of wet-
                          and action across robotics, mobility, and wearables.         lab validation, clinical trials, and regulatory review
-
-
-
 
 How we chose the trends
 
@@ -240,7 +216,6 @@ change that leaders should understand to        practitioners doing the hard wor
 help their organizations evolve and grow.       field. Through this qualitative lens, we strive   improve human longevity and health,
 The resulting list is meant to be useful, not   to identify trends that resonate with             and transition energy systems to create
 perfect or complete. For any organization,      leaders, even if the technologies are not         more abundance and sustainability.
-
 
                                                                                                            Technology Trends Outlook 2026      4
 that follow. In software, AI is producing code faster                      some are exploring ways to offer these chips to
@@ -291,9 +266,6 @@ Google, Meta, and Microsoft are increasingly
 partnering with semiconductor firms to codesign                            Investment metrics provide insight into the
 custom silicon tailored to their AI models—and                             technology trends that have captured the most
 
-
-
-
 1
   “Zero Day exploitation pressure,” Zero Day Clock, accessed September 4, 2026.
 2
@@ -302,8 +274,6 @@ custom silicon tailored to their AI models—and                             tec
   “The next big shifts in AI workloads and hyperscaler strategies,” McKinsey, December 17, 2025.
 4
   “Global electricity demand is set to grow strongly to 2030, underscoring need for investments in grids and flexibility,” IEA, February 6, 2026.
-
-
 
                                                                                                        Technology Trends Outlook 2026               5
 conviction, yet closed deals are more of a signal                                    advanced connectivity, are on track to generate
@@ -318,8 +288,6 @@ and engineering, the future of space technologies,                              
 and the future of robotics—are on track to receive                                   breakthrough. But business leaders who understand
 more than double the investment in 2026 compared                                     the patterns behind technological change will be
 with 2025 (Exhibit 1). And all trends, except                                        equipped to shape the future rather than react to it.
-
-
 
 Web <2026>
 <TechTrends2026>
@@ -359,8 +327,6 @@ Extrapolated change in investment, 2025–26, $ billion                         
                                                               development²                                          semiconductors
 200
 
-
-
 100
                                                                    3.2×                        1.2×                        1.4×                        1.9×
                                                         50
@@ -380,11 +346,7 @@ Extrapolated change in investment, 2025–26, $ billion                         
 ²Includes $60 billion Cursor acquisition by SpaceX (announced, pending close).
   Source: PitchBook; McKinsey analysis
 
-
 McKinsey & Company
-
-
-
 
                                                                                                                     Technology Trends Outlook 2026                6
 The 14 tech trends                                                                     (based on patents and research publications)
@@ -393,8 +355,6 @@ and we invite readers to engage with the analysis for                           
 each technology and to explore the interplay among                                     technology trend and rated its level of adoption by
 them. To present a visual overview of how these 14                                     organizations (Exhibit 2).
 trends intersect, we developed scores for innovation
-
-
 
 Web <2026>
 <TechTrends2026>
@@ -451,23 +411,14 @@ Innovation, interest, investment, and adoption, by technology trend, 2025
 ²The interest score combines the 0–1 scores for news and searches, which are relative to the trends studied. The news score is based on a measure of news
  publications, and the searches score is based on a measure of search engine queries.
 
-
 McKinsey & Company
-
-
-
 
                                                                                                                        Technology Trends Outlook 2026                   7
 About the authors
 
-
-
 Michael Chui                       Roger Roberts              Tanguy Catlin
 Senior fellow                      Partner                    Senior partner
 Bay Area                           Bay Area                   Boston
-
-
-
 
 The authors wish to thank the following McKinsey colleagues
 for their contributions to this research:
@@ -501,9 +452,6 @@ Hamza Khan                         Ruth Heuss                 making this report
 Henning Soller                     Sambhav Sharma
 Henry Marcil                       Sarah Abebe
 
-
-
-
                                                                 Technology Trends Outlook 2026   8
  AI
 revolution
@@ -511,7 +459,6 @@ revolution
 01
      Agentic software                                                          battle. Companies must also rewire the full product
                                                                                development life cycle (PDLC) using AI. The
-
 
      development
                                                                                organizations most likely to capture that value
@@ -557,9 +504,6 @@ revolution
      This is easier said than done. Making individual                          within controlled environments.
      engineers more productive is only part of the
 
-
-
-
      1
        “Beyond the copilot: Building and scaling the agentic product development life cycle,” McKinsey, August 21, 2026.
      2
@@ -569,8 +513,6 @@ revolution
        Centre for Economic Policy Research, June 21, 2026.
      4
        “2025 Developer Survey,” Stack Overflow, July 29, 2025.
-
-
 
                                                                                                           Technology Trends Outlook 2026          10
 AI REVOLUTION
@@ -594,7 +536,6 @@ remains relatively niche in the broader news media compared with other trends.
                                                                                                                                                           Range
 Score, by vector (0 = lower; 1 = higher)                                                     2022              2025                    0                  shown
 
-
                News                     Searches                 Research                 Patents                 Equity investment         Talent demand
                Press reports            Search engine            Scientific               Patent filings for      Private- and public-      Job postings
                featuring trend-         queries for terms        publications on          technologies            market capital            related to trend
@@ -602,23 +543,11 @@ Score, by vector (0 = lower; 1 = higher)                                        
                                                                  with trend                                       technologies
      0.20
 
-
-
-
       0.15
-
-
-
 
       0.10
 
-
-
-
      0.05
-
-
-
 
          0
 
@@ -626,9 +555,6 @@ Score, by vector (0 = lower; 1 = higher)                                        
     for valid mentions of activity, and indexed the resulting numbers of mentions on a 0–1 scoring scale that is relative to the trends studied.
 1
     Sean O’Kane, “SpaceX to acquire Cursor for $60B in stock, days after blockbuster IPO,” TechCrunch, June 16, 2026.
-
-
-
 
 Latest developments                                                                        that would predict and insert the rest of a word,
 Recent developments involving agentic software                                             line, or block of code. Now the model is shifting
@@ -640,9 +566,6 @@ development include the following:                                              
   tools required developers to interactively prompt                                        Anthropic’s Claude Code and OpenAI’s Codex
   chatbots in real time, similar to an extension of                                        have accelerated the transition toward long-
   the code completion feature in software editors                                          running software agents capable of working
-
-
-
 
                                                                                                                     Technology Trends Outlook 2026                   11
     asynchronously across coding, debugging,                                  functions like a visual environment for spawning,
@@ -680,18 +603,12 @@ development include the following:                                              
   toward agent-centric software orchestration.                                coding. Knowledge graphs can help companies
   Rather than simply suggesting code, Cursor                                  build the foundations for agentic AI at scale.
 
-
-
-
          ‘The real shift in software engineering is not that agents
           write code faster. To capture the value from these tools,
           the software development life cycle operating model
            has to shift, including moving toward smaller, highly
            leveraged teams that supervise agents through execution.’
           — Martin Harrysson, senior partner, Silicon Valley
-
-
-
 
 5
    Steven Rosenbush, “Long-running AI agents are here,” Wall Street Journal, February 5, 2026.
@@ -706,8 +623,6 @@ development include the following:                                              
    Rudrajit Choudhuri et al., “To copilot and beyond: 22 AI systems developers want built,” arXiv, April 2026, arXiv:2604.07830.
 10
    “Unlocking the value of AI in software development,” McKinsey, November 3, 2025.
-
-
 
                                                                                                     Technology Trends Outlook 2026          12
        They give agents a shared, consistent sense                              top of software-as-a-service (SaaS) platforms—
@@ -754,17 +669,12 @@ development include the following:                                              
        capabilities. At the same time, they can build                        are beginning to treat software development
        customized, enterprise-grade capabilities on                          economics as a mix of labor cost and AI-usage
 
-
-
-
 11
      “Octoverse: A new developer joins GitHub every second as AI leads TypeScript to #1,” GitHub, February 28, 2026.
 12
      Steven Rosenbush, “Long-running AI agents are here,” Wall Street Journal, February 5, 2026.
 13
      Justin Young, “Effective harnesses for long-running agents,” Anthropic, November 26, 2025.
-
-
 
                                                                                                       Technology Trends Outlook 2026   13
      cost, as token-based pricing and agentic coding                           the organizational structure away from
@@ -792,9 +702,6 @@ development include the following:                                              
   prompt engineering, and exception handling.17                                fleets of AI agents rather than performing all
   This requires significant upskilling, shifting                               implementation work directly.
 
-
-
-
           ‘Asynchronous agents—and workflows—change the
            cadence of software delivery. Work that once moved
            through two-week sprints can now become a continuous
@@ -803,9 +710,6 @@ development include the following:                                              
            to increase speed without weakening maintainability,
            quality, or control.’
            — Prakhar Dixit, partner, Seattle
-
-
-
 
 14
    Longju Bai et al., “How do AI agents spend your money? Analyzing and predicting token consumption in agentic coding tasks,” arXiv, April 29,
@@ -823,8 +727,6 @@ development include the following:                                              
    Katherine Li and Aditi Bharade, “Marc Benioff said Salesforce is still hiring in one department, and it’s not in engineering,” Business
    Insider, May 28, 2026.
 
-
-
                                                                                                      Technology Trends Outlook 2026           14
 TALENT AND LABOR MARKETS
 
@@ -838,7 +740,6 @@ the second largest. Machine learning engineer postings, by contrast, fell
 sharply, suggesting the work is shifting from training models to wiring existing
 ones into software. The functional mix is weighted very heavily toward R&D,
 reflecting a field still centered on technical building and innovation.
-
 
 Job postings, by title, 2022–25, thousands
 
@@ -856,25 +757,16 @@ Job postings, by title, 2022–25, thousands
                                                                                                                                 Data scientist
   1.0
 
-
  0.5
-
 
        0
        2022                             2023                               2024                               2025
 
-
-
-
 Job postings, by business function, 2025, % share
          R&D¹            Sales and marketing²                  Operations³            General and administrative⁴                  Other⁵
 
-
                                                                             90                                                                       2 2 2      4
    0                               20                              40                              60                              80                               100
-
-
-
 
    ¹ Roles that create or improve products, technology, or intellectual property (eg, researchers and scientists, data scientists, software engineers, AI and machine
      learning engineers, data engineers).
@@ -883,9 +775,6 @@ Job postings, by business function, 2025, % share
      technicians, systems and network administrators).
    ⁴Internal enabling functions (eg, finance, legal and compliance, HR and recruiting, procurement and contracts, security governance).
    ⁵Mixed or nonstandard titles that did not map directly to any function’s criteria (eg, case manager, project lead, director, data specialist).
-
-
-
 
                                                                                                                        Technology Trends Outlook 2026                     15
 TALENT AND LABOR MARKETS
@@ -898,30 +787,21 @@ continuous delivery (CI/CD), the delivery skills needed to move agentic software
 into production. By contrast, more established capabilities such as JavaScript and
 Python, along with GitHub and even machine learning, are widely available.
 
-
 Talent required, % share of postings requiring skill
-
-
-
 
  87                   84                  49              47          46            43             36
 Cloud               CI/CD¹              JavaScript       Amazon Web   Python       GitHub         Machine
 computing                                                Services                                 learning
-
 
 Talent availability, ratio of talent                  to demand
 
                                                5.9×                      1.8×                        4.3×
 1.0×                0.1×                                 0.9×                        3.3×
 
-
 Cloud               CI/CD¹              JavaScript       Amazon Web   Python       GitHub         Machine
 computing                                                Services                                 learning
 
 ¹Continuous integration and continuous delivery.
-
-
-
 
 Adoption developments                                                  Europe is progressing more cautiously, with
 across the globe                                                       stronger emphasis on governance, compliance, and
@@ -945,9 +825,6 @@ large technology companies. Many of the most                           industrie
 advanced deployments are happening in software                         retail, manufacturing, oil and gas, and mining, are
 engineering, testing, deployment, orchestration,                       generally moving more slowly due to less mature
 and internal productivity environments.                                digital infrastructures.
-
-
-
 
                                                                                             Technology Trends Outlook 2026   16
 Underlying technologies
@@ -982,9 +859,6 @@ verifiable reward systems    as passing tests or satisfying specifications, into
 Token and workload           These platforms monitor inference usage, cost, and run time efficiency.
 management systems
 
-
-
-
 Key uncertainties                                         have yet to translate those gains into sustained
 The major uncertainties affecting agentic software        organizational-level financial impact.
 development include the following:
@@ -1000,9 +874,6 @@ development include the following:
                                                          requirements, and a fragmented enterprise
 — Economic returns. Many organizations can show          context continue to slow adoption.
   developer-level productivity gains, but fewer
-
-
-
 
                                                                            Technology Trends Outlook 2026    17
 Big questions about the future                          — How should enterprises measure productivity
@@ -1022,9 +893,6 @@ software development:
 — Which parts of the SDLC will be genuinely
   delegated to agents at scale?
 
-
-
-
 Read more about agentic software development
 
 Knowledge center
@@ -1042,9 +910,6 @@ Rewiring software delivery for the agentic era
 Unlocking the value of AI in software development
 
 The AI-centric imperative: Navigating the next software frontier
-
-
-
 
                                                                             Technology Trends Outlook 2026   18
 02
@@ -1087,9 +952,6 @@ The AI-centric imperative: Navigating the next software frontier
      systems.3 In some enterprise environments, a                               can help companies get more value out of their
      single agentic workflow can consume five to 30                             existing technology deployments. When agents
 
-
-
-
      1
        This trend covers the entire field of agentic AI and its use across sectors and applications; we cover agentic software development
        as its own trend.
@@ -1105,8 +967,6 @@ The AI-centric imperative: Navigating the next software frontier
      6
        “Introducing advanced tool use on the Claude Developer Platform,” Anthropic, November 24, 2025; “The next evolution of the Agents SDK,”
        OpenAI, April 15, 2026; “LangChain and LangGraph agent frameworks reach v1.0 milestones,” LangChain Changelog, October 22, 2025.
-
-
 
                                                                                                            Technology Trends Outlook 2026           19
 move from passive assistance to active execution                         processes with greater autonomy. A smaller set
@@ -1133,17 +993,11 @@ tasks by May 2026.8                                                      interac
 Many companies today have deployed point agents                          reimagine their technology infrastructures for and
 designed to handle specific workflows or business                        with agentic AI.
 
-
-
-
           ‘Today’s challenge is operationalizing judgment.
             The defining question of the agentic era is not
             how autonomous agents can become but how much
             autonomy the enterprise can safely absorb.’
            — Oana Cheta, partner, Chicago
-
-
-
 
 7
    “Triple the return: How companies can get more from enterprise tech,” McKinsey, October 20, 2025.
@@ -1153,8 +1007,6 @@ designed to handle specific workflows or business                        with ag
    “Six shifts to build the agentic organization of the future,” McKinsey, October 27, 2025.
 10
    Chandrasekhar Panda and Henning Soller, “Stable, secure, and scalable: How AI is redefining technology resilience,” McKinsey, May 12, 2026.
-
-
 
                                                                                                     Technology Trends Outlook 2026         20
 AI REVOLUTION
@@ -1173,7 +1025,6 @@ $6.7 billion by mid-2026, showing conviction in this emerging field.
                                                                                                                                                        Range
 Score, by vector (0 = lower; 1 = higher)                                                  2022              2025                    0                  shown
 
-
              News                    Searches                Research                 Patents                  Equity investment         Talent demand
              Press reports           Search engine           Scientific               Patent filings for       Private- and public-      Job postings
              featuring trend-        queries for terms       publications on          technologies             market capital            related to trend
@@ -1181,31 +1032,18 @@ Score, by vector (0 = lower; 1 = higher)                                        
                                                              with trend                                        technologies
      0.25
 
-
-
      0.20
-
-
 
      0.15
 
-
-
      0.10
 
-
-
      0.05
-
-
 
         0
 
 Note: For each vector, we used a defined set of data sources to find occurrences of keywords associated with each of the 14 trends, screened those occurrences
 for valid mentions of activity, and indexed the resulting numbers of mentions on a 0–1 scoring scale that is relative to the trends studied.
-
-
-
 
 Latest developments                                                                     has expanded Agentforce deployments that
 Recent developments involving agentic AI include                                        allow enterprises to configure AI agents for
@@ -1228,16 +1066,12 @@ the following:                                                                  
      “Agentforce sales: Agents handle the grind, sellers focus on the win,” Salesforce, March 16, 2026; Microsoft Copilot Blog, “New and improved:
      Computer-using agents, a new workflows experience, and real-time voice experiences,” blog entry by Nitasha Chopra, May 26, 2026.
 
-
-
                                                                                                                  Technology Trends Outlook 2026                  21
          ‘The key to unlocking the value of agentic AI is
            evaluations. You have to invest in creating evals that align
           with your business objectives. Then you can create the
            improvement loops that accelerate business performance.’
           — Stephen Xu, partner, Chicago
-
-
 
      coordinated “teams” of specialized agents.                               generally require far more compute capacity
      Open-source frameworks such as LangGraph                                 than chatbots, making token costs a key
@@ -1273,7 +1107,6 @@ the following:                                                                  
 — Agentic AI presents new compute and token                                 software tool (for more, see Cybersecurity and
   economics challenges. Agentic AI systems                                  trustworthy systems).
 
-
 13
    “LangChain and LangGraph agent frameworks reach v1.0 milestones,” blog entry by Sydney Runkle et al., LangChain, October 22, 2025;
    “Changelog: Product updates, improvements, and bug fixes for CrewAI,” CrewAI, April 7, 2026.
@@ -1295,8 +1128,6 @@ the following:                                                                  
    Jack Hidary, “Non-human identities: Agentic AI’s new frontier of cybersecurity risk,” World Economic Forum, October 15, 2025.
 20
    “Okta announces new blueprint for the secure agentic enterprise,” Okta press release, March 16, 2026.
-
-
 
                                                                                                      Technology Trends Outlook 2026            22
 — Enterprise workflows are emerging as a leading                            market could see as much as $5 trillion in
@@ -1368,8 +1199,6 @@ the following:                                                                  
    Yuning Zhang et al., “AgentServe: Algorithm-system co-design for efficient agentic AI serving on a consumer-grade GPU,” arXiv, March 11,
    2026, arXiv:2603.10342.
 
-
-
                                                                                                    Technology Trends Outlook 2026         23
 TALENT AND LABOR MARKETS
 
@@ -1386,7 +1215,6 @@ an initial sign of movement from pure research toward productization and
 bringing offerings to market. However, a technical focus on early innovation is
 clear in the functional mix. Agentic AI hiring leans heavily toward R&D, with a
 much smaller share of postings for sales, operations, and general roles.
-
 
 Job postings, by title, 2022–25, thousands
 
@@ -1405,25 +1233,16 @@ Job postings, by title, 2022–25, thousands
 
       4
 
-
       2
-
 
       0
       2022                              2023                               2024                              2025
 
-
-
-
 Job postings, by business function, 2025, % share
            R&D¹         Sales and marketing²                 Operations³            General and administrative⁴                  Other⁵
 
-
                                                                78                                                                     8      4     3       7
   0                              20                              40                              60                              80                              100
-
-
-
 
  ¹Roles that create or improve products, technology, or intellectual property (eg, researchers and scientists, data scientists, software engineers, AI and machine
   learning engineers, data engineers).
@@ -1432,9 +1251,6 @@ Job postings, by business function, 2025, % share
   technicians, systems and network administrators).
  ⁴Internal enabling functions (eg, finance, legal and compliance, HR and recruiting, procurement and contracts, security governance).
  ⁵Mixed or nonstandard titles that did not map directly to any function’s criteria (eg, case manager, project lead, director, data specialist).
-
-
-
 
                                                                                                                     Technology Trends Outlook 2026                     24
 TALENT AND LABOR MARKETS
@@ -1447,28 +1263,19 @@ models, tools, and workflows into functioning agentic systems. The supply in mor
 capabilities, such as JavaScript and Python, and even machine learning, suggests a broad AI
 talent pool has formed while the newer skills needed to coordinate agents remain scarce.
 
-
 Talent required, % share of postings requiring skill
-
-
-
 
  80                   71                 51                38                36                 22                19
 Cloud                Machine           Python             Amazon Web        Azure             Orchestration      JavaScript
 computing            learning                             Services
-
 
 Talent availability, ratio of talent               to demand
 
                                                                                                                        5.9×
 1.0×                   4.3×            1.8×               0.9×              1.4×              0.2×
 
-
 Cloud                Machine           Python             Amazon Web        Azure             Orchestration      JavaScript
 computing            learning                             Services
-
-
-
 
 Adoption developments
                                                                               parameter open-weight model that Moonshot says
@@ -1495,11 +1302,8 @@ AI systems can be tightly integrated into broader                             in
 digital platforms. This is illustrated by Moonshot                            Fragmented data and governance issues are
 AI’s July 2026 release of Kimi K3, a 2.8-trillion-                            also constraints.
 
-
 31
      Laurie Chen, “China’s Moonshot unveils world’s largest open AI model, closing in on US rivals,” Reuters, July 17, 2026.
-
-
 
                                                                                                           Technology Trends Outlook 2026   25
 Underlying technologies
@@ -1528,9 +1332,6 @@ generation                    retrieval systems.
 
 Workflow management           These platforms manage task routing, approvals, execution, and
 systems                       operational monitoring.
-
-
-
 
 Key uncertainties                                          structures, management layers, role design, and
                                                            labor demand remain uncertain.
@@ -1568,9 +1369,6 @@ include the following:
                                                           increasingly autonomous AI systems.
   implications of agentic AI for organizational
 
-
-
-
                                                                              Technology Trends Outlook 2026   26
 Big questions about the future                         — What new organizational roles and skill sets
                                                          will emerge as agentic systems become more
@@ -1593,9 +1391,6 @@ questions when moving forward with agentic AI:
   operating models, governance structures, and
   workforce strategies around agentic systems?
 
-
-
-
 Read more about agentic AI
 
 Knowledge center
@@ -1612,14 +1407,10 @@ Agentic AI explained: When machines don’t just chat, but act
 
 Seizing the agentic AI advantage
 
-
-
-
                                                                           Technology Trends Outlook 2026   27
 03
      AI for scientific                                                        can be tested, accelerating the pace at which they
                                                                               can be evaluated “in silico,” and improving the odds
-
 
      discovery and
                                                                               of selecting promising candidates.2
@@ -1669,7 +1460,6 @@ Seizing the agentic AI advantage
      some steps of the scientific discovery value chain,                      announcements from Anthropic underscore how
      including expanding the number of hypotheses that                        quickly this market is shifting from general-purpose
 
-
      1
        “Scientific AI: Unlocking the next frontier of R&D productivity,” McKinsey, January 15, 2025.
      2
@@ -1685,8 +1475,6 @@ Seizing the agentic AI advantage
        Molecules, December 2025, Volume 2, Number 32.
      7
        “First AI designed drug in human trials,” blog entry by Sanksshep Mahendra, Artificial Intelligence +, updated on May 14, 2026.
-
-
 
                                                                                                          Technology Trends Outlook 2026         28
 AI assistance toward dedicated scientific AI                              to accelerate materials discovery in its A-Lab,
@@ -1725,9 +1513,6 @@ challenge. In response, some organizations                                physic
 are turning to AI to bend this curve. Berkeley                            sources— scientists are eager to harness advanced
 Lab, for example, is using AI and automation                              AI for the discovery process.
 
-
-
-
 8
    “Claude Science, an AI workbench for scientists, is now available,” Anthropic, June 30, 2026.
 9
@@ -1756,9 +1541,6 @@ Lab, for example, is using AI and automation                              AI for
 16
    Kieran Smith, “UK AI start-up PhysicsX hits $2.4bn valuation following Temasek-led deal,” Financial Times, June 8, 2026.
 
-
-
-
                                                                                                      Technology Trends Outlook 2026          29
 AI REVOLUTION
 
@@ -1774,7 +1556,6 @@ first half of 2026.
                                                                                                                                                       Range
 Score, by vector (0 = lower; 1 = higher)                                                  2022              2025                    0                 shown
 
-
             News                     Searches                Research                 Patents                  Equity investment         Talent demand
             Press reports            Search engine           Scientific               Patent filings for       Private- and public-      Job postings
             featuring trend-         queries for terms       publications on          technologies             market capital            related to trend
@@ -1782,35 +1563,20 @@ Score, by vector (0 = lower; 1 = higher)                                        
                                                              with trend                                        technologies
      0.30
 
-
-
      0.25
-
-
 
      0.20
 
-
-
      0.15
-
-
 
      0.10
 
-
-
      0.05
-
-
 
        0
 
 Note: For each vector, we used a defined set of data sources to find occurrences of keywords associated with each of the 14 trends, screened those occurrences
 for valid mentions of activity, and indexed the resulting numbers of mentions on a 0–1 scoring scale that is relative to the trends studied.
-
-
-
 
 Latest developments                                                                     how large-scale AI models can support
 Recent developments involving AI for scientific                                         antibody engineering, protein optimization, and
@@ -1833,8 +1599,6 @@ discovery and engineering include the following:                                
    Sarah Braner, “Academic AIs make inroads in protein binder design,” Chemical & Engineering News, November 5, 2025.
 19
    Alexandra Fieux-Castagnet et al., “Benchmarking Boltz-2 for screening of therapeutic antibody-antigen interactions,” bioRxiv, May 14, 2026.
-
-
 
                                                                                                                  Technology Trends Outlook 2026              30
 — Materials science is becoming a commercially                           — LLMs are being deployed as orchestration
@@ -1860,9 +1624,6 @@ discovery and engineering include the following:                                
   one of the largest early-stage investments in                            scientific workflows to accelerate engineering
   scientific AI.22                                                         analysis and design.24
 
-
-
-
           ‘Scientific AI is no longer just about computational
             prediction. It is about tightening the feedback loop
             between generative models and physical labs. Algorithms
@@ -1870,9 +1631,6 @@ discovery and engineering include the following:                                
             but it is the seamless integration with rapid experimental
             validation that actually drives R&D productivity.’
            — Alex Devereson, senior partner, London
-
-
-
 
 20
    Mouyang Cheng et al., “Artificial intelligence-driven approaches for materials design and discovery,” Nature Materials, February
@@ -1889,8 +1647,6 @@ discovery and engineering include the following:                                
    Garcia, “UK DeepTech startup BeyondMath raises €8.4 million to expand generative physics research,” EU-Startups, February 25, 2026;
    “Luminary Cloud and nTop streamline AI physics and cut engineering design time from months to hours with NVIDIA technology,” Luminary
    press release, March 18, 2025.
-
-
 
                                                                                                     Technology Trends Outlook 2026          31
      Research on memory-coordinated physics-                                   Partnerships in closed-loop drug discovery
@@ -1927,9 +1683,6 @@ discovery and engineering include the following:                                
   software feeds data back into models to inform                               remote instrumentation, orchestration software,
   subsequent iterations.                                                       and machine learning systems to support
 
-
-
-
 25
    Donggeun Park, Hyeonbin Moon, and Seunghwa Ryu, “A self-correcting multi-agent LLM framework for language-based physics simulation
    and explanation,” npj Artificial Intelligence, January 20, 2026, Volume 2.
@@ -1950,8 +1703,6 @@ discovery and engineering include the following:                                
 30
    Jinpeng Li et al., “Autonomous laboratories in China: An embodied intelligence-driven platform to accelerate chemical discovery,” Digital
    Discovery, June 13, 2025, Volume 4, Number 7.
-
-
 
                                                                                                       Technology Trends Outlook 2026          32
      increasingly autonomous experimentation and                             — Scientific data is a strategic asset in AI-enabled
@@ -1979,9 +1730,6 @@ discovery and engineering include the following:                                
   though humans are still important for approval                                  data through automated laboratories and high-
   and verification loops.32                                                       throughput testing infrastructure.36
 
-
-
-
           ‘Drug discovery is moving from isolated AI models
             toward orchestrated research systems. Models are being
             connected to workflows that design experiments,
@@ -1989,9 +1737,6 @@ discovery and engineering include the following:                                
             candidates. That breadth improves speed of discovery
             and probability of scientific success.’
            — David Champagne, senior partner, London
-
-
-
 
 31
    Alexus A. Smith et al., “Using a GPT-5-driven autonomous lab to optimize the cost and titer of cell-free protein synthesis,” bioRxiv,
@@ -2009,9 +1754,6 @@ discovery and engineering include the following:                                
 36
    “Companies making automated drug discovery a reality,” BiopharmaTrend, updated on November 3, 2025.
 
-
-
-
                                                                                                          Technology Trends Outlook 2026            33
 TALENT AND LABOR MARKETS
 
@@ -2025,7 +1767,6 @@ recovery, with machine learning engineers among the fastest-growing roles
 and scientists also bouncing back, suggesting the field is reorienting toward
 AI-enabled research. The functional mix is heavily weighted toward R&D,
 reflecting the academic and research intensity of scientific AI applications.
-
 
 Job postings, by title, 2022–25, thousands
 
@@ -2044,25 +1785,16 @@ Job postings, by title, 2022–25, thousands
 
       2
 
-
       1
-
 
       0
       2022                              2023                               2024                              2025
 
-
-
-
 Job postings, by business function, 2025, % share
           R&D¹          Sales and marketing²                 Operations³            General and administrative⁴                  Other⁵
 
-
                                                                   80                                                                  3    7      1       9
   0                              20                              40                              60                              80                              100
-
-
-
 
  ¹Roles that create or improve products, technology, or intellectual property (eg, researchers and scientists, data scientists, software engineers, AI and machine
   learning engineers, data engineers).
@@ -2071,9 +1803,6 @@ Job postings, by business function, 2025, % share
   technicians, systems and network administrators).
  ⁴Internal enabling functions (eg, finance, legal and compliance, HR and recruiting, procurement and contracts, security governance).
  ⁵Mixed or nonstandard titles that did not map directly to any function’s criteria (eg, case manager, project lead, director, data specialist).
-
-
-
 
                                                                                                                     Technology Trends Outlook 2026                     34
 TALENT AND LABOR MARKETS
@@ -2086,29 +1815,19 @@ programming, and data science show moderate demand and talent supply keeps pace.
 When it comes to this trend, domain-specific scientists and technology practitioners
 are available, but professionals who combine both are harder to find.
 
-
 Talent required, % share of postings requiring skill
-
-
-
 
  82             74            50           40           31            28               21
 Computational Machine         Python      Cloud        Programming   Data science   Statistics
 biology       learning                    computing
-
 
 Talent availability, ratio of talent   to demand
 
                                                                                             6.4×
    4.6×         4.3×          1.8×        1.0×         1.5×          1.7×
 
-
-
 Computational Machine         Python      Cloud        Programming   Data science   Statistics
 biology       learning                    computing
-
-
-
 
 Adoption developments                                   China is building autonomous laboratory
 across the globe                                        infrastructure and industrial-scale scientific
@@ -2135,9 +1854,6 @@ research universities.
                                                         companies, and materials science organizations
                                                         remain among the most active AI adopters.
 
-
-
-
                                                                               Technology Trends Outlook 2026   35
 Underlying technologies
 The technologies that power the use of AI for scientific discovery and engineering include the following:
@@ -2162,19 +1878,14 @@ models                        scientific data—including molecules, proteins, b
                               structures, and scientific literature—that can generate predictions, insights,
                               and designs across scientific domains.
 
-
-
-
 Key uncertainties                                       — Laboratory integration complexity. Integrating
 The major uncertainties affecting the development         robotics, AI systems, simulation environments,
 and adoption of AI for scientific discovery and           and scientific infrastructure remains
 engineering include the following:                        operationally challenging.
 
-
 — Scientific reliability and reproducibility.           — Economic scalability. Many autonomous
   Questions remain regarding the consistency and          laboratory systems remain expensive to deploy
   validation of AI-generated scientific outputs.          and maintain at scale.
-
 
 — Data availability and ownership. Access to high-      — Downstream bottlenecks and translation
   quality scientific data sets remains fragmented         constraints. Even if AI-enabled R&D generates
@@ -2184,9 +1895,6 @@ engineering include the following:                        operationally challeng
   AI-generated scientific discoveries, drug               can move safely to market.
   development, and autonomous experimentation
   remain uncertain.
-
-
-
 
                                                                              Technology Trends Outlook 2026   36
 Big questions about the future                          — How should organizations balance open
@@ -2205,9 +1913,6 @@ discovery and engineering:
                                                           and partnerships will be required to scale
                                                           AI-enabled scientific discovery globally?
 
-
-
-
 Read more about AI for scientific discovery and engineering
 
 Knowledge center
@@ -2224,14 +1929,10 @@ AI in life sciences explained: The technology that could reinvent medicine
 
 From linear gates to learning loops: Rewiring biopharma R&D with AI
 
-
-
-
                                                                              Technology Trends Outlook 2026   37
 04
      AI                                                                          The surging demand for compute power is also
                                                                                  reshaping the economics of energy. AI is becoming
-
 
      infrastructure
                                                                                  one of the fastest-growing sources of energy
@@ -2279,9 +1980,6 @@ From linear gates to learning loops: Rewiring biopharma R&D with AI
      expenditures to build data centers could reach                              purpose-built AI chips to handle growing inference
      nearly $7 trillion worldwide.1                                              workloads (for more, see Application-specific
 
-
-
-
      1
        “The cost of compute: A $7 trillion race to scale data centers,” McKinsey Quarterly, April 28, 2025.
      2
@@ -2295,8 +1993,6 @@ From linear gates to learning loops: Rewiring biopharma R&D with AI
      6
        Energy and AI, IEA, April 10, 2025.
 
-
-
                                                                                                               Technology Trends Outlook 2026   38
          ‘As AI capability advances, the scaling constraint moves
            into the physical stack, which is the physical capacity
@@ -2304,9 +2000,6 @@ From linear gates to learning loops: Rewiring biopharma R&D with AI
            power, cooling, networking, and people. For leaders, AI
            scale is now an infrastructure and resilience agenda.’
           — Pankaj Sachdeva, senior partner, Philadelphia
-
-
-
 
 semiconductors). By combining custom hardware                              A new generation of efficiency-focused models
 with tightly integrated software, these chips can                          could also help lower AI deployment costs. Small
@@ -2338,9 +2031,6 @@ have the potential to vastly improve planning and                          limit
 decision-making for systems operating in the                               action (VLA) models are beginning to connect AI
 physical world.8                                                           reasoning directly to physical actions in robotics
 
-
-
-
 7
    AWS Artificial Intelligence Blog, “AWS Inferentia2 builds on AWS Inferentia1 by delivering 4x higher throughput and 10x lower latency,” blog
    entry by Samir Araujo, June 13, 2023; “Announcing Ironwood TPUs General Availability and new Axion VMs to power the age of inference,”
@@ -2351,8 +2041,6 @@ physical world.8                                                           reaso
    Artificial Intelligence Index Report 2025, Stanford Institute for Human-Centered AI, Stanford University, April 2025.
 10
    Claudio Zeni et al., “A generative model for inorganic materials design,” Nature, January 16, 2025, Volume 639.
-
-
 
                                                                                                        Technology Trends Outlook 2026             39
 and industrial environments. The applications of                        are publicly released—over intellectual property
@@ -2384,9 +2072,6 @@ Meanwhile, the United States has weighed targeted                       question
 restrictions on Chinese open-weight AI models—in                        AI matters, but how their organizations can scale
 which trained model parameters (or “weights”)                           agentic systems responsibly and economically.
 
-
-
-
          ‘Open-weight models, particularly from China, are
            emerging as a significant force in the global AI market
            and closing the gap with frontier models, expanding
@@ -2394,9 +2079,6 @@ which trained model parameters (or “weights”)                           agen
            buyer choice, and accelerating competition on cost
            and capability.’
           — Kevin Wei Wang, senior partner, Hong Kong
-
-
-
 
 11
    Samantha Subin, “Tech megacaps plan to spend more than $300 billion in 2025 as AI race intensifies,” CNBC, February 8, 2025.
@@ -2410,8 +2092,6 @@ which trained model parameters (or “weights”)                           agen
 15
    Dan Tinkoff, Lieven Van der Veken, Michael Chui, and Tara Balakrishnan, “The state of AI in 2026: On the road to ROI,” McKinsey,
    August 25, 2026.
-
-
 
                                                                                                    Technology Trends Outlook 2026         40
 AI REVOLUTION
@@ -2430,7 +2110,6 @@ roughly $769 billion.
                                                                                                                                                       Range
 Score, by vector (0 = lower; 1 = higher)                                                  2022              2025                   0                  shown
 
-
               News                   Searches                Research                 Patents                  Equity investment         Talent demand
               Press reports          Search engine           Scientific               Patent filings for       Private- and public-      Job postings
               featuring trend-       queries for terms       publications on          technologies             market capital            related to trend
@@ -2438,31 +2117,18 @@ Score, by vector (0 = lower; 1 = higher)                                        
                                                              with trend                                        technologies
        1.0
 
-
-
       0.8
-
-
 
       0.6
 
-
-
       0.4
 
-
-
       0.2
-
-
 
         0
 
 Note: For each vector, we used a defined set of data sources to find occurrences of keywords associated with each of the 14 trends, screened those occurrences
 for valid mentions of activity, and indexed the resulting numbers of mentions on a 0–1 scoring scale that is relative to the trends studied.
-
-
-
 
 Latest developments                                                                     systems that can reason across multiple forms
                                                                                         of information simultaneously. As a result,
@@ -2479,8 +2145,6 @@ and model architectures include the following:                                  
 
 16
      “What is multimodal AI?,” McKinsey, June 10, 2025.
-
-
 
                                                                                                                  Technology Trends Outlook 2026                  41
      augmented generation (RAG) and real-time                                   use cases where accuracy, speed, and cost
@@ -2520,9 +2184,6 @@ and model architectures include the following:                                  
   directly with frontier-scale LLMs across every                             content generation to areas such as simulation
   task, SLMs are showing strength in specialized                             and digital rendering.
 
-
-
-
 17
    Ruaridh Mon-Williams et al., “Embodied large language models enable robots to complete complex tasks in unpredictable environments,”
    Nature Machine Intelligence, March 19, 2025, Volume 7.
@@ -2538,8 +2199,6 @@ and model architectures include the following:                                  
    “Generative AI in operations: Capturing the value,” McKinsey, January 3, 2024.
 23
    NVIDIA Technical Blog, “Accelerating diffusion models with an open, plug-and-play offering,” blog entry by Weili Nie et al., January 27, 2026.
-
-
 
                                                                                                        Technology Trends Outlook 2026           42
 — Neurosymbolic AI is regaining momentum as                                      deploying with open-weight models and
@@ -2569,9 +2228,6 @@ and model architectures include the following:                                  
   Token-efficient AI ecosystems are emerging,                                 lithography, where ASML, a Dutch company, is
   including in China, where organizations are                                 currently the only supplier in the world capable
 
-
-
-
              ‘Inference is becoming the operating cost of enterprise
                AI. As models move into high-volume workflows,
                model innovations not only expand what a system can
@@ -2580,16 +2236,11 @@ and model architectures include the following:                                  
                economic discipline.’
               — Roger Roberts, partner, Bay Area
 
-
-
-
 24
      Uzma Nawaz et al., “A review of neuro-symbolic AI integrating reasoning and learning for advanced cognitive systems,” Intelligent Systems
      with Applications, June 2025, Volume 26.
 25
      Ben Cottier et al., “LLM inference prices have fallen rapidly but unequally across tasks,” Epoch AI, March 12, 2025.
-
-
 
                                                                                                        Technology Trends Outlook 2026            43
      of producing the extreme ultraviolet (EUV)                               multistep reasoning before execution (for more,
@@ -2624,9 +2275,6 @@ and model architectures include the following:                                  
   against prompt injection, tool use authorization                         out externally rather than purely from
   for autonomous agents, and verification of                               operating cash flow.
 
-
-
-
 26
    Milana Vinn and Max A. Cherney, “ASML becomes Mistral AI’s top shareholder after leading latest funding round, sources say,” Reuters,
    September 7, 2025.
@@ -2641,8 +2289,6 @@ and model architectures include the following:                                  
    Eduardo Baptista et al., “DeepSeek unveils new AI model tailored for Huawei chips as China pushes for tech autonomy,” Reuters,
    April 23, 2026.
 
-
-
                                                                                                     Technology Trends Outlook 2026         44
 TALENT AND LABOR MARKETS
 
@@ -2656,7 +2302,6 @@ research. Growth is broad based, with every top ten role expanding, signaling
 sustained buildup across both research and deployment. The functional
 mix is weighted heavily toward R&D, underscoring a field where the basis of
 competition is innovation.
-
 
 Job postings, by title, 2022–25, thousands
 
@@ -2674,25 +2319,16 @@ Job postings, by title, 2022–25, thousands
                                                                                                                               Site reliability engineer
       20
 
-
       10
-
 
       0
       2022                              2023                               2024                              2025
 
-
-
-
 Job postings, by business function, 2025, % share
            R&D¹         Sales and marketing²                 Operations³            General and administrative⁴                  Other⁵
 
-
                                                                       77                                                         7       3      5         8
   0                              20                              40                              60                              80                              100
-
-
-
 
  ¹Roles that create or improve products, technology, or intellectual property (eg, researchers and scientists, data scientists, software engineers, AI and machine
   learning engineers, data engineers).
@@ -2701,9 +2337,6 @@ Job postings, by business function, 2025, % share
   technicians, systems and network administrators).
  ⁴Internal enabling functions (eg, finance, legal and compliance, HR and recruiting, procurement and contracts, security governance).
  ⁵Mixed or nonstandard titles that did not map directly to any function’s criteria (eg, case manager, project lead, director, data specialist).
-
-
-
 
                                                                                                                     Technology Trends Outlook 2026                     45
 TALENT AND LABOR MARKETS
@@ -2715,31 +2348,22 @@ talent supply meets or exceeds demand. The shortage is sharpest in continuous
 integration and continuous delivery (CI/CD), pointing to a gap in the infrastructure
 and deployment expertise needed to move models into production.
 
-
 Talent required, % share of postings requiring skill
-
-
-
 
      66               65                  43              33                 29                27                25
 Cloud                Machine            Python           CI/CD¹            Amazon Web        NLP²               Azure
 computing            learning                                              Services
-
 
 Talent availability, ratio of talent               to demand
 
                         4.3×             1.8×            0.1×              0.9×                                 1.4×
 1.0×                                                                                          1.0×
 
-
 Cloud                Machine            Python           CI/CD¹            Amazon Web        NLP²               Azure
 computing            learning                                              Services
 
 ¹Continuous integration and continuous delivery.
 ²Natural language processing.
-
-
-
 
 Adoption developments
                                                                              and manufacturing their own AI chips to reduce
@@ -2765,15 +2389,12 @@ major force in model development, semiconductor                              Eur
 investment, and AI-enabled hardware ecosystems.                              and trust and investing in building its own AI
 Chinese firms are also increasingly designing                                infrastructure. While European organizations lag
 
-
 31
      Artificial Intelligence Index Report 2025, Stanford Institute for Human-Centered AI, Stanford University, April 2025.
 32
      Eduardo Baptista et al., “DeepSeek unveils new AI model tailored for Huawei chips as China pushes for tech autonomy,” Reuters, April 23, 2026.
 33
      Robert McMillan et al., “China has matched Anthropic in cybersecurity, resetting AI race,” Wall Street Journal, June 27, 2026.
-
-
 
                                                                                                         Technology Trends Outlook 2026          46
 behind the United States in AI adoption, the region                     challenges.35 However, lower-cost open models
@@ -2789,9 +2410,6 @@ In many emerging economies, AI infrastructure and                       or optim
 model architectures remain underdeveloped due                           advanced manufacturing, media and telecom,
 to infrastructure limitations, compute constraints,                     insurance, and technology are actively scaling AI
 workforce readiness gaps, and energy availability                       agents across multiple workflows.36
-
-
-
 
 Underlying technologies
 The technologies that power AI infrastructure and model architectures include the following:
@@ -2823,9 +2441,6 @@ World models                           World models are architectures designed t
                                        predict outcomes, and support planning for robotics, autonomous systems,
                                        and embodied AI.
 
-
-
-
 34
    “Time to place our bets: Europe’s AI opportunity,” McKinsey Global Institute, October 1, 2024.
 35
@@ -2833,8 +2448,6 @@ World models                           World models are architectures designed t
    Development, 2025.
 36
    “The state of AI in 2026: On the road to ROI,” McKinsey, August 25, 2026..
-
-
 
                                                                                                    Technology Trends Outlook 2026   47
 Key uncertainties                                               and capital among a relatively small number
@@ -2896,9 +2509,6 @@ and model architectures include the following:
 — Economic concentration. The increasing
   concentration of AI infrastructure, talent,
 
-
-
-
 Read more about AI infrastructure and model architectures
 
 Knowledge center
@@ -2913,23 +2523,16 @@ The $7 trillion data center build-out: How industrials can capture their share
 
 The cost of compute: A $7 trillion race to scale data centers
 
-
-
-
                                                                                  Technology Trends Outlook 2026   48
 Compute
   and
       connectivity
   frontiers
 
-
-
-
                  49
 05
      Application-                                           centralized clusters of graphics processing units
                                                             (GPUs). Now, AI inference is driving a rethink of
-
 
      specific
                                                             semiconductor architectures. As enterprises adopt
@@ -2986,8 +2589,6 @@ The cost of compute: A $7 trillion race to scale data centers
      Earlier AI infrastructure investment focused           are developing a more sophisticated understanding
      heavily on training frontier models using highly       of AI models, workloads, and software stacks.
 
-
-
                                                                                  Technology Trends Outlook 2026   50
 COMPUTE AND CONNECTIVITY FRONTIERS
 
@@ -3032,21 +2633,17 @@ Score, by vector (0 = lower; 1
                                                              with trend                                   technologies
      0.4
 
-
      0.3
 
      0.3
-
 
      0.2
 
      0.2
 
-
       0.1
 
       0.1
-
 
        0
 
@@ -3056,9 +2653,6 @@ for valid
 
 Note: For each vector, we used a defined set of data sources to find occurrences of keywords associated with each of the 14 trends, screened those occurrences
 for valid mentions of activity, and indexed the resulting numbers of mentions on a 0–1 scoring scale that is relative to the trends studied.
-
-
-
 
 Latest developments                                                                     application-specific silicon designed to support
 Recent developments involving application-specific                                      inference workloads across a widening range
@@ -3073,13 +2667,10 @@ semiconductors include the following:                                           
   importance of power efficiency and workload-                                          Cerebras announced its initial public offering in
   specific optimization, driving investment in                                          May of this year.2
 
-
 1
     “The next big shifts in AI workloads and hyperscaler strategies,” McKinsey, December 17, 2025.
 2
     Sneha Khanvilkar, “Cerebras Systems announces launch of initial public offering,” Cerebras press release, May 4, 2026.
-
-
 
                                                                                                                  Technology Trends Outlook 2026                  51
              ‘The competitive frontier in AI infrastructure is shifting
@@ -3090,8 +2681,6 @@ semiconductors include the following:                                           
                accruing to those that can codesign silicon, systems,
                software, and services as an integrated stack.’
               — Yvonne Ferrier, associate partner, Bay Area
-
-
 
 — Custom silicon is evolving from an internal                                 AI workloads. For example, semiconductor
   capability into a customer-facing competitive                               company Advanced Micro Devices (AMD)
@@ -3143,8 +2732,6 @@ semiconductors include the following:                                           
   2026; “Lumentum showcases breakthrough optical scale-up demonstration at OFC 2026 using VCSEL technology,” Lumentum press release,
   March 17, 2026.
 
-
-
                                                                                                        Technology Trends Outlook 2026         52
 TALENT AND LABOR MARKETS
 
@@ -3157,7 +2744,6 @@ positions all down since 2022. Meanwhile, demand for roles such as research
 engineers and solution architects has grown. The functional mix is heavily
 weighted toward R&D, reflecting the deep technical focus required for
 developing custom silicon.
-
 
 Job postings, by title, 2022–25, thousands
 
@@ -3177,25 +2763,16 @@ Job postings, by title, 2022–25, thousands
                                                                                                                               Site reliability engineer
      1.0
 
-
      0.5
-
 
       0
       2022                              2023                               2024                              2025
 
-
-
-
 Job postings, by business function, 2025, % share
            R&D¹         Sales and marketing²                 Operations³            General and administrative⁴                  Other⁵
 
-
                                                                       82                                                               4    3 3           8
  0                               20                              40                              60                              80                              100
-
-
-
 
  ¹Roles that create or improve products, technology, or intellectual property (eg, researchers and scientists, data scientists, software engineers, AI and machine
   learning engineers, data engineers).
@@ -3204,9 +2781,6 @@ Job postings, by business function, 2025, % share
   technicians, systems and network administrators).
  ⁴Internal enabling functions (eg, finance, legal and compliance, HR and recruiting, procurement and contracts, security governance).
  ⁵Mixed or nonstandard titles that did not map directly to any function’s criteria (eg, case manager, project lead, director, data specialist).
-
-
-
 
                                                                                                                     Technology Trends Outlook 2026                     53
 TALENT AND LABOR MARKETS
@@ -3218,16 +2792,11 @@ supplied. Programming and infrastructure skills such as C++ and Python remain
 readily available. The sharpest shortages sit in GPU and optimization expertise,
 skills at the core of custom-chip design.
 
-
 Talent required, % share of postings requiring skill
-
-
-
 
     61                56              45               34                30               29                 27              18
 Cloud               Machine          Python           C++               Optimization     GPU¹               Architectures   Simulation
 computing           learning
-
 
 Talent availability, ratio of talent            to demand
 
@@ -3235,14 +2804,10 @@ Talent availability, ratio of talent            to demand
                         4.3×         1.8×                               0.1×
 1.0×                                                                                      0.1×              1.2×            1.0×
 
-
 Cloud               Machine         Python            C++              Optimization      GPU¹               Architectures   Simulation
 computing           learning
 
 ¹Graphics processing unit.
-
-
-
 
 Adoption developments                                                    China is investing in domestic semiconductor
 across the globe                                                         ecosystems, including packaging, memory, and
@@ -3267,12 +2832,8 @@ and enterprises are making efforts to diversify                          expandi
 supply chains into other geographies,                                    and specialized AI infrastructure becomes more
 including India.                                                         commercially accessible.
 
-
-
 9
     Arjun Kharpal, “China’s reported chip breakthrough comes with some big caveats,” CNBC, July 28, 2026.
-
-
 
                                                                                                    Technology Trends Outlook 2026        54
 Underlying technologies
@@ -3292,9 +2853,6 @@ memory                       AI infrastructure.
 Silicon photonics            These optical interconnect technologies improve bandwidth and reduce
                              energy consumption.
 
-
-
-
 Key uncertainties                                      — Supply chain resilience. Geopolitical
 The major uncertainties affecting application-           tensions continue to create uncertainty about
 specific semiconductors include the following:           manufacturing concentration, export controls,
@@ -3311,9 +2869,6 @@ specific semiconductors include the following:           manufacturing concentra
   between massive fabrication investments and            delivery, cooling systems, and energy efficiency,
   increasingly rapid technology obsolescence.            which could stymie AI scaling.
 
-
-
-
         ‘The lines between chipmakers, cloud providers, and
           model developers are blurring. Model builders need
           silicon expertise, and semiconductor companies need
@@ -3323,9 +2878,6 @@ specific semiconductors include the following:           manufacturing concentra
           architecture decisions now sit across companies, not
           always inside one design team.’
         — Mark Patel, senior partner, Bay Area
-
-
-
 
                                                                             Technology Trends Outlook 2026   55
 Big questions about the future                         — How will hyperscalers influence the future
@@ -3349,9 +2901,6 @@ specific semiconductors:
                                                          packaging, and supply chain strategies?
   AI accelerators?
 
-
-
-
 Read more about application-specific semiconductors
 
 Knowledge center
@@ -3366,14 +2915,10 @@ The next era of semiconductor value creation
 
 Hiding in plain sight: The underestimated size of the semiconductor industry
 
-
-
-
                                                                                Technology Trends Outlook 2026   56
 06
      Cybersecurity                                                             machine-to-machine interactions to operate safely
                                                                                and verifiably.1
-
 
      and trustworthy                                                           Over the past year, the most critical shift has been
                                                                                the collapse of the vulnerability window, or the period
@@ -3422,7 +2967,6 @@ Hiding in plain sight: The underestimated size of the semiconductor industry
      AI agents, distributed cloud environments, and                            if it’s already inside the corporate network—to
                                                                                combat AI-based threats. And they are investigating
 
-
      1
        “Securing the agentic enterprise: Opportunities for cybersecurity providers,” McKinsey, March 24, 2026.
      2
@@ -3436,8 +2980,6 @@ Hiding in plain sight: The underestimated size of the semiconductor industry
        2025, Microsoft, October 2025.
      6
        “Assessing Claude Mythos Preview’s cybersecurity capabilities,” Anthropic, April 7, 2026.
-
-
 
                                                                                                            Technology Trends Outlook 2026             57
 emerging AI-first security protocols for use in the                        These intense operational pressures have increased
@@ -3462,9 +3004,6 @@ why more enterprises are investing in custom-                              Deplo
 integrated security architectures instead of off-the-                      needs to protect, and derisk agents working at
 shelf platforms.                                                           machine speed.9
 
-
-
-
             ‘As the time between vulnerability identification and
              exploitation vanishes, bug bounty programs, fraud-
              analytics-quality incident response, and forward-deployed,
@@ -3476,17 +3015,12 @@ shelf platforms.                                                           machi
              the competition.’
              — Marc Sorel, partner, Boston
 
-
-
-
 7
     Jack Hidary, “Non-human identities: Agentic AI’s new frontier of cybersecurity risk,” World Economic Forum, October 15, 2025.
 8
     “Google completes acquisition of Wiz,” Google press release, March 11, 2026.
 9
     “Securing the agentic enterprise: Opportunities for cybersecurity providers,” McKinsey, March 24, 2026.
-
-
 
                                                                                                       Technology Trends Outlook 2026   58
 COMPUTE AND CONNECTIVITY FRONTIERS
@@ -3506,7 +3040,6 @@ deployment rather than a breakout growth phase.
                                                                                                                                                        Range
 Score, by vector (0 = lower; 1 = higher)                                                  2022              2025                    0                  shown
 
-
               News                   Searches                Research                 Patents                  Equity investment         Talent demand
               Press reports          Search engine           Scientific               Patent filings for       Private- and public-      Job postings
               featuring trend-       queries for terms       publications on          technologies             market capital            related to trend
@@ -3514,31 +3047,18 @@ Score, by vector (0 = lower; 1 = higher)                                        
                                                              with trend                                        technologies
        1.0
 
-
-
       0.8
-
-
 
       0.6
 
-
-
       0.4
 
-
-
       0.2
-
-
 
         0
 
 Note: For each vector, we used a defined set of data sources to find occurrences of keywords associated with each of the 14 trends, screened those occurrences
 for valid mentions of activity, and indexed the resulting numbers of mentions on a 0–1 scoring scale that is relative to the trends studied.
-
-
-
 
 Latest developments                                                                     vulnerabilities, develop exploits, and launch
 Recent developments involving cybersecurity and                                         attacks much faster.10 According to IBM’s
@@ -3552,16 +3072,11 @@ trustworthy systems include the following:                                      
   Today, that window has shrunk dramatically                                            showing how frontier model cyber capabilities
   because AI enables attackers to identify                                              can accelerate vulnerability discovery and
 
-
-
 10
      James Blake, “The vulnerability crisis: How AI is shrinking the window for defense,” TechRadar, June 10, 2026.
 11
      Limor Kessem, “2026 X-Force Threat Intelligence Index: Making the case for securing identities, AI-enhanced detection and proactive risk
      management,” IBM, February 25, 2026.
-
-
-
 
                                                                                                                  Technology Trends Outlook 2026              59
           ‘Cyber and trust are often framed as defensive
@@ -3571,7 +3086,6 @@ trustworthy systems include the following:                                      
             new workflows around it. That is why trust belongs in
             the value case, not just the risk register.’
            — Roger Roberts, partner, Bay Area
-
 
      critical-infrastructure-defense testing.12 While                         machine credentials, and Palo Alto Networks’
      hackers can use AI to speed up cyberattacks,                             acquisition of Portkey adds an AI gateway
@@ -3625,8 +3139,6 @@ trustworthy systems include the following:                                      
 18
    “Keyfactor acquires InfoSec Global and CipherInsights to lead the market in quantum-safe security,” Keyfactor press release, May 13, 2025.
 
-
-
                                                                                                     Technology Trends Outlook 2026          60
                                   cloud environments, third-party models, and                              a human-only issue. In many organizations,
                                   internal knowledge systems in less predictable                           software identities such as bots or agents that
@@ -3649,8 +3161,6 @@ trustworthy systems include the following:                                      
                              — Identity is becoming a security pillar as                                payments, stablecoin settlement, and machine-
                                machine identities outnumber humans.                                     to-machine commerce (see sidebar, “Blockchain
                                Security teams can no longer treat identity as                           as a trust-enabling technology”).22
-
-
 
 Blockchain as a trust-enabling technology
 Recent developments suggest blockchain                    These shifts are not yet completely visible                designers, which barely register among
@@ -3680,9 +3190,6 @@ using Kinexys Digital Assets.3                            as marketing managers 
 3
   “J.P. Morgan Asset Management launches its first tokenized money market fund,” JPMorgan Asset Management press release, December 15, 2025.
 
-
-
-
                              19
                                 Marina Temkin, “Cyera agrees to acquire Oasis Security for $1B to safeguard proliferating AI agents,” TechCrunch, July 28, 2026.
                              20
@@ -3692,8 +3199,6 @@ using Kinexys Digital Assets.3                            as marketing managers 
                                 2026 Identity security landscape, Palo Alto Networks, May 11, 2026.
                              22
                                 “Next-generation monetary and financial system takes shape, based on a tokenised unified ledger: BIS,” BIS press release, June 24, 2025.
-
-
 
                                                                                                                                  Technology Trends Outlook 2026            61
 TALENT AND LABOR MARKETS
@@ -3709,7 +3214,6 @@ demand for technical employees who can build security tooling. The functional
 mix is more balanced than most other technology trends, indicating that
 demand for security and trust capabilities extends beyond technical build-out
 into commercialization, compliance, and enterprise operations.
-
 
 Job postings, by title, 2022–25, thousands
 
@@ -3728,25 +3232,16 @@ Job postings, by title, 2022–25, thousands
                                                                                                                               representative
       40
 
-
       20
-
 
        0
        2022                             2023                               2024                              2025
 
-
-
-
 Job postings, by business function, 2025, % share
             R&D¹        Sales and marketing²                 Operations³            General and administrative⁴                  Other⁵
 
-
                                37                                     12                     18                            19                        14
   0                              20                              40                               60                             80                              100
-
-
-
 
  ¹Roles that create or improve products, technology, or intellectual property (eg, researchers and scientists, data scientists, software engineers, AI and machine
   learning engineers, data engineers).
@@ -3755,9 +3250,6 @@ Job postings, by business function, 2025, % share
   technicians, systems and network administrators).
  ⁴Internal enabling functions (eg, finance, legal and compliance, HR and recruiting, procurement and contracts, security governance).
  ⁵Mixed or nonstandard titles that did not map directly to any function’s criteria (eg, case manager, project lead, director, data specialist).
-
-
-
 
                                                                                                                     Technology Trends Outlook 2026                     62
 TALENT AND LABOR MARKETS
@@ -3771,31 +3263,21 @@ continuous integration and continuous delivery (CI/CD), where qualified talent f
 well short of demand. Other established capabilities, such as risk management,
 crypto, and Azure-related skills, indicate a relatively strong supply of professionals.
 
-
 Talent required, % share of postings requiring skill
-
-
-
 
  65                  40                   29             29             26            22            20             X
 Cloud               Cybersecurity       Risk            Artificial     Crypto        Azure         CI/CD¹
 computing                               management      intelligence
-
 
 Talent availability, ratio of talent                to demand
 
                                              6.2×                      2.0×          1.4×
 1.0×                  3.3×                              0.3×                                        0.1×
 
-
-
 Cloud               Cybersecurity       Risk            Artificial     Crypto        Azure         CI/CD¹
 computing                               management      intelligence
 
 ¹Continuous integration and continuous delivery.
-
-
-
 
 Adoption developments                                                   Worldwide, critical-infrastructure sectors
 across the globe                                                        including energy, healthcare, telecommunications,
@@ -3827,9 +3309,6 @@ expand its investment in AI-enabled cybersecurity,
 semiconductor security, and blockchain
 infrastructure.
 
-
-
-
                                                                                              Technology Trends Outlook 2026   63
 Underlying technologies
 The technologies that power cybersecurity and trustworthy systems include the following:
@@ -3853,9 +3332,6 @@ cryptography                 computing threats and protect networks after Q-Day.
 
 Zero-trust architecture      These are security models that continuously verify users, devices, AI agents,
                              and workloads rather than assuming trust.
-
-
-
 
 Key uncertainties                                      — Platform consolidation and concentration
                                                          risk. Integrated security control planes may
@@ -3883,9 +3359,6 @@ trustworthy systems include the following:
   coordination across vendors, governments,
   and enterprises.
 
-
-
-
                                                                              Technology Trends Outlook 2026   64
        ‘Cyber defense has to match the speed of AI-enabled
          attacks. The concern is that attackers can compress
@@ -3895,9 +3368,6 @@ trustworthy systems include the following:
          leading organizations look to create agentic security
          operations across their technology stack.’
         — Charlie Lewis, partner, Connecticut
-
-
-
 
 Big questions about the future                         — How can organizations migrate to
                                                          postquantum security architectures before
@@ -3920,9 +3390,6 @@ and trustworthy systems:
   emerging geopolitical, AI-enabled, and
   quantum-related threats?
 
-
-
-
 Read more about cybersecurity and trustworthy systems
 
 Knowledge center
@@ -3941,14 +3408,10 @@ HackerOne CEO Kara Sprague on how AI is reshaping cybersecurity
 
 Stablecoins in payments: What the raw transaction numbers miss
 
-
-
-
                                                                              Technology Trends Outlook 2026   65
 07
      Advanced                                                                  higher uplink capacity, and more resilient links.
                                                                                Thus, connectivity is becoming less of a utility and
-
 
      connectivity
                                                                                more of a strategic enabler.
@@ -3983,9 +3446,6 @@ Stablecoins in payments: What the raw transaction numbers miss
      more seamlessly. Such interconnected devices                              AI applications become more distributed and
      generate more data and demand lower latency,                              increasingly embedded in day-to-day operations.
 
-
-
-
                  ‘The next chapter for telecom is built not on selling more
                    connectivity, but on delivering differentiated services
                    that enterprises are willing to pay for. Network slicing,
@@ -3995,13 +3455,8 @@ Stablecoins in payments: What the raw transaction numbers miss
                    rather than simply adding technical capability.’
                   — Martin Wrulich, senior partner, Vienna
 
-
-
-
      1
          Giacomo Dolci, Naveed Niwaz, Bulat Gaifeev, and Luca Furlani, “B2B customers have spoken. Will telcos listen?,” McKinsey, June 27, 2025.
-
-
 
                                                                                                           Technology Trends Outlook 2026            66
 AI workloads are also increasing demand for fiber,                        to 20 percent of the addressable market for existing
@@ -4034,9 +3489,6 @@ device offerings extending coverage and resilience                        links,
 beyond the reach of terrestrial networks.                                 and secure networks that improve resilience,
 Executives expect LEO to eventually capture close                         performance, or operational continuity.
 
-
-
-
             ‘Connectivity is no longer just about moving data from
               point A to point B. As AI workloads become more
               distributed, networks become part of the compute
@@ -4046,15 +3498,10 @@ Executives expect LEO to eventually capture close                         perfor
               work actually happens.’
              — Anton Lysenko, associate partner, Bay Area
 
-
-
-
 2
     “The telco reinvention: How AI can fuel value creation,” McKinsey, February 27, 2026.
 3
     Luca Fiandro, Nemanja Vucevic, Lorraine Salazar, and Shu Chern Lim, “Issue Brief: Telecom infrastructure,” McKinsey, February 27, 2026.
-
-
 
                                                                                                      Technology Trends Outlook 2026           67
 COMPUTE AND CONNECTIVITY FRONTIERS
@@ -4074,7 +3521,6 @@ networking stack.1
                                                                                                                                                            Range
 Score, by vector (0 = lower; 1 = higher)                                                      2022              2025                    0                  shown
 
-
                News                     Searches                 Research                 Patents                  Equity investment         Talent demand
                Press reports            Search engine            Scientific               Patent filings for       Private- and public-      Job postings
                featuring trend-         queries for terms        publications on          technologies             market capital            related to trend
@@ -4082,23 +3528,13 @@ Score, by vector (0 = lower; 1 = higher)                                        
                                                                  with trend                                        technologies
         1.0
 
-
-
        0.8
-
-
 
        0.6
 
-
-
        0.4
 
-
-
        0.2
-
-
 
          0
 
@@ -4107,9 +3543,6 @@ Score, by vector (0 = lower; 1 = higher)                                        
 1
     “Hewlett Packard Enterprise closes acquisition of Juniper Networks to offer industry-leading comprehensive, cloud-native, AI-driven portfolio,” Hewlett Packard
     Enterprise press release, July 2, 2025.
-
-
-
 
 Latest developments                                                                        Edge announcement illustrates this shift, with
 Recent developments involving advanced                                                     compute, networking, storage, and security
@@ -4124,13 +3557,10 @@ connectivity include the following:                                             
   stronger reliability, and more local connectivity                                        also increasing demand for high-capacity links
   closer to where data is generated. Cisco’s Unified                                       between data centers and computing clusters.
 
-
 4
      “Cisco debuts new Unified Edge platform for distributed agentic AI workloads,” Cisco press release, November 3, 2025.
 5
      Gen AI’s impact on network data traffic today, Ericsson, June 2025.
-
-
 
                                                                                                                      Technology Trends Outlook 2026               68
     Lumen, for example, invested nearly $13 billion                      — Network slicing is becoming a commercial
@@ -4199,8 +3629,6 @@ connectivity include the following:                                             
 13
    5G NTN February 2026, Global mobile Suppliers Association, February 6, 2026.
 
-
-
                                                                                                     Technology Trends Outlook 2026          69
 TALENT AND LABOR MARKETS
 
@@ -4216,7 +3644,6 @@ highlights this move from pure network build-out to growing and serving the
 customer base. Demand for specialized engineering and architecture roles,
 by contrast, remains more subdued than in 2022, pointing to a more measured
 appetite for new platform development.
-
 
 Job postings, by title, 2022–25, thousands
 
@@ -4242,18 +3669,11 @@ Job postings, by title, 2022–25, thousands
       0
       2022                              2023                               2024                               2025
 
-
-
-
 Job postings, by business function, 2025, % share
            R&D¹         Sales and marketing²                 Operations³            General and administrative⁴                  Other⁵
 
-
                                 38                                         16                            23                           10             13
   0                              20                              40                              60                              80                              100
-
-
-
 
  ¹Roles that create or improve products, technology, or intellectual property (eg, researchers and scientists, data scientists, software engineers, AI and machine
   learning engineers, data engineers).
@@ -4262,9 +3682,6 @@ Job postings, by business function, 2025, % share
   technicians, systems and network administrators).
  ⁴Internal enabling functions (eg, finance, legal and compliance, HR and recruiting, procurement and contracts, security governance).
  ⁵Mixed or nonstandard titles that did not map directly to any function’s criteria (eg, case manager, project lead, director, data specialist).
-
-
-
 
                                                                                                                      Technology Trends Outlook 2026                    70
 TALENT AND LABOR MARKETS
@@ -4279,16 +3696,11 @@ increasingly software driven. By contrast, software development and Cisco-releva
 skills are more readily available, reflecting the fact that legacy infrastructure skills
 may not map directly to next-generation connectivity needs.
 
-
 Talent required, % share of postings requiring skill
-
-
-
 
  73                  21                   18           14         14              13            13             12
 Cloud               Software            Python         Routing   Cisco           Azure         CI/CD¹          Amazon Web
 computing           development                                                                                Services
-
 
 Talent availability, ratio of talent               to demand
 
@@ -4296,14 +3708,10 @@ Talent availability, ratio of talent               to demand
 
 1.0×                  3.9×              1.8×           0.9×                      1.4×           0.1×           0.9×
 
-
 Cloud               Software            Python         Routing   Cisco           Azure         CI/CD¹          Amazon Web
 computing           development                                                                                Services
 
 ¹Continuous integration and continuous delivery.
-
-
-
 
 Adoption developments                                             In emerging markets, adoption is often more
 across the globe                                                  about expanding coverage. Fixed wireless access,
@@ -4334,7 +3742,6 @@ Korea, and other Asian markets remain central to                  solves a speci
 5G-Advanced, 6G research, dense mobile networks,                  gaps, network congestion, public safety, industrial
 and the use of advanced connectivity in factories,                automation, AI-ready data transport, or enterprise
 ports, and logistics operations.                                  security and reliability.
-
 
                                                                                          Technology Trends Outlook 2026     71
 Underlying technologies
@@ -4367,9 +3774,6 @@ Wi-Fi 6 and Wi-Fi 7           Wi-Fi 6 and 7 are local wireless technologies that
                               speed, reliability, and performance in homes, offices, campuses, factories,
                               and other dense indoor environments.
 
-
-
-
 Key uncertainties                                       — Commercial scale of private, programmable,
 The major uncertainties affecting advanced                and differentiated networks. Private wireless,
 connectivity include the following:                       network slicing, and software-based network
@@ -4391,9 +3795,6 @@ connectivity include the following:                       network slicing, and s
   demand remain uncertain, particularly as AI
   workloads shift among devices, enterprise sites,      — Complexity, resilience, and energy demands
   cloud platforms, and data centers.                      of next-generation networks. AI-enabled
-
-
-
 
                                                                               Technology Trends Outlook 2026   72
    radio access networks, cloud-based network             — How will AI change network demand, including
@@ -4418,9 +3819,6 @@ advanced connectivity:
   providers create sustainable revenue beyond               more critical to companies, governments, and
   basic data transport?                                     public infrastructure?
 
-
-
-
 Read more about advanced connectivity
 
 Knowledge center
@@ -4438,14 +3836,10 @@ The critical bets on the future of telco value creation
 Becoming an AI-native telco: Indosat Ooredoo Hutchison
 reimagines the telecom of the future
 
-
-
-
                                                                               Technology Trends Outlook 2026    73
 08
      Immersive-reality                                                        around them. A crucial part of that shift is real-time
                                                                               on-device inference, which allows wearables to
-
 
      technologies
                                                                               process what they see and hear locally, enabling
@@ -4493,14 +3887,9 @@ reimagines the telecom of the future
      smart glasses and other spatial devices change that                      Pro weighs 750 to 800 grams and supports up to
      proposition, allowing users to interact with the world                   2.5 hours of general use, while Samsung’s Galaxy XR
 
-
-
-
      1
          “AI glasses v21 software update: Conversation focus, Meta AI improvements, & more,” blog entry by Lisa Brown Jaloza, Meta,
          December 16, 2025.
-
-
 
                                                                                                         Technology Trends Outlook 2026   74
 headset weighs 545 grams and supports up to two                           Enterprise adoption of immersive reality
@@ -4524,9 +3913,6 @@ and that in-app purchases increased more than                             the ch
 the VR market had not accelerated as quickly                              to justify companies integrating them into
 as anticipated.5                                                          existing workflows.
 
-
-
-
           ‘Organizations will continue to adopt immersive reality
            wherever it creates material business value. This varies
            across industries, but the clearest opportunities remain
@@ -4539,9 +3925,6 @@ as anticipated.5                                                          existi
            complex physical workflows, such as warehouse operations.’
            — Hamza Khan, partner, Riyadh
 
-
-
-
 2
   “Meta Ray-Ban Display: AI glasses with an EMG wristband,” Meta, September 17, 2025.
 3
@@ -4550,8 +3933,6 @@ as anticipated.5                                                          existi
   “Augmented and virtual reality headsets market insights,” IDC, updated July 1, 2026.
 5
   Chris Pruett, “The state of the VR ecosystem: Building a sustainable future,” Game Developers Conference, San Francisco, CA, March 19, 2026.
-
-
 
                                                                                                      Technology Trends Outlook 2026          75
 COMPUTE AND CONNECTIVITY FRONTIERS
@@ -4572,7 +3953,6 @@ activity have cooled.
                                                                                                                                                        Range
 Score, by vector (0 = lower; 1 = higher)                                                  2022              2025                    0                  shown
 
-
             News                     Searches                Research                 Patents                  Equity investment         Talent demand
             Press reports            Search engine           Scientific               Patent filings for       Private- and public-      Job postings
             featuring trend-         queries for terms       publications on          technologies             market capital            related to trend
@@ -4580,35 +3960,20 @@ Score, by vector (0 = lower; 1 = higher)                                        
                                                              with trend                                        technologies
   0.30
 
-
-
   0.25
-
-
 
   0.20
 
-
-
    0.15
-
-
 
   0.10
 
-
-
   0.05
-
-
 
       0
 
 Note: For each vector, we used a defined set of data sources to find occurrences of keywords associated with each of the 14 trends, screened those occurrences
 for valid mentions of activity, and indexed the resulting numbers of mentions on a 0–1 scoring scale that is relative to the trends studied.
-
-
-
 
                                                                                                                  Technology Trends Outlook 2026                  76
 Latest developments                                                            the first half of 2025, for example.8 Bloomberg’s
@@ -4651,9 +4016,6 @@ technologies include the following:                                            r
   reported that sales of Ray-Ban Meta AI glasses                               action-labeled video data sets and focusing on
   grew more than 200 percent year over year in                                 transfer to the real world.12
 
-
-
-
 6
    “Meta Ray-Ban Display: Breakthrough AI glasses available now,” blog entry, Meta, September 30, 2025.
 7
@@ -4668,8 +4030,6 @@ technologies include the following:                                            r
    “Intelligent eyewear is coming this fall,” blog entry by Shahram Izadi, Google, May 19, 2026.
 12
    Rebecca Bellan, “General Intuition lands $134M seed to teach agents spatial reasoning using video game clips,” TechCrunch, October 16, 2025.
-
-
 
                                                                                                       Technology Trends Outlook 2026          77
 — Real-time AI inference is moving onto the                                  neural wristband, reflects another: a vertically
@@ -4705,9 +4065,6 @@ technologies include the following:                                            r
   AI-powered smart glasses in 2025 and launched                           the operative field, providing surgeons with
   Ray-Ban Display with an in-lens screen and                              real-time guidance.18
 
-
-
-
 13
    “Smart glasses, rebuilt for privacy: Brilliant Labs, Neuphonic & TheStage AI move AI off the cloud,” Business Wire, March 5, 2026.
 14
@@ -4722,8 +4079,6 @@ technologies include the following:                                            r
    London, March 19, 2026.
 18
    “Medivis first to receive FDA clearance for augmented reality navigation in neurosurgery,” Medivis press release, December 16, 2025.
-
-
 
                                                                                                   Technology Trends Outlook 2026            78
 TALENT AND LABOR MARKETS
@@ -4741,7 +4096,6 @@ tracking, and content generation, as well as product reliability. Software
 engineers still anchor demand, but the broader pattern points to a leaner
 market focused on R&D to make immersive systems more useful, dependable,
 and commercially viable.
-
 
 Job postings, by title, 2022–25, thousands
 
@@ -4770,18 +4124,11 @@ Job postings, by title, 2022–25, thousands
      0
      2022                               2023                               2024                              2025
 
-
-
-
 Job postings, by business function, 2025, % share
           R&D¹          Sales and marketing²                 Operations³            General and administrative⁴                  Other⁵
 
-
                                           51                                                 14                      16                  9              10
  0                               20                              40                               60                             80                              100
-
-
-
 
  ¹Roles that create or improve products, technology, or intellectual property (eg, researchers and scientists, data scientists, software engineers, AI and machine
   learning engineers, data engineers).
@@ -4790,9 +4137,6 @@ Job postings, by business function, 2025, % share
   technicians, systems and network administrators).
  ⁴Internal enabling functions (eg, finance, legal and compliance, HR and recruiting, procurement and contracts, security governance).
  ⁵Mixed or nonstandard titles that did not map directly to any function’s criteria (eg, case manager, project lead, director, data specialist).
-
-
-
 
                                                                                                                     Technology Trends Outlook 2026                     79
 TALENT AND LABOR MARKETS
@@ -4806,28 +4150,19 @@ how immersive systems increasingly depend on real-time sensing and spatial conte
 contrast, general skills such as C++, Python, and machine learning are in a surplus, and AR
 and VR development is roughly keeping pace with demand.
 
-
 Talent required, % share of postings requiring skill
-
-
-
 
  49             36             30            19             17             16
 Virtual        Machine        Augmented     3D             Python         C++
 reality        learning       reality
-
 
 Talent availability, ratio of talent   to demand
 
                                                                                  9.2×
 1.1×             4.3×         1.2×          0.8×           1.8×
 
-
 Virtual        Machine        Augmented     3D             Python         C++
 reality        learning       reality
-
-
-
 
 Adoption developments                                        uneven than enterprise adoption because product
 across the globe                                             availability, camera norms, privacy expectations,
@@ -4855,7 +4190,6 @@ The United States remains an important early                 better than a smart
 market for consumer AI smart glasses, supported              path is less clear when the device is mainly a novelty,
 by major platform players and retail availability.           entertainment channel, or replacement for a screen
 Consumer adoption is more geographically                     that already works well.
-
 
                                                                                    Technology Trends Outlook 2026   80
 Underlying technologies
@@ -4888,9 +4222,6 @@ tracking systems               awareness, eye-tracking, and hand-tracking system
 Spatial computing              Spatial computing is the interface layer that lets the surrounding 3D space
                                act as the canvas.
 
-
-
-
 Key uncertainties                                            and contextual information about surrounding
 The major uncertainties affecting immersive-reality          people and spaces. That raises concerns about
 technologies include the following:                          surveillance, misuse, and bystander consent and
@@ -4910,9 +4241,6 @@ technologies include the following:                          surveillance, misus
 — Privacy and social acceptability. Immersive               monitoring, accessibility, content moderation,
   devices can capture images, audio, location               and privacy will also shape how quickly
   data, biometrics, eye movements, gestures,                immersive systems scale.
-
-
-
 
                                                                                Technology Trends Outlook 2026     81
 Big questions about the future                         — How can companies design immersive
@@ -4936,9 +4264,6 @@ reality technologies:
   from immersive technology, and which will
   remain compelling but hard to scale?
 
-
-
-
 Read more about immersive-reality technologies
 
 Knowledge center
@@ -4949,14 +4274,10 @@ The future of video entertainment: Immersive, gamified, and diverse
 
 What AI could mean for film and TV production and the industry’s future
 
-
-
-
                                                                            Technology Trends Outlook 2026   82
 09
      Quantum                                                                    today’s systems have not yet shown an advantage
                                                                                 over classical computing for practical problems.
-
 
      technologies
                                                                                 Quantum communication is closer to enterprise
@@ -5006,16 +4327,11 @@ What AI could mean for film and TV production and the industry’s future
      investment and research attention, but most                                current commercial maturity. For most companies,
      business use cases remain experimental, and                                near-term adoption is focused on identifying
 
-
-
-
      1
          “NIST releases first 3 finalized post-quantum encryption standards,” National Institute of Standards and Technology press release,
          August 13, 2024.
      2
          “McKinsey Quantum Technology Monitor 2026: A commercial tipping point,” McKinsey, April 28, 2026.
-
-
 
                                                                                                            Technology Trends Outlook 2026     83
 quantum-suitable problems, testing hybrid                                             be engineered, manufactured, integrated, and tied
@@ -5026,9 +4342,6 @@ for postquantum migration.                                                      
 Overall, the constraint is no longer whether                                          and quantum sensing may offer clearer near-term
 quantum effects can be demonstrated in controlled                                     paths to deployment.
 settings. It is whether quantum technologies can
-
-
-
 
 COMPUTE AND CONNECTIVITY FRONTIERS
 
@@ -5045,7 +4358,6 @@ grew only modestly off a small base.
                                                                                                                                                           Range
 Score, by vector (0 = lower; 1 = higher)                                                     2022              2025                    0                  shown
 
-
                News                     Searches                 Research                 Patents                 Equity investment         Talent demand
                Press reports            Search engine            Scientific               Patent filings for      Private- and public-      Job postings
                featuring trend-         queries for terms        publications on          technologies            market capital            related to trend
@@ -5053,23 +4365,13 @@ Score, by vector (0 = lower; 1 = higher)                                        
                                                                  with trend                                       technologies
      0.25
 
-
-
      0.20
-
-
 
       0.15
 
-
-
       0.10
 
-
-
      0.05
-
-
 
          0
 
@@ -5078,9 +4380,6 @@ Score, by vector (0 = lower; 1 = higher)                                        
 1
     Numbers differ slightly from McKinsey’s 2026 Quantum Technology Monitor report due to small variances in which investments were qualified
     as quantum related.
-
-
-
 
                                                                                                                     Technology Trends Outlook 2026               84
 Latest developments                                                         quantum methods for engineering optimization.4
@@ -5129,9 +4428,6 @@ technologies include the following:
   for a chemical reaction used in small-molecule                          computing infrastructure and improving access
   drug synthesis, while BMW has explored                                  to global supply chains and sovereign quantum-
 
-
-
-
 3
   “Aramco and Pasqal launch Saudi Arabia’s first quantum computer and Middle East’s first commercial quantum computing as a service
   platform,” Pasqal press release, May 18, 2026; “Quantinuum announces commercial launch of new Helios quantum computer that offers
@@ -5145,8 +4441,6 @@ technologies include the following:
 6
   “Amazon Web Services announces a new quantum computing chip,” Amazon, February 27, 2025; “Our Quantum Echoes algorithm is a big step
   toward real-world applications for quantum computing,” blog entry by Hartmut Neven and Vadim Smelyanskiy, Google, October 22, 2025.
-
-
 
                                                                                                   Technology Trends Outlook 2026         85
     as-a-service clouds that strengthen national                          — Quantum key distribution is advancing, but
@@ -5191,9 +4485,6 @@ technologies include the following:
   certificates, and build systems that can rotate                           effects to measurement problems already
   algorithms if weaknesses emerge.                                          present in semiconductor manufacturing.
 
-
-
-
 7
    “Department of Commerce announces letters of intent with 9 companies for $2 billion to accelerate U.S. leadership in quantum computing,”
    National Institute of Standards and Technology press release, May 21, 2026.
@@ -5215,8 +4506,6 @@ technologies include the following:
    “QD plans €152 million investment in next-gen quantum-based chip inspection facility in Munich, Germany,” QuantumDiamonds press release,
    December 15, 2025.
 
-
-
                                                                                                      Technology Trends Outlook 2026          86
 TALENT AND LABOR MARKETS
 
@@ -5233,7 +4522,6 @@ Demand has strengthened for quantum scientists and engineers, postdoctoral
 researchers, and research technicians, with quantum scientists and engineers
 now the single largest role. At a functional level, this underscores a continued
 focus on specialized R&D and operational hardware scaling.
-
 
 Job postings, by title, 2022–25, thousands
 
@@ -5253,25 +4541,16 @@ Job postings, by title, 2022–25, thousands
 
       2
 
-
       1
-
 
       0
       2022                              2023                               2024                              2025
 
-
-
-
 Job postings, by business function, 2025, % share
           R&D¹          Sales and marketing²                 Operations³            General and administrative⁴                  Other⁵
 
-
                                           59                                                          8              12                 12              9
   0                              20                              40                              60                              80                              100
-
-
-
 
  ¹Roles that create or improve products, technology, or intellectual property (eg, researchers and scientists, data scientists, software engineers, AI and machine
   learning engineers, data engineers).
@@ -5280,9 +4559,6 @@ Job postings, by business function, 2025, % share
   technicians, systems and network administrators).
  ⁴Internal enabling functions (eg, finance, legal and compliance, HR and recruiting, procurement and contracts, security governance).
  ⁵Mixed or nonstandard titles that did not map directly to any function’s criteria (eg, case manager, project lead, director, data specialist).
-
-
-
 
                                                                                                                     Technology Trends Outlook 2026                     87
 TALENT AND LABOR MARKETS
@@ -5295,28 +4571,19 @@ quantum expertise and modern software infrastructure. Talent in both of
 these core areas is keeping pace with demand. General skills such as C++,
 Python, machine learning, and cybersecurity also are well supplied.
 
-
 Talent required, % share of postings requiring skill
-
-
-
 
      94            70                32                29                17                 16                15
 Cloud             Quantum           Python            Machine           Algorithms        C++                Cybersecurity
 computing         computing                           learning
-
 
 Talent availability, ratio of talent            to demand
 
                                                                                                   9.2×
 1.0×              1.3×              1.8×                  4.3×          1.2×                                   3.3×
 
-
 Cloud             Quantum           Python            Machine           Algorithms         C++               Cybersecurity
 computing         computing                           learning
-
-
-
 
 Adoption developments                                                     investment in quantum manufacturing incentives
 across the globe                                                          and the Trump administration’s June 2026 executive
@@ -5336,9 +4603,6 @@ quantum development, venture investment, and                              world�
 government-backed commercialization programs.                             quantum key distribution link, connecting Beijing
 The US Department of Commerce’s $2 billion                                to Stellenbosch, South Africa, over a distance of
 
-
-
-
 14
    “Department of Commerce announces letters of intent with 9 companies for $2 billion to accelerate U.S. leadership in quantum computing,”
    National Institute of Standards and Technology press release, May 21, 2026; “Ushering in the next frontier of quantum innovation,” Executive
@@ -5347,8 +4611,6 @@ The US Department of Commerce’s $2 billion                                to S
 15
    “NIST releases first 3 finalized post-quantum encryption standards,” National Institute of Standards and Technology press release,
    August 13, 2024.
-
-
 
                                                                                                      Technology Trends Outlook 2026          88
 more than 12,900 kilometers.16 Access to Western                      results: Euro-Q-Exa, Europe’s latest quantum
@@ -5377,18 +4639,12 @@ Germany, and the Netherlands are collaborating                        proofs of 
 to establish a European quantum ecosystem.                            classical solutions, and building internal capability
 These investments are beginning to yield concrete                     rather than deploying production systems.21
 
-
-
-
          ‘The next milestone for quantum is not simply building
            larger computers. Progress increasingly depends on
            integrating hardware, error correction, software, and
            classical computing into reliable systems that can solve
            real-world problems.’
            — Henning Soller, partner, Frankfurt
-
-
-
 
 16
    Hideki Tomoshige and Phillip Singerman, “Understanding China’s quest for quantum advancement,” Center for Strategic and International
@@ -5405,8 +4661,6 @@ These investments are beginning to yield concrete                     rather tha
    “McKinsey Quantum Technology Monitor 2026: A commercial tipping point,” McKinsey, April 28, 2026.
 21
    “McKinsey Quantum Technology Monitor 2026: A commercial tipping point,” McKinsey, April 28, 2026.
-
-
 
                                                                                                 Technology Trends Outlook 2026        89
 Underlying technologies
@@ -5441,17 +4695,11 @@ Qubit hardware               These platforms hold the basic units of information
 platforms                    built using approaches such as superconducting circuits, trapped ions,
                              neutral atoms, photonics, spin-based systems, and topological designs.
 
-
-
-
        ‘With the latest advancements in quantum computing,
         adopting quantum cryptography has become a strategic
         business decision today, even as broader quantum use
         cases continue to mature.’
         — Martina Gschwendtner, associate partner, Munich
-
-
-
 
                                                                              Technology Trends Outlook 2026   90
 Key uncertainties                                         will need to expand before quantum can become
@@ -5481,9 +4729,6 @@ technologies include the following:
 — Commercial scaling. Supply chains, specialized         security approaches?
   components, and sustained customer demand
 
-
-
-
 Read more about quantum technologies
 
 Knowledge center
@@ -5500,9 +4745,6 @@ How quantum technologies could rebalance the sustainability equation
 
 Quantum communication and computing: Elevating the banking sector
 
-
-
-
                                                                           Technology Trends Outlook 2026   91
 Cutting-edge
      engineering
@@ -5511,7 +4753,6 @@ Quantum communication and computing: Elevating the banking sector
 10
      Future of                                                                    worldwide in 2024 alone.2 General-purpose
                                                                                   robots, or those used outside of the fixed settings
-
 
      robotics
                                                                                   of specialized robots, are also expanding: Almost
@@ -5559,8 +4800,6 @@ Quantum communication and computing: Elevating the banking sector
      of the market, with an estimated five million now                            relying only on predefined paths or task-specific
      in operation globally and 542,000 put into service                           code, next-generation robots will interpret visual
 
-
-
      1
        “The age of thinking machines: Perspectives on the future of robotics,” McKinsey, June 24, 2026.
      2
@@ -5572,8 +4811,6 @@ Quantum communication and computing: Elevating the banking sector
        “Service robots see global growth boom,” IFR press release, October 7, 2025.
      4
        “Will embodied AI create robotic coworkers?,” McKinsey, June 30, 2025.
-
-
 
                                                                                                               Technology Trends Outlook 2026           93
 inputs, follow natural-language instructions,                          including most high-precision gear systems, servo
@@ -5626,7 +4863,6 @@ among the top producers—a position supported                           help re
 by China’s strengths in the robotics supply chain.7                    will need to clearly see where robots can create
 China manufactures many key components,                                value rather than just technical wizardry.
 
-
 5
   “Humanoid robots: Crossing the chasm from concept to commercial reality,” McKinsey, October 15, 2025.
 6
@@ -5635,8 +4871,6 @@ China manufactures many key components,                                value rat
   “Chinese firms dominated global humanoid robot shipments in 2025,” Bloomberg, January 8, 2026.
 8
   “China makes AI-powered robots core of national strategy,” IFR press release, May 5, 2026.
-
-
 
                                                                                                  Technology Trends Outlook 2026        94
 CUTTING-EDGE ENGINEERING
@@ -5655,7 +4889,6 @@ are spurring early commercial momentum.
                                                                                                                                                        Range
 Score, by vector (0 = lower; 1 = higher)                                                  2022              2025                    0                  shown
 
-
             News                     Searches                Research                 Patents                  Equity investment         Talent demand
             Press reports            Search engine           Scientific               Patent filings for       Private- and public-      Job postings
             featuring trend-         queries for terms       publications on          technologies             market capital            related to trend
@@ -5663,31 +4896,18 @@ Score, by vector (0 = lower; 1 = higher)                                        
                                                              with trend                                        technologies
     0.25
 
-
-
     0.20
-
-
 
     0.15
 
-
-
     0.10
 
-
-
     0.05
-
-
 
        0
 
 Note: For each vector, we used a defined set of data sources to find occurrences of keywords associated with each of the 14 trends, screened those occurrences
 for valid mentions of activity, and indexed the resulting numbers of mentions on a 0–1 scoring scale that is relative to the trends studied.
-
-
-
 
 Latest developments                                                                     DeepMind’s Gemini 2.0 introduced native
 Recent developments involving the future of                                             multimodal reasoning and agent capabilities
@@ -5705,8 +4925,6 @@ robotics include the following:                                                 
 9
     “Introducing Gemini 2.0: Our new AI model for the agentic era,” blog entry by Demis Hassabis, Koray Kavukcuoglu, and Sundar Pichai, Google,
     December 11, 2024; “Gemini Robotics ER 2,” Google blog entry, July 30, 2026.
-
-
 
                                                                                                                  Technology Trends Outlook 2026              95
      trajectories across 22 embodiments are making                              start-ups are testing mobile manipulators and
@@ -5751,9 +4969,6 @@ robotics include the following:                                                 
   a humanoid bipedal design, both established                                manipulation remain the hardest bridges to
   robotics companies and emerging cobot                                      cross. Battery management, fleet operations,
 
-
-
-
 10
    Moo Jin Kim, Chelsea Finn, and Percy Liang, “Fine-tuning vision-language-action models: Optimizing speed and success,” arXiv, April
    28, 2025, arXiv:2502.19645; Abby O’Neill et al., “Open X-embodiment: Robotic learning datasets and RT-X models,” arXiv, May 14, 2025,
@@ -5775,8 +4990,6 @@ robotics include the following:                                                 
    begins mass production and delivery, with orders exceeding 800 million yuan,” Ubtech press release, November 17, 2025.
 17
    “Neo home robot,” 1X Technologies, accessed July 2, 2026.
-
-
 
                                                                                                       Technology Trends Outlook 2026              96
      and energy requirements are making continuous                             and reliability data, the robot operator receives
@@ -5809,9 +5022,6 @@ robotics include the following:                                                 
   creates a structural feedback loop with aligned                           but by integrating robots into existing
   incentives: The deployer receives performance                             brownfield plants.
 
-
-
-
           ‘For decades, robots could repeat only what they were
             programmed to do. Physical AI breaks that limit: With
             foundation models, machines can now perceive, reason, and
@@ -5820,9 +5030,6 @@ robotics include the following:                                                 
             be won less by the impressive demo than by making these
             systems reliable enough for everyday operations.’
            — Christian Jansen, partner, Hamburg
-
-
-
 
 18
    “Robot grasping and manipulation for assembly,” National Institute of Standards and Technology, accessed July 2, 2026.
@@ -5837,8 +5044,6 @@ robotics include the following:                                                 
 22
    “Korean government backs AI-driven autonomous factories,” Asia Manufacturing Review, September 18, 2025.
 
-
-
                                                                                                       Technology Trends Outlook 2026           97
 TALENT AND LABOR MARKETS
 
@@ -5850,7 +5055,6 @@ and research. Machine learning engineers are now the single largest role.
 Automation engineers and data scientists also saw strong growth, reflecting
 the rising importance of skills related to robot perception, model training, and
 control systems. The functional mix skews toward R&D in this frontier field.
-
 
 Job postings, by title, 2022–25, thousands
 
@@ -5869,25 +5073,16 @@ Job postings, by title, 2022–25, thousands
                                                                                                                               Research engineer
       4
 
-
       2
-
 
       0
       2022                              2023                               2024                               2025
 
-
-
-
 Job postings, by business function, 2025, % share
            R&D¹         Sales and marketing²                 Operations³            General and administrative⁴                  Other⁵
 
-
                                                      63                                                   6             12                 11             8
   0                              20                              40                              60                              80                              100
-
-
-
 
  ¹Roles that create or improve products, technology, or intellectual property (eg, researchers and scientists, data scientists, software engineers, AI and machine
   learning engineers, data engineers).
@@ -5896,9 +5091,6 @@ Job postings, by business function, 2025, % share
   technicians, systems and network administrators).
  ⁴Internal enabling functions (eg, finance, legal and compliance, HR and recruiting, procurement and contracts, security governance).
  ⁵Mixed or nonstandard titles that did not map directly to any function’s criteria (eg, case manager, project lead, director, data specialist).
-
-
-
 
                                                                                                                      Technology Trends Outlook 2026                    98
 TALENT AND LABOR MARKETS
@@ -5911,16 +5103,11 @@ real settings. Technical skills such as C++, deep learning, and machine
 learning are abundant. The harder constraint is finding people who can
 connect AI with hardware, controls, and deployment.
 
-
 Talent required, % share of postings requiring skill
-
-
-
 
  63                   42               38                36                26              21              21             21
 Machine             Python            Cloud             Reinforcement Optimization        PyTorch         C++            Deep learning
 learning                              computing         learning
-
 
 Talent availability, ratio of talent              to demand
 
@@ -5928,12 +5115,8 @@ Talent availability, ratio of talent              to demand
       4.3×          1.8×                                1.4×              0.1×            1.3×                                 4.6×
                                       1.0×
 
-
 Machine              Python           Cloud             Reinforcement Optimization        PyTorch         C++            Deep learning
 learning                              computing         learning
-
-
-
 
 Adoption developments                                                      The United States remains a major center for
 across the globe                                                           robotics start-ups, physical AI models, software,
@@ -5959,20 +5142,14 @@ at the center of its 15th Five-Year Plan, signaling a
 strategic shift toward AI-powered robots as part of                        Across sectors, manufacturing and logistics
 its modern industrial system.                                              continue to lead in robotics deployments.
 
-
 23
      “Global robot demand in factories doubles over 10 years,” IFR, September 25, 2025.
-
-
 
                                                                                                     Technology Trends Outlook 2026    99
 Healthcare, agriculture, hospitality, retail, and       dynamic and safety critical. Near-term construction
 food service are advancing more gradually.              robotics is therefore more likely to focus on
 Construction is promising but remains one of the        specific tasks such as layout, inspection, and
 hardest environments for robots because sites are       repetitive installation.
-
-
-
 
 Underlying technologies
 The technologies that power the future of robotics include the following:
@@ -6010,9 +5187,6 @@ Vision-language models           These models help robots interpret scenes, reas
 (VLMs) and vision-language-      happening, and convert visual and language inputs into actions.
 action (VLA) systems
 
-
-
-
        ‘The next wave of robotics adoption will be determined less
          by impressive demonstrations than by measurable business
          outcomes. Organizations will scale general-purpose robots
@@ -6020,8 +5194,6 @@ action (VLA) systems
          continuity in repeatable workflows. The companies that lead
          will be those that redesign operations with robotics.’
         — Ani Kelkar, partner, Boston
-
-
 
                                                                              Technology Trends Outlook 2026   100
 Key uncertainties                                         — Governance and trust. More autonomous
@@ -6067,9 +5239,6 @@ robotics include the following:
   specialized automation, especially outside clear
   workflows and controlled environments.
 
-
-
-
 Read more about the future of robotics
 
 Knowledge center
@@ -6084,14 +5253,10 @@ The age of thinking machines: Perspectives on the future of robotics
 
 Agents, robots, and us: Skill partnerships in the age of AI
 
-
-
-
                                                                                Technology Trends Outlook 2026   101
 11
      Future of                                                                     to collaborate to update infrastructure, define
                                                                                    new regulatory and safety frameworks, and meet
-
 
      mobility
                                                                                    consumer demand for new modes of transport. In
@@ -6140,7 +5305,6 @@ Agents, robots, and us: Skill partnerships in the age of AI
      It also hinges on solving wider challenges. Scaling                           pursuing higher levels of autonomy for consumer
      will require governments and the private sector                               vehicles, but broad deployment will depend on
 
-
      1
        Global Energy Review 2026, IEA, April 20, 2026.
      2
@@ -6151,8 +5315,6 @@ Agents, robots, and us: Skill partnerships in the age of AI
        assist with steering, braking, or accelerating, but the human driver must stay engaged and be ready to take control of the vehicle at any time.
        In L3, the vehicle can perform all driving tasks under certain conditions, but the driver must be prepared to take control when requested. In L4,
        the vehicle can drive itself without human intervention within specific mapped areas or operating conditions.
-
-
 
                                                                                                                 Technology Trends Outlook 2026            102
 safety validation, regulatory approval, liability                          also advancing through the electrification and
@@ -6179,9 +5341,6 @@ stabilizing after earlier oversupply and are                               quick
 increasingly being integrated into city transport                          infrastructure readiness, regulatory approval, safety
 systems. Maritime and industrial mobility are                              validation, and user trust.
 
-
-
-
             ‘Mobility is becoming a software-defined system where
               value comes as much from data, software, and fleet
               operations as from the vehicle itself. The winners will
@@ -6190,16 +5349,11 @@ systems. Maritime and industrial mobility are                              valid
               and operating experience.’
              — Andreas Breiter, partner, Bay Area
 
-
-
-
 4
     McKinsey conducted a survey of leaders in the autonomous-driving industry in January 2025. Respondents were 91 decision-makers (43
     from the European Union, 35 from North America, and 13 from Asia) and included leaders from start-ups and incumbents in automotive,
     transportation, and software, as well as supporting institutions such as universities and mapping and navigation companies. For more, see
     “Where to next? Insights from autonomous-vehicle experts,” McKinsey, January 6, 2026.
-
-
 
                                                                                                       Technology Trends Outlook 2026            103
 CUTTING-EDGE ENGINEERING
@@ -6218,7 +5372,6 @@ innovation as the industry consolidates around proven applications.
                                                                                                                                                       Range
 Score, by vector (0 = lower; 1 = higher)                                                  2022              2025                    0                 shown
 
-
             News                     Searches                Research                 Patents                  Equity investment         Talent demand
             Press reports            Search engine           Scientific               Patent filings for       Private- and public-      Job postings
             featuring trend-         queries for terms       publications on          technologies             market capital            related to trend
@@ -6226,31 +5379,18 @@ Score, by vector (0 = lower; 1 = higher)                                        
                                                              with trend                                        technologies
      0.5
 
-
-
      0.4
-
-
 
      0.3
 
-
-
      0.2
 
-
-
       0.1
-
-
 
        0
 
 Note: For each vector, we used a defined set of data sources to find occurrences of keywords associated with each of the 14 trends, screened those occurrences
 for valid mentions of activity, and indexed the resulting numbers of mentions on a 0–1 scoring scale that is relative to the trends studied.
-
-
-
 
 Latest developments                                                                     3.4 million fully driverless operational rides in the
 Recent developments involving the future of                                             fourth quarter of 2025 and more than 20 million
@@ -6264,13 +5404,10 @@ mobility include the following:                                                 
   15 million trips in 2025 and exceeded 20 million                                      and dependent on regulatory approval, fleet
   lifetime trips.5 Baidu’s Apollo Go reported                                           execution, and public trust. Regional patterns
 
-
 5
     “Delivering more for our riders in a year of incredible growth,” Waymo, December 10, 2025.
 6
     “Baidu announces fourth quarter and fiscal year 2025 results,” Baidu press release, February 26, 2026.
-
-
 
                                                                                                                  Technology Trends Outlook 2026             104
     are also emerging: The United States has seen                            Leveraging simplified pack architecture, lower-
@@ -6310,9 +5447,6 @@ mobility include the following:                                                 
   €64 per kilowatt-hour (kWh) and about €82 per                           grid capacity, equipment availability, and the
   kWh for nickel manganese cobalt (NMC) packs.                            pace at which high-power standards, such as
 
-
-
-
 7
    “UNECE adopts first-ever global rules allowing fully autonomous vehicles,” United Nations Economic Commission for Europe press
    release, June 24, 2026.
@@ -6334,8 +5468,6 @@ mobility include the following:                                                 
    Wood Mackenzie, October 15, 2025.
 14
     Global EV Outlook 2026: Growing sales amid an energy crisis, IEA, May 20, 2026.
-
-
 
                                                                                                    Technology Trends Outlook 2026        105
      megawatt charging systems, move from early                                progress. In 2025, the Federal Aviation
@@ -6376,9 +5508,6 @@ mobility include the following:                                                 
   flight demonstrations toward more structured                               nine million deliveries via a fleet of over 2,700
   operations. This shift is supported by regulatory                          robots across more than 270 locations and
 
-
-
-
 15
     “Aurora begins commercial driverless trucking in Texas, ushering in a new era of freight,” Aurora Innovation press release, May 1, 2025.
 16
@@ -6396,8 +5525,6 @@ mobility include the following:                                                 
 21
    “Serve Robotics builds 2,000 autonomous delivery robots, creating largest sidewalk delivery fleet in the U.S.,” Serve Robotics press release,
    December 12, 2025.
-
-
 
                                                                                                       Technology Trends Outlook 2026         106
      had partnered with Uber Eats to expand                                    being treated as part of the urban mobility
@@ -6440,9 +5567,6 @@ mobility include the following:                                                 
   improve cost management and unit economics.                               systems, but the segment remains focused on
   Shared bikes and scooters are now increasingly                            route-specific deployments.
 
-
-
-
 22
    “Starship Technologies and Uber Eats launch autonomous delivery partnership,” Starship Technologies press release, November 20, 2025.
 23
@@ -6460,8 +5584,6 @@ mobility include the following:                                                 
 28
    “MPA and NYK Group advance collaborative efforts on maritime autonomous surface ship trials,” NYK press release, June 5, 2025.
 
-
-
                                                                                                      Technology Trends Outlook 2026         107
 TALENT AND LABOR MARKETS
 
@@ -6475,7 +5597,6 @@ largest role, and operations managers have held up better comparatively,
 pointing to a market increasingly focused on running and maintaining mobility
 systems at scale. At a functional level, over a third of mobility job postings are
 in operations, the highest share of any trend.
-
 
 Job postings, by title, 2022–25, thousands
 
@@ -6493,26 +5614,16 @@ Job postings, by title, 2022–25, thousands
       10
                                                                                                                               System engineer
 
-
        5
-
-
 
       0
       2022                              2023                               2024                              2025
 
-
-
-
 Job postings, by business function, 2025, % share
            R&D¹         Sales and marketing²                 Operations³            General and administrative⁴                  Other⁵
 
-
                         29                            10                                    37                                        13               11
   0                              20                              40                              60                              80                              100
-
-
-
 
  ¹Roles that create or improve products, technology, or intellectual property (eg, researchers and scientists, data scientists, software engineers, AI and machine
   learning engineers, data engineers).
@@ -6521,9 +5632,6 @@ Job postings, by business function, 2025, % share
   technicians, systems and network administrators).
  ⁴Internal enabling functions (eg, finance, legal and compliance, HR and recruiting, procurement and contracts, security governance).
  ⁵Mixed or nonstandard titles that did not map directly to any function’s criteria (eg, case manager, project lead, director, data specialist).
-
-
-
 
                                                                                                                     Technology Trends Outlook 2026                   108
 TALENT AND LABOR MARKETS
@@ -6536,28 +5644,19 @@ openings. However, in artificial intelligence and optimization, supply falls
 short of open roles. These gaps could constrain growth in autonomous-
 vehicle expansion.
 
-
 Talent required, % share of postings requiring skill
-
-
-
 
  31                  13                13               13                11               9              8
 Fleet               Logistics         Cloud            Artificial       Sustainability    Python         Optimization
 management                            computing        intelligence
-
 
 Talent availability, ratio of talent              to demand
 
      4.0×                                                                1.2×             1.8×
                     0.8×              1.0×             0.3×                                              0.1×
 
-
 Fleet               Logistics         Cloud            Artificial        Sustainability   Python         Optimization
 management                            computing        intelligence
-
-
-
 
 Adoption developments
                                                                            China excels not only in technology development
@@ -6582,13 +5681,10 @@ grew from nearly 3.4 million charge points at the end                      to po
 of 2024 to more than 4.7 million at the end of 2025,                       and political context. US electric-car sales declined
 accounting for over 75 percent of global growth.29                         2 percent year over year in 2025, while the public
 
-
 29
      Global EV Outlook 2026: Growing sales amid an energy crisis, IEA, May 20, 2026.
 30
      Global EV Outlook 2026: Growing sales amid an energy crisis, IEA, May 20, 2026.
-
-
 
                                                                                                    Technology Trends Outlook 2026   109
 charging stock was roughly 235,000 points at                               125 percent.32 In these markets, affordability,
@@ -6613,9 +5709,6 @@ increased more than 75 percent year over year.                             or re
 Electric-car sales in Southeast Asia more than                             business case depends primarily on novelty or on
 doubled from 2024 to 2025, with Indonesia growing                          infrastructure that does not yet exist.
 
-
-
-
             ‘The next challenge is not proving that autonomous
               and electric mobility work. It’s building the charging
               networks, regulatory frameworks, and public trust
@@ -6624,17 +5717,12 @@ doubled from 2024 to 2025, with Indonesia growing                          infra
               in vehicle technology.’
              — Ruth Heuss, senior partner, Berlin
 
-
-
-
 31
      Global EV Outlook 2026: Growing sales amid an energy crisis, IEA, May 20, 2026.
 32
      Global EV Outlook 2026: Growing sales amid an energy crisis, IEA, May 20, 2026.
 33
      Global EV Outlook 2026: Growing sales amid an energy crisis, IEA, May 20, 2026.
-
-
 
                                                                                                 Technology Trends Outlook 2026   110
 Underlying technologies
@@ -6678,9 +5766,6 @@ Sensors and positioning          Hardware such as lidar, radar, and cameras give
 Software-defined                 Computing and connectivity platforms allow vehicles to be updated and
 vehicle architectures            improved after they leave the factory.
 
-
-
-
 Key uncertainties                                       — Affordability and regional competitiveness.
 The major uncertainties affecting the future of           Lower-cost EV platforms could broaden
 mobility include the following:                           adoption, but it remains uncertain how quickly
@@ -6693,8 +5778,6 @@ mobility include the following:                           adoption, but it remai
   chains can keep pace with electrification               Autonomous mobility will need to demonstrate
   needs, especially for commercial fleets and             safety and reliability to gain widespread public
   heavy-duty transport.                                   trust. Robotaxis must prove they can scale
-
-
 
                                                                              Technology Trends Outlook 2026   111
    outside dense urban markets, while autonomous             — Which mobility technologies are ready to scale
@@ -6724,9 +5807,6 @@ Companies and leaders may want to consider                     mobility systems 
 a few questions when moving forward with
 mobility technologies:
 
-
-
-
 Read more about the future of mobility
 
 Knowledge center
@@ -6743,14 +5823,10 @@ The future of affordable EVs: Breakthroughs in battery pack costs
 
 The future of air mobility: Electric aircraft and flying taxis
 
-
-
-
                                                                                  Technology Trends Outlook 2026   112
 12
      Future of space                                                             are becoming more viable. Reusable rockets,
                                                                                  more efficient manufacturing, and higher launch
-
 
      technologies
                                                                                  frequency have reduced the cost of launching
@@ -6808,8 +5884,6 @@ The future of air mobility: Electric aircraft and flying taxis
          Thomas G. Roberts, “Space launch to low Earth orbit: How much does it cost?,” Center for Strategic and International Studies,
          September 1, 2022.
 
-
-
                                                                                                             Technology Trends Outlook 2026   113
 away. This should be distinguished from space-                            companies, they do not yet prove broad public-
 based data processing, which analyzes data in                             market appetite for every space category.
@@ -6841,9 +5915,6 @@ geospatial and defense-linked space services.3                            over t
 Although these examples suggest that public                               capabilities into reliable services that customers on
 markets can absorb scaled space infrastructure                            Earth are willing to purchase.
 
-
-
-
           ‘Space is becoming an infrastructure layer for the
             terrestrial economy. The opportunity is defined not
             by getting into orbit but by delivering competitive
@@ -6852,17 +5923,12 @@ markets can absorb scaled space infrastructure                            Earth 
             operational value on Earth.’
            — Ryan Brukardt, senior partner, Miami
 
-
-
-
 3
   “Space Exploration Technologies Corp. announces closing of initial public offering, including full exercise of underwriters’ option to purchase
   additional shares,” SpaceX press release, June 15, 2026; “HawkEye 360 announces pricing of initial public offering,” HawkEye 360 press
   release, May 6, 2026.
 4
   Ryan Brukardt, Jesse Klempner, Bob Sternfels, and Brooke Stokes, “Space: The missing element of your strategy,” McKinsey, March 27, 2023.
-
-
 
                                                                                                       Technology Trends Outlook 2026         114
 CUTTING-EDGE ENGINEERING
@@ -6880,7 +5946,6 @@ signal growing public-market confidence in space infrastructure.
                                                                                                                                                                Range
 Score, by vector (0 = lower; 1 = higher)                                                        2022               2025                    0                   shown
 
-
                 News                     Searches                  Research                 Patents                  Equity investment          Talent demand
                 Press reports            Search engine             Scientific               Patent filings for       Private- and public-       Job postings
                 featuring trend-         queries for terms         publications on          technologies             market capital             related to trend
@@ -6888,23 +5953,11 @@ Score, by vector (0 = lower; 1 = higher)                                        
                                                                    with trend                                        technologies
      0.20
 
-
-
-
       0.15
-
-
-
 
       0.10
 
-
-
-
      0.05
-
-
-
 
          0
 
@@ -6913,9 +5966,6 @@ Score, by vector (0 = lower; 1 = higher)                                        
 1
     “Space Exploration Technologies Corp. announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares,”
     SpaceX press release, June 15, 2026.
-
-
-
 
 Latest developments                                                                           a second time, a key step toward achieving
 Recent developments involving the future of space                                             the full reusability that underpins the system’s
@@ -6936,8 +5986,6 @@ technologies include the following:                                             
   November 20, 2025.
 7
   Dave Limp, “GS1-3 hotfire updates,” Blue Origin press release, June 1, 2026.
-
-
 
                                                                                                                         Technology Trends Outlook 2026               115
      launches remains unproven, but recent progress                      detection technology designed to improve
@@ -6982,9 +6030,6 @@ technologies include the following:                                             
   Carbon Mapper announced plans to expand                              cases of orbital compute would focus mostly on
   its Tanager constellation with next-generation                       providing inference onboard spacecraft.
 
-
-
-
 8
    Tereza Pultarova, “Starlink satellites: Facts, tracking and impact on astronomy,” Space.com, updated July 30, 2026.
 9
@@ -7003,8 +6048,6 @@ technologies include the following:                                             
 14
    “NVIDIA launches space computing, rocketing AI into orbit,” NVIDIA press release, March 16, 2026.
 
-
-
                                                                                               Technology Trends Outlook 2026       116
 TALENT AND LABOR MARKETS
 
@@ -7015,7 +6058,6 @@ consolidation and operational scaling, with job postings well below their 2022
 peak and continuing to fall. The pullback has been broad, spanning system
 engineers, test engineers, technicians, design engineers, and software roles
 alike. In this frontier sector, R&D represents the majority of job postings.
-
 
 Job postings, by title, 2022–25, thousands
 
@@ -7041,18 +6083,11 @@ Job postings, by title, 2022–25, thousands
       0
       2022                              2023                               2024                              2025
 
-
-
-
 Job postings, by business function, 2025, % share
           R&D¹          Sales and marketing²                 Operations³            General and administrative⁴                  Other⁵
 
-
                                                  58                                                   6            16                   10              10
   0                              20                              40                              60                              80                              100
-
-
-
 
  ¹Roles that create or improve products, technology, or intellectual property (eg, researchers and scientists, data scientists, software engineers, AI and machine
   learning engineers, data engineers).
@@ -7061,9 +6096,6 @@ Job postings, by business function, 2025, % share
   technicians, systems and network administrators).
  ⁴Internal enabling functions (eg, finance, legal and compliance, HR and recruiting, procurement and contracts, security governance).
  ⁵Mixed or nonstandard titles that did not map directly to any function’s criteria (eg, case manager, project lead, director, data specialist).
-
-
-
 
                                                                                                                     Technology Trends Outlook 2026                     117
 TALENT AND LABOR MARKETS
@@ -7079,16 +6111,11 @@ for traditional engineering than for the modern DevOps (software development
 and IT operations) and automation capabilities the space sector
 increasingly needs.
 
-
 Talent required, % share of postings requiring skill
-
-
-
 
      24               22                  22              17                15                14                14                10
 Python               Network            Cloud            C++               CI/CD¹            Software          Systems           Simulation
                                         computing                                            development       engineering
-
 
 Talent availability, ratio of talent                to demand
 
@@ -7096,14 +6123,10 @@ Talent availability, ratio of talent                to demand
 1.8×                                     1.0×                                                                  1.9×
                      0.4×                                                  0.1×                3.9×                              1.0×
 
-
 Python               Network             Cloud           C++               CI/CD¹            Software          Systems           Simulation
                                          computing                                           development       engineering
 
 ¹Continuous integration and continuous delivery.
-
-
-
 
 Adoption developments
                                                                              and manufacturing capacity make it a central player
@@ -7125,11 +6148,8 @@ China is advancing activity across launch, Earth                             pri
 observation, space stations, lunar exploration, and                          commercialization to convert its technical strengths
 orbital infrastructure. Its state-backed strategy                            into commercial outcomes.
 
-
 15
      “Welcome IRIS²: Infrastructure for resilience, interconnectivity and security by satellite,” European Commission, November 17, 2022.
-
-
 
                                                                                                         Technology Trends Outlook 2026        118
 India and Japan have longstanding space                 Middle East and Singapore are emphasizing
@@ -7139,9 +6159,6 @@ Australia, Canada, New Zealand, and South Korea         often concentrated in th
 are expanding capabilities across satellite             Earth observation applications, satellite
 manufacturing, launch, ground infrastructure,           communications infrastructure, and defense-
 and space-enabled services, while the                   related use cases.
-
-
-
 
 Underlying technologies
 The technologies that power the future of space include the following:
@@ -7178,9 +6195,6 @@ orbital architectures            Earth orbit, geostationary orbit, and cislunar 
 Space situational awareness These systems track satellites, debris, collision risks, and other orbital
 and traffic management      activity to help manage increasingly crowded orbital environments.
 
-
-
-
 Key uncertainties                                           whether supply and demand scale in balance.
 The major uncertainties affecting the future of             On the supply side, reliable reuse, higher
 space technologies include the following:                   launch cadence, and lower costs could make it
@@ -7188,8 +6202,6 @@ space technologies include the following:                   launch cadence, and 
 — Supply–demand equilibrium for space                       satellites, and orbital infrastructure. On the
   infrastructure. The market impact of super-               demand side, downstream adoption of space-
   heavy and lower-cost launch will depend on                enabled services will grow only as use cases
-
-
 
                                                                              Technology Trends Outlook 2026   119
    are proven. The resulting price point—shaped        Big questions about the future
@@ -7249,9 +6261,6 @@ space technologies include the following:                   launch cadence, and 
   spoofing, and cyberattacks are increasing the
   need for more resilient system architectures.
 
-
-
-
 Read more about the future of space technologies
 
 Knowledge center
@@ -7266,14 +6275,10 @@ Is Europe still on the launchpad? Reshaping its space ecosystem to lead
 
 Space: The $1.8 trillion opportunity for global economic growth
 
-
-
-
                                                                           Technology Trends Outlook 2026   120
 13
      Future of life                                                           translate fast-moving science into real products
                                                                               that can be manufactured, regulated, and scaled.
-
 
      sciences and
                                                                               In bioengineering, the application of engineering
@@ -7322,9 +6327,6 @@ Space: The $1.8 trillion opportunity for global economic growth
      medicine, genetics, and pharmacology—the                                 technologies, or production capabilities that serve
      next stage depends on whether companies can                              broader markets.
 
-
-
-
      1
        “What is bioengineering?,” McKinsey, June 23, 2023; “From linear gates to learning loops: Rewiring biopharma R&D with AI,” McKinsey,
        June 29, 2026.
@@ -7334,8 +6336,6 @@ Space: The $1.8 trillion opportunity for global economic growth
      3
        Ji Yeon Kim et al., “Beyond petrochemicals: Challenges and opportunities in industrial-scale biomanufacturing,” Nature Communications,
        May 30, 2026, Volume 17, Number 4819.
-
-
 
                                                                                                         Technology Trends Outlook 2026         121
 In life sciences, the advantage is likely split                             and engineering). But AI doesn’t eliminate the hard
@@ -7364,9 +6364,6 @@ data. This work is opening up experiments that                              cult
 would have been too slow or too expensive to run                            customer demand catching up.
 previously (for more, see AI for scientific discovery
 
-
-
-
             ‘AI is expanding the number of promising biological
              candidates quickly, and new tools and workflows are
              helping support faster validation. However, as discovery
@@ -7378,17 +6375,12 @@ previously (for more, see AI for scientific discovery
              collection and end-to-end workflow reinvention.’
              — Erika Stanzl, partner, Zurich
 
-
-
-
 4
     Fay Lin, “Pharma races to scale AI as billions flow into drug discovery,” Genetic Engineering & Biotechnology News, July 6, 2026.
 5
     Mohamed Soufi, “The four molecules to scale for industrial biotech,” SynBioBeta, March 27, 2026.
 6
     “From linear gates to learning loops: Rewiring biopharma R&D with AI,” McKinsey, June 29, 2026.
-
-
 
                                                                                                         Technology Trends Outlook 2026   122
 CUTTING-EDGE ENGINEERING
@@ -7407,7 +6399,6 @@ although patent filings remained relatively low.
                                                                                                                                                       Range
 Score, by vector (0 = lower; 1 = higher)                                                  2022              2025                    0                 shown
 
-
              News                    Searches                Research                 Patents                  Equity investment         Talent demand
              Press reports           Search engine           Scientific               Patent filings for       Private- and public-      Job postings
              featuring trend-        queries for terms       publications on          technologies             market capital            related to trend
@@ -7415,31 +6406,18 @@ Score, by vector (0 = lower; 1 = higher)                                        
                                                              with trend                                        technologies
       1.0
 
-
-
      0.8
-
-
 
      0.6
 
-
-
      0.4
 
-
-
      0.2
-
-
 
        0
 
 Note: For each vector, we used a defined set of data sources to find occurrences of keywords associated with each of the 14 trends, screened those occurrences
 for valid mentions of activity, and indexed the resulting numbers of mentions on a 0–1 scoring scale that is relative to the trends studied.
-
-
-
 
 Latest developments                                                                     way. In an industrial-biotechnology example,
 Recent developments involving the future of life                                        the industry group Advanced Biotechnology
@@ -7457,8 +6435,6 @@ sciences and bioengineering include the following:                              
 7
     Neil Renninger et al., The Molecule Manifesto: Four priority molecule families to unlock industrial biotech scale, Advanced Biotechnology for
     Sustainability, March 2026.
-
-
 
                                                                                                                  Technology Trends Outlook 2026              123
      Multimodal biological foundation models and                                Many of these approaches are not new, but they
@@ -7507,7 +6483,6 @@ sciences and bioengineering include the following:                              
   more precise ways to intervene in disease                                  safety studies, pointing to alternatives such
   biology, especially in oncology and immunology.                            as organ-on-chip systems, computational
 
-
 8
    Huan Yee Koh et al., “AI-driven protein design,” Nature Reviews Bioengineering, September 8, 2025, Volume 3, Number 12.
 9
@@ -7524,8 +6499,6 @@ sciences and bioengineering include the following:                              
 13
    “Early results from Johnson & Johnson’s trispecific antibody show promising response in heavily pretreated multiple myeloma patients,”
    Johnson & Johnson press release, June 3, 2025.
-
-
 
                                                                                                        Technology Trends Outlook 2026             124
      modeling, and advanced in vitro assays.14 In                            recently passed a law that allows the expedited
@@ -7573,8 +6546,6 @@ sciences and bioengineering include the following:                              
   nutrition, or extended shelf life of existing                            manufacturing capacity rather than more risky
   products. For example, the European Parliament                           stand-alone build-outs.21
 
-
-
 14
    Roadmap to reducing animal testing in preclinical safety studies, US Food and Drug Administration, April 2025.
 15
@@ -7594,8 +6565,6 @@ sciences and bioengineering include the following:                              
 21
    “BioMADE and Lygos to fast-track pilot biomanufacturing facility in California,” BioMADE press release, April 30, 2025.
 
-
-
                                                                                                    Technology Trends Outlook 2026          125
 TALENT AND LABOR MARKETS
 
@@ -7611,7 +6580,6 @@ a functional level, operations and general and administrative roles account
 for over a third of job postings, while R&D sits notably below the cross-sector
 baseline. This reinforces that this trend is broadly transitioning from pure
 discovery toward scale-up and market access.
-
 
 Job postings, by title, 2022–25, thousands
 
@@ -7639,15 +6607,10 @@ Job postings, by title, 2022–25, thousands
     0
     2022                                2023                               2024                              2025
 
-
-
-
 Job postings, by business function, 2025, % share
          R&D¹           Sales and marketing²                 Operations³            General and administrative⁴                  Other⁵
 
-
                             34                                 11                          22                            16                      17
-
 
  ¹Roles that create or improve products, technology, or intellectual property (eg, researchers and scientists, data scientists, software engineers, AI and machine
   learning engineers, data engineers).
@@ -7656,9 +6619,6 @@ Job postings, by business function, 2025, % share
   technicians, systems and network administrators).
  ⁴Internal enabling functions (eg, finance, legal and compliance, HR and recruiting, procurement and contracts, security governance).
  ⁵Mixed or nonstandard titles that did not map directly to any function’s criteria (eg, case manager, project lead, director, data specialist).
-
-
-
 
                                                                                                                     Technology Trends Outlook 2026                   126
 TALENT AND LABOR MARKETS
@@ -7672,31 +6632,21 @@ demand. The one area where supply falls modestly short is analytics, and even
 that gap is small, suggesting talent availability is not currently a binding constraint
 even as the field scales.
 
-
 Talent required, % share of postings requiring skill
-
-
-
 
  19             12             10               9             8              8              7
 Trials         Machine        Data             Analytics    Cloud           Python         Product
                learning       analysis                      computing                      development
 
-
 Talent availability, ratio of talent      to demand
-
 
                                        11.7×
                                                                                                 8.1×
                                                                             1.8×
 1.2×             4.3×                          0.7×          1.0×
 
-
 Trials         Machine        Data             Analytics    Cloud           Python         Product
                learning       analysis                      computing                      development
-
-
-
 
 Adoption developments                                         infrastructure, although higher costs, cautious
 across the globe                                              public attitudes, and regulatory complexity may
@@ -7722,8 +6672,6 @@ production remains a challenge.                               Singapore remains 
 Europe combines strong research institutions,                 market access for cultivated, fermentation-derived,
 mature manufacturing, and established chemical                and other novel food products. This makes it a
 
-
-
                                                                                      Technology Trends Outlook 2026   127
 reference market for companies testing how new          should not be viewed solely as end markets for
 food technologies could move from safety review         imported bioengineered products. Local research
@@ -7732,9 +6680,6 @@ to commercialization.                                   institutions, agricultur
 Progress in emerging markets may be shaped              efforts also could shape where bioengineering
 by trade dependencies, food security priorities,        capabilities develop.
 and regulatory roadblocks. These regions
-
-
-
 
 Underlying technologies
 The technologies that power the future of life sciences and bioengineering include the following:
@@ -7781,9 +6726,6 @@ metabolic engineering            enzymes, and biological pathways for research a
 Tissue engineering               Technologies including 3D bioprinting and biomaterials can grow or
                                  reconstruct biological tissue for repair, replacement, or transplantation.
 
-
-
-
                                                                               Technology Trends Outlook 2026   128
 Key uncertainties                                         by incumbent petrochemical routes and global
 The major uncertainties affecting the future of life      overcapacity, while feedstock availability, land
@@ -7811,9 +6753,6 @@ sciences and bioengineering include the following:        use, energy costs, and
   based chemicals will need either cost parity or        increases the number of candidates that still
   differentiated performance in markets shaped           require validation and scale-up.
 
-
-
-
        ‘Without a doubt, the broad advances in biotech,
         automation, and AI underway will accelerate
         innovation across the board. But they’ll also
@@ -7821,9 +6760,6 @@ sciences and bioengineering include the following:        use, energy costs, and
         competition in unexpected ways; it’s not yet clear
         who the future winners will be.’
         — Tom Brennan, partner, Philadelphia
-
-
-
 
                                                                            Technology Trends Outlook 2026   129
 Big questions about the future                         — What is the primary bottleneck for each
@@ -7853,9 +6789,6 @@ and bioengineering:
                                                          companies, brands, health systems, or
                                                          downstream customers?
 
-
-
-
 Read more about the future of life sciences and bioengineering
 
 Knowledge center
@@ -7872,14 +6805,10 @@ Pharmaceuticals: Innovating and advancing around the world
 
 Reimagining life science enterprises with agentic AI
 
-
-
-
                                                                           Technology Trends Outlook 2026   130
 14
      Future of                                                              flexibility, and transmission capacity to evolve.1
                                                                             Clean molecules such as hydrogen, ammonia, and
-
 
      energy and
                                                                             methanol are being developed for sectors that are
@@ -7946,8 +6875,6 @@ Reimagining life science enterprises with agentic AI
      6
        Electricity 2026, IEA, February 6, 2026.
 
-
-
                                                                                                       Technology Trends Outlook 2026   131
 of priorities: reliability, energy security, industrial                            Overall, the future of energy and sustainability
 competitiveness, domestic manufacturing,                                           technologies is becoming as much a question
@@ -7964,8 +6891,6 @@ policies, and infrastructure availability could see                             
 low-emission technologies become economically
 viable sooner than elsewhere.
 
-
-
 CUTTING-EDGE ENGINEERING
 
 Future of energy and sustainability technologies
@@ -7981,7 +6906,6 @@ year, driven by renewables, storage, and grid infrastructure build-outs.
                                                                                                                                                       Range
 Score, by vector (0 = lower; 1 = higher)                                                  2022              2025                    0                 shown
 
-
             News                     Searches                Research                 Patents                  Equity investment         Talent demand
             Press reports            Search engine           Scientific               Patent filings for       Private- and public-      Job postings
             featuring trend-         queries for terms       publications on          technologies             market capital            related to trend
@@ -7989,38 +6913,23 @@ Score, by vector (0 = lower; 1 = higher)                                        
                                                              with trend                                        technologies
      1.0
 
-
-
      0.8
-
-
 
      0.6
 
-
-
      0.4
 
-
-
      0.2
-
-
 
        0
 
 Note: For each vector, we used a defined set of data sources to find occurrences of keywords associated with each of the 14 trends, screened those occurrences
 for valid mentions of activity, and indexed the resulting numbers of mentions on a 0–1 scoring scale that is relative to the trends studied.
 
-
-
-
 7
     “Global Energy Perspective 2025,” McKinsey, October 13, 2025.
 8
     “The hard stuff 2025: Taking stock of progress on the physical challenges of the energy transition,” McKinsey, November 6, 2025.
-
-
 
                                                                                                                  Technology Trends Outlook 2026              132
 Latest developments                                                            to 50 megawatts of advanced nuclear power
@@ -8043,9 +6952,6 @@ include the following:                                                         A
   the Tennessee Valley Authority, for example,                                 25 percent year over year, driven largely by data
   announced a power purchase agreement for up                                  center expansion. The company also recently
 
-
-
-
             ‘This phase of the energy transition is much more of a
               balance between inventing entirely new technologies
               and more about deploying them at scale, balancing
@@ -8059,17 +6965,12 @@ include the following:                                                         A
               the same time.’
              — Mark Patel, senior partner, Bay Area
 
-
-
-
 9
      “The next big shifts in AI workloads and hyperscaler strategies,” McKinsey, December 17, 2025.
 10
      “Google, Kairos Power, TVA collaborate to meet America’s growing energy needs,” Kairos Power press release, August 18, 2025.
 11
      Ethan Howland, “Talen to sell Amazon 1.9 GW from Susquehanna nuclear plant,” Utility Dive, June 11, 2025.
-
-
 
                                                                                                      Technology Trends Outlook 2026   133
      signed a 20-year agreement with Chevron                              — Clean firm power is gaining ground, but
@@ -8116,9 +7017,6 @@ include the following:                                                         A
   awareness is growing about the role batteries
   can play in grid flexibility and reliability.
 
-
-
-
 12
    “Chevron signs 20-year power agreement with Microsoft for West Texas data center,” Chevron press release, June 22, 2026; 2026
    Environmental sustainability report, Microsoft, July 2026.
@@ -8138,8 +7036,6 @@ include the following:                                                         A
 19
    Jane Birch, “Slowing momentum and persistent barriers set up a critical year for green steel in 2026,” Stockholm Environment Institute press
    release, February 11, 2026.
-
-
 
                                                                                                      Technology Trends Outlook 2026         134
 — Hydrogen and alternative fuels are entering a                          agriculture, and power generation.22 This kind
@@ -8171,9 +7067,6 @@ include the following:                                                         A
   dioxide plume observations, including facility-                      availability, grid constraints, policy design, and
   level detections across oil and gas, waste, coal,                    industrial priorities.
 
-
-
-
          ‘Competition for reliable, low-emission power is
            expected to increase due to the coinciding growth
            of data center investments and electrification of
@@ -8182,9 +7075,6 @@ include the following:                                                         A
            on players to secure power supply much more
            proactively than in the past.’
           — Anna Granskog, partner, Helsinki
-
-
-
 
 20
    “SWISS becomes first airline to integrate Synhelion’s solar fuel into its flight operations,” SWISS press release, July 24, 2025.
@@ -8196,8 +7086,6 @@ include the following:                                                         A
    “First greenhouse gas plumes detected with NASA-designed instrument,” NASA Jet Propulsion Laboratory, October 10, 2024.
 24
    “Carbon Border Adjustment Mechanism,” European Commission Directorate-General for Taxation and Customs Union, accessed August 2026.
-
-
 
                                                                                               Technology Trends Outlook 2026       135
 TALENT AND LABOR MARKETS
@@ -8213,7 +7101,6 @@ further, likely reflecting a consolidation of dedicated sustainability functions
 At a functional level, job postings skew to non-R&D roles such as operations
 and general and administrative, suggesting a sector leaning more toward
 physical deployment and infrastructure.
-
 
 Job postings, by title, 2022–25, thousands
 
@@ -8239,18 +7126,11 @@ Job postings, by title, 2022–25, thousands
       0
       2022                              2023                               2024                              2025
 
-
-
-
 Job postings, by business function, 2025, % share
            R&D¹         Sales and marketing²                 Operations³            General and administrative⁴                  Other⁵
 
-
                             36                                   8                             29                               13                   14
   0                              20                              40                              60                              80                              100
-
-
-
 
  ¹Roles that create or improve products, technology, or intellectual property (eg, researchers and scientists, data scientists, software engineers, AI and machine
   learning engineers, data engineers).
@@ -8259,9 +7139,6 @@ Job postings, by business function, 2025, % share
   technicians, systems and network administrators).
  ⁴Internal enabling functions (eg, finance, legal and compliance, HR and recruiting, procurement and contracts, security governance).
  ⁵Mixed or nonstandard titles that did not map directly to any function’s criteria (eg, case manager, project lead, director, data specialist).
-
-
-
 
                                                                                                                     Technology Trends Outlook 2026                   136
 TALENT AND LABOR MARKETS
@@ -8274,26 +7151,16 @@ demand, while sustainability keeps pace. The sharpest shortages are in carbon
 expertise and grid transmission—gaps tied to cutting emissions and completing
 infrastructure modernizations.
 
-
 Talent required, % share of postings requiring skill
-
-
-
 
  50                  22                14                8                6             6             6              5
 Renewables          Sustainability    Carbon            Transmission     Supply chain   Programming   Logistics      Governance
-
-
 
 Talent availability, ratio of talent             to demand
 
      3.6×           1.2×              0.2×              0.2×             1.3×           1.5×          0.8×           0.5×
 
-
 Renewables          Sustainability    Carbon            Transmission     Supply chain   Programming   Logistics      Governance
-
-
-
 
 Adoption developments                                                      projected to nearly double, from roughly 10,000
 across the globe                                                           terawatt-hours in 2023 to about 21,000 terawatt-
@@ -8319,13 +7186,10 @@ renewable power, nuclear, and hydrogen capacity                            are k
 in ways that could reshape global cost curves and                          strong policy frameworks that continue to spur low-
 supply chains. China’s annual power generation is                          emission investments.
 
-
 25
      “Tracking the energy transition: Where are we now?,” McKinsey, January 14, 2026.
 26
      “Global Energy Perspective 2025,” McKinsey, October 13, 2025.
-
-
 
                                                                                                 Technology Trends Outlook 2026    137
 India is scaling solar, grid infrastructure,                         production costs, infrastructure needs, and
@@ -8346,9 +7210,6 @@ existing oil and gas infrastructure. The region                      access to l
 could play a larger role in clean fuels and                          where technologies depend on new infrastructure
 industrial decarbonization, but low-emission                         build-outs, uncertain policy, or a lack of customers
 hydrogen and ammonia remain challenged by                            willing to pay large green premiums.
-
-
-
 
 Underlying technologies
 The technologies that power the future of energy and sustainability include the following:
@@ -8379,13 +7240,8 @@ Electrification                             Heat pumps, electric boilers, electr
 technologies                                infrastructure replace fossil-fuel-based processes with electricity-
                                             based alternatives.
 
-
-
-
 27
      “Global Energy Perspective 2025,” McKinsey, October 13, 2025.
-
-
 
                                                                                            Technology Trends Outlook 2026   138
 Energy storage                  Lithium-ion batteries, sodium-ion batteries, flow batteries, thermal
@@ -8405,9 +7261,6 @@ and verification                verify reductions, and identify operational risk
 
 Renewable-energy                Solar, wind, hydropower, geothermal, and marine technologies generate
 systems                         low-emission electricity from natural resources.
-
-
-
 
 Key uncertainties                                          of critical minerals, transformers, cables,
                                                            electrolyzers, batteries, specialized equipment,
@@ -8442,9 +7295,6 @@ include the following:
   availability. Scaling energy and sustainability        infrastructure, or partner with utilities,
   technologies will depend on the availability           developers, and technology providers?
 
-
-
-
                                                                             Technology Trends Outlook 2026   139
 — Which low-emission technologies are most likely           interconnection, and supply chain
   to scale in the near term across power, industry,         readiness without increasing system costs
@@ -8454,9 +7304,6 @@ include the following:
                                                          carbon border adjustment mechanisms, and
 — How can companies and governments                      industrial strategy reshape the economics and
   accelerate grid modernization, permitting,             geography of the energy transition?
-
-
-
 
 Read more about the future of energy and sustainability technologies
 
@@ -8480,13 +7327,9 @@ Solar power: From intermittent sunshine to reliable power
 
 Nuclear power: A renaissance in the making
 
-
-
-
                                                                             Technology Trends Outlook 2026   140
 September 2026
 Copyright © McKinsey & Company
 Designed by McKinsey Global Publishing
 
 McKinsey.com
-

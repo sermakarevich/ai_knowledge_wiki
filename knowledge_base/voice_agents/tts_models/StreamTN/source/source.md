@@ -16,9 +16,6 @@ Tool: pdftotext
                                                                                          Shenzhen Pimei Technology Co., Ltd., Shenzhen, China
                                                                                             wenhao.li@mail.nwpu.edu.cn, lxie@nwpu.edu.cn
 
-
-
-
 arXiv:2609.24267v1 [eess.AS] 21 Sep 2026
                                               Abstract—Text-to-Speech (TTS) is an essential module that          promising progress, cascaded systems remain widely used in
                                            provides spoken responses in a spoken dialogue system (SDS)           practical applications due to their controllability, modular-
@@ -69,10 +66,8 @@ arXiv:2609.24267v1 [eess.AS] 21 Sep 2026
                         User           Module                                                                    Module
                        Speech                               (streaming)                      (streaming)                   Speech
 
-
                                                    StreamTN Dual-Track Streaming Architecture
                            Pad Token
-
 
                                                                                                                           Normalized Text
                            Normalized Text Token
@@ -80,15 +75,11 @@ arXiv:2609.24267v1 [eess.AS] 21 Sep 2026
                                                                                   Qwen3-0.6B
                            Delay Token
 
-
-
                            Raw Text Token
 
                                             Raw Text
 
-
                                                 Fig. 1. The architecture of our proposed StreamTn model.
-
 
    Recent progress in LLMs has further motivated prompt-                            methods under the practical requirements of cascaded SDS,
 based TN. PolyNorm, for example, explores few-shot LLM-                             including normalization accuracy, robustness to diverse text
@@ -477,4 +468,3 @@ prompts.                                                                   langu
      guided flat-lattice transformer,” in 2022 IEEE International Con-           in Proceedings of the 18th Annual Conference of the Inter-
      ference on Acoustics, Speech and Signal Processing (ICASSP),                national Speech Communication Association (INTERSPEECH),
      2022, pp. 7122–7126.                                                        2017, pp. 754–758.
-

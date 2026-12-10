@@ -8,6 +8,5 @@ Part of [[../llm_theory_and_multimodal|llm_theory_and_multimodal]] — Agentic d
 -TextualEquilibriumPropagation/summary]] — Local two-phase optimization (free + nudged) solves exploding/vanishing textual gradients.
 -ThePriceReversalPhenomenon/summary]] — In 22% of model comparisons, cheaper-listed API model costs more due to thinking-token variance.
 
-<!-- no overview entry yet -->
-- [[AgenticAIPathwayToAGI/summary]]
-- [[CritiqueOfAgentModel/summary]]
+- [[AgenticAIPathwayToAGI/summary]] — Argues monolithic scaling hits an irreducible averaging trap while routed specialist-agent teams gain exponential sample efficiency, positioning agentic ecosystems as the path to AGI.
+- [[CritiqueOfAgentModel/summary]] — Distinguishes scaffolded agentic systems from endogenous agentive ones across five dimensions and proposes an architecture with fast-slow identity, world-model planning, and self-directed learning.

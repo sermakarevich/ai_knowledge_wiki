@@ -134,10 +134,8 @@ complete asynchronously while your loop keeps listening:
 ```python
 from RealtimeSTT import AudioToTextRecorder
 
-
 def process_text(text):
     print(text)
-
 
 if __name__ == "__main__":
     recorder = AudioToTextRecorder()
@@ -276,7 +274,6 @@ MIT
 
 Kolja Beigel
 
-
 ## setup.py
 
 ```
@@ -287,9 +284,7 @@ import shutil
 import setuptools
 from setuptools.command.build_py import build_py as _build_py
 
-
 current_version = "1.1.2"
-
 
 INSTALL_GUIDE = """
 RealtimeSTT lets you choose the transcription and wake-word dependencies you
@@ -409,10 +404,8 @@ def parse_requirements(filename):
             parsed[package] = line
     return parsed
 
-
 def requirement(name, fallback=None):
     return requirements.get(name, fallback or name)
-
 
 def unique_requirements(items):
     seen = set()
@@ -424,11 +417,9 @@ def unique_requirements(items):
             unique.append(item)
     return unique
 
-
 def is_local_backup_file(path):
     filename = os.path.basename(path)
     return " - Kopie" in filename or filename.endswith((".bak", ".tmp"))
-
 
 class build_py(_build_py):
     def run(self):
@@ -448,7 +439,6 @@ class build_py(_build_py):
             for pkg, module, path in modules
             if not is_local_backup_file(path)
         ]
-
 
 requirements = parse_requirements(req_path)
 
@@ -539,4 +529,3 @@ all_optional_requirements = unique_requirements(
 - tests/ (dir, 114 files, ~40955 lines)
 - tools/ (dir, 6 files, ~5103 lines)
 - win_installgpu_virtual_env.bat (~13 lines)
-

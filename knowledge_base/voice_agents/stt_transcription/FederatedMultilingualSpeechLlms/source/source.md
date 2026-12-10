@@ -16,12 +16,8 @@ Tool: pdftotext
                                                                                            Universidad Autónoma de Madrid
                                                                                             jordi.luque@telefonica.com
 
-
                                                                      Abstract                                 connector, and language-decoder components should be coor-
                                          We present a comprehensive benchmark of Federated Learning           dinated under multilingual, non-IID client distributions.
-
-
-
 
 arXiv:2609.23825v1 [cs.CL] 20 Sep 2026
                                          (FL) for multilingual Automatic Speech Recognition (ASR),                 Motivated by these gaps, we focus explicitly on Speech-
@@ -91,13 +87,11 @@ arXiv:2609.23825v1 [cs.CL] 20 Sep 2026
                                                                             θt ← k∈St P nk nj θtk
                                                                                             j∈St
 
-
                                                                       ClientUpdate(k,θ):
                                                                         for local epoch e = 1, . . . , E do
                                                                           for each batch b ⊆ Pk , |b|=B do
                                                                               θ ← AdamW(θ, ▽ℓ(θ; b), η)
                                                                         return θ
-
 
                                                                       2-layer MLP projector; a deeper, higher-compression connector
                                                                       in which both MLP layers are trained.
@@ -362,4 +356,3 @@ grant EHPC-AIF-2026LS01-004.                                                    
 [16] Y. Zhao, M. Li, L. Lai, N. Suda, D. Civin, and V. Chan-
      dra, “Federated learning with non-IID data,” arXiv preprint
      arXiv:1806.00582, 2018.
-

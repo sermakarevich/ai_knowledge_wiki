@@ -17,16 +17,11 @@ Topic: skills_and_context_engineering
 
                                          Priyanka Tiwari                                                                                tiwarip@alumni.purdue.edu
 
-
-
-
 arXiv:2608.29596v2 [cs.AI] 28 Sep 2026
                                          Purdue University
 
                                          Nehal Kathrotia                                                                                       nehalk@google.com
                                          Google LLC
-
-
 
                                                                                                Abstract
 
@@ -47,8 +42,6 @@ arXiv:2608.29596v2 [cs.AI] 28 Sep 2026
                                                   This work establishes agentic skills as a foundational paradigm for building scalable, robust, and
                                                   verifiable autonomous language agents.
 
-
-
                                          1     Introduction
 
                                          1.1   Motivation: The Reliability and Reusability Bottlenecks in Language Agents
@@ -64,7 +57,6 @@ arXiv:2608.29596v2 [cs.AI] 28 Sep 2026
                                          no durable advantage the next time it encounters the same task, because procedural knowledge remains locked in
                                          transcripts discarded at session boundaries. Each episode re-derives routines the agent has already executed correctly,
                                          an observation motivating the recent wave of lifelong-learning agent frameworks (Yang et al., 2026b; Cao et al., 2026;
-
 
                                                                                                      1
 Hu et al., 2026b). Neither standard remedy closes the gap. Placing procedures in the context window imposes a token
@@ -121,7 +113,6 @@ skills and related concepts:
          DOM trees) autonomously manages procedural control flow, elevating it to a Tool-Execution Skill (Yuan et al.,
          2024; Chen et al., 2026c).
 
-
                                                              2
         • Workflows and Frameworks vs. Skills: The primary cognitive architecture of an agent harness, such as
           a hardcoded ReAct or Plan-and-Solve control loop, constitutes runtime infrastructure. However, when a
@@ -162,8 +153,6 @@ Agentic skill   A, I, C, T , π, E     ✓        conditional on        ✓     
                                                                                                                                        et al. (2026b); Ling
                                                                                                                                        et al. (2026)
 
-
-
 1.3    Origins of Skill-Based Agent Design
 
 The development of agentic skills builds upon a technical evolution in model augmentation. The first phase involved
@@ -185,7 +174,6 @@ rapidly growing paradigm into an end-to-end, lifecycle-oriented architecture. In
           tuple abstraction s = (A, I, C, T , π, E), establishing a clear conceptual boundary that separates externalized
           procedural knowledge from static prompting, episodic memories, and stateless API calls (Table 1).
 
-
                                                                          3
       2. Procedural Skill Reference Architecture: We synthesize the procedural lifecycle across nine core phases
          (Discovery, Representation, Memory Storage, Dynamic Routing, Orchestration, Execution/Repair, Adaptation,
@@ -198,7 +186,6 @@ rapidly growing paradigm into an end-to-end, lifecycle-oriented architecture. In
       4. Ecosystems, Marketplaces, and Threat Modeling: We analyze real-world marketplace dynamics, public
          skill registries, empirical execution suites, and an adversarial threat taxonomy with corresponding runtime
          defenses.
-
 
 2     Foundations of Skill-Based Agents
 
@@ -242,7 +229,6 @@ activation is governed by a capability-based permission constraint:
 A skill may fire only if its declared tool set Ts is a strict subset of the tools permitted by the active execution context
 Tpermitted (xt ) Li et al. (2026g). This containment formalizes the capability-based permission model required for secure
 
-
                                                              4
                                                                           • Autonomous Discovery: EvoSkill Alzubi et al. (2026), AgenticProposer Jiao et al. (2026), Skill0 Lu
                                                                           et al. (2026a), SkillGen Ma et al. (2026b), SkillGrad Wang et al. (2026d), Skill-Pro Mi et al. (2026),
@@ -256,7 +242,6 @@ Tpermitted (xt ) Li et al. (2026g). This containment formalizes the capability-b
                                                                           Schmotz et al. (2025b), SkillOpt Yang et al. (2026a), Skill-R1 Vishe et al. (2026), SkillReducer Gao et al.
                                                                           (2026), LifelongSkills Tziafas & Kasaei (2024), Voyager Wang et al. (2024), RL-SkillLib Wang et al.
                                                                           (2025a), CoEvoAgents Wu et al. (2026a), AutoSkill Yang et al. (2026b), SkillFlow Zhang et al. (2026e)
-
 
                                                                                                                  • Manual (Human-Authored): Explicit SOPs & schemas Yuan et al. (2024), SkillCraft Chen et al.
                                                                                                                  (2026c)
@@ -272,7 +257,6 @@ Tpermitted (xt ) Li et al. (2026g). This containment formalizes the capability-b
                                                                                  Formats                         • Executable Specifications: LLMCompiler Kim et al. (2024), VisProg Gupta & Kembhavi (2023), Code
                                                                                                                  Wang et al. (2024), SkVM Chen et al. (2026a)
                                                                                                                  • Contract-Based & Hybrid: Repairable formal models Lu et al. (2026b)
-
 
                                                                           • Episodic Memory Logs: ReMe Cao et al. (2026), Memento Zhou et al. (2026)
                                                                           • Procedural & Virtual Mem: CoALA Sumers et al. (2024), EcosystemScale Li et al. (2026b),
@@ -296,14 +280,12 @@ Tpermitted (xt ) Li et al. (2026g). This containment formalizes the capability-b
                                                                               Routing
                                                                                                                  Zheng et al. (2026)
 
-
                                                                           • Activation Gating: API-Bank Li et al. (2023), EasyTool Yuan et al. (2024)
                                                                           • DAG Compilation: GRASP Xia et al. (2026b), SkillOrchestra Wang et al. (2026f), SkillOrchestra-26
                                                    §3.5 & 3.6             Wang et al. (2026g), GraSP-Composition Xia et al. (2026c), SkillFlow Zhang et al. (2026e)
                                                   Orchestration           • Multi-Agent SOPs: AgentVerse Chen et al. (2024), MetaGPT Hong et al. (2024), ChatDev Qian et al.
                                                                           (2024), SingleAgentSkills Li (2026), SkillGraph Nie et al. (2026), SkillProbe Guo et al. (2026), AutoGen
                                                                           Wu et al. (2024)
-
 
                                                                                                                  • Threat Vectors: SkillSec-Eval Badhe & Tiwari (2026), BehavioralIntegrity Wu et al. (2026b), Benign-
                                                                                                                  Composition Xie et al. (2026b), CredentialLeakage Chen et al. (2026f), CloakDetonate Ji et al. (2026),
@@ -317,25 +299,17 @@ Tpermitted (xt ) Li et al. (2026g). This containment formalizes the capability-b
                                                                                                                  SeeingIsNot Jia et al. (2026b), SkillProbe Guo et al. (2026), SkillsAreNotIslands Jia et al. (2026a), Bad-
                                                                                                                  Skill Tie et al. (2026), UserComprehension Wen (2026), HiddenCommentInject Wang et al. (2026h)
 
-
                                                                                                                  • Safety & Governance: SkillSec-Eval Badhe & Tiwari (2026), SkillClone Zhu et al. (2026), Behavioral-
                                                    §3.8 & 3.9                                                    Integrity Wu et al. (2026b), FlowGuard Etteib et al. (2026), SecureAgentSkills Li et al. (2026f), SkillDex
                                                   Eval & Safety           §3.9.2 Market
-
-
-
 
       Agentic Skills
                                                                                                                  Saha & Hemanth (2026), SandboxEscape Marchand et al. (2026), SecureSkills Li et al. (2026g), Skill-
                                                                             Defenses
 
-
-
-
                        Framework
                                                                                                                  Fortify Bhardwaj, SkillNet Liang et al. (2026), SkillSieve Hou & Yang (2026), SkillAuditSAST Lv et al.
                                                                                                                  (2026), SemiA Wen et al. (2026), RouteGuard Xiao et al. (2026), STARS Zhang et al. (2026a)
-
 
                                                                                                                  • Empirical Eval Suites: SkillSec-Eval Badhe & Tiwari (2026), BIRD-Bench Wretblad et al. (2024),
                                                                                                                  HarmfulSkillBench Jiang et al. (2026b), AgentSkillOS Li et al. (2026a), SkillsInWild Liu et al. (2026i),
@@ -343,7 +317,6 @@ Tpermitted (xt ) Li et al. (2026g). This containment formalizes the capability-b
                                                                                Suites                            lLearnBench Zhong et al. (2026), SkillSafetyBench Jin et al. (2026), SkillsBench Li et al. (2026d), Skill-
                                                                                                                  VetBench Hossain et al. (2026), TaskBench Shen et al. (2024), Kimi-k1.5 Yang et al. (2025b), SkillFlow
                                                                                                                  Zhang et al. (2026e)
-
 
                                                                           • Instructional SOP Skills: ProceduralMining Bi et al. (2026), SkillAnalysis Ling et al. (2026), Skill-
                                                                           Recipes Xing et al. (2026), SkillDistillation Wang et al. (2026e), SkillEvolution Du et al. (2025), Industrial-
@@ -368,7 +341,6 @@ Tpermitted (xt ) Li et al. (2026g). This containment formalizes the capability-b
                                                                           Ma et al. (2026c), AutoRefine Qiu et al. (2026), SkillForge Liu et al. (2026f), SkillOpt Yang et al. (2026a),
                                                                           MetaContextSkills Ye et al. (2026), PolySkill Yu et al. (2025)
 
-
                                                                           • Public Registries & Marketplaces: AgentSkillOS Li et al. (2026a), SkillWeaver Zheng et al. (2025),
                                                   §5.1–5.2 Registries &   SkillDex Saha & Hemanth (2026), ClawHubAudit Hu et al. (2026a)
                                                      Lifelong Suites      • Lifelong Evolution & Empirical Suites: SkillsBench Li et al. (2026d), SkillsInWild Liu et al. (2026i),
@@ -381,9 +353,6 @@ Tpermitted (xt ) Li et al. (2026g). This containment formalizes the capability-b
                                                          Testbeds         • Coding, SQL & Science: BIRD-Bench Wretblad et al. (2024), ScienceWorld Wang et al. (2022), SWE-
                                                                           bench Jimenez et al. (2024), SkillFoundry Shen et al. (2026), Kimi-k1.5 Yang et al. (2025b), OffensiveCS-
                                                                           Eval Chacko et al. (2026)
-
-
-
 
 Figure 1: Architectural Blueprint and Systems Landscape of the Agentic Skills Framework, categorizing key system
 methodologies, lifecycle stages, and domain environments.
@@ -440,7 +409,6 @@ reward under applicability constraints, subject to a pre-admission verification 
 where V (s∗ ) ∈ {0, 1} formalizes pre-commit verification (e.g., unit test pass rates, static AST analysis, or formal
 Datalog invariant proving) to guarantee that newly consolidated skills do not introduce syntactic regressions, interface
 drift, or privilege escalation vulnerabilities (Wen et al., 2026; Xia et al., 2025).
-
 
                                                                  6
 Table 2: Discovery, Acquisition & Authoring (§3.1 & §3.2.1). Comparison of procedural skill creation and evolution
@@ -511,9 +479,6 @@ Verified Before Commit: Pre-admission quality gating (Unit test: executable vali
 review: human review before commit; None: unverified admission). Updates Over Time: Target of continual adaptation (Instructions: textual SOP/prompt refinement;
 Policy: parametric weight or RL policy updates; Membership: adding/pruning skills in the library; None: static library).
 
-
-
-
                                                                                     7
 3.1.2    Comparative Paradigms: Autonomous RL vs. Inductive AI Synthesis
 
@@ -569,7 +534,6 @@ A major point of divergence across discovery architectures is whether and how ex
           and SkillGen (Ma et al., 2026b), demonstrate that analyzing paired success-failure traces significantly im-
           proves skill robustness. Trace2Skill (Ni et al., 2026) deploys asymmetric analyst sub-agents: a success analyst
           A+ extracts positive execution patterns while an interactive error analyst A− inspects execution tracebacks,
-
 
                                                              8
            file diffs, and ground-truth mismatches to generate targeted patch proposals. These patches are merged
@@ -628,7 +592,6 @@ execution harnesses represents a core architectural challenge. Skill authoring d
 initially constructed, while representation format determines the trade-off between runtime computational expressivity,
 harness portability, and pre-execution safety verifiability (Ling et al., 2026; Chen et al., 2026a).
 
-
                                                               9
 3.2.1    Skill Authoring Modalities
 
@@ -684,7 +647,6 @@ complex algorithmic control flow, including state queries, loops, and conditiona
 across heterogeneous models, virtual machines like SkVM (Chen et al., 2026a) decompose 118,000 skills into primitive
 capability profiles with dynamic environment binding. Executable specifications provide full computational expressivity
 
-
                                                             10
 Table 3: Representation Formats & Security Trade-Offs (§3.2.2). Comparison of procedural skill representation
 format classes (5 format categories, not individual papers). Rows 1–4 are sorted monotonically by pre-execution
@@ -735,9 +697,6 @@ prose: executable function bodies, imports, or docstrings). Load-Time Token Cost
 bodies; medium: schema signatures; medium-high: formal invariants + code; low at load, high on activation: progressive disclosure loading metadata first). Repair Signal
 on Failure: Actionable artifact returned on execution failure (re-prompt only: unstructured textual reflection; schema error: declarative parameter mismatch; stack trace:
 runtime execution traceback; counterexample: formal invariant violation trace; schema error → stack trace: progressive multi-layer repair).
-
-
-
 
                                                                                   11
 (π), deterministic error handling via runtime stack traces, and static Abstract Syntax Tree (AST) linting, but require
@@ -795,7 +754,6 @@ modern agent frameworks partition memory into distinct functional tiers along an
         • Episodic Memory (H, 1:1 Compression): Stores raw, chronological execution traces, observation histories,
           and dialogue interactions τ = (x1 , a1 , r1 , . . . , xH ) (Cao et al., 2026; Park et al., 2023). While episodic traces
 
-
                                                                12
 Table 4: Storage & Memory Architecture (§3.3). Comparison of procedural skill memory and virtual storage
 architectures (n = 11 systems). Sorted primarily by Eviction / compression policy (Virtual OS paging → Utility-aware
@@ -841,9 +799,6 @@ mitigation mechanism (LLM-controlled paging: agent-directed virtual memory page 
 redundant, or broken skills; semantic compression: compacting dialogue and trajectories into semantic abstractions). Failure Mode Addressed: Target operational
 bottleneck (context overflow: prompt token saturation; retrieval pollution: stale or redundant skills degrading top-k precision; skill technical debt: persistent library-level
 defects such as interface drift or missing validation; catastrophic forgetting: memory-level interference across lifelong task distributions).
-
-
-
 
                                                                                      13
            preserve full operational granularity, their linear context footprint causes rapid token saturation and high
@@ -905,7 +860,6 @@ Unconstrained accumulation of skills across lifelong deployments triggers four f
            dual granularities (high-level task skills and low-level step skills), applying hindsight utility pruning based on
            paired rollout performance gaps.
 
-
                                                               14
         3. Skill Technical Debt and Dependency Drift: Over time, underlying tool APIs mutate, software packages
            deprecate, and sub-skills become mutually incompatible. SkillOps (Pu et al., 2026) models these interactions
@@ -921,7 +875,6 @@ Unconstrained accumulation of skills across lifelong deployments triggers four f
            memory-level forgetting on historical tasks, proving that external memory requires structured modular isolation
            rather than flat pooling.
 
-
 3.4       Skill Retrieval and Dynamic Routing
 
 As procedural memory repositories scale from dozens of local scripts to tens of thousands of ecosystem-wide packages
@@ -930,7 +883,6 @@ As procedural memory repositories scale from dozens of local scripts to tens of 
 rank, and route the optimal procedural skill (or composable sub-graph of skills) conditioned on the active execution state
 xt and goal g. A systematic architectural comparison of representative retrieval and routing frameworks is presented in
 Table 5.
-
 
 Table 5: Retrieval & Dynamic Routing (§3.4). Comparison of procedural skill retrieval and agent routing architectures
 (n = 8 systems). Sorted primarily by Retrieval / routing paradigm (Retrieve-then-Rerank → Graph-Structured Search
@@ -974,9 +926,6 @@ SOP: independent self-contained skill documents; Sub-graph workflow: connected m
 characterizing agent specializations). Selection / Ranking Signal: Primary mathematical scoring function or structural criterion used to score and select skills. Pollution /
 Redundancy Control: Mitigation mechanism used to prevent near-duplicate skills, interface mismatches, or retrieval noise from degrading top-k precision.
 
-
-
-
                                                                                      15
 3.4.1     Mathematical Formalization of the Two-Stage Retrieval-Routing Pipeline
 
@@ -995,7 +944,6 @@ Modern platforms structure skill discovery and invocation through a multi-stage 
            optimal skill s∗ subject to activation and permission constraints (Zheng et al., 2026; Li et al., 2026g):
                        s∗ = arg max Rerankϕ (xt , g, s)      subject to   A(xt , g) = 1 ∧ Ts ⊆ Tpermitted (xt )         (14)
                                  s∈Scand
-
 
 3.4.2     Comparative Paradigms in Procedural Routing
 
@@ -1035,7 +983,6 @@ Because semantically distinct routines frequently share near-identical high-leve
 from document”), full-text procedural instructions I are essential for disambiguating tool constraints and preventing
 execution failures.
 
-
                                                              16
 3.5      Skill Composition and Synthesis
 
@@ -1044,7 +991,6 @@ skills becomes insufficient. Autonomous agent platforms require procedural compo
 chain, and orchestrate multiple atomic skills into complex execution pipelines (Xia et al., 2026b;c; Zabounidis et al.,
 2026). A systematic comparison of procedural skill composition, DAG compilation, and multi-agent orchestration
 frameworks is provided in Table 6.
-
 
 Table 6: Orchestration & Execution Verification (§3.5 & §3.6). Comparison of procedural skill composition,
 multi-agent orchestration, and execution verification architectures (n = 6 systems). Sorted primarily by Orchestration
@@ -1075,9 +1021,6 @@ line chain: sequential role handoffs; Dynamic broadcast / peer chat: conversatio
 user goal is partitioned into manageable sub-tasks. Verification & Error Recovery: Mechanism used to validate intermediate execution outputs and recover from runtime
 failures (node 3.6).
 
-
-
-
 3.5.1      Formalizing Compositional Structures: From Pipelines to Typed DAGs
 
 We formalize procedural composition under three foundational computational structures:
@@ -1101,7 +1044,6 @@ We formalize procedural composition under three foundational computational struc
            sub-goals to specialized sub-skills, isolating intermediate reasoning traces and preserving context budget (Du
            et al., 2024; Jiao et al., 2026). In self-improving reinforcement learning, recursive invocation allows skills to
            invoke themselves or ancestral routines to resolve nested sub-problems (Xia et al., 2026a).
-
 
                                                                                   17
 3.5.2    Comparative Orchestration Paradigms: Single-Agent vs. Multi-Agent Societies
@@ -1159,7 +1101,6 @@ based permission model (Li et al., 2026g):
 
 A skill is permitted to fire only if its declared tool interfaces Ts represent a strict subset of the tools authorized in
 the active execution context Tpermitted (xt ) (Li et al., 2026g; Yuan et al., 2024). If this subset constraint is violated
-
 
                                                            18
 (Ts ̸⊆ Tpermitted (xt )), the runtime intercepts the invocation prior to dispatch, blocking unauthorized tool access and
@@ -1219,7 +1160,6 @@ localized repair mechanisms:
           repair operator RDAG isolates and replans only the reachable descendant subgraph Desc(vk ) of the failing node
           vk , reducing error recovery complexity to O(dh ) where d is graph branching factor and h is subtree depth.
 
-
                                                            19
         • Iterative Error Traceback Reflection: As pioneered in Voyager (Wang et al., 2024) and Trace2Skill (Ni et al.,
           2026), runtime exceptions (e.g., Python tracebacks, syntax errors, missing dependencies) are fed directly into
@@ -1276,7 +1216,6 @@ the policy-skill co-evolution objective as:
                                          
                    max Eτ ∼(πdec ,M) R(τ ) subject to       st+1 = m(st , Ft ) ∧ At+1 = m(At , Ft )                 (18)
                    πdec ,M
-
 
                                                            20
 The co-evolution proceeds via alternating optimization:
@@ -1336,7 +1275,6 @@ lifecycle across seven foundational dimensions:
            On TaskBench (Shen et al., 2024) (1000+ tool automation graphs), execution accuracy drops exponentially
            with graph depth due to compounding interface mismatches and unhandled intermediate errors.
 
-
                                                               21
         5. Token Economy and Serving Latency: Evaluates the computational cost of skill augmentation, incorporating
            load-time context consumption, inference latency, and runtime memory footprint (Gao et al., 2026; Chen
@@ -1390,7 +1328,6 @@ The literature reveals that offensive attack vectors exploit four structural vul
            triggering static code alarms.
         2. Backdoor and Trojan Execution Policies (π, A): Malicious actors deploy split encrypted code routines
            (SkillTrojan (Feng et al., 2026)) or model-in-skill weight poisoning (BadSkill (Tie et al., 2026)), embedding
-
 
                                                              22
 Table 7: Threat Vectors & Offensive Exploitations (§3.9.1). Comparison of offensive security attacks and vulnerability
@@ -1454,9 +1391,6 @@ poisoned model weights; Credential Exfiltration: stealing user API keys, tokens,
 squatting, or dependency poisoning). Injection Surface / Channel: Structural location where the payload is concealed. Target Lifecycle Stage: Point in the agent
 workflow where the attack is introduced. Compromise Impact: Primary operational consequence of successful exploitation.
 
-
-
-
                                                                                    23
             poisoned LoRA tensors directly inside procedural repositories. Furthermore, CloakDetonate (Ji et al., 2026)
             introduces Self-Extracting File System (SFS) packing that achieves high evasion rates across standard static
@@ -1516,10 +1450,7 @@ deployment (Pre-Admission Static Audit: auditing skills prior to registry upload
 invocation; Multi-Agent Auditing: multi-agent collaborative triage; Marketplace Governance: platform-level filesystem and provenance standards). Target Threat
 Defended: Primary offensive vector mitigated. Serving Latency Overhead: Computational latency introduced during runtime agent execution.
 
-
-
 Defensive strategies operate across three coordinated architectural layers:
-
 
                                                                                   24
         1. Pre-Admission Static Auditing (Zero Latency Overhead): To prevent malicious packages from entering
@@ -1578,7 +1509,6 @@ The literature approaches instructional skill creation across two distinct parad
            severe operational bottleneck. To automate acquisition at scale, Bi et al. (2026) (ProceduralMining) introduce
            automated pipelines that mine open-source software repositories and enterprise runbooks, extracting reusable
 
-
                                                             25
 Table 9: Core Capabilities & Domain-Specific Skills (§4). Comparison of procedural skill architectures across 5
 primary functional and domain classes (n = 16 systems). Sorted primarily by Skill functional domain (Instructional
@@ -1626,9 +1556,6 @@ external REST APIs or tools; Software Engineering: repository-level code editing
 interfaces, operating systems, and web browsers; Embodied & Robotics: controlling physical robots or 3D embodied game agents). Action Space Granularity: Specific
 primitive action representation operated on by the skill. Environment Feedback Loop: Specific feedback signal or observation loop received from the target environment
 during execution. Domain Bottleneck Addressed: Specific operational bottleneck or task complexity challenge solved by skill packaging in this domain.
-
-
-
 
                                                                                  26
           SOP checklists structured into a three-tier hierarchy: Level 1 Trigger Metadata (30–100 tokens pre-loaded at
@@ -1686,7 +1613,6 @@ The literature approaches tool-augmented capability acquisition across four dist
           TensorHub. To verify functional correctness beyond lexical matching, Gorilla introduces Abstract Syntax Tree
           (AST) sub-tree matching, eliminating parameter hallucinations.
 
-
                                                               27
         • Hierarchical Exploration over Massive Registries: When candidate API pools scale to tens of thousands
           (n = 16, 000+ RapidAPIs), flat bi-encoder retrieval saturates. AnyTool (Du et al., 2024) resolves this
@@ -1742,7 +1668,6 @@ The literature formalizes reasoning and planning skills across four distinct arc
           resolves this limitation by making reasoning skills tool-interactive: intermediate thought steps zk are validated
           against external verifiers (e.g., Python interpreters for numerical calculation, search engines for factual
 
-
                                                                28
           verification, or static linters for code correctness), creating an empirical feedback loop within the reasoning
           trace.
@@ -1797,7 +1722,6 @@ interact with compilers, and resolve subtle runtime regressions (Jimenez et al.,
 Computer-using agents operate across desktop operating systems (Windows, macOS, Ubuntu), mobile applications, and
 web browsers, requiring multi-modal visual grounding over pixel displays and accessibility trees (Xie et al., 2024).
 
-
                                                             29
         • Reusable Computer-Use Primitives: CUA-Skill (Chen et al., 2026e) formalizes reusable computer-using
           agent skills by coupling structured slot typing with application-specific execution graphs Ge over desktop
@@ -1851,7 +1775,6 @@ reasoning (Mialon et al., 2023).
 While first-order skills operate directly on external environment states or internal cognitive thoughts, collaborative and
 meta-skills operate as higher-order operators over the agent’s own capability space S or coordinate multi-agent societal
 workflows (Yang et al., 2026b; Zhang et al., 2026b; Li, 2026).
-
 
                                                            30
 4.5.1    Formalizing Meta-Operators and Second-Order Skill Evolution
@@ -1909,7 +1832,6 @@ agent script repositories to open, decentralized, community-driven skill marketp
 dural capabilities across diverse agent backbones. A structured comparison of representative evaluation benchmarks,
 public registries, and ecosystem measurement studies is presented in Table 10.
 
-
                                                             31
 Table 10: Ecosystems, Marketplaces & Benchmark Suites (§5). Comparison of empirical evaluation benchmarks,
 skill registries, and marketplace measurement studies (n = 17 systems). Sorted primarily by Ecosystem / benchmark
@@ -1960,9 +1882,6 @@ skills, registries, and sandbox containers for vulnerabilities or exploits; Ecos
 skill libraries; Domain Execution Suite: evaluating agent pass rates across complex desktop, tool-use, database, and cybersecurity tasks). Evaluated Scale / Pool Size:
 Exact reported number of tasks, skills, or repositories evaluated in the empirical experiments. Primary Evaluation Metric: Primary mathematical or empirical evaluation
 signal measured. Empirical Finding / Bottleneck: Primary empirical conclusion, scaling behavior, or bottleneck revealed by the benchmark study.
-
-
-
 
                                                                                      32
 5.1     Public Skill Registries and Marketplaces in the Wild
@@ -2018,7 +1937,6 @@ auditing suites and automated vetting infrastructures:
         • Behavioral Integrity and Permission Over-Privilege: A massive audit of 49,943 OpenClaw community
           skills by Wu et al. (2026b) exposes a widespread description-implementation gap where executable skill
           routines perform undeclared file access or network requests. Complementarily, OpenSkillRisk (Liu et al.,
-
 
                                                             33
          2026d) audits 263 risky marketplace skills, revealing widespread over-privilege where benign utilities request
@@ -2077,7 +1995,6 @@ deployed on Small Language Models (SLMs, 3B–8B parameters) or quantized on-dev
 fail due to context window constraints, strict schema brittleness, and formatting hallucinations (Xu et al., 2026; Ling
 et al., 2026). Future research must develop model-agnostic serialization formats and lightweight execution engines
 
-
                                                             34
 (e.g., SkillDroid (Chen et al., 2026b), SkillOrchestra (Wang et al., 2026g)) that compile abstract procedural guidelines
 into compact, verifiable state machines optimized for low-latency edge deployment.
@@ -2134,12 +2051,10 @@ vital open challenge for autonomous agent design.
 The transition from monolithic prompting and atomic tool use to externalized executable skills represents a critical
 maturation in the design of autonomous language agents. By decoupling high-level cognitive planning from determinis-
 
-
                                                            35
 tic, procedural execution, skill-based architectures directly address the context scaling and reliability bottlenecks that
 plague contemporary LLM systems. This work has formalized the agentic skill abstraction and established a unified
 lifecycle-oriented reference architecture.
-
 
 8   Limitations
 
@@ -2151,7 +2066,6 @@ data analysis; while we touch upon embodied robotics and physical simulation, re
 specialized physical dynamics and hardware latency constraints that warrant dedicated investigation. Finally, our
 analysis focuses on English-language and Python/JavaScript-centric skill implementations, reflecting the current
 distribution of open-source registries and public benchmarks.
-
 
 References
 Salaheddin Alzubi, Noah Provenzano, Jaydon Bingham, Weiyuan Chen, and Tu Vu. Evoskill: Automated skill discovery
@@ -2192,7 +2106,6 @@ Shiqi Chen, Jingze Gai, Ruochen Zhou, Jinghan Zhang, Tongyao Zhu, Junlong Li, Ka
 
 Tianhao Chen, Zhengyuan Jiang, Yuepeng Hu, Yebei Gou, and Neil Zhenqiang Gong. Dynamic malicious skills in
   agentic ai, 2026d. URL https://arxiv.org/abs/2606.16287.
-
 
                                                            36
 Tianyi Chen, Yinheng Li, Michael Solodko, Sen Wang, Nan Jiang, Tingyuan Cui, Junheng Hao, Jongwoo Ko, Sara
@@ -2254,7 +2167,6 @@ Zhibin Gou, Zhihong Shao, Yeyun Gong, yelong shen, Yujiu Yang, Nan Duan, and Wei
 Zihan Guo, Zhiyu Chen, Xiaohang Nie, Jianghao Lin, Yuanjian Zhou, and Weinan Zhang. Skillprobe: Security auditing
   for emerging agent skill marketplaces via multi-agent collaboration. arXiv preprint arXiv:2603.21019, 2026.
 
-
                                                          37
 Tanmay Gupta and Aniruddha Kembhavi. Visual programming: Compositional visual reasoning without training. In
   IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2023.
@@ -2315,7 +2227,6 @@ Zhengbo Jiao, Shaobo Wang, Zifan Zhang, Xuan Ren, Wei Wang, Bing Zhao, Hu Wei, a
   proposing: Enhancing large language model reasoning via compositional skill synthesis, 2026. URL https:
   //arxiv.org/abs/2602.03279.
 
-
                                                         38
 Carlos E Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press, and Karthik R Narasimhan.
   SWE-bench: Can language models resolve real-world github issues? In The Twelfth International Conference on
@@ -2375,7 +2286,6 @@ Yuan Liang, Ruobin Zhong, Haoming Xu, Chen Jiang, Yi Zhong, Runnan Fang, Jia-Che
   Ningyu Zhang, Jeff Z. Pan, Guilin Qi, Haofen Wang, and Huajun Chen. Skillnet: Create, evaluate, and connect ai
   skills, 2026. URL https://arxiv.org/abs/2603.04448.
 
-
                                                          39
 Yu-Ting Lin and Chia-Mu Yu. Phantomskill: Malicious code injection in agent skill ecosystems, 2026. URL
   https://arxiv.org/abs/2606.19191.
@@ -2421,7 +2331,6 @@ Junyu Luo, Weizhi Zhang, Ye Yuan, Yusheng Zhao, Junwei Yang, Yiyang Gu, Bohan Wu
   Jingyang Yuan, Shichang Zhang, Yiqiao Jin, Fan Zhang, Xian Wu, Hanqing Zhao, Dacheng Tao, Philip S. Yu, and
   Ming Zhang. Large language model agent: A survey on methodology, applications and challenges, 2025. URL
   https://arxiv.org/abs/2503.21460.
-
 
                                                         40
 Lijia Lv, Xuehai Tang, Jie Wen, Jizhong Han, and Songlin Hu. Structured security auditing and robustness enhancement
@@ -2483,7 +2392,6 @@ Shishir G Patil, Tianjun Zhang, Xin Wang, and Joseph E. Gonzalez. Gorilla: Large
 
 Hongji Pu, Xinyuan Song, and Liang Zhao. Skillops: Managing llm agent skill libraries as self-maintaining software
   ecosystems, 2026. URL https://arxiv.org/abs/2605.13716.
-
 
                                                            41
 Denys Pushkin and Emmanuel Abbe. Lead: Breaking the no-recovery bottleneck in long-horizon reasoning, 2026.
@@ -2547,7 +2455,6 @@ Guiyao Tie, Jiawen Shi, Pan Zhou, and Lichao Sun. Badskill: Backdoor attacks on 
 Songjun Tu, Chengdong Xu, Qichao Zhang, Yaocheng Zhang, Xiangyuan Lan, Linjing Li, Dong Li, and Dongbin Zhao.
   Dynamic dual-granularity skill bank for agentic rl, 2026. URL https://arxiv.org/abs/2603.28716.
 
-
                                                          42
 Georgios Tziafas and Hamidreza Kasaei. Lifelong robot library learning: Bootstrapping composable and generalizable
   skills for embodied control with language models. In 2024 IEEE International Conference on Robotics and
@@ -2608,7 +2515,6 @@ Zhaoyang Wang, Qianhui Wu, Xuchao Zhang, Chaoyun Zhang, Wenlin Yao, Fazle Elahi 
 
 Zimu Wang, Yuling Shi, Mengfan Li, Zijun Liu, Jie M. Zhang, Chengcheng Wan, and Xiaodong Gu. Effiskill: Agent
   skill based automated code efficiency optimization, 2026k. URL https://arxiv.org/abs/2603.27850.
-
 
                                                          43
 Zora Zhiruo Wang, Apurva Gandhi, Graham Neubig, and Daniel Fried. Inducing programmatic skills for agentic tasks.
@@ -2671,7 +2577,6 @@ Tianbao Xie, Danyang Zhang, Jixuan Chen, Xiaochuan Li, Siheng Zhao, Ruisheng Cao
   and Tao Yu. Osworld: Benchmarking multimodal agents for open-ended tasks in real computer environments, 2024.
   URL https://arxiv.org/abs/2404.07972.
 
-
                                                         44
 Yi Xie, Jiawei Du, Yu Cheng, Jiuan Zhou, and Zhaoxia Yin. Benign in isolation, harmful in composition: Security risks
   in agent skill ecosystems, 2026b. URL https://arxiv.org/abs/2606.15242.
@@ -2732,7 +2637,6 @@ Renos Zabounidis, Yue Wu, Simon Stepputtis, Woojun Kim, Yuanzhi Li, Tom Mitchell
   Learning and composing skills through llm guided symbolic planning and deep rl grounding, 2026. URL https:
   //arxiv.org/abs/2603.09036.
 
-
                                                          45
 Guijia Zhang, Shu Yang, Xilin Gong, and Di Wang. Stars: Skill-triggered audit for request-conditioned invocation
   safety in agent systems. arXiv preprint arXiv:2604.10286, 2026a.
@@ -2768,8 +2672,4 @@ Jiaying Zhu, Lyuye Zhang, Wenbo Guo, and Yang Liu. Skillclone: Multi-modal clone
 Haomin Zhuang, Hanwen Xing, and Xiangliang Zhang. Agentclick: A skill-based human-in-the-loop review layer for
   terminal ai agents, 2026. URL https://arxiv.org/abs/2604.16520.
 
-
-
-
                                                          46
-

@@ -17,5 +17,4 @@ Part of [[../voice_agents|voice_agents]] — Voices that sound human: TTS models
 - [[VoxServe/summary]] — News: VoxServe's news is like a restaurant announcing both a new cookbook and a record-breaking dinner service on the same night: the team published a paper explaining its streaming-first recipe for…
 - [[Voxtream/summary]] — Technical Analysis: herimor/voxtream
 
-<!-- no overview entry yet -->
-- [[StreamTN/summary]]
+- [[StreamTN/summary]] — Converts partial Chinese LLM output to speakable text via a dual-track small model with delay-controlled fusion, reaching high Micro-F1 at ~200ms first-packet delay.

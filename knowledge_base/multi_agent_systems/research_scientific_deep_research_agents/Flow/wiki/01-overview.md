@@ -40,7 +40,6 @@ Verbatim install block (01-overview.md:35-43):
 ```bash
 pip install lmnr-index 'lmnr[all]'
 
-
 # Install playwright
 playwright install chromium
 ```
@@ -51,7 +50,6 @@ API keys are set up in `.env` in the project root (01-overview.md:49-58). Verbat
 GEMINI_API_KEY=
 ANTHROPIC_API_KEY=
 OPENAI_API_KEY=
-
 
 # Optional, to trace the agent's actions and record browser session
 LMNR_PROJECT_API_KEY=
@@ -73,12 +71,8 @@ from pydantic import BaseModel
 from lmnr import Laminar
 import os
 
-
-
 # to trace the agent's actions and record browser session
 Laminar.initialize()
-
-
 
 # Define Pydantic schema for structured output
 class NewsSummary(BaseModel):
@@ -149,7 +143,6 @@ Step 5: Provided concise summary of the three pricing tiers
 Index can use a personal Chrome browser instance instead of launching a new browser, with the stated advantage that all existing logged-in sessions will be available (01-overview.md:148). Verbatim (01-overview.md:150-155):
 ```bash
 
-
 # Basic usage with default Chrome path
 index run --local-chrome
 ```
@@ -170,11 +163,8 @@ Verbatim API use (01-overview.md:172-193):
 ```python
 from lmnr import Laminar, LaminarClient
 
-
 # Initialize tracing
 Laminar.initialize(project_api_key="your_api_key")
-
-
 
 # Initialize the client
 client = LaminarClient(project_api_key="your_api_key")

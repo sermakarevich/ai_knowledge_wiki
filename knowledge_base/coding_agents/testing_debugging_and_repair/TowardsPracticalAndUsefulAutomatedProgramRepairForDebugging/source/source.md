@@ -18,9 +18,6 @@ Topic: coding_agents
                                                                 spr@cs.brown.edu                                                                          jxuan@whu.edu.cn
                                                  Department of Computer Science, Brown University                                            School of Computer Science, Wuhan University
 
-
-
-
 arXiv:2407.08958v1 [cs.SE] 12 Jul 2024
                                                                       USA                                                                                       China
                                          ABSTRACT                                                                                        1   MOTIVATION
@@ -71,7 +68,6 @@ arXiv:2407.08958v1 [cs.SE] 12 Jul 2024
                                          ACM ISBN 978-x-xxxx-xxxx-x/YY/MM
                                          https://doi.org/10.1145/nnnnnnn.nnnnnnn
 SE 2030, November 2024, Puerto Galinàs (Brazil)                                                    Qi Xin, Haojun Wu, Steven P. Reiss, and Jifeng Xuan
-
 
 if integrated into an IDE to provide repair suggestions, is highly       debugger, and the current runtime stack to compute a backward
 expected to be quick.                                                    slice containing potential repair locations. Patch generation is done
@@ -134,9 +130,6 @@ ing into account the problem symptom, current values from the            present
 Towards Practical and Useful Automated Program Repair
 for Debugging                                                                                                                      SE 2030, November 2024, Puerto Galinàs (Brazil)
 
-
-
-
                                      Buggy
                                                                                     2. Test-Free
                                     Program          1. Problem                                                            3. Patch
@@ -145,9 +138,6 @@ for Debugging                                                                   
                                                                                     Localization
                                                                     Specification                        Locations
                                    Developer
-
-
-
 
                                                                                      4. Program
                                                                                                                      • LLM-Based Local Repair
@@ -159,12 +149,9 @@ for Debugging                                                                   
                                      Patches                         Validated                         Patches
                                    for Preview                        Patches
 
-
-
                                                            Integrated Development Environment (IDE)
 
                                                  Figure 1: An overview of the PracAPR repair system.
-
 
 choose a patch for a preview, which highlights the code before and                       1 public     TimeSeries createCopy(int start, int end)
                                                                                          2
@@ -223,7 +210,6 @@ based approaches [45, 47] and motivate possible ways for improve-               
 ment. We seek to answer three research questions: (1) What are the                           of the failing test case testCreateCopy3, the failing assertion
 characteristics of the bugs that ChatGPT fails to repair? (2) What                           assertEquals(101.0, s2.getMaxY(), EPSILON), and
 SE 2030, November 2024, Puerto Galinàs (Brazil)                                                    Qi Xin, Haojun Wu, Steven P. Reiss, and Jifeng Xuan
-
 
 the failure message expected:<101.0> but was:<102.0>.                      We aim to design a global repair approach that can effectively
 It does not however inform ChatGPT of the test input triggering         address single-fault multi-location bugs. Towards this goal, we went
@@ -284,7 +270,6 @@ in the Defects4J v1.2 dataset and that current approaches [23, 37,      to get a
 abilities.                                                              ensemble approach (e.g., [54]) for generator prioritization.
 Towards Practical and Useful Automated Program Repair
 for Debugging                                                                                                                     SE 2030, November 2024, Puerto Galinàs (Brazil)
-
 
 REFERENCES                                                                                       International Conference on Software Engineering (ICSE). IEEE/ACM, 25–27.
  [1] Aldeida Aleti and Matias Martinez. 2021. E-APR: Mapping the effectiveness of           [24] Kui Liu, Anil Koyuncu, Dongsun Kim, and Tegawendé F Bissyandé. 2019. TBar:
@@ -366,7 +351,6 @@ REFERENCES                                                                      
                                                                                                  ing: Fixing 162 out of 337 bugs for $0.42 each using ChatGPT. arXiv preprint
 SE 2030, November 2024, Puerto Galinàs (Brazil)                                                                           Qi Xin, Haojun Wu, Steven P. Reiss, and Jifeng Xuan
 
-
      arXiv:2304.00385 (2023).                                                                  arXiv:2301.03270 (2023).
 [48] Jifeng Xuan, Matias Martinez, Favio Demarco, Maxime Clement, Sebastian Lame-         [53] Hao Zhong and Zhendong Su. 2015. An empirical study on real bug fixes. In
      las Marcote, Thomas Durieux, Daniel Le Berre, and Martin Monperrus. 2016.                 Proceedings of IEEE/ACM 37th International Conference on Software Engineering
@@ -382,4 +366,3 @@ REFERENCES                                                                      
      Methodology (TOSEM) 29, 1 (2020), 1–53.                                                   ACM, 341–353.
 [52] Quanjun Zhang, Chunrong Fang, Yuxiang Ma, Weisong Sun, and Zhenyu Chen.
      2023. A Survey of Learning-based Automated Program Repair. arXiv preprint
-

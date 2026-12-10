@@ -10,8 +10,6 @@ Research on **LLM training methods, post-training, self-improvement loops, and c
 - [[reinforcement_learning_methods/reinforcement_learning_methods]] — How to run and supervise RL: autonomous RL loops, long-horizon training, new objectives, and critiques of RL itself. (6 papers)
 - [[self_evolving_multi_agent_systems/self_evolving_multi_agent_systems]] — Populations that co-evolve: multi-agent self-evolution on reasoning, code, kernels, and production ML tasks. (6 papers)
 
-
-
 ## Tutorials
 
 - [[tutorials/llm_training/index|llm_training]] — LLM training and fine-tuning from zero on one RTX 4090: build a ~110M Qwen3.5-architecture model from scratch (tokenizer, pre-train, SFT, DPO, GRPO, export to GGUF/Ollama) and fine-tune real Qwen models to a cybersecurity domain (LoRA/QLoRA, catastrophic-forgetting mitigations), every number pulled from a runnable `just` + `uv` project.

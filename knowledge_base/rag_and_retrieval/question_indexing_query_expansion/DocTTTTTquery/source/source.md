@@ -41,8 +41,6 @@ For more details, check out our paper:
 
 Why's the paper so short? Check out [our proposal for micropublications](https://github.com/lintool/guide/blob/master/micropublications.md)!
 
-
-
 ## Quick Links
 
 + [Data and Trained Models: MS MARCO Passage Ranking Dataset](#Data-and-Trained-Models-MS-MARCO-Passage-Ranking-Dataset)
@@ -52,8 +50,6 @@ Why's the paper so short? Check out [our proposal for micropublications](https:/
 + [Learning a New Prediction Model: T5 Training with TensorFlow](#Learning-a-New-Prediction-Model-T5-Training-with-TensorFlow)
 + [Reproducing MS MARCO Document Ranking Results with Anserini](#Reproducing-MS-MARCO-Document-Ranking-Results-with-Anserini)
 + [Predicting Queries from Documents: T5 Inference with TensorFlow](#Predicting-Queries-from-Documents-T5-Inference-with-TensorFlow)
-
-
 
 ## Data and Trained Models: MS MARCO Passage Ranking Dataset
 
@@ -81,8 +77,6 @@ File | Size | MD5 | Download
 `run.dev.small.tsv` | 127 MB | `c7a2006ec92f1f25955a314acd9b81b0` | [[Dropbox](https://www.dropbox.com/s/nc1drdkjpxxsngg/run.dev.small.tsv?dl=1)] [[GitLab](https://git.uwaterloo.ca/jimmylin/doc2query-data/raw/master/T5-passage/run.dev.small.tsv)]
 `t5-base.zip` | 357 MB | `881d3ca87c307b3eac05fae855c79014` | [[Dropbox](https://www.dropbox.com/s/q1nye6wfsvf5sen/t5-base.zip?dl=1)] [[GitLab](https://git.uwaterloo.ca/jimmylin/doc2query-data/raw/master/T5-passage/t5-base.zip)]
 `t5-large.zip` | 1.2 GB | `21c7e625210b0ae872679bc36ed92d44` | [[Dropbox](https://www.dropbox.com/s/gzq8r68uk38bmum/t5-large.zip?dl=1)] [[GitLab](https://git.uwaterloo.ca/jimmylin/doc2query-data/raw/master/T5-passage/t5-large.zip)]
-
-
 
 ## Reproducing MS MARCO Passage Ranking Results with Anserini
 
@@ -175,8 +169,6 @@ QueriesRanked: 6980
 
 Voilà!
 
-
-
 ## Predicting Queries from Passages: T5 Inference with PyTorch
 
 We will use the excellent [🤗 Transformers library](https://github.com/huggingface/transformers) by Hugging Face to sample queries from our T5 model.
@@ -237,4 +229,3 @@ max-line-length = 120
 - README.md (~681 lines)
 - requirements.txt (~5 lines)
 - setup.cfg (~2 lines)
-

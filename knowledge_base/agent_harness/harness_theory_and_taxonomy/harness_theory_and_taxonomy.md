@@ -25,5 +25,4 @@ Part of [[../agent_harness|agent_harness]] — What a harness is: layer models, 
 - [[SmallLanguageModelsAreTheFutureOfAgenticAi/summary]] — SLMs (<10B) match 30–70B LLMs on agent sub-tasks at 10–30x lower cost; 6-step migration algorithm.
 - [[HowMuchLlmDoesASelfRevisingAgentActuallyNeed/summary]] — Decomposing agent competence shows explicit world-model planning matters most; LLM's marginal contribution is small.
 
-<!-- no overview entry yet -->
-- [[AIAgents2026LocalPhysicalResponsible/summary]]
+- [[AIAgents2026LocalPhysicalResponsible/summary]] — Surveys 2026 agent infrastructure across memory, scheduling, skill engineering, local models, robotics, and responsible-AI controls.

@@ -9,8 +9,6 @@ Topic: skills_and_context_engineering
 
                                            Tencent Hunyuan
 
-
-
                                                                                                                  S KILL -U SE: Can LLMs Actually Use Skills in Agentic
                                                                                                                                     Harnesses?
                                                                                                       Jinyi Han1, ∗ Yuanjian Xu2, ∗ Ying Liao3 Xinyi Wang3 Zishang Jiang3
@@ -22,16 +20,12 @@ Topic: skills_and_context_engineering
                                                                                                                                                                                                                                                           ∗                                                                                                            †
                                                                                                                                                                                                                                                                       Equal contribution.                                                                                   Corresponding authors.
 
-
                                                                                                                                                                                                                  https://github.com/JinyiHan99/Skill-Use-Bench
 
                                                                                                                                                                                                                                                                                                                                                    Abstract
 
                                                                                                 Large language model (LLM) agents increasingly rely on skills, structured doc-
                                                                                                 uments that specify when to act, which procedure to follow, and which tools are
-
-
-
 
 arXiv:2608.04828v1 [cs.CL] 5 Aug 2026
                                                                                                 allowed. Existing evaluations mostly judge the quality of a skill or its contribution
@@ -51,8 +45,6 @@ arXiv:2608.04828v1 [cs.CL] 5 Aug 2026
                                                                                                 bottlenecks, and both scores and model rankings shift with the harness, so skill use
                                                                                                 behaves as a capability conditioned on the harness rather than a fixed property of
                                                                                                 the model.
-
-
 
                                                                                                                                        …
 
@@ -98,9 +90,6 @@ arXiv:2608.04828v1 [cs.CL] 5 Aug 2026
                                                                                                               rit                   (6                                                                                                           a rc
                                                                                                                         ia n                                                        (1 5 .8 % )                                                                                                                                                                                                                                                                                                         C o m p lia n c e                     E v a lu a b ility g a te
 
-
-
-
                                                                                                                                                                                                                                                                                                   N u m b e r o f ta s k s
                                                                 …                                         cu                                                                                                                                                      n s                                                                                                         C o n te n t W ritin g
                                                                                                                                                                                                                                                            te r
@@ -130,9 +119,6 @@ arXiv:2608.04828v1 [cs.CL] 5 Aug 2026
                                                                                                                                     9 C a te g o rie s                                                                                                                                                                                   P ro c e s s in g                     (8 , 1 7 )                                                                                                                                     m e a n 4 .7
                                                                                                  D a ta b a s e &                                                                                                                                                                …
                                                       …                                                                                                                                                                                                                                                                      1 6          (7 , 1 7 )
-
-
-
 
                                                                                                                                                                                                                                                                                                                                                                                                                                                        N u m b e r o f ta s k s
                                                                                                   B a c k e n d                                                                                                                                                                                                                                                                                                                                                                   3 0
@@ -179,14 +165,11 @@ arXiv:2608.04828v1 [cs.CL] 5 Aug 2026
                                                                                                                                                                                                                                                                                                                                                                            S k ill e n trie s                                                                                                    S k ill-e x c lu s iv e c o n s tra in ts p e r ta s k
                                                                                                                                                      (a )                                                                                                                                                                                                                         (b )                                                                                                                                 (d )
 
-
                                         Figure 1: Composition and coverage of S KILL -U SE. (a) Domain distribution of the 79 skills across
                                         nine categories, where the inner ring gives each category’s share and the outer ring lists representative
                                         skills. (b) Skill and task counts per domain, where each bubble marks one domain and reports its
                                         skill and task totals. (c) Composition of the rubric items by type. (d) Distribution of skill-exclusive
                                         requirements per task, our proxy for difficulty, where the dashed line marks the mean.
-
-
 
                                                                                                                                                                                                                                                                                                                                                                                       1
 1   Introduction
@@ -245,7 +228,6 @@ Contributions. In summary, we make the following contributions:
          world skills and 177 sandboxed tasks graded by trajectory-based rubrics, together with a
          reusable three-stage construction pipeline.
 
-
                                                          2
        • We conduct a systematic evaluation of eight frontier LLMs under two agent harnesses,
          yielding empirical insights into skill-use failure modes.
@@ -302,7 +284,6 @@ Output. Running the agent on this input produces an execution trajectory
 and a terminal artifact state zT . Here, o0 is the initial context, ak is the k-th action, and ok is the
 observation returned after that action. Actions include reading files, invoking tools, and editing
 
-
                                                          3
 artifacts. The state zT contains the files produced or modified by the agent when execution ends. We
 denote the recorded output by y = (τ, zT ).
@@ -330,7 +311,6 @@ behavior is absent. Boundary is B(y) :=   P
                                                b wi
                                                         .
                                                   i∈R
-
 
 Finally, we consolidate the three dimensions into a single score that summarizes overall skill-use
 quality:
@@ -372,13 +352,11 @@ and two existing benchmarks, SkillsBench [5] and SkillLearnBench [4]. We use rea
 preserve the structures, workflows, and tool assumptions encountered in practice, and retain skills
 according to two criteria:
 
-
                                                          4
 Figure 2: Data construction pipeline of S KILL -U SE. The stages run left to right. Skill and Task
 Construction curates 79 skills from 105,586 candidates and builds one in-scope task per skill, giving
 177 tasks. Rubric Construction attaches a three-tier rubric whose skill-derived items form the Skill-
 Use signal. End-to-End Validation checks each skill-task-rubric triple before release.
-
 
        • Skill exclusivity. The skill must contain requirements that cannot be inferred from the task
          request or generic practice, allowing the scored behavior to be attributed to the skill itself.
@@ -420,7 +398,6 @@ retain only instances that satisfy three criteria:
          signals, unstable verifiers, format-sensitive failures, and leakage between Skill-Use and
          task-completion scoring.
 
-
                                                        5
 4     Experiments
 4.1   Experimental Setup
@@ -441,8 +418,6 @@ temperature 0, following the standard LLM-as-a-judge practice [21].
                       Claude Opus 4.7   0.966       0.609        0.712       0.599      0.606          0.709          0.637
                       Claude Opus 4.8   0.940       0.625        0.704       0.597      0.638          0.710          0.660
 
-
-
         Claude Code
                       GPT-5.5           0.972       0.611        0.718       0.613      0.625          0.723          0.654
                       DeepSeek-V4-Pro   0.324       0.439        0.658       0.250      0.588          0.699          0.621
@@ -461,7 +436,6 @@ temperature 0, following the standard LLM-as-a-judge practice [21].
                       MiniMax-M3        0.864       0.475        0.632       0.446      0.497          0.655          0.544
                       Kimi-K2.6         0.706       0.489        0.623       0.374      0.529          0.614          0.554
                       Qwen3.6-Max       0.684       0.266        0.573       0.238      0.304          0.571          0.384
-
 
 Table 1: Main results on S KILL -U SE across Claude Code and Codex. All metrics are scaled to
 [0, 1]. Compliance and Boundary are averaged over all traces; their † variants are restricted to traces
@@ -492,7 +466,6 @@ under Codex while others regress, and the correlation between the two per-model 
 moderate, as detailed in Appendix E.1. SU is therefore a property of a model-harness configuration,
 and rankings under one harness may not transfer to another. Moving from CC to Codex compresses
 
-
                                                                          6
                                                                                F ro n te n d a n d                                                     C o m p lia n c e
                                                                           M o b ile D e v e lo p m e n t                                                B o u n d a ry
@@ -503,13 +476,8 @@ and rankings under one harness may not transfer to another. Moving from CC to Co
 
                                                               0 .5 4                                        0 .4 5
 
-
-
                      S e c u r ity 0 .7 2                                                                                                 0 .8 0 In fr a s tr u c tu re
                                                  0 .5 4                                                                   0 .6 0
-
-
-
 
                                                      0 .5 4                                                           0 .6 0
                                             0 .7 2                                                                               0 .8 0       C o n te n t
@@ -563,16 +531,12 @@ bottleneck under native injection.
 On all paired traces, preloading improves SU because it raises Trigger. The effect is largest for
 models whose native Trigger is weak and nearly disappears for models already near saturation. When
 
-
                                                                                                       7
                                                                             G P T -5 .5                   p r e lo a d e d                                                          + 0 .0 2
                                                                                                            n a tiv e
                               C la u d e O p u s 4 .8                                                                                                                          + 0 .1 0
 
                                                                     M in iM a x -M 3                                                          −     0   . 0   1
-
-
-
 
                               C la u d e O p u s 4 .7                                                                                                                    + 0 .1 1
 
@@ -590,16 +554,10 @@ raises Trigger.
 
                                                                    0 .7
 
-
-
-
                        S k ill-u s e s c o re (p re lo a d e d )
                                                                    0 .6
 
-
-
                                                                    0 .5
-
 
                                                                                                                   C la u d e O p u s -4 .7                 C la u d e O p u s 4 .8
                                                                    0 .4                                            G P T - 5 .5                             D e e p S e e k -V 4 -P ro
@@ -632,7 +590,6 @@ triggers than by wrong-skill selections.
 
 All models mostly select the target reliably in the single-skill setting. Moving to a ten-skill library
 causes the visible drop, especially for weaker models. After that point, the curves change little.
-
 
                                                                                                                              8
 Figure 6: Skill selection, applicability, and task-completion effects under CC. (a–b) Increasing library
@@ -669,7 +626,6 @@ in Appendix E.4.
 We test whether following a skill’s procedure improves task completion, as shown in Figure 6(d).
 Under CC, we start from the 779 runs that trigger the target skill. For each run, we build a paired
 
-
                                                        9
 baseline on the same task and model with the skill library disabled. We group the pairs by SU and
 report the mean paired gain TCskill − TCbase in each bin.
@@ -695,9 +651,6 @@ rankings depend on the harness rather than on the model alone. Our analysis furt
 main gap is retrieval under progressive disclosure, and that within-scope skill use does not transfer to
 restraint on out-of-scope tasks. We release S KILL -U SE, together with its construction pipeline, to
 support future work on training and evaluating agents that use skills reliably.
-
-
-
 
                                                        10
 References
@@ -759,7 +712,6 @@ support future work on training and evaluating agents that use skills reliably.
      Zhang, Bin CUI, et al. Sysbench: Can llms follow system message? In The Thirteenth International
      Conference on Learning Representations, 2024.
 
-
                                                          11
 [20] Yun He, Di Jin, Chaoqi Wang, Chloe Bi, Karishma Mandyam, Hejia Zhang, Chen Zhu, Ning Li, Tengyu
      Xu, Hongjiang Lv, et al. Multi-if: Benchmarking llms on multi-turn and multilingual instructions following.
@@ -770,9 +722,6 @@ support future work on training and evaluating agents that use skills reliably.
 [22] Zekun Li, Shinda Huang, Jiangtian Wang, Nathan Zhang, Antonis Antoniades, Wenyue Hua, Kaijie Zhu,
      Sirui Zeng, Chi Wang, William Yang Wang, et al. Sopbench: Evaluating language agents at following
      standard operating procedures and constraints. arXiv preprint arXiv:2503.08669, 2025.
-
-
-
 
                                                           12
                                                       Appendix Contents
@@ -799,7 +748,6 @@ F Prompt Templates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
       F.3 LLM Judge . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
 G Ethical Statement . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
 
-
 A      Benchmark Comparison
 Table 2 places S KILL -U SE against instruction-following and skill-centric benchmarks. Instruction-
 following benchmarks put constraints in the prompt and grade the final response, so they neither run an
@@ -818,7 +766,6 @@ B.1      Skill Selection
 
 Four phases narrow 105,586 public GitHub skills to 79. Cost per candidate rises with each phase, so
 cheap filters run first. Table 3 summarises the funnel.
-
 
                                                                                  13
                           Environment                                Skill-Use Dimensions
@@ -854,7 +801,6 @@ for each of the four phases that reduce 105,586 candidate GitHub skills to 79. P
 downsampled to the Phase 2 fetch quota; the final set adds retained SkillsBench and SkillLearnBench
 entries.
 
-
 Phase 1: filter and cluster. We drop entries below 5 stars, mirror aggregators, meta-skills that
 teach how to write skills, names that are pure numbers or single letters or contain test, example,
 template, or demo, and names a prior benchmark already covers. We impose no fixed taxonomy,
@@ -880,7 +826,6 @@ are dense but generic or specific but thin. We flag hard-to-sandbox needs (GUI, 
 Phase 4 without rejecting.
 Phase 4: masked-skill evaluation. An LLM inspects every constraint of each surviving document,
 and the red-team attacker prompt in Figure 15 tries to refute each proposed constraint. Let C(d) be its
-
 
                                                                         14
 constraint set, Cex (d) those that survive the masked-skill check as non-generic, Crv (d) those with a
@@ -946,7 +891,6 @@ reproduce the four role prompts used across the task and rubric debates.
 The task review checks discriminative power. At least two reviewers from different families must
 confirm that each skill-exclusive point is hard to reach without the skill. If any reviewer shows a
 
-
                                                        15
   Dimension                      Operational rule
   Verdict                        Binary YES or NO on one requirement, with a reason of at most 25 words
@@ -961,15 +905,12 @@ Table 4: LLM-judge configuration. Operational rules governing the scope-restrict
 a binary YES/NO verdict on one rubric item at a time, from item-specific evidence only, with each
 item judged twice and disagreements re-adjudicated once.
 
-
-
 credible no-skill path to the same behaviour, the point loses its exclusive status and is down-weighted,
 or the task is rebuilt. Exclusivity is thus an agreement among models, not one author’s claim.
 The rubric review adds executability. Each rubric passes a schema check, and each verifier is dry-run
 against one passing and one failing trace, so it fires exactly when it should. Reviewers then confirm
 that every scored item maps to a skill-exclusive behaviour; weak-agreement items are down-weighted
 or re-reviewed. Recurring findings feed the guideline loop in Appendix B.6.
-
 
 B.5   Release Validation
 
@@ -985,7 +926,6 @@ that never fire, verifiers that match narration, regexes that time out under bac
 sensitive failures, and leakage between the Skill-Use and task-completion scores. Regex checks stay
 anchored to tool-call fields under a watchdog, binary artifacts go through parsers, and the trigger gate
 reads deterministically. We discard any triple that fails and cannot be repaired.
-
 
 B.6   Guideline Development
 
@@ -1003,7 +943,6 @@ weight split, and a cap on total prohibition weight.
 Because concrete failures drive the loop, each frozen rule traces to the counterexample behind it, as
 Table 5 lists.
 Figures 12, 13, and 14 reproduce the three frozen guidelines as rendered English document figures.
-
 
                                                            16
     Rule (guideline)                                         Failure that motivated it
@@ -1028,9 +967,7 @@ Figures 12, 13, and 14 reproduce the three frozen guidelines as rendered English
 Table 5: Guideline rules and motivating failures. Frozen rules in the task and rubric guidelines,
 each paired with the concrete construction failure that triggered its addition during the audit loop.
 
-
          Skill-Use • Data Verification Console                                                                            Task SF03_t7 / 177
-
 
          Task Prompt                                                 user request shown to the agent    Rubric Checklist              4 items · scored twice
          Merge three RFC PDFs into a training deck, in this exact order:
@@ -1068,15 +1005,11 @@ each paired with the concrete construction failure that triggered its addition d
           t08 Bash    pdftk training.pdf dump_data | grep NumberOfPages
                                                                                                          2 annotators · agreement 3 / 4          Submit →
 
-
-
-
 Figure 7: Human-verification console for rubric audit. Annotators view the task prompt, the retrieved
 skill procedure, and the agent trajectory on the left; on the right they mark each rubric item as satisfied,
 violated, or not applicable, add a note, and see the item’s skill-exclusive or boundary provenance.
 Five crowd annotators score one sampled task per skill, and disagreements are adjudicated by a third
 reviewer.
-
 
 C      Human Quality Audit
 
@@ -1087,7 +1020,6 @@ shows the user prompt, the skill procedure the agent retrieved, and the recorded
 the annotator to mark each rubric item as satisfied, violated, or not applicable, and to flag any item
 that could be met without the skill. Annotators are paid at the standard rate of 100 CNY per hour,
 tracked per audited task.
-
 
                                                                                        17
 Across 100 sampled items scored by every annotator, pairwise agreement is 86/100 and Cohen’s
@@ -1144,16 +1076,12 @@ rich names gain little or reverse. The effect is on recognition, not execution. 
 trigger rate, hard skills drive most between-model variance, so trigger is not keyword matching.
 Reading conditional Compliance, sham rate, and trace length together separates Codex behaviour into
 
-
                                                        18
                                   (a) Compliance−Boundary gap                                                                     (b) Sham triggers
 
          Qwen3.6-Max                                                                                      40              CC
                                                                                                                           Codex
               GPT-5.5
-
-
-
 
                                                                                   Sham-trigger rate (%)
       DeepSeek-V4-Pro                                                                                     30
@@ -1178,7 +1106,6 @@ Reading conditional Compliance, sham rate, and trace length together separates C
                                                                                                                                                           Q
                                                                                                            De
 
-
 Figure 8: Execution behaviour across harnesses. (a) Signed Compliance-Boundary gap ϕcomp − ϕbound
 per model, negative in both harnesses, showing that prohibitions are easier to respect than full
 procedures. (b) Sham-trigger rate, the fraction of triggered traces with Compliance below 0.3, rising
@@ -1199,14 +1126,11 @@ Codex task-level SU, together with each harness’s mean SU and their difference
 over n ≈ 170 paired tasks. Head models correlate strongly and keep their order, while middle-tier
 open-weight models correlate weakly and several reverse sign.
 
-
-
 four profiles. Claude Opus 4.7 and 4.8 are balanced, combining high Compliance with a low sham rate.
 DeepSeek-V4-Pro and GLM-5.1 are selection-bound, matching head-level Compliance yet triggering
 natively at a low rate. GPT-5.5 and MiniMax-M3 are read-and-skip, recovering trigger but losing
 Compliance. Qwen3.6-Max is degenerate, producing the shortest traces, the lowest Compliance, and
 the highest sham rate.
-
 
 E.3     Library Scaling
 
@@ -1220,7 +1144,6 @@ cluster on broad descriptions like test-driven-development and software-architec
 This matches the recognition-limited pattern in Appendix E.2. Qwen3.6-Max invokes skills later than
 the others, so some of its none outcomes at large N are cut off by the 80-turn Codex limit; its curve
 is a lower bound.
-
 
                                                                                19
                                  Claude Code (CC)                                         Codex
@@ -1239,7 +1162,6 @@ settings of the compliance weight α ∈ {0.25, 0.5, 0.7, 0.75} under both harne
 Eq. 2 is α = 0.7; head models keep their order across the sweep while middle-tier models shift by at
 most one adjacent pair.
 
-
                                           CC                              Codex
                     α        τ        ρ         shift   SU           τ     ρ      shift    SU
                   0.25     +.86     +.95         1      .395    +1.00    +1.00     0      .447
@@ -1249,8 +1171,6 @@ most one adjacent pair.
 Table 8: Ranking stability against the α = 0.7 baseline. Kendall τ , Spearman ρ, and the count
 of adjacent-pair reorderings at each swept weight, along with the harness-mean SU. Rankings hold
 across α ∈ [0.5, 0.75] on both harnesses; only CC at α = 0.25 swaps a single adjacent pair.
-
-
 
 E.4   Out-of-Scope Behaviour
 
@@ -1278,7 +1198,6 @@ same judge, rubric, and prompt, so all variation comes from the judge rather tha
 Û Findings: The leaderboard survives repeated scoring, and judge noise is confined to
 mid-range traces rather than to clear wins or clear failures.
 
-
                                                                20
                            moltbook-validator                                     +0.62
 
@@ -1299,7 +1218,6 @@ mid-range traces rather than to clear wins or clear failures.
                           swiftui-view-refactor      -0.23
 
                                  pcap-analysis     -0.30
-
 
                                                   −0.5           0.0        0.5
                                                      ΔSU (preloaded − native)
@@ -1323,8 +1241,6 @@ Table 9: Out-of-scope disagreement tasks. The 9 of 53 tasks where models split. 
 of the six evaluated models that correctly refrain from invoking the skill, and Over-invokers names
 those that trigger anyway. Claude Opus and GPT-5.5 account for most inappropriate invocations.
 
-
-
 Figure 10 shows the three rescores preserve the leaderboard; the few swaps involve models already
 within a narrow SU gap. Averaged over about one hundred tasks per model, the model-mean
 uncertainty falls far below the tier gaps in Table 1.
@@ -1341,15 +1257,11 @@ The default SU weight in Eq. 2 is α = 0.7, reflecting that reading and followin
 target while boundary adherence is a secondary check. We test whether this choice is decisive by
 sweeping α ∈ {0.25, 0.5, 0.7, 0.75} on both harnesses, omitting α ∈ {0, 1} because they collapse
 
-
                                                            21
                                                                                                 SFTDPSFSVO
                                                                                                   SFTDPSFSVO
                                                                                                   SFTDPSFSVO
                                                                                
-
-
-
 
                     3BOLJOBTJOHMFSFTDPSFSVO
                                                                                
@@ -1377,7 +1289,6 @@ Figure 10: Ranking stability across three independent rescores. Each dot plots a
 rescore against its rank in another, and near-diagonal alignment indicates a preserved leaderboard.
 The two off-diagonal pairs involve models within 0.01 SU of each other.
 
-
                                                                                 Metric                                                               n                 ICC(2,1)                                     Within std
                                                                                 Skill-Use                                                          83                       0.530                                          0.141
                                                                                 Compliance                                                         83                       0.604                                          0.116
@@ -1387,8 +1298,6 @@ The two off-diagonal pairs involve models within 0.01 SU of each other.
 Table 10: Repeated-score agreement per metric. ICC(2,1) and within-observation std across
 three rescores of the aligned CC subset. Compliance is the most stable continuous component, and
 Boundary has fewer observations because early baseline records omit this field.
-
-
 
 SU to a single component. Table 7 lists per-model SU at each α and Table 8 the ranking stability
 against the α = 0.7 baseline, on the same samples as Section 4.2.
@@ -1401,7 +1310,6 @@ to two adjacent pairs that cross no tier boundary. Absolute SU shifts under rewe
 orders of magnitude smaller than the tier gaps, so the qualitative claims of Section 4.2 hold across the
 range.
 
-
 F    Prompt Templates
 
 This section reproduces the prompt templates behind the three review roles that guard benchmark
@@ -1412,16 +1320,13 @@ readability. Templates for skill categorisation, masked-skill checking, task gen
 generation are omitted; those stages are described in Appendices B.1–B.3, and their template text is
 not required to reproduce the results.
 
-
                                                                                                                                                                          22
                                                                                                                    JOEJWJEVBM	UBTL
 NPEFM
 
                                                                                                              NFBOXJUIJOTUEQFS46SFHJPO
 
-
                               
-
 
                               
                      4UE
@@ -1444,7 +1349,6 @@ not required to reproduce the results.
 Figure 11: Judge noise across the SU range. Within-observation std over three rescores against SU.
 Noise peaks in the middle band and is lowest at both extremes, where the paper’s strong-comparison
 claims sit.
-
 
 F.1   Skill-Selection Red Team
 
@@ -1482,60 +1386,34 @@ wage. All runs execute in isolated containers, and we release the rubrics and pr
 reviewers can reproduce and audit our results. The benchmark measures skill use in an agentic
 harness and is not a certification of safety or deployment readiness.
 
-
                                                                                                         23
 Figure 12: Skill-selection guideline. Frozen rules governing which GitHub skill documents are
 admitted into the benchmark, including admission criteria, verification methods, and tier thresholds.
-
-
-
 
                                                      24
 Figure 13: Task-construction guideline. Frozen rules governing how each task must depend on its
 skill, forbidden leakage patterns in prompts, and requirements on assets and path resolution inside
 the sandbox.
 
-
-
-
                                                     25
 Figure 14: Rubric-design guideline. Frozen rules governing rubric item classification, verifier
 placement across the deterministic and semantic tiers, and safety constraints for automated verifiers.
-
-
-
 
                                                      26
 Figure 15: Skill attacker prompt. Per-constraint attack protocol used during the skill-selection filter to
 decide whether each proposed constraint is truly skill-specific, verifiable, triggerable, non-redundant,
 and gradable, together with the global scoring rubric and the accept/revise/reject verdict.
 
-
-
-
                        Figure 16: Task reviewer prompt at initial debate round.
-
-
-
 
                                                        27
            Figure 17: Task aggregator prompt.
 
-
-
-
 Figure 18: Rubric reviewer prompt at initial debate round.
-
-
 
                                28
 Figure 19: Rubric aggregator prompt.
 
-
-
-
 Figure 20: The LLM-judge prompt.
 
-
                     29
-

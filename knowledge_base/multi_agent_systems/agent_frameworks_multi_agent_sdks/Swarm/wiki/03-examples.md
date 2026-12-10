@@ -40,11 +40,9 @@ spanish_agent = Agent(
     instructions="You only speak Spanish.",
 )
 
-
 def transfer_to_spanish_agent():
     """Transfer spanish speaking users immediately."""
     return spanish_agent
-
 
 english_agent.functions.append(transfer_to_spanish_agent)
 
@@ -79,13 +77,11 @@ def instructions(context_variables):
     name = context_variables.get("name", "User")
     return f"You are a helpful agent. Greet the user by name ({name})."
 
-
 def print_account_details(context_variables: dict):
     user_id = context_variables.get("user_id", None)
     name = context_variables.get("name", None)
     print(f"Account Details: {name} {user_id}")
     return "Success"
-
 
 agent = Agent(
     name="Agent",
@@ -101,7 +97,6 @@ context_variables = {"name": "James", "user_id": 123}
 ```python
 def get_weather(location) -> str:
     return "{'temp':67, 'unit':'F'}"
-
 
 agent = Agent(
     name="Agent",
@@ -142,25 +137,20 @@ Agent wiring in `examples/airline/configs/agents.py` (02-examples.md:66-161):
 def transfer_to_flight_modification():
     return flight_modification
 
-
 def transfer_to_flight_cancel():
     return flight_cancel
-
 
 def transfer_to_flight_change():
     return flight_change
 
-
 def transfer_to_lost_baggage():
     return lost_baggage
-
 
 def transfer_to_triage():
     """Call this function when a user needs to be transferred to a different agent and a different policy.
     For instance, if a user is asking about a topic that is not handled by the current agent, call this function.
     """
     return triage_agent
-
 
 def triage_instructions(context_variables):
     customer_context = context_variables.get("customer_context", None)
@@ -171,7 +161,6 @@ def triage_instructions(context_variables):
     When you need more information to triage the request to an agent, ask a direct question without explaining why you're asking it.
     Do not share your thought process with the user! Do not make unreasonable assumptions on behalf of user.
     The customer context is here: {customer_context}, and flight context is here: {flight_context}"""
-
 
 triage_agent = Agent(
     name="Triage Agent",
@@ -265,12 +254,10 @@ def process_refund(item_id, reason="NOT SPECIFIED"):
     print(f"[mock] Refunding item {item_id} because {reason}...")
     return "Success!"
 
-
 def apply_discount():
     """Apply a discount to the user's cart."""
     print("[mock] Applying discount...")
     return "Applied discount of 11%"
-
 
 triage_agent = Agent(
     name="Triage Agent",
@@ -286,19 +273,15 @@ refunds_agent = Agent(
     functions=[process_refund, apply_discount],
 )
 
-
 def transfer_back_to_triage():
     """Call this function if a user is asking about a topic that is not handled by the current agent."""
     return triage_agent
 
-
 def transfer_to_sales():
     return sales_agent
 
-
 def transfer_to_refunds():
     return refunds_agent
-
 
 triage_agent.functions = [transfer_to_sales, transfer_to_refunds]
 sales_agent.functions.append(transfer_back_to_triage)
@@ -335,14 +318,12 @@ def get_weather(location, time="now"):
     """Get the current weather in a given location. Location MUST be a city."""
     return json.dumps({"location": location, "temperature": "65", "time": time})
 
-
 def send_email(recipient, subject, body):
     print("Sending email...")
     print(f"To: {recipient}")
     print(f"Subject: {subject}")
     print(f"Body: {body}")
     return "Sent!"
-
 
 weather_agent = Agent(
     name="Weather Agent",

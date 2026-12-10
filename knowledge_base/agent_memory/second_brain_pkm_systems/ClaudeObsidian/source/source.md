@@ -49,8 +49,6 @@ Your vault remains a normal directory of Markdown, JSON, and source files. It is
 not hidden in a plugin cache, locked in a cloud database, or silently uploaded
 to a model.
 
-
-
 ## From source to living knowledge
 
 Most AI note workflows stop after saving text. claude-obsidian is organized
@@ -68,8 +66,6 @@ knowledge, then put it back to work.
 - **Use the vault again.** Query, research, retrieve, lint, and fold what is
   already known instead of starting every conversation from zero.
 
-
-
 ## See the vault
 
 The output is meant to remain useful with or without an agent: plain Markdown
@@ -83,8 +79,6 @@ for portability, Obsidian for navigation and visual exploration.
 <p align="center">
   <sub>Linked knowledge in Graph view · A visual knowledge map in Obsidian Canvas</sub>
 </p>
-
-
 
 ## Why it feels different
 
@@ -102,14 +96,10 @@ for portability, Obsidian for navigation and visual exploration.
 This is not an automatic transcript recorder, a cloud sync service, a factual
 oracle, or a substitute for backups and source control.
 
-
-
 ## Quick start
 
 The safest first run uses a source checkout and a separate user vault. Every
 mutating setup command previews its exact operation before it can apply.
-
-
 
 ### 1. Get the product
 
@@ -119,8 +109,6 @@ cd claude-obsidian
 ```
 
 The checkout contains the product. It is not your knowledge vault.
-
-
 
 ### 2. Initialize a separate vault
 
@@ -143,8 +131,6 @@ python3 scripts/claude-obsidian.py init "$HOME/Documents/MyKnowledgeVault" \
 
 For an existing Obsidian vault, use the non-destructive `adopt` workflow
 described in the [installation guide](docs/install-guide.md#adopt-an-existing-vault).
-
-
 
 ### 3. Start from the vault
 
@@ -178,14 +164,10 @@ Cursor and Windsurf use workspace-local skill discovery. Marketplace setup,
 every supported host, vault adoption, upgrades, and uninstall steps are covered
 in the [full installation guide](docs/install-guide.md).
 
-
-
 ## 15 skills, one system
 
 The skills are small enough to invoke directly and coordinated enough to share
 the same evidence, vault-selection, and mutation rules.
-
-
 
 ### Build and use the wiki
 
@@ -196,8 +178,6 @@ the same evidence, vault-selection, and mutation rules.
 | `wiki-ingest` | Turns captured sources into linked pages and provenance records |
 | `wiki-query` | Answers read-only from relevant vault evidence |
 | `wiki-lint` | Reports dead links, orphans, metadata gaps, stale indexes, and empty sections |
-
-
 
 ### Extend the workflow
 
@@ -211,8 +191,6 @@ the same evidence, vault-selection, and mutation rules.
 | `wiki-retrieve` | Contextual prefixes, BM25, and optional cosine reranking |
 | `wiki-cli` | Obsidian CLI reads and search with transaction-safe writes |
 
-
-
 ### Reference skills
 
 | Skill | What it provides |
@@ -225,8 +203,6 @@ Claude Code exposes namespaced invocations such as
 `/claude-obsidian:wiki-lint`; other hosts use their native Agent Skills
 invocation. Trigger phrases and exact contracts live in each
 `skills/<name>/SKILL.md`.
-
-
 
 ## Trust is part of the architecture
 
@@ -257,8 +233,6 @@ Read the [transaction contract](skills/wiki/references/operation-transactions.md
 [Compound Vault architecture](docs/compound-vault-guide.md) for the
 machine-facing detail.
 
-
-
 ## Honest capability boundaries
 
 | Input or capability | Current support |
@@ -277,8 +251,6 @@ contradictory evidence stays visible, and a grounded refusal is preferred over
 an invented citation. Model-based retrieval falls back to deterministic BM25
 when the embedding or reranking stage cannot be trusted.
 
-
-
 ## Shape the vault to the way you think
 
 `wiki-mode` can route new notes using four methodologies without bulk-moving
@@ -294,8 +266,6 @@ existing knowledge:
 Generic is the default when no mode is configured. Switching modes changes how
 new notes are routed; it does not silently reorganize old ones. See the
 [methodology modes guide](docs/methodology-modes-guide.md).
-
-
 
 ## Operator reference
 
@@ -356,4 +326,3 @@ The wrapper is `python3 scripts/claude-obsidian.py`.
 - tests/ (dir, 60 files, ~19711 lines)
 - WIKI.md (~260 lines)
 - ZCODE.md (~30 lines)
-

@@ -211,7 +211,6 @@ resources/
 
 ---
 
-
 ## ⚙️ 配置文件说明 (`config.yaml`)
 
 新版本全面转向 YAML 格式。以下为核心配置项示例（完整说明见 `config.template.yaml`）：

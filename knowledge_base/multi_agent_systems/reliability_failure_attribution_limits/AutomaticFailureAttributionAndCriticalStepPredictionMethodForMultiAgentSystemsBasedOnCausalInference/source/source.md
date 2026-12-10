@@ -16,11 +16,7 @@ Topic: multi_agent_systems
                                              3
                                                Department of Computer Science and Engineering, Hong Kong University of Science and Technology, Hong Kong, China
 
-
                                                                          Abstract
-
-
-
 
 arXiv:2509.08682v1 [cs.AI] 10 Sep 2025
                                                                                                                               LLM Multi-                                      Failure Rate:
@@ -137,7 +133,6 @@ module achieves precise prediction of critical error steps by     tions of exter
             Mistake Agent: WebSurfer Agent                                              Critical Parameters: API Timeouts
             Critical Step : Step 3                                                      Optimization Suggestion: Reconstructing prompt words
 
-
                                  SBSLocator                                                              CPIdentifier
     Step 1: Causal Graph construction                                                 Step 1: Multi-Dimensional Feature Extraction
       𝑬 = {(𝒗𝒊 , 𝒗𝒋 ) |𝒐𝒖𝒕𝒑𝒖𝒕(𝒗𝒊 ) ⊆ 𝒊𝒏𝒑𝒖𝒕(𝒗𝒋 )}
@@ -161,7 +156,6 @@ module achieves precise prediction of critical error steps by     tions of exter
                                                   Causal Path                                    factors
                                         Counterfactual analysis results
 
-
            Multi-Agent                                                    Task_info                         AgentConfig
            Dialogue History
    Agent_config                                                           Task_description                  Reasoning_depth;Temperature;
@@ -173,7 +167,6 @@ Figure 2: Failure attribution process based on performance causality inversion a
 illustrates how our method transforms the original execution trace into an actionable diagnostic report through a two-stage
 pipeline. Key innovations include the SBSLocator module for agent attribution and the CPIdentifier module for identifying
 critical steps, with the latter integrating our CDC-MAS algorithm to handle confounding factors in non-stationary data.
-
 
 patterns among agents. Although these factors are not di-                           MAS: the direction of information flow is opposite to the
 rectly observed or recorded, they leave hidden causal traces                        direction of performance causality. Its root lies in the de-
@@ -334,7 +327,6 @@ independent runs to enhance reliability.                                       0
                                                                                         TRAIL (GAIA)
 Main Results: Attribution Accuracy                                             0.7      TRAIL (SWE Bench)
                                                                                0.6
-
 
                                                                Loc_acc Score
 We evaluated the performance of our full framework                                                                  0.534            0.546
@@ -578,4 +570,3 @@ Zhuge, M.; Zhao, C.; Ashley, D.; Wang, W.; Khizbullin, D.;
 Xiong, Y.; Liu, Z.; Chang, E.; Krishnamoorthi, R.; Tian, Y.;
 et al. 2024. Agent-as-a-judge: Evaluate agents with agents.
 arXiv preprint arXiv:2410.10934.
-

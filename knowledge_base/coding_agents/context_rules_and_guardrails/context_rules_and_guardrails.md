@@ -15,5 +15,4 @@ Part of [[../coding_agents|coding_agents]] — Steering the agent: repo context 
 - [[BridgingCodePropertyGraphsAndLanguageModelsForProgramAnalysis/summary]] — codebadger MCP server bridges Joern's CPG engine with LLMs; discovered a new buffer overflow in libtiff.
 - [[GiveYourAgentALaboratory/summary]] — Give coding agents their own laboratory with benchmarks, screenshots, and verification tools so they self-correct instead of asking humans to check work.
 
-<!-- no overview entry yet -->
-- [[SpotifyPortal/summary]]
+- [[SpotifyPortal/summary]] — Offloads bulk reading and routine writing to cheap worker models via portal modes, cutting frontier-model tokens ~90% on a Java monorepo.

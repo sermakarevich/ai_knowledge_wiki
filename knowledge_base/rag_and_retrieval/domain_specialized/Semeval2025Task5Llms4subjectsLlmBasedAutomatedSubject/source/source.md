@@ -13,15 +13,10 @@ Topic: rag_and_retrieval
                                                TIB Leibniz Information Centre for Science and Technology, Hannover, Germany
                                                                      {firstname.lastname}@tib.eu
 
-
-
                                                                Abstract                                dexing, notably ANNIF (https://annif.org/),
                                              We present SemEval-2025 Task 5:
                                                                                                        developed by the National Library of Finland, as
                                              LLMs4Subjects, a shared task on auto-                     a DIY automated subject indexing tool supporting
-
-
-
 
 arXiv:2504.07199v3 [cs.CL] 23 May 2025
                                              mated subject tagging for scientific and                  the training of multiple traditional machine learn-
@@ -125,7 +120,6 @@ nails from the TIB AV-Portal—is made available                     https://pyp
 under the CC0 1.0 Universal Public Domain Dedi-              records contain mixed-language content and are not reliably
 cation, allowing unrestricted use. More here.                classifiable under a single language.
 
-
                                                          2
       statistics          lang    Article        Book                 Conference     Report          Thesis
                           en      1,042/253      26,966/17,669        3,619/2,840    1,275/896       3,452/2,506
@@ -193,7 +187,6 @@ development. A detailed dataset overview is avail-             llms4subjects/tre
      https://github.com/jd-coderepos/                               https://github.com/jd-coderepos/
 llms4subjects/tree/main/shared-task-datasets/                  llms4subjects/blob/main/shared-task-datasets/
 TIBKAT/all-subjects                                            GND/dataset/GND-Subjects-tib-core.json
-
 
                                                            3
 5       Task Setup                                         (Chen et al., 2024) maps LLM-generated free key-
@@ -304,7 +297,6 @@ sion. 2) Map – A BGE-M3 embedding model                    lection – Qwen2.5
 Table 2: Overview of teams, methods, LLMs used, and rankings from quantitative scores over the two dataset
 collections and from the qualitative evaluations. The full leaderboard is released on our shared task website.
 
-
 vance in a RAG-based ranking framework. And 4)                    ontology concepts (ontological reasoning), combin-
 Fine-Tuning with Contrastive Learning – The                       ing both for optimal subject tagging. The key steps
 retriever is fine-tuned using contrastive learning,               are: 1) Embedding-Based Retrieval – MPNet sen-
@@ -402,33 +394,18 @@ for titles and abstracts, retrieving subjects based          results for the sha
 Table 3: Quantitative performance comparisons for all-subjects and tib-core datasets. The ‘Ov. R@k’ column
 represents the average recall across k = 5, 10, ..., 45, 50.
 
-
-
-
                 (a) Recall@5 results for all-subjects and tib-core datasets based on the record-type ablation.
-
-
-
 
                (b) Precision@5 results for all-subjects and tib-core datasets based on the record-type ablation.
 
 Figure 1: K@5 Results on the record type ablation. A - article, B - book, C - conference, R - report, and T - thesis.
 On the x-axis, teams are listed in alphabetical order of names.
 
-
-
-
                  (a) Recall@5 results for all-subjects and tib-core datasets based on the language ablation.
-
-
-
 
                 (b) Precision@5 results for all-subjects and tib-core datasets based on the language ablation.
 
  Figure 2: K@5 Results on the language ablation. On the x-axis, teams are listed in alphabetical order of names.
-
-
-
 
                                                                7
 7     Shared Task Leaderboard Results                        A caveat here is that our precision score would
@@ -517,7 +494,6 @@ llms4subjects-evaluation.py                                  imum possible preci
      https://sites.google.com/view/llms4subjects/            at most 5 out of 10 predictions can be correct. Therefore, for
 team-results-leaderboard                                     higher values of k, precision will necessarily be less than 1.
 
-
                                                          8
                     qualitative eval. case 1                                         qualitative eval. case 2
  Team Name        P@5     R@5     P@10         R@10   Ov. R@k     Team Name        P@5     R@5     P@10         R@10   Ov. R@k
@@ -538,19 +514,10 @@ Table 4: Qualitative performance comparison across teams for two cases: case 1 �
 and case 2 — treating only Y as correct. Metrics reported are precision and recall at k. The ‘Ov. R@k’ columns
 represent the average recall across k = 5, 10, 15, 20.
 
-
-
-
 Figure 3: Overall qualitative evaluation results w.r.t. metric@5 and averages per metric@k where k = 5, 10, 15, and
 20. On the x-axis, teams are listed in ranked order of performance based on average recall@k.
 
-
-
-
                             (a) Average recall@k scores per domain over k = 5, 10, 15, and 20.
-
-
-
 
                           (b) Average precision@k scores per domain over k = 5, 10, 15, and 20.
 
@@ -558,9 +525,6 @@ Figure 4: Qualitative results per 14 distinct domains. Acronyms used: Architectu
 Engineering (elt), Material Science (fer), History (his), Computer Science (inf), Linguistics (lin), Literature Studies
 (lit), Mathematics (mat), Economics (oek), Physics (phy), Social Sciences (sow), Engineering (tec), and Traffic
 Engineering (ver). On the x-axis, teams are listed in alphabetical order of names.
-
-
-
 
                                                               9
 models predict semantically distinct and relevant                     tib-core—each equipped with the respective GND
@@ -618,7 +582,6 @@ as it was submitted after the deadline.
    14                                                                     15
       https://platform.openai.com/docs/                                   https://sites.google.com/view/
 api-reference/assistants                                              llms4subjects-germeval/
-
 
                                                                  10
 Acknowledgments                                                Paul Gooding, Melissa Terras, Linda Berube, Mike Ben-
@@ -686,7 +649,6 @@ Monika Glowacka-Musial. 2022. Applying topic mod-                for Computation
  for digital collections. Information Technology and           Lisa Kluge and Maximilian Kähler. 2025. Dnb-ai-
  Libraries, 41(2).                                               project at semeval-2025 task 5: An llm-ensemble
 
-
                                                           11
   approach for automated subject indexing. In Proceed-             Lauro Snidaro. 2025. La²i²f at semeval-2025 task 5:
   ings of the 19th International Workshop on Semantic              Reasoning in embedding space – fusing analogical
@@ -753,7 +715,6 @@ Angelo A Salatino, Francesco Osborne, Thiviyan Thana-              (SemEval-2025
   23, pages 296–311. Springer.                                     pages 419–423.
 Andrea Salfinger, Luca Zaccagna, Francesca Incitti, Gi-          Xia Tian, Yang Bruce Xin, Wu Wen Jing, Xiu Yue
   anluca G. M. De Nardi, Lorenzo Dal Fabbro, and                   Heng, Xin Zhang, Li Jin Yu, Tong Gao, Tan Zhuo Xi,
-
 
                                                             12
     Hu Run Dong, Chen Tao, and Jia Jun Zhi. 2025a.               Periodical: Publications issued at regular intervals,
@@ -872,4 +833,3 @@ and German-language documents were considered,
 with little difference in performance when training
 
                                                             14
-

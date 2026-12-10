@@ -12,7 +12,6 @@ Part of [[../agent_memory|agent_memory]] — Memory you can use: hosted products
 - [[Agentmemory/summary]] — Local-first shared memory server for coding agents via MCP, hooks, and REST with keyless BM25 recall.
 - [[AgentMemoryElasticsearch/summary]] — Persistent agent memory on Elasticsearch split into episodic/semantic/procedural indices; hybrid retrieval (BM25+dense, RRF) + rerank with time-decay scoring, server-side DLS tenant isolation; R@10 0.89, 0 leaks.
 
-<!-- no overview entry yet -->
-- [[Honcho/summary]]
-- [[ChatGPTMemoryDreaming/summary]]
-- [[MemoryArchitectureGitHubCopilot/summary]]
+- [[Honcho/summary]] — Builds reasoning-first agent memory with small logic models across deriver, dreamer, and dialectic stages, reporting 90.4 percent LongMemEval-S and 89.9 percent LoCoMo.
+- [[ChatGPTMemoryDreaming/summary]] — Reverse-engineers production assistant memory as system-prompt profile injection plus background consolidation, reporting factual recall rising from 41.5 to 82.8 percent.
+- [[MemoryArchitectureGitHubCopilot/summary]] — Stores coding-assistant knowledge as subject-fact-citation-reason objects anchored to file lines with just-in-time re-verification, lifting developer PR merge rate from 83 to 90 percent.

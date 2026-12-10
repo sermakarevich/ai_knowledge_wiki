@@ -10,9 +10,6 @@ Tool: pdftotext
                                                                      Fahim Tajwar, Daman Arora, Ruslan Salakhutdinov
                                                                        Daniel Khashabi, Yuda Song‡ , Andrea Zanette‡
 
-
-
-
 arXiv:2609.35738v1 [cs.CL] 28 Sep 2026
                                                                                           Abstract
 
@@ -55,17 +52,11 @@ arXiv:2609.35738v1 [cs.CL] 28 Sep 2026
                                              † Project lead.
                                              ‡ Equal advising.
 
-
-
-
                                                                                                 1
                                                                                       Policy update during training
 
                    Questions
                                                                                                                                Questions
-
-
-
 
               Harness hₜ₋₁        Task & Harness   Revision policy                                                           Harness hₜ
                                                                                harness.py
@@ -82,11 +73,7 @@ arXiv:2609.35738v1 [cs.CL] 28 Sep 2026
 
                                Feedback                                        + return a
 
-
           Execution report                                                                                                Execution report   Next revision
-
-
-
 
 Figure 1: Harness learning. The proposer reads the task description, the current harness ht−1 , and its execution report,
 and writes a code edit yt , here adding answer validation and a retry. Running the revised harness ht yields a reward and
@@ -131,8 +118,6 @@ the inner loop change control flow, tool interfaces, and the sequence of model c
 learns from execution feedback how to make these discrete changes. At test time, both proposer and
 solver remain frozen, and graded execution feedback on development questions guides successive harness
 
-
-
                                                                           2
 revisions. TTHE also adapts executable harnesses with frozen models, using unlabeled execution traces as
 feedback (Nie et al., 2026). Appendix A discusses broader adaptation methods and evaluation protocols.
@@ -154,7 +139,6 @@ D,
                                           J (θ) = Ex∼D Ey∼πθ (·|x) r(x, y) .                             (1)
                                                                          
 
-
 GRPO. Group relative policy optimization (Shao et al., 2024) normalizes rewards within a group of
 responses {yi }G  i=1 sampled from πθold for the same context. With rewards ri = r(x, yi ), each token of
 yi receives the group-normalized advantage Âi = (ri − meanj rj )/(stdj rj + δ). Let ωi,k (θ) = πθ (yi,k |
@@ -164,7 +148,6 @@ x, yi,<k )/πθold (yi,k | x, yi,<k ) denote the token-level importance ratio. T
                                                1       XX                                                         
       J (θ) = Ex∼D E{yi }∼πθold (·|x)  PG                       min ωi,k (θ)Âi , clip(ωi,k (θ), 1 − ϵ, 1 + ϵ) Âi  (2)
                                              j=1 |yj | i=1 k=1
-
 
 4     Harness Learning as Meta-Learning
 Harness learning trains a proposer to adapt the executable harness of a fixed solver. The proposer learns
@@ -192,7 +175,6 @@ gives the report formats.
 
 Question sets. We divide the full question set into subsets that serve different purposes. We use
 Qfb to construct execution reports, Qscore to score candidate revisions, and Qeval to measure held-out
-
 
                                                            3
 performance. Evaluation questions are disjoint from all questions used for feedback or candidate selection
@@ -254,15 +236,11 @@ seed and pass the quality filters in Appendix B.2. Supervised fine-tuning maximi
 retained teacher responses, providing an initialization for learning from the outcomes of the proposer’s
 own revisions.
 
-
-
-
                                                         4
                                                                        Evaluate candidates
                                                        Edits           On the same scoring questions      Rewards   Advantages
 
                                                                                              harness.py
-
 
                             Proposer
                                                                                                                                     GRPO
@@ -272,15 +250,9 @@ own revisions.
     Harness
     Execution report
 
-
                                                                                              harness.py
 
-
-
-
                                                                            Frozen solver
-
-
 
                             Multi-step training only                                 Execution report
                                                                Questions
@@ -294,8 +266,6 @@ Figure 2: Reinforcement learning for harness revision. Given input xt , the prop
 harness ht−1 . Each candidate h′i runs on the same scoring questions, which gives its reward ri and a group-normalized
 advantage. For successive revision states, a selected harness ht runs on fresh feedback questions, disjoint from the scoring
 questions, to form the next input xt+1 .
-
-
 
 Reinforcement learning from revision outcomes. For each input, we sample candidate revisions
 as in Eq. (4) and evaluate them on a common scoring set from the same task. During training, scoring
@@ -330,15 +300,11 @@ Table 1 summarizes the two settings, and Appendices B and D give the full protoc
 tasks are excluded from the proposer’s supervised fine-tuning and reinforcement learning. Seed denotes
 the unrevised seed harness, and Base denotes revisions generated by the base proposer before training.
 
-
                                                                  5
                                     Base      SFT       Single-step RL        Teacher (35B)    Seed     Best of eight
 
                          (a) Seen tasks                         (b) Unseen tasks                      (c) OOD mean (21)
                   1.00
-
-
-
 
  Held-out score
                   0.75
@@ -373,8 +339,6 @@ Revision                     8 independent proposals on format-varied           
                              development score improves
 Reported                     Held-out score; best of eight as an oracle               Held-out exact match; best of N as an oracle
 
-
-
 5.2               Learning transferable revisions on Reasoning Gym
 Generalization of individual revisions. Both training stages improve mean single-revision scores
 on 21 unseen families, from 0.32 for Base to 0.62 after RL (Figure 3, Appendix B.1). The improvement
@@ -396,15 +360,11 @@ why later revisions add less.
 Sequential versus independent revision. With five sequential proposals, the retained harness
 approaches or exceeds the oracle best of eight independent proposals and exceeds their average (Figure
 
-
                                                                           6
                   Base       SFT   Single-step RL       Multistep RL       Seed   Mean of eight      Five rounds     Best of eight
 
                          (a) Canonical                      (b) Format-varied                     (c) Proposal budget
                   1.00
-
-
-
 
  Held-out score
                   0.75
@@ -459,7 +419,6 @@ comes from RL, and SFT alone leaves the rate nearly unchanged. In QA, RL from th
 produces a similar reduction. A trained proposer therefore supplies more viable candidates to selection in
 each round, which may help sustain progress across successive revisions.
 
-
                                                                        7
                                             Base         Single-step RL            Multistep RL        Mean of 4 runs       Best run
 
@@ -469,8 +428,6 @@ each round, which may help sustain progress across successive revisions.
                                             0.3
                                                                          0.6                              0.6
               0.6
-
-
 
 Held-out EM
                                                                          0.5
@@ -537,19 +494,15 @@ at test time (Figure 5). This continued improvement suggests that the learned re
 RL extend to intermediate harnesses and execution reports beyond those encountered in training, as well
 as to unseen benchmarks.
 
-
-
                                                                                         8
                                                   Base       SFT           Single-step RL           Multistep RL         Structural    Functional
                                                         Reasoning Gym                                                                  Multi-hop QA
                                     Interpreter     Algorithm      Other                                       Passages       Summaries      Single call      No solver
 
-
                    (a) Reliability                        (b) Structure                (c) Composition                     (d) Reliability                  (e) Structure
             60                                    100                             60                               60                             100
                                                                                        11/24
                                                                                                      12/32
-
 
 Share (%)   30                                     50                             30                               30                              50
                                                                                                                                                                   84%
@@ -613,9 +566,6 @@ Grant CCF-2106778. YS acknowledge and thank the support of NSF AI Institute for 
 Making AI-SDM grant IIS2229881. FT gratefully acknowledges the support of Qualcomm Innovation
 Fellowship and Bosch Research and Technology Center.
 
-
-
-
                                                                                              9
 References
 Marcin Andrychowicz, Misha Denil, Sergio Gómez, Matthew W Hoffman, David Pfau, Tom Schaul,
@@ -668,7 +618,6 @@ Minhua Lin, Juncheng Wu, Zijun Wang, Zhan Shi, Yisi Sang, Bing He, Zewen Liu, Ti
  Suhang Wang, and Hanqing Lu. Harness Updating Is Not Harness Benefit: Disentangling Evolution
  Capabilities in Self-Evolving LLM Agents. arXiv preprint arXiv:2605.30621, 2026. URL https:
  //arxiv.org/abs/2605.30621.
-
 
                                                      10
 Shu Liu, Shubham Agarwal, Monishwaran Maheswaran, Mert Cemri, Zhifei Li, Qiuyang Mang, Ashwin
@@ -725,8 +674,6 @@ Hao Tang, Darren Key, and Kevin Ellis. WorldCoder, a Model-Based LLM Agent: Buil
   by Writing Code and Interacting with the Environment, 2024. URL https://arxiv.org/abs/2402.
  12275.
 
-
-
                                                   11
 Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal. MuSiQue: Multihop
  questions via single-hop question composition. Transactions of the Association for Computational
@@ -782,9 +729,6 @@ Guibin Zhang, Leo Lu, Fangzhou Xie, Kang Zhu, Junhao Wang, Zhifei Xie, Zhaochen 
  in-Time Harness Evolution. arXiv preprint arXiv:2608.25593, 2026a. URL https://arxiv.org/abs/
  2608.25593.
 
-
-
-
                                                  12
 Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange, and Jeff Clune. Darwin Godel Machine: Open-
   Ended Evolution of Self-Improving Agents. arXiv preprint arXiv:2505.22954, 2025a. URL https:
@@ -810,9 +754,6 @@ Runchuan Zhu, Bowen Jiang, Lingrui Mei, Fangkai Yang, Lu Wang, Haoxiang Gao, Fen
   Meta-Learning. arXiv preprint arXiv:2508.08053, 2025. URL https://arxiv.org/abs/2508.08053.
 Adam Zweiger, Jyothish Pari, Han Guo, Ekin Akyürek, Yoon Kim, and Pulkit Agrawal. Self-Adapting
  Language Models. arXiv preprint arXiv:2506.10943, 2025. URL https://arxiv.org/abs/2506.10943.
-
-
-
 
                                                   13
 A    Extended Related Work
@@ -871,9 +812,6 @@ Harness
 Learning          SFT then RL on Reasoning Gym; direct Revise a current harness with a fixed solver; study
                   RL on QA                             transfer and repeated adaptation.
 
-
-
-
                                                     14
 Meta-learning. Meta-learning uses experience across tasks to improve adaptation to new tasks
 (Hospedales et al., 2022). MAML learns an initialization for gradient-based adaptation (Finn et al.,
@@ -931,7 +869,6 @@ harness selection, and held-out instances, which remain hidden from the proposer
     Single-step evaluation samples independent revisions of the seed harness from a fixed report. Multistep
 evaluation revises the best harness retained so far using its development report. At round t, the input
 
-
                                                     15
 Table 3: Reasoning Gym evaluation settings. Instance counts, proposal counts, and revision rounds are per task
 family.
@@ -944,8 +881,6 @@ family.
                             Proposals per revision round                       1
                             Maximum generation attempts per proposal           3
                             Response budget per attempt (tokens)          32,768
-
-
 
 xt contains the task description, the retained harness h⋆t−1 , and its report on Qdev . Applying an edit
 yt ∼ πθ (· | xt ) produces a candidate h′t , which we retain only if its development score improves,
@@ -993,7 +928,6 @@ B.2   SFT corpus and training
 SFT uses first-round teacher revisions on the task families in Table 4, keeping those that improve seed
 performance and pass execution checks.
 
-
                                                      16
 Table 4: Task families used for SFT and RL on Reasoning Gym. The unseen-family evaluation excludes every
 family used in either phase.
@@ -1005,8 +939,6 @@ family used in either phase.
                prime_factorization, products, simple_equations, syllogism, tower_of_hanoi,
                tsumego
       RL       codeio, maze, rotten_oranges, simple_geometry, tower_of_hanoi
-
-
 
      Each collection context gives the teacher the seed’s development score, outcome counts, and failed
 questions with trace excerpts, and the teacher independently revises a Python harness that exposes
@@ -1050,9 +982,6 @@ Appendix F discusses stronger supervision and alternative initializations.
                                                  families
  Final training duration                         Approximately 2.9 epochs
 
-
-
-
                                                          17
 B.3   Single-step RL
 Single-step RL uses a fixed pool of contexts pairing a task family, parent harness, and execution report.
@@ -1068,7 +997,6 @@ seed and stronger parent harnesses.
                           simple_geometry               100                   0     100
                           maze                           40                   0      40
                           Total                         440                 200     640
-
 
      The task-score term in Eq. (6) is mean grader credit on the scoring set, including partial credit. The
 validity reward is
@@ -1102,7 +1030,6 @@ optimization, and execution settings.
  Scoring instances per context                        25, with partial credit
  Timeout per scoring trial                            300 seconds
 
-
      Single-step RL denotes the checkpoint selected at update 10; rows marked later use update 16.
 Appendix C.3 reports additional training configurations with changes to the composition directive,
 training pool, and reward terms.
@@ -1111,8 +1038,6 @@ B.4   Multistep RL
 Multistep RL on Reasoning Gym trains in two offline phases, each with the immediate-reward update
 of Section 4.3, and refreshes the revision states between them (Table 8). Each revision receives the full
 response budget.
-
-
 
                                                         18
       Each state’s report comes from rescoring its harness on 25 canonical development questions and
@@ -1130,7 +1055,6 @@ description, and revision instruction. All candidates share the context’s scor
  Second phase                              Train for 15 updates on 246 states that pass the same filter, most drawn from earlier
                                            revision runs. The final checkpoint is reported as Multistep RL.
 
-
      The later-round-state experiment (Appendix C.3) trains on a fixed mixture of contexts from SFT
 revision runs. Multistep RL and the later-round-state run share the inference protocol in Appendix B.1.
 On HotpotQA, Multistep RL generates its training states online (Section 4.3).
@@ -1139,23 +1063,16 @@ B.5                      Training curves
 Figure 8 shows reward and rollout outcomes for single-step RL, with one unsmoothed point per GRPO
 update. Appendix C.3 reports the additional training configurations and their evaluation results.
 
-
                                (a)                                                                    (b)
                                                                                                 1.0
 
                          0.6
 
-
-
-
     Reward / pass rate                                                       Rollout fraction
                          0.4
                                                                                                 0.5
 
-
                          0.2
-
-
 
                          0.0                                                                    0.0
                                1     5             10              16                                 1         5               10                 16
@@ -1169,16 +1086,12 @@ Figure 8: Reasoning Gym RL training. (a) Mean reward with one standard error, ta
 baseline. The open circle marks the reported checkpoint. (b) Rollout outcomes. The large variance comes from the prompt
 distribution, since a batch may mix tasks from different families. Training settings are in Appendix B.3.
 
-
-
-
 C                 Additional Reasoning Gym Results and Analyses
 Methods and proposal accounting follow Appendix B. Single-step RL denotes checkpoint 10 unless specified
 otherwise. Table 15 defines additional training configurations, and Appendix C.4 defines composition
 rewards.
     Each caption states whether its scores are held-out scores or the development scores used for selection.
 Missing scores appear as –, and blank cells denote evaluations that were not run.
-
 
                                                                         19
   C.1                              Single-step results
@@ -1191,23 +1104,16 @@ Missing scores appear as –, and blank cells denote evaluations that were not r
                                         SFT RL    SFT+RL                     OOD                                   OOD (21)
                                  1.00
 
-
-
-
 heldout-75 score (all 8 slots)
                                  0.75
 
-
                                  0.50
 
-
                                  0.25
-
 
                                  0.00
                                               color cube
                                                                                                                    SFT
-
 
                                                                                                                          Single-step RL   Teacher (35B)
                                                                                                             Base
@@ -1240,7 +1146,6 @@ heldout-75 score (all 8 slots)
   error bars show one standard error across families. Table 9 lists every family and marks those excluded from the main
   comparison.
 
-
        Table 10 counts failed edits and zero-scoring harnesses over all attempted proposals, including unusable
   edits. An applied edit can receive no task credit, so a zero score alone does not establish that the code is
   invalid.
@@ -1251,9 +1156,6 @@ heldout-75 score (all 8 slots)
   Excluding zero-scoring harnesses conditions the metric on success and can reverse this comparison, so our
   main results include zeros. On this nineteen-family evaluation, 30 of the teacher’s 152 proposals score
   zero, compared with 19 for Single-step RL.
-
-
-
 
                                                                             20
 Table 9: Single-step revision by task family. Entries report mean / best-of-eight scores across all eight attempted
@@ -1302,9 +1204,6 @@ comparison.
   mean, 21 OOD families                           0.69 0.32 / 0.63 0.49 / 0.78   0.62 / 0.83   0.62 / 0.81 0.56 / 0.85
   mean, 27 teacher families                       0.66 0.30 / 0.63 0.47 / 0.75   0.60 / 0.81   0.61 / 0.80 0.57 / 0.86
 
-
-
-
                                                            21
 Table 10: Proposal validity by evaluation set. Each method attempts eight proposals per family. A failed edit yields
 no scorable harness (Appendix B.1), and a zero-scoring harness has a recorded score of zero on 25 development instances.
@@ -1326,9 +1225,6 @@ format-varied, and unseen (OOD) sets contain 15, 12, and 5 families, respectivel
                                 Single-step RL                       40              0                 3          8%
                                 Single-step RL (later)               40              0                 3          8%
 
-
-
-
 Table 11: Sensitivity to failed-edit scoring. Columns give held-out mean scores when a failed edit keeps the seed score
 (Seed), scores zero (Zero), or is excluded (Applied). No edit counts proposals that produce no revised harness. Each family
 has eight proposals.
@@ -1349,9 +1245,6 @@ All methods receive the same feedback reports. Format-varied results for Base, S
 main evaluation run; other rows come from separate evaluation runs. Scoring rules are compared within each row. Blank
 cells denote evaluations that were not run.
 
-
-
-
                                                               22
 C.2              Multistep results
 Each question format covers 24 families under the revision and promotion protocol in Appendix B.1.
@@ -1366,7 +1259,6 @@ and RL training. The additional families were selected partly by their earlier m
                                            proposals reaches the fixed tool-loop baseline; the seed leaves room for improvement.
   Remaining six                            The performance-ordering requirement is relaxed to both trained proposers out-
                                            performing Base.
-
 
     The canonical and format-varied sets use different family lists (Table 14). Figure 4 uses the 15 unseen
 families shared with the single-step comparison. We average repeated runs within each family before
@@ -1385,17 +1277,11 @@ paired within families and reported as mean ± one standard error.
                                    Single-step RL     0.699       0.106 ± 0.044        0.725        0.226 ± 0.051
                                    Multistep RL       0.701       0.109 ± 0.038        0.649        0.150 ± 0.051
 
-
-
-
                                            Base       SFT            Single-step RL         Multistep RL        Seed
-
 
                            (a) Canonical              (b) Canonical                   (c) Format-varied                 (d) Format-varied
                            in-domain (5)                OOD (19)                        in-domain (7)                       OOD (17)
                  1.0
-
-
 
 Held-out score
                  0.8
@@ -1411,12 +1297,9 @@ retains after that round. Panels split families by question format and training 
 A revision run keeps the seed until it promotes a proposal, and diamonds mark the seed score averaged over runs in each
 question format. Bands show one standard error across families, computed after averaging repeated runs within each family.
 
-
     Table 14 reports development scores after rounds 1 and 5. On caesar_cipher, the ordering of
 SFT and Single-step RL reverses between canonical and format-varied questions. Figure 11 shows the
 family-level revision curves across the original and additional families in both formats.
-
-
 
                                                                            23
 Table 14: Multistep revision by task family: canonical questions. Columns r1 and r5 score the harness retained
@@ -1453,8 +1336,6 @@ palindrome_partitioning       OOD           0.16    0.16   0.16    0.24    0.60 
 polynomial_multiplication     OOD           0.80    0.80   0.80    0.84    0.96    0.80          1.00    0.88        1.00
 mean                                        0.40    0.44   0.59    0.61    0.71    0.61          0.69    0.66        0.73
 
-
-
 Table 14: Multistep revision by task family: format-varied questions (continued). Columns and evaluation
 protocol match the canonical panel. Families below the dividing line form the additional evaluation set.
 
@@ -1486,39 +1367,21 @@ palindrome_partitioning       OOD           0.20    0.20   0.20    0.20    1.00 
 polynomial_multiplication     OOD           0.72    0.72   0.84    0.72    1.00    1.00          1.00    0.92        0.96
 mean                                        0.38    0.49   0.54    0.54    0.72    0.69          0.74    0.66        0.71
 
-
-
-
                                                            24
                                                                      Base       SFT        Single-step RL       Multistep RL             Seed
                                                    Basic                                                            Color cube
                                                 arithmetic                            BF                             rotation                       Count primes
                                   1.0
 
-
-
-
                                   0.5
 
-
-
-
                                   0.0
-
-
-
 
 Retained harness score (dev-25)
                                             Countdown                            Cryptarithm                          Maze                              Products
                                   1.0
 
-
-
-
                                   0.5
-
-
-
 
                                   0.0
 
@@ -1526,13 +1389,7 @@ Retained harness score (dev-25)
                                                 logic                           Rotten oranges                       Sudoku                         Word ladder
                                   1.0
 
-
-
-
                                   0.5
-
-
-
 
                                   0.0
                                         0   1     2   3      4   5          0   1     2   3   4     5       0   1     2   3      4   5          0   1    2   3     4   5
@@ -1542,41 +1399,23 @@ Retained harness score (dev-25)
 Figure 11: Development scores by family over revision rounds. (a) Original families, canonical questions. Curves
 track the harness retained after each revision; diamonds mark the seed. Parts (b)–(d) continue on the following pages.
 
-
-
-
                                                                                                25
                                                                  Base       SFT        Single-step RL        Multistep RL        Seed
                                                                                                                                                 Complex
                                                  AB                             ARC-1D                       Caesar cipher                      arithmetic
                                   1.0
 
-
-
-
                                   0.5
-
-
-
 
                                   0.0
 
                                                                                Family
 
-
-
-
 Retained harness score (dev-25)
                                             Emoji mystery                   relationships                   Group anagrams                  Leg counting
                                   1.0
 
-
-
-
                                   0.5
-
-
-
 
                                   0.0
 
@@ -1584,13 +1423,7 @@ Retained harness score (dev-25)
                                             Mahjong puzzle                      n-queens                      partitioning                  multiplication
                                   1.0
 
-
-
-
                                   0.5
-
-
-
 
                                   0.0
                                         0    1   2   3   4   5          0   1     2   3    4     5      0    1   2   3   4   5          0   1     2   3      4   5
@@ -1600,55 +1433,30 @@ Retained harness score (dev-25)
 Figure 11: Development scores by family (continued). (b) Additional families, canonical questions. These families
 were selected as described in Appendix C.2 and have one run per method.
 
-
-
-
                                                                                             26
                                                                       Base       SFT        Single-step RL        Multistep RL            Seed
                                                     Basic                                                            Color cube
                                                  arithmetic                          CodeIO                           rotation                       Count primes
                                   1.0
 
-
-
-
                                   0.5
-
-
-
 
                                   0.0
 
                                                                                                                  Propositional
 
-
-
-
 Retained harness score (dev-25)
                                               Countdown                                Maze                          logic                           Rotten oranges
                                   1.0
 
-
-
-
                                   0.5
 
-
-
-
                                   0.0
-
 
                                             Simple geometry                          Sudoku                      Tower of hanoi                       Word ladder
                                   1.0
 
-
-
-
                                   0.5
-
-
-
 
                                   0.0
                                         0    1     2   3      4   5          0   1     2   3   4     5       0   1     2   3      4   5          0   1   2   3   4    5
@@ -1658,41 +1466,23 @@ Retained harness score (dev-25)
 Figure 11: Development scores by family (continued). (c) Original families, format-varied questions. Shading shows
 the minimum-to-maximum range across repeated runs within each family.
 
-
-
-
                                                                                                 27
                                                                  Base       SFT        Single-step RL        Multistep RL        Seed
                                                                                                                                                 Complex
                                                  AB                             ARC-1D                       Caesar cipher                      arithmetic
                                   1.0
 
-
-
-
                                   0.5
-
-
-
 
                                   0.0
 
                                                                                Family
 
-
-
-
 Retained harness score (dev-25)
                                             Emoji mystery                   relationships                   Group anagrams                  Leg counting
                                   1.0
 
-
-
-
                                   0.5
-
-
-
 
                                   0.0
 
@@ -1700,13 +1490,7 @@ Retained harness score (dev-25)
                                             Mahjong puzzle                      n-queens                      partitioning                  multiplication
                                   1.0
 
-
-
-
                                   0.5
-
-
-
 
                                   0.0
                                         0    1   2   3   4   5          0   1     2   3    4     5      0    1   2   3   4   5          0   1     2   3      4   5
@@ -1715,9 +1499,6 @@ Retained harness score (dev-25)
 
 Figure 11: Development scores by family (continued). (d) Additional families, format-varied questions, with one run
 per method and family. Axes and method colors match parts (a)–(c).
-
-
-
 
                                                                                             28
 C.3    Training variants
@@ -1742,7 +1523,6 @@ main RL run.
  Evaluated checkpoints    10 and 16                                       14
 The harder-task pool contains sokoban, modulo_grid, ab, leg_counting, rotten_oranges, codeio, and simple_geometry.
 Prompt texts appear in Appendix E.3.
-
 
      Composition-prompt RL produces fewer structurally composed harnesses at the later checkpoint,
 decreasing from 12 to 7 among 40 probe draws as the mean score increases slightly (Table 17). The score
@@ -1777,9 +1557,6 @@ reports both rates by evaluation group.
     On the eleven-family format-varied set, the composition directive increases the composition-prompt
 model’s score but lowers Single-step RL’s score (Table 18). In five-family probes, the composition-reward
 checkpoints also score lower with the directive.
-
-
-
 
                                                           29
 Table 16: Training variants under single-step and multistep evaluation. Single-step columns average all eight
@@ -1848,8 +1625,6 @@ and all 88 proposals in each condition have recorded scores.
                             Composition-prompt RL
                             (update 10)                                      0.526                0.559
 
-
-
                                                                   30
      A guarded directive requesting a deterministic helper with a solver fallback produces direct algorithmic
 solutions in 158 of 160 draws. No draw meets the structural or functional composition criteria (Table 17).
@@ -1883,7 +1658,6 @@ families, using the selection protocol in Appendix B.1 and 25 development instan
                              Combined reward      12                           0.624
                              Combined reward      20                           0.630
 
-
      Helper outputs reaching the solver in successful trials remain less common, and composed harnesses
 score below interpreter loops sampled during the same updates.
      The checkpoint-12 inspection identifies parsing, tool communication, and answer extraction failures
@@ -1898,8 +1672,6 @@ sieve for count_primes (Table 20).
  Answer extraction          The harness returns an unsolved grid.     The submitted answer is incomplete.
  Tool communication         A tool message is malformed.              The tool interaction cannot execute.
 
-
-
 D     Multi-Hop QA Training and Evaluation
 D.1    Datasets and retrieval
 HotpotQA provides in-domain evaluation using 5.23 million Wikipedia abstracts from its full-wiki corpus.
@@ -1908,7 +1680,6 @@ training split.
     MuSiQue and 2WikiMultihopQA provide out-of-domain evaluation. We pool all supplied support
 and distractor paragraphs from their development splits (20 per question for MuSiQue-Ans and 10 for
 2WikiMultihopQA) and deduplicate them by title and text. We partition each development split into
-
 
                                                        31
 disjoint development and held-out test sets, stratified by hop count for MuSiQue and question type for
@@ -1926,8 +1697,6 @@ MuSiQue               21,100 paragraphs pooled from the dev           500    299
                       questions
 2WikiMultihopQA       54,957 paragraphs pooled from the dev           500    300   dev split, type-stratified
                       questions
-
-
 
 D.2     RL training
 On HotpotQA, RL starts from the base proposer without an SFT stage and generates its training contexts
@@ -1969,7 +1738,6 @@ E.2). Sixty-four scoring questions from the same pool, disjoint from all feedbac
 are shared by the four runs. Development questions can recur across rounds, while feedback and scoring
 questions remain disjoint within each round. Each run samples G = 8 revisions and advances to the
 
-
                                                       32
 Table 22: RL settings on multi-hop QA. Single-step and Multistep RL share all settings unless noted. Training and
 evaluation use the same solver execution settings.
@@ -2000,8 +1768,6 @@ evaluation use the same solver execution settings.
  Call budgets per question                            12 solver calls, 12 retrievals
  Timeout                                              120 s per solver call; 900 s per scoring run
 
-
-
 candidate with the highest scoring exact match, even when it scores below its parent. The Reasoning
 Gym protocol retains a candidate only when it improves the development score (Appendix B.1).
      A revision whose code does not parse, does not define run, exceeds 200 lines, or fails its scoring run
@@ -2029,27 +1795,19 @@ replacement from the 80. Best-of-80 is the maximum over the entire pool. Both or
 candidates by held-out score, so they describe the quality of the generated proposals and do not correspond
 to a deployable selection rule.
 
-
-
-
                                                        33
                         BM25 retrieval        Solver call          Added or changed by the proposer                       Summary passed forward
 
             (a) Seed harness                 (b) Evidence rewiring                              (c) Third retrieval hop            (d) Verification branch
                 Question                            Question                                           Question                             Question
 
-
              Search: question                   Search: question                                    Search: question                    Search: question
-
 
            Summarize passages                  Summarize passages                                 Summarize passages                   Summarize passages
 
-
              Write next query                   Write next query         passages                   Write next query                    Write next query
 
-
 summary       Search: query                       Search: query                                      Search: query                        Search: query
-
 
                                                                                     summaries
            Summarize passages                 Answer from passages                                Summarize passages                       Draft answer
@@ -2084,8 +1842,6 @@ MuSiQue                           Single-step RL            0.1438          0.14
 2WikiMultihopQA                   Single-step RL            0.2500          0.3090                        0.4746              0.5200         67.5%             1.3%
                                   Multistep RL              0.2500          0.2748                        0.4374              0.5433         58.8%             0.0%
 
-
-
 Comparison with successive revision. Figure 5 compares these scores with the mean final score of
 four ten-round revision runs, whose selection uses only the scoring questions. Triangles show the highest
 held-out score reached across all ten rounds and four runs. Each run samples 80 candidates, matching
@@ -2095,9 +1851,6 @@ revisions. The two evaluations also distribute feedback differently. Independent
 reports, and successive revision obtains feedback on intermediate harnesses. Seed performance is measured
 separately for the independent and successive evaluations; horizontal dashed lines in the bar panels show
 the independent-evaluation baseline.
-
-
-
 
                                                                              34
 E     Implementation Details
@@ -2137,9 +1890,6 @@ directives describe the desired harness structure; the structural and functional
 measure what the proposals actually achieve. The study’s different training configurations and reward
 terms are specified in Table 15 and Eq. (10).
 
-
-
-
                                                      35
 F    Limitations and Future Work
 Teacher capability and proposer initialization. Our Reasoning Gym supervision is limited to
@@ -2165,8 +1915,4 @@ of generalizable adaptation. A key question is whether this training yields revi
 to unseen task families and remain useful as the solver changes, particularly on tasks requiring longer
 sequences of tool use and intermediate decisions.
 
-
-
-
                                                    36
-

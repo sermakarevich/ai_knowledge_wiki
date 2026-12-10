@@ -240,4 +240,3 @@ Inworld Realtime — end-to-end speech-to-speech voice pipeline (STT + LLM + TTS
 - screenshots/ (dir, 2 files, ~10 lines)
 - security/ (dir, 2 files, ~44 lines)
 - vocabulary/ (dir, 1 files, ~108 lines)
-

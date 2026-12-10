@@ -25,15 +25,11 @@ Commit: 42ae4bf2c05f8080663984da1af4776a3a56ef25
 With over 100,000 developers certified through our community courses at [learn.crewai.com](https://learn.crewai.com), CrewAI is rapidly becoming the
 standard for production-ready agentic automation.
 
-
-
 # CrewAI AMP Suite
 
 For organizations that need a commercial control plane around CrewAI, [CrewAI AMP Suite](https://crewai.com/amp) adds managed deployment, observability, governance, security, and enterprise support.
 
 You can try one part of the suite, the [Crew Control Plane, for free](https://app.crewai.com).
-
-
 
 ## Crew Control Plane Key Features:
 
@@ -47,8 +43,6 @@ You can try one part of the suite, the [Crew Control Plane, for free](https://ap
 
 CrewAI AMP is designed for enterprises seeking a powerful, reliable solution to transform complex business processes into efficient,
 intelligent automations.
-
-
 
 ## Build with AI
 
@@ -76,8 +70,6 @@ npx skills add crewaiinc/skills
 
 This installs the official [CrewAI Skills](https://github.com/crewAIInc/skills) — structured instructions that teach coding agents how to scaffold Flows, configure Crews, design agents and tasks, and follow CrewAI patterns.
 
-
-
 ## Why CrewAI?
 
 <div align="center" style="margin-bottom: 30px;">
@@ -94,15 +86,11 @@ CrewAI unlocks the true potential of multi-agent automation, delivering speed, f
 
 CrewAI empowers developers and teams to build intelligent automations that balance simplicity, flexibility, and production-grade control.
 
-
-
 ## Getting Started
 
 Setup and run your first CrewAI agents by following this tutorial.
 
 [![CrewAI Getting Started Tutorial](https://img.youtube.com/vi/-kSOTtYzgEw/hqdefault.jpg)](https://www.youtube.com/watch?v=-kSOTtYzgEw "CrewAI Getting Started Tutorial")
-
-
 
 ### Learning Resources
 
@@ -110,8 +98,6 @@ Learn CrewAI through our comprehensive courses:
 
 - [Multi AI Agent Systems with CrewAI](https://www.deeplearning.ai/short-courses/multi-ai-agent-systems-with-crewai/) - Master the fundamentals of multi-agent systems
 - [Practical Multi AI Agents and Advanced Use Cases](https://www.deeplearning.ai/short-courses/practical-multi-ai-agents-and-advanced-use-cases-with-crewai/) - Deep dive into advanced implementations
-
-
 
 ### Understanding Flows and Crews
 
@@ -138,13 +124,9 @@ The true power of CrewAI emerges when combining Crews and Flows. This synergy al
 - Handle sophisticated real-world scenarios
 - Maintain clean, maintainable code structure
 
-
-
 ### Getting Started with Installation
 
 To get started with CrewAI, follow these simple steps. The full walkthrough lives in the [installation guide](https://docs.crewai.com/en/installation).
-
-
 
 ### 1. Installation
 
@@ -210,8 +192,6 @@ uv tool install crewai --upgrade
 ```
 
 This upgrades the **global `crewai` CLI tool** only. To upgrade the `crewai` version inside a project's virtual environment, see [Upgrading CrewAI in a project](https://docs.crewai.com/en/guides/migration/upgrading-crewai).
-
-
 
 ### 2. Setting Up Your Crew
 
@@ -290,7 +270,6 @@ dev = [
     "commitizen>=4.13.9",
     "pip-audit==2.9.0",
 ]
-
 
 [tool.ruff]
 src = ["lib/*"]
@@ -373,7 +352,6 @@ ignore-decorators = ["typing.overload"]
 "lib/crewai-core/tests/**/*.py" = ["S101", "RET504", "S105", "S106"]  # Allow assert statements in tests
 "lib/devtools/tests/**/*.py" = ["S101"]
 
-
 [tool.mypy]
 strict = true
 disallow_untyped_defs = true
@@ -387,10 +365,8 @@ python_version = "3.12"
 exclude = "(?x)(^lib/crewai/src/crewai/cli/templates/|^lib/cli/src/crewai_cli/templates/|^lib/crewai/tests/|^lib/crewai-tools/tests/|^lib/crewai-files/tests/|^lib/cli/tests/|^lib/devtools/tests/)"
 plugins = ["pydantic.mypy"]
 
-
 [tool.bandit]
 exclude_dirs = ["lib/crewai/src/crewai/cli/templates", "lib/cli/src/crewai_cli/templates"]
-
 
 [tool.pytest.ini_options]
 markers = [
@@ -424,7 +400,6 @@ schema_pattern = "^(feat|fix|refactor|perf|test|docs|chore|ci|style|revert)(\\(.
 bump_pattern = "^(feat|fix|perf|refactor|revert)"
 bump_map = { feat = "MINOR", fix = "PATCH", perf = "PATCH", refactor = "PATCH", revert = "PATCH" }
 info = "Commits must follow Conventional Commits 1.0.0."
-
 
 [tool.uv]
 exclude-newer = "3 days"
@@ -475,4 +450,3 @@ exclude-newer-package = { msgpack = "2026-06-20T00:00:00Z", pydantic-settings = 
 - README.md (~741 lines)
 - scripts/ (dir, 5 files, ~1203 lines)
 - uv.lock (~11102 lines)
-

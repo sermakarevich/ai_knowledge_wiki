@@ -11,14 +11,9 @@ Topic: skills_and_context_engineering
                                          Howard Chen∗                 Ramakanth Pasunuru            Jason Weston          Asli Celikyilmaz
                                          Princeton University         Meta AI                       Meta AI               Meta AI
 
-
-
                                                                                         A BSTRACT
 
                                                   Large language models (LLMs) have advanced in large strides due to the effec-
-
-
-
 
 arXiv:2310.05029v1 [cs.CL] 8 Oct 2023
                                                   tiveness of the self-attention mechanism that processes and compares all tokens at
@@ -36,7 +31,6 @@ arXiv:2310.05029v1 [cs.CL] 8 Oct 2023
                                                   recurrence, and retrieval. We show that, beyond effective reading, M EM WALKER
                                                   enhances explainability by highlighting the reasoning steps as it interactively reads
                                                   the text; pinpointing the relevant text segments related to the query.
-
 
                                         1    I NTRODUCTION
 
@@ -66,20 +60,14 @@ arXiv:2310.05029v1 [cs.CL] 8 Oct 2023
                                         long-text interactively via iterative LLM prompting. M EM WALKER operates through a two-stage
                                             * Work done during internship at Meta AI.
 
-
-
-
                                                                                             1
         Stage 1: Memory Tree Construction
                                                           summ 9
             summ9 = LLM(summ7, summ8)
 
-
                                   summ 7                                     summ 8
 
-
            summ 1        summ 2        summ 3              summ 4   summ 5        summ 6
-
 
             seg 1         seg 2            seg 3            seg 4    seg 5            seg 6
                                                    long text
@@ -88,13 +76,9 @@ arXiv:2310.05029v1 [cs.CL] 8 Oct 2023
                                                           summ 9
          reasoning, action = LLM(summ, query)
 
-
-
                                   summ 7                                     summ 8
 
-
            summ 1        summ 2        summ 3              summ 4   summ 5        summ 6
-
 
             seg 1         seg 2            seg 3            seg 4    seg 5            seg 6
                                                    long text
@@ -108,7 +92,6 @@ LLM decides the action by first reasoning about the child summary nodes by sampl
 distribution LLM(reasoning, action | summ, query). The LLM can choose the revert action to
 return to the parent node if it chose the wrong path or the segment at hand is irrelevant (dashed red
 arrow). See Table 1 for a detailed example showing the LLM prompts that enable navigation.
-
 
 approach: 1) memory tree construction and 2) navigation. During the first stage, the long-text is
 segmented into small chunks that fit within the LLM’s context window. The LLM then subsequently
@@ -130,7 +113,6 @@ tune the pre-trained language models and extrapolate their positional embeddings
 quences (Press et al., 2022; Chen et al., 2023). Another direction is modified self-attention (Beltagy
 et al., 2020; Zaheer et al., 2020; Guo et al., 2022; Ainslie et al., 2023). This approach has advanced
 in large strides thanks to training techniques such as Flash Attention (Dao et al., 2022) that greatly
-
 
                                                       2
 reduce the memory footprint. Despite the recent advances, this approach comes with two natural
@@ -168,7 +150,6 @@ LLMs, LSTMs were also applied to searching through document structures (titles, 
 & Berant (2018). Recursive tree structure has also been explored in the context of summarization of
 long text such as books in (Wu et al., 2021), but was not used for memory navigation in that work.
 
-
 3   M EM WALKER : A N INTERACTIVE READER
 
 We study tasks related to long-context question answering – given a long-text x and a query q, the
@@ -190,7 +171,6 @@ sl+1
 This process continues until the topmost root node, sL is generated. The complete tree generation
 process is illustrated in Figure 1. Summarization is performed using LLM prompting. We include
 the prompts for memory tree construction in Appendix A.1.
-
 
                                                   3
 Table 1: Example trajectory from the QuALITY dataset. The LLM first sees the content of the
@@ -254,13 +234,10 @@ after // denotes comments that are not processed by the LLM.
             Action: -2
             Answer: (A)
 
-
-
 Navigation. The language model, upon receiving a query q, starts from the root node sL to nav-
 igate the tree to generate the response r. At node sl that the LLM traverses, it observes the sum-
 maries of the nodes one level below {sl−1           l−1
                                        i , . . . , si+Mt }. The LLM decides among |Mt | + 1 actions
-
 
                                                          4
 — choosing one of the child nodes to further inspect, or to revert to the parent node. At leaf node
@@ -290,7 +267,6 @@ s, q, m) where the extra working memory m ∈ {Ø} ∪ {(si , si+1 , . . . )} is
 sists of contents from previously visited nodes. We truncate the working memory such that they
 can fit in the LLM’s context window.* Table 1 illustrates the way working memory is added via
 [WORKING MEMORY] in the prompt.
-
 
 4     E XPERIMENTAL S ETUP
 
@@ -323,7 +299,6 @@ SummScreenFD, and 12, 000 tokens for GovReport.
 
 have not explored in this study.
 
-
                                                    5
 Table 2: Results on the three question answering tasks, reporting test accuracy. Orig. denotes using
 the entire dataset and Long denotes the subset of longer sequences. Top: comparison to open long
@@ -340,7 +315,6 @@ performs all other systems on longer sequences.
             Full Context (keep left)       56.7 / 64.8        62.7 / 62.7        59.4 / 56.3
             Full Context (keep right)      70.1 / 72.5        64.7 / 63.1        50.5 / 50.0
             M EM WALKER                    67.4 / 73.6        67.3 / 64.5        59.4 / 60.4
-
 
 4.2   M ODEL
 
@@ -383,7 +357,6 @@ ever, on the Long version of all three tasks M EM WALKER outperforms all baselin
 strong performance when memory access becomes more critical. M EM WALKER also outperforms
 other publicly available models, including LongChat (Li et al., 2023) and MPT (MosaicML, 2023).
 
-
                                                     6
 Table 3: M EM WALKER performance using different underlying LLMs with different reasoning
 capabilities, and an ablation on their reason justification component when making a navigation deci-
@@ -400,13 +373,10 @@ weaker performing LLMs do not (get worse in terms of accuracy and valid actions)
       Stable Beluga 2 (70B)           67.4 / 92.5                  67.3 / 95.1                59.4 / 97.0
          w/o reasoning                66.8 / 100.0                 64.1 / 90.5                52.5 / 98.2
 
-
-
                     QuALITY                          SummScreenFD                           GovReport
            80                              80                                     80
 
            70                              70                                     70
-
 
 Accuracy   60                              60                                     60
 
@@ -419,7 +389,6 @@ Accuracy   60                              60                                   
 Figure 2: Performance breakdown by context length (in tokens). Each dataset is thresholded into
 two bucket of equal sizes. M EM WALKER outperforms full context baselines (truncated either left
 or right, when the sequence does not fit) on longer context sequences, for all three tasks.
-
 
 M EM WALKER improves performance on long sequences. We provide a breakdown of perfor-
 mance by input sequence length for each task in Figure 2. M EM WALKER is not advantageous over
@@ -444,13 +413,11 @@ highlights the main characteristic of M EM WALKER: if an LLM passes a critical r
 threshold, it can reason about a long input in multiple rounds without errors cascading quickly across
 rounds. For weaker LLMs that cannot make good navigation decisions, errors could compound and
 
-
                                                           7
                      80
                           67.4                     67.3
                                     62.5                        61.4                59.4
                      60
-
 
           Accuracy
                                                                                                   46.5
@@ -477,7 +444,6 @@ revert action. Recovery Rate: percentage of                    40
 stray paths that recover and answer the query
 correctly.                                                     20
 
-
                             Stray     Recovery                 0
                                                                        QuALITY         SummScreenFD            GovReport
                             Ratio       Rate
@@ -486,8 +452,6 @@ correctly.                                                     20
     SummScreenFD             18.6          59.6           Figure 4: Percentage comparison of total tokens
     GovReport                18.8          79.0           processed against the tokens of the original exam-
                                                           ple between all paths vs. successful paths.
-
-
 
 overall performance suffers. As LLMs will only improve in reasoning ability over the coming years,
 we expect methods like M EM WALKER will become more and more effective.
@@ -512,13 +476,10 @@ long text it needs to read, the effective content that needs to be read may be s
 sequence. We report the percentage of the long context read averaged over all examples, for each
 of the three tasks, in Figure 4. We find that between only 63%-69% of the text on average needs to
 
-
                                                            8
                      60
 
                      55
-
-
 
           Accuracy
                      50
@@ -534,7 +495,6 @@ of the three tasks, in Figure 4. We find that between only 63%-69% of the text o
 Figure 5: Performance trade-off of different memory construction configurations on QuALITY.
 x-axis: maximum number of nodes that can be connected to a parent node. Red: summarizing
 1, 000-token segments. Blue: summarizing 500-token segments.
-
 
 be read to answer the question including the content of the tree nodes. Among successful paths, the
 reading required further reduces to 59% - 64%.
@@ -571,7 +531,6 @@ a combination of tree and hash Bawa et al. (2005) or other alternative data stru
 ing its travesersal ability via LLM prompting. Second, M EM WALKER only works when the LLM
 exhibits a strong enough reasoning capability, which according to our experiments is required to be
 large (over 70B) and instruction-tuned. If the reasoning capability falls short, the error compounds
-
 
                                                   9
 and the method would fail. Enabling a smaller model that can perform a similar instruction follow-
@@ -620,7 +579,6 @@ Luyang Huang, Shuyang Cao, Nikolaus Parulian, Heng Ji, and Lu Wang. Efficient at
   (NAACL), 2021.
 Gautier Izacard and Edouard Grave. Leveraging passage retrieval with generative models for open
   domain question answering. In preprint, 2020.
-
 
                                                 10
 Gautier Izacard, Mathilde Caron, Lucas Hosseini, Sebastian Riedel, Piotr Bojanowski, Armand
@@ -673,7 +631,6 @@ Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine 
   Alan Schelten, Ruan Silva, Eric Michael Smith, Ranjan Subramanian, Xiaoqing Ellen Tan, Binh
   Tang, Ross Taylor, Adina Williams, Jian Xiang Kuan, Puxin Xu, Zheng Yan, Iliyan Zarov, Yuchen
 
-
                                                11
   Zhang, Angela Fan, Melanie Kambadur, Sharan Narang, Aurelien Rodriguez, Robert Stojnic,
   Sergey Edunov, and Thomas Scialom. Llama 2: Open foundation and fine-tuned chat models,
@@ -704,9 +661,6 @@ Wangchunshu Zhou, Yuchen Eleanor Jiang, Peng Cui, Tiannan Wang, Zhenxin Xiao, Yi
  Ryan Cotterell, and Mrinmaya Sachan. Recurrentgpt: Interactive generation of (arbitrarily) long
  text. In preprint, 2023.
 
-
-
-
                                               12
 A     A PPENDIX
 A.1     P ROMPTS
@@ -729,9 +683,6 @@ template in the navigation stage of Table 5.
 A.2     E XAMPLES
 
 We provide an extra navigation example in Table 6.
-
-
-
 
                                                13
 Table 5: Prompts used for the memory tree construction stage and the navigation stage. For the
@@ -776,9 +727,6 @@ Yellow indicates triage prompt and purple indicates leaf prompt, as described in
                            Action: -2 or -1
                            Answer: ...
                            ###################################
-
-
-
 
                                                                14
                    Table 6: Example trajectory from the SummScreenFD dataset.
@@ -852,7 +800,4 @@ Response   Reasoning: Ryan mentioned that Michael would be a guest speaker in hi
            Action: -2
            Answer: Ryan
 
-
-
                                                          15
-

@@ -12,7 +12,6 @@ Part of [[../agent_harness|agent_harness]] — Where agents run: sandboxes, live
 - [[UltraLongHorizonAgenticScience/summary]] — ML-Master 2.0: Hierarchical Cognitive Caching memory runs 24h Kaggle ML tasks at 56.4% medal rate.
 - [[BuildingLongRunningAgenticAISystems/summary]] — GAN-inspired Generator-Evaluator-Planner harness for 5+ hour agent runs; live Playwright evaluation and pre-build contract negotiation eliminate self-evaluation blindness; harness complexity shrinks as models improve.
 
-<!-- no overview entry yet -->
-- [[Kernel/summary]]
-- [[Ax/summary]]
-- [[FlashLib/summary]]
+- [[Kernel/summary]] — Provides unikernel-based cloud Chromium for agents with stealth, CAPTCHA solving, session persistence, and observability, claiming 5.8x faster cold starts at half the hosted cost.
+- [[Ax/summary]] — Orchestrates sandboxed agent workloads declaratively via Task, Workspace, Gateway, and Model manifests reconciled through Redis onto a Kubernetes-backed substrate.
+- [[FlashLib/summary]] — Rewrites classical ML operators as GPU-native online primitives with adaptive dispatch and tolerance routing, beating cuML on 193 of 194 configs with up to 208x speedups.

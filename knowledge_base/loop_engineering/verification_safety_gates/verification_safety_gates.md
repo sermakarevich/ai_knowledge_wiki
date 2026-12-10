@@ -8,5 +8,4 @@ Part of [[../loop_engineering|loop_engineering]] — Knowing when to stop: sandb
 -AgentLoopsCompleteGuide/summary]] — Loop primitives across Claude Code + Codex (`/loop`, `/goal`, `/schedule`); five-part loop anatomy; the worker never grades itself -- always use an independent verifier. (video)
 -LoopEngineeringRepo/summary]] — Vendor-agnostic loop-engineering scaffold: seven loop patterns plus CLI tools (`loop-init`/`loop-audit`/`loop-cost`); `patterns/registry.yaml` defines cadence, risk, gates, cost. (Cobus Greyling, repo)
 
-<!-- no overview entry yet -->
-- [[AgenticAutoScheduling/summary]]
+- [[AgenticAutoScheduling/summary]] — Pairs an off-the-shelf LLM proposing loop transformations with compiler legality and timing feedback, achieving 2.66x speedup single-run and 3.54x best-of-five.

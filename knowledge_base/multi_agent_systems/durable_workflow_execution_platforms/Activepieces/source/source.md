@@ -28,7 +28,6 @@ src="https://github.com/activepieces/activepieces/assets/1812998/76c97441-c285-4
   </a>
 </h1>
 
-
 <p align="center">
 <a href="/LICENSE" target="_blank"><img src='https://img.shields.io/badge/license-MIT-green?style=for-the-badge' /></a>&nbsp;<img src='https://img.shields.io/github/commit-activity/w/activepieces/activepieces/main?style=for-the-badge' />&nbsp;<a href='https://discord.gg/2jUXBKDdP8'><img src='https://img.shields.io/discord/966798490984382485?style=for-the-badge' /></a>
 </p>
@@ -60,8 +59,6 @@ src="https://github.com/activepieces/activepieces/assets/1812998/76c97441-c285-4
 <br>
 <br>
 
-
-
 # 🤯 Welcome to Activepieces
 
 All-in-one AI automation designed to be **extensible** through a **type-safe** pieces framework written in **TypeScript**.
@@ -69,8 +66,6 @@ When you contribute pieces to Activepieces they become automatically available a
 
 <br>
 <br>
-
-
 
 ## 🔥 Why Activepieces is Different:
 
@@ -96,10 +91,6 @@ When you contribute pieces to Activepieces they become automatically available a
 
 - **💻 Human Input Interfaces**: Built-in support for human input triggers like "Chat Interface" 💬 and "Form Interface" 📝
 
-
-
-
-
 ## 🛠️  Builder Features:
 
 - [x] Loops
@@ -115,9 +106,6 @@ When you contribute pieces to Activepieces they become automatically available a
 
 **We release updates frequently. Check the product changelog for the latest features.**
 
-
-
-
 ## 🔌 Create Your Own Piece
 
 Activepieces supports integrations with Google Sheets, OpenAI, Discord, RSS, and over 200 other services. [Check out the full list of supported integrations](https://www.activepieces.com/pieces), which is constantly expanding thanks to our community's contributions.
@@ -131,9 +119,6 @@ You can easily create your own integration using our TypeScript framework. For d
 <br>
 <br>
 
-
-
-
 ## 📚 Translations
 
 Not into coding but still interested in contributing? Come join our [Discord](https://discord.gg/2jUXBKDdP8) and visit https://www.activepieces.com/docs/about/i18n for more information.
@@ -146,11 +131,7 @@ Not into coding but still interested in contributing? Come join our [Discord](ht
 
 ![ja translation](https://img.shields.io/badge/dynamic/json?color=blue&label=ja&style=for-the-badge&logo=crowdin&query=%24.progress[?(@.data.languageId==%27ja%27)].data.translationProgress&url=https%3A%2F%2Fbadges.awesome-crowdin.com%2Fstats-16093902-626364-update.json)
 
-
 ![pt-BR translation](https://img.shields.io/badge/dynamic/json?color=blue&label=pt-BR&style=for-the-badge&logo=crowdin&query=%24.progress[?(@.data.languageId==%27pt-BR%27)].data.translationProgress&url=https%3A%2F%2Fbadges.awesome-crowdin.com%2Fstats-16093902-626364-update.json)
-
-
-
 
 ## 🦫 Contributors
 
@@ -395,4 +376,3 @@ Not into coding but still interested in contributing? Come join our [Discord](ht
 - tools/ (dir, 45 files, ~3942 lines)
 - tsconfig.base.json (~2183 lines)
 - turbo.json (~157 lines)
-

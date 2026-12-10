@@ -17,14 +17,9 @@ Topic: rag_and_retrieval
                                              ♣
                                                {mnahid, drafiei}@ualberta.ca ♢ {weiwei.zhang2, yong.zhang3}@huawei.com
 
-
-
                                                                 Abstract                                   to the NL2SQL pipeline but is often treated as a
                                                                                                            secondary concern.
                                              Schema linking—the process of aligning nat-
-
-
-
 
 arXiv:2510.14296v2 [cs.CL] 26 Jan 2026
                                                                                                               Using the full schema during SQL generation
@@ -85,8 +80,6 @@ arXiv:2510.14296v2 [cs.CL] 26 Jan 2026
 
                                                (a) Text-to-SQL Pipeline
 
-
-
                             FULL
                                            Text-to-SQL Pipeline     EX Accuracy
                            Schema
@@ -102,7 +95,6 @@ Figure 1: Overview of the Text-to-SQL pipeline highlighting the performance gap 
 and the gold schema. The figure demonstrates how schema linking plays a crucial role in narrowing this performance
 gap by retrieving a schema close to the perfect schema, which significantly improves the SQL query generation
 process.
-
 
    Our extensive evaluations on state-of-the-art            schema linking, parsing, and SQL generation. For
 Text-to-SQL benchmarks demonstrate that our                 example, IRNet used intermediate representations
@@ -139,9 +131,6 @@ models adopted modular pipelines, separating                often relied on exac
                                                         2
                                                                                                                                           Table First Schema Linking
 
-
-
-
                                                                                                                                 Table Retrival
                                                               Question Augmentation
                                                                                                                                                  {
@@ -163,7 +152,6 @@ models adopted modular pipelines, separating                often relied on exac
    difficulty: simple                          Extraction
                                                                              "carbon", "element","cl","c"]
 
-
                                                                                                                                                                                             Table Union
                                                                                                                                                                                                           {
                                                                                                                                                                                                                'Atom': ['molecule_id', 'element', 'atom_id'],
@@ -182,17 +170,11 @@ models adopted modular pipelines, separating                often relied on exac
                                                                                                                                                      }
                                                                                                                                Table Selection
 
-
-
-
                                                                                                                                          Column First Schema Linking
-
-
 
 Figure 2: Illustration of our proposed Bidirectional Schema Linking Approach. The diagram provides a detailed
 overview of how our method effectively refines schema linking by leveraging both table-first and column-first
 strategies, resulting in more accurate schema retrieval and enhanced performance in Text-to-SQL tasks.
-
 
 tle against paraphrasing and linguistic variation.                                                                         SQL, which critiques multiple sampled SQL out-
 To address this, semantic-enhanced approaches                                                                              puts using execution feedback and metadata to se-
@@ -438,7 +420,6 @@ Table 2: Zero-shot execution accuracy on the BIRD-Dev set across different SQL h
 and Challenging. We compare performance using the full schema, perfect (oracle) schema, and our retrieved schema.
 The "∆ (↑↓)" column reports improvement in total execution accuracy over the Full Schema baseline.
 
-
 Comparison with other Models. Table 3                          Method                    Model          EX (%↑)
 presents a comparison of zero-shot SQL execution               GPT-4                      GPT-4            46.2
 accuracy on the BIRD development set between                   C3SQL *                   GPT-3.5           50.2
@@ -570,7 +551,6 @@ tained after applying schema linking. Table 6 re-             HyTCSL, which requ
 
             Table 7: Comparison of inference cost (# llm calls, tokens, latency) on the BIRD dataset.
 
-
 calls and over 300k tokens per query, resulting in          plex query refinement strategies prevalent in recent
 latency close to 47 seconds. In contrast, our frame-        work. An interesting direction for future work is to
 work achieves a balanced trade-off with just 6 LLM          develop adaptive retrieval strategies that estimate
@@ -679,7 +659,6 @@ concerns is essential for responsible AI develop-              apeng Wu, Noël V
 ment in database-related tasks.                                Cresswell, and Rasa Hosseinzadeh. 2025. MSc-SQL:
                                                                Multi-sample critiquing small language models for
 
-
                                                         10
   text-to-SQL translation. In Proceedings of the 2025             Neural Information Processing Systems, volume 36,
   Conference of the Nations of the Americas Chap-                 pages 42330–42357. Curran Associates, Inc.
@@ -747,7 +726,6 @@ Jinyang Li, Binyuan Hui, Ge Qu, Jiaxi Yang, Bin-                 Human Language 
    serve as a database interface? a big bench for large-         Prism: Agentic retrieval with llms for multi-hop ques-
    scale database grounded text-to-sqls. In Advances in          tion answering. arXiv preprint arXiv:2510.14278.
 
-
                                                            11
 OpenAI, :, Aaron Hurst, Adam Lerer, Adam P. Goucher,                multi-agent collaborative framework for text-to-sql.
   Adam Perelman, Aditya Ramesh, Aidan Clark,                        Preprint, arXiv:2312.11242.
@@ -812,7 +790,6 @@ Bailin Wang, Richard Shin, Xiaodong Liu, Oleksandr
 Bing Wang, Changyu Ren, Jian Yang, Xinnian Liang, Ji-
   aqi Bai, Linzheng Chai, Zhao Yan, Qian-Wen Zhang,
   Di Yin, Xing Sun, and Zhoujun Li. 2024. Mac-sql: A
-
 
                                                              12
                               Supplementary Material: Appendices
@@ -891,7 +868,6 @@ Table 10: Zero-shot execution accuracy on the Spider-Dev set across different SQ
 Hard and Extra Hard. We compare performance using the full schema, perfect (oracle) schema, and our retrieved
 schema. The " ∆ (↑↓)" column reports improvement in total execution accuracy over the Full Schema baseline.
 
-
     Method                    Model           EX (%↑)                 Method                  BIRD    Spider
     GPT-4 (Pourreza           GPT-4            64.9                   Bidirectional (G)       97.56    95.29
     and Rafiei, 2024a)                                                w/o Table First (G)     96.62    95.29
@@ -963,7 +939,6 @@ Table 14: Distribution of detailed schema linking error categories. Percentages 
 observed errors attributed to each specific type. These insights highlight common challenges in schema linking and
 guide future model improvements.
 
-
 ing—highlighting the importance of robust name                sults, summarized in Table 15, indicate that approx-
 normalization and alias resolution.                           imately 82% of subquestions were logically de-
    Another significant category, Partial Match                composed and semantically accurate, while 81% of
@@ -1010,7 +985,6 @@ generated by our enhancement module. The re-                     To rigorously a
        Hallucinated/irrelevant keywords      Terms not present in schema                             5%
 
                Table 15: Manual evaluation of subquestion and keyword quality (100 examples).
-
 
 method, we deliberately kept the prompt design                schema
 minimal. This approach allows us to isolate and
@@ -1293,9 +1267,6 @@ pact of text-to-SQL frameworks in supporting both
 practical and research-oriented data analysis sce-
 narios.
 
-
-
-
                                                        20
 F    Schema Linking Examples
 We present three illustrative outputs from our schema linking framework to demonstrate how the method
@@ -1336,13 +1307,9 @@ example includes question augmentation, gold schema, and outputs from both retri
     {’Laboratory’: [’ID’, ’T-CHO’], ’Examination’:                          [’ID’, ’KCT’], ’Patient’:
     [’ID’]}
 
-
 Figure 3: In this example, the table-first strategy successfully retrieves the Patient table based on high-level query
 understanding, while the column-first direction overlooks it due to missing low-level column clues. The bidirectional
 approach resolves this by unifying both perspectives.
-
-
-
 
                                                          21
     Example 2: Both Table First and Column First contributed to extract correct schema
@@ -1388,14 +1355,9 @@ approach resolves this by unifying both perspectives.
         ’Connected’: [’bond_id’, ’atom_id’, ’atom_id2’]
    }
 
-
-
 Figure 4: Example illustrating how both table-first and column-first strategies contribute to accurate schema retrieval.
 For Question-ID 271 from the toxicology database, elements from both strategies complement each other to form
 the correct bidirectional schema, closely matching the gold schema and enabling precise SQL generation.
-
-
-
 
                                                           22
    Example 3: Column-First Advantage in Recovering Implicit Identifier Columns
@@ -1424,13 +1386,9 @@ the correct bidirectional schema, closely matching the gold schema and enabling 
 
    Bidirectional Schema: {’Molecule’: [’label’,’molecule_id’]}
 
-
 Figure 5: In this example, the column-first strategy successfully includes the identifier column molecule_id, which
 the table-first strategy misses. This highlights how focusing on fine-grained column relevance can capture crucial
 schema elements for accurate SQL construction.
-
-
-
 
                                                         23
 G    Prompt Templates
@@ -1440,9 +1398,6 @@ such as question augmentation, table and column retrieval, and final SQL query g
 clear instructions, structured input formats, and examples, the prompts help ensure consistency, high recall,
 and interpretability across different components of our system. We include both the schema retrieval and
 SQL generation prompt designs to support reproducibility and future research.
-
-
-
 
                                                      24
    Column Retrieval Prompt
@@ -1490,9 +1445,6 @@ SQL generation prompt designs to support reproducibility and future research.
 
 Figure 6: Schema Retrieval Prompt Template used for identifying relevant schema elements based on a given natural
 language question and database schema.
-
-
-
 
                                                        25
    Table Retrieval Prompt
@@ -1542,9 +1494,6 @@ language question and database schema.
 Figure 7: Schema Retrieval Prompt Template used for identifying relevant schema elements based on a given natural
 language question and database schema.
 
-
-
-
                                                        26
    SQL Generation Prompt Template
 
@@ -1552,18 +1501,14 @@ language question and database schema.
    Your task is to read the schema, understand the question, and generate a valid SQLite query to
    answer the original question.
 
-
    Before generating the final SQL query, think step by step about how to write the query.
 
-
    Database Schema: {SCHEMA}
-
 
    This schema offers an in-depth description of the database’s architecture, detailing tables, columns,
    primary keys, foreign keys, and any pertinent information regarding relationships or constraints.
    Special attention should be given to the examples listed beside each column (if any), as they
    directly hint at which columns are relevant to our query.
-
 
    Database admin instructions:
 
@@ -1576,27 +1521,20 @@ language question and database schema.
    Question Information: {AUGMENTED_QUESTION}
    Hint: {EVIDENCE}
 
-
    The question information, including subquestions and keywords, is designed to guide your focus
    toward the most relevant parts of the schema needed to answer the question effectively.
-
 
    Please respond with a JSON object structured as follows:
    { "SQL": "Your SQL query in a single string." }
 
-
    Priority should be given to columns that have been explicitly matched with examples relevant to
    the question’s context.
-
 
    Take a deep breath and think step by step to find the correct SQLite SQL query for the original
    question.
 
 Figure 8: SQL Generation Prompt Template used for composing executable queries from natural language questions,
 schema metadata, and auxiliary hints.
-
-
-
 
                                                       27
    Question Decomposition Prompt Template
@@ -1606,7 +1544,6 @@ schema metadata, and auxiliary hints.
    Your goal is to break the question into simple, specific subquestions that together fully address the
    original question. Each subquestion should focus on a single aspect or step needed to answer the
    original question, such as identifying data, filtering, or calculating something.
-
 
    Here are some examples:
 
@@ -1631,9 +1568,7 @@ schema metadata, and auxiliary hints.
    Now, decompose the following question into subquestions. Provide the subquestions as a numbered
    list.
 
-
    Original Question: {QUESTION}
-
 
    Provide the subquestions in a json object without any explanation. Please respond with a JSON
    object structured as follows:
@@ -1647,9 +1582,6 @@ schema metadata, and auxiliary hints.
 Figure 9: Question Decomposition Prompt Template used to extract subquestions that help guide SQL generation
 from a natural language query.
 
-
-
-
                                                     28
    Keyword and Keyphrase Extraction Prompt Template
 
@@ -1657,7 +1589,6 @@ from a natural language query.
    and named entities. These elements are crucial for understanding the core components of the
    inquiry and the guidance provided. The goal is to recognize and isolate significant terms and
    phrases that could be instrumental in formulating searches or queries related to the posed question.
-
 
    Instructions:
 
@@ -1677,10 +1608,8 @@ from a natural language query.
    Given the following question and hint, identify and list all relevant keywords, keyphrases, and
    named entities.
 
-
    Question: {QUESTION}
    Hint: {EVIDENCE}
-
 
    Please provide your findings as a json file, capturing the essence of both the question and hint
    through the identified terms and phrases.
@@ -1693,9 +1622,6 @@ from a natural language query.
 
 Figure 10: Keyword and Keyphrase Extraction Prompt Template for identifying essential terms, keyphrases, and
 named entities from a question and hint to guide schema retrieval.
-
-
-
 
                                                     29
 H    Representative Error Case
@@ -1725,7 +1651,6 @@ from BIRD dataset.
     Discussion: In this example, although the column disp.type is semantically relevant and essential
     for answering the question, the model fails to retrieve it due to such mismatches.
 
-
     Example: Missed Explicit Column Mention (QID: 71)
 
     DB: california_schools
@@ -1748,7 +1673,6 @@ from BIRD dataset.
     Discussion: Although the column Free Meal Count (K-12) is semantically aligned with the
     phrase “eligible for free meals,” the model failed to retrieve it. This reflects a breakdown in
     recognizing direct relevance from natural language cues.
-
 
                                                    30
 Example: Schema Name Discrepancy (QID: 141)
@@ -1797,8 +1721,4 @@ attendance.link_to_member
 Discussion: The attendance table is crucial to link membership activity but was not retrieved,
 likely because it was not explicitly referenced in the question.
 
-
-
-
                                              31
-

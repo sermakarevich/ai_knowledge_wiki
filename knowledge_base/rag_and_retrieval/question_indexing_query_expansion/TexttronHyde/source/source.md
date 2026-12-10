@@ -22,12 +22,9 @@ HyDE significantly outperforms Contriever across tasks and languages and it does
 
 ![approach](approach.png)
 
-
-
 ## Steps to run the code
 
 1. Install `pyserini` by following the [guide](https://github.com/castorini/pyserini#-installation). We use pyserini to conduct dense retrieval and evaluation.
-
 
 2. Download the prebuilt Contrever faiss index
 ```
@@ -47,7 +44,6 @@ export OPENAI = <your key>
 
 ```
 from setuptools import setup, find_packages
-
 
 setup(
     name='hyde',
@@ -73,4 +69,3 @@ setup(
 - README.md (~39 lines)
 - setup.py (~16 lines)
 - src/ (dir, 4 files, ~220 lines)
-

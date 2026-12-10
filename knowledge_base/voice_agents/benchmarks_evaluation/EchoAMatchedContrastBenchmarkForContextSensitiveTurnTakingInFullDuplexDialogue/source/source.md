@@ -12,11 +12,7 @@ Tool: pdftotext
 
                                                                                 Zuoyebang Education Technology, Beijing, China
 
-
                                                                        ABSTRACT                                      semantic evidence for turn management [8, 9, 10, 11], alongside
-
-
-
 
 arXiv:2609.17360v1 [cs.CL] 15 Sep 2026
                                                                                                                      end-to-end full-duplex architectures [12, 13, 14] and dedicated in-
@@ -243,9 +239,6 @@ unique instances. Gemini’s three-way predictions are mapped to Y IELD/K EEP be
   Gemini reference        90.71       85.25         71.04     82.33      82.33             66.00 (PRSR)
   † Keep rate on scenario-labeled off-talk, interpreted as a scenario-based action diagnostic rather than an unambiguous false-trigger estimate.
 
-
-
-
 describe ECHO’s balanced diagnostic distribution and should not be                is therefore how floor decisions use available context, not how much
 interpreted as estimates under naturally occurring event prevalence.              context is available. Reporting class-conditioned Keep rates along-
 Finding 2: the bias is not explained by limited context. Lychee-                  side interruption accuracy is necessary for meaningful turn-taking
@@ -361,4 +354,3 @@ less assistant-side information reaches 86.34%. The limiting factor             
      Speech-to-Text,” in Proceedings of the Fourth International
      Conference on Language Resources and Evaluation (LREC),
      2004.
-

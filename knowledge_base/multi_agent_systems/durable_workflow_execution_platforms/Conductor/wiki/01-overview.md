@@ -137,7 +137,6 @@ curl -sSL https://conductor-oss.github.io/conductor-skills/install.sh | bash -s 
 # powershell
 irm https://conductor-oss.github.io/conductor-skills/install.ps1 -OutFile install.ps1; .\install.ps1 -All
 
-
 # cmd
 powershell -c "irm https://conductor-oss.github.io/conductor-skills/install.ps1 -OutFile install.ps1; .\install.ps1 -All"
 ```
@@ -168,8 +167,6 @@ Verbatim backend table (README.md:258-266):
 git clone https://github.com/conductor-oss/conductor
 cd conductor
 ./gradlew build
-
-
 
 # Start local server
 cd server

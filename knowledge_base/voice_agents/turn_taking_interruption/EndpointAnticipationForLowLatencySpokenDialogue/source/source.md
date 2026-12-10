@@ -12,15 +12,9 @@ Tool: pdftotext
                                                                                       Carnegie Mellon University, United States
                                                                       {udupa, schwarzp, cernocky}@fit.vut.cz, shinjiw@ieee.org
 
-
-
-
                                                                      Abstract                                    ongoing speech. By generating initial hypotheses and pre-
                                                                                                                  fetching audio frames during the user’s speech, we “pipeline”
                                            While low-latency interaction is critical for spoken dialogue,
-
-
-
 
 arXiv:2606.13450v1 [eess.AS] 11 Jun 2026
                                                                                                                  the generation process to significantly mask system latency.
@@ -370,4 +364,3 @@ authors assume full responsibility for this manuscript.                     [18]
 [16] S. C. Levinson and F. Torreira, “Timing in turn-taking and its im-          duplex spoken dialogue models on turn-taking capabilities,” arXiv
      plications for processing models of language,” Frontiers in psy-            preprint arXiv:2503.04721, 2025.
      chology, vol. 6, p. 136034, 2015.
-

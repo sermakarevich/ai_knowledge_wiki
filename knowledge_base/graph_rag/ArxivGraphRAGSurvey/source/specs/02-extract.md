@@ -41,7 +41,6 @@ Vision-model description of this image:
 
 - **Takeaway:** GraphRAG is a modular, three‑stage pipeline in which graph‑structured knowledge is retrieved from either public KGs or self‑built graph data and then *translated into generator‑friendly patterns* before generation — the key distinction from vanilla RAG, which feeds retrieved text directly to the LLM. This format‑conversion step, plus the explicit pre/mid/post‑generation enhancement hooks, is what the figure argues lets graph knowledge improve task performance.
 
-
 **If `~/ai/knowledge/research/ArxivGraphRAGSurvey/wiki/02-preliminaries-and-framework.md` already exists (this is a retry), overwrite it completely.**
 
 ## Tests

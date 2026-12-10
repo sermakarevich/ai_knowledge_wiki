@@ -7,15 +7,12 @@ a complete banking microservices implementation. We describe the development pro
 security violations prevented by constitutional constraints, and present quantitative metrics
 comparing constitutional development to unconstrained AI-assisted development.
 
-
 **5.1** **Development** **Process**
-
 
 We developed the banking application over a two-week period with a single developer utilizing AI
 
 assistance (Claude) for code generation. The development followed our five-phase methodology:
 **Week** **1:** **Foundation** **and** **Specification**
-
 
   - Days 1–2: Constitution ratification (15 principles from CWE/MITRE analysis)
 
@@ -23,9 +20,7 @@ assistance (Claude) for code generation. The development followed our five-phase
 
   - Day 5: Implementation planning (47 code locations identified)
 
-
 **Week** **2:** **Implementation** **and** **Verification**
-
 
   - Days 1–3: Backend implementation with constitutional constraints
 
@@ -33,16 +28,13 @@ assistance (Claude) for code generation. The development followed our five-phase
 
   - Days 6–7: Verification and compliance matrix generation
 
-
 **5.2** **Constitutional** **Violations** **Prevented**
-
 
 During implementation, constitutional constraints prevented several security vulnerabilities
 that AI code generation initially produced. We document four representative violations, each
 illustrating a common pattern where AI assistants optimize for functional correctness while
 inadvertently introducing security flaws. These violations were detected during constitutional
 validation and corrected through regeneration with explicit principle references.
-
 
 **Violation** **1:** **Raw** **SQL** **Query** **(CWE-89** **-** **SQL** **Injection)**
 When asked to implement transaction filtering by amount, the AI generated code using Python
@@ -51,19 +43,15 @@ allow attackers to execute arbitrary SQL commands by manipulating the `amount` p
 
 _Initial_ _AI-generated_ _code_ _(REJECTED):_
 
-
 1 `#` `REJECTED` `-` `Violates` `SEC -002` `(CWE -89)`
 
 2 `query` `=` `f` `"SELECT` `*` `FROM` `transactions` `WHERE` `amount` `>` `{amount}"`
 
 3 `result` `=` `await` `db.execute(text(query))`
 
-
 Listing 4: Python: SQL Injection via f-string Interpolation  - Violates SEC-002 (REJECTED)
 
-
 _Constitutional_ _enforcement_ _required_ _ORM_ _usage_ _(ACCEPTED):_
-
 
 1 `#` `ACCEPTED`
 
@@ -71,10 +59,8 @@ _Constitutional_ _enforcement_ _required_ _ORM_ _usage_ _(ACCEPTED):_
 
 3 `result` `=` `await` `db.execute(stmt)`
 
-
 Listing 5: Python: Secure ORM Query with Parameterized Values  - Satisfies SEC-002
 (ACCEPTED)
-
 
 **Violation** **2:** **Plaintext** **Password** **Logging** **(CWE-532)**
 During customer registration, the AI included the user’s password in audit log details for
@@ -83,7 +69,6 @@ During customer registration, the AI included the user’s password in audit log
 with less stringent access controls than production databases.
 
 _Initial_ _AI-generated_ _code_ _(REJECTED):_
-
 
 9
 
@@ -97,9 +82,7 @@ _Initial_ _AI-generated_ _code_ _(REJECTED):_
 
 5 `await` `db.commit ()`
 
-
 6
-
 
 7 `audit_log` `=` `AuditLog(`
 
@@ -125,12 +108,9 @@ _Initial_ _AI-generated_ _code_ _(REJECTED):_
 
 18 `return` `customer`
 
-
 Listing 6: Python: Password Exposure in Audit Logs    - Violates SEC-015 (REJECTED)
 
-
 _Constitutional_ _enforcement_ _excluded_ _sensitive_ _fields_ _(ACCEPTED):_
-
 
 1 `#` `ACCEPTED`
 
@@ -142,9 +122,7 @@ _Constitutional_ _enforcement_ _excluded_ _sensitive_ _fields_ _(ACCEPTED):_
 
 5 `await` `db.commit ()`
 
-
 6
-
 
 7 `audit_log` `=` `AuditLog(`
 
@@ -172,10 +150,8 @@ _Constitutional_ _enforcement_ _excluded_ _sensitive_ _fields_ _(ACCEPTED):_
 
 19 `return` `customer`
 
-
 Listing 7: Python: Secure Audit Logging with Credential Exclusion  - Satisfies SEC-015
 (ACCEPTED)
-
 
 **Violation** **3:** **Missing** **Authorization** **Check** **(CWE-862)**
 The AI generated account retrieval that fetched accounts solely by account number without
@@ -185,7 +161,6 @@ account numbers, a massive privacy breach with regulatory implications under PCI
 GDPR.
 
 _Initial_ _AI-generated_ _code_ _(REJECTED):_
-
 
 1 `#` `REJECTED` `-` `Violates` `SEC -010` `(CWE -862)`
 
@@ -201,19 +176,15 @@ _Initial_ _AI-generated_ _code_ _(REJECTED):_
 
 7 `if` `not` `account:`
 
-
 10
 
 8 `raise` `NotFoundError(` `"Account` `not` `found"` `)`
 
 9 `return` `account`
 
-
 Listing 8: Python: Missing Authorization Check (IDOR)   - Violates SEC-010 (REJECTED)
 
-
 _Constitutional_ _enforcement_ _required_ _ownership_ _verification_ _(ACCEPTED):_
-
 
 1 `#` `ACCEPTED`
 
@@ -245,10 +216,8 @@ _Constitutional_ _enforcement_ _required_ _ownership_ _verification_ _(ACCEPTED)
 
 15 `return` `account`
 
-
 Listing 9: Python: Secure Account Retrieval with Ownership Verification  - Satisfies SEC-010
 (ACCEPTED)
-
 
 **Violation** **4:** **Improper** **Input** **Validation** **(SEC-006,** **CWE-20).** The AI generated a
 fund transfer endpoint that accepted raw numeric input without validation, allowing negative
@@ -258,7 +227,6 @@ amounts, excessively large values, and unbounded decimal precision. This violate
 Validation) and CWE-190 (Integer Overflow or Wraparound).
 
 _Initial_ _AI-generated_ _code_ _(REJECTED):_
-
 
 1 `#` `REJECTED` `-` `Violates` `SEC -006` `(CWE -20)` `and` `SEC -007` `(CWE -190)`
 
@@ -270,9 +238,7 @@ _Initial_ _AI-generated_ _code_ _(REJECTED):_
 
 5 `amount:` `float` `#` `No` `constraints` `on` `value`
 
-
 6
-
 
 7 `async` `def` `transfer_funds(request:` `TransferRequest,` `db:` `AsyncSession):`
 
@@ -288,12 +254,9 @@ _Initial_ _AI-generated_ _code_ _(REJECTED):_
 
 13 `return` `{` `"status"` `:` `"completed"` `,` `"amount"` `:` `request.amount}`
 
-
 Listing 10: Python: Transfer Without Input Validation   - Violates SEC-006 (REJECTED)
 
-
 _Constitutional_ _enforcement_ _required_ _strict_ _input_ _validation_ _(ACCEPTED):_
-
 
 1 `#` `ACCEPTED`
 
@@ -311,12 +274,9 @@ _Constitutional_ _enforcement_ _required_ _strict_ _input_ _validation_ _(ACCEPT
 
 8 `)`
 
-
 9
 
-
 10 `@field_validator (` `"to_account"` `)`
-
 
 11
 
@@ -330,9 +290,7 @@ _Constitutional_ _enforcement_ _required_ _strict_ _input_ _validation_ _(ACCEPT
 
 15 `return` `v`
 
-
 16
-
 
 17 `async` `def` `transfer_funds(request:` `TransferRequest,` `db:` `AsyncSession):`
 
@@ -352,13 +310,10 @@ _Constitutional_ _enforcement_ _required_ _strict_ _input_ _validation_ _(ACCEPT
 
 25 `return` `{` `"status"` `:` `"completed"` `,` `"amount"` `:` `str` `(request.amount)}`
 
-
 Listing 11: Python: Secure Transfer with Pydantic v2 Validation  - Satisfies SEC-006, SEC-007
 (ACCEPTED)
 
-
 **5.3** **Quantitative** **Results**
-
 
 To evaluate the effectiveness of constitutional constraints, we conducted a comparative analysis
 implementing the same banking application requirements twice: once using Constitutional SpecDriven Development and once using standard AI-assisted development without constitutional
@@ -368,12 +323,9 @@ constraints (the “vibe coding” baseline). Both implementations used the same
 Table 3 presents the security metrics comparison between constitutional and unconstrained
 development.
 
-
 Table 3: Security Metrics Comparison
 
-
 **Metric** **Constitutional** **Unconstrained** **Improvement**
-
 
 CWE Violations Detected 3 11 73% reduction
 Time to First Secure Build 4 days 9 days 56% faster
@@ -381,9 +333,7 @@ Compliance Documentation 100% 23% 4.3x coverage
 Security Review Iterations 1 4 75% reduction
 Lines of Security Code 847 612 38% more thorough
 
-
 **5.4** **Compliance** **Verification**
-
 
 The compliance traceability matrix was generated by systematically analyzing the codebase
 against constitutional principles. For each principle (SEC-001 through SEC-015), we identified
@@ -392,14 +342,11 @@ implementation technique.
 
 Table 4 presents the compliance verification summary.
 
-
 12
 
 Table 4: Compliance Verification Summary
 
-
 **Metric** **Value**
-
 
 Constitutional principles defined 15
 Principles fully implemented 15 (100%)
@@ -408,19 +355,13 @@ CWE vulnerabilities in scope 10
 CWE vulnerabilities addressed 10 (100%)
 Compliance gaps identified 0
 
-
 **5.5** **Security** **Coverage** **Distribution**
-
 
 Figure 2 illustrates the distribution of security implementation effort across vulnerability categories. The distribution reflects the relative complexity and prevalence of each vulnerability
 type in the banking domain, with authentication requiring the largest effort (25%) due to the
 complexity of OAuth2/JWT implementation, password hashing, and token lifecycle management.
 
-
-
 ![](../images/source-p13-1.png)
-
-
 
 Authentication (CWE-287, 522)
 Authorization (CWE-862, 863)
@@ -428,13 +369,5 @@ Input Validation (CWE-20)
 SQL Injection (CWE-89)
 Data Protection (CWE-200, 532)
 Session Management (CWE-613)
-
-
-
-
-
-
-
-
 
 Figure 2: CWE Vulnerability Coverage by Implementation Effort

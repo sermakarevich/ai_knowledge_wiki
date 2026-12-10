@@ -12,9 +12,6 @@ Topic: agent_memory
 
                                                                                        research@mem0.ai
 
-
-
-
 arXiv:2504.19413v1 [cs.CL] 28 Apr 2025
                                             Large Language Models (LLMs) have demonstrated remarkable prowess in generating contextually coherent
                                             responses, yet their fixed context windows pose fundamental challenges for maintaining consistency over
@@ -38,9 +35,6 @@ arXiv:2504.19413v1 [cs.CL] 28 Apr 2025
 
                                              Code can be found at: https://mem0.ai/research
 
-
-
-
                                          1. Introduction
                                          Human memory is a foundation of intelligence—it shapes our identity, guides decision-making, and enables
                                          us to learn, adapt, and form meaningful relationships (Craik and Jennings, 1992). Among its many roles,
@@ -55,8 +49,6 @@ arXiv:2504.19413v1 [cs.CL] 28 Apr 2025
                                          While humans naturally accumulate and organize experiences over time, forming a continuous narrative
                       Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
 
-
-
                                                                                 Figure 1: Illustration of memory im-
                                                                                 portance in AI agents. Left: Without
                                                                                 persistent memory, the system forgets
@@ -69,8 +61,6 @@ arXiv:2504.19413v1 [cs.CL] 28 Apr 2025
                                                                                 enabling contextually appropriate sug-
                                                                                 gestions that align with previously es-
                                                                                 tablished constraints.
-
-
 
 of interactions, AI systems cannot inherently persist information across separate sessions or after context
 overflow. The absence of persistent memory creates a fundamental disconnect in human-AI interaction.
@@ -105,10 +95,8 @@ would need to reason through mountains of irrelevant information, with the criti
 potentially buried among thousands of tokens of coding discussions. Moreover, simply presenting longer
 contexts does not ensure effective retrieval or utilization of past information, as attention mechanisms
 
-
                                                          2
                        Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
-
 
 degrade over distant tokens (Guo et al., 2024, Nelson et al., 2024). This limitation is particularly problematic
 in high-stakes domains such as healthcare, education, and enterprise support, where maintaining continuity
@@ -136,7 +124,6 @@ represent a meaningful step toward AI systems that can maintain coherent, contex
 extended durations—mirroring human communication patterns and opening new possibilities for applications
 in personal tutoring, healthcare, and personalized assistance.
 
-
 2. Proposed Methods
 We introduce two memory architectures for AI agents. (1) Mem0 implements a novel paradigm that extracts,
 evaluates, and manages salient information from conversations through dedicated modules for memory
@@ -149,7 +136,6 @@ This structure enables a deeper understanding of the connections between entitie
 both entities and their relationships, Mem0 supports more advanced reasoning across interconnected facts,
 especially for queries that require navigating complex relational paths across multiple memories.
 
-
 2.1. Mem0
 
 Our architecture follows an incremental processing paradigm, enabling it to operate seamlessly within
@@ -160,18 +146,13 @@ current message and mt−1 the preceding one. This pair typically consists of a 
 response, capturing a complete interaction unit. To establish appropriate context for memory extraction, the
 system employs two complementary sources: (1) a conversation summary S retrieved from the database that
 
-
                                                           3
                        Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
-
-
-
 
 Figure 2: Architectural overview of the Mem0 system showing extraction and update phase. The extraction phase
 processes messages and historical context to create new memories. The update phase evaluates these extracted
 memories against similar existing ones, applying appropriate operations through a Tool Call mechanism. The database
 serves as the central repository, providing context for processing and storing updated memories.
-
 
 encapsulates the semantic content of the entire conversation history, and (2) a sequence of recent messages
 {mt−m , mt−m+1 , ..., mt−2 } from the conversation history, where m is a hyperparameter controlling the recency
@@ -199,18 +180,13 @@ to directly select the appropriate operation based on the semantic relationship 
 and existing memories. Following this determination, the system executes the provided operations, thereby
 maintaining knowledge base coherence and temporal consistency.
 
-
                                                           4
                         Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
-
-
-
 
                                                       g
 Figure 3: Graph-based memory architecture of Mem0 illustrating entity extraction and update phase. The extraction
 phase uses LLMs to convert conversation messages into entities and relation triplets. The update phase employs conflict
 detection and resolution mechanisms when integrating new information into the existing knowledge graph.
-
 
     In our experimental evaluation, we configured the system with ‘m’ = 10 previous messages for contextual
 reference and ‘s’ = 10 similar memories for comparative analysis. All language model operations utilized
@@ -243,10 +219,8 @@ in a conversation about travel plans, entities might include destinations (citie
 modes, dates, activities, and participant preferences—essentially any discrete information that could be
 relevant for future reference or reasoning.
 
-
                                                            5
                         Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
-
 
     Next, a relationship generator component derives meaningful connections between these entities,
 establishing a set of relationship triplets that capture the semantic structure of the information. This LLM-
@@ -286,7 +260,6 @@ structured extraction of information from unstructured text. By combining graph-
 semantic embeddings and LLM-based information extraction, Mem0 achieves both the structural richness
 needed for complex reasoning and the semantic flexibility required for natural language understanding.
 
-
 3. Experimental Setup
 
 3.1. Dataset
@@ -301,22 +274,18 @@ originally included an adversarial question category, which was designed to test
   1
       https://neo4j.com/
 
-
                                                            6
                         Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
-
 
 unanswerable questions. However, this category was excluded from our evaluation because ground truth
 answers were unavailable, and the expected behavior for this question type is that the agent should recognize
 them as unanswerable.
-
 
 3.2. Evaluation Metrics
 
 Our evaluation framework implements a comprehensive approach to assess long-term memory capabilities
 in dialogue systems, considering both response quality and operational efficiency. We categorize our metrics
 into two distinct groups that together provide a holistic understanding of system performance.
-
 
 (1) Performance Metrics Previous research in conversational AI (Goswami, 2025, Soni et al., 2024, Singh
 et al., 2020) has predominantly relied on lexical similarity metrics such as F1 Score (F1 ) and BLEU-1 (B1 ).
@@ -332,7 +301,6 @@ analyzes the question, ground truth answer and the generated answer, providing a
 that aligns better with human judgment. Due to the stochastic nature of J evaluations, we conducted 10
 independent runs for each method on the entire dataset and report the mean scores along with ±1 standard
 deviation. More details about the J is present in Appendix A.
-
 
 (2) Deployment Metrics Beyond response quality, practical deployment considerations are crucial for real-
 world applications of long-term memory in AI agents. We systematically track Token Consumption, using
@@ -350,7 +318,6 @@ token consumption and latency. Our multi-dimensional evaluation methodology enab
 practitioners to make informed decisions based on their specific requirements, whether prioritizing response
 quality for critical applications or computational efficiency for real-time deployment scenarios.
 
-
 3.3. Baselines
 
 To comprehensively evaluate our approach, we compare against six distinct categories of baselines that
@@ -359,12 +326,10 @@ represent the current state of conversational memory systems. These diverse base
                                                            7
                       Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
 
-
 robust framework for evaluating the effectiveness of different memory architectures across various dimensions,
 including factual accuracy, computational efficiency, and scalability to extended conversations. Where
 applicable, unless otherwise specified, we set the temperature to 0 to ensure the runs are as reproducible as
 possible.
-
 
 Established LOCOMO Benchmarks We first establish a comparative foundation by evaluating previously
 benchmarked methods on the LOCOMO dataset. These include five established approaches: LoCoMo (Maha-
@@ -374,7 +339,6 @@ points with published results but also represent the evolution of conversational
 different algorithmic paradigms. For our evaluation, we select the metrics where gpt-4o-mini was used
 for the evaluation. More details about these benchmarks are mentioned in Appendix C.
 
-
 Open-Source Memory Solutions Our second category consists of promising open-source memory architec-
                        2
 tures such as LangMem (Hot Path) that have demonstrated effectiveness in related conversational tasks but
@@ -382,7 +346,6 @@ have not yet been evaluated on the LOCOMO dataset. By adapting these systems to 
 we broaden the comparative landscape and identify potential alternative approaches that may offer competi-
 tive performance. We initialized the LLM with gpt-4o-mini and used text-embedding-small-3 as the
 embedding model.
-
 
 Retrieval-Augmented Generation (RAG) As a baseline, we treat the entire conversation history as a
 document collection and apply a standard RAG pipeline. We first segment each conversation into fixed-length
@@ -395,14 +358,12 @@ chunks (up to 16384 tokens) are concatenated. We avoid k > 2 since the average c
 tokens) would be fully covered, negating the benefits of selective retrieval. By varying chunk size and k, we
 systematically evaluate RAG performance on long-term conversational memory tasks.
 
-
 Full-Context Processing We adopt a straightforward approach by passing the entire conversation history
 within the context window of the LLM. This method leverages the model’s inherent ability to process
 sequential information without additional architectural components. While conceptually simple, this approach
 faces practical limitations as conversation length increases, eventually increasing token cost and latency.
 Nevertheless, it establishes an important reference point for understanding the value of more sophisticated
 memory mechanisms compared to direct processing of available context.
-
 
 Proprietary Models We evaluate OpenAI’s memory feature available in their ChatGPT interface, specifically
                                                         3
@@ -414,10 +375,8 @@ into single chat sessions, prompting memory generation with timestamps, particip
   3
       https://openai.com/index/memory-and-new-controls-for-chatgpt/
 
-
                                                             8
                           Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
-
 
 Table 1: Performance comparison of memory-enabled systems across different question types in the LOCOMO dataset.
 Evaluation metrics include F1 score (F1 ), BLEU-1 (B1 ), and LLM-as-a-Judge score (J), with higher values indicating
@@ -442,13 +401,10 @@ performance for each metric across all methods. (↑) represents higher score is
  Mem0         38.72   27.13   67.13 ± 0.65   28.64   21.58   51.15 ± 0.31   47.65   38.72   72.93 ± 0.11   48.93   40.51   55.51 ± 0.34
  Mem0g        38.09   26.03   65.71 ± 0.45   24.32   18.82   47.19 ± 0.67   49.27   40.30   75.71 ± 0.21   51.55   40.28   58.13 ± 0.44
 
-
-
 text. These generated memories are then used as complete context for answering questions about each
 conversation, intentionally granting the OpenAI approach privileged access to all memories rather than
 only question-relevant ones. This methodology accommodates the lack of external API access for selective
 memory retrieval in OpenAI’s system for benchmarking.
-
 
 Memory Providers We incorporate Zep (Rasmussen et al., 2025), a memory management platform designed
 for AI agents. Using their platform version, we conduct systematic evaluations across the LOCOMO dataset,
@@ -458,7 +414,6 @@ memory retrieval, particularly important for evaluating questions that require c
 This baseline represents an important commercial implementation of memory management specifically
 engineered for AI agents.
 
-
 4. Evaluation Results, Analysis and Discussion.
 
 4.1. Performance Comparison Across Memory-Enabled Systems
@@ -466,7 +421,6 @@ engineered for AI agents.
 Table 1 reports F1 , B1 and J scores for our two architectures—Mem0 and Mem0 —against a suite of competitive
 baselines, as mentioned in Section 3, on single-hop, multi-hop, open-domain, and temporal questions. Overall,
 both of our models set new state-of-the-art marks in all the three evaluation metrics for most question types.
-
 
 Single-Hop Question Performance Single-hop queries involve locating a single factual span contained
 within one dialogue turn. Leveraging its dense memories in natural language text, Mem0 secures the strongest
@@ -477,14 +431,11 @@ limited utility when the retrieval target occupies a single turn. Among the exis
 OpenAI run attains the next-best J score, reflecting the benefits of retaining the entire conversation in context,
 while LangMem and Zep both score around 8% relatively less against our models on J score. Previous LOCOMO
 
-
                                                                   9
                        Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
 
-
 benchmarks such as A-mem lag by more than 25 points in J, underscoring the necessity of fine-grained,
 structured memory indexing even for simple retrieval tasks.
-
 
 Multi-Hop Question Performance Multi-hop queries require synthesizing information dispersed across
 multiple conversation sessions, posing significant challenges in memory integration and retrieval. Mem0 clearly
@@ -497,7 +448,6 @@ natural language memory alone. Baselines like LangMem show competitive performan
 substantially trail those of Mem0, emphasizing the advantage of our refined memory indexing and retrieval
 mechanisms for complex query processing.
 
-
 Open-Domain Performance In open-domain settings, the baseline Zep achieves the highest F1 (49.56) and
 J (76.60) scores, edging out our methods by a narrow margin. In particular, Zep’s J score of 76.60 surpasses
 Mem0g ’s 75.71 by just 0.89 percentage points and outperforms Mem0’s 72.93 by 3.67 points, highlighting a
@@ -508,7 +458,6 @@ demonstrating robust coherence. These results underscore that although structure
                       g
 in Mem0 and Mem0 ) substantially improve open-domain retrieval, Zep maintains a small but meaningful
 lead.
-
 
 Temporal Reasoning Performance Temporal reasoning tasks hinge on accurate modeling of event se-
 quences, their relative ordering, and durations within conversational history. Our architectures demonstrate
@@ -538,7 +487,6 @@ language memories provide sufficient representational richness for these integra
 
                                                          10
                         Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
-
 
 Table 2: Performance comparison of various baselines with proposed methods. Latency measurements show p50
 (median) and p95 (95th percentile) values in seconds for both search time (time taken to fetch memories/chunks) and
@@ -575,7 +523,6 @@ OpenAI                         4437                -             -       0.466  
 Mem0                           1764              0.148         0.200     0.708        1.440        66.88 ± 0.15%
 Mem0g                          3616              0.476         0.657     1.091        2.590        68.44 ± 0.17%
 
-
                                             g
 expected relational advantages of Mem0 do not translate into better outcomes here, suggesting potential
 overhead or redundancy when navigating more intricate graph structures in multi-step reasoning scenarios.
@@ -593,21 +540,13 @@ baseline (Zep). This competitive result underscores Mem0 ’s robustness in inte
 through relational clarity, suggesting an optimal synergy between structured memory and open-domain
 information synthesis.
 
-
-
                                                           11
                           Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
-
-
-
 
                                                                                                                            g
 (a) Comparison of search latency at p50 (median) and p95 (95th percentile) across different memory methods (Mem0, Mem0 , best
 RAG variant, Zep, LangMem, and A-Mem). The bar heights represent J scores (left axis), while the line plots show search latency in
 seconds (right axis scaled in log).
-
-
-
 
                                                                                                          g
 (b) Comparison of total response latency at p50 and p95 across different memory methods (Mem0, Mem0 , best RAG variant, Zep,
@@ -626,10 +565,8 @@ tional modeling becomes essential for tasks demanding nuanced temporal and conte
 findings reinforce the importance of adaptable memory structures tailored to specific reasoning contexts in
 AI agent deployments.
 
-
                                                                12
                       Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
-
 
                                                         g
 4.3. Performance Comparison of Mem0 and Mem0 Against RAG Approaches and Full-Context Model
@@ -659,7 +596,6 @@ token consumption costs. In contrast, memory-focused approaches like Mem0 and Me
 performance regardless of conversation length, making them substantially more viable for production-scale
 deployments where efficiency and responsiveness are critical.
 
-
 4.4. Latency Analysis
 
 Table 2 provides a comprehensive performance comparison of various retrieval and memory methodologies,
@@ -684,10 +620,8 @@ remarkably contained p95 values (1.440s), making it particularly suitable for la
 such as interactive AI agents. The graph-enhanced Mem0 variant introduces additional relational modeling
 capabilities at a moderate latency cost, with search times (0.476s) still outperforming all existing memory
 
-
                                                         13
                       Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
-
 
                                                       g
 solutions and baselines. Despite this increase, Mem0 maintains competitive total latencies (p50: 1.091s, p95:
@@ -695,7 +629,6 @@ solutions and baselines. Despite this increase, Mem0 maintains competitive total
 prohibitive full-context approach. This performance profile demonstrates our methods’ ability to balance
 response quality and computational efficiency, offering a compelling solution for production AI agents where
 both factors are critical constraints.
-
 
 4.5. Memory System Overhead: Token Analysis and Construction Time
 
@@ -721,7 +654,6 @@ nodes, but also introduces significant operational delays. Our architectures—M
 same information at a fraction of the token cost and with substantially faster memory availability, offering a
 more memory-efficient and operationally responsive representation.
 
-
 5. Conclusion and Future Work
                                      g
 We have introduced Mem0 and Mem0 , two complementary memory architectures that overcome the intrinsic
@@ -743,10 +675,8 @@ toolkit that adapts to diverse conversational demands while remaining deployable
 exploring hierarchical memory architectures that blend efficiency with relational representation, and de-
 veloping more sophisticated memory consolidation mechanisms inspired by human cognitive processes.
 
-
                                                           14
                       Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
-
 
 Additionally, extending our memory frameworks to domains beyond conversational scenarios, such as proce-
 dural reasoning and multimodal interactions, would further validate their broader applicability. By addressing
@@ -754,14 +684,12 @@ the fundamental limitations of fixed context windows, our work represents a sign
 conversational AI systems capable of maintaining coherent, contextually rich interactions over extended
 periods, much like their human counterparts.
 
-
 6. Acknowledgments
 We would like to express our sincere gratitude to Harsh Agarwal, Shyamal Anadkat, Prithvijit Chattopadhyay,
 Siddesh Choudhary, Rishabh Jain, and Vaibhav Pandey for their invaluable insights and thorough reviews of
 early drafts. Their constructive comments and detailed suggestions helped refine the manuscript, enhancing
 both its clarity and overall quality. We deeply appreciate their generosity in dedicating time and expertise to
 this work.
-
 
 References
 Anthropic. Model card and evaluations for claude models. Technical report, Anthropic, February 2025. URL
@@ -796,11 +724,8 @@ Zihong He, Weizhe Lin, Hao Zheng, Fan Zhang, Matt W Jones, Laurence Aitchison, X
 Aaron Hurst, Adam Lerer, Adam P Goucher, Adam Perelman, Aditya Ramesh, Aidan Clark, AJ Ostrow, Akila
   Welihinda, Alan Hayes, Alec Radford, et al. Gpt-4o system card. arXiv preprint arXiv:2410.21276, 2024.
 
-
-
                                                         15
                       Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
-
 
 Aaron Jaech, Adam Kalai, Adam Lerer, Adam Richardson, Ahmed El-Kishky, Aiden Low, Alec Helyar, Alek-
   sander Madry, Alex Beutel, Alex Carney, et al. Openai o1 system card. arXiv preprint arXiv:2412.16720,
@@ -858,7 +783,6 @@ Joan C Timoneda and Sebastián Vallejo Vera. Memory is all you need: Testing how
                                                         16
                       Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
 
-
 Wujiang Xu, Zujie Liang, Kai Mei, Hang Gao, Juntao Tan, and Yongfeng Zhang. A-mem: Agentic memory for
  llm agents. arXiv preprint arXiv:2502.12110, 2025.
 
@@ -880,14 +804,8 @@ Wanjun Zhong, Lianghong Guo, Qiqi Gao, He Ye, and Yanlin Wang. Memorybank: Enhan
  models with long-term memory. In Proceedings of the AAAI Conference on Artificial Intelligence, volume 38,
  pages 19724–19731, 2024.
 
-
-
-
                                                         17
                     Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
-
-
-
 
                                               Appendix
 
@@ -926,14 +844,8 @@ In developing our LLM-as-a-Judge prompt, we adapt elements from the prompt relea
 
    Just return the label CORRECT or WRONG in a json format with the key as "label".
 
-
-
-
                                                       18
                    Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
-
-
-
 
 Prompt Tem pl at e for Res u lts G e n e r at ion ( M e m 0 )
 
@@ -984,14 +896,8 @@ Question:    {question}
 
 Answer:
 
-
-
-
                                                      19
                   Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
-
-
-
 
                                                                      g
 Prompt Tem pl at e for Res u lts G e n e r at ion ( M e m 0 )
@@ -1027,9 +933,6 @@ Question:   {question}
 
 Answer:
 
-
-
-
 Prompt Tem pl at e for Op en A I C h at G P T
 Can you please extract relevant information from this conversation and create memory
 entries for each user mentioned? Please store these memories in your knowledge base in
@@ -1042,12 +945,8 @@ kids & work. What’s up with you? Anything new?
 powerful.
 ...
 
-
-
-
                                                     20
                        Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
-
 
 B. Algorithm
 
@@ -1089,18 +988,14 @@ Algorithm 1 Memory Management System: Update Operations
 32:    end if
 33: end function
 
-
-
 C. Selected Baselines
 LoCoMo The LoCoMo framework implements a sophisticated memory pipeline that enables LLM agents to
 maintain coherent, long-term conversations. At its core, the system divides memory into short-term and
 long-term components. After each conversation session, agents generate summaries (stored as short-term
 memory) that distill key information from that interaction. Simultaneously, individual conversation turns are
 
-
                                                          21
                        Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
-
 
 transformed into ‘observations’ - factual statements about each speaker’s persona and life events that are
 stored in long-term memory with references to the specific dialog turns that produced them. When generating
@@ -1110,7 +1005,6 @@ a temporal event graph that tracks causally connected life events occurring betw
 By conditioning responses on retrieved memories, current conversation context, persona information, and
 intervening life events, the system enables agents to maintain consistent personalities and recall important
 details across conversations spanning hundreds of turns and dozens of sessions.
-
 
 ReadAgent ReadAgent addresses the fundamental limitations of LLMs by emulating how humans process
 lengthy texts through a sophisticated three-stage pipeline. First, in Episode Pagination, the system intelligently
@@ -1124,7 +1018,6 @@ normal context windows. By balancing global understanding through gists with sel
 details, ReadAgent achieves both computational efficiency and improved comprehension, demonstrating that
 mimicking human cognitive processes can significantly enhance AI text processing capabilities.
 
-
 MemoryBank The MemoryBank system enhances LLMs with long-term memory through a sophisticated
 three-part pipeline. At its core, the Memory Storage component warehouses detailed conversation logs,
 hierarchical event summaries, and evolving user personality profiles. When a new interaction occurs, the
@@ -1134,7 +1027,6 @@ memories strengthen when recalled and naturally decay over time if unused. This 
 enables AI companions to recall pertinent information, maintain contextual awareness across extended
 interactions, and develop increasingly accurate user portraits, resulting in more personalized and natural
 long-term conversations.
-
 
 MemGPT The MemGPT system introduces an operating system-inspired approach to overcome the context
 window limitations inherent in LLMs. At its core, MemGPT employs a sophisticated memory management
@@ -1150,14 +1042,11 @@ information in and out of its limited context window. This OS-inspired architect
 maintain conversational coherence over extended interactions, manage documents that exceed standard
 context limits, and perform multi-hop information retrieval tasks—all while operating with fixed-context
 
-
                                                          22
                       Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory
 
-
 models. The system’s ability to intelligently manage its own memory resources provides the illusion of
 infinite context, significantly extending what’s possible with current LLM technology.
-
 
 A-Mem The A-Mem model introduces an agentic memory system designed for LLM agents. This system
 dynamically structures and evolves memories through interconnected notes. Each note captures interactions
@@ -1170,8 +1059,4 @@ structure continually evolves, allowing richer and contextually deeper connectio
 from memory is conducted through semantic similarity, providing relevant historical context during agent
 interactions
 
-
-
-
                                                         23
-

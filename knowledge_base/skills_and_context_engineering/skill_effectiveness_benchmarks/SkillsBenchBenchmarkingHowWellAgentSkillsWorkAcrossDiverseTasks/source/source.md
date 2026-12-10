@@ -17,9 +17,6 @@ Topic: skills_and_context_engineering
                                          Junwei He22 , Songlin Li12 , Yue Zhang23 , Yipeng Gao13 , Yijiang Li24 , Ze Ma25 , Liqiang Jing23 ,
                                                Tianyu Wang9 , Kaixin Li9 , Yiqi Xue13 , Haoran Lyu9 , Yizhuo He14 , Yuchen Tian9 ,
 
-
-
-
 arXiv:2602.12670v4 [cs.AI] 14 Jun 2026
                                               Shutong Wu26 , Bowei Wang9 , Yixuan Gao27 , Bo Chen9 , Litong Liu28 , Sikai Cheng28 ,
                                             Jiajun Bao14 , Shuaicheng Tong28 , Shuwen Xu9 , Terry Yue Zhuo9 , Tinghan Ye28 , Qi Qi9 ,
@@ -60,12 +57,8 @@ arXiv:2602.12670v4 [cs.AI] 14 Jun 2026
                                                      Agent Harness
                                                      Agent Harness                                                   0.4
 
-
-
                                                                                                    Resolution Rate
                                                                                                   0.5
-
-
 
                                                                                 Resolution Rate
                                                        Operating Systems
@@ -98,9 +91,6 @@ arXiv:2602.12670v4 [cs.AI] 14 Jun 2026
                                                                                                                                                                                                                                                      (OH)               Flash
                                                                                                                                                                                                                                                                       (GCLI)     (CC)
                                                                                                                                                                                                       (Gemini CLI)                                                  (Gemini CLI)
-
-
-
 
                                          Figure 1: Agent architecture stack and resolution rates across 18 model–harness configurations on 87 SkillsBench
                                          tasks. Each bar stacks the no-Skills baseline and curated-Skills lift; open/filled interval markers denote 95%
@@ -169,9 +159,6 @@ Skills during inference.
 Thus, a Skill is neither model weights nor an executable tool by itself; it becomes actionable through
 a compatible harness that injects its instructions and exposes its resources.
 
-
-
-
                                                    2
 Table 1: Comparison of runtime augmentation paradigms. Skills combine modular packaging,
 procedural guidance, executable resources, and portability.
@@ -182,7 +169,6 @@ procedural guidance, executable resources, and portability.
                           Procedural guidance              Limited               ×         ×                ✓
                           Executable resources                    ×              ×         ✓                ✓
                           Cross-model portable                    ✓              ✓         ✓                ✓
-
 
      Phase 1: Benchmark Construction              Phase 2: Quality Filtering                           Phase 3: Evaluation
               Skill Ecosystem
@@ -213,13 +199,11 @@ procedural guidance, executable resources, and portability.
       Contributors            verifier/
                                              87 Tasks 8 Domains                              Configurations         Trajectories
 
-
 Figure 2: S KILLS B ENCH pipeline overview. Construction aggregates 2,014,000 source-partitioned
 Skills and 400 candidate task submissions from 142 contributors. Filtering applies automated checks
 and human review, retaining an 87-task public evaluation aggregate across 8 domains. Evaluation
 runs each task under matched Skill-access conditions across 18 model–harness configurations on
 BenchFlow [BenchFlow team, 2026], producing 9,396 selected public result files.
-
 
 3   S KILLS B ENCH
 A benchmark that measures Skill efficacy is only as credible as its filtering pipeline: if a Skill can
@@ -244,7 +228,6 @@ oracle agent without pre-baked answers or hard-coded magic numbers. Instructions
 authored; if LLMs help refine wording, a human owns the final iteration. We reject classroom-style
 tasks, made-up scenarios, toy datasets, and purely synthetic data.
 
-
                                                                    3
    SkillsBench task                      Condition A · no skills
                                          instruction only · deterministic pytest · fraction      rA
@@ -263,15 +246,12 @@ tasks, made-up scenarios, toy datasets, and purely synthetic data.
     Verifier tests & labels              authors its own skills · paired across arms ·           rC
                                          fraction passed
 
-
-
 Figure 3: Anatomy of a S KILLS B ENCH task. Each task ships with a containerized environment,
 human-authored instruction, expert-curated Skills bundle, and withheld oracle/verifier/labels. The
 arms differ only in Skill access (A: instruction alone; B: curated bundle mounted for the agent to
 discover; C: the agent authors its own skill documents, then solves with them); one deterministic
 pytest battery scores every arm as the fraction of checks passed, rA , rB , rC ∈ [0, 1]. Skill efficacy:
 ∆curated = rB − rA , and ∆self = rC − rA against the same baseline.
-
 
 Sourcing and filtering. We grew a 1,400-member contributor community, onboarded 200+ task
 authors through scoping interviews, and ingested 400 candidate submissions from the public PR
@@ -290,8 +270,6 @@ SKILL.md plus optional scripts, references, and assets.
 Composition. The current task inventory contains 87 tasks across 8 domains (Figure 4), stratified by
 estimated human-specialist completion time without AI assistance: 6 Core (<60 min), 53 Extended
 (1–4 h), 28 Extreme (>4 h). Per-domain counts range from N = 5 to N = 16.
-
-
 
                                                                          Domain (outer ring)
                               6%
@@ -314,11 +292,9 @@ estimated human-specialist completion time without AI assistance: 6 Core (<60 mi
                 16%                      16%                                    Extended                 1–4 h                       53
                                                                                 Extreme                  >4 h                        28
 
-
 Figure 4: S KILLS B ENCH spans 8 domains (87 tasks total), weighted toward production workflows
 rather than classroom problem sets. The inner ring shows the difficulty stratification; domain
 definitions and the per-task mapping appear in Table 19.
-
 
                                                                                 4
 4     Experiment
@@ -350,7 +326,6 @@ rows that summarize multiple configurations, we compute g separately for each co
 precision and macro-average those normalized gains, so the reported mean g can differ slightly from
 recomputing g from mean pass rates.
 
-
 5     Results
 
 We report aggregate no-Skills vs. curated-Skills efficacy, then analyze Skills design factors, domain
@@ -376,7 +351,6 @@ Code + Opus 4.7 (61.2%). The largest lifts instead come from OpenHands + GLM 5.1
 38.1% normalized gain), Gemini CLI + Gemini 3.1 Pro (+24.8 pp), and OpenHands + DeepSeek V4
 Pro (+23.2 pp). Conversely, OpenHands + Gemini 3.5 Flash starts from a strong no-Skills baseline
 (41.1%) but gains only +7.1 pp, showing that high base capability does not imply high Skill leverage.
-
 
                                                      5
 Table 2: Pass rates (%), absolute gain (∆, pp), and normalized gain (g, %) across the latest 87-task
@@ -413,9 +387,6 @@ differ by ±0.1 pp.
                   0.9                                                                                                                                                                                    0.9
                   0.8                                                                                                                                                                                    0.8
 
-
-
-
                                                                                                                                                                                                                Skill Invocation Rate
 Resolution Rate
                   0.7                                                                                                                                                                                    0.7
@@ -430,13 +401,10 @@ Resolution Rate
                         Flash Lite  M2.7      Mini       (OH)    V4 Flash Sonnet 4.6 Flash   V4 Pro     Pro       M3      Opus 4.7  (OH)    Opus 4.8    (OH)      Pro     Opus 4.7   (Codex)    (OH)
                           (OH)      (OH)      (OH)                 (OH)     (OH)     (OH)     (OH)     (OH)      (OH)       (OH)             (OH)               (GCLI)     (CC)
 
-
-
 Figure 5: Task-specific Skill Invocation Rate alongside resolution rates. Left axis: stacked resolution-
 rate bars (no-Skills baseline plus curated-Skills lift). Right axis: adjacent hatched Skill Invocation
 Rate bars. Open/filled circles mark 95% CIs for no-Skills/with-Skills resolution rates; black diamonds
 mark invocation-rate CIs.
-
 
 Finding 3: Harness choice materially changes how the same model uses Skills. Fig. 1 includes
 three model families evaluated under multiple harnesses. GPT-5.5 reaches 67.3% with Skills in
@@ -448,7 +416,6 @@ mediate realized benefit. Appendix I reports the per-configuration public-trial 
 Finding 4: Skill discovery is usually not the bottleneck. Figure 5 separates harness-bundled
 Skills, treated as part of the harness, from task-specific Skills shipped with each benchmark task. We
 count only the latter: a curated-Skills trial counts when its trajectory reads or invokes a Skill under
-
 
                                                                                                              6
 Table 3: Skills efficacy (%) by domain across the latest 87-task benchmark set. N is the number of
@@ -464,7 +431,6 @@ aggregate delta.
                   Office & White Collar           14    40.5%        53.0%       +12.6
                   Software Engineering            16    37.6%        49.2%       +11.6
                   Mathematics & OR                 8    45.7%        55.4%       +9.7
-
 
 that task’s environment/skills. High Skill Invocation Rate does not guarantee high resolution, so
 the remaining failures often occur after task-Skill access. Exact counts are in Appendix K.
@@ -507,7 +473,6 @@ pipeline without applicability boundaries or lightweight fallbacks.
 Finding 6: Compact, focused Skills outperform exhaustive ones, and small models with Skills
 can match larger models without. Two design ablations (Appendix F) refine the picture. First,
 Skill quantity: tasks paired with one Skill gain +18.0 pp, 2–3 Skills gain +19.0 pp, and ≥ 4 Skills
-
 
                                                    7
 give only +10.1 pp, suggesting excess content creates overhead or conflicting guidance. Second, Skill
@@ -566,7 +531,6 @@ help or interfere, and whether composite performance can be predicted from atomi
 We situate S KILLS B ENCH within agent benchmarks, procedural augmentation, and evaluation
 methodology.
 
-
                                                     8
 Agent benchmarks. Recent benchmarks evaluate end-to-end agent capability across realistic environ-
 ments, including Terminal-Bench [Merrill et al., 2026], SWE-bench and follow-ons [Jimenez et al.,
@@ -615,9 +579,6 @@ also thank the following contributors for task and code contributions: Jianheng 
 Jiahao Liu, Shutong Wu, Yulin Li, Zhenheng Tang, Benny Jiang, Qingyang Ma, Issa Sugiura, Jinya
 Jiang, Connor Adams, and Ananth Jayakrishnan Nambiar; and all open-source contributors to the
 S KILLS B ENCH repositories.
-
-
-
 
                                                     9
 References
@@ -681,7 +642,6 @@ Hanchung Lee. A Taxonomy of RL Environments for LLM Agents. https://leehanchung.
 Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal,
   Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, et al. Retrieval-augmented genera-
   tion for knowledge-intensive nlp tasks. NeurIPS, 2020.
-
 
                                                 10
 Xiao Liu, Hao Yu, Hanchen Zhang, Yifan Xu, Xuanyu Lei, Hanyu Lai, Yu Gu, Hangliang Ding,
@@ -747,7 +707,6 @@ Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia, E
   Le, Denny Zhou, et al. Chain-of-thought prompting elicits reasoning in large language models.
   NeurIPS, 2022.
 
-
                                                  11
 Tianbao Xie, Danyang Zhang, Jixuan Chen, Xiaochuan Li, Siheng Zhao, Ruisheng Cao, Toh Jing
   Hua, Zhoujun Cheng, Dongchan Shin, Fangyu Lei, et al. Osworld: Benchmarking multimodal
@@ -790,9 +749,6 @@ Terry Yue Zhuo, Vu Minh Chien, Jenny Chim, Han Hu, Wenhao Yu, Ratnadira Widyasar
   Leandro Von Werra. BigCodeBench: Benchmarking Code Generation with Diverse Function Calls
   and Complex Instructions. In ICLR, 2025.
 
-
-
-
                                                 12
 A     Skill Ecosystem Analysis
 To contextualize S KILLS B ENCH within the broader landscape of agent augmentation, we analyze the
@@ -820,16 +776,11 @@ failed to fetch within retry limits.
 
                               30,000                                                                                           800K
 
-
                               25,000
-
-
-
 
            Daily new Skills                                                                                                           Cumulative Skills
                                                                                                                                600K
                               20,000
-
 
                               15,000                                                                                           400K
                                                                     First ≥ 100-Skill day
@@ -843,7 +794,6 @@ failed to fetch within retry limits.
                                   0
                                        Sep 2025   Oct 2025   Nov 2025   Dec 2025     Jan 2026   Feb 2026 Mar 2026   Apr 2026
 
-
 Figure 6: Temporal dynamics of Skill creation in the timestamped portion of the 2,014,000-Skill
 construction snapshot. The window starts at 2025-09-03 to provide a pre-launch baseline. Daily
 additions (bars, left axis) climb through late 2025 and surge through Q1 2026, peaking at 33,692 Skills
@@ -852,8 +802,6 @@ before that date are likely artifacts of pushed_at reflecting the upstream repo�
 can be backdated or simply inherited from a stale repo that later received a SKILL.md) rather than
 the Skill’s actual creation time, so the pre-launch tail should not be read as evidence of real activity
 before the launch.
-
-
 
 A.2   Skill Characteristics
 
@@ -867,14 +815,10 @@ single dominant area (Figure 8; n=1,031,651 category assignments, where a Skill 
 tags):
        • Tools: 22.4% (CLIs, terminal utilities, build tools)
 
-
                                                                                    13
  (a)                                                                                                                   (b)
                                  105
                                                                                                  Median = 1,196                                                                                    Median = 1,802
-
-
-
 
   Number of Skills (log scale)
                                                                                                       n = 767,425            105                                                                      n = 767,425
@@ -883,25 +827,18 @@ tags):
                                                                                                                                   4
                                                                                                                              10
 
-
-
                                  103                                                                                         103
-
 
                                                                                                                              102
 
                                         0    2,000       4,000        6,000        8,000        10,000        12,000                  0      25,000     50,000   75,000        100,000   125,000     150,000
                                                SKILL.md size (tokens; 1 char ≈ 0.25 tokens)                                                   Total bundle size (tokens, excluding metadata.json)
 
-
-
 Figure 7: Skill size distributions in the reachable-clone sample (n=767,425; tokens approximated
 as bytes/4). (a) SKILL.md instructions, 99.5th percentile shown; median ∼1.2k tokens. (b) Total
 bundle size including all resources (excluding metadata.json), 99th percentile shown; median
 ∼1.8k tokens. Both distributions are highly skewed toward concise artifacts but the bundle-size tail
 extends several orders of magnitude.
-
-
 
                                        • Business: 17.0% (workflows, productivity, ops)
                                        • Development: 14.3% (general software engineering)
@@ -911,7 +848,6 @@ extends several orders of magnitude.
                                        • Documentation: 6.6% (technical writing, API docs)
                                        • Content & Media: 6.0% (writing, design, media)
                                        • Long tail: 6.9% (Research, Lifestyle, Databases, Blockchain combined)
-
 
                                                              Tools                                                                                               22.4% (231,109)
 
@@ -937,16 +873,12 @@ extends several orders of magnitude.
 
                                                         Blockchain        0.8% (8,441)
 
-
                                                                       0                    5                   10                     15                20                25
                                                                                                           Share of Skill assignments (%)
-
 
 Figure 8: Distribution of Skill categories across 1,031,651 marketplace assignments (snapshot 2026-
 04-30). No single category exceeds a quarter of the corpus, reflecting broad developer interest in
 software-engineering tooling, business workflows, testing/security, and data/AI.
-
-
 
 Structural Patterns. Most Skills with reachable cloned source are minimal (Figure 9, panel a):
 59.9% contain a single file (just SKILL.md) and 86.4% contain five or fewer files (n=767,430, median
@@ -959,7 +891,6 @@ A.3                                    Quality Indicators
 
 We developed a quality scoring rubric based on:
 
-
                                                                                                                      14
  (a)                                                                                                   (b)
                                                                                   n = 767,430                  .md                                                                  2.21M (51.7%)
@@ -968,9 +899,6 @@ We developed a quality scoring rubric based on:
                                                                           86.4% have ≤ 5 files
                                                                                                                .ts             260K (6.1%)
                                                                                                                .js            242K (5.7%)
-
-
-
 
 Number of Skills
                    300K                                                                                      .json           206K (4.8%)
@@ -987,13 +915,11 @@ Number of Skills
                             1      2   3   4   5   6   7   8    9   10   11   12   13   14 15+                       0            500K          1M           1.5M           2M           2.5M
                                 Number of files in Skill bundle (excluding metadata.json)                                      Number of files (top 12 of 1,825 extensions; 4,272,636 total)
 
-
 Figure 9: Structural patterns of Skill bundles in the reachable-clone sample. (a) File count per bundle
 (n=767,430, excluding metadata.json); most Skills are minimal, with 86.4% containing five files
 or fewer. (b) Top 12 file extensions across the 4.27M files in the sample (out of 1,825 distinct
 extensions); markdown dominates at 51.7%, with Python, TypeScript, JavaScript, and JSON as the
 next most common.
-
 
                           1. Completeness: Presence of required components (0–3 points)
                           2. Clarity: Readability and organization (0–3 points)
@@ -1033,7 +959,6 @@ tasks / < task - id >/
   task . md                                                                   # YAML frontmatter + task instruction
   environment /
 
-
                                                                                                       15
     Dockerfile                   # Container setup
     skills /                     # Curated Skills ( absent in no - Skills )
@@ -1046,7 +971,6 @@ tasks / < task - id >/
   verifier /
     test . sh                    # Runs pytest inside the container
     test_outputs . py            # Programmatic assertions
-
 
 B.2   Task Configuration (task.md Frontmatter)
 
@@ -1069,7 +993,6 @@ environment :
   memory_mb : 4096             # 2048 -10240 MB
   storage_mb : 10240           # 10 GB standard
 ---
-
 
 B.3   Verification Infrastructure
 
@@ -1098,7 +1021,6 @@ Each submitted task undergoes a multi-stage review:
       1. Automated CI: Structural validation (bench tasks check), oracle execution (bench
          eval create –agent oracle, must pass 100%), and AI-detection screening (GPTZero)
          on the task.md instruction body.
-
 
                                                 16
       2. Maintainer review: Evaluates data validity, task realism, oracle quality, Skill quality, and
@@ -1159,7 +1081,6 @@ B.8   Benchmark Report Template
 
 For each task, reviewers produce a structured report documenting:
 
-
                                                   17
        1. Task metadata: Name, category, difficulty, tags, description, Skills provided, key require-
           ments.
@@ -1172,7 +1093,6 @@ For each task, reviewers produce a structured report documenting:
           cause, and evidence from trajectories.
        6. Recommendation: One of: APPROVE, APPROVE WITH CAVEATS, MAJOR CHANGES
           NEEDED, or REJECT.
-
 
 B.9    Review Lifecycle
 
@@ -1199,7 +1119,6 @@ Tasks are evaluated against the following criteria:
         • Test parsimony: Fewer than 10 test cases unless justified; tests should cover distinct criteria
           rather than repeat similar checks
 
-
 C      The task.md Task Standard
 
 We claim in §1 that the paired-evaluation protocol is reusable beyond our own task set: practitioners
@@ -1218,9 +1137,6 @@ harness [BenchFlow team, 2026] and are covered by its test suite. Beyond the ref
 the standard is supported by the AgentBeats platform: tasks packaged as task.md run directly on
 AgentBeats, where S KILLS B ENCH is publicly available.1
     1 https://agentbeats.dev/Yiminnn/skillsbench-agentbeats
-
-
-
 
                                                    18
 Although initially based on the Harbor task format [Harbor Framework Team, 2026], S KILLS B ENCH
@@ -1257,7 +1173,6 @@ oracle : {}
 ---
 You are given ... produce ... in          / app / out . json .
 
-
 C.2   Controlled Metadata Vocabulary
 
 The metadata block is two-tier. A closed tier—category, task_type, modality, interface,
@@ -1285,7 +1200,6 @@ optional verifier/verifier.md manifest, where the same strategy is spelled scrip
 test-script (Table 4). Absent a manifest, the configuration’s verifier.type selects the default
 test-script path, which runs verifier/test.sh and reads a pass/fail result from reward.txt
 
-
                                                  19
 (or a structured reward.json); test-script is the only strategy the 87 tasks use, which keeps
 the measurement free of LLM-as-a-judge variance (§3). The remaining strategies—llm-judge,
@@ -1303,8 +1217,6 @@ exclusively to preserve deterministic, programmatic verification.
                  reward-kit      external reward entrypoint       not used
                  agent-judge     judged transcript                not used
                  ors-episode     episode evidence → reward        not used
-
-
 
 D     Experimental Setup Details
 This appendix expands the experimental setup summarized in §4.
@@ -1343,7 +1255,6 @@ We evaluate four commercial agent harnesses:
        • Gemini CLI [Google, 2025]: Google’s open-source terminal agent
        • Codex CLI [OpenAI, 2025]: OpenAI’s lightweight coding agent
 
-
                                                      20
 Table 5: Agent harnesses and models evaluated in the latest aggregate. Counts report selected
 no-Skills / curated-Skills public result files out of 261 possible per condition.
@@ -1367,8 +1278,6 @@ no-Skills / curated-Skills public result files out of 261 possible per condition
                     OpenHands    GPT-5.4 Mini         OpenAI                  261/261
                     OpenHands    MiniMax M2.7         MiniMax                 261/261
                     OpenHands    Gemini 3.1 Flash Lite Google                 261/261
-
-
 
 These tightly couple specific models with proprietary agent logic, representing real-world deployment
 conditions.
@@ -1402,7 +1311,6 @@ D.6   Self-Generated Skills Condition
 
 The self-generated condition asks whether an agent can replace curated Skills with Skills it authors
 for itself. Unlike the no-Skills and curated-Skills conditions, it consists of two isolated sessions per
-
 
                                                      21
 task. In the creator session, a clean agent receives the task package with all curated Skills removed
@@ -1453,7 +1361,6 @@ minus no Skills.
              Codex              GPT-5.5                 46.8           35.5    –11.3           66.5    +19.7
              Gemini CLI         Gemini 3.1 Pro          36.0           24.5    –11.5           60.8    +24.8
 
-
 On all three configurations, self-generated Skills land below the no-Skills baseline (−8.1 to −11.5 pp)
 while curated Skills add +18.2 to +24.8 pp (Table 6, Figure 10). The trajectory audit below shows
 the deficit is not a single mechanism: generated packs frequently go unused by the solver, creator-
@@ -1464,16 +1371,12 @@ assumptions.
 
 (xhigh) and Gemini CLI configurations match their baselines exactly.
 
-
                                                             22
                                100
                                       No Skills               Claude
                                       Self-Generated          Codex
                                80     Curated Skills          Gemini
                                                                                         66.5
-
-
-
 
                Pass Rate (%)
                                                        61.2                                                   60.8
@@ -1485,15 +1388,12 @@ assumptions.
                                                                                                       24.5
                                20
 
-
                                  0
                                           Opus 4.7                            GPT-5.5            Gemini 3.1 Pro
                                         (Claude Code)                         (Codex)            (Gemini CLI)
 
-
 Figure 10: Self-generated Skills underperform not only curated Skills but the no-Skills baseline on
 all three dedicated-harness configurations.
-
 
 D.6.1   Why self-generated Skills underperform: trajectory audit
 We audited twelve solver trajectories across ten (task, configuration) pairs selected for extreme
@@ -1535,7 +1435,6 @@ there is established behaviorally rather than from pack content.
 D.7 Software and Model Versions
 Table 7 lists representative model identifiers and harnesses used in the latest aggregate.
 
-
                                                                           23
          Table 7: Representative model API identifiers and harnesses in the latest aggregate.
              Display Name            API Model ID                       Harness Version
@@ -1555,8 +1454,6 @@ Table 7 lists representative model identifiers and harnesses used in the latest 
              DeepSeek V4 Flash       deepseek/deepseek-v4-flash         OpenHands
              MiniMax M3              minimax/MiniMax-M3                 OpenHands
              MiniMax M2.7            minimax/MiniMax-M2.7               OpenHands
-
-
 
 D.8    Container Environment
 
@@ -1588,8 +1485,6 @@ E      Task-Level Results
 Figure 11, Figure 12, and Figure 13 show the task-level pass rates per model across all 87 tasks.
 Results use the same fixed three-trial denominator as Table 2. Tasks (rows) are sorted by average
 with-Skills pass rate; models (columns) are sorted by aggregate with-Skills score.
-
-
 
                                                        24
                                                                                                                          Task Pass Rate per Model--Harness Configuration -- Curated Skills
@@ -1668,9 +1563,6 @@ with-Skills pass rate; models (columns) are sorted by aggregate with-Skills scor
 
                                                                            syzkaller-ppdev-syzlang [Cyber]
 
-
-
-
             Task (sorted by Curated-Skills pass rate)
                                                                          energy-market-pricing [Industrial]
 
@@ -1680,7 +1572,6 @@ with-Skills pass rate; models (columns) are sorted by aggregate with-Skills scor
                                                                         exam-block-sequencing [Math/OR]
 
                                                                                   exceltable-in-ppt [Office]
-
 
                                                                                                                                                                                                                                                                       Pass Rate
                                                                                        debug-trl-grpo [SW]
@@ -1788,13 +1679,9 @@ with-Skills pass rate; models (columns) are sorted by aggregate with-Skills scor
                                                                                                                                                                                                 Dee                       Dee                     Min
                                                                                                                                                Model--Harness Configuration (sorted by Curated-Skills score)
 
-
 Figure 11: Task pass rate per model with curated Skills. The grid reveals a common set of easy tasks
 (top, uniformly blue) solved by all models, and hard tasks (bottom, uniformly red) unsolved even with
 Skills. Tasks along the diagonal transition from solvable to unsolvable as model capability decreases.
-
-
-
 
                                                                                                                                                                             25
                                                                                                                               Task Pass Rate per Model--Harness Configuration -- No Skills
@@ -1873,9 +1760,6 @@ Skills. Tasks along the diagonal transition from solvable to unsolvable as model
 
                                                                            syzkaller-ppdev-syzlang [Cyber]
 
-
-
-
             Task (sorted by Curated-Skills pass rate)
                                                                          energy-market-pricing [Industrial]
 
@@ -1885,7 +1769,6 @@ Skills. Tasks along the diagonal transition from solvable to unsolvable as model
                                                                         exam-block-sequencing [Math/OR]
 
                                                                                   exceltable-in-ppt [Office]
-
 
                                                                                                                                                                                                                                                                       Pass Rate
                                                                                        debug-trl-grpo [SW]
@@ -1993,12 +1876,8 @@ Skills. Tasks along the diagonal transition from solvable to unsolvable as model
                                                                                                                                                                                                 Dee                       Dee                     Min
                                                                                                                                                Model--Harness Configuration (sorted by Curated-Skills score)
 
-
 Figure 12: Task pass rate per model without Skills (baseline). Compared to Figure 11, the blue region
 contracts substantially, confirming that Skills shift many tasks from unsolved to solved.
-
-
-
 
                                                                                                                                                                             26
                                                                                                                                       Skills Uplift per Task (Curated Skills minus No Skills)
@@ -2075,9 +1954,6 @@ contracts substantially, confirming that Skills shift many tasks from unsolved t
                                                                             threejs-structure-parser [Media]                                                                                                                                                         0.2
                                                                             syzkaller-ppdev-syzlang [Cyber]
 
-
-
-
              Task (sorted by Curated-Skills pass rate)
                                                                           energy-market-pricing [Industrial]
 
@@ -2086,9 +1962,6 @@ contracts substantially, confirming that Skills shift many tasks from unsolved t
                                                                           grid-dispatch-operator [Industrial]
 
                                                                          exam-block-sequencing [Math/OR]
-
-
-
 
                                                                                                                                                                                                                                                                            Delta Pass Rate
                                                                                    exceltable-in-ppt [Office]
@@ -2195,13 +2068,9 @@ contracts substantially, confirming that Skills shift many tasks from unsolved t
                                                                                                                                                                                                  Dee                       Dee                     Min
                                                                                                                                                 Model--Harness Configuration (sorted by Curated-Skills score)
 
-
 Figure 13: Skills uplift per task (with Skills − without Skills). Blue cells indicate positive uplift; red
 cells indicate tasks where Skills hurt performance. The majority of cells are blue, confirming broad
 Skill benefit. A small number of tasks show negative delta for specific models.
-
-
-
 
                                                                                                                                                                               27
 F     Skill Design Factors
@@ -2209,7 +2078,6 @@ We expand on the design ablations summarized in Finding 5 (§5). All numbers use
 18-configuration aggregate with the same fixed three-trial denominator as Table 2.
 
 F.1   Skill Quantity
-
 
 Table 8: Pass rates by number of Skills attached to a task. One to three Skills remain strongest; ≥ 4
 Skills introduces diminishing returns consistent with cognitive overhead and conflicting guidance.
@@ -2219,9 +2087,7 @@ Skills introduces diminishing returns consistent with cognitive overhead and con
                         2–3              43        34.4%         53.4%        +19.0
                         ≥4               21        34.8%         44.9%        +10.1
 
-
 F.2   Skill Complexity
-
 
 Table 9: Pass rates by Skill documentation length. Buckets use total SKILL.md text size with 25th,
 50th, and 95th percentile cutpoints. Focused documentation outperforms comprehensive prose.
@@ -2231,7 +2097,6 @@ Table 9: Pass rates by Skill documentation length. Buckets use total SKILL.md te
                        Standard           22        19.8%         41.2%        +21.5
                        Detailed           38        39.3%         53.8%        +14.5
                        Comprehensive       5        39.3%         40.0%        +0.7
-
 
 F.3   Failure Modes when Skills Hurt
 
@@ -2261,7 +2126,6 @@ terns summarized in §6’s “Implications for Skill authoring” paragraph are
 an executable script with calibrated defaults rather than only describing the algo-
 rithm (llm-prefix-cache-replay, sec-financial-report); (2) name the canonical data
 
-
                                                    28
 source and parsing quirk (flood-risk-analysis, dapt-intrusion-detection); (3) en-
 code the exact file-format constraint the verifier inspects (threejs-structure-parser);
@@ -2269,7 +2133,6 @@ code the exact file-format constraint the verifier inspects (threejs-structure-p
 earthquake-plate-calculation, manufacturing-fjsp-optimization); (5) make the
 Skill’s description: frontmatter so task-specific that the agent matches it on the first scan. Each
 pattern is grounded in paired trajectory excerpts, available alongside the released trajectories.
-
 
 G     Confidence Interval Calculation
 
@@ -2280,12 +2143,10 @@ n is the selected public result-file count for that model–harness cell. Resolu
 plotted as slightly offset circles within each stacked bar; invocation intervals are plotted as black
 diamonds with vertical ranges. Normalized gain is reported as a point estimate.
 
-
 H     Complete Task List
 
 The complete 87-task inventory and updated domain distribution are reported in Table 19. The table
 is generated from scripts/taxonomy.csv and grouped by the updated 8-domain taxonomy.
-
 
 I    Comprehensive Results Summary
 
@@ -2318,13 +2179,10 @@ are ordered by with-Skills pass rate; n reports selected no-Skills / curated-Ski
     OpenHands      Gemini 3.1 Flash Lite     16.0            20.1     +4.1      4.9        261/261
     Mean                                     33.9            50.5    +16.6     25.5      4698/4698
 
-
-
 Key observations.
         • Curated Skills improve performance by +16.6 pp on average (range: +4.1 to +25.7 pp),
           corresponding to a normalized gain of 25.5%.
         • OpenHands + GPT-5.5 achieves the highest absolute pass rate (67.3%) with Skills.
-
 
                                                     29
                        • OpenHands + GLM 5.1 shows the largest absolute improvement (+25.7 pp), while Gemini
@@ -2344,30 +2202,18 @@ Skills, none at a material time cost.
                                          GPT-5.4 Mini                                                                                                                Sonnet 4.6
                       40%
 
-
-
-
                       20%
                                                                                            3.1 Flash Lite
 
-
-
-
 Resolution Rate (%)
                        0%
-
 
                             MiniMax                                    Moonshot                                        DeepSeek                                xAI
                       60%                                                    Kimi K2.6
                             MiniMax M3                                                                                DeepSeek V4 Flash
 
-
-
                                                                                                                           DeepSeek V4 Pro                         Grok 4.3
                       40%                               MiniMax M2.7
-
-
-
 
                       20%
                                                                                                                                                                 No Skills
@@ -2375,14 +2221,10 @@ Resolution Rate (%)
                        0%
                             60m                15m           4m        60m               15m                 4m        60m                15m          4m      60m                15m          4m
 
-
-
                                                                          Mean agent wall-clock per task (minutes, log scale)
-
 
 Figure 14: Per-family shift from no Skills (hollow) to curated Skills (solid) in the time–performance
 plane; gray shows the remaining fleet.
-
 
 I.1                   Auxiliary Failure-Mode Snapshot
 
@@ -2393,9 +2235,6 @@ selected non-solved trials. The selected public coverage spans the full 9,396-sl
 
                                   No Skills                       66.1%                  1.9%                         0.0%                      7.9%               90.3%
                                   With Skills                     49.5%                  3.1%                         0.0%                      9.1%               87.8%
-
-
-
 
                                                                                                             30
 Table 12: Outcome distribution by configuration (both Skills conditions pooled; % of each configura-
@@ -2420,8 +2259,6 @@ OpenHands         DeepSeek V4 Flash           32.8%          6.7%            60.
 OpenHands         Grok 4.3                    30.1%          5.7%            64.2%                0.0%
 OpenHands         MiniMax M2.7                23.9%          5.6%            69.2%                1.3%
 OpenHands         Gemini 3.1 Flash Lite       15.9%          5.6%            78.5%                0.0%
-
-
 
 J     Task-Level Case Studies
 The following task-level audits use verifier-scored pass/fail outcomes to illustrate how curated Skills
@@ -2452,7 +2289,6 @@ Skills encode regulatory knowledge: sec-financial-report. Analyzing hedge fund a
 from SEC 13F filings requires understanding specific regulatory formats, CIK lookup procedures,
 and filing comparison methodology. Without Skills, no model could complete the task (0% pass
 rate)—agents either failed to locate the correct filings or misinterpreted the tabular data format. The
-
 
                                                   31
 curated Skill documented the SEC EDGAR API endpoints, 13F-HR filing structure, and cross-quarter
@@ -2530,8 +2366,6 @@ latest fixed three-trial denominator.
                   lake-warming-attribution                 5.6%         61.1%      +55.6 pp
                   manufacturing-fjsp-optimization          0.0%         55.6%      +55.6 pp
 
-
-
 K       Skill Invocation Rate
 Table 14 reports the exact counts behind Figure 5. Counts include only task-specific Skills shipped
 under each task’s environment/skills; harness-bundled Skills are treated as part of the harness.
@@ -2559,15 +2393,12 @@ OpenHands     Gemini 3.5 Flash                      55.9%     146/261           
 OpenHands     Gemini 3.1 Pro                        54.0%     141/261             52.8%                  68.7%
 OpenHands     Gemini 3.1 Flash Lite                 46.4%     121/261             20.1%                  29.8%
 
-
-
 L    Token, Cost, and Time Efficiency
 This section reports token usage, per-trial cost, and agent wall-clock time for the latest 18-
 configuration aggregate, computed directly from the selected public result.json files (HF
 main + PR#11 fixed at a26b2100, across v0.1 and v1.1 submissions) over the same healthy-first
 three-trial selection used in the main result tables. Each trial records its own token counts and
 agent-execution timing; where the provider is priced through our LiteLLM runtime it also records a
-
 
                                                       33
 per-trial cost in USD. Token counts are available for all 18 configurations and LiteLLM cost for 10 of
@@ -2578,7 +2409,6 @@ L.1    Token Usage and Cost by Configuration
 
 Table 15 reports mean total tokens per trial (prompt + completion, as recorded by the harness) and
 mean LiteLLM cost per trial, separately for the no-Skills and curated-Skills conditions.
-
 
 Table 15: Mean per-trial token usage and cost in the latest 18-configuration aggregate, by Skills
 condition. Tok = mean total tokens per trial (thousands); $ = mean LiteLLM-computed cost per trial.
@@ -2611,10 +2441,7 @@ approximate.
 
                                                   and cache-read tokens).
 
-
-
 L.2    Outcome and Runtime Diagnostics
-
 
 Table 16: Trial-level outcome distribution in the latest 18-configuration aggregate (N = 9,396
 selected public trials), overall and by Skills condition. Attempted = a verifier-scored trial with reward
@@ -2626,9 +2453,6 @@ aggregate.
                    Curated Skills     4,698       47.7%       4.7%             46.5%              1.0%
 
                    Overall            9,396       39.5%       5.1%             54.6%             0.8%
-
-
-
 
                                                            34
 Table 17: Runtime errors in the latest 18-configuration aggregate (trials with no scored result; 78 of
@@ -2642,8 +2466,6 @@ aggregate.
         Verifier error                        1   Verifier crash or timeout
 
         Total                                78   0.8% of selected public trials
-
-
 
 L.3   Cost-Performance Tradeoff
 
@@ -2675,9 +2497,6 @@ OpenHands + Claude Opus 4.7: 10.0 → 6.5 minutes per task). Speed and capabilit
 the 4–9-minute band contains both the strongest and the weakest configuration, while the slowest,
 OpenHands + Grok 4.3, remains below the with-Skills fleet mean.
 
-
-
-
                                                    35
                                                                                         skills lift the fleet mean 33.9% → 50.5% (+16.6 pp)
                                                                Without Skills                                                                                          With Curated Skills
@@ -2699,9 +2518,6 @@ OpenHands + Grok 4.3, remains below the with-Skills fleet mean.
                                                               Opus 4.8
                                                                                                                                                                                                              DeepSeek V4 Flash
 
-
-
-
 Resolution Rate (%)
                                                                      Opus 4.7
                                                                (Claude Code)     Opus 4.7                                                    Grok 4.3
@@ -2715,7 +2531,6 @@ Resolution Rate (%)
                       30%                            MiniMax M3                                               GPT-5.4 Mini
                                                            DeepSeek V4 Pro         DeepSeek V4 Flash
 
-
                                     Grok 4.3
                                                                                                                                                                                                                                             Gemini 3.1
                       20%                                                                                                                                                                                                                   Flash Lite
@@ -2723,20 +2538,15 @@ Resolution Rate (%)
                                                                                                                     Gemini 3.1
                                                                                                                      Flash Lite
 
-
                       10%
-
-
 
                       0%
                                 60m            30m                      15m         8m                              4m                     60m             30m                 15m                         8m                             4m
 
                                                                                             Mean agent wall-clock per task (minutes, log scale)
 
-
 Figure 15: Resolution rate vs. mean agent wall-clock per task (minutes, log scale), without (left) and
 with (right) curated Skills; dashed lines mark fleet means.
-
 
 M                           S KILLS B ENCH Construction Details
 
@@ -2744,7 +2554,6 @@ This appendix collects the construction and quality-control details summarized i
 separate from the other appendices so that the benchmark definition, submission process, and leakage
 safeguards can be inspected as a single unit; the contributor-facing format and PR-level review
 mechanics (CI commands, checklists, report template, lifecycle) are documented in Appendix B.
-
 
 M.1                          Skill Definition and Boundary
 
@@ -2767,14 +2576,12 @@ In S KILLS B ENCH, each Skill is a modular package under environment/skills/. Th
 SKILL.md specifies how to approach a task class, while optional resources may include executable
 scripts, code templates, reference documentation, or examples that the agent can invoke or consult.
 
-
 M.2                          Task Package
 
 Each task is a self-contained module with four required components:
 • Instruction. A human-readable task description specifying the objective, input format, constraints,
   and expected output. Instructions are written to be solvable by a knowledgeable human without
   access to the paired Skills, though Skills may substantially reduce time-to-solution.
-
 
                                                                                                                                   36
 • Environment. A Docker container with task-specific data files and a skills/ subdirectory
@@ -2835,7 +2642,6 @@ After automated checks pass, maintainers manually review each task using five cr
 2. Task realism: Scenarios should reflect realistic professional workflows without artificial difficulty.
 3. Oracle quality: Reference solutions should match how domain experts would solve the task.
 
-
                                                   37
 4. Skill quality: Skills must be error-free, internally consistent, and useful for similar tasks beyond
    this benchmark.
@@ -2860,7 +2666,6 @@ measure reusable procedural augmentation.
 
 M.8    Benchmark Composition
 
-
 Table 18: Task difficulty stratification based on estimated human completion time in the accepted
 task pool.
                                 Difficulty     Tasks      Human Time
@@ -2868,7 +2673,6 @@ task pool.
                                 Core          6 (6.9%)      <60 min
                                 Extended     53 (60.9%)     1–4 hours
                                 Extreme      28 (32.2%)     >4 hours
-
 
 The current S KILLS B ENCH task inventory comprises 87 tasks across 8 domains. Task difficulty is
 measured by estimated completion time for median specialists in the task domain, without assistance
@@ -2886,9 +2690,6 @@ cut from the goodtask-v2 framework: Reasoning, Agentic Coding, Multimodal, Tool 
 Search & Research), and its difficulty marker. The mapping is generated automatically from
 scripts/taxonomy.csv by scripts/distribution.py so it stays in sync with the figures refer-
 enced in §3.
-
-
-
 
                                                   38
 Table 19: Per-domain task listing for the released 87-task S KILLS B ENCH. Difficulty marker: C=Core
@@ -2943,8 +2744,6 @@ enced in §3.
   flood-risk-analysis                                            Reasoning                           X
   glm-lake-mendota                                               Reasoning                            E
                                                                                   (continued on next page)
-
-
 
                                                     39
 (continued from previous page)
@@ -3001,7 +2800,6 @@ paratransit-routing                                          Reasoning          
 pddl-airport-planning                                        Reasoning                          X
                                                                             (continued on next page)
 
-
                                                 40
 (continued from previous page)
 Task                                                         Capability                     Diff.
@@ -3027,9 +2825,6 @@ multilingual-video-dubbing                                   Multimodal         
 threejs-structure-parser                                     Multimodal                      X
 threejs-to-obj                                               Multimodal                      X
 video-silence-remover                                        Multimodal                      E
-
-
-
 
                                                 41
 N     Experimental Protocol Details
@@ -3091,6 +2886,4 @@ Normalized gain measures proportional progress toward perfect performance, but i
 small absolute gains near the ceiling. We therefore interpret g jointly with absolute pass-rate deltas.
 The confidence intervals shown in Figure 1 use the binomial calculation described in Appendix G.
 
-
                                                    42
-

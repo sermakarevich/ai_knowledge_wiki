@@ -8,17 +8,11 @@ Topic: rag_and_retrieval
 
                                                                                                                                                    HiChunk
 
-
-
-
                                         HiChunk: Evaluating and Enhancing Retrieval-Augmented
                                                Generation with Hierarchical Chunking
                                                                    Wensheng Lu * 1   Keyu Chen * 1    Ruizhi Qiao 1    Xing Sun 1
 
                                                                                          1 Tencent Youtu Lab
-
-
-
 
 arXiv:2509.11552v3 [cs.CL] 9 Oct 2025
                                             Retrieval-Augmented Generation (RAG) enhances the response capabilities of language models by
@@ -38,9 +32,6 @@ arXiv:2509.11552v3 [cs.CL] 9 Oct 2025
                                                Correspondence: Ruizhi.Qiao@tencent.com
                                                Code: https://github.com/TencentYoutuResearch/HiChunk.git
                                                Data: https://huggingface.co/datasets/Youtu-RAG/HiCBench
-
-
-
 
                                         1    Introduction
 
@@ -62,12 +53,8 @@ arXiv:2509.11552v3 [cs.CL] 9 Oct 2025
                                         only a few sentences in the document are relevant to the query. As illustrated in Figure 1, this sparsity of
                                             ∗ Equal Contribution
 
-
-
-
                                                                                                  1
                                                                                                                                             HiChunk
-
 
 evidence makes these datasets inadequate for evaluating the performance of chunking methods. In reality,
 user tasks might be evidence-dense, such as enumeration or summarization tasks, requiring chunking
@@ -94,7 +81,6 @@ the query, thereby maximizing retrieval quality.
 
 In this work, our main contributions are as follows:
 
-
    • We introduce HiCBench, a benchmark designed to assess the performance of chunker and the impact
      of chunking methods on retrievers and response models within RAG systems. HiCBench includes
      information on chunking points at different hierarchical levels of documents, as well as sources of
@@ -105,7 +91,6 @@ In this work, our main contributions are as follows:
    • We conduct comprehensive performance evaluations on several open-source datasets and HiCBench,
      analyzing the impact of different chunking methods across three dimensions: performance of chunker,
      retriever, and responser.
-
 
   Table 1. Statistics of document QA benchmark.    1. Ed Wood (film)                                            Q: When was Scott
                                                      Ed Wood is a 1994 American biographical period             Derrickson Born?
@@ -132,16 +117,11 @@ In this work, our main contributions are as follows:
                                                    3. Woodson, Arkansas
    Worda      16.0       5.6          26.0           ...
 
-
    Worde      239.4      36.5         39.3
    Sente      10.5       1.7           1.7        Figure 1. Different chunk methods produce same answer.
 
-
-
-
                                                        2
                                                                                                    HiChunk
-
 
 2    Related Works
 
@@ -181,8 +161,6 @@ hindering systematic advancements in hierarchical document chunking. Our work ad
 by proposing a method that explicitly considers multi-level document chunking and constructs a novel
 benchmark from a chunking perspective.
 
-
-
 3    HiCBench Construction
 
 In order to construct the HiCBench dataset, we performed additional document hierarchical structuring
@@ -191,20 +169,15 @@ corpus[Zhang et al., 2024]. We filter documents with fewer than 4,000 words and 
 For retained documents, we manually annotated the hierarchical structure and used these annotations to
 assist in the generation of QA pairs and to assess the accuracy of document chunking.
 
-
-
 Task Criteria To ensure that the constructed QA pairs could effectively evaluate the quality of document
 chunking, we aimed for the evidence associated with each QA pair to be widely distributed across a complete
-
 
                                                      3
                                                                                                         HiChunk
 
-
 semantic chunk. Failure to fully recall such a semantic chunk would result in missing evidence, thereby
 degrading the quality of the generated responses. To achieve this objective, we established the following
 standards to regulate the generation of QA pairs:
-
 
    • Evidence Completeness and Density: Evidence completeness ensures that the evidence relevant to the
      question is comprehensive and necessary within the context. Evidence density requires that evidence
@@ -214,10 +187,7 @@ standards to regulate the generation of QA pairs:
      is essential that the generated responses remain consistent with the answers when provided with full
      context, and that the questions are answerable.
 
-
-
 Task Definition    Additionally, we define three different task types to evaluate the quality of chunking:
-
 
    • Evidence-Sparse QA (T0 ): The evidence related to the QA is confined to one or two sentences within
      the document.
@@ -228,12 +198,9 @@ Task Definition    Additionally, we define three different task types to evaluat
      multiple complete semantic chunks, covering a significant portion of the context. The size of chunk
      between 256 and 2048 words.
 
-
-
 QA Construction We use a prompt-based approach using DeepSeek-R1-0528 to generate candidate QA
 pairs, followed by a series of filtering processes to ensure the retained QA pairs meet the criteria of evidence
 completeness, density, and fact consistency. The specific process is as follows:
-
 
    1. Document Hierarchical Annotation and Summarization: To enable LLMs to gain an overall under-
       standing of the specific document D while constructing QA pairs, we first generated summaries for
@@ -255,23 +222,14 @@ completeness, density, and fact consistency. The specific process is as follows:
       deemed unanswerable. All prompts used for QA construction are provided in subsection A.3.
   1 https://github.com/GraphRAG-Bench/GraphRAG-Benchmark
 
-
-
-
                                                         4
                                                                                                                                                             HiChunk
 
-
-
                                                                                  𝑳𝑺𝑷𝟏:𝒌   (b) Auto-Merge retrieve
-
-
-
 
  (a) Iterative inference
                                                                                                                                                           Query
                                                                                                                        Doc
-
 
                                                                     ce
                                                                a ren
@@ -284,7 +242,6 @@ completeness, density, and fact consistency. The specific process is as follows:
                            sentences                            Until 𝒂 = 𝑵                                                        Seg5.1   …   Seg5.3
                                                                                           𝑮𝑺𝑷𝒌
 
-
                                 [1]: ........                                             𝑪[𝟏:𝑴]                             …              …
                                 [2]: .......
                                 [3]: .......    𝑏 = 𝑎𝑟𝑔𝑚𝑎𝑥!" (𝑆 𝑎: 𝑏+ ≤ 𝐿)                                                                               Response
@@ -294,10 +251,7 @@ completeness, density, and fact consistency. The specific process is as follows:
                                                                                                                            Query
                                𝑆[1: 𝑁]
 
-
-
      Figure 2. Framework. (a) Iterative inference for HiChunk on long documents. (b) Auto-Merge retrieval algorithm.
-
 
 4                          Methodology
 
@@ -321,8 +275,6 @@ can affect retrieval quality. To mitigate this, we apply a fixed-size chunking a
 HiChunk to produce C [1 : M ], and propose the Auto-Merge retrieval algorithm to balance issues of varying
 semantic granularity and the semantic integrity of retrieved chunks.
 
-
-
 Iterative Inference For documents that exceed the predefined inference input length L, an iterative
 inference approach is required. The process begins by initializing the start sentence id of the current iteration
 as a = 0 and determining the end sentence id b to ensure the constructed input length is less than the
@@ -335,12 +287,8 @@ only one level 1 chunk in the local inference result. To mitigate this problem, 
 from known document structures to guide the model making correct hierarchical judgments. The complete
 iterative inference procedure is illustrated in algorithm 1.
 
-
-
-
                                                                                                             5
                                                                                                                   HiChunk
-
 
 Auto-Merge Retrieval Algorithm To balance the semantic richness and completeness of recalled contexts,
 we propose Auto-Merge retrieval algorithm. This algorithm uses a series of conditions to control the extent to
@@ -355,7 +303,6 @@ denote the parent of C[sorted
                         i]
                               by p. Finally, we merge upward when the following conditions are met:
 
-
       • Cond1 : The intersection between the children of p and noderet contains at least two elements, denoted
         as ∑n∈noderet 1(n ∈ p.children) ≥ 2.
       • Cond2 : The text length of the nodes in noderet belonging to p’s children is greater than or equal to θ ∗ ,
@@ -366,9 +313,7 @@ denote the parent of C[sorted
       • Cond3 : The remaining token budget is greater than the length of the chunk corresponding to p, denoted
         as T − tk cur ≥ len( p).
 
-
 The entire retrieval algorithm process is illustrated in algorithm 2.
-
 
  Algorithm 1: iterative inference                           Algorithm 2: retrieval algorithm
   input : Document D, Inference lengths L                    input : Token budget T, Chunks C[1:M] , Query q
@@ -399,17 +344,10 @@ The entire retrieval algorithm process is illustrated in algorithm 2.
 15        b ← argmaxb̂ (S[ a : b̂] ≤ L);                   14           break
 16    return GCP1:k                                        15   return ctx [: T ]
 
-
-
-
 5      Experiments
-
-
-
 
                                                             6
                                                                                                     HiChunk
-
 
 5.1   Datasets and Metrics
 
@@ -450,14 +388,10 @@ in experiment are shown in Table 2.
                      Worde       239.4       39.3           39.1             (561.5, 560.5)
                      Sente        10.5        1.7            1.7              (20.5, 20.4)
 
-
-
-
 5.2   Comparison Methods
 
 We primarily compared tow types of chunking methods: rule-based chunking methods and semantic-based
 chunking methods. All the comparison methods are as follows:
-
 
    • FC200: Fixed chunking is a rule-based method, which first divide the document into sentences and
      then merge sentences based on a fixed chunking size. Here, the fixed chunking size is 200.
@@ -465,12 +399,8 @@ chunking methods. All the comparison methods are as follows:
      adjacent paragraphs for chunking. We use bge-large-en-v1.5[Xiao et al., 2024] as the embedding model.
   1 https://github.com/THUDM/LongBench/tree/main
 
-
-
-
                                                         7
                                                                                                                 HiChunk
-
 
    • LC: LumberChunker[Duarte et al., 2024] employs LLMs to predict the positions for chunking. In our
      experiments, we use Deepseek-r1-0528[DeepSeek-AI, 2025] as the prediction model. The sampling
@@ -481,8 +411,6 @@ chunking methods. All the comparison methods are as follows:
 
    • HC200+AM: "+AM" represents the result of introducing Auto-Merge retrieval algorithm on the basis
      of HC200.
-
-
 
 5.3   Experimental Settings
 
@@ -497,8 +425,6 @@ to 4096 tokens. We also compare the performance of different chunking methods un
 context length settings in subsection 5.6. In the RAG evaluation process, we consistently use Bge-m3[Chen
 et al., 2024] as the embedding model for context retrieval. As for the response model, we use three different
 series of LLMs with varying scales: Llama3.1-8b[Dubey et al., 2024], Qwen3-8b, and Qwen3-32b[Team, 2025].
-
-
 
 5.4   Chunking Accuracy
 
@@ -524,12 +450,8 @@ Table 3. Chunking accuracy. HC means the result of HiChunk without fixed size ch
             LC         0.5481      -     0.6657     0.1795          -     0.5631   0.2849        -     0.4858
             HC         0.6742   0.5169   0.9441     0.9505       0.8895   0.9882   0.4841     0.3140   0.5450
 
-
-
-
                                                              8
                                                                                                                      HiChunk
-
 
 5.5    RAG-pipeline Evaluation
 
@@ -576,8 +498,6 @@ in underlined
  HC200         46.71      86.49   46.99   65.20   44.83    68.57   47.71     77.68   63.93   36.55   78.10   62.51     38.26
   +AM          46.92      87.85   47.25   65.53   44.94    68.31   47.89     81.03   68.12   37.29   80.65   66.36     37.37
 
-
-
 5.6    Influence of Retrieval Token Budget
 
 Since HiCBench is more effective in assessing the performance of chunking methods, we evaluated the
@@ -588,10 +508,8 @@ illustrated in Figure 3. The results demonstrate that a larger retrieval token b
 response quality, so it is necessary to compare different chunking methods under the same retrieval token
 budget. HC200+AM consistently achieves superior response quality across various retrieve token budget
 
-
                                                                9
                                                                                                                                                                                                       HiChunk
-
 
 settings. These experimental results underscore the effectiveness of HC200+AM method. We further present
 the correspond curves of the evidence recall metrics in subsection A.2.
@@ -618,8 +536,6 @@ Rouge                                                                           
                                                                                            49
                 52                                                                                                                                      64
 
-
-
  Fact Cov(%)
                                                                                            48
                 50                                                                                                                                      62
@@ -634,10 +550,7 @@ Rouge                                                                           
                                                                                            43
                       2k                 2.5k          3k          3.5k         4k               2k            2.5k         3k   3.5k         4k             2k                 2.5k        3k     3.5k           4k
 
-
                                   Figure 3. Performance of HiCBench(T1 ) under different retrieval token budget from 2k to 4k.
-
-
 
 5.7                   Effect of Maximum Hierarchical Level
 
@@ -668,16 +581,10 @@ systems.
   70                                                                                 26                                                            40
                            Llama3.1-8b                      Qwen3-8b/32b                         Llama3.1-8b          Qwen3-8b    Qwen3-32b                       Llama3.1-8b           Qwen3-8b      Qwen3-32b
 
-
-
                                          Figure 4. Evidence recall metric across different maximum level on HiCBench(T1 and T2 ).
-
-
-
 
                                                                                                                       10
                                                                                                       HiChunk
-
 
 5.8   Time Cost for Chunking
 
@@ -701,9 +608,6 @@ suited for implementation in real scenarios RAG systems.
        GutenQA          146,507         16.5028     1,453.00    132.4900     393.52    60.1921    232.85
        HiCBench           8,519         1.0169        80.12      13.4414      41.48    5.7506     51.35
 
-
-
-
 6     Conclusion
 
 This paper begins by analyzing the shortcomings of current benchmarks used for evaluating RAG systems,
@@ -713,8 +617,6 @@ chunking, which effectively evaluates the impact of various chunking methods on 
 Additionally, we propose the HiChunk framework, which, when combined with the Auto-Merge retrieval
 algorithm, significantly enhances the quality of chunking, retrieval, and model responses compared to other
 baselines.
-
-
 
 References
  [1] Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal,
@@ -732,10 +634,8 @@ References
      Wenyang Gao, Xuming Hu, Zehan Qi, et al. Survey on factuality in large language models: Knowledge,
      retrieval and domain-specificity. arXiv preprint arXiv:2310.07521, 2023.
 
-
                                                          11
                                                                                                     HiChunk
-
 
  [6] Xianzhi Li, Samuel Chan, Xiaodan Zhu, Yulong Pei, Zhiqiang Ma, Xiaomo Liu, and Sameena Shah. Are
      chatgpt and gpt-4 general-purpose solvers for financial text analytics? a study on several typical tasks.
@@ -787,10 +687,8 @@ References
      Vienna, Austria, July 2025. Association for Computational Linguistics. ISBN 979-8-89176-251-0. doi:
      10.18653/v1/2025.acl-long.258. URL https://aclanthology.org/2025.acl-long.258/.
 
-
                                                      12
                                                                                                          HiChunk
-
 
 [17] Zhitong Wang, Cheng Gao, Chaojun Xiao, Yufei Huang, Shuzheng Si, Kangyang Luo, Yuzhuo Bai,
      Wenhao Li, Tangjian Duan, Chuancheng Lv, et al. Document segmentation matters for retrieval-
@@ -839,10 +737,8 @@ References
      long document summarization. In Proceedings of the 2021 Conference of the North American Chapter of
      the Association for Computational Linguistics: Human Language Technologies, pages 1419–1436, Online,
 
-
                                                         13
                                                                                                  HiChunk
-
 
     June 2021. Association for Computational Linguistics. doi: 10.18653/v1/2021.naacl-main.112. URL
     https://aclanthology.org/2021.naacl-main.112.
@@ -861,12 +757,8 @@ References
      Letman, Akhil Mathur, Alan Schelten, Amy Yang, Angela Fan, et al. The llama 3 herd of models. arXiv
      e-prints, pages arXiv–2407, 2024.
 
-
-
-
                                                     14
                                                                                                                                            HiChunk
-
 
 A                      Appendix
 
@@ -899,9 +791,6 @@ is in underlined. Qasper* is the subset of LongBench.
                        HC200              27.01         44.44    49.69     62.16     61.85      61.24      38.54          28.54          46.71
                         +AM               26.97         44.49    50.28     60.47     61.67      62.37      40.80          28.29          46.92
 
-
-
-
 A.2                    Evidence Recall under Different Token Budget
 
 In this section, we further present the curve of evidence recall metric at different retrieval context length
@@ -916,31 +805,20 @@ HC200+AM method always maintains the best performance.
                             HC200+AM                                                  75
                   75
 
-
-
-
 Evidence Recall
                   70                                                                  70
 
-
                   65                                                                  65
 
-
                   60                                                                  60
-
 
                   55                                                                  55
                        2k               2.5k          3k        3.5k       4k              2k       2.5k           3k             3.5k           4k
 
-
                                         Figure A1. Evidence recall metric across different token budget on HiCBench(T1 ).
-
-
-
 
                                                                                 15
                                                                                          HiChunk
-
 
 A.3   Prompts
 
@@ -970,7 +848,6 @@ You are tasked with analyzing the provided document sections and their hierarchi
 5. Do not add any commentary or explanation outside the JSON object .
 
 ** Document Fragment :**
-
 
                                   Listing A2: Prompt for QA cunstruction.
 You are provided with a document that includes a detailed structure of sections and
@@ -1009,19 +886,14 @@ Your response should be structured as follows :
 }}
 ‘‘‘
 
-
-
                                                     16
                                                                                                                                HiChunk
-
-
 
 < Document Structure and Description >
 { s e c t i o n _ d es c r i p t i o n }
 
 < Retrieved Section and Content >
 { se c ti on _ co nt e nt }
-
 
                                             Listing A3: Prompt for evidence retrieval.
 ** Task :**
@@ -1063,7 +935,6 @@ Analyze the relationship between context sentences and answer sentences .
 ** Answer Sentences :**
 { answer_sentence_list }
 
-
                                               Listing A4: Prompt for model training.
 You are an assistant good at reading and formatting documents , and you are also skilled at
     dis tingui shing the semantic and logical relationships of sentences between document
@@ -1081,8 +952,4 @@ You are an assistant good at reading and formatting documents , and you are also
 
 >>> Input text :
 
-
-
-
                                                                    17
-

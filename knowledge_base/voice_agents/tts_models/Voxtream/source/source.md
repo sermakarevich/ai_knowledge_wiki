@@ -24,15 +24,11 @@ For audio examples, see our [demo page](https://herimor.github.io/voxtream2).
 
 Try VoXtream2 in your browser on HuggingFace 🤗 [space](https://huggingface.co/spaces/herimor/voxtream2).
 
-
-
 ## Key features
 
 - **Dynamic speed control**: Distribution matching and Classifier-free guidance allow for a fine-grained speaking rate control, which can be adjusted as the model generates speech.
 - **Streaming performance**: Works **4x** times faster than real-time and achieves **74 ms** first packet latency in a full-stream on a consumer GPU.
 - **Translingual capability**: Prompt text masking enables support of acoustic prompts in any language.
-
-
 
 ## Updates
 
@@ -44,33 +40,24 @@ Try VoXtream2 in your browser on HuggingFace 🤗 [space](https://huggingface.co
 - `2026/01`: VoXtream is accepted for an oral presentation at ICASSP 2026.
 - `2025/09`: We released VoXtream. Now available at [voxtream](https://github.com/herimor/voxtream/tree/voxtream) branch.
 
-
-
 ### eSpeak NG phonemizer
 
 ```bash
 
-
 # For Debian-like distribution (e.g. Ubuntu, Mint, etc.)
 apt-get install espeak-ng
 
-
 # For RedHat-like distribution (e.g. CentOS, Fedora, etc.) 
 yum install espeak-ng
-
 
 # For MacOS
 brew install espeak-ng
 ```
 
-
-
 ### Pip package
 ```bash
 pip install "voxtream>=0.2.3"
 ```
-
-
 
 ## Usage
 
@@ -84,8 +71,6 @@ pip install "voxtream>=0.2.3"
 * Maximum generation length is limited to 1 minute.
 * The initial run may take a bit longer to download model weights and warmup model graph.
 * If you experience problems with CUDAGraphs please check this [issue](https://github.com/herimor/voxtream/issues/8).
-
-
 
 ### Command line
 
@@ -116,8 +101,6 @@ voxtream \
     --prompt-enhancement
 ```
 
-
-
 ### Python API
 
 ```python
@@ -134,7 +117,6 @@ from voxtream.utils.generator import (
 )
 from voxtream.generator import SpeechGenerator, SpeechGeneratorConfig
 
-
 set_seed()
 with open('configs/generator.json') as f:
     config = SpeechGeneratorConfig(**json.load(f))
@@ -144,8 +126,6 @@ with open('configs/speaking_rate.json') as f:
 
 speech_generator = SpeechGenerator(config, spk_rate_config)
 
-
-
 # Output streaming, no speaking rate control
 speech_stream = speech_generator.generate_stream(
     prompt_audio_path=Path('assets/audio/english_male.wav'),
@@ -154,8 +134,6 @@ speech_stream = speech_generator.generate_stream(
 
 audio_frames = [audio_frame for audio_frame, _ in speech_stream]
 sf.write('output_stream.wav', np.concatenate(audio_frames), config.mimi_sr)
-
-
 
 # Full streaming & fixed speaking rate control (2 syllables per second)
 speech_stream = speech_generator.generate_stream(
@@ -168,16 +146,12 @@ audio_frames = [audio_frame for audio_frame, _ in speech_stream]
 sf.write('full_stream_2sps.wav', np.concatenate(audio_frames), config.mimi_sr)
 ```
 
-
-
 ### Gradio demo
 
 To start a gradio web-demo run:
 ```bash
 voxtream-app
 ```
-
-
 
 ### Websocket
 
@@ -193,13 +167,9 @@ python voxtream/client.py
 
 It sends a path to the audio prompt and a text to the server and immediately plays audio from the output stream.
 
-
-
 ### Evaluation
 
 To reproduce evaluation metrics from the paper check [evaluation](voxtream/utils/test/README.md) section.
-
-
 
 ## Training
 
@@ -215,13 +185,9 @@ Example of running the training using 2 GPUs with batch size 32:
 GPU_IDS=0,1 docker-compose -f .devcontainer/docker-compose.yaml run voxtream python voxtream/train.py batch_size=12
 ```
 
-
-
 ### Custom dataset
 
 To prepare a custom training dataset check [dataset](voxtream/utils/dataset/README.md) section.
-
-
 
 ## Benchmark
 
@@ -232,13 +198,9 @@ To evaluate model's real time factor (RTF) and First packet latency (FPL) run `v
 | RTX3090 |                    | 74      | 0.256 |
 | RTX3090 | :heavy_check_mark: | 63      | 0.173 |
 
-
-
 ## TODO
 
 - [ ] Add finetuning instructions
-
-
 
 ## Disclaimer
 Any organization or individual is prohibited from using any technology mentioned in this paper to generate someone's speech without his/her consent, including but not limited to government leaders, political figures, and celebrities. If you do not comply with this item, you could be in violation of copyright laws.
@@ -375,4 +337,3 @@ disable_error_code = [
 - requirements.txt (~23 lines)
 - tests/ (dir, 1 files, ~71 lines)
 - voxtream/ (dir, 52 files, ~10079 lines)
-

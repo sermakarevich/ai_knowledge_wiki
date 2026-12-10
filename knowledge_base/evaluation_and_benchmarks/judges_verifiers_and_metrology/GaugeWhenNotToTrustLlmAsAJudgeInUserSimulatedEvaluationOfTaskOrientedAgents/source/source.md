@@ -13,17 +13,12 @@ Tool: pdftotext
                                                                                    Amazon
                                                                      {bodhwani, tdt, kaiwe}@amazon.com
 
-
-
                                                                Abstract                                                            SimArena/
                                                                                                                                    LostInSim
                                                                                                                                    ECom-
                                                                                                                                    Bench
                                                                                                                                    Judge-
                                              Comparing and selecting task-oriented LLM                                             eval
-
-
-
 
 arXiv:2609.12191v1 [cs.CL] 10 Sep 2026
                                                                                                                                    Chat-
@@ -144,7 +139,6 @@ and four evaluators score each transcript: three subjective satisfaction signals
 human-proxy, and a blind 3-person human panel) and one objective non-LLM reward. Aggregating over all 25
 agents, the gate’s agent ranking matches the reward’s (ρ=0.94), yet satisfaction is decorrelated from success.
 
-
 biases (position (Wang et al., 2024), self-preference     3   Method
 (Panickssery et al., 2024), inconsistency (Stureborg
 et al., 2024)) and benchmarks LLM judges and              Figure 1 shows the audit end to end: an agent and
@@ -190,7 +184,6 @@ tuning, GAUGE is fine-tuning-free.                        not track success.
 that nonetheless failed the task, on the τ 2 human panel and the independent SimulatorArena substrate. (b) Empirical
 P (success) by satisfaction rating (integer bins, n≥5; human ±1 SE shaded): success does not rise with satisfaction
 for any rater.
-
 
 Substrates and ground truth. Our primary                     (prompts in Appendix L). The gate is policy-aware:
 benchmark (substrate) is τ 2 -bench (Barres et al.,          an operations-supervisor rubric that reads the full
@@ -836,7 +829,6 @@ depart from ground truth: both frontier judges rank the GPT agents 1–3 on sati
 ranks (GPT-5.4 at 7–9), a same-style preference, whereas the verifiable reward ranks Anthropic’s Opus-4.6 first; the
 judges still track the overall ordering (full-ladder ρ≥0.84, §4.3).
 
-
 Figure 7 rules this out. It places, for all four judges,     Decision-disagreement rate (§4.2). Table 9
 the gate-vs-reward Spearman ρ on the full 25-agent           gives, per signal, the fraction of agent pairs on
 ladder beside the same ρ on the near-equal top-11            which the gate promotes the lower-reward agent,
@@ -855,7 +847,6 @@ by oracle resolution, not judge capability.                  rule this out. A ba
 Figure 6: Per-judge gate-vs-reward validity across all available judges and domains. τ 2 rows: four judges pooled
 (Sonnet-4.5, GPT-5.4, Opus-4.8, GPT-5.5) and the Opus-4.8/GPT-5.5 retail vs airline splits; each point is an agent,
 provider-colored, with Spearman ρ annotated.
-
 
 Signal                             Near-equal %   Wide %
 Opus-4.8 gate (primary frontier)       31.0         0.9
@@ -953,7 +944,6 @@ gle judge, because the judges are highly correlated         to the task instruct
 a control. The airline gate signal is ≈2.2–3.0× more compressed than retail (Sonnet and GPT-5.4 alike), whereas
 verifiable reward is comparably spread in both domains, so the weaker airline ranking ρ is driven by gate-score
 range restriction, not by the gate being less valid there.
-
 
     Stratum                   Coop. Patience Assert.
     S1 Cooperative            high   high     low
@@ -1129,4 +1119,3 @@ verifiably incorrect: the tutor’s own shown work
 (30 passes per player, 11 players) implies 330, not
 the stated 165; the policy-aware gate (Opus-4.8
 1/7) catches the error the human did not.
-

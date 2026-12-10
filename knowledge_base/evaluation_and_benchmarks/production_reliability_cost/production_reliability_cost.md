@@ -9,7 +9,6 @@ Part of [[../evaluation_and_benchmarks|evaluation_and_benchmarks]] — Does it h
 - [[AgentsLastExam/summary]] — 1,490 real-world professional tasks across 55 digital industries; frontier agents average 2.6% on the hardest tier; model capability matters 3× more than harness choice.
 - [[BenchmarkingAgenticSkillsInTheWild/summary]] — Skill benefits degrade under real retrieval; weaker models perform worse with irrelevant skills than none.
 
-<!-- no overview entry yet -->
-- [[AgentEvalsTCO/summary]]
-- [[HowAiAgentsSpendYourMoney/summary]]
-- [[TowardsAScienceOfAIAgentReliability/summary]]
+- [[AgentEvalsTCO/summary]] — Pitches small evaluator models as a flat-cost full-trace alternative to LLM judges, claiming up to 98% cost reduction versus sampling.
+- [[HowAiAgentsSpendYourMoney/summary]] — Measures token use across frontier models on SWE-bench Verified, finding ~1000x overhead from input re-ingestion, large variance, and accuracy peaking below max cost.
+- [[TowardsAScienceOfAIAgentReliability/summary]] — Proposes a 12-metric reliability framework across consistency, robustness, predictability, and safety, finding years of capability gains yielded only modest reliability improvements.

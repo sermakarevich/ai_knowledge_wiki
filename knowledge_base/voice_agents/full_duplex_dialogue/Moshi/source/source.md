@@ -26,7 +26,6 @@ It uses [Mimi][moshi], a state-of-the-art streaming neural audio codec.
 
 There are three separate versions of the Moshi inference stack in this repo.
 
-
 - **[PyTorch](#pytorch-implementation): for research and tinkering.** The code is in the [`moshi/`](moshi/) directory.
 - **[MLX](#mlx-implementation-for-local-inference-on-macos): for on-device inference on iPhone and Mac.** The code is in the [`moshi_mlx/`](moshi_mlx/) directory.
 - **[Rust](#rust-implementation): for production.** The code is in the [`rust/`](rust/) directory.
@@ -179,7 +178,6 @@ nor does it try to compensate for a growing lag by skipping frames.
 
 Alternatively you can run `python -m moshi_mlx.local_web` to use
 the web UI, the connection is via http and will be at [localhost:8998](http://localhost:8998).
-
 
 ## Rust implementation
 

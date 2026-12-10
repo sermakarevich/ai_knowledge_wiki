@@ -34,4 +34,3 @@ The tools are not the problem. The default habit is. As long as the specificatio
 If the specification is not kept current and treated as the actual source of truth, you are not practicing Spec-Driven Development. You are writing structured prompts and calling it a methodology.
 
 One direction explored: Contract-Driven AI Development (C-DAD), defined by Enrico Piovesan. Machine-readable contracts, not one-off feature specs, become the durable source of truth. A specification describes what a system does. A contract describes why it can be trusted: preconditions, postconditions, invariants, and exception flows that agents and pipelines can actually enforce.
-

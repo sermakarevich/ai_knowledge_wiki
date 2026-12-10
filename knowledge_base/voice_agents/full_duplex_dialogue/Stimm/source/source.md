@@ -150,7 +150,6 @@ if __name__ == "__main__":
 ```python
 from stimm import Supervisor, TranscriptMessage
 
-
 class MySupervisor(Supervisor):
     async def on_transcript(self, msg: TranscriptMessage):
         if not msg.partial:
@@ -371,4 +370,3 @@ testpaths = ["tests"]
 - tests/ (dir, 7 files, ~749 lines)
 - uv.lock (~4401 lines)
 - website/ (dir, 20 files, ~20829 lines)
-

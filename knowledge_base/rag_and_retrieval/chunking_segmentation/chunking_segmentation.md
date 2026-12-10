@@ -15,5 +15,4 @@ Part of [[../rag_and_retrieval|rag_and_retrieval]] — Splitting documents right
 - [[UnsupervisedTextSegmentationViaKernelChangePointDetectionOnSentenceEmbeddings/summary]] — Training-free text segmentation via kernel change-point detection; matches supervised methods.
 - [[clio-guide]] — Implementation guide files (preprocessing, embedding, clustering) for a CLIO-style segmentation pipeline.
 
-<!-- no overview entry yet -->
-- [[QChunker/summary]]
+- [[QChunker/summary]] — Distills multi-agent debate into small chunkers producing self-contained chunks, outperforming far larger baselines with strong evaluator correlation.

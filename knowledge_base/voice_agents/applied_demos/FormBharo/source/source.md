@@ -10,8 +10,6 @@ Tool: pdftotext
                                                                            Artpark, Indian Institute of Science, Bengaluru, Karnataka, India
                                                                                       {aman.dalmia, jigar, sanskriti}@artpark.in
 
-
-
                                                                      Abstract                                  and Khera 2017). Documentation already consumes much of
                                                                                                                their day (Khandre, Jakasania, and Raut 2023) and dozens of
                                           In India, almost every social benefit starts with a form, yet        overlapping reporting systems add to this burden, requiring
@@ -21,9 +19,6 @@ Tool: pdftotext
                                                                                                                ters (Nongrum et al. 2025). This caps enrollment at worker
                                           beneficiaries one at a time, a poor use of their stretched capac-    capacity rather than need. Additionally, these records are the
                                                                                                                administrator’s source of truth for allocating resources, so
-
-
-
 
 arXiv:2608.06027v1 [cs.CL] 6 Aug 2026
                                           ity. We built FormBharo (“fill the form” in Hindi), a voice
@@ -72,7 +67,6 @@ arXiv:2608.06027v1 [cs.CL] 6 Aug 2026
 Figure 1: FormBharo’s architecture. EXTRACT extracts the form values from the transcribed text. The rule-based layer validates
 the extracted values, updates the form state, skips inactive branches, and selects the next question to ask. REPLY phrases the
 next question which is spoken back to the user through a TTS model. The “Anganwadi name” is the public clinic’s name.
-
 
 them, updates the form state and picks the next question to           models, we discard those that fail to satisfy our deployment
 ask. A second LLM, REPLY, phrases the question naturally,             constraints, keep the Pareto-optimal ones, and rank the rest by
@@ -270,7 +264,6 @@ benchmark is reported.                                                GPT-5.4-mi
 Table 4: Per-turn extraction accuracy using reference tran-          with real-speech transcripts as inputs. ∆ denotes the median
 scripts and the transcripts from the three STT models as             change relative to reference transcripts. Both degrade under
 inputs.                                                              transcription noise.
-
 
 duced by each STT model as inputs. The gap between them              5.3    Data Extraction
 quantifies the impact of transcription errors on form com-
@@ -627,21 +620,12 @@ being scored:                                                        Acknowledge
    sawal poochhenge. Kripya unke jawab bolkar dein.                  of the same spoken Hindi name, for example ‘ksh’
                                                  Start the Call
 
-
-
-
                                                                          plays: "Hello! This is an automated call from a free maternal
                                                                          and child health service. You contacted the clinic to join. We will
                                                   Intro Script           ask a few questions; please answer by voice. Your information
                                                                          stays safe with us."
 
-
-
-
                     e.g. "Sunita Devi"               Name                                                                  Retry 1             skip to next question
-
-
-
 
                     choose one:
                     Kamrup Metropolitan,
@@ -650,54 +634,29 @@ being scored:                                                        Acknowledge
                     Mayurbhanj,
                     Dakshina Kannada
 
-
-
-
                     e.g. "City Clinic"           Clinic name                                                               Retry 1             skip to next question
-
-
-
 
                                                     Are you
                                  Yes                                                                                       Retry 1               Retry 2
                                                    pregnant?
 
-
-
-
 e.g. "5" (months)        Gestational age                                                                                   Retry 1               Retry 2
-
-
-
 
                                                         No                        Child's name                             Retry 1
 
-
                                                                                      e.g. "Aarav"
-
-
-
 
                                                                                    Child's DOB                             Retry 1               Retry 2
 
-
                                                                                   e.g. "15-04-2025"
-
-
 
                                                                             plays: "Now only 3 questions are left."
                                                   Mid-Call Script
                                              ("only 3 questions left")
 
-
-
-
                                                   Phone linked
                                                                                                                            Retry 1               Retry 2               skip to next question
                                                     to clinic?
-
-
-
 
                                                                                   Number linked
                                                         No                                                                 Retry 1               Retry 2               skip to next question
@@ -706,16 +665,11 @@ e.g. "5" (months)        Gestational age                                        
                                                                                   e.g. "9876543210"
                         Yes
 
-
                                                   WhatsApp =
                                                                                                                            Retry 1               Retry 2               skip to next question
                                                 calling number?
 
-
-
-
                                                         No                     WhatsApp number                             Retry 1               Retry 2               skip to next question
-
 
                                                                                   e.g. "9876543210"
                         Yes
@@ -723,27 +677,15 @@ e.g. "5" (months)        Gestational age                                        
                                                                          plays: "This is the last question."
                                              Last-Question Script
 
-
-
-
                                                  Last 4 digits of
                         e.g. "4321"                                                                                        Retry 1               Retry 2               skip to next question
                                                   Aadhaar card
 
-
-
-
                                                                                                                                                                                                                        plays: "Sorry, we could not record your information
                                                                                                                                                                                                Incomplete-end Script   now, so the call is ending. Thank you."
 
-
-
-
     plays: "Thank you for sharing. We will       Ending Script                                                                                                                                    End the Call
     connect you to the service soon."
-
-
-
 
 Figure 3: Call flow of the enrollment form used to build FormVoiceAgentBench. The agent speaks first and asks one question
 at a time, in the order shown. The answers to the branching questions decide which of the conditional fields are asked next. If
@@ -919,7 +861,6 @@ Table 11: End-to-end form-completion accuracy using reference transcripts and th
 
            Table 12: REPLY response accuracy using reference transcripts and transcripts from Scribe v2 as inputs.
 
-
                  D     Model Selection                              after 0.2 s of silence, and ignores any audio that scores below
 D.1    EXTRACT Selection                                            0.7 confidence or 0.6 loudness. The agent waits a further 0.4
                                                                     s after that before marking the turn as completed, so a caller
@@ -959,9 +900,6 @@ sample rate. It marks the start of speech after 0.1 s, the end      run using Ca
 Table 13: Optimal EXTRACT model under weighted-sum scalarization for 0.50 ≤ wa ≤ 0.90, with wℓ = 0.1 and wc =
 1 − wa − wℓ , and its composite score U .
 
-
-
-
 Response accuracy (%)
                                 GPT-5.4-mini
                         96.8%
@@ -986,7 +924,6 @@ codes p95 latency per turn (bigger is slower). Both models
 are Pareto-optimal across the three objectives. The model
 selected for deployment is highlighted.
 
-
 Environment. Experiments were run from a MacBook
 Pro (Apple M4 Pro, 24 GB) on macOS 15.7 with
 Python 3.11, using pipecat-ai 1.2.1, openai 2.15.0,
@@ -999,4 +936,3 @@ so identical settings can still produce different outputs. Each
 configuration was evaluated once over the full test suite, so
 the confidence intervals in Section C reflect variation across
 test items rather than across repeated runs.
-

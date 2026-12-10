@@ -218,8 +218,6 @@ wav = np.concatenate(chunks)
 sf.write("streaming.wav", wav, model.tts_model.sample_rate)
 ```
 
-
-
 ### CLI Usage
 
 ```bash
@@ -435,4 +433,3 @@ extend-exclude = '''
 - src/ (dir, 38 files, ~7497 lines)
 - tests/ (dir, 6 files, ~1330 lines)
 - uv.lock (~5263 lines)
-

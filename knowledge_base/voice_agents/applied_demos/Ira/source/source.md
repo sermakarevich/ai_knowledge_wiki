@@ -372,4 +372,3 @@ raw-window-handle = "0.6"
 - scripts/ (dir, 3 files, ~340 lines)
 - src/ (dir, 30 files, ~17066 lines)
 - tests/ (dir, 1 files, ~240 lines)
-

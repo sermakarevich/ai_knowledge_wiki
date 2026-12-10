@@ -35,7 +35,6 @@ graph LR
 python mcp_server.py
 ```
 
-
 ## Top-level layout
 
 - .gitignore (~7 lines)
@@ -45,4 +44,3 @@ python mcp_server.py
 - README.md (~23 lines)
 - requirements.txt (~1 lines)
 - skill.json (~38 lines)
-

@@ -121,7 +121,6 @@ Requests usage (README.md:205-228):
 ```python
 import requests
 
-
 response = requests.get("http://localhost:8880/v1/audio/voices")
 voices = [v["id"] for v in response.json()["voices"]]
 

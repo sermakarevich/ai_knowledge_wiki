@@ -12,6 +12,5 @@ Part of [[../voice_agents|voice_agents]] — Hearing machines: streaming transcr
 - [[RealtimeSTT/summary]] — Technical Analysis: KoljaB/RealtimeSTT
 - [[WhisperLiveKit/summary]] — Technical Analysis: QuentinFuxa/WhisperLiveKit
 
-<!-- no overview entry yet -->
-- [[AvSteEmnlp2026/summary]]
-- [[SherpaOnnx/summary]]
+- [[AvSteEmnlp2026/summary]] — Recovers clean semantic tokens from noisy audio plus lip video via entropy-gated fusion, lifting token accuracy dramatically at negative SNR.
+- [[SherpaOnnx/summary]] — Ships a portable C++ speech runtime via ONNX with per-target cross-compile scripts covering ASR, TTS, and diarization across mobile, desktop, embedded, and WASM.

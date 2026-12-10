@@ -8,16 +8,12 @@ Topic: graph_rag
                                           TopoGraphRAG-Bench: Evaluating Multimodal
                                         GraphRAG on Layout-Grounded Evidence Reasoning
 
-
                                                                 Ruochi Li1 , Jianzhe Lin5,† , Haoxuan Zhang2 , Haihua Chen3
                                                                   Junhua Ding4 , Edward Gehringer1,* , Yang Zhang3,†,*
                                                          1
                                                        Department of Computer Science, North Carolina State University, USA
                                                        2
                                                          Department of Information Science, University of North Texas, USA
-
-
-
 
 arXiv:2610.09360v1 [cs.AI] 7 Oct 2026
                                             3
@@ -28,9 +24,6 @@ arXiv:2610.09360v1 [cs.AI] 7 Oct 2026
                                                                                Independent Researcher
                                              1 {rli14,   efg}@ncsu.edu 2 {haoxuanzhang}@my.unt.edu 3 {yang.zhang, haihua.chen}@unt.edu
                                                                      4 {junhua.ding}@uwyo.edu 5 {jianzhelin}@meta.com
-
-
-
 
                                                                                             Abstract
                                                    Real-world documents distribute evidence across text, tables, figures, and cap-
@@ -58,16 +51,12 @@ arXiv:2610.09360v1 [cs.AI] 7 Oct 2026
                                                    ment, and the reasoning roles of evidence units. Code and data are available at
                                                    https://richardlrc.github.io/TopoGraphRAG-Bench/.
 
-
                                         1     Introduction
                                         Recent advances in multimodal large language models and retrieval-augmented generation have
                                         reshaped how intelligent systems interact with complex documents, where evidence is often distributed
                                         across prose, tables, figures, charts, captions, and layout structures. Prior work on document visual
                                             * Corresponding Authors.
                                             † Project Leader.
-
-
-
 
                                         40th Conference on Neural Information Processing Systems (NeurIPS 2026). Track on Evaluations and Datasets.
 question answering, multimodal QA, and long-document understanding has shown that answering
@@ -125,7 +114,6 @@ GraphRAG methods and benchmarks. GraphRAG extends retrieval augmented generation
 organizing information into graph structures over chunks, entities, relations, communities, or sum-
 maries, enabling retrieval beyond local similarity search. Representative systems include hierarchical
 or community-based retrieval methods such as RAPTOR and Microsoft GraphRAG, graph-indexed
-
 
                                                   2
 systems such as LightRAG, personalized PageRank-based methods such as HippoRAG, and KG-
@@ -185,7 +173,6 @@ questions, and complementary evidence sets support multi-source synthesis.
 For each evidence unit, we extract salient entities and concepts using an LLM. Textual units are
 processed from their original text, whereas visual units are represented by captions, topics, OCR
 
-
                                                    3
 Figure 1: Overview of the TopoGraphRAG benchmark construction and validation pipeline. Starting
 from layout-grounded document evidence units, the pipeline constructs single-hop, bridge-chain,
@@ -199,12 +186,8 @@ recurring entities serve as semantic anchors for evidence-grounded question comp
 page and modality distributions allow us to construct single-page, cross-page, and cross-modal
 instances.
 
-
-
-
 Figure 2: Domain distribution of the 201 documents used to construct T OPO G RAPH RAG-B ENCH.
 Slices show the percentage of documents in each domain, and the legend reports document counts.
-
 
 Single-hop retrieval construction. Single-hop questions are constructed from individual text,
 figure, or table units to evaluate local evidence grounding without compositional dependency. The
@@ -215,7 +198,6 @@ Bridge-chain construction. Bridge-chain questions are constructed by composing t
 pairs through a shared entity. The bridge QA asks for the shared entity indirectly, without mentioning
 its surface form, while the target QA explicitly mentions that entity and asks about an attribute, value,
 trend, or relation grounded in another evidence unit. An LLM then rewrites the target question by
-
 
                                                    4
       Statistic                           Number
@@ -243,7 +225,6 @@ trend, or relation grounded in another evidence unit. An LLM then rewrites the t
                                                           maximum. Bridge paths are ordered by hop sequence.
 
                       Table 1: Dataset statistics and fine-grained evidence topology.
-
 
 replacing the explicit entity mention with the indirect description from the bridge QA, producing a
 fluent multi-hop question with a controlled bridge dependency.
@@ -280,12 +261,10 @@ topology-specific checks for bridge-chain and synthesis questions. The reviewers
 agreement (Cohen’s κ = 0.84). Disagreements were resolved through discussion, and audited
 instances were revised or removed when their evidence or topology requirement was not valid. After
 
-
                                                       5
 automatic validation and manual quality assurance, the strict benchmark contains 2,024 questions
 across 201 documents, with approximately 15% single-hop retrieval, 50% bridge-chain reasoning,
 and 35% multi-source synthesis.
-
 
 4     Task Definition
 
@@ -340,7 +319,6 @@ Generation quality is evaluated using answer accuracy, faithfulness, response re
 coverage. Answer accuracy measures agreement between the generated answer and the gold answer.
 Faithfulness measures whether generated claims are supported by the retrieved contexts, and response
 
-
                                                    6
 System                            Retrieval                                      Generation
                      Context Precision Context Recall Answer Accuracy Faithfulness Response Relevancy Step Coverage
@@ -356,7 +334,6 @@ GAS context precision and context recall. Step coverage is computed over bridge-
 questions only. VisRAG is omitted from the text-based retrieval evaluation, and its faithfulness is
 not reported because its retrieved context is page-level visual input rather than textual or structured
 evidence strings. Approximate 95% confidence intervals are reported in Appendix C.
-
 
 relevancy measures whether the response addresses the question. Step coverage evaluates whether the
 response covers the reasoning steps specified by the question structure. For bridge-chain questions,
@@ -401,13 +378,11 @@ Retrieval and generation do not produce identical system rankings. RAG-Anything 
 context precision and context recall, whereas MegaRAG achieves stronger faithfulness, response
 relevancy, and step coverage. This gap suggests that layout-grounded multimodal reasoning depends
 
-
                                                          7
 Figure 3: Capability profile across reasoning topology and evidence modality. Dashed lines denote
 text-only GraphRAG systems, while solid lines denote visual or multimodal retrieval systems.
 Bridge-MM aggregates mixed-modality and visual-only bridge-chain questions, and Synthesis-MM
 aggregates figure-only, table-only, and cross-modal synthesis questions.
-
 
 not only on retrieving relevant evidence, but also on aligning and composing the retrieved evidence
 according to the intended topology.
@@ -446,7 +421,6 @@ contrast, paths requiring visual or tabular bridge grounding are much harder for
 systems. LightRAG drops to 12.0% on figure→table and 7.5% on table→figure, while HippoRAG
 and Microsoft GraphRAG remain below 10% on both paths.
 
-
                                                  8
                                                                            Answer Accuracy (%)
                                            Family        LightRAG HippoRAG Microsoft GraphRAG VisRAG RAG-Anything MegaRAG
@@ -466,14 +440,10 @@ and Microsoft GraphRAG remain below 10% on both paths.
                                            Mixed             65.1      44.5                57.2   49.8          72.6    79.9
                                            Visual-only       44.9      23.9                40.1   49.4          72.1    83.0
 
-
-
-
 Figure 4: Bridge-chain reasoning across ordered evidence paths and metric families. The radar plot
 shows path-level answer accuracy. The tables summarize answer accuracy, faithfulness, and step
 coverage by bridge evidence family. Faithfulness for VisRAG is omitted because its retrieved context
 is represented as page-level visual input rather than textual evidence strings.
-
 
 The summary tables show that this degradation is not limited to final-answer accuracy. On text→text
 paths, LightRAG obtains 84.6% step coverage, but drops to 44.9% on visual-only paths. HippoRAG
@@ -509,7 +479,6 @@ Table-only            30.1        22.8                              27.5        
 Cross-modal           27.4        18.4                              27.2         22.7                    43.2          42.7
               Table 3: Answer accuracy on synthesis questions by evidence composition.
 
-
                                                          9
 VisRAG does not close this gap despite direct access to page-level visual inputs. It obtains 30.3%
 accuracy on figure-only synthesis, 22.1% on table-only synthesis, and 22.7% on cross-modal synthesis,
@@ -538,9 +507,6 @@ evidence topology. These results suggest that a significant gap remains between 
 retrieval systems and the needs of topology-aware document reasoning. We hope this benchmark will
 support future work on GraphRAG systems that model not only textual entities and relations, but also
 layout structure, modality alignment, and the reasoning roles of evidence units.
-
-
-
 
                                                    10
 References
@@ -592,7 +558,6 @@ layout structure, modality alignment, and the reasoning roles of evidence units.
      har. Infographicvqa. In Proceedings of the IEEE/CVF Winter Conference on Applications of
      Computer Vision, pages 1697–1706, 2022.
 
-
                                                 11
 [16] Jiwon Park, Seohyun Pyeon, Jinwoo Kim, Rina Carines Cabal, Yihao Ding, and Soyeon Caren
      Han. Dochop-qa: Towards multi-hop reasoning over multimodal document collections. arXiv
@@ -643,7 +608,6 @@ layout structure, modality alignment, and the reasoning roles of evidence units.
      Sicong Liang, Xilin Liu, Yuchi Ma, et al. In-depth analysis of graph-based rag in a unified
      framework. arXiv preprint arXiv:2503.04338, 2025.
 
-
                                                 12
 [31] Fengbin Zhu, Wenqiang Lei, Fuli Feng, Chao Wang, Haozhou Zhang, and Tat-Seng Chua.
      Towards complex document understanding by discrete reasoning. In Proceedings of the 30th
@@ -653,7 +617,6 @@ layout structure, modality alignment, and the reasoning roles of evidence units.
      and Dong Yu. Docbench: A benchmark for evaluating llm-based document reading systems. In
      Proceedings of the 4th International Workshop on Knowledge-Augmented Methods for Natural
      Language Processing, pages 359–373, 2025.
-
 
 Appendix Overview
 The appendix includes the following sections:
@@ -698,7 +661,6 @@ For each question q, the benchmark provides a gold answer aq , a set of gold evi
 a reasoning topology τq ∈ {single, bridge, synthesis}. A system returns an ordered list of retrieved
 contexts Rq = (r1 , . . . , rK ) and a generated answer âq .
 
-
                                                   13
 System          Input unit                Indexing / graph construction                    Retrieval configuration Model / retriever
 LightRAG        Text layout chunks        Default LightRAG indexing pipeline for construct- Mixed retrieval mode; Qwen3-30B-A3B-
@@ -723,7 +685,6 @@ MegaRAG         Page-content JSON         Default MegaRAG multimodal knowledge-g
                                           image representations                                 reranking disabled Qwen3-VL-
                                                                                                                    Embedding-8B
 
-
 Table 4: Indexing, graph construction, and retrieval configurations for evaluated systems. We use each
 system’s default or native indexing and graph-construction pipeline without algorithmic modification,
 and standardize only the document input, model backend, and retrieval settings needed for fair
@@ -738,12 +699,10 @@ RAG-Anything    5844.99       18.74        21.70   668.80    2470006.99         
 VisRAG             2.94        0.15        22.87        –             –                 –       –              –         –             –
 MegaRAG         3241.78      335.84        33.57    15.20     230093.20           5026.03 804.59         1142.22     45.55             –
 
-
 Table 5: Efficiency and index statistics for evaluated RAG systems. Runtime, token usage, and
 graph/index sizes are normalized by the 201-document benchmark denominator. “–” denotes not
 applicable or not recorded in the available artifact. VisRAG is a visual page retrieval baseline and
 does not construct an entity-relation graph.
-
 
 Topology-enriched reference. Standard RAG evaluation usually compares retrieved contexts
 against the final answer alone. In our benchmark, the reference also includes the reasoning structure
@@ -766,7 +725,6 @@ retrieved context rk is relevant to the topology-enriched reference. Precision a
                                                                  1X
                                                             Pk =       vi .
                                                                  k i=1
-
 
                                                                    14
 The context precision score is
@@ -836,7 +794,6 @@ For each bridge-chain question, the judge receives four inputs: the question, th
 annotated per-hop reasoning trace, and the system response. Each hop in the trace specifies a
 sub-question, its gold result, and the source modality. The judge compares the response with the
 
-
                                                   15
 annotated trace and marks a hop as covered when the response clearly conveys the corresponding
 gold result, allowing for differences in wording. Judgments are based solely on these four inputs.
@@ -850,17 +807,14 @@ does not require the response to present an explicitly enumerated reasoning chai
                                                   |Sq |
                                                          s∈Sq
 
-
 Answer accuracy and step coverage jointly assess final-answer correctness and coverage of the re-
 quired reasoning content. A response may provide the correct final answer while omitting intermediate
 results, or cover some required steps without reaching the correct answer.
-
 
 Metric applicability. Text-based context precision, context recall, and faithfulness require retrieved
 contexts that can be represented as textual or structured evidence strings. VisRAG retrieves page-level
 visual inputs rather than fine-grained textual evidence units, so its retrieval RAGAS scores and
 text-based faithfulness are not directly comparable to the GraphRAG systems and are not reported.
-
 
 B.2   Reliability of Step Coverage Evaluation
 
@@ -870,12 +824,10 @@ the scoring protocol defined above at temperature 0. The analysis covers 1,722 m
 comprising 1,014 bridge-chain and 708 synthesis questions. The remaining 302 single-hop questions
 are excluded.
 
-
 Sensitivity to judge choice. Table 6 reports mean step coverage under each judge. Although
 absolute scores vary, MegaRAG and RAG-Anything consistently achieve the highest and second-
 highest scores, respectively. Their advantage over the text-only GraphRAG and page-level visual
 retrieval baselines therefore persists across evaluator families.
-
 
 Table 6: Mean step coverage under three model judges, evaluated on fixed system responses. Qwen3.5
 denotes Qwen3.5-35B-A3B.
@@ -888,8 +840,6 @@ denotes Qwen3.5-35B-A3B.
                         RAG-Anything            0.7010          0.7349   0.7442
                         MegaRAG                 0.7329          0.7723   0.7601
 
-
-
 Hop-level cross-judge agreement. We additionally examine agreement on individual binary
 decisions. Each evaluation unit consists of one annotated bridge-chain hop or synthesis evidence
 point within a fixed system response. For each judge pair, we report the proportion of matching
@@ -898,7 +848,6 @@ Table 7 shows overall agreement ranging from 0.8512 to 0.8958, with κ ranging f
 0.7923. Agreement remains high under both topologies: topology-specific agreement ranges from
 0.8479 to 0.9028, and κ ranges from 0.7002 to 0.8039. These results indicate consistency at the level
 of individual reasoning steps, complementing the system-level comparison above.
-
 
                                                   16
 Table 7: Pairwise hop-level agreement and Cohen’s κ, macro-averaged with equal weight across the
@@ -909,7 +858,6 @@ six systems. Results are reported overall and by reasoning topology.
             Qwen3.5 / GLM-5.1                0.8592          0.7208         0.8663         0.7328           0.8529          0.7105
             Qwen3.5 / GPT-5.1                0.8512          0.7054         0.8479         0.7002           0.8541          0.7103
             GLM-5.1 / GPT-5.1                0.8958          0.7923         0.9028         0.8039           0.8896          0.7814
-
 
 Human spot-check. We manually annotated a stratified sample of 100 evaluation units, consisting
 of 50 bridge-chain hops and 50 synthesis evidence points. The sample covered all six systems and
@@ -927,8 +875,6 @@ bridge-chain hops and 50 synthesis evidence points.
                                           Human / Qwen3.5                0.8300            0.6561
                                           Human / GLM-5.1                0.8800            0.7580
                                           Human / GPT-5.1                0.9100            0.8190
-
-
 
 C        Additional Experimental Results
 This appendix provides additional fine-grained experimental results that complement the main
@@ -953,7 +899,6 @@ MegaRAG            0.713 [0.693, 0.732] 0.663 [0.647, 0.679] 0.535 [0.521, 0.549
 Table 9: Approximate 95% confidence intervals for the overall metrics in Table 2. Step coverage is
 computed over bridge-chain and synthesis questions only.
 
-
 C.2      Retrieval Performance by Reasoning Topology
 
 Table 10 reports retrieval performance by reasoning topology. RAG-Anything obtains the strongest
@@ -961,7 +906,6 @@ retrieval scores on bridge-chain and synthesis questions, while MegaRAG is stron
 questions. The contrast with the generation results in Table 2 suggests that retrieval coverage alone
 does not determine final answer quality; systems must also compose the retrieved evidence according
 to the intended topology.
-
 
                                                                       17
 System                             Single-hop                   Bridge-chain                          Synthesis
@@ -975,15 +919,12 @@ MegaRAG                    0.911                0.906       0.740              0
 Table 10: Retrieval performance by reasoning topology. VisRAG is omitted because its retrieved
 context is page-level visual input rather than textual or structured evidence strings.
 
-
-
 C.3      Complete Bridge-Path Results
 
 Table 11 reports answer accuracy for all ordered bridge paths. The full breakdown shows that visual
 and tabular paths are not uniformly difficult: paths such as figure→text and table→text are easier
 than figure→table or table→figure, where both hops require non-textual grounding or cross-modal
 alignment.
-
 
 Bridge Path     Number LightRAG HippoRAG Microsoft GraphRAG VisRAG RAG-Anything MegaRAG
 text→text            337             57.6           49.5                40.1           39.0              63.3             55.8
@@ -998,11 +939,8 @@ table→table           64             18.0            9.4                12.5  
 
           Table 11: Answer accuracy (%) on bridge-chain questions by ordered evidence path.
 
-
-
 Table 12 provides the corresponding step-coverage breakdown. Compared with final-answer accuracy,
 step coverage more directly reflects whether the model recovers both bridge and target evidence roles.
-
 
 Bridge Path     Number LightRAG HippoRAG Microsoft GraphRAG VisRAG RAG-Anything MegaRAG
 text→text            337             84.6           65.4                75.2           59.8              87.8             85.2
@@ -1017,8 +955,6 @@ table→table           64             44.5           32.0                46.1  
 
            Table 12: Step coverage (%) on bridge-chain questions by ordered evidence path.
 
-
-
 C.4      Synthesis Pattern Breakdown
 
 Table 13 reports answer accuracy on synthesis questions by synthesis pattern. The results show that
@@ -1027,7 +963,6 @@ be preserved across sources. Comparison and contradiction-style questions are of
 because they require the model to maintain distinctions among multiple evidence points, whereas
 trend and causal questions can be easier when the relevant pattern is stated more explicitly in the
 evidence.
-
 
                                                            18
 Pattern          Number LightRAG HippoRAG Microsoft GraphRAG VisRAG RAG-Anything MegaRAG
@@ -1039,14 +974,11 @@ Causal                63          37.7        43.7             41.3     34.9    
 
                 Table 13: Answer accuracy (%) on synthesis questions by synthesis pattern.
 
-
-
 C.5      Cross-Corpus Generalization
 
 To assess whether our construction methodology and main empirical findings extend beyond MMDo-
 cIR, we construct an additional evaluation set from UniDoc-Bench [17]. This extension is evaluated
 separately from the 2,024-question main benchmark.
-
 
 Extension set construction. We apply the same construction pipeline, prompts, acceptance thresh-
 olds, and validation stages to 60 financial and legal documents from UniDoc-Bench, without corpus-
@@ -1062,9 +994,6 @@ Table 14: Topology distribution of the 473-question extension constructed from 6
 documents. Left: detailed counts. Right: inner sectors show topology proportions, and outer sectors
 show the corresponding breakdowns and counts. T: text; F: figure; pts: evidence points.
 
-
-
-
  Topology        Total   Breakdown         Count
                          Text                 35
  Single-hop         72
@@ -1077,16 +1006,12 @@ show the corresponding breakdowns and counts. T: text; F: figure; pts: evidence 
                        Other                   9
  Total             473
 
-
-
-
 Evaluation setup. We evaluate one representative from each retrieval paradigm: LightRAG for
 text-only GraphRAG, VisRAG for page-level visual retrieval, and RAG-Anything for multimodal
 GraphRAG. All three systems retain their original configurations and use the same evaluation protocol
 as the main benchmark, as detailed in Appendices A and B. The systems are evaluated on all 473
 questions. Step coverage is computed only for the 401 bridge-chain and synthesis questions, consistent
 with its applicability in the main experiments.
-
 
                                                      19
 Table 15: Performance on the UniDoc-Bench extension. Step coverage is computed over bridge-chain
@@ -1099,8 +1024,6 @@ System             Precision     Recall        Accuracy       Faithfulness     R
 LightRAG            0.7324        0.6518        0.5356          0.7871          0.6942         0.5716
 VisRAG                 –             –          0.3800             –            0.7133         0.5021
 RAG-Anything        0.8473        0.7259        0.5842          0.8847          0.8159         0.7632
-
-
 
 Results. Table 15 shows that RAG-Anything achieves the highest answer accuracy and step cover-
 age among the three systems. Its answer accuracy is 0.5842, compared with 0.5356 for LightRAG and
@@ -1145,6 +1068,4 @@ released for academic and noncommercial research use. Users of the benchmark are
 complying with the upstream MMDocIR license and any applicable terms for the original documents.
 When redistributing or using this benchmark, users should cite both MMDocIR and this work.
 
-
                                                   20
-

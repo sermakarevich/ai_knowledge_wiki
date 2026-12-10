@@ -27,7 +27,6 @@ AX is a high-throughput, declarative orchestrator to run billions of autonomous 
 
 ```yaml
 
-
 # task.yaml
 apiVersion: ax.io/v1alpha1
 kind: Workspace
@@ -57,8 +56,6 @@ ax watch task test
 ax ssh test -- ls -al /workspace
 ```
 
-
-
 ## Why?
 
 Agents are a new kind of workload. They are neither stateless microservices nor run-to-completion batch jobs. They accumulate state, need strict isolation, call out to model APIs and tool servers, and can burn money in a loop if nobody is watching. AX gives you four small primitives that handle all of that declaratively:
@@ -74,8 +71,6 @@ Agents are a new kind of workload. They are neither stateless microservices nor 
 
 Everything is expressed as `ax.io/v1alpha1` manifests and applied with a single command.
 
-
-
 ### 1. Install the CLI
 
 ```bash
@@ -83,8 +78,6 @@ go install github.com/google/ax/cmd/ax@latest
 ```
 
 This puts the `ax` binary in `$(go env GOPATH)/bin`. Make sure that directory is on your `PATH`.
-
-
 
 ### 2. Deploy the control plane
 
@@ -96,14 +89,11 @@ make deploy AX_IMAGE_REPO=<your-registry>
 
 This deploys Redis, then builds and deploys the control plane images with `ko`. Everything lands in the `ax-system` namespace.
 
-
-
 ### 3. Run your first task
 
 ```bash
 ax apply -f examples/task.yaml       # Task + Workspace + Gateway + Model in one file
 ax get tasks
-
 
 # task123   default    Running   task123         10.20.3.67   1m
 
@@ -114,8 +104,6 @@ ax resume task task123               # pick up where it left off
 ```
 
 Want to see the whole lifecycle end to end? Run [`./demo.sh`](demo.sh). It applies a custom workspace, waits for readiness, runs commands over `ax ssh`, and suspends the task.
-
-
 
 ## Documentation
 
@@ -130,23 +118,16 @@ Want to see the whole lifecycle end to end? Run [`./demo.sh`](demo.sh). It appli
 | [Development](docs/development.md) | Build, test, and ship changes to AX itself. |
 | [Roadmap](docs/roadmap.md) | See planned milestones across core specs, actor architecture, agentic environments, and governance. |
 
-
-
 ## CLI usage
 
 `ax` talks to the control plane over gRPC. It is deliberately `kubectl`-shaped: `apply`, `get`, `describe`, `watch`, `delete`, plus a few agent-specific verbs.
-
-
 
 ### Everyday commands
 
 ```bash
 
-
 # Apply anything (multi-document YAML, file or stdin)
 ax apply -f examples/task.yaml
-
-
 
 # Tasks
 ax get tasks                          # list
@@ -158,18 +139,13 @@ ax suspend task task123               # checkpoint actor state and pause
 ax resume task task123                # resume a suspended task
 ax delete task task123
 
-
-
 # Shell into the running sandbox
 ax ssh task123                        # interactive shell (task needs spec.debug: true)
 ax ssh task123 -- ls -la /workspace   # one-off command
 ax ssh task123 -- python3 main.py
 
-
-
 # Gateways, workspaces, models follow the same pattern
 ax get gateways
-
 
 # default-gateway   default    8494/gRPC,8080/HTTP   *
 ax describe gateway default-gateway
@@ -177,19 +153,15 @@ ax delete gateway default-gateway
 
 ax get workspaces
 
-
 # default-workspace   default    1           1
 ax describe workspace default-workspace
 ax delete workspace default-workspace
 
 ax get models
 
-
 # default-model   default    google     gemini-3.8-flash
 ax describe model default-model
 ax delete model default-model
-
-
 
 # Connection plumbing
 ax ctx                                # active kube context and how ax is reaching the control plane
@@ -197,8 +169,6 @@ ax tunnel list                        # background tunnels (state lives in ~/.ax
 ax tunnel stop
 ax version
 ```
-
-
 
 ### Works with `kubectx`
 
@@ -211,13 +181,9 @@ ax get tasks
 kubectx prod-cluster
 ax get tasks
 
-
-
 # Or target a context without switching
 ax --context=dev-cluster get tasks
 ```
-
-
 
 ### Global flags
 
@@ -281,4 +247,3 @@ require (
 - pkg/ (dir, 5 files, ~5582 lines)
 - README.md (~186 lines)
 - runner/ (dir, 2 files, ~550 lines)
-

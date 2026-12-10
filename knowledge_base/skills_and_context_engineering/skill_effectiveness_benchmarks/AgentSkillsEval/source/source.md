@@ -32,8 +32,6 @@ Write a `SKILL.md`, drop in some evals, and find out — empirically — whether
 
 ---
 
-
-
 ## Why this exists
 
 [Agent Skills](https://agentskills.io) — the open standard from Anthropic for giving agents domain knowledge — make it easy to ship a `SKILL.md` and assume your agent is now better at the task. The hard part is *proving* it.
@@ -41,8 +39,6 @@ Write a `SKILL.md`, drop in some evals, and find out — empirically — whether
 `agent-skills-eval` is the missing piece. It runs your skill against the same prompts twice — once `with_skill` loaded into context, once `without_skill` (baseline) — has a judge model grade both outputs, and gives you a side-by-side report. If the skill doesn't make a measurable difference, you'll see it. If it does, you have receipts.
 
 It's the test framework for the Agent Skills ecosystem, separated from any specific agent runtime so it works wherever your skills do.
-
-
 
 ## Quickstart
 
@@ -70,8 +66,6 @@ agent-skills-workspace/
 
 Open `iteration-1/report/index.html` and you have a real, evidence-backed answer to "is my skill working?"
 
-
-
 ## What you get
 
 |  |  |
@@ -85,8 +79,6 @@ Open `iteration-1/report/index.html` and you have a real, evidence-backed answer
 | **Static HTML reports** | A drop-in report site you can publish anywhere — no infrastructure. |
 | **Fully spec-compliant** | Implements the full [agentskills.io specification](https://agentskills.io/specification): `SKILL.md` validation, `evals/evals.json`, official `iteration-N` artifact layout, frontmatter rules. |
 
-
-
 ## Install
 
 ```bash
@@ -98,8 +90,6 @@ Or run directly without installing:
 ```bash
 npx agent-skills-eval --help
 ```
-
-
 
 ## How it works
 
@@ -136,14 +126,11 @@ The mental model is straightforward. For every eval defined in your skill:
 
 The judge sees the eval's `expected_output` and `assertions` and grades each side independently. The `--baseline` flag is what enables the comparison; without it you only get the `with_skill` run.
 
-
-
 ## YAML config
 
 For anything beyond a quick command, drop a config file at the root of your project:
 
 ```yaml
-
 
 # agent-skills-eval.yaml
 root: ./skills
@@ -180,8 +167,6 @@ OPENAI_API_KEY=... npx agent-skills-eval --config agent-skills-eval.yaml
 ```
 
 CLI flags always override config values.
-
-
 
 ### Options reference
 
@@ -223,8 +208,6 @@ To iterate on one case, pass `--eval-id` one or more times:
 ```bash
 OPENAI_API_KEY=... npx agent-skills-eval --config agent-skills-eval.yaml --eval-id basic
 ```
-
-
 
 ## SDK
 
@@ -277,8 +260,6 @@ import { loadConfigFile } from "agent-skills-eval";
 
 const config = loadConfigFile("./agent-skills-eval.yaml");
 ```
-
-
 
 ## Custom providers
 
@@ -451,4 +432,3 @@ export const provider: Provider = {
 - src/ (dir, 17 files, ~3899 lines)
 - test/ (dir, 5 files, ~1071 lines)
 - tsconfig.json (~19 lines)
-

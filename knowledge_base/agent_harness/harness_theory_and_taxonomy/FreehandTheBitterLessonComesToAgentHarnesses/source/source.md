@@ -6,9 +6,6 @@ Tool: pdftotext
 
                                                                                                                                                                                                        December 2026
 
-
-
-
                                                                                                              Freehand: The Bitter Lesson
                                                                                                               Comes to Agent Harnesses
                                                                                                     Zezi Zeng1,∗,† Yuke Zhao2,∗,† Muzhao Tian3,† Yifan Yang4,‡ Qi Dai4
@@ -17,9 +14,6 @@ Tool: pdftotext
                                                                                        Xi’an Jiaotong University 2 Zhejiang University 3 Fudan University 4 Microsoft Research
                                                                                5
                                                                                      State Key Laboratory of Human-Machine Hybrid Augmented Intelligence, Xi’an Jiaotong University
-
-
-
 
 arXiv:2612.02442v1 [cs.AI] 1 Dec 2026
                                                                                The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually
@@ -43,15 +37,9 @@ arXiv:2612.02442v1 [cs.AI] 1 Dec 2026
                                                                                ∗                                  †                                                        ‡
                                                                                     Equal contribution.               Work done during an internship at MSRA.                  Corresponding authors.
 
-
-
-
                                                                                                               GPT-6-astra                                                       Claude Opus 5.5
                                                                           66
                                                                                                                                                                       Freehand 63.6% · $3.00
-
-
-
 
                                         Score (%), mean of 5 benchmarks
                                                                                               Freehand 62.8% · $3.45
@@ -67,7 +55,6 @@ arXiv:2612.02442v1 [cs.AI] 1 Dec 2026
                                                                                                              57.9% · $7.83                                                                OpenCode
                                                                           54                                                                                                           54.8% · $3.86
 
-
                                                                                       $3            $5                   $10                     $20            $3                   $4             $5           $6
                                                                                             Per-task cost ($, log scale), mean of 5 benchmarks                  Per-task cost ($, log scale), mean of 5 benchmarks
 
@@ -79,9 +66,6 @@ arXiv:2612.02442v1 [cs.AI] 1 Dec 2026
   Mainstream harnesses Codex · Claude Code · Gemini CLI · DeepSeek Harness · OpenCode · Pi
 
                               A1        strategy                 model             A2    execution                                 A1   strategy            model           A2    execution
-
-
-
 
     detailed instructions                                                                                                      runtime description                          one tool: bash
                rules · workflows                                                  20+ preset tools          environment       ~200 words · no rules                       model-set timeouts       environment
@@ -102,9 +86,6 @@ Figure 2 Architecture comparison
 wrap 66
      the model in behavioral rules, runtime reminders, preset tool suites, and threshold auto-compaction,
 whereas Freehand exposes only a ∼200-word runtime description, a single bash interface, and runtime
-
-
-
 
      Score (%), mean of 5 benchmarks
                                                                            Freehand 63.6% · $3.00
@@ -240,8 +221,6 @@ OpenCode             ∼5.2K         Dedicated-tool priority, batch reads & chec
 Pi                   ∼1.2K         Explicit read/edit/write tool rules                           4           Auto-summarization near window limit
 Freehand             ∼0.35K        No preset rules                                           1 (bash)        Direct model-side context self-management
 
-
-
 A1: Task-solving behavioral guidance. To guide how models approach tasks, inspect codebases,
 and verify changes, harnesses embed explicit operational conventions in system prompts and
 mid-run injections. Gemini CLI’s ∼3.9K-word prompt prescribes a “Research → Strategy →
@@ -271,7 +250,6 @@ exec_command/write_stdin, goal tracking, and view_image) within a ∼15.1K-token
 Gemini CLI enables 16 built-in tools (∼9.5K tokens); Claude Code enables 22 built-in tools (∼8.5K
 initial prefix tokens); DeepSeek Harness registers 34 built-in tools (including 7 sub-agent and
 workflow orchestration tools; ∼6.5K tokens); OpenCode enables 10 built-in tools (∼5.2K tokens);
-
 
                                                                              4
 and even lightweight Pi separates file access into four tools (read, write, edit, bash; ∼1.2K
@@ -391,19 +369,14 @@ on Terminal-Bench 4, removing Pi’s remaining file-tool rules and threshold com
                                                              4                                             $3.23
                                                                                                                         10
 
-
                                                              0                                                           0
            First-    Open-    Pi    DeepSeek Freehand              First-   Open-        Pi     DeepSeek Freehand              First-   Open-    Pi    DeepSeek Freehand
            party     Code            Harness                       party    Code                 Harness                       party    Code            Harness
-
-
-
 
 Figure 3 Average performance across the ten GPT-6-astra and Claude Opus 5.5 settings. Mean score,
 per-task cost, and normalized net runtime of each harness across five benchmarks and two models (per-
 setting results in Table 2; runtime normalization and controlled validation in Appendix H; the score axis
 starts at 50).
-
 
 +6.0 pp (Astra) and +4.8 pp (Opus) at 20–35% lower cost (28% lower mean cost than Pi across
 all 10 settings: $3.23 vs. $4.49); it surpasses DeepSeek Harness across all 10 settings by +2.3 to
@@ -500,9 +473,6 @@ AutomationBench          GPT-6-astra        Codex                       44.8    
                                             DeepSeek Harness            50.8         0.24            1.3
                                             Freehand (Ours)             54.4         0.19            0.9
 
-
-
-
                                                       8
                    (a) Agents' Last Exam (GPT-6-astra, 3 rounds)                          (b) Terminal-Bench 4 (GPT-6-astra, 5 rounds)
 
@@ -511,8 +481,6 @@ AutomationBench          GPT-6-astra        Codex                       44.8    
               68                      Freehand (w/o Self-Management)                 58      57.1% · $3.12
                                       67.7% · $2.28 (+19%)
                                                                                                         Freehand (w/o Self-Management)
-
-
 
   Score (%)
                                                                                                         56.8% · $3.35 (+7%)
@@ -528,14 +496,11 @@ AutomationBench          GPT-6-astra        Codex                       44.8    
                          $2                    $3                 $4                         $3                $4                 $5                 $6
                                             Cost per task ($)                                                   Cost per task ($)
 
-
-
 Figure 4 Controlled factor ablations inside the Freehand loop on Agents’ Last Exam and Terminal-
 Bench 4 (GPT-6-astra). Across (a) Agents’ Last Exam (3 rounds) and (b) Terminal-Bench 4 (5 rounds,
 alongside mini-swe-agent and native Codex), removing context self-management raises per-task cost at
 unchanged accuracy, whereas restoring Codex’s prompt and specialized tools lowers accuracy while sharply
 inflating cost.
-
 
         Opus; 6.94M → 3.89M, −44% on Gemini 4 Carbon).
 3. Horizon-selective working-memory curation (A3). On short workflows (AutomationBench, ∼14
@@ -576,9 +541,6 @@ GPT-6-astra (Figure 4, Appendix E):
 
                                               Lower-tier models · crutch (harness helps)                                    Frontier models · cage (harness hurts)
 
-
-
-
       Terminal-Bench 4 score (%)
                                    80
                                                                                                                                                                        +7.0 pp
@@ -592,7 +554,6 @@ GPT-6-astra (Figure 4, Appendix E):
                                                   23.8
                                    20
 
-
                                     0
                                         DeepSeek V4.1            GPT-6                  Claude                        Gemini 4                  GPT-6-                 Claude
                                             Flash                 Sol                  Sonnet 5.5                     Carbon                     astra                Opus 5.5
@@ -600,13 +561,9 @@ GPT-6-astra (Figure 4, Appendix E):
 
                                                              stronger model capability (each paired with its first-party harness; Δ = Freehand − first-party)
 
-
-
-
 Figure 5 From crutch to cage on Terminal-Bench 4. Across three lower-tier models (left), each first-
 party harness outscores Freehand by 5.1–6.7 pp; across three frontier models (right), the order reverses
 completely (5-round means).
-
 
 From crutch to cage as model capability grows. Our central hypothesis predicts that the
 net effect of the same external presets flips from positive to negative as the underlying model
@@ -647,14 +604,8 @@ On matched-pass microarch-modeling (Figure 6b), GPT-6-astra trims bulky simulato
                                 100       Claude Opus 5.5                                                                                                 Freehand · 104 turns · $8.60
                                                                                                    92%
 
-
-
-
  Tasks with context edits (%)
                                                                                                                                                           context edit (6)
-
-
-
 
                                                                                                                     Active context (K tokens)
                                                                                                          ×30
@@ -678,8 +629,6 @@ On matched-pass microarch-modeling (Figure 6b), GPT-6-astra trims bulky simulato
                                                                                                                                                                           Model turn
                                          ~14 turns      ~21 turns       ~42 turns     multi-hour   GUI+img
 
-
-
 Figure 6 Cross-benchmark context self-management distribution and per-turn memory trajectories. (a)
 Share of Freehand tasks invoking transcript.json editing (bars), scaling monotonically with task
 horizon across text/CLI benchmarks without prompt rules on when to prune, and reaching 78–92% on GUI
@@ -687,7 +636,6 @@ OSWorld 2.1 where models also insert and prune screenshots directly via transcri
 edits per edited task). (b) Paired context trajectories on TB-Science microarch-modeling (GPT-6-astra),
 contrasting Codex’s monotonic context growth (241.6K) against Freehand’s six subtask-boundary resets
 (48.7K peak).
-
 
 and checkpoints surrogate-model progress to disk across six sawtooth resets, capping peak context
 5.0× lower (48.7K, resetting down to 6.9K) and finishing in 104 turns at $8.60 vs. Codex’s
@@ -721,7 +669,6 @@ forcing backgrounding and repetitive log polling. On ctr-optimization (Figure 7c
 
                                                                                                                11
 (a) Constrained action tools vs. model-authored automation                                                     OSWorld 2.1 · Task 065
-
 
                                                                     1          2           3             4         5       6        7        8        9
                                      Codex                                                                                                                             76 min
@@ -764,7 +711,6 @@ forcing backgrounding and repetitive log polling. On ctr-optimization (Figure 7c
 
 (c) Static harness limits vs. model-controlled pacing                                              Terminal-Bench 4 · ctr-optimization
 
-
                                                                            sleep 29 s
 
                                                                                                                                                    waits as long as the task needs
@@ -779,7 +725,6 @@ forcing backgrounding and repetitive log polling. On ctr-optimization (Figure 7c
 
 (d) Heavy first-party prompt: false refusal of a benign task                                                        ALE · zdock_hiv_dimer_interface_scoring_v1
 
-
                                                              Codex prompt
          score and rank                                                                                                         I can’t score or rank HIV protease                      false refusal
                                                          3,000+ words
@@ -791,8 +736,6 @@ forcing backgrounding and repetitive log polling. On ctr-optimization (Figure 7c
      benign task
                                                          prompt ~200 words                                                               in 5 model calls                               10 / 10 runs pass
 
-
-
 Figure 7 Trajectory case studies of three harness-preset bottlenecks. (a, b) Specialized tools: Codex
 spends a separate tool call on every action, screen capture, and image view, whereas Freehand batches
 them into model-written scripts that also prune stale screenshots; OpenCode’s read tool loads an entire
@@ -800,7 +743,6 @@ PDF that every later call re-sends, whereas Freehand greps the converted text. (
 hardcoded 30 s timeout forces mini-swe-agent into 334 polling steps, whereas Freehand sets its own
 timeouts. (d) Heavy prompts: swapping in Codex’s prompt alone triggers false refusals of a benign task.
 Panels (a–c) show single runs; coin stacks are to scale within each pair.
-
 
 sets workload-matched timeout_s values and waits up to 24 min in a single call, finishing the round
 in 42 calls for $2.28, whereas mini-swe-agent polls 334 times across 403 calls for $70.77 (5-round
@@ -865,7 +807,6 @@ Freehand across multiple domains and model capability tiers, directly demonstrat
 to-cage reversal: the prevailing paradigm of introducing external priors, preset abstractions, and
 constraints aids weaker models yet turns counterproductive on frontier ones, calling for harness
 
-
                                                   13
 design itself to shift from compensating for model limitations to unlocking model-native agency.
 
@@ -916,7 +857,6 @@ References
 
  [5] Richard S. Sutton. The bitter lesson. http://www.incompleteideas.net/IncIdeas/Bitte
      rLesson.html, 2019. Accessed: 2026-11-02.
-
 
                                                14
  [6] Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and
@@ -974,7 +914,6 @@ References
 [19] Daniel Shepard and Robin Salimans. AutomationBench. arXiv preprint arXiv:2604.18934,
      2026.
 
-
                                               15
 [20] Xingyao Wang, Boxuan Li, Yufan Song, Frank F. Xu, Xiangru Tang, Mingchen Zhuge, Jiayi
      Pan, Yueqi Song, Bowen Li, Jaskirat Singh, Hoang H. Tran, Fuqiang Li, Ren Ma, Mingzhang
@@ -1025,9 +964,6 @@ References
 [31] Yixuan Li, Yiyun Zhou, Yao Long Teng, Fuchao Yang, Yanchen Deng, Zhiyi Lyu, Xuyu
      Dong, Feng Chen, and Bo An. Finding the right fit: Model–harness interactions across agent
      tasks. arXiv preprint arXiv:2610.00917, 2026.
-
-
-
 
                                                16
 A       Nine-Harness Mechanism Audit
@@ -1091,13 +1027,11 @@ mini-swe-agent   SWE-agent/mini-swe-agent      Single bash tool in fresh subshel
                                                COMPLETE_TASK... stdout marker;       no history compaction in
                                                exits after 3 format errors.          DefaultAgent.
 
-
   Crucially, we separate verified implementation facts (e.g., compaction formulas, enabled tool
 schemas, loop detectors) from causal performance claims, which are tested experimentally in
 Sections 4–5. We also distinguish the three intervention axes studied in Freehand (A1 behavioral
 guidance, A2 action/observation interface, A3 context maintenance) from two additional harness
 mechanisms that operate even when prompts and schemas are held fixed: (A4) runtime execution
-
 
                                                          17
 control (format-error recovery, loop detection, stop hooks, turn/cost caps) and (A5) multi-agent
@@ -1148,10 +1082,8 @@ active web/desktop sessions append a short Markdown display note omitted in head
     size, tokens and cost so far, and elapsed time.    When the task is done, reply without
     calling a tool:   that reply ends the task, so say what was produced and where.
 
-
 Tool schema and execution semantics. Freehand exposes a single function schema:
  • bash(command:         string, timeout_s?:      integer): Executes command via bash -lc inside
-
 
                                                   18
     the task working directory and returns combined stdout/stderr together with the exit code.
@@ -1202,7 +1134,6 @@ and ALE appear in Table 6, totaling 191 evaluation rounds). On AutomationBench (
 rounds), in addition to the binary full-task pass rate reported in Table 2 (49.5% vs. 44.8% on
 GPT-6-astra; 54.4% vs. 47.9% on Claude Opus 5.5), Freehand likewise leads every baseline
 
-
                                                  19
 Table 4 Benchmarks, task counts, and pinned harness versions across evaluations.
 
@@ -1229,14 +1160,9 @@ AutomationBench     600      2     Codex 0.162.1; Claude Code          Full 600-
                                    1.5.2; DeepSeek Harness 0.2.2rc2;
                                    Freehand
 
-
-
 under the official continuous assertion-level partial_credit metric (82.4% vs. Codex 79.3%,
 OpenCode 78.9%, Pi 81.3%, DeepSeek Harness 78.2% on Astra; 86.4% vs. Claude Code 82.9%,
 OpenCode 84.5%, Pi 86.1%, DeepSeek Harness 84.5% on Opus).
-
-
-
 
                                                   20
 Table 5 Per-round official scores (%), costs ($), normalized net runtimes (min; Appendix H), and mean
@@ -1297,8 +1223,6 @@ input tokens (M) across evaluation rounds.
                Opus 5.5   DeepSeek Harness   50.8 ± 1.3 0.24 ± 0.00   1.3 ± 0.0          0.26     49.8, 51.7
                Opus 5.5   Freehand           54.4 ± 0.6 0.19 ± 0.00   0.9 ± 0.0          0.12     54.0, 54.8
 
-
-
 E    Controlled Ablations and Lower-Tier Scale Comparison
 Implementation of controlled ablation arms. To eliminate confounding differences in container
 runners or API clients, both controlled ablation arms on Terminal-Bench 4 and Agents’ Last
@@ -1334,8 +1258,6 @@ report normalized net agent time (Appendix H).
                    Freehand (+Codex Prompt+Tools) 63.7 ± 1.0 3.23 ± 0.16 13.8 ± 0.6           1.33      63.6, 62.7, 64.7
                    Codex                          63.6 ± 1.9 4.45 ± 0.13 13.4 ± 0.3           2.70      65.6, 62.0, 63.1
 
-
-
 Lower-tier models on Terminal-Bench 4. Table 7 gives the full metrics behind Figure 5. The
 first-party harness scores higher with all three lower-tier models. In cost, Freehand is 60%
 cheaper than Codex with GPT-6 Sol ($0.97 vs. $2.42) and on par with Claude Code with Claude
@@ -1357,9 +1279,6 @@ DeepSeek Harness 0.2.2rc2, so API cost is omitted and paired 5-round mean runtim
  DeepSeek V4.1 Flash DeepSeek Harness 28.9 ± 7.3            —          192.2        24.72            17.5, 36.5, 33.3, 27.0, 30.2
                      Freehand         23.8 ± 6.3            —          191.9        18.46            22.2, 15.9, 30.2, 30.2, 20.6
 
-
-
-
 F    Extended Trajectory Statistics and Case Study Summary
 Context-editing activation across domains. Table 8 details how GPT-6-astra and Claude
 Opus 5.5 use transcript.json editing across all five benchmarks. On short horizons (Automa-
@@ -1370,7 +1289,6 @@ sub-experiment or build verification so bulky stdout logs are replaced with conc
 GUI OSWorld 2.1 (∼60 turns), editing rises to 78–92% (28–30 edits per edited task) because
 models use the same transcript.json interface both to attach cropped screenshots for visual
 inspection and to prune stale images.
-
 
                                                           22
 Table 8 Context self-management statistics in Freehand across all five benchmarks (measured over one
@@ -1387,8 +1305,6 @@ TB-Science        Claude Opus 5.5         70        109.6       58.6%         7.
 TB-Science        GPT-6-astra              70       63.4        64.3%         5.03              7.82
 OSWorld 2.1 (GUI) Claude Opus 5.5           108        60.3      77.8%         22.97            29.54
 OSWorld 2.1 (GUI) GPT-6-astra               108        59.2      91.7%         25.49            27.81
-
-
 
 Summary of qualitative failure mechanisms. Across the three representative case studies in
 Section 5.4, paired trajectory audits point to a common pattern:
@@ -1479,7 +1395,6 @@ aggregates (equal weight per setting, matching the +5.1 pp and 49% mean per-task
 in Section 4.2) and micro-averaged aggregates (weighted by task count N , giving higher weight
 to larger suites). For cost, we report both the reduction in aggregate mean per-task cost
 
-
                                                    24
 (1−c̄Fagg /c̄B
              agg , matching Section 4.2) and the equal-weight mean of per-setting percentage reductions
@@ -1536,7 +1451,6 @@ Table 11 reports task-level paired tests for all 42 Freehand-versus-baseline com
 Freehand achieves a higher mean score in 42 of 42 comparisons (+1.0 to +15.7 pp) and a lower
 mean cost in 42 of 42 comparisons (R = 0.14 to 0.95).
 
-
                                                      25
 Table 9 Stratified cross-benchmark significance tests of aggregate frontier claims. Macro ∆ weights every
 setting equally (matching Section 4.2); Micro ∆ weights settings by task count N . Cost red. denotes
@@ -1567,8 +1481,6 @@ is excluded.
  Excluding Agents’ Last Exam          9         +5.36       [+3.15, +7.57]     <0.001        48.7%        [40.4%, 54.9%]        44.9%         <0.001
  Excluding OSWorld 2.1                9         +4.80       [+2.63, +6.95]     <0.001        40.0%        [29.5%, 47.6%]        40.6%         <0.001
  Excluding AutomationBench            9         +5.02       [+2.78, +7.29]     <0.001        49.4%        [41.6%, 55.1%]        49.3%         <0.001
-
-
 
 Score significance scales predictably with task-set size. Across the full 42-comparison family,
 25/42 comparisons reach unadjusted p < 0.05, 18/42 have two-level bootstrap 95% CIs strictly
@@ -1676,9 +1588,6 @@ p < 0.001).
                                        Pi                  +1.1    [−1.3, +3.6] 0.364   1.00 60/495/45        0.93    [0.91, 0.94] <0.001 / <0.001   −0.1 (<0.001)
                                        DeepSeek Harness    +3.7    [+1.1, +6.2] 0.002 0.062 70/491/39         0.79    [0.78, 0.80] <0.001 / <0.001   −0.4 (<0.001)
 
-
-
-
 G.4      Controlled Ablations and the Crutch-to-Cage Interaction Test
 Tables 12 and 13 extend the same paired framework to the controlled factor ablations (Table 6)
 and the cross-scale crutch-to-cage comparisons (Table 7).
@@ -1732,9 +1641,6 @@ provides the TOST equivalence check (equivalence at a ±3 pp margin holds when t
  Freehand − Codex (GPT-6 Sol)                 TB4     −5.7    [−13.0, +1.3]     [−11.7, 0.0]   0.057    0.40    [0.29, 0.57] <0.001
  Freehand − Claude Code (Claude Sonnet 5.5)   TB4     −6.7    [−13.7, +0.3]    [−12.4, −1.0]   0.023    1.03    [0.80, 1.32] 0.804
 
-
-
-
 G.5    Summary of Statistical Conclusions
 Taken together, the task-level tests establish four clear conclusions while marking finite-sample
 boundaries honestly:
@@ -1753,8 +1659,6 @@ give paired t-test and Wilcoxon signed-rank cross-checks.
  Claude family (Sonnet 5.5 → Opus 5.5; Claude Code)    −6.7      +7.0        +13.7        [+4.1, +23.5] <0.001 0.001 <0.001 0.001
  GPT-6 family (GPT-6 Sol → GPT-6-astra; Codex)         −5.7      +2.5        +8.3         [−1.6, +18.1] 0.052 0.052 0.044 0.055
  Pooled across both families (63 tasks × 5 rounds)     −6.2      +4.8        +11.0        [+3.7, +18.6] <0.001     —       <0.001 0.002
-
-
 
       0.001; 11/11 sign test p < 0.001), beats every third-party harness including OpenCode, Pi,
       and DeepSeek Harness (p < 0.001 on both score and cost), beats the adversarially chosen
@@ -1847,7 +1751,6 @@ OpenCode (8.70 min, 1.62×). The resulting speed hierarchy closely mirrors our n
 main-table rankings, confirming under strictly matched execution conditions that Freehand is
 not only more accurate and far cheaper, but also genuinely faster.
 
-
                                                   30
 Table 14 Controlled 5-way lockstep validation summary across all five benchmarks. All five harnesses run
 concurrently on identical/homogeneous hardware, identical API endpoints, and the same time window over
@@ -1861,9 +1764,6 @@ effort) and all five harnesses (44 tasks: 20 AutomationBench, 9 ALE, 9 OSWorld 2
        Codex / Claude Code                    7.18                              1.22×                         59.3
        DeepSeek Harness                       6.89                              1.28×                         61.2
        OpenCode                               8.70                              1.62×                         68.6
-
-
-
 
 Table 15 Per-setting controlled 5-way lockstep runtimes (strict common-task subset). Entries report mean
 net agent execution time in minutes and relative ratio vs. Freehand in parentheses; bold denotes the
@@ -1885,8 +1785,4 @@ relative ratio, closely matching the normalized main-paper hierarchy.
  Macro Average (10 cells, Rel. Ratio)    44      1.00×                1.22×          1.17×          1.62×               1.28×
  Main-Paper Normalized Rel. Ratio (Ref.) —       1.00×                1.18×          1.16×          1.20×               1.43×
 
-
-
-
                                                               31
-

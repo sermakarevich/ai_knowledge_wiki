@@ -550,7 +550,6 @@ TRIAGE_QUESTIONS = {
     ),
 }
 
-
 def triage(ticket: str) -> None:
     with TypeSafeClient() as client:
         response = client.system_one(

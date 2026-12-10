@@ -34,7 +34,6 @@ Commit: 466e847d3dec6f46d7bf0b56f2efba133bb961d8
 
 <!-- START Apache Airflow, please keep comment here to allow auto update of PyPI readme.md -->
 
-
 # Apache Airflow
 
 | Category   | Badges                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
@@ -49,8 +48,6 @@ Commit: 466e847d3dec6f46d7bf0b56f2efba133bb961d8
 |---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Main    | [![Tests AMD main](https://github.com/apache/airflow/actions/workflows/ci-amd.yml/badge.svg)](https://github.com/apache/airflow/actions/workflows/ci-amd.yml) [![Tests ARM main](https://github.com/apache/airflow/actions/workflows/ci-arm.yml/badge.svg)](https://github.com/apache/airflow/actions/workflows/ci-arm.yml) |
 | 3.x     | [![Tests AMD 3.2](https://github.com/apache/airflow/actions/workflows/ci-amd.yml/badge.svg?branch=v3-2-test)](https://github.com/apache/airflow/actions/workflows/ci-amd.yml) [![Tests ARM 3.2](https://github.com/apache/airflow/actions/workflows/ci-arm.yml/badge.svg?branch=v3-2-test)](https://github.com/apache/airflow/actions/workflows/ci-arm.yml) |
-
-
 
 <picture width="500">
   <img
@@ -97,8 +94,6 @@ Use Airflow to author workflows (Dags) that orchestrate tasks. The Airflow sched
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-
-
 ## Project Focus
 
 Airflow works best with workflows that are mostly static and slowly changing. When the Dag structure is similar from one run to the next, it clarifies the unit of work and continuity. Other similar projects include [Luigi](https://github.com/spotify/luigi), [Oozie](https://oozie.apache.org/) and [Azkaban](https://azkaban.github.io/).
@@ -109,8 +104,6 @@ Airflow is commonly used to process data, but has the opinion that tasks should 
 
 Airflow is not a streaming solution, but it is often used to process real-time data, pulling data off streams in batches.
 
-
-
 ## Principles
 
 - **Dynamic**: Pipelines are defined in code, enabling dynamic dag generation and parameterization.
@@ -118,7 +111,6 @@ Airflow is not a streaming solution, but it is often used to process real-time d
 - **Flexible**: Airflow leverages the [**Jinja**](https://jinja.palletsprojects.com) templating engine, allowing rich customizations.
 
 <!-- START Requirements, please keep comment here to allow auto update of PyPI readme.md -->
-
 
 ## Requirements
 
@@ -542,4 +534,3 @@ apache-airflow = "airflow.__main__:main"
 - ts-sdk/ (dir, 115 files, ~34348 lines)
 - uv.lock (~25549 lines)
 - yamllint-config.yml (~23 lines)
-

@@ -10,5 +10,4 @@ Part of [[../agent_memory|agent_memory]] — Memory with shape: graph-augmented,
 - [[ArtifactsAsMemoryBeyondAgentBoundary/summary]] — Formalizes environmental artifacts as external agent memory in RL; proves the Artifact Reduction Theorem showing observable traces lower required internal capacity, validated with Q-learning and DQN in maze tasks.
 - [[StructMem/summary]] — Hierarchical memory organizes events with dual-perspective (factual + relational) extraction and periodic cross-event consolidation; 76.82% on LoCoMo, ~18x fewer tokens than graph-based baselines.
 
-<!-- no overview entry yet -->
-- [[PydanticAgentMemorySchema/summary]]
+- [[PydanticAgentMemorySchema/summary]] — Constrains graph-memory extraction with upfront entity and edge ontologies so agents store typed, traversable relationships supporting multi-hop queries.

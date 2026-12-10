@@ -14,15 +14,10 @@ Topic: rag_and_retrieval
                                                        Frankfurt am Main, Germany                         Leipzig, Germany
                                                            l.kluge@dnb.de                              m.kaehler@dnb.de
 
-
-
                                                                Abstract                          main strategy of our system is to leverage the ex-
                                                                                                  isting capabilities of off-the-shelf foundational or
                                              This paper presents our system developed for        instruction-tuned open-weight LLMs. In contrast
                                              the SemEval-2025 Task 5: LLMs4Subjects:
-
-
-
 
 arXiv:2504.21589v1 [cs.CL] 30 Apr 2025
                                                                                                  to our previous work, the key contribution of this
@@ -264,10 +259,8 @@ llmensemble/blob/main/params.yaml                         llmensemble/tree/main/
         icip       0.198   0.387   0.262   0.596   0.530          jim         0.404   0.287   0.335   0.545   0.426
         Ours       0.246   0.471   0.323   0.579   0.563          Ours        0.526   0.339   0.412   0.615   0.509
 
-
 Table 2: Official quantitative results for top five teams   Table 3: Official qualitative ranking of the top five teams
 on the all-subjects task.                                   (case 2).
-
 
 Inference9 . As previously stated, we used Weavi-           are by far the worst category for our system with
 ate10 as vector storage. To create our pipeline and         F1@5=0.157. One reason for this could be the
@@ -616,16 +609,12 @@ this figure, no ranking stage has been applied.         ated: one-model-one-prom
                                                         models (1M-AP), one-prompt-all-models (1P-AM) and
                                                         top-20-ensemble (top20).
 
-
                                                         A.5   Comparing Precision-Recall Balance
                                                               among Top Five Teams
                                                         Figure 4 shows the PR curves for the top five teams
                                                         on the all-subjects task, plotting the values of preci-
                                                         sion@k and recall@k along the increasing values
                                                         of k as reported in the shared task’s leaderboard.
-
-
-
 
 Figure 3: Precision-Recall Balance of single prompt-
 model combinations on the dev-test sample.
@@ -698,7 +687,6 @@ split. The results are in Table 9.                         generating suggestion
         26        10        6          10         17
                (38.5%)   (23.1%)    (38.5%)    (64.4%)
 
-
 Table 9: Overview of how many of the gold subject
 terms in the ablation set are found, not found but have
 one or more close suggestions, not found with only
@@ -712,4 +700,3 @@ jd-coderepos/llms4subjects/blob/
 main/shared-task-datasets/TIBKAT/
 all-subjects/data/dev/Article/en/
 3A1831638150.jsonld
-

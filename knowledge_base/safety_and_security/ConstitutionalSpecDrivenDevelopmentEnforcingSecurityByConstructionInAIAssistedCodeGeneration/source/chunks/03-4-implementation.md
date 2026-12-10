@@ -2,7 +2,6 @@
 
 ### **4 Implementation**
 
-
 This section describes the reference implementation through a banking microservices application.
 Banking was selected as the example domain because its well-established regulatory requirements
 (PCI-DSS, GDPR) and high security stakes make constitutional constraints directly demonstrable.
@@ -11,19 +10,15 @@ The methodology is domain-agnostic; practitioners in healthcare, e-commerce, gov
 any regulated industry can author constitutions tailored to their specific compliance and security
 needs.
 
-
 **4.1** **Constitution** **Document**
-
 
 To illustrate the methodology concretely, our example banking constitution (version 1.0.0) defines
 15 security principles across four categories. Other domains would define different principles
 reflecting their specific regulatory and security requirements:
 **I.** **Security-First** **Principles**
 
-
  - **SEC-001** **(CWE-79,** **Cross-Site** **Scripting** **(XSS))** : All user-supplied data MUST be
 contextually encoded before rendering
-
 
 5
 
@@ -37,9 +32,7 @@ statements or Object-Relational Mapping (ORM) methods exclusively
  - **SEC-005** **(CWE-798,** **Hardcoded** **Credentials)** : Secrets MUST be loaded from
 environment variables
 
-
 **II.** **Input** **Validation** **Principles**
-
 
  - **SEC-006** **(CWE-20,** **Improper** **Validation)** : All API inputs MUST be validated
 against strict schemas
@@ -47,9 +40,7 @@ against strict schemas
  - **SEC-007** **(CWE-190,** **Integer** **Overflow)** : Financial amounts MUST use Decimal types
 with explicit precision
 
-
 **III.** **Authentication** **&** **Authorization** **Principles**
-
 
  - **SEC-008** **(CWE-287,** **Improper** **Authentication)** : Authentication MUST use OAuth2
 with JSON Web Token (JWT) bearer tokens
@@ -63,9 +54,7 @@ verify user permissions
  - **SEC-011** **(CWE-613,** **Session** **Expiration)** : Access tokens MUST expire within 15
 minutes
 
-
 **IV.** **Secure** **Data** **Handling** **Principles**
-
 
  - **SEC-012** **(CWE-312,** **Cleartext** **Storage)** : Sensitive data at rest MUST be encrypted
 
@@ -78,9 +67,7 @@ implementation details
  - **SEC-015** **(CWE-532,** **Log** **Injection)** : Log entries MUST NOT contain passwords or
 tokens
 
-
 **4.2** **Compliance** **Traceability** **Matrix**
-
 
 The Compliance Traceability Matrix provides a bidirectional mapping between constitutional
 security principles and their concrete implementations in the codebase. This matrix serves
@@ -94,14 +81,11 @@ Table 1 presents the compliance traceability matrix for critical constitutional 
 row maps a security principle to its CWE identifier, the source file containing the implementation,
 the specific line numbers, and the technique employed.
 
-
 6
 
 Table 1: Constitutional Compliance Traceability Matrix
 
-
 **Principle** **CWE** **File** **Lines** **Technique**
-
 
 Password Hashing 522 core/security.py 14-24 Bcrypt, cost=12
 JWT Authentication 287 core/security.py 27-81 python-jose, HS256
@@ -114,18 +98,14 @@ Error Sanitization 200 main.py 78-94 Generic messages
 Log Filtering 532 core/logging.py 50-55 Field redaction
 Token Expiration 613 config.py 30-31 15min/7day tokens
 
-
 _Note:_ _The_ _file_ _paths_ _and_ _line_ _numbers_ _reference_ _the_ _reference_ _implementation_ _available_ _at_
 
 _`[https: // github. com/ srinivasraom/ banking-ms-by-constitution](https://github.com/srinivasraom/banking-ms-by-constitution)`_ _._
 
-
 **4.3** **Key** **Implementation** **Details**
-
 
 **Authentication** **Flow** **(SEC-008,** **SEC-009,** **SEC-011).** JWT tokens Jones et al. [2015] are
 generated with typed claims, configurable expiration, and cryptographic signing:
-
 
 1 `def` `create_access_token (data:` `dict` `)` `->` `str` `:`
 
@@ -155,18 +135,14 @@ generated with typed claims, configurable expiration, and cryptographic signing:
 
 14 `)`
 
-
 Listing 1: Python: JWT Token Generation (SEC-008, SEC-005, SEC-011)
-
 
 The `create_access_token` function demonstrates constitutional compliance: the `type` claim
 distinguishes token purposes (SEC-008), expiration defaults to 15 minutes (SEC-011), and the
 secret key is loaded from environment configuration rather than hardcoded (SEC-005).
 
-
 **Authorization** **Enforcement** **(SEC-010).** Resource-based access control prevents Insecure
 Direct Object Reference (IDOR) vulnerabilities:
-
 
 1 `async` `def` `get_account(`
 
@@ -186,9 +162,7 @@ Direct Object Reference (IDOR) vulnerabilities:
 
 9 `return` `account`
 
-
 Listing 2: Python: Authorization Check with Ownership Verification (SEC-010)
-
 
 7
 
@@ -197,10 +171,8 @@ explicitly verifies ownership before returning data. The authorization check occ
 retrieval to ensure consistent error handling; the same “not authorized” response is returned
 whether the account does not exist or belongs to another user, preventing information disclosure.
 
-
 **Input** **Validation** **(SEC-006,** **SEC-007).** Pydantic v2 schemas provide declarative
 validation:
-
 
 1 `class` `CustomerCreate(BaseModel):`
 
@@ -212,9 +184,7 @@ validation:
 
 5 `date_of_birth:` `date`
 
-
 6
-
 
 7 `@field_validator (` `’date_of_birth ’)`
 
@@ -228,18 +198,14 @@ validation:
 
 12 `return` `v`
 
-
 Listing 3: Python: Pydantic v2 Input Validation Schema (SEC-006, SEC-007)
-
 
 The schema demonstrates defense-in-depth: `EmailStr` validates RFC 5322 email format,
 `Field(min_length=8)` enforces password complexity, the phone regex enforces E.164 international format, and the custom validator implements domain-specific business rules (banking age
 requirements). Pydantic’s validation errors are automatically transformed into standardized 422
 responses by FastAPI.
 
-
 **4.4** **Technology** **Stack**
-
 
 Constitutional Spec-Driven Development (CSDD) influences technology selection by requiring
 that each component in the stack provides built-in mechanisms to enforce security principles.
@@ -255,12 +221,9 @@ Pydantic’s declarative schemas enable input validation without manual parsing 
 constitutional alignment means that using these technologies correctly automatically satisfies
 the corresponding security requirements.
 
-
 Table 2: Technology Stack with Constitutional Rationale
 
-
 **Layer** **Technology** **Version** **Rationale**
-
 
 Backend FastAPI 0.100+ OAuth2 support, Pydantic integration
 ORM SQLAlchemy 2.0 Parameterized queries (SEC-002)
@@ -270,6 +233,5 @@ Hashing passlib+bcrypt 1.7+ Adaptive hashing (SEC-009)
 Frontend React 18 JSX auto-escaping (SEC-001)
 Types TypeScript 5.x Compile-time safety
 Database PostgreSQL 15 ACID compliance, row-level locking
-
 
 8

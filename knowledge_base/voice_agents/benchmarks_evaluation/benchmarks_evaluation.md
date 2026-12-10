@@ -13,6 +13,5 @@ Part of [[../voice_agents|voice_agents]] — Measuring voice: turn-taking and in
 - [[MtrDuplexBench/summary]] — Technical Analysis: ZhangHe0918/MTR-DuplexBench
 - [[VoiceBench/summary]] — Technical Analysis: MatthewCYM/VoiceBench
 
-<!-- no overview entry yet -->
-- [[Saybench/summary]]
-- [[TurnBench/summary]]
+- [[Saybench/summary]] — Benchmarks a caller's own voice pipeline on their own clips across speech and synthesis modes, reporting per-failure accuracy, live latency, cost, and CI gates.
+- [[TurnBench/summary]] — Pairs a triple-annotated dialogue corpus with a standardized end-of-turn and interruption protocol, showing humans lead by an anticipation gap no system matches cleanly.

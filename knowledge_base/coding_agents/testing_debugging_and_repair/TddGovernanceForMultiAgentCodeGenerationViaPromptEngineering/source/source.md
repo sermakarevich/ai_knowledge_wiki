@@ -17,9 +17,6 @@ Topic: coding_agents
                                                         pyry.kotilainen@jyu.fi                                        tommi.j.mikkonen@jyu.fi                        pekka.abrahamsson@tuni.fi
                                                         University of Jyväskylä                                        University of Jyväskylä                          Tampere University
 
-
-
-
 arXiv:2604.26615v1 [cs.SE] 29 Apr 2026
                                                           Jyväskylä, Finland                                             Jyväskylä, Finland                              Tampere, Finland
 
@@ -74,7 +71,6 @@ arXiv:2604.26615v1 [cs.SE] 29 Apr 2026
                                          ACM ISBN 978-x-xxxx-xxxx-x/YYYY/MM                                                              discussion around three themes: classical TDD foundations, LLM
                                          https://doi.org/XXXXXXX.XXXXXXX                                                                 instability factors, and test-guided prompting approaches.
 EASE 2026, 9–12 June, 2026, Glasgow, Scotland, United Kingdom                                                                         Hasanli et al.
-
 
     Beck’s formulation of TDD operationalizes development as micro-         implementation, and bounded repair, across multi-agent workflows.
 iterations: tests specify behavior before implementation, encourage         Three empirically supported observations summarize this gap:
@@ -144,7 +140,6 @@ istic feedback improve outcomes, but they do not specify how to en-         cipl
 force process discipline, specifically TDD phase ordering, minimal          in human-era terms (why this was believed right), and (3) a source
 TDD Governance for Multi-Agent Code Generation via Prompt Engineering                                 EASE 2026, 9–12 June, 2026, Glasgow, Scotland, United Kingdom
 
-
 reference. We merged them into a single principle in which mul-                        Manifesto representation. The machine-readable manifesto is im-
 tiple phrasings expressed the same underlying norm. Conversely,                     plemented as a JSON-based structured1 schema in which each prin-
 we split it into separate principles to preserve machine-actionable                 ciple is encoded as a governance object. In addition to bibliographic
@@ -160,7 +155,6 @@ and trustworthy (e.g., tests must be fast and deterministic; assertions         
 must be meaningful; refactoring must preserve behavior). Table 1
 lists these categories and the typical human-era failure mode that
 causes each category to degrade under delivery pressure. (3)
-
 
  Category           Canonical principle form       Why humans dropped it un-
                                                    der pressure [2, 19]
@@ -227,7 +221,6 @@ duplication controls, and operationalizing FIRST test quality via
 quantitative checks for speed, determinism, self-validation, and                    1 https://github.com/shahbazsiddeeq/TDD-manifesto/blob/main/tdd_principles_
 timeliness.                                                                         manifesto.json
 EASE 2026, 9–12 June, 2026, Glasgow, Scotland, United Kingdom                                                                            Hasanli et al.
-
 
     Governance-Centric Architecture. Beyond sequential phase or-                  Prompt Distribution Across Agent Roles. TDD discipline is not
 dering, the system is designed around a governance-centric archi-              encoded in a single instruction. Instead, it emerges from coordi-
@@ -303,7 +296,6 @@ If tests fail, control returns to the proposal layer for bounded repair        f
 iterations; otherwise, validated changes are atomically committed              protocol.
 to the workspace.                                                                 AI-Native TDD as Process Encoding
 TDD Governance for Multi-Agent Code Generation via Prompt Engineering                               EASE 2026, 9–12 June, 2026, Glasgow, Scotland, United Kingdom
-
 
    Unlike approaches that treat tests as auxiliary inputs or eval-               [2] Adnan Causevic, Daniel Sundmark, and Sasikumar Punnekkat. 2011. Factors
 uation metrics, this framework encodes TDD as a process-level                        Limiting Industrial Adoption of Test Driven Development: A Systematic Review.
@@ -383,4 +375,3 @@ the visualization for Figure 1.                                                 
 References                                                                           ACM on Software Engineering 2, ISSTA (2025), 481–503.
  [1] Kent Beck. 2002. Test Driven Development: By Example. Pearson Education,
      Boston.
-

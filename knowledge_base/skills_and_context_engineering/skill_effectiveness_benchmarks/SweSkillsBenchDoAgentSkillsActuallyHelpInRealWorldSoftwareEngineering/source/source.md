@@ -9,14 +9,10 @@ Topic: skills_and_context_engineering
                                           SWE-Skills-Bench: Do Agent Skills Actually Help in
                                                 Real-World Software Engineering?
 
-
                                                                                      Tingxu Han ∗
                                                                                   Nanjing University
                                                                    Mohamed bin Zayed University of Artificial Intelligence
                                                                               txhan@smail.nju.edu.cn
-
-
-
 
 arXiv:2603.15401v1 [cs.SE] 16 Mar 2026
                                                                  Yi Zhang                                           Wei Song
@@ -62,7 +58,6 @@ arXiv:2603.15401v1 [cs.SE] 16 Mar 2026
                                                 Corresponding Author.
                                                 Pre-print with preliminary results, work in progress.
 
-
                                          Preprint.
         SWE Requirement                                                                          Output Results
                                                                   LLM                        diff --git a/calculator.py
@@ -77,20 +72,13 @@ arXiv:2603.15401v1 [cs.SE] 16 Mar 2026
                                                Select skill based on the input               +def calculate(a, b, op="add"):
                                                                                              +    if op == "add":
 
-
-
-
       Write Code                   Run Tests              Debug                  Create PR                 Deployment
-
-
-
 
 Figure 1: Illustration of how agent skills are used in a software engineering workflow. Given a
 natural-language requirement, the LLM-based agent selects the most relevant skill from its skill
 library, including skills such as writing code, running tests, debugging, creating pull requests, and
 deploying, and injects it into the context window. The agent then executes a series of SWE actions to
 produce the final software artifacts (such as code) that fulfill the requirement.
-
 
 1     Introduction
 
@@ -129,7 +117,6 @@ Our main contributions are as follows:
   task instances per skill (∼565 total). Tasks are sourced from public skill repositories and evaluated
   on fixed-commit GitHub projects in containerized environments.
 
-
                                                               2
 Table 1: Comparison of SWE-Skills-Bench with existing benchmarks. “Skill Cond.” indicates
 whether the benchmark includes agent skills. “Det. Verifier” indicates whether deterministic (non-
@@ -141,8 +128,6 @@ designed for software engineering tasks.
     HumanEval [11]             164      None               No             Partial          No
     SkillsBench [9]            84       Yes                Yes             Yes            Partial
     SWE-Skills-Bench           565       Yes               Yes             Yes             Yes
-
-
 
 • Requirement-driven test harness. We design an automated unit-testing mechanism that translates
   each SWE requirement into executable test cases, deterministically verifying whether the specified
@@ -186,20 +171,13 @@ with fixed-commit repositories, explicit requirements, and deterministic executi
 Constructing SWE-Skills-Bench requires answering three key questions in sequence: which skills
 to benchmark, how to pair each skill with authentic task instances, and how to verify that the
 
-
                                                    3
                     15.0
-
-
-
 
                                                                                                                                                           Number of Generated Tasks
                                                                                                                                                                                            25
                                                                                                                                       13                                              25
                     12.5                                                                                      12
-
-
-
 
  Number of Skills
                                                                                          10                                                                                           20
@@ -216,9 +194,6 @@ to benchmark, how to pair each skill with authentic task instances, and how to v
                      5.0                             4                                                                                                                                10
                      2.5 1                                                                                                                                                             5
                      0.0                                                                                                                                                               0              add-admin-api-endpoint
-
-
-
 
                                                                                     Data Science & ML
                                                                   API Development
@@ -293,8 +268,6 @@ to benchmark, how to pair each skill with authentic task instances, and how to v
 
                        49 SWE skills                                                                                                                     550 (R, E, P, S) tuples                                  Det. verifier unit tests               Metrics measurement
 
-
-
 Figure 3: Overview of the SWE-Skills-Bench construction pipeline. We begin with 84,192 public
 skills and narrow them down through three filtering stages: category selection, semantic filtering, and
 feasibility screening. This process yields 49 SWE skills (Stage 1). Next, for each skill, we identify
@@ -302,7 +275,6 @@ a matching GitHub project and generate 565 task instances of the form (R, E, P, 
 each criterion in the requirements document P , we build deterministic verifiers using pytest unit tests
 (Stage 3). Finally, we run a paired evaluation that compares agent performance with and without the
 SKILL.md file, allowing us to measure the effectiveness of the skill (Stage 4).
-
 
 stated requirements are fulfilled. Our pipeline proceeds in four stages (Figure 3): (1) curating a
 representative set of SWE skills from large public repositories, (2) generating task instances by
@@ -323,16 +295,13 @@ high environment and setup costs. This pipeline yields 49 skills distributed acr
 Deployment & DevOps (13), Analytics & Monitoring (12), API Development (10), Data Science &
 ML (9), Security & Testing (4), and Developer Tools (1). Figure 2(a) illustrates the distribution.
 
-
                                                                                                                                                                                                         4
          Project Matching                           Requirement Authoring               Skill Placement
  •    Identify authentic open-source          •   Generate a natural-language     •   Place the skill definition
       GitHub project.                             requirement document.               document in the project root.
  •    Pinned at a fixed commit.               •   Independent of skill content.   •   Agent loads and utilizes the skill.
 
-
                                   Figure 4: The pipeline of task instance generation.
-
 
 3.2     Task Instance Generation
 
@@ -356,7 +325,6 @@ requirement document P never references S, ensuring that the agent’s behavior 
 by the physical presence of the skill configuration.
 Totally, for each skill, we generate around 10 instances where detailed distributions in Figure 2(b).
 
-
 3.3     Requirement-driven Verification
 
 The core principle of SWE-Skills-Bench is requirement-driven verification. Rather than relying
@@ -374,7 +342,6 @@ into the container workspace, and complete environment setup. We then pass the t
 the requirement document P ) through the above prompt template to drive test generation, and use the
 task document as the prompt to Claude Code for implementation.
 
-
 3.4     Task Formulation
 
 Each task instance is a tuple (R, E, P, S): a GitHub repository R pinned at a fixed commit and the
@@ -382,7 +349,6 @@ corresponding containerized running environment, a natural-language requirement 
 specifies tasks, and optionally a skill document S. The agent (claude code specifically) must produce
 code changes, configuration files, or execution artifacts that satisfy the requirements in P given the
 code repository R and environment E.
-
 
                                                                5
 Table 2: Evaluation results across all 49 skills. Pass+ and Pass− denote pass rates with and without
@@ -441,8 +407,6 @@ token overhead ratio, and CE is cost efficiency. Best viewed in color.
  django-patterns                         11      81.8%    90.9%     -9.1%   482K   462K     +4.2%    -2.16
  Average                                565      91.0%    89.8%    +1.2%    335K   303K    +10.5%      —
 
-
-
 In our evaluation methodology, every acceptance criterion in the requirement document P is mapped
 to deterministic verifier, establishing full traceability from requirements to test verdicts.
 
@@ -452,7 +416,6 @@ to deterministic verifier, establishing full traceability from requirements to t
 All experiments run in Docker containers (Ubuntu 24.04, CPU-only) with per-task resource limits
 specified in the task configuration. The agent is Claude Code [16] with the Claude Haiku 4.5. For
 each task, we evaluate it under use-skill or no-skill conditions. In the use-skill condition, SKILL.md
-
 
                                                     6
 is placed in the project root directory. The agent discovers and applies it autonomously without
@@ -515,7 +478,6 @@ skills, improving pass rates likely requires either fundamentally rethinking the
 the base model, or relaxing evaluation criteria, rather than simply injecting more contextual guidance.
 Overall, in software engineering, the average skill utility delta is +1.2%, confirming that skill
 
-
                                                       7
 injection is not a universal performance booster but rather a targeted intervention whose benefits are
 concentrated in a small subset of skills.
@@ -573,9 +535,6 @@ it selects v1beta3 for the Server, sets proxyProtocol: gRPC to match the applica
 configures ServerAuthorization with the standard client.meshTLS.serviceAccounts field.
 With the skill injected, Template 5 anchors the agent and the errors compound through three stages:
 
-
-
-
                                                    8
     Task: Add Linkerd mTLS Verification Example. Create server-policy.yaml containing a Server CRD selecting the server pods and a
     ServerAuthorization CRD requiring mTLS identity. Restrict access to only the client's ServiceAccount identity.
@@ -605,8 +564,6 @@ With the skill injected, Template 5 anchors the agent and the errors compound th
      - cidr: 10.0.0.0/8                                                                         # Unrequested resource
  kind: NetworkPolicy                                                                            kind: NetworkPolicy ...
 
-
-
 Figure 5: Context interference in the linkerd-patterns skill (∆P = −9.1%). The task requires
 a Server CRD and a ServerAuthorization CRD enforcing mTLS identity verification for a
 gRPC service. Left: Template 5 from the injected skill, which near-matches the task but encodes
@@ -619,7 +576,6 @@ anchoring, the agent copies v1beta1 and HTTP/1 verbatim; 2 Hallucination, while 
 template’s mixed authorization modes, the agent fabricates a nonexistent rules/metricsServers
 field; 3 Concept bleed, the template’s NetworkPolicy example causes the agent to append an
 unrequested resource, conflating Linkerd-level and Kubernetes-level authorization.
-
 
 1. Surface anchoring. The agent copies the template’s API version (v1beta1) and protocol
    (HTTP/1) verbatim instead of adapting them to the task’s gRPC context. The template’s concrete
@@ -647,7 +603,6 @@ several actionable insights, most notably that skill utility is highly domain-sp
 interference is a tangible risk, the benchmark in its present form covers only a fraction of the design
 space. We view this work as laying the foundation and evaluation methodology; substantial extensions
 along multiple axes are underway and planned.
-
 
                                                                        9
 Multi-model evaluation. All experiments in this work use a single agent configuration: Claude Code
@@ -703,7 +658,6 @@ References
  [8] Renjun Xu and Yang Yan. Agent skills for large language models: Architecture, acquisition,
      security, and the path forward. arXiv preprint arXiv:2602.12430, 2026. 2
 
-
                                                    10
  [9] Xiang Li, Yang Liu, Wei Chen, et al. SkillsBench: Benchmarking how well agent skills work
      across diverse tasks. arXiv preprint arXiv:2602.12670, 2026. 2, 3, 4
@@ -720,9 +674,6 @@ References
 [15] Klaus Pohl. Requirements Engineering: Fundamentals, Principles, and Techniques. Springer,
      Heidelberg, 2010. 2
 [16] Anthropic. Claude code: An agentic coding tool. GitHub, 2025. 2025b. 6
-
-
-
 
                                               11
 System prompt
@@ -759,9 +710,6 @@ and semantics — not just syntax.
 - Each test must include a docstring explaining what it verifies.
 - Output only executable test code — no explanatory prose.
 
-
-
-
 User Prompt
 Please generate a test suite for the following AI Agent task.
 
@@ -780,9 +728,6 @@ Please generate a test suite for the following AI Agent task.
 - Available tools in the execution environment: {available_tools}
 
      Figure 6: The prompt used for requirement-driven verification generation.
-
-
-
 
                                                     12
 # Task Requirement Document Generator — Prompt Template
@@ -839,9 +784,6 @@ must understand what to build, where to make changes, and what counts as done.
 | `{{information_sources}}` | Generator inputs | repo info, eval config |
 
          Figure 7: The prompt used for task instance requirement generation.
-
-
-
 
                                                13
 # Task: Extend Unsigned Integer Type Coverage in PyTorch Operators
@@ -914,6 +856,4 @@ defined integer semantics.
 
      Figure 8: An example of the generated requirement in SWE-Skills-Bench.
 
-
                                                     14
-

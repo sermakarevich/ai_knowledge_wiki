@@ -37,7 +37,6 @@ Commit: e9bc08239af12f2bbfccab7a8e15b9f0a0ec6865
     </a>
 </p>
 
-
 <p align="center">
     <a href="https://docs.prefect.io/v3/get-started/index?utm_source=oss&utm_medium=oss&utm_campaign=oss_gh_repo&utm_term=none&utm_content=none">
         Installation
@@ -64,8 +63,6 @@ Commit: e9bc08239af12f2bbfccab7a8e15b9f0a0ec6865
     </a>
 </p>
 
-
-
 # Prefect
 
 Prefect is a workflow orchestration framework for building data pipelines in Python.
@@ -80,8 +77,6 @@ Workflow activity is tracked and can be monitored with a self-hosted [Prefect se
 > Prefect flows can handle retries, dependencies, and even complex branching logic
 > 
 > [Check our docs](https://docs.prefect.io/v3/get-started/index?utm_source=oss&utm_medium=oss&utm_campaign=oss_gh_repo&utm_term=none&utm_content=none) or see the example below to learn more!
-
-
 
 ## Getting started
 
@@ -101,21 +96,16 @@ Then create and run a Python file that uses Prefect `flow` and `task` decorators
 from prefect import flow, task
 import httpx
 
-
 @task(log_prints=True)
 def get_stars(repo: str):
     url = f"https://api.github.com/repos/{repo}"
     count = httpx.get(url).json()["stargazers_count"]
     print(f"{repo} has {count} stars!")
 
-
 @flow(name="GitHub Stars")
 def github_stars(repos: list[str]):
     for repo in repos:
         get_stars(repo)
-
-
-
 
 # run the flow!
 if __name__ == "__main__":
@@ -149,14 +139,9 @@ Additionally you can run your workflow manually from the UI or CLI. You can even
 > - [Integrating with your existing tools](https://docs.prefect.io/integrations/integrations?utm_source=oss&utm_medium=oss&utm_campaign=oss_gh_repo&utm_term=none&utm_content=none)
 > - [Setting up team collaboration features](https://docs.prefect.io/v3/manage/cloud/manage-users/manage-teams#manage-teams?utm_source=oss&utm_medium=oss&utm_campaign=oss_gh_repo&utm_term=none&utm_content=none)
 
-
-
-
 ## Work with your agent
 
 Use the [agent setup guides](https://www.prefect.io/agents) to connect your agent to Prefect through plugins or MCP and get started with the CLI. An [agent-readable setup index](https://www.prefect.io/agents/llms.txt) provides the guides as plain text.
-
-
 
 ## Prefect Cloud
 
@@ -164,19 +149,13 @@ Prefect Cloud provides workflow orchestration for the modern data enterprise. By
 
 Read more about Prefect Cloud [here](https://www.prefect.io/cloud-vs-oss?utm_source=oss&utm_medium=oss&utm_campaign=oss_gh_repo&utm_term=none&utm_content=none) or sign up to [try it for yourself](https://app.prefect.cloud?utm_source=oss&utm_medium=oss&utm_campaign=oss_gh_repo&utm_term=none&utm_content=none).
 
-
-
 ## prefect-client
 
 If your use case is geared towards communicating with Prefect Cloud or a remote Prefect server, check out our
 [prefect-client](https://pypi.org/project/prefect-client/). It is a lighter-weight option for accessing client-side functionality in the Prefect SDK and is ideal for use in ephemeral execution environments.
 
-
-
 ## Connect & Contribute
 Join a thriving community of over 25,000 practitioners who solve data challenges with Prefect. Prefect's community is built on collaboration, technical innovation, and continuous improvement.
-
-
 
 ### Community Resources
 🌐 **[Explore the Documentation](https://docs.prefect.io)** - Comprehensive guides and API references  
@@ -184,8 +163,6 @@ Join a thriving community of over 25,000 practitioners who solve data challenges
 🤝 **[Contribute to Prefect](https://docs.prefect.io/contribute/)** - Help shape the future of the project  
  🔌 **[Support or create a new Prefect integration](https://docs.prefect.io/contribute/contribute-integrations)** - Extend Prefect's capabilities   
 📋 **[Tail the Dev Log](https://dev-log.prefect.io/)** - Prefect's open source development blog
-
-
 
 ### Stay Informed
 📥 **[Subscribe to our Newsletter](https://prefect.io/newsletter)** - Get the latest Prefect news and updates  
@@ -415,7 +392,6 @@ type-checking = [
     "pyright>=1.1.394",
 ]
 
-
 benchmark = ["pytest-benchmark>=5.1.0", "pytest-codspeed>=2.2.1"]
 
 [tool.hatch.version]
@@ -495,4 +471,3 @@ path = "hatch_build.py
 - ui/ (dir, 147 files, ~19319 lines)
 - ui-v2/ (dir, 1697 files, ~240446 lines)
 - uv.lock (~7262 lines)
-

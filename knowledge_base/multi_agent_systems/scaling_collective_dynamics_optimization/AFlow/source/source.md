@@ -20,7 +20,6 @@ Commit: 3f457218fc716093fe53f6df8a5d5e6379d66346
 
 > If you encounter any difficulties in using or reproducing the code, please contact me directly (Email: didi4goooogle@gmail.com, Wechat: 18831933368). Some Operators may have bugs during the migration from MetaGPT to this repository.
 
-
 AFlow is a framework for automatically generating and optimizing Agentic Workflows. It uses Monte Carlo tree search in a code-represented workflow space to find effective workflows, replacing manual development with machine effort. Our approach shows potential to outperform handcrafted workflows on various tasks. 
 
 We're building it to support more benchmarks and open-ended tasks! If you have any questions, please open an issue or email us!
@@ -28,8 +27,6 @@ We're building it to support more benchmarks and open-ended tasks! If you have a
 <p align="center">
 <a href=""><img src="assets/AFLOW-performance.jpg" alt="Performance Of AFlow" title="Performance of AFlow<sub>1</sub>" width="80%"></a>
 </p>
-
-
 
 ## Framework Components
 
@@ -43,8 +40,6 @@ We're building it to support more benchmarks and open-ended tasks! If you have a
 <a href=""><img src="assets/AFLOW-method.jpg" alt="Framework of AFlow" title="Framework of AFlow <sub>1</sub>" width="80%"></a>
 </p>
 
-
-
 ### Experimental Datasets
 We conducted experiments on six datasets (HumanEval, MBPP, GSM8K, MATH, HotpotQA, DROP) and provide their evaluation code. The data can be found in this [datasets](https://drive.google.com/uc?export=download&id=1DNoegtZiUhWtvkd2xoIuElmIi4ah7k8e) link, or you can download them using `metagpt/ext/aflow/data/download_data.py`
 
@@ -52,12 +47,8 @@ We conducted experiments on six datasets (HumanEval, MBPP, GSM8K, MATH, HotpotQA
 <a href=""><img src="assets/AFLOW-experiment.jpg" alt="Performance Of AFlow" title="Performance Of AFlow <sub>1</sub>" width="80%"></a>
 </p>
 
-
-
 ### Custom Datasets
 For custom tasks, you can reference the code in the `benchmark` folder. Inherit the `BaseBenchmark` class and implement `evaluate_problem`, `calculate_score`, and `get_result_columns` to add your custom dataset benchmark. Then, add your benchmark name in `evaluator.py` and `optimizer.py` to find effective workflows for your custom dataset.
-
-
 
 ## Quick Start
 
@@ -102,13 +93,9 @@ For custom tasks, you can reference the code in the `benchmark` folder. Inherit 
    python run.py --dataset MATH --sample n --optimized_path xxx ...
    ```
 
-
-
 ## Reproduce the Results in the Paper
 1. We provide the raw data obtained from our experiments in this [link](https://drive.google.com/uc?export=download&id=1Sr5wjgKf3bN8OC7G6cO3ynzJqD4w6_Dv), including the workflows and prompts generated in each iteration, as well as their trajectories on the validation dataset. We also provide the optimal workflow for each dataset and the corresponding data on the test dataset. You can download these data using `data/download_data.py`. 
 2. You can directly reproduce our experimental results by use different `ExperimentConfig` of `run.py`.
-
-
 
 ## Roadmap
 
@@ -132,4 +119,3 @@ For custom tasks, you can reference the code in the `benchmark` folder. Inherit 
 - run_baseline.py (~99 lines)
 - scripts/ (dir, 20 files, ~3410 lines)
 - workspace/ (dir, 59 files, ~1232 lines)
-

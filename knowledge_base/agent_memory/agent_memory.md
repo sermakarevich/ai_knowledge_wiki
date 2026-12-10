@@ -11,7 +11,6 @@ Research on **persistent memory systems for agents** — short-term context mana
 - [[self_improving_and_evolving_memory/self_improving_and_evolving_memory]] — Memory that learns: self-improving stores, evolving connectivity, and skill-memory co-evolution. (7 papers)
 - [[surveys_theory_and_critique/surveys_theory_and_critique]] — Making sense of it all: surveys, anatomies, and critiques of agent memory. (8 papers)
 
-
 ## Research
 
 - [[AgentBrain/index|AgentBrain]] — Which of 20 agent second-brain projects are worth using for capture, linking, recall, and agentic action, and how they compare.

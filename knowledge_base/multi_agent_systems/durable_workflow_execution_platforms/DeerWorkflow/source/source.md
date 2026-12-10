@@ -15,8 +15,6 @@ Commit: b20823012eeec15d41f4969f09964401e00f56e0
 
 English | [简体中文](./README.zh-CN.md)
 
-
-
 # deer-workflow
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
@@ -32,8 +30,6 @@ graphs.
 
 `deer-workflow` is a pilot project for [**DeerFlow 3.0**](https://github.com/bytedance/deer-flow), also known as **DeerWork**.
 
-
-
 ## Index
 
 - [Why Deer Workflow](#why-deer-workflow)
@@ -47,8 +43,6 @@ graphs.
   - [Contribute](#contribute)
   - [License](#license)
 
-
-
 # Why Deer Workflow
 
 Deer Workflow is a code-first implementation of **[Graph Engineering](https://www.aibuilderclub.com/blog/graph-engineering-guide-2026)**: TypeScript defines the valid execution paths, while Coding Agents perform the semantic work inside each node.
@@ -59,8 +53,6 @@ Deer Workflow is a code-first implementation of **[Graph Engineering](https://ww
   are built in; and the public Agent interface remains vendor-neutral.
 - **Execution is observable.** Interactive runs provide a phase-aware TUI;
   automation can consume a stable JSONL event stream.
-
-
 
 ## Quick Start
 
@@ -98,8 +90,6 @@ event per stdout line.
 Want to understand or edit the generated module? Continue with the
 [Getting Started guide](./docs/index.md).
 
-
-
 ## Examples
 
 - [Deep Research](./examples/deep-research/README.md) discovers research
@@ -111,8 +101,6 @@ Want to understand or edit the generated module? Continue with the
 These examples live in the repository. Clone or download it before running
 their documented commands.
 
-
-
 ## Documentation
 
 - [Getting Started](./docs/index.md) — learn the execution model and build a
@@ -122,8 +110,6 @@ their documented commands.
 - [Workflow Creator Skill](./skills/workflow-creator/SKILL.md) — see the
   instructions used to generate Workflow modules.
 - [简体中文文档](./README.zh-CN.md)
-
-
 
 ## Set up
 
@@ -141,8 +127,6 @@ Run the CLI directly from source:
 bun run dev -- --help
 ```
 
-
-
 ## Validate changes
 
 Run the complete quality gate before submitting changes:
@@ -150,8 +134,6 @@ Run the complete quality gate before submitting changes:
 ```bash
 bun run check
 ```
-
-
 
 ## Contribute
 
@@ -251,4 +233,3 @@ full command reference.
 - src/ (dir, 42 files, ~4896 lines)
 - tests/ (dir, 15 files, ~2465 lines)
 - tsconfig.json (~22 lines)
-

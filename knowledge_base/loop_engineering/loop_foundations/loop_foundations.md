@@ -11,5 +11,4 @@ Part of [[../loop_engineering|loop_engineering]] — What loop engineering is: e
 -HowToCreateLoopsWithClaude/summary]] — Practitioner walkthrough of building self-running loops with Claude Code: schedule the agent, track progress in a file, self-check, and stop only on real completion.
 -PowerOfAgenticLoops/summary]] — Flexbox engine (~800 LOC, ~350 tests) built in 3 hours via a VS Code agent loop; feedback-mechanism quality matters more than prompt quality. (Colin Eberhardt, Scott Logic)
 
-<!-- no overview entry yet -->
-- [[TrainingFreeLoopedTransformers/summary]]
+- [[TrainingFreeLoopedTransformers/summary]] — Loops frozen mid-stack transformer layers with damped sub-stepping instead of naive iteration, gaining +2.64 points on MMLU-Pro without retraining.

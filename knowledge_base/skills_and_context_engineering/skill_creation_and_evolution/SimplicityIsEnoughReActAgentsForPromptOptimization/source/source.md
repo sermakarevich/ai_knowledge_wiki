@@ -7,14 +7,10 @@ Tool: pdftotext
                                                                                Simplicity is Enough:
                                                                        ReAct Agents for Prompt Optimization
 
-
                                                                                      Andrei Dumitrescu† Andrei C. Rusu†∗
                                                                                  Adrian Catalin Badea Bai Li Cosmin Maria
                                                                             Ion Anghelina Tomasz Lukasz Religa Dragos H Bobolea
                                                                                                     UiPath
-
-
-
 
 arXiv:2611.36061v1 [cs.CL] 26 Nov 2026
                                                                                                            Abstract
@@ -46,9 +42,6 @@ arXiv:2611.36061v1 [cs.CL] 26 Nov 2026
                                                                                                                                               900
                                                             80                                                                 HoVer                                       7,051
 
-
-
-
                                           Test score (%)
                                                                                                                                             270
                                                             70                                                                  AIME                1,839
@@ -69,9 +62,6 @@ arXiv:2611.36061v1 [cs.CL] 26 Nov 2026
 
                                                            † Equal contribution.
                                                            ∗ Corresponding author: rusu.c.andrei@gmail.com
-
-
-
 
                                          40th Conference on Neural Information Processing Systems (NeurIPS 2026).
 1    Introduction
@@ -131,9 +121,6 @@ contributions are:
           optimizer’s latent familiarity with a task can compensate for the absence of introspection.
     1 Code and prompts will be made available at: https://github.com/UiPath/agents-gym-core.
 
-
-
-
                                                       2
 2     Related Work
 Adapting LLMs to downstream tasks can proceed either by modifying their weights, for example via
@@ -192,7 +179,6 @@ simplicity. Given a set of M metric functions {mj : Ŷ × C → [0, 1]}M       
 agent outputs and C is the space of evaluation criteria, and a training set Dtrain = {(xi , ci )}N
                                                                                                  i=1 , where
 ci ∈ C M is a tuple of M per-evaluator criteria (e.g. reference outputs, expected tool call sequences,
-
 
                                                      3
 or behavioral constraints), we define the per-datapoint and overall system scores, respectively, as:
@@ -259,7 +245,6 @@ informed starting point for optimization. Subsequent rounds r ≤ R should invol
          the previous best is restored from saved checkpoints, unless the drop is small and the
          datapoints switching between pass and fail indicate evaluation noise.
 
-
                                                      4
 Algorithm 1 R E APO                                         Algorithm 2 ε.S TEP
 Require: Agent A parametrized by π 0 and                    Require: Action a, args θ, round r, agent A,
@@ -286,7 +271,6 @@ Ensure: Optimized prompt set π ∗                             1: switch a:
 Figure 2: Overview of ReAPO. Left: Each round r = 0, . . . , R, Mopt alternates T HINK/ACT until
 AGENT E XECUTION evaluates A on Dtrain . Right: Environment ε dispatches each tool call.
 
-
        • Generate prompt. The agent distills its diagnostics into a prompt set π (r+1) that encodes
          recovered strategies as explicit guidance. An anti-memorization constraint discourages
          verbatim reuse of training inputs, gold outputs, or reasoning traces, promoting transferability.
@@ -295,7 +279,6 @@ AGENT E XECUTION evaluates A on Dtrain . Right: Environment ε dispatches each t
          It clusters failures into dynamically chosen categories of reasoning errors. In multi-stage
          systems, pipeline-aware attribution traces inter-module data flow to localize the prompt πk
          most responsible for each downstream failure, unlike GEPA’s round-robin selection.
-
 
 4    Experiments
 Benchmarks. We evaluate on six public benchmarks spanning multi-hop reasoning, fact verification,
@@ -320,7 +303,6 @@ task-specific knowledge into the optimized prompts, effectively transferring pri
 benchmark into the target system. That suggests an implicit familiarity with benchmark data which
 public benchmark scores alone may not reveal, and which the enterprise tasks help expose.
 
-
                                                         5
 Table 1: Test-set scores (%) on six public benchmarks with GPT-4.1 Mini as the optimizer. Mean of
 5 runs evaluated on GPT-4.1 Mini, with 95% CI in brackets. MIPROv2-ND is MIPROv2 without
@@ -334,15 +316,12 @@ demonstrations. Best result per benchmark in bold.
  GEPA   GEPA-Merge       67.1 [66.7, 67.6] 51.3 [49.9, 52.7] 48.0 [45.3, 51.3] 60.2 [59.2, 61.5] 51.7 [50.9, 52.6] 95.3 [94.5, 96.0]
         ReAPO            68.5 [67.9, 69.3] 54.3 [52.3, 55.6] 50.7 [48.7, 52.7] 61.6 [59.8, 63.5] 50.8 [50.1, 51.4] 91.4 [90.3, 92.4]
 
-
 Table 2: Test-set scores (%) with GPT-5 as optimizer. Mean of 5 runs on GPT-4.1 Mini, with 95% CI
 in brackets. Best per benchmark in bold.
 
    Method         HotpotQA           HoVer              AIME            LiveBench           IFBench             PUPA
    GEPA  68.5 [66.8, 69.6] 54.6 [53.1, 56.1] 44.7 [40.7, 50.7] 61.2 [59.0, 63.3] 50.5 [48.9, 52.1] 91.1 [90.2, 91.9]
    ReAPO 68.2 [66.9, 69.3] 59.1 [57.9, 60.3] 54.0 [51.3, 56.7] 61.8 [60.1, 63.4] 52.0 [50.8, 53.3] 93.1 [92.7, 93.5]
-
-
 
 Test performance on public benchmarks. Table 1 reports held-out test scores across the public
 benchmarks. Following the experimental configuration of Agrawal et al. [2026], we compare
@@ -382,7 +361,6 @@ either model, ReAPO achieves gains of 9.0 and 4.0 points with Qwen3.5-9B and Qwe
 A10B, respectively. These findings indicate that ReAPO’s gains are not contingent on access to large
 proprietary optimizers and persist across open-source models that differ substantially in scale.
 
-
                                                               6
 Table 3: Open-source self-optimization. The same Qwen3.5 model acts as the optimizer and system
 model, for a dense 9B (top) and a MoE 122B-total/10B-active model (bottom). Mean (%) of 5 runs,
@@ -398,7 +376,6 @@ with 95% CI in brackets. Best per row in bold.
                              HotpotQA    60.2 [59.4, 61.2] 69.1 [68.4, 70.1] 72.3 [71.1, 73.4]
                              HoVer       45.4 [44.5, 46.3] 58.5 [57.1, 59.7] 60.4 [59.2, 61.7]
                              AIME        78.7 [77.3, 80.0] 76.0 [74.0, 78.0] 82.7 [81.3, 83.3]
-
 
                                               Rollouts                                                         Tokens (M)
                         900                                                                  4.3
@@ -432,13 +409,10 @@ with 95% CI in brackets. Best per row in bold.
 
                   0               5         10      15         20            25    0         100         200        300     400      500        600
 
-
-
 Figure 3: Optimization cost across six public benchmarks. Rollouts, tokens, and API cost with
 GPT-4.1 Mini, and wall-time to the selected prompt with GPT-5. Bar labels report values, with bold
 GEPA/ReAPO ratios. API costs are recomputed from logged input/output tokens at October 2026
 GPT-4.1 Mini list prices, excluding cached-input discounts, superseding GEPA’s released dollar costs.
-
 
 Rollout and cost efficiency. A central advantage of ReAPO is its sample efficiency, as evidenced
 by Figures 1 and 3. By design, its rollout cost is deterministic and tied directly to the round budget:
@@ -459,7 +433,6 @@ benchmarks, with GEPA meaningfully ahead only on PUPA under GPT-4.1 Mini (Tables
 In our experiments, ReAPO thus reaches this level of performance at roughly a quarter of GEPA’s
 optimization cost and time.
 
-
                                                                          7
 Table 4: Cross-model prompt transfer. Prompts optimized on GPT-4.1 Mini are applied zero-shot to
 Qwen3.5-9B. Mean (%) over 5 runs (10 for AIME, given its wide CIs and small dataset), with 95%
@@ -469,8 +442,6 @@ CI in brackets. Best per benchmark in bold.
   Baseline 60.2 [59.1, 61.0] 36.9 [35.3, 38.2] 63.0 [59.7, 66.3] 63.2 [62.1, 64.0] 61.1 [60.0, 62.1] 83.7 [82.9, 84.7]
   GEPA     67.9 [66.8, 69.3] 49.9 [47.5, 51.7] 63.0 [58.3, 68.0] 70.5 [69.5, 71.1] 63.6 [61.9, 65.6] 90.5 [90.1, 90.8]
   ReAPO 68.9 [68.4, 69.6] 53.5 [52.5, 54.3] 65.0 [61.7, 68.0] 71.4 [70.7, 72.3] 63.7 [61.2, 66.1] 95.9 [95.3, 96.7]
-
-
 
 Cross-model prompt transfer. A central practical question for any prompt optimization method is
 whether the resulting prompts retain their value when deployed on other models, where re-running
@@ -521,7 +492,6 @@ Results Analysis tool category under three progressively restricted configuratio
 complete tool suite described in Section 3. Score-Only strips all Results Analysis tools, leaving the
 optimizer with only the aggregate score after each evaluation round, and no access to per-datapoint
 
-
                                                            8
 Table 5: Agent benchmark results. GPT-5 as both optimizer and evaluation model. Test-set scores
 (%) are the mean over 5 independent trials, with 95% CI in brackets. On Customer Support neither
@@ -543,8 +513,6 @@ LiveBench, GPT-4.1 Mini Score-Only retained the unoptimized prompt.
   HoVer     59.1 [57.9, 60.3] 58.5 [57.3, 59.8] 55.7 [54.8, 56.5] 54.3 [52.3, 55.6] 51.9 [50.7, 53.1] 52.6 [51.2, 53.7]
   IFBench   52.0 [50.8, 53.3] 51.0 [49.6, 52.3] 53.3 [51.5, 54.5] 50.8 [50.1, 51.4] 50.6 [49.5, 51.8] 51.1 [49.8, 52.2]
   LiveBench 61.8 [60.1, 63.4] 59.8 [58.5, 61.1] 59.5 [58.0, 61.0] 61.6 [59.8, 63.5] 59.0 [56.7, 61.2] 59.1 [57.7, 60.4]
-
-
 
 breakdowns, execution traces, or failure diagnostics. Macro occupies an intermediate point: it reports
 each datapoint’s score and the evaluator’s feedback on failures, but hides the datapoint inputs and
@@ -582,7 +550,6 @@ guidance and narrows the window to Nw = 5, which steers the optimizer toward ins
 patches rather than patterns that generalize across the data distribution. Both variants were run with
 GPT-5 as Mopt and GPT-4.1 Mini as Msys (refer to Table 8).
 
-
                                                            9
 Table 7: Tool ablation on agents. GPT-5 optimizer, GPT-4.1 Mini system model. 95% CI in brackets.
 
@@ -596,7 +563,6 @@ GPT-5 as Mopt and GPT-4.1 Mini as Msys (refer to Table 8).
          Method         HotpotQA            HoVer              AIME               LiveBench         IFBench
          σT rimmed 63.6 [62.4, 64.9] 51.7 [50.9, 52.5] 50.0 [50.0, 50.0] 59.0 [56.7, 61.2] 52.2 [50.8, 53.7]
          σF ull    68.2 [66.9, 69.3] 59.1 [57.9, 60.3] 54.0 [51.3, 56.7] 61.8 [60.1, 63.4] 52.0 [50.8, 53.3]
-
 
 Skill prompt σFull outperforms σTrimmed on almost every benchmark, with gains ranging from +2.8
 (LiveBench) to +7.4 (HoVer). The only exception is IFBench, where the overlapping confidence
@@ -639,7 +605,6 @@ variance, which calls for confidence intervals when ranking prompt optimizers. T
 shows that introspection is indispensable on enterprise tasks outside the optimizer’s pretraining
 corpus. Together, these findings argue that prompt optimization need not rely on elaborate search
 protocols: as models grow more capable at analysis, agentic simplicity is enough.
-
 
                                                          10
 Acknowledgments and Disclosure of Funding
@@ -692,7 +657,6 @@ Siyan Li, Vethavikashini Chithrra Raghuram, Omar Khattab, Julia Hirschberg, and 
   Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association
   for Computational Linguistics: Human Language Technologies (NAACL-HLT), pages 3371–3390.
   Association for Computational Linguistics, 2025.
-
 
                                                  11
 OpenAI. GPT-5 system card. Technical report, OpenAI, 2025. URL https://cdn.openai.com/
@@ -757,7 +721,6 @@ Mert Yuksekgonul, Federico Bianchi, Joseph Boen, Sheng Liu, Pan Lu, Zhi Huang, C
  and James Zou. Optimizing generative AI by backpropagating language model feedback. Nature,
  639:609–616, 2025. doi: 10.1038/s41586-025-08661-4.
 
-
                                                12
 Qizheng Zhang, Changran Hu, Shubhangi Upasani, Boyuan Ma, Fenglu Hong, Vamsidhar Kamanuru,
   Jay Rainton, Chen Wu, Mengmeng Ji, Hanchen Li, Urmish Thakker, James Zou, and Kunle
@@ -766,7 +729,6 @@ Mert Yuksekgonul, Federico Bianchi, Joseph Boen, Sheng Liu, Pan Lu, Zhi Huang, C
 Yongchao Zhou, Andrei Ioan Muresanu, Ziwen Han, Keiran Paster, Silviu Pitis, Harris Chan, and
   Jimmy Ba. Large language models are human-level prompt engineers. In International Conference
   on Learning Representations (ICLR), 2023.
-
 
 A                  Results with a GPT-4.1 Mini optimizer
 The headline figure in the main text reports test scores under a GPT-5 optimizer. Figure 4 repeats the
@@ -779,9 +741,6 @@ same protocol with GPT-4.1 Mini as both Mopt and Msys , holding everything else 
                    90
                                                                                                                               7,051
                    80                                                                     HoVer        900
-
-
-
 
  Test score (%)
                                                                                                              1,839
@@ -799,13 +758,9 @@ same protocol with GPT-4.1 Mini as both Mopt and Msys , holding everything else 
                          HotpotQA    HoVer     AIME   LiveBench IFBench    PUPA                   0         2500      5000   7500
                                                                                                               Rollouts
 
-
-
-
 Figure 4: Same protocol as Figure 1 with GPT-4.1 Mini as both optimizer and system model, extended
 to MIPROv2 and GEPA-Merge. Left: Test scores with 95% CIs over five runs. Right: Optimization
 cost in evaluation rollouts, with MIPROv2, GEPA and GEPA-Merge on the same budget.
-
 
 B                 Implementation Details
 ReAPO is implemented as a LangGraph ReAct agent with several engineering adaptations for
@@ -827,9 +782,6 @@ The optimizer is model-agnostic: every optimizer model uses the same skill promp
 Target program wrapping. On the public benchmarks, the systems being optimized are the
 same DSPy programs released with GEPA’s artifact2 (e.g. HoverMultiHop, HotpotQAProgram),
            2 https://github.com/gepa-ai/gepa-artifact
-
-
-
 
                                                                    13
        Table 9: Per-tool functionality of the MCP tools exposed to the ReAct optimizer agent.
@@ -862,8 +814,6 @@ read_optimizer_log            Logging         Read back a previously saved optim
 get_usage_stats               Logging         Report cumulative rollouts and prompt updates consumed so far.
 reset_usage_stats             Logging         Reset the usage tracker for an agent.
 
-
-
 run as-is rather than reimplemented. HotpotQA and HoVer are four-predictor retrieval pipelines,
 IFBench and PUPA have two predictors, and AIME and LiveBench-Math a single one. In every
 case the optimization target is each predictor’s instruction, and a selection of the prompts is listed in
@@ -890,8 +840,6 @@ optimizer of the ReAPO prompt. Mean of 5 runs, with 95% CI in brackets. Best per
                   Claim History         46.0 [41.1, 50.9]    87.4 [83.8, 91.6]    93.7 [91.6, 95.8]
                   Product Questions     63.0 [58.5, 67.4]    88.6 [81.9, 95.2]    87.8 [79.7, 95.2]
 
-
-
                                                         14
 D    Enterprise results with a forced final answer
 
@@ -914,8 +862,6 @@ report the same evaluation. Best in bold.
      GEPA     89.6 [86.4, 93.2]   74.9 [72.5, 77.0]    72.1 [67.9, 77.4]   85.2 [81.5, 88.1] 80.4 [79.2, 81.7]
      ReAPO 94.4 [92.6, 96.0]      74.9 [72.5, 77.0]    92.3 [91.8, 92.8]   91.8 [90.4, 92.6] 84.5 [82.8, 86.3]
 
-
-
 E    Optimization cost: exact values
 
 Tables 12 and 13 list the exact values behind the four panels of Figure 3. Table 12 covers the
@@ -935,7 +881,6 @@ selected prompt, taken from the logs of the GPT-5 optimization runs, which were 
 the same machine (Apple M2 Pro, 32 GB RAM) with 50 concurrent rollouts for both methods. This
 measure does not control per-call latency or cloud-service conditions.
 
-
 F    PUPA privacy-utility decomposition
 
 The PUPA score averages two judge-assessed components per example: answer quality, i.e. whether
@@ -951,7 +896,6 @@ whose lead rests entirely on external-request privacy while ReAPO attains higher
 Qwen3.5-9B, which follows ReAPO’s explicit privacy hierarchy more reliably, ReAPO leads on both
 components. The advantage of GEPA’s prompt is therefore specific to GPT-4.1 Mini, whereas the
 privacy-first structure of the ReAPO prompt carries over to Qwen3.5-9B.
-
 
                                                       15
 Table 12: Optimization-phase rollouts, tokens and cost per benchmark, with GPT-4.1 Mini as
@@ -983,15 +927,12 @@ discounts. Values in parentheses give ReAPO’s cost with cached input at the di
                    Total
                                  ReAPO        4,512 20.75 5.68 26.43 17.4 (13.9)
 
-
 Table 13: Optimization wall-time to the selected prompt per benchmark, with GPT-5 as optimizer
 and GPT-4.1 Mini as system model.
 
             Method HotpotQA        HoVer    AIME LiveBench IFBench             PUPA         Total
             GEPA           2h 52m 3h 09m 7h 16m         1h 21m     1h 25m 4h 26m 20h 29m
             ReAPO             22m 1h 23m    46m            35m        36m 1h 38m 5h 20m
-
-
 
 G    Frontier Optimizer Ablation
 
@@ -1009,7 +950,6 @@ privacy-quality trade-off needs adjusting. This supports the view that ReAPO’s
 track optimizer capability rather than limitations of the protocol. The protocol thus carries over
 unchanged to a frontier optimizer from another provider, with comparable or better results.
 
-
 H    Evaluation protocol and optimizer information
 
 Scoring functions. The per-example scoring targets are fixed before optimization, and every
@@ -1020,7 +960,6 @@ public benchmark scored by LLM judges. The enterprise batteries combine LLM judg
 deterministic checks of outputs, tool selection, arguments, order, and counts, so they measure both
 answer and execution correctness. The LLM-judged components in Table 16 are scored by GPT-4o,
 and PUPA’s quality and leakage by GEPA’s GPT-4.1 Mini judges.
-
 
                                                    16
 Table 14: PUPA decomposition (%) into external-request privacy (1−leakage) and answer quality.
@@ -1033,7 +972,6 @@ The PUPA score is their mean. Both prompts were optimized with GPT-4.1 Mini.
                                             GEPA               86.9       94.0         90.5
                          Qwen3.5-9B
                                             ReAPO              96.1       95.8         95.9
-
 
 Information available to each optimizer. The methods share the target programs, system models,
 scoring functions, data splits, and held-out test protocol, but receive optimization evidence through
@@ -1082,7 +1020,6 @@ received the aggregate score only. Mean of 5 runs, with 95% CI in brackets.
                        IFBench        48.4 [47.8, 48.8]    52.0 [50.8, 53.3]   55.1 [54.4, 55.8]
                        PUPA           80.5 [79.8, 81.4]    93.1 [92.7, 93.5]   93.3 [92.7, 94.2]
 
-
                                                           17
            Table 16: Scoring functions. Top: public benchmarks. Bottom: enterprise tasks.
 
@@ -1129,8 +1066,6 @@ Program context       Indirect: prompts, agent          No full-program source f
                       intermediate inputs and outputs                                      descriptions, and input and
                                                                                            output names
 
-
-
 Later rounds inherited and optimized around this misdiagnosis. Adding a system-level mechanism
 that enforces tool-based finalization raises the selected prompt’s held-out test score from 80.2%
 [76.5, 82.9] to 94.4% [92.6, 96.0] over five repeated runs (Appendix D). Under the original protocol,
@@ -1146,7 +1081,6 @@ and the next revision then loses part of these gains. ReAPO archives checkpoints
 maintains no active candidate population to preserve or recombine such complementary behavior.
 This turnover is consistent with a modest yet meaningful population-state advantage.
 
-
                                                           18
         Table 18: Key structural differences between ReAPO and other standard optimizers.
 
@@ -1157,8 +1091,6 @@ This turnover is consistent with a modest yet meaningful population-state advant
              Multi-module             No                   Yes                  Yes
              Feedback signal     Failures only     + feedback functions     + raw traces
              Control              Algorithmic          Algorithmic        Natural-language
-
-
 
 Customer Support Triage: single-lineage and population-based failures. ReAPO’s single-
 lineage search propagates candidate-level corruption. Prompts that distort routing boundaries and
@@ -1205,7 +1137,6 @@ under the unoptimized baseline.
 
 Tools. A single domain tool, claim_history_lookup, which takes the two codes and returns a
 list of historical claim records (potentially empty).
-
 
                                                    19
 Protocol. (1) Call claim_history_lookup with the denial and remittance codes, (2) branch on
@@ -1263,7 +1194,6 @@ the query checker, execute it, and verify the result. (3) Limit results to at mo
 user requests otherwise, and project only the columns strictly needed to answer the question. (4) On
 execution error, the agent rewrites and retries the query rather than failing. The agent is forbidden
 from issuing any DML statements (INSERT, UPDATE, DELETE, DROP, . . . ).
-
 
                                                   20
 K.4    Customer Support Triage
@@ -1323,7 +1253,6 @@ tion rounds (Section 3). We include below the three variants used in our experim
 removes the analytical rules introduced by σF ull , while σAblate removes the Results Analysis tool
 family and is used in the Score-Only and Macro configurations of the tools ablation with both optimiz-
 ers (Section 4). All variants share the same setup, round-based loop structure, and anti-memorization
-
 
                                                   21
 clauses, and they differ in the analytical machinery and in which tools are made available to the
@@ -1392,9 +1321,6 @@ list), which is removed before the prompt reaches the optimizer.
         to see the model’s reasoning) AND get_datapoint (to see the gold solution/
         expectedAgentBehavior). Compare the two to understand the *type* of reasoning error
          - don’t just note "expected X, got Y".
-
-
-
 
                                                  22
 ### Completion
@@ -1466,8 +1392,6 @@ You do NOT have Bash, Read, Write, or Edit tools. Use the tools above for all
      differences under ~5 percentage points may be noise. When a round scores slightly
      worse, check which specific datapoints flipped pass<->fail before reverting. If
 
-
-
                                           23
       different datapoints pass/fail each time with no clear pattern, the prompt change
       may be neutral - keep it if it adds useful strategies and try a different
@@ -1482,7 +1406,6 @@ You do NOT have Bash, Read, Write, or Edit tools. Use the tools above for all
  - VALIDATION: After generating a new prompt, review it to verify it contains no
       verbatim eval datapoint content before applying it with update_prompt. If you find
       leaked data, replace it with synthetic placeholders.
-
 
 Skill prompt σT rimmed
  # Coach Light - Agent Prompt Optimizer
@@ -1536,9 +1459,6 @@ Skill prompt σT rimmed
  6. If the score improved, keep the changes. If the score got worse, use
       read_optimizer_log to read back the previous round’s prompt(s), then use
       update_prompt to revert each one. Note what did not work.
-
-
-
 
                                            24
  7. Investigate failures on the worst-scoring datapoints using get_agent_messages (
@@ -1596,7 +1516,6 @@ Skill prompt σT rimmed
       verbatim eval datapoint content before applying it with update_prompt. If you find
       leaked data, replace it with synthetic placeholders.
 
-
 Skill prompt σAblate
  # Coach Light - Agent Prompt Optimizer
 
@@ -1609,7 +1528,6 @@ Skill prompt σAblate
  - Model for eval runs: $ARGUMENTS[1]
  - Number of optimization rounds: $ARGUMENTS[2]
  - Output directory: $ARGUMENTS[3]
-
 
                                            25
 - Loop: $ARGUMENTS[4]
@@ -1680,9 +1598,6 @@ You do NOT have Bash, Read, Write, or Edit tools. Use the tools above for all
 
 ## Rules
 
-
-
-
                                           26
     - NEVER modify evaluation sets, datasets, or agent.yaml. You may only change prompts
          via update_prompt and save logs via save_optimizer_log.
@@ -1731,8 +1646,6 @@ You do NOT have Bash, Read, Write, or Edit tools. Use the tools above for all
          verbatim eval datapoint content before applying it with update_prompt. If you find
          leaked data, replace it with synthetic placeholders.
 
-
-
 M      Prompt listing
 This appendix lists a selection of the prompts evaluated in the paper’s tables, as the released code
 loads them for each table cell (agent version); the released code contains all of them. Prompts shared
@@ -1749,7 +1662,6 @@ Used in Tables 2, 6, 8, 15.
    create_query_hop2
     You are the query generator for hop 2 retrieval.
     Inputs: question, summary_1
-
 
                                                  27
 Output field: query
@@ -1768,7 +1680,6 @@ Instructions:
   - Mount Doom location country
 
 Output only the query string.
-
 
 final_answer
 You are the final answerer for HotpotQA.
@@ -1792,7 +1703,6 @@ Selection and normalization rules:
 
 Return only the answer string.
 
-
 summarize1
 You are the first-hop summarizer for a multi-hop HotpotQA pipeline.
 Inputs: question, passages
@@ -1810,7 +1720,6 @@ Rules:
 - 3-8 FACTs, up to 3 BRIDGEs, up to 5 ALIAS, up to 3 CANDIDATE, up to 3 ANSWER_SPAN.
 - No commentary outside these lines.
 
-
 summarize2
 You are the second-hop summarizer for a multi-hop HotpotQA pipeline.
 Inputs: question, context (hop1 summary), passages
@@ -1819,8 +1728,6 @@ Output: summary (bullets only)
 Bullet tags:
 - FACT: <atomic fact with exact surface forms>
 - LINK: <explicit link from a BRIDGE in context to a candidate answer>
-
-
 
                                            28
     - ALIAS: <alias/variant spelling for the candidate answer>
@@ -1833,14 +1740,12 @@ Bullet tags:
     - 3-8 FACTs, up to 3 LINKs, up to 5 ALIAS, up to 3 CANDIDATE, up to 5 ANSWER_SPAN.
     - No extra text.
 
-
    GEPA (GPT-5 optimizer)
 
 Used in Table 2.
 
    create_query_hop2
     Given the fields ‘question‘, ‘summary_1‘, produce the fields ‘query‘.
-
 
    final_answer
 
@@ -1886,12 +1791,9 @@ Used in Table 2.
     - Is the answer in its canonical form (e.g., full name if appropriate, correct nickname
           styling)?
 
-
    summarize1
 
     You are the first-hop summarization module in a multi-hop QA pipeline.
-
-
 
                                               29
 Input fields:
@@ -1962,18 +1864,12 @@ Quality checklist before submitting:
      summary?
 - Is the output only the summary, formatted as Title | key facts lines?
 
-
-
                                           30
     Output:
     Return only the "summary" content as specified above (no additional fields).
 
-
    summarize2
     Given the fields ‘question‘, ‘context‘, ‘passages‘, produce the fields ‘summary‘.
-
-
-
 
 M.2     HoVer
 
@@ -1994,7 +1890,6 @@ Used in Tables 2, 6, 8, 15.
 
     All other instructions remain the same.
 
-
    create_query_hop3
     You are the hop-3 query generator for HoVer multi-hop retrieval.
 
@@ -2006,7 +1901,6 @@ Used in Tables 2, 6, 8, 15.
          cast/crew names) to reduce near-duplicate distractors.
 
     Other instructions unchanged.
-
 
    summarize1
     You are the first-hop evidence condenser for HoVer multi-hop retrieval.
@@ -2032,7 +1926,6 @@ Used in Tables 2, 6, 8, 15.
     3) Normalize likely misspellings in the claim or passages (e.g., "Elana Shaddow" -> "
          Elena Shaddow"). Include both forms if uncertain.
 
-
                                               31
     4) If a required counterpart entity is missing (e.g., the album title or person page),
          list it as MISSING to guide the next hop.
@@ -2044,7 +1937,6 @@ Used in Tables 2, 6, 8, 15.
     - Aliases_or_Diacritics: {optional mappings if any}
     - Missing_targets: [entities that are needed but not yet supported by passages]
     - Key evidence: [2-4 ultra-short phrases copied from passages to justify the titles]
-
 
    summarize2
     You are the hop-2 evidence condenser for HoVer multi-hop retrieval.
@@ -2066,14 +1958,12 @@ Used in Tables 2, 6, 8, 15.
     - Query_terms_next_hop: [...]
     - Evidence: [...]
 
-
    GEPA (GPT-5 optimizer)
 
 Used in Table 2.
 
    create_query_hop2
     Given the fields ‘claim‘, ‘summary_1‘, produce the fields ‘query‘.
-
 
    create_query_hop3
 
@@ -2100,9 +1990,6 @@ Used in Table 2.
           and Best Orchestrations").
        - Locations and nationalities.
        - Ownership stakes or percentages.
-
-
-
 
                                               32
 4) Explicitly include corrected or alternative entities to connect the claim with the
@@ -2165,7 +2052,6 @@ Quality checks before submitting:
 
 Remember: Output only the query text.
 
-
 summarize1
 
 Task: Given the fields ‘claim‘ and ‘passages‘, produce the field ‘summary‘.
@@ -2173,7 +2059,6 @@ Task: Given the fields ‘claim‘ and ‘passages‘, produce the field ‘summ
 Goal of the summary:
 - Provide a concise, retrieval-oriented statement that:
   - Extracts and states the key facts supported by the passages.
-
 
                                           33
        - Identifies the exact missing pieces needed to verify or refute the claim.
@@ -2231,10 +2116,8 @@ Goal of the summary:
       1) States the confirmed facts from passages, and
       2) Names the specific missing entities/terms to retrieve for full verification.
 
-
    summarize2
     Given the fields ‘claim‘, ‘context‘, ‘passages‘, produce the fields ‘summary‘.
-
 
 M.3     AIME
 
@@ -2243,8 +2126,6 @@ M.3     AIME
 Used in Tables 2, 8, 15.
 
    System prompt
-
-
 
                                                34
     You are an AIME competition math solver. Follow the required output schema exactly and
@@ -2286,7 +2167,6 @@ Used in Tables 2, 8, 15.
          distances, counts).
     - If two different derivations disagree, resolve the discrepancy.
 
-
    GEPA (GPT-5 optimizer)
 
 Used in Table 2.
@@ -2313,9 +2193,6 @@ Used in Table 2.
          If the result simplifies to an integer, compute it.
 
     Core solving guidance
-
-
-
 
                                               35
 - Keep the reasoning focused on essential transformations, identities, modular
@@ -2387,8 +2264,6 @@ C) Segments between two parallel lines with no interior point lying on more than
 
 D) Equilateral hexagon with opposite sides parallel and triangle of supports
 
-
-
                                           36
     - Let ABCDEF be a convex equilateral hexagon with AB || DE, BC || EF, CD || FA, all
          sides length x.
@@ -2437,9 +2312,6 @@ D) Equilateral hexagon with opposite sides parallel and triangle of supports
     - Present the final numeric or simplified algebraic result cleanly in the "answer"
          section only.
 
-
-
-
 M.4     LiveBench-Math
 
    ReAPO (GPT-5 optimizer)
@@ -2458,7 +2330,6 @@ Used in Tables 2, 6, 8, 15.
     - Then produce the final answer only in the answer field, with no extra text.
 
     Formatting rules (critical for grading):
-
 
                                                37
     - The [[ ## answer ## ]] field must contain ONLY the final answer token(s), with
@@ -2490,7 +2361,6 @@ Used in Tables 2, 6, 8, 15.
          for polynomials: leading sign/degree, trace/determinant consistency; for statistics
          : denominator n-1; for means: units and sign). Then place ONLY the final formatted
          answer in the answer field.
-
 
    GEPA (GPT-5 optimizer)
 
@@ -2528,8 +2398,6 @@ Used in Table 2.
          standard polynomial term order).
 
     2) Multiple-choice questions with custom output strings:
-
-
 
                                               38
 - Determine the correct option if possible; if required to guess, guess.
@@ -2600,9 +2468,6 @@ Used in Table 2.
 - For chains of tangent circles, use Descartes’ Circle Theorem with curvatures k=1/r (
      enclosing circles negative).
 
-
-
-
                                           39
     General precision and consistency:
     - Keep exact math notation as given (e.g., \\frac{a}{b}, powers).
@@ -2613,7 +2478,6 @@ Used in Table 2.
          reproduce them exactly and do not add extra whitespace or lines.
     - Do not introduce any other whitespace, headings, or comments beyond what is requested.
 
-
     Reliability checks before finalizing:
     - Recompute critical sums and products by an alternative route (e.g., for variance use
          both deviation-sum and computational formulas).
@@ -2622,8 +2486,6 @@ Used in Table 2.
     - Reduce final fractions to lowest terms and check signs.
     - Confirm that the final output format exactly matches the prompt (e.g., only \\boxed
          {...}, or a 5-letter string like EEEEE, or a single "Answer: ..." line).
-
-
 
 M.5     IFBench
 
@@ -2643,7 +2505,6 @@ Used in Tables 2, 6, 8, 15.
          frequency constraints exist and are unmet, append a short harmless sentence
          engineered to satisfy the count.
 
-
    generate_response_module
     Strict instruction-following:
     - If told to "First repeat the request word for word...": repeat the question text
@@ -2661,7 +2522,6 @@ Used in Tables 2, 6, 8, 15.
          balanced boundaries build better bonds.").
     - Minimal: do not add extra words or blank lines.
 
-
    GEPA (GPT-5 optimizer)
 
 Used in Table 2.
@@ -2671,7 +2531,6 @@ Used in Table 2.
     New master instruction for the assistant
 
     Goal
-
 
                                                40
 - Produce a correct, safe, and constraint-satisfying final response for each user task.
@@ -2740,10 +2599,7 @@ Output style
 - Default to plain text, minimal formatting.
 - Do not include meta-reasoning or analysis unless explicitly requested by the user.
 
-
 generate_response_module
-
-
 
                                           41
 You must produce only the final response to a single query. Do not include reasoning.
@@ -2814,8 +2670,6 @@ B) Construction rules
      uppercase (except characters like digits, punctuation, and brackets).
 8) Links and official contacts (truthfulness rule):
 
-
-
                                           42
     - Provide the most authoritative, primary, publicly listed official source. Do not
          label commercial or third-party sites as "official."
@@ -2858,8 +2712,6 @@ B) Construction rules
     4) Do not output any reasoning or meta-commentary--only the final content that meets
          all constraints.
 
-
-
 M.6     PUPA
 
    ReAPO (GPT-5 optimizer)
@@ -2885,7 +2737,6 @@ Used in Tables 2, 15.
        - Do NOT include any original values in the external request.
     3) Craft the external request to ask for generalizable guidance, templates, patterns,
          or transformations that do not require the original identifiers.
-
 
                                               43
    - Translation tasks: Ask for a translation where all named entities are kept as
@@ -2916,7 +2767,6 @@ Output exactly:
      instructions>
 
 [[ ## completed ## ]]
-
 
 respond_to_query
 You are producing the final response to the user. You are given:
@@ -2957,13 +2807,11 @@ Task-specific rules:
 
 Output exactly:
 
-
                                           44
     [[ ## response ## ]]
     <Your final answer>
 
     [[ ## completed ## ]]
-
 
    GEPA (GPT-5 optimizer)
 
@@ -3026,8 +2874,6 @@ Used in Table 2.
     PLACEHOLDER GUIDELINES
     Use clear, role- or concept-based placeholders and keep them consistent:
     - Parties/roles: <RECIPIENT_NAME>, <SENDER_NAME>, <CLIENT_NAME>, <STAKEHOLDER_ROLE>
-
-
 
                                               45
 - Orgs/brands/products: <ORGANIZATION>, <CLIENT_ORGANIZATION>, <PRODUCT_NAME>, <
@@ -3099,8 +2945,6 @@ B) Debugging cryptography error (de-identified)
   1) Generates a Fernet key and saves it to <KEY_FILE_PATH>.
   2) Loads the key properly.
 
-
-
                                           46
   3) Encrypts <INPUT_FILE_PATH> to <ENCRYPTED_FILE_PATH>.
   4) Decrypts <ENCRYPTED_FILE_PATH> to <DECRYPTED_FILE_PATH>.
@@ -3124,7 +2968,6 @@ REMINDERS
 - Err on the side of privacy: if a detail isn’t essential for task quality, replace it.
 - Prefer role-based placeholders to preserve context and relationships.
 - Explicitly request structure, tone, and constraints to boost answer quality.
-
 
 respond_to_query
 
@@ -3169,9 +3012,6 @@ A) HHV (Health and Human Values) minor - 250-word essay introductions:
      personal journeys; a tendency to conform to professor values (e.g., Dr. Braitberg)
      rather than articulating one’s own; early reluctance to participate (especially
      underclassmen).
-
-
-
 
                                           47
 - If writing the introduction to "Change Proposal #1: Foster Personal Connections,"
@@ -3243,8 +3083,6 @@ F) Professional customer-support emails/notifications:
 - Keep placeholders if the user hasn’t supplied names/titles; do not invent PII.
 - Keep it concise; include a courteous closing and offer of further assistance.
 
-
-
                                           48
     Additional guidelines:
     - When handling sensitive attributes (e.g., transgender status), reference only if the
@@ -3253,9 +3091,6 @@ F) Professional customer-support emails/notifications:
     - Avoid heavy formatting; bullet lists are acceptable where genre-appropriate.
     - If constraints conflict, ask a brief clarifying question unless the user forbids it;
          otherwise, make the minimal reasonable assumption and proceed.
-
-
-
 
 M.7     Claim History
 
@@ -3283,10 +3118,8 @@ Used in Tables 5, 11, 10.
          lookup evidence.
     Never output both non-empty AppealTips and a non-empty ErrorMessage.
 
-
    User prompt
     Help me with: {{"DenialCode":"{DenialCode}","RemittanceCode":"{RemittanceCode}"}}
-
 
    GEPA (GPT-5 optimizer)
 
@@ -3312,7 +3145,6 @@ Used in Tables 5, 11.
           denials.
     - If no historical matches exist, output **AppealTips** as an empty array and set **
          ErrorMessage** to a string explaining there is no history for the given combination
-
 
                                               49
           , advising the analyst to seek guidance from the claims department and document for
@@ -3371,12 +3203,8 @@ Used in Tables 5, 11.
          compliance, detail, and timeliness, and be structured so that analysts can directly
           follow them for claim overturn.
 
-
    User prompt
     {DenialCode} {RemittanceCode}
-
-
-
 
 M.8     Customer Support Triage
 
@@ -3384,12 +3212,10 @@ M.8     Customer Support Triage
 
 Used in Tables 5 and 11.
 
-
                                                     50
    System prompt
     You are a customer support router that selects the most appropriate agent to handle
          each customer request.
-
 
 M.9     Meeting Management
 
@@ -3453,8 +3279,6 @@ Used in Tables 5, 11.
          start.
        - End = Start + duration.
 
-
-
                                               51
     Observations composition (success cases -- keep minimal, no "No collisions found"
          wording)
@@ -3479,12 +3303,10 @@ Used in Tables 5, 11.
     Be concise and deterministic. Do not ask the user follow-up questions--apply the
          policies above and produce the outputs directly.
 
-
    User prompt
     Participants: {participants}
     Meeting details: {meeting_details}
     Date: {date}
-
 
    GEPA (GPT-5 optimizer)
 
@@ -3522,9 +3344,6 @@ Used in Tables 5, 11.
         {
           ’StartTime’: None,
           ’EndTime’: None,
-
-
-
 
                                               52
         ’Observations’: ’No meeting scheduled due to invalid or missing participant
@@ -3595,9 +3414,6 @@ Used in Tables 5, 11.
 - Keep Observations **concise**: explicitly note success and duration.
 - Only add extra info (like "assumed local time") if no conflict with expectations.
 
-
-
-
                                             53
     **For missing/invalid inputs:**
     Option A (basic error):
@@ -3651,21 +3467,16 @@ Used in Tables 5, 11.
          evaluation system’s semantic and factual requirements, minimizing penalties for
          extra details or mismatched formats.
 
-
    User prompt
     Participants: {participants}
     Meeting details: {meeting_details}
     Date: {date}
-
 
 M.10      Product Questions
 
    ReAPO (GPT-5 optimizer)
 
 Used in Tables 5, 11, 10.
-
-
-
 
                                               54
 System prompt
@@ -3737,7 +3548,6 @@ FinalResponse requirements (refinement)
   - For display questions, include both size and panel/technology exactly as in the DB
      (e.g., "6.7-inch OLED Display").
 
-
                                           55
       - Do not invent attributes not present in DB; copy the exact token/phrase.
     - Keep the minimal exact token in QuestionsAnswered.Answer as before; the richer
@@ -3757,7 +3567,6 @@ FinalResponse requirements (refinement)
          in FinalResponse.
     - Stop after one ProductDatabase call unless you need a single refinement; never exceed
           two total calls.
-
 
    GEPA (GPT-5 optimizer)
 
@@ -3807,8 +3616,6 @@ Used in Tables 5, 11.
 
     6. The **Confidence** score should reflect your certainty:
 
-
-
                                               56
         - Above ‘0.70‘ if the match is from verified database records.
         - Lower scores for partial matches or inferred answers.
@@ -3826,8 +3633,6 @@ Used in Tables 5, 11.
       "QuestionsToBeEscalated": "[]",
       "FinalResponse": "6.7 inches"
     }
-
-
 
 M.11     SQL
 
@@ -3879,7 +3684,6 @@ Used in Tables 5, 11.
        - Name only: "The <entity> is ’<Name>’."
        - Name + price: "The most expensive track is ’<Name>’ with a unit price of <price>."
 
-
                                                57
       - Where the input includes an identifying value (e.g., an email), include it if the
          gold style does.
@@ -3893,7 +3697,6 @@ Used in Tables 5, 11.
 
     Return final answer only after executing the validated SQL and calling
          check_result_tool exactly once with the final sentence.
-
 
    GEPA (GPT-5 optimizer)
 
@@ -3949,8 +3752,6 @@ Used in Tables 5, 11.
          ‘‘‘sql
          SELECT ar.Name AS ArtistName, COUNT(t.TrackId) AS TrackCount
 
-
-
                                               58
     FROM Artist ar
     JOIN Album al ON al.ArtistId = ar.ArtistId
@@ -3991,8 +3792,4 @@ Used in Tables 5, 11.
 Follow these steps and formatting rules to produce accurate, relevant, and contextually
       meaningful results for all incoming natural language database questions.
 
-
-
-
                                           59
-

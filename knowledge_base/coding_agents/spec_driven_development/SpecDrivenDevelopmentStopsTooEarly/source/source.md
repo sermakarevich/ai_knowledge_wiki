@@ -31,4 +31,3 @@ Discipline shared across tiers: specialist drafts, consistency check against ups
 When to use: not for one feature (pure ceremony). Earns keep when features aren't obvious — greenfield nontrivial size, anything where six features in you'd discover architecture by archaeology.
 
 Implementation: two skills — project-blueprint and spec-driven-dev — plan document is the file one produces and the other consumes. Source: github.com/leecgeorge/telescoping-sdd.
-
