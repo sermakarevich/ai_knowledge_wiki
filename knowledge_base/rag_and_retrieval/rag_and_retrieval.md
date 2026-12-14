@@ -19,6 +19,8 @@ See also: [[../graph_rag/graph_rag|GraphRAG]] — graph-based RAG has its own ca
 - [[Query2docQueryExpansionWithLargeLanguageModels/summary]] — LLM writes a short answer passage appended to the query, adding useful terms that bridge vocabulary mismatch and boost both BM25 and dense retrieval.
 - [[AuctusADatasetSearchEngineForDataDiscoveryAndAugmentation/summary]] — Auctus searches inside dataset tables, not just descriptions, supporting keyword, spatial, and temporal queries plus joinable and unionable table discovery.
 - [[OnEdgeGirthRegularGraphsLowerBoundsAndNewFamilies/summary]] — Studies networks where every link lies in same number of shortest loops, giving size limits and new examples from finite geometry.
+- [[ShoppingQueriesDatasetALargeScaleEsciBenchmarkForImprovingProductSearch/summary]] — Large multilingual dataset of real shopping queries with ESCI relevance labels, focused on hard cases, plus three ranking and classification benchmarks.
+- [[SemanticsAwareDatasetDiscoveryFromDataLakesWithContextualizedColumnBasedRepresentationLearning/summary]] — Learns column meanings from table context without labels to find combinable tables, beating prior methods in accuracy and speed at tens-of-millions scale.
 
 ## Research
 
