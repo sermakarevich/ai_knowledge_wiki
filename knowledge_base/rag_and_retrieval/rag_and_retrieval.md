@@ -12,6 +12,14 @@ Retrieval-augmented generation, chunking strategies, document segmentation, know
 
 See also: [[../graph_rag/graph_rag|GraphRAG]] — graph-based RAG has its own category, including the curated top-10 materials collection.
 
+- [[DensePassageRetrievalForOpenDomainQuestionAnswering/summary]] — Learned dense passage retrieval finds answer passages far better than word matching, lifting open-domain QA accuracy across benchmarks.
+- [[ColBERTv2/summary]] — Late-interaction retrieval improved with distilled hard-negative training and residual compression, cutting index size greatly while keeping strong in-domain and zero-shot accuracy.
+- [[SpladeV2SparseLexicalAndExpansionModelForInformationRetrieval/summary]] — Learned sparse retrieval that weights and expands query and document terms, adding max pooling, a document-only variant, and reranker distillation for fast accurate first-stage search.
+- [[OptimalRandomizedQuadratureForWeighted/summary]] — Randomized quadrature beats fixed-point rules for weighted smooth functions on the ball, except in one borderline case where randomness adds nothing.
+- [[Query2docQueryExpansionWithLargeLanguageModels/summary]] — LLM writes a short answer passage appended to the query, adding useful terms that bridge vocabulary mismatch and boost both BM25 and dense retrieval.
+- [[AuctusADatasetSearchEngineForDataDiscoveryAndAugmentation/summary]] — Auctus searches inside dataset tables, not just descriptions, supporting keyword, spatial, and temporal queries plus joinable and unionable table discovery.
+- [[OnEdgeGirthRegularGraphsLowerBoundsAndNewFamilies/summary]] — Studies networks where every link lies in same number of shortest loops, giving size limits and new examples from finite geometry.
+
 ## Research
 
 - [[QuestionIndexingEmbeddingAlignmentTagMatching/index|2026-10-17]] — question-to-question indexing, retriever-side alignment, and tag/schema matching for RAG.
