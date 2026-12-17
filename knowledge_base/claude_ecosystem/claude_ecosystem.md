@@ -4,6 +4,7 @@ Research and documentation on **Anthropic's Claude models and Claude Code** — 
 
 ## Papers
 
+- [[anthropic_exam/summary]] — Three Anthropic Academy courses collected whole (Claude Code 101, AI Fluency, Claude 101): transcripts, full lesson texts, per-lesson summaries and course maps, built Oct 2026.
 - [[AnthropicAlwaysOnAgentsGuide/summary]] — Pointer only: Anthropic's guide to the core primitives of always-on agents (events and related machinery). Placeholder until the full guide is distilled.
 - [[ClaudeCodeAutoMode/summary]] — Two-layer classifier (prompt-injection + transcript) enables safe autonomous Claude Code; 0.4% false-positive rate.
 - [[ClaudeCodeDynamicWorkflows/summary]] — JavaScript scripts executed by the runtime orchestrate up to 1,000 subagents per run; plan lives in code not context, enabling scale, resumability, and adversarial cross-checking.

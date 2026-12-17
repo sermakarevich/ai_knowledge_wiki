@@ -1,80 +1,147 @@
 > [[index|Wiki]] | [[summary|Summary]] | [[beginner|Beginner]] | [[intermediate|Intermediate]]
-
 # Expert Analysis: Freehand: The Bitter Lesson Comes to Agent Harnesses
-
 ## Claims vs. evidence
-
-The headline claim — frontier models score higher at lower cost when the harness decides less — is unusually well supported.
-Across all 11 frontier model-benchmark settings Freehand holds both the highest score and the lowest per-task cost, with the fastest average runtime, and the aggregate lead over first-party harnesses (+5.1 pp at 49% lower cost) is significant at p < 0.001 with wins in all 11 settings.
-
-The decomposition of *why* is the strongest part: ablations inside the same Freehand loop show strategy and execution freedom carry the gain, not memory tricks.
-Restoring Codex's prompt and toolset lowers accuracy by 3.8 pp on Agents' Last Exam and 2.5 pp on Terminal-Bench 4 while raising cost 68% and 53% with roughly doubled input tokens; removing model-side self-management leaves accuracy statistically unchanged while raising cost 19% and 7%.
-
-The crutch-to-cage crossover is the paper's load-bearing second claim, and it survives the obvious objection that baselines were weak.
-The identical DeepSeek Harness that helps its smaller model by 5.1 pp trails Freehand by 6.0 and 4.4 pp on frontier models, and the pooled difference-in-differences reversal is +11.0 pp and highly significant.
-
-Mechanism trajectories make the statistics concrete rather than decorative.
-Model-written scripts batch up to 14 GUI actions per call where Codex spends hundreds of single-action calls; grep over converted text avoids re-sending a 78-page PDF every turn; workload-matched waits of up to 24 minutes in one call replace hundreds of polling steps; a ~200-word prompt passes a benign docking task where a 3,000-word first-party prompt refuses in every run.
-Leave-one-benchmark-out analysis rules out single-benchmark dominance: dropping any entire benchmark leaves +4.80 to +5.52 pp and 40.0% to 54.2% cost reduction, all p < 0.001.
-Even against the adversarially chosen best baseline per setting, Freehand still leads by +2.7 pp at 38.6% lower cost.
-Cost savings are broad-based rather than outlier-driven: 38 of 42 comparisons reach unadjusted significance on cost, and rank-based checks confirm lower cost on most individual tasks.
-
+The central claim is unusually strong and unusually well supported:
+across 11 model-benchmark settings Freehand strictly dominates every baseline
+in both score and cost, averaging 63.2% vs 58.4% for first-party harnesses
+at $3.41 vs $6.48 per task, or +5.1 pp at 45% lower cost,
+with the fastest normalized mean runtime at 31.7 min.
+The design is minimal but complete: a ~200-word descriptive prompt,
+a single `bash(command, timeout_s?)` with 1–86,400 s range and 120 s default,
+plus editable `transcript.json` and a per-turn meter reporting context size, tokens, cost and elapsed time.
+It is tested without model- or domain-specific tuning across Terminal-Bench 4, TB-Science, Agents Last Exam, OSWorld 2.1 and AutomationBench
+on GPT-6-astra and Claude Opus 5.5 plus Gemini 4 Carbon on TB4,
+with pinned versions in identical containers and official verifiers.
+Cost tracing is unusually granular: the static prefix falls
+from 5.2–15.1K to ~0.35K tokens, and cumulative input falls 44–91% per setting,
+e.g. 12.51M to 1.12M on OSWorld Astra and 2.70M to 0.59M on ALE Astra,
+driven by fewer higher-density turns rather than truncation tricks.
+Controlled ablations inside the same loop separate causes cleanly:
+removing self-management leaves accuracy unchanged
+while raising cost 18% on ALE and 5% on TB4,
+whereas restoring Codex prompts and tools drops accuracy 2.5–3.8 pp
+while inflating cost 52–67%.
+Bash-only mini-swe-agent trails by 3.5 pp at 30% higher cost
+with nearly double the cross-round variance,
+isolating the penalty of its six-step template and hardcoded 30 s timeout.
+The crutch-to-cage reversal is tested directly rather than asserted:
+the same presets that help lower-tier models by +5.1 to +6.7 pp
+hurt frontier models by −2.5 to −7.6 pp,
+with a pooled difference-in-differences of +11.0 pp
+on the shared 63 TB4 tasks at p < 0.001.
+Statistical treatment exceeds the norm for harness papers:
+task-level paired permutation with 50K assignments,
+two-level cluster bootstrap with 20K replicates,
+Holm correction over 42 comparisons, plus Wilcoxon and t-test checks.
+Leave-one-benchmark-out stability holds at +4.8 to +5.5 pp,
+and a same-machine same-API 5-way lockstep rerun over 44 tasks confirms Freehand fastest
+at 6.25 min and highest scoring at 69.1%, vs 1.17–1.62x slower rivals.
+That said, strength of the aggregate does not imply strength of every cell:
+on small binary suites with N=63–70, individual 2–6 pp leads are underpowered
+and only 25/42 reach unadjusted p < 0.05,
+so the paper correctly leans on stratified aggregates
+rather than per-setting significance.
 ## Genuinely new vs. repackaged
-
-Genuinely new is the simultaneous removal of all three prescription axes — strategy, interfaces, memory — in one general-purpose harness with zero per-model tuning.
-Prior rethinks stayed narrow: Python-code tool calls, single-domain MLE and analytics orchestrators, or empirical per-setting selection among existing harnesses, without questioning the presets inside general-purpose harnesses themselves.
-
-Genuinely new is also the capability-conditioned framing with a same-harness control.
-Earlier parallel work argued external control remains essential or amplifies open-ended performance, but those studies used weaker or non-thinking models; Freehand shows the sign flips with frontier reasoning models.
-
-Repackaged, or at least unsurprising, is each component in isolation.
-Single-bash agents, transcript editing, and cost meters all existed before; mini-swe-agent already exposed only bash yet trails Freehand by 3.5 pp at 35% higher cost, which the paper attributes to its six-step template and fixed 30-second timeout.
-The audit itself is valuable synthesis rather than invention: static prefixes from ~15.1K down to ~0.35K tokens, 4–34 tools per harness, and threshold auto-compaction at 80–90% of window were documented, not discovered, behaviors.
-
+The Bitter Lesson framing, ReAct loop and minimalist instinct are not new:
+Pi is explicitly credited as the conceptual precursor,
+and Patel et al., Brilliantov et al. and Li et al.
+already questioned outer orchestrators or selected among harnesses.
+What is new is the unit of analysis plus the simultaneous return
+of all three decisions with levers:
+prior minimalism removed tools but kept fixed timeouts,
+templates and append-only history,
+whereas Freehand returns strategy, execution timing and memory curation together
+and supplies the means — self-timed waits, native-format transcript editing including screenshot insertion and pruning, and a meter instead of rules.
+Empirically new is the horizon-selective self-management result:
+untouched history on 97.8–99.8% of ~14-turn AutomationBench tasks,
+rising to 58.6–64.3% edits on TB-Science
+and 77.8–91.7% on GUI OSWorld,
+with a matched science task capping peak context 5.0x lower via six subtask-boundary resets.
+Also new is the cross-domain generality proof with one unchanged harness:
+beating GUI-equipped stacks on OSWorld at 29–47% of first-party cost
+without any MCP desktop tools shows programmatic `pyautogui` plus cropped checks can dominate
+pixel-click toolchains when the model chooses the abstraction level.
+The mechanism case studies repackage a familiar lesson — wrappers anchor behavior — but quantify it well:
+one `read` loading a 78-page filing costs 9.09M tokens vs 1.16M via `pdftotext` plus `grep`, and a 30 s cutoff turns one wait
+into 334 polls at 10x cost.
 ## Weaknesses and blind spots
-
-Per-setting statistical power is thin where it matters most.
-Only 7 of 11 first-party score comparisons reach unadjusted p < 0.05 and 4 of 11 survive Holm correction; on small N=63–70 benchmarks several headline gaps (e.g. +2.5 pp over Codex on Terminal-Bench 4, +1.0 pp over Claude Code on TB-Science) have confidence intervals crossing zero.
-
-Runtime superiority is real on average but not universal.
-Freehand runs longer than Codex on TB-Science GPT-6-astra by 23.5 minutes, where Codex terminates earlier with lower pass rates; the controlled lockstep rerun confirms fastest overall at 6.25 minutes, but several cells show baselines faster, so "faster" means cheaper-per-success, not always fewer wall-clock minutes.
-
-Scope is frontier-reasoning-models only, by the authors' own data.
-On three lower-tier models first-party harnesses still win by 5.1–6.7 pp, so any team serving mixed model tiers cannot simply delete scaffolding.
-
-Operational risks of full autonomy are under-examined.
-Mutable transcript.json with revert-on-malformed error feedback, model-set timeouts up to 86,400 seconds, and shell-only GUI control via generated scripts all assume a competent, well-behaved model inside isolated containers or VMs; the paper says little about failure modes when the model prunes badly, waits wrongly, or scripts destructively outside benchmark sandboxes.
-Context-editing behavior itself is highly horizon-dependent and model-dependent: untouched on 99.8% of short AutomationBench tasks, but 59–64% of TB-Science episodes and 78–92% of OSWorld tasks with ~23–25 edits per task, so savings do not transfer uniformly.
-On OSWorld 2.1 Freehand intentionally omits all domain-specific MCP tools and operates through bash alone, which is elegant in a benchmark VM but untested against production desktop-governance, accessibility, and safety constraints.
-
-Cost accounting favors Freehand's design almost by construction.
-Unified list-price accounting with normalized net time excluding backoff waits is principled, but Gemini CLI cost records with incomplete logs are lower bounds, and cache-rebuild penalties from transcript editing trade partial rebuilds for permanently lower volume — a tradeoff whose price sensitivity across vendors is not stressed.
-
+Model availability blocks independent replication:
+GPT-6-astra, Opus 5.5, Gemini 4 Carbon and lower-tier Sol,
+Sonnet 5.5 and V4.1 Flash are future or private models
+evaluated at `high` reasoning effort,
+so readers cannot rerun the 191 rounds
+and must trust pinned versions and unified list-price accounting.
+Cost and runtime accounting, while careful, remains synthetic:
+list prices with 1.25x cache-write factors,
+incomplete baseline telemetry treated as conservative lower bounds,
+and dual-factor runtime normalization with R² 0.89–0.996 probes
+plus a small 44-task lockstep validation
+leave room for endpoint, caching and concurrency artifacts.
+The ~200-word core prompt is load-bearing
+yet only carried as a figure image in the available text,
+and the transcript-editing protocol —
+adopt-if-well-formed else revert with error —
+is specified briefly, leaving prompt sensitivity,
+malformed-edit rates and failure recovery largely unreported.
+Safety and robustness are under-examined:
+raw `bash -lc` with 24-hour timeouts,
+model-edited native message arrays and base64 image injection
+widen prompt-injection, destructive-command and context-poisoning surface,
+while boundaries are delegated to unspecified permissions,
+sandboxing and budgets.
+Scope is single-agent and benchmark-bound:
+no multi-agent orchestration, no A4/A5 execution-control
+or sub-agent ablation beyond cost summation,
+no live web, long-lived stateful or adversarial environments,
+and OSWorld comparison is asymmetric
+since baselines carry MCP desktop overhead Freehand avoids by design.
+Finally, the heavy-prompt pathologies —
+Turn-1 false refusals on benign `zdock`
+and user over-reliance on `ff5_public_reconstruction` —
+rest on few paired trajectories, suggestive rather than prevalence-quantified,
+and the automatic-harness-evolution critique leans on Zhao et al.
+without a direct Freehand-vs-evolved-harness comparison.
 ## Applicability
-
-The result generalizes best to long-horizon, tool-heavy, context-heavy work on frontier reasoning models: terminal work, science workflows, OS GUI tasks, and document-heavy research assistance.
-It generalizes worst to small or non-reasoning models, short deterministic tasks, and locked-down enterprise environments where auditability, least privilege, and deterministic tool use matter more than raw score per dollar.
-
-**Relevance to my work**
-
-- AI/ML engineering: default to minimal outer orchestration for strong models — one shell-like primitive, model-set timeouts, no hard-coded six-step checklists — and verify with same-loop ablations before adding prompts or wrappers, since restored presets cost +53–68% and lose accuracy.
-- Agentic systems: treat prompt length and tool count as cost centers to be audited longitudinally, because hidden instruction stacks expand across releases; prefer descriptive prompts stating what is *not* decided over prescriptive workflows, loop checkers, and budget reminders.
-- Elisabetta data platform: for document-heavy pipelines, forbid whole-file reader tools that re-send large contexts every turn; convert once and grep selectively, since the PDF case cut tokens from 9.09M to 1.16M at equal accuracy, and add a per-turn meter (turn, context size, tokens, cost, elapsed time) so agents can prune stale outputs at subtask boundaries.
-- Platform policy: keep scaffolding as a capability-gated fallback — first-party-style presets for weaker or cheaper models, Freehand-style autonomy for frontier models — rather than one harness for all tiers, given the measured 5–7 pp crossover in each direction.
-
+The pattern should transfer wherever a frontier reasoning model
+pays per-token overhead to satisfy harness rituals it could have skipped:
+terminal and scientific computing, document-heavy research,
+GUI automation and enterprise workflows all show the same direction,
+with larger gains on longer horizons.
+The boundary condition is capability-gated:
+keep prescriptive workflows, file wrappers and auto-compaction
+for weaker or non-thinking models where they still add +5–7 pp,
+and strip them only for frontier models that demonstrably pipeline,
+wait synchronously and prune at subtask boundaries.
+Do not copy the artifact literally without the levers:
+a single `bash` with a fixed timeout, no editable memory
+and no cost feedback reproduces mini-swe-agent and Terminus-2 failures,
+not Freehand gains.
+- **Relevance to my work**
+  - *AI/ML engineering:* replace fixed 30–120 s timeouts and poll-then-`tail` loops with model-chosen `timeout_s` per workload; let fitting, build and eval jobs wait synchronously and emit checkpoint files the model can `grep` instead of streaming full logs into context.
+  - *Agentic systems:* shrink static prefixes and tool schemas first — they are paid every turn — then add back only measured guardrails; expose transcript-style editable memory plus a turn, token, cost and time meter before adding reminders, loop checkers or sub-agent fan-out.
+  - *Elisity data platform:* apply horizon-selective curation to pipeline and investigation agents: leave short lineage or lookup traces untouched, prune verbose scan, profile and notebook outputs at subtask boundaries, and prefer `pdftotext` plus selective `grep`/`sed` over loading full filings, tickets or packet captures into context.
 ## What this changes
-
-It shifts the default hypothesis for harness design on frontier models from "add guidance until it works" to "remove guidance until it breaks."
-Future work should test minimal control, model-managed memory, and model-set pacing as the starting point, and justify each added rule, tool, or compactor by controlled ablation rather than by intuition.
-
-It reframes competing findings instead of merely contradicting them.
-Claims that external control remains a bottleneck stronger models cannot eliminate, and that complex harnesses amplify open-ended tasks, are recast as true-but-tier-specific: true where presets are a crutch, false where they are a cage.
-
-It makes cost a first-class harness metric alongside score.
-The consistent pattern — leaner turns, fewer re-sent tokens, workload-matched waits — shows cost reduction comes mostly from strategy and execution freedom, with self-managed memory as a further long-horizon saving, not from cheaper models or shorter timeouts.
-
+It inverts the default harness bet: for frontier models,
+start from nothing prescribed and justify each added rule,
+tool or compactor by measured score-per-dollar,
+rather than starting from a full coding CLI and justifying each removal.
+It reframes context management from infrastructure event to agent skill:
+threshold auto-compaction becomes a fallback,
+while the primary path is model-initiated pruning,
+condensing and screenshot lifecycle management guided by a meter,
+with cache-rebuild cost accepted as the price of permanently lower future volume.
+It makes timeout and pacing first-class model decisions:
+duration is workload evidence, not a safety constant,
+and polling, `write_stdin` loops and reminder doublings
+should be treated as harness bugs when a synchronous wait was available.
+For researchers, it raises the bar for harness claims:
+task-paired permutation, hierarchical bootstraps, Holm control,
+leave-one-benchmark-out and matched lockstep reruns become the expected package,
+and any result from weaker models needs retesting on frontier reasoning models
+before it guides design.
 ## Verdict
-
-Strong evidence for a real, significant, mechanism-explained effect on frontier reasoning models, with honest limits: weak per-setting power on small benchmarks, non-universal runtime wins, no license to strip guardrails outside sandboxes, and an explicit reversal on weaker models.
-Worth internalizing as a design principle now and piloting where sandboxing and frontier models coincide, not as a wholesale production migration today.
+Strong evidence for a real, economical and general effect,
+tempered by non-reproducible models, synthetic pricing
+and unaddressed safety surface —
+compelling enough to prototype now, not yet to standardize on.
 **trial**

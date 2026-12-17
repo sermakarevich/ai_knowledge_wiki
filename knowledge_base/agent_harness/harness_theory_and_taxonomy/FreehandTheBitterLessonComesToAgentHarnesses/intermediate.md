@@ -2,172 +2,189 @@
 
 # Freehand: The Bitter Lesson Comes to Agent Harnesses — Intermediate
 
-This guide is for a practitioner who already builds or operates coding agents and wants to understand what Freehand
-changes, why it works on strong models, and when to copy its choices.
-
 ## The problem
-
-Modern general-purpose harnesses — the surrounding code that prompts the model, provides tools, and manages memory —
-make a large number of decisions before the model ever sees the task. System prompts prescribe workflows such as
-research-then-execute lifecycles, loop checkers, and read-before-edit rules, tool suites replace the raw shell with
-dozens of wrappers for reading, patching, searching, and delegating to sub-agents, and memory is handled as an append-only log
-with per-output truncation plus automatic summarization once a fixed threshold is reached. Longitudinal
-audits cited in the paper show these hidden instruction stacks, especially tool definitions, have grown sharply across
-releases, so multi-thousand-token static prefixes and automatic compactors are now the industry norm.
-
-The paper argues this scaffolding has flipped from help to hindrance as models strengthened. For weaker models the
-presets act as a useful crutch that keeps short-horizon work on track, but for frontier reasoning models they fix the
-action space, pacing, and memory policy in ways the model could manage better itself. Concretely, one-call-per-action
-tools force hundreds of GUI calls where one script would do, whole-file readers re-send a 78-page document on every
-turn, fixed 30-second timeouts turn one long wait into hundreds of polling steps costing tens of dollars, and long
-product-oriented prompts can even cause false refusals of benign tasks. The motivating question is therefore what
-happens when strategy, interface, and memory prescriptions are removed at the same time, and whether returning full
-control can raise capability while cutting cost nearly in half.
+Mainstream single-agent harnesses all share the same ReAct-style observe-reason-act loop of assembling
+context, invoking the model, executing actions, and appending observations, but production implementations
+have grown heavy around that loop.
+The paper groups the weight along three axes: behavioral guidance that tells the model how to approach the
+task, specialized action and observation interfaces that tell it which tools to use, and threshold-driven
+context management that decides what it remembers.
+An audit of widely used harnesses finds multi-thousand-token static prefixes on every turn, at about 15.1K
+tokens for Codex versus about 0.35K tokens for Freehand, about 9.5K tokens for Gemini CLI versus about 0.35K
+tokens for Freehand, about 8.5K tokens for Claude Code versus about 0.35K tokens for Freehand, and about 5.2K
+tokens for OpenCode versus about 0.35K tokens for Freehand.
+Default tool counts show the same pattern, with 23 entry points for Codex versus 1 tool for Freehand, 22 tools
+for Claude Code versus 1 tool for Freehand, 16 tools for Gemini CLI versus 1 tool for Freehand, and 34 tools
+for DeepSeek Harness versus 1 tool for Freehand.
+Guidance is prescriptive and runtime-active rather than decorative, including a
+Research-to-Strategy-to-Execution lifecycle for Gemini CLI versus no prescribed lifecycle for Freehand,
+read-before-edit plus recurring reminders for Claude Code versus no injected reminders for Freehand, and
+advisory reminders after repeated identical calls for DeepSeek Harness versus no repeat-call reminders for
+Freehand.
+Memory is append-only history plus per-output truncation and passive auto-compaction, such as
+auto-summarization at 90 percent of the window for Codex versus model-decided pruning for Freehand, structured
+summarization at 80 percent pressure for DeepSeek Harness versus model-decided pruning for Freehand, and
+overflow summarization with tail retention for OpenCode versus model-decided pruning for Freehand.
+Every such preset is a decision made before the model has seen task evidence such as error messages, test
+results, or estimates of how long a job will run.
+That tradeoff paid off for weaker models that could not plan over long horizons, build tools, or curate
+context, but for frontier models the same preset overrides better model judgment while still charging token
+and turn overhead at every step.
+A fixed command timeout makes the cost concrete, where one long Terminal-Bench task that Freehand waits
+through in a single self-timed call becomes 334 polling calls at more than ten times the cost under a fixed
+30-second cutoff, with the same budget but a different decider.
+The paper frames this as a crutch that turns into a cage: presets help while the errors they prevent outweigh
+the correct adjustments they block, then hurt once models learn to use in-task evidence.
 
 ## Main ideas
-
-1. **Freehand one-rule harness.** Freehand keeps only the core observe–reason–act loop, a classic agent loop of seeing
-   state, thinking, and acting, and returns everything else to the model under a single rule: give the model a shell,
-   its own memory, and a meter, and let it decide everything else. The same minimal setup runs unchanged across every
-   model and benchmark with no model-specific or domain-specific tuning, including on OSWorld 2.1, a desktop
-   computer-use benchmark, where baselines use desktop GUI servers and Freehand intentionally uses only shell access.
-
-2. **Descriptive prompt with no preset workflows.** Freehand replaces static prefixes of 1.2K–15.1K tokens found in
-   Codex (OpenAI's first-party coding harness), Gemini CLI (Google's terminal agent), Claude Code (Anthropic's coding
-   harness), DeepSeek Harness, OpenCode (open-source agent scaffold), and Pi with a roughly 200-word descriptive
-   prompt that explains only loop operation, the bash interface, the editable-context capability, and the status-
-   footer metrics. It states explicitly that nothing else is decided for the model, with no coding conventions, tool-
-   use preferences, runtime reminders, loop checkers, or budget warnings, whereas the baselines all encode such
-   guidance plus recurring mid-run injections.
-
-3. **Single bash primitive with model-set pacing.** Freehand exposes exactly one function tool, bash(command,
-   timeout_s?), executed in the task working directory with combined stdout and stderr plus exit code, replacing 4–34
-   specialized tools. Replying without a tool call ends the task cleanly for the verifier, and the model writes custom
-   scripts, invokes utilities, and batches many actions per call on the fly instead of spending one tool call per
-   read, action, capture, or poll. The timeout is set by the model per command rather than fixed by the harness, which
-   turns out to matter enormously for long compilations, simulations, and data waits.
-
-4. **Direct context self-management with cost feedback.** Active history is exposed as a mutable transcript.json file
-   in the provider's native message format inside the session directory, which the framework rewrites after every turn
-   and adopts as edited on the following turn with error feedback if malformed. The model can inspect, prune,
-   condense, or reorganize turns and bulky outputs, attach images by inserting native image blocks via bash and later
-   remove them the same way, and after each turn it receives a one-line footer reporting turn number, active context
-   size, cumulative tokens and cost, and elapsed time. This trades occasional partial cache rebuilds for permanently
-   lower context volume on all later turns.
-
-5. **Crutch-to-cage scale account and mechanism evidence.** The paper pairs the design with a cross-capability
-   comparison on identical Terminal-Bench 4 tasks, a set of 63 terminal-based software tasks, plus controlled same-
-   loop ablations and paired trajectory audits. The same first-party harnesses that outscore Freehand by about 5–7
-   points on lower-tier models trail it by about 2.5–7.6 points on frontier models, and restoring Codex-style prompts
-   and tools inside Freehand lowers accuracy while sharply inflating cost. The authors use this to separate the
-   penalty of strategy and interface prescriptions, which drive most of the loss, from the smaller additional saving
-   from self-managed memory.
+1. **Decisions fixed in advance as the unit of analysis.** The paper reframes harness components not as
+   helpful features but as strategy, execution, and memory decisions fixed before the task begins, and states
+   the testable hypothesis that for frontier models those fixed decisions cost more in tokens, turns, and
+   capability than the mistakes they prevent, so returning all three to the model improves both score and cost
+   versus keeping them in the harness, while permissions, sandboxing, and total budgets stay with the host as
+   boundaries on what the agent may do rather than prescriptions for how it should solve the task.
+2. **A self-timed shell with time under model control.** Instead of vocabularies of wrapped file, search,
+   image, GUI, and workflow tools plus extension servers, Freehand exposes a single function schema taking a
+   command plus an optional timeout, executed through the system shell with a 120-second default versus a
+   hardcoded 30-second cutoff in mini-swe-agent and an allowable range from 1 second to 86,400 seconds versus
+   one fixed duration for every command, so the model draws on the system ecosystem, composes pipelines and
+   bespoke scripts at the natural granularity of each problem, writes domain tools on demand, and waits
+   synchronously for long computations instead of polling, with replying without a tool call terminating the
+   loop cleanly for grading versus continuing through prescribed stages.
+3. **Memory as an editable native-format file plus a meter instead of rules.** The active conversation in the
+   provider native message schema is serialized after each turn to a transcript file in the session directory,
+   and when the model modifies that file the harness adopts the edited array on the next turn with automatic
+   revert and error feedback when malformed versus silently growing append-only history with
+   threshold-triggered summarization, which makes pruning stale logs, condensing finished subtasks,
+   checkpointing results, and inserting base64-encoded screenshots as native image blocks and later pruning
+   them all ordinary shell actions, while a one-line status footer after every turn reports turn index, active
+   context size, cumulative input with cache detail plus output tokens, cost, and elapsed minutes to tell the
+   model where it stands versus telling it what to do through reminders and lifecycle rules.
+4. **Simultaneous removal with levers, not minimalism alone.** The paper stresses that deleting presets
+   without handing back the levers would leave the model unable to decide durations, forgetting, or cost
+   tradeoffs, and distinguishes this from merely offering fewer tools by showing that bash-only mini-swe-agent
+   with its fixed checklist and hardcoded 30-second timeout trails Freehand in accuracy at higher cost versus
+   Freehand with self-timed waits and editable memory, that keystroke harnesses with fixed wait caps trail
+   through polling versus synchronous waiting, and that stripped single-bash variants without editable memory
+   or cost feedback trail through unpruned context versus horizon-selective curation, because they still
+   withhold timing, memory, or resource-awareness control.
 
 ## How it works
+Freehand keeps only the core observe-reason-act loop and returns strategy, execution, and working memory to
+the model through three small mechanisms.
+The prompt is a descriptive runtime description of roughly 200 words versus multi-thousand-word behavioral
+specifications in mainstream harnesses, explaining how the loop operates, what interface and context-editing
+capability are available, and what resource metrics appear in the footer, while prescribing no workflow,
+coding convention, or tool preference and injecting no runtime reminders versus lifecycle prompts plus mid-run
+injections.
+The execution primitive is one function taking a shell command and an optional per-command timeout in seconds,
+run inside the task working directory and returning combined standard output, standard error, and exit code,
+with a 120-second default when omitted versus a 30-second hardcoded cutoff in mini-swe-agent and a
+model-chosen duration per call versus one fixed duration, so short probes stay short and long optimizations or
+simulations wait in one call.
+Replying without invoking the tool ends the run cleanly and hands control to the benchmark verifier, versus
+template-driven continuation or premature exit rules.
+Memory lives in the environment as a mutable transcript file in the provider native format, checked after each
+tool call and adopted when edited versus an append-only log the model cannot reorganize, so pruning,
+condensing, checkpointing to disk, reorganizing turns, inserting cropped screenshots as native blocks, and
+removing stale images are all performed with the same shell primitive used for the task itself.
+After every turn the harness appends a one-line meter reporting turn number, active context tokens, cumulative
+input and output tokens with cache accounting, spend in dollars, and elapsed minutes, giving position
+awareness versus prescriptive rules, so the model decides whether, when, and how to curate.
+Unedited prefixes preserve normal provider prompt-cache hits versus forced rebuilds, while edits trade a
+partial cache rebuild against permanently lower context volume on all later turns versus carrying full history
+plus repeated tool schemas on every call.
+One general mechanism therefore replaces many special-purpose ones: file tools, image viewers, compactors,
+memory interfaces, and GUI toolkits become scripts, pipes, conversions, and transcript edits, and the same
+unchanged prompt and interface run terminal, scientific, knowledge-work, GUI, and workflow tasks with no
+domain-specific tool versus per-domain tool suites and servers.
 
-A Freehand run starts in an isolated container or virtual machine managed by Harbor 0.22.0, a benchmark execution
-runner, or benchmark-native runners, with identical CPU, memory, disk, and wall-clock limits per benchmark. All three
-frontier models tested — GPT-6-astra (OpenAI frontier model), Claude Opus 5.5 (Anthropic frontier model), and Gemini 4
-Carbon (Google frontier model) — run with high reasoning effort, and the harness itself adds only about 0.35K tokens
-of static prefix versus roughly 5K–15K tokens for the baselines. Each turn follows the same loop: the model sees the
-latest tool output plus status footer, reasons, then either calls bash or replies with no call to finish and hand
-control to the benchmark verifier.
-
-The bash tool is deliberately thin. It runs the given command in the task working directory, returns combined output
-and exit code, and uses a 120-second default from config.json when timeout_s is omitted, while the model may set any
-duration from 1 to 86,400 seconds. In practice this means short probes use short timeouts, while a campaign-data wait
-of up to 24 minutes or a long likelihood fit can occupy a single call instead of hundreds of sleep-and-poll steps.
-Because there are no read, edit, screenshot, or sub-agent wrappers, the model builds what it needs: it converts PDFs
-to text once with pdftotext and then greps, writes a Python GUI script with pyautogui (a desktop-automation library)
-that batches up to 14 clicks and types per call, or inspects a cropped region instead of a full screen.
-
-Memory works through the file the model can already reach. After turn t, Freehand serializes the active message array
-to transcript.json inside the session directory, by default /freehand, and after turn t+1's bash calls it adopts the
-edited array if changed. The model therefore edits history with ordinary shell commands: delete stale screenshots,
-condense a verbose tool dump, or base64-encode a new cropped image into a native image block for visual inspection.
-Unedited prefixes keep normal provider prompt-cache hits, so leaving short trajectories untouched costs nothing, while
-editing trades a partial cache rebuild for much lower input tokens on every subsequent turn. The per-turn footer
-closes the loop by making cost visible, with a format like turn index, context tokens, total input with cached
-portion, output tokens, dollars spent, and minutes elapsed, so the model learns to prune when volume grows.
-
-## Evidence & results
-
-The main evaluation covers 11 frontier model-benchmark settings: Terminal-Bench 4 (63 terminal tasks, 5 rounds),
-Terminal-Bench Science (70 science tasks, 3 rounds), Agents' Last Exam (105 research-heavy tasks, 3 rounds,
-abbreviated ALE), OSWorld 2.1 (108 desktop tasks, 3 rounds), and AutomationBench (600 browser-automation tasks, 2
-rounds), across GPT-6-astra and Claude Opus 5.5 plus one Gemini 4 Carbon setting. Across all 11 settings Freehand
-achieves both the highest official score and the lowest per-task cost versus every baseline, while also achieving the
-fastest average runtime. The ten-setting Astra-plus-Opus average is 63.2% at $3.23 per task in 31.7 minutes normalized
-net runtime, ahead of first-party harnesses at 58.4% and $6.70, Pi at 59.3% and $4.49, DeepSeek Harness at 57.4% and
-$12.76, and OpenCode at 56.8% and $5.16.
-
-Against co-designed first-party harnesses alone the mean gain is 5.1 points at 49% lower cost, including up to 7.9
-points on OSWorld 2.1 Astra and 7.6 points on Terminal-Bench 4 Carbon, and on OSWorld 2.1 Freehand beats GUI-equipped
-stacks on both models at roughly one-quarter the cost and half the runtime despite using shell alone. It also strictly
-dominates OpenCode, Pi, DeepSeek Harness, and the bash-only mini-swe-agent (a minimal coding agent that still fixes
-its workflow and timeout) in every setting, for example by 6.0 and 4.8 points over Pi on Terminal-Bench 4 at 20–35%
-lower cost and by 5.8 points on average over DeepSeek Harness at 75% lower mean cost. A controlled same-machine five-
-way lockstep rerun over 44 shared tasks independently confirms it is fastest overall at 6.25 minutes mean time, with
-the others taking 17–62% longer, and aggregate gains and cost reductions are significant at p < 0.001 with wins in all
-settings and leave-one-benchmark-out robustness.
-
-Ablations run inside the same Freehand loop show that most of the win comes from strategy and execution freedom, while
-self-management adds a further cost reduction on long horizons. Removing model-side management and restoring 90%
-threshold auto-compaction leaves accuracy statistically unchanged but raises cost by 19% on Agents' Last Exam and 7%
-on Terminal-Bench 4 with 41–56% more cumulative input tokens, while on short AutomationBench work the models leave
-history untouched on 99.8% of tasks yet still gain 4.7–6.5 points at 30–37% lower cost through leaner turns. Restoring
-Codex's prompt and toolset instead lowers accuracy by 3.8 points on Agents' Last Exam and 2.5 points on Terminal-Bench
-4 at 68% and 53% higher cost with roughly doubled input tokens, and mini-swe-agent trails Freehand by 3.5 points at
-35% higher cost despite also exposing only bash, which the paper attributes to its six-step checklist and fixed
-30-second timeout.
-
-Trajectory studies make the mechanisms concrete. A model-written script batches 316 GUI actions into 139 calls and
-prunes screenshots where Codex spends 430 single-action calls, 76 minutes, 50.7M tokens, and $57.45 before failing;
-grepping converted text avoids re-sending a 78-page PDF every turn where OpenCode's reader inflates a run to 9.09M
-tokens and $13.09 for the same final score; workload-matched waits of up to 24 minutes in one call avoid 334 polling
-steps where fixed timeouts inflate a single run to tens of dollars; and a roughly 200-word prompt passes a benign
-docking task in 5 calls where a 3,000-word first-party prompt refuses in every run. The reversal by capability is
-systematic rather than an artifact of weak baselines: the identical DeepSeek Harness that helps its smaller model by
-5.1 points trails Freehand by 6.0 and 4.4 points on frontier models, and direct difference-in-differences testing
-gives a pooled net reversal of 11.0 points that is highly significant.
+## Evidence
+Across five domains and three frontier model families in eleven model-benchmark settings at high reasoning
+effort with pinned versions in identical containers and official verifiers, Freehand achieves the highest
+official score and the lowest per-task cost in every setting versus every evaluated baseline, with no
+model-specific or domain-specific tuning versus co-designed first-party configurations.
+Averaged over the ten Astra and Opus settings, Freehand scores 63.2 percent versus 58.4 percent for
+first-party harnesses, versus 59.3 percent for Pi, versus 57.4 percent for DeepSeek Harness, and versus 56.8
+percent for OpenCode, at 3.41 dollars per task versus 6.48 dollars for first-party harnesses, versus 4.59
+dollars for Pi, versus 13.31 dollars for DeepSeek Harness, and versus 5.06 dollars for OpenCode.
+Relative to co-designed first-party harnesses, the mean gain is plus 5.1 points at 45 percent lower cost,
+measured as 3.89 dollars versus 7.14 dollars, with per-setting cost reductions from 30 percent to 71 percent
+versus first-party baselines, and peak gains of plus 7.9 points on OSWorld Astra versus Codex, plus 7.6 points
+on Terminal-Bench Carbon versus Gemini CLI, and plus 7.0 points on Terminal-Bench Opus versus Claude Code.
+On OSWorld desktop tasks Freehand beats GUI-equipped stacks while spending far less, scoring 76.2 percent at
+4.51 dollars versus 68.3 percent at 15.33 dollars for Codex on Astra and 80.1 percent at 2.09 dollars versus
+74.9 percent at 4.47 dollars for Claude Code on Opus, at 29 to 47 percent of first-party cost and roughly half
+the runtime versus GUI tool suites.
+Against third-party harnesses Freehand also strictly dominates every setting in both score and cost, leading
+DeepSeek Harness by plus 5.8 points on average at 74 percent lower mean cost measured as 3.41 dollars versus
+13.31 dollars, including plus 11.0 points at 8.54 dollars versus 59.71 dollars on Terminal-Bench Science Astra
+and plus 9.4 points at 4.51 dollars versus 20.88 dollars on OSWorld Astra, leading Pi by plus 6.0 points on
+Terminal-Bench Astra at 18 percent lower cost and by plus 4.8 points on Terminal-Bench Opus at 35 percent
+lower cost, and leading bash-only mini-swe-agent by plus 3.5 points at 23 percent lower cost measured as 3.34
+dollars versus 4.33 dollars on Terminal-Bench Astra.
+Request-level accounting traces the savings to all three returned decisions, with cumulative input tokens
+falling by 44 percent to 91 percent relative to first-party harnesses, including 12.51M tokens versus 1.12M
+tokens on OSWorld Astra for a 91 percent reduction, 2.70M versus 0.59M on Agents Last Exam Astra for a 78
+percent reduction, and 3.32M versus 0.99M on Terminal-Bench Astra for a 70 percent reduction, driven by
+eliminating the 5.2K to 15.1K token static prefix carried on every turn versus about 0.35K tokens for Freehand
+for a 93 to 98 percent prefix reduction plus fewer higher-density turns without procedural overhead.
+Memory behavior is horizon-selective without prompt rules, with models leaving history untouched on 97.8 to
+99.8 percent of short AutomationBench tasks versus editing on 58.6 to 64.3 percent of long science
+trajectories and on 77.8 to 91.7 percent of GUI tasks, and on multi-hour science work on Opus compressing
+cumulative input from 21.09M tokens versus 8.92M tokens for a 58 percent reduction versus threshold-only
+compaction.
+Controlled ablations inside the same loop isolate the sources, where removing self-management leaves accuracy
+statistically unchanged versus full Freehand while raising per-task cost by 18 percent measured as 2.43
+dollars versus 2.06 dollars on Agents Last Exam and by 5 percent measured as 3.52 dollars versus 3.34 dollars
+on Terminal-Bench, whereas restoring Codex prompts and tools drops accuracy by 3.8 points measured as 67.5
+percent versus 63.7 percent at 67 percent higher cost measured as 2.06 dollars versus 3.44 dollars on Agents
+Last Exam and by 2.5 points measured as 57.1 percent versus 54.6 percent at 52 percent higher cost measured as
+3.34 dollars versus 5.07 dollars on Terminal-Bench.
+Trajectory analysis shows why, with 85.1 percent of Freehand calls executing multi-stage pipelines or bespoke
+scripts versus 51.5 percent for Codex on Agents Last Exam, 11.6 write-stdin polls per task for Codex versus 0
+for Freehand, 38 to 199 injected reminders per task for Claude Code versus 0 for Freehand at roughly double
+the turns for matched command counts, and a matched science task capping peak context 5.0 times lower at 48.7K
+tokens versus 241.6K tokens while finishing in 104 turns at 9.32 dollars versus 114 turns at 25.13 dollars for
+a 63 percent saving.
+Case studies make the cage concrete: hundreds of screenshot-and-click turns for Codex versus scripted batches
+with cropped visual checks for Freehand, a full 78-page filing loaded by one read-tool call totaling 9.09M
+input tokens at 13.09 dollars for OpenCode versus converted text plus grep snippets totaling 1.16M tokens at
+2.66 dollars for Freehand at matched accuracy, and 334 polling steps totaling 71.45 dollars for mini-swe-agent
+versus one workload-matched wait totaling 2.47 dollars for Freehand on the same optimization task.
+The advantage reverses on lower-tier models from the same families, where first-party harnesses lead by 5.7
+points measured as 34.9 percent versus 29.2 percent on GPT Sol, by 6.7 points measured as 41.6 percent versus
+34.9 percent on Claude Sonnet, and by 5.1 points measured as 28.9 percent versus 23.8 percent on DeepSeek
+Flash, versus frontier results where Freehand leads by 2.5 to 7.6 points, with a pooled
+difference-in-differences reversal of plus 11.0 points for frontier versus weaker models, supporting the
+crutch-to-cage claim.
+Aggregate score and cost advantages are significant at p less than 0.001 against the null of no harness
+difference versus adversarially strongest baselines and survive leaving any benchmark out versus full-sample
+estimates, and an independent same-machine same-API five-way lockstep rerun over 44 common tasks confirms the
+ranking with Freehand fastest at 6.25 minutes and highest scoring at 69.1 percent versus 7.24 minutes for Pi,
+7.18 minutes for first-party harnesses, 6.89 minutes for DeepSeek Harness, and 8.70 minutes for OpenCode, or
+1.00 times versus 1.17 to 1.62 times the Freehand duration.
+Normalized net runtime across the main table is also fastest on average at 31.7 minutes for Freehand versus
+33.0 minutes for first-party harnesses, versus 36.5 minutes for Pi, versus 35.2 minutes for DeepSeek Harness,
+and versus 32.0 minutes for OpenCode.
 
 ## How to apply it
-
-If you run agents on a frontier reasoning model, make minimalism the default and add prescriptions only with measured
-justification. Start with a short descriptive prompt that explains how the loop ends, what the one shell tool does,
-and that history is editable, and resist encoding search conventions, patch-tool preferences, verification checklists,
-and recurring reminders unless an ablation shows they help on your workload. Prefer one general shell tool over a
-growing wrapper suite, and let the model compose grep, sed, Python scripts, and browser or GUI helpers on demand,
-because every dedicated tool adds permanent prefix tokens and anchors the model toward single-step use even when
-batching would be cheaper.
-
-Give the model control of time and memory together with visibility into cost. Allow per-command timeouts spanning
-seconds to many hours so long simulations, builds, and data waits occupy one call rather than a polling loop, and
-expose history as an editable transcript plus a compact footer with turn count, context size, cumulative tokens,
-dollars, and elapsed minutes. Expect the model to leave short tasks untouched and to prune aggressively on long
-multimodal or document-heavy tasks, for example by converting documents to text once, querying slices, and attaching
-then deleting cropped screenshots. Finally, evaluate by capability tier rather than copying a vendor default: keep
-richer guidance for smaller or non-thinking models where it still helps, but re-test with it removed whenever you
-upgrade the model, since the paper finds the same harness can switch from +5 points to −6 points as the model
-strengthens.
-
-## Limitations & open questions
-
-The headline results are strongest for frontier reasoning models run with high effort on agentic benchmarks with
-isolated containers and list-price accounting, so transfer to smaller models, non-reasoning open-weight models,
-interactive production use, or latency-sensitive settings needs separate testing. The paper itself shows that on
-lower-tier models such as GPT-6 Sol (a smaller OpenAI model), Claude Sonnet 5.5 (a smaller Anthropic model), and
-DeepSeek V4.1 Flash (a smaller DeepSeek model), first-party harnesses still win by 5–7 points, which means minimalism
-is not a universal prescription. Cost and runtime also depend on provider pricing, prompt-cache behavior, API backoff
-handling, and hardware normalization, and Gemini CLI cost records with incomplete logs are treated as lower bounds, so
-absolute dollar numbers will shift even if the ranking proves robust.
-
-Several design questions remain open. The evaluation pins harness versions such as Codex
-0.156.1–0.162.1 and Claude Code 2.1.x alongside fixed task counts and round counts, but harness behavior drifts
-   quickly and future guardrails, refusal tuning, or verification middleware may change the trade-off. The paper does
-   not fully separate how much of the refusal and user-dependence effect comes from prompt length versus specific
-   product instructions, nor does it prescribe when a model should prune versus preserve history beyond the observed
-   pattern of touching almost nothing on short tasks and editing most OSWorld and science tasks repeatedly. The most
-   useful follow-up for practitioners is therefore to replicate the two ablations on their own stack — remove self-
-   management, then restore prompt and tools — and to track score, tokens, dollars, and net runtime per task rather
-   than assuming that a heavier harness means a safer or stronger agent.
+Keep boundaries with the host while returning decisions to the model: enforce permissions, sandboxing, and
+total budgets as limits on what the agent may do versus encoding how it should solve the task through
+workflows, tool mandates, reminders, fixed timeouts, or append-only histories.
+Give the model the levers together with the freedom by exposing a general shell with per-command timeouts
+versus fixed cutoffs, an editable native-format transcript versus threshold auto-compaction, and a per-turn
+meter of context, tokens, cost, and time versus procedural rules, then let it choose pacing, abstraction
+granularity, waiting versus polling, and pruning versus retention per task horizon.
+Avoid reintroducing the cage for frontier reasoning models: do not harden benchmark-specific verification,
+deliverable constraints, conflicting workflows, or budget strategies that inflate time and degrade generality
+versus task-driven progression, and retest any inherited complex-harness finding on frontier reasoning models
+versus assuming results from weaker or non-thinking models transfer.
+Use this agency-first pattern where the model is strong enough to exploit it, since the same presets that cost
+frontier models 2.5 to 7.6 points versus Freehand still help lower-tier models by 5.1 to 6.7 points versus
+Freehand, so keep detailed guidance for weaker models while removing it for frontier work.
+In practice this means one unchanged runtime description across models and domains versus per-setting tuning,
+scripts and conversions composed on demand versus chaining many wrapped tools, synchronous waits matched to
+workloads versus background-plus-poll loops, subtask-boundary pruning and screenshot insertion with later
+removal versus carrying full PDFs and stale images, and watching the meter to trade cache rebuilds against
+permanently lower future context versus never editing history.

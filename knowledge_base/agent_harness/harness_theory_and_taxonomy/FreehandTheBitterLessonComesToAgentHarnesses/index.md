@@ -1,55 +1,59 @@
 ---
 type: index
 title: "Freehand: The Bitter Lesson Comes to Agent Harnesses"
-description: "Folder index for the Freehand paper: minimal agent harness with one bash tool, editable context, and cost meter that beats heavier harnesses on frontier models."
+description: "Folder index for the Freehand paper: minimalist agent harness with self-timed bash, editable memory, and cost meter, tested across five domains and three frontier model families."
 generated:
   by: claude/muse-spark-1.3-contributor
-  at: 2026-12-04T06:41:34Z
+  at: 2026-12-10T17:39:15Z
 sources:
   - id: original
-    resource: https://arxiv.org/abs/2612.02442
+    resource: https://arxiv.org/pdf/2612.02442
   - id: local-copy
     resource: source/source.md
-tags: [agent-harnesses, bitter-lesson, context-management, cost-efficiency]
+tags: [agent-harnesses, bitter-lesson, LLM-agents, cost-efficiency]
 ---
 
 # Freehand: The Bitter Lesson Comes to Agent Harnesses
 
-This folder distills the Freehand paper, which argues frontier models do better when the harness decides less. Freehand uses a ~200-word prompt, a single bash tool, and model-edited context plus a cost meter. Across 11 frontier settings it scores higher at about half the cost.
+This folder distills the Freehand paper, which tests a minimalist agent harness that returns strategy, execution timing, and memory decisions to frontier models. Across 11 model-benchmark settings it reports the highest score at the lowest per-task cost. Start with the short layers, then use the wiki pages for section-by-section detail.
 
 ## How to work through this
 
-Start with [summary](summary.md) (~2 min) for the TL;DR, then [beginner](beginner.md) (~5 min) for plain-language concepts. Move to [intermediate](intermediate.md) (~10 min) for design and results, then [expert](expert.md) (~10 min) for claims, limits, and verdict. Finish with the wiki pages below for figures, tables, and statistics.
+- [summary](summary.md) (~2 min): the core claim, design, and headline numbers.
+- [beginner](beginner.md) (~5 min): plain-words explanation with every term defined.
+- [intermediate](intermediate.md) (~10 min): problem, mechanisms, evidence, and how to apply it.
+- [expert](expert.md) (~10 min): claims vs. evidence, novelty, weaknesses, and applicability.
+- Wiki pages below: one page per paper section or appendix, in paper order, for deep dives.
 
 ## Read This Folder
 
 - [summary](summary.md) — TL;DR, problem, ideas, findings, and future directions.
-- [beginner](beginner.md) — Plain-language explainer: harness, bash tool, editable record, cost report.
-- [intermediate](intermediate.md) — Practitioner guide: design, loop, evidence, how to apply, limits.
-- [expert](expert.md) — Critical analysis: claims vs evidence, novelty, blind spots, verdict.
+- [beginner](beginner.md) — plain-words guide with a jargon decoder.
+- [intermediate](intermediate.md) — problem, ideas, mechanics, evidence, and application.
+- [expert](expert.md) — critical analysis: evidence strength, novelty, blind spots, verdict.
 
 ## Wiki
 
 | Page | Covers |
-|---|---|
-| [01](wiki/01-bitter-lesson-comes-to-harnesses.md) | Bitter Lesson thesis: presets as crutch for weak models, cage for frontier models |
-| [02](wiki/02-five-benchmark-score-cost-figure.md) | Score-vs-cost figure across 5 benchmarks; Freehand top-left |
-| [03](wiki/03-harness-design-axes-a1-a3-audit.md) | Design axes audit: prompts, tools, memory across 7 harnesses |
-| [04](wiki/04-main-results-eleven-settings.md) | Main results: best score and lowest cost in all 11 settings |
-| [05](wiki/05-per-setting-score-cost-runtime-table.md) | Per-setting score, cost, runtime table with ablations |
-| [06](wiki/06-scale-crossover-crutch-to-cage.md) | Capability crossover: presets help small models, hurt frontier models |
-| [07](wiki/07-mechanism-trajectories-scripts-waits-prunes.md) | Mechanisms: batching scripts, grep pruning, long waits, short prompt |
-| [08](wiki/08-related-work-harness-engineering.md) | Related work: priors, verifiers, auto-evolved harnesses, control claims |
-| [09](wiki/09-references-and-prior-work.md) | References and nine-harness audit plus Freehand prompt spec |
-| [10](wiki/10-runtime-spec-working-directory-loop.md) | Runtime spec: working directory, loop, timeouts, containers, accounting |
-| [11](wiki/11-per-round-means-and-variance.md) | Per-round mean and variance: scores, costs, tokens per cell |
-| [12](wiki/12-context-self-management-statistics.md) | Self-management stats: edit rates by horizon, failure attributions |
-| [13](wiki/13-aggregate-significance-robustness.md) | Aggregate significance: +5.1 pp, ~49% lower cost, robustness checks |
-| [14](wiki/14-per-setting-gains-confidence-intervals.md) | Per-setting gains with confidence intervals and interaction tests |
-| [15](wiki/15-pairwise-comparison-confidence-intervals.md) | Pairwise CIs: ablations, Codex restore, tier reversal, lockstep rerun |
-| [16](wiki/16-task-counts-and-harness-roster.md) | Task counts and harness roster across benchmarks and models |
+| --- | --- |
+| [01](wiki/01-freehand-bitter-lesson-agent-harnesses.md) | Title, authors, Figures 1–2, and §1 introduction: crutch-to-cage hypothesis and Freehand design |
+| [02](wiki/02-how-harnesses-shape-agents.md) | §2 audit of eight harnesses along A1 guidance, A2 tools, and A3 context management |
+| [03](wiki/03-experiments.md) | §4 setup and main results: 11 settings, Table 2, and Figure 3 averages |
+| [04](wiki/04-ablations-mechanism-analysis.md) | §5.1–5.2 cost sources and controlled ablations: Table 2 detail, Figures 4–5 |
+| [05](wiki/05-from-crutch-to-cage.md) | §5.3–5.4 trajectory dynamics and case studies: Figures 6–7, polling, pruning, prompts |
+| [06](wiki/06-related-work.md) | §6 related work: harness engineering, harness effects, and minimalist precursors |
+| [07](wiki/07-references.md) | References [1]–[31]: harnesses, foundations, benchmarks, and 2026 harness studies |
+| [08](wiki/08-nine-harness-mechanism-audit.md) | Nine-harness audit (Table 3) and Appendix B Freehand specification with transcript protocol |
+| [09](wiki/09-experimental-setup.md) | Appendix C setup: pinned versions, unified cost and runtime accounting, Tables 4–5 |
+| [10](wiki/10-complete-per-round-results.md) | Appendices D–E per-round results and ablations: Tables 6–8, 191 rounds plus lower-tier models |
+| [11](wiki/11-trajectory-statistics-case-study.md) | Appendix F trajectory statistics and failure mechanisms: Table 9 and case-study summary |
+| [12](wiki/12-statistical-significance-analysis.md) | Appendix G.0–G.3 methods and aggregates: paired tests, bootstrap, Tables 10–12 |
+| [13](wiki/13-score-significance-scaling.md) | Table 12 per-setting tests: score power vs. task count, cost savings, runtime, ablations opening |
+| [14](wiki/14-holm-significance-details.md) | Tables 13–14 and G.5: ablation tests, difference-in-differences reversal, conclusions |
+| [15](wiki/15-runtime-accounting-lockstep-validation.md) | Appendix H runtime normalization and lockstep rerun: Tables 15–16 |
+| [16](wiki/16-minimalist-harness-comparison.md) | Appendix I minimalist baselines and positioning: Table 17, Terminus-2, minimal variants |
 
 ## Original Source
 
-- arXiv: [Freehand: The Bitter Lesson Comes to Agent Harnesses](https://arxiv.org/abs/2612.02442)
-- Local copy: [source/source.md](source/source.md)
+- arXiv PDF: [2612.02442](https://arxiv.org/pdf/2612.02442)
+- Local copy: [source.md](source/source.md)
