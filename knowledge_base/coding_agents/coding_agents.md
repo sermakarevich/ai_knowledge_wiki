@@ -28,3 +28,4 @@ Research on **LLM-powered coding agents, code generation, program analysis, soft
 ## Articles
 - [[../../media/2026-12-09-sdd/index|Spec-first, code-second: the whole system regenerable from spec]] — Whole-system spec-as-source in five levels with the Marri banking constitution as the running example, tools table, decision guide, and 12 takeaways.
 - [[../../media/2026-12-10-dec-priority-papers/index|December 2026 priority papers (2026-12-10)]] — 24 papers on harness cost, recursive self-improvement, multi-agent honesty, science evals, agentic RAG and training, each with its distilled wiki summary.
+- [[../../media/2026-12-17-dec-priority-papers/index|December 2026 priority papers (2026-12-17)]] — 22 papers on fixed-quality search, agents building systems, memory control, multi-agent worlds, latent-context harnesses, evaluation under scrutiny and new models, each with its distilled wiki summary and a diagram where applicable.
